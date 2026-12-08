@@ -1,0 +1,33 @@
+format = 1
+
+[[event]]
+id = 2100
+when = []
+do = [{ op = "say", text = "ferry.keeper.greeting", title = "npc.lockkeeper.name" }]
+
+[[event]]
+id = 2104
+when = []
+do = [{ op = "story_scene", scene = 21, to = "self" }]
+
+[[event]]
+id = 2212
+when = [{ op = "quest", quest = 12, status = ["done"] }]
+else = 2213
+do = [{ op = "open", window = "shop", arg = 5 }]
+
+[[event]]
+id = 2213
+do = [{ op = "say", text = "banks.fit_condition" }]
+
+[[event]]
+id = 2214
+do = [{ op = "menu", text = "exit.crew", choices = [{ label = "exit.contracts", event = 2215 }, { label = "exit.scene", event = 2104 }, { label = "exit.recruit", event = 2216 }] }]
+
+[[event]]
+id = 2215
+do = [{ op = "open", window = "quests", arg = 0 }]
+
+[[event]]
+id = 2216
+do = [{ op = "open", window = "menu", arg = 217 }]

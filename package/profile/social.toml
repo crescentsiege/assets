@@ -1,0 +1,94 @@
+[clans]
+cloak_replaces = true
+cloak_palette = [0x576954, 0x343852, 0x995b42, 0xcbbf9f]
+duty_symbols = [{ duty = 1, nation = 1, texture = "ui/charter/keys.ktx2" }, { duty = 1, nation = 2, texture = "ui/charter/keys.ktx2" }, { duty = 2, nation = 1, texture = "ui/charter/reed.ktx2" }, { duty = 2, nation = 2, texture = "ui/charter/reed.ktx2" }, { duty = 3, nation = 1, texture = "ui/charter/key.ktx2" }, { duty = 3, nation = 2, texture = "ui/charter/key.ktx2" }]
+chief_duty = 1
+join_duty = 2
+create_tier = 1
+create_npc = true
+create_level = 5
+create_cost = 24
+grade_max = 3
+grade_pictures = ["ui/charter/rank.ktx2", "ui/charter/keys.ktx2", "ui/charter/reed.ktx2"]
+grades = [{ points = 300, grade = 1 }, { points = 120, grade = 2 }, { points = 0, grade = 3 }]
+points_counter = "national_points"
+donate_min_counter = 0
+donate_max = 300
+
+[mail.postage]
+letter = 0
+item = 2
+money = 1
+
+[rankings]
+# The charter honour keeps first claim. Each nation uses its own champion device
+# on either personal ladder. A person appearing in both receives the same device.
+marks = [
+  { ranking = 1, nation = 0, from = 1, to = 5, mark = 1 },
+  { ranking = 2, nation = 1, from = 1, to = 1, mark = 2 },
+  { ranking = 2, nation = 2, from = 1, to = 1, mark = 3 },
+  { ranking = 3, nation = 1, from = 1, to = 1, mark = 2 },
+  { ranking = 3, nation = 2, from = 1, to = 1, mark = 3 },
+]
+mark_textures = [
+  { mark = 1, texture = "ui/charter/rank.ktx2" },
+  { mark = 2, texture = "ui/front/honours/accord-mark.ktx2" },
+  { mark = 3, texture = "ui/front/honours/dominion-mark.ktx2" },
+]
+
+[clans.symbol]
+size = [32, 32]
+pixel_format = "rgba8"
+sources = [{ button = "btn_png", label_controls = [], file = "symbol.png" }]
+
+[menu]
+dynamic = [
+  { label = "guide.menu.crew", action = "party_invite", when = "player_ally" },
+  { label = "guide.menu.friend", action = "friend_add", when = "player_ally" },
+  { label = "guide.menu.trade", action = "trade", when = "player_ally" },
+  { label = "clans.battle.challenge", action = "clan_battle", when = "clan_chief & !own_clan & me:clan_perm:clan_war & me:clan_feature:clan_battle" }
+]
+fixed = [{ control = "btn_message", action = "whisper" }]
+
+[[rankings.windows]]
+window = "charter_standings"
+ranking = 1
+open = "toggle"
+action = "ranking_charter_standings"
+zones = []
+groups = [{ nation = 1, group = "accord", prefix = "accord" }, { nation = 2, group = "dominion", prefix = "dominion" }]
+rows = 8
+own_row = 8
+ids = { place = "{prefix}_place_{n}", mark = "{prefix}_mark_{n}", name = "{prefix}_name_{n}", clan = "{prefix}_clan_{n}", score = "{prefix}_score_{n}" }
+
+[[rankings.windows]]
+window = "national_standings"
+ranking = 2
+open = "toggle"
+action = "ranking_national_standings"
+zones = []
+groups = [{ nation = 1, group = "accord", prefix = "accord" }, { nation = 2, group = "dominion", prefix = "dominion" }]
+rows = 8
+own_row = 8
+ids = { place = "{prefix}_place_{n}", mark = "{prefix}_mark_{n}", name = "{prefix}_name_{n}", clan = "{prefix}_clan_{n}", score = "{prefix}_score_{n}" }
+
+[[rankings.windows]]
+window = "monthly_standings"
+ranking = 3
+open = "toggle"
+action = "ranking_monthly_standings"
+zones = []
+groups = [{ nation = 1, group = "accord", prefix = "accord" }, { nation = 2, group = "dominion", prefix = "dominion" }]
+rows = 8
+own_row = 8
+ids = { place = "{prefix}_place_{n}", mark = "{prefix}_mark_{n}", name = "{prefix}_name_{n}", clan = "{prefix}_clan_{n}", score = "{prefix}_score_{n}" }
+
+[clans.war]
+states = [
+  { kind = "battle", state = "begun", text = "clans.battle.begun", show = "line" },
+  { kind = "battle", state = "ended", result = "won", text = "clans.battle.won", show = "line" },
+  { kind = "battle", state = "ended", result = "lost", text = "clans.battle.lost", show = "line" },
+  { kind = "battle", state = "ended", result = "draw", text = "clans.battle.draw", show = "line" },
+  { kind = "battle", state = "declined", text = "clans.battle.declined", show = "line" },
+  { kind = "battle", state = "withdrawn", text = "clans.battle.withdrawn", show = "line" },
+]

@@ -1,0 +1,95 @@
+[[cue]]
+id = 401
+event = "skill.gate-step-cast"
+kind = "positional"
+asset = "sound/starter/spells/gate-step-cast.opus"
+
+[[cue]]
+id = 402
+event = "skill.gate-step-resolve"
+kind = "positional"
+asset = "sound/starter/spells/gate-step-resolve.opus"
+
+[[cue]]
+id = 403
+event = "skill.rim-strike-cast"
+kind = "positional"
+asset = "sound/starter/spells/rim-strike-cast.opus"
+
+[[cue]]
+id = 404
+event = "skill.rim-strike-resolve"
+kind = "positional"
+asset = "sound/starter/spells/rim-strike-resolve.opus"
+
+[[cue]]
+id = 405
+event = "skill.slipthorn-cast"
+kind = "positional"
+asset = "sound/starter/spells/slipthorn-cast.opus"
+
+[[cue]]
+id = 406
+event = "skill.slipthorn-resolve"
+kind = "positional"
+asset = "sound/starter/spells/slipthorn-resolve.opus"
+
+[[cue]]
+id = 407
+event = "skill.reedshot-cast"
+kind = "positional"
+asset = "sound/starter/spells/reedshot-cast.opus"
+
+[[cue]]
+id = 408
+event = "skill.reedshot-resolve"
+kind = "positional"
+asset = "sound/starter/spells/reedshot-resolve.opus"
+
+[[cue]]
+id = 409
+event = "skill.glasswake-cast"
+kind = "positional"
+asset = "sound/starter/spells/glasswake-cast.opus"
+
+[[cue]]
+id = 410
+event = "skill.glasswake-resolve"
+kind = "positional"
+asset = "sound/starter/spells/glasswake-resolve.opus"
+
+[[cue]]
+id = 411
+event = "skill.cinder-ring-cast"
+kind = "positional"
+asset = "sound/starter/spells/cinder-ring-cast.opus"
+
+[[cue]]
+id = 412
+event = "skill.cinder-ring-resolve"
+kind = "positional"
+asset = "sound/starter/spells/cinder-ring-resolve.opus"
+
+[[cue]]
+id = 413
+event = "skill.hearth-mend-cast"
+kind = "positional"
+asset = "sound/starter/spells/hearth-mend-cast.opus"
+
+[[cue]]
+id = 414
+event = "skill.hearth-mend-resolve"
+kind = "positional"
+asset = "sound/starter/spells/hearth-mend-resolve.opus"
+
+[[cue]]
+id = 415
+event = "skill.quiet-ward-cast"
+kind = "positional"
+asset = "sound/starter/spells/quiet-ward-cast.opus"
+
+[[cue]]
+id = 416
+event = "skill.quiet-ward-resolve"
+kind = "positional"
+asset = "sound/starter/spells/quiet-ward-resolve.opus"

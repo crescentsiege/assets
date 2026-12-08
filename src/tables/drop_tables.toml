@@ -1,0 +1,119 @@
+[[row]]
+id = 301
+mode = "each"
+rolls = 1
+
+[[row]]
+id = 302
+mode = "each"
+rolls = 1
+
+[[row]]
+id = 303
+mode = "each"
+rolls = 1
+
+[[row]]
+id = 304
+mode = "each"
+rolls = 1
+
+[[row]]
+id = 305
+mode = "each"
+rolls = 1
+
+[[row]]
+id = 306
+mode = "each"
+rolls = 1
+
+[[row]]
+id = 307
+mode = "each"
+rolls = 1
+
+[[row]]
+id = 308
+mode = "each"
+rolls = 1
+
+[[row]]
+id = 310
+mode = "one_of"
+rolls = 1
+
+[[row]]
+id = 331
+mode = "each"
+rolls = 1
+
+[[row]]
+id = 332
+mode = "each"
+rolls = 1
+
+[[row]]
+id = 333
+mode = "each"
+rolls = 1
+
+[[row]]
+id = 341
+mode = "each"
+rolls = 1
+
+[[row]]
+id = 342
+mode = "each"
+rolls = 1
+
+[[row]]
+id = 340
+mode = "each"
+rolls = 1
+
+[[row]]
+id = 350
+mode = "each"
+rolls = 1
+
+[[row]]
+id = 351
+mode = "each"
+rolls = 1
+
+[[row]]
+id = 352
+mode = "each"
+rolls = 1
+
+[[row]]
+id = 360
+mode = "each"
+rolls = 1
+
+[[row]]
+id = 361
+mode = "each"
+rolls = 1
+
+[[row]]
+id = 362
+mode = "each"
+rolls = 1
+
+[[row]]
+id = 370
+mode = "each"
+rolls = 1
+
+[[row]]
+id = 371
+mode = "each"
+rolls = 1
+
+[[row]]
+id = 372
+mode = "each"
+rolls = 1

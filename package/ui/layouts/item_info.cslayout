@@ -1,0 +1,495 @@
+format = 1
+design_size = [1024, 768]
+
+[root]
+kind = "window"
+id = "item_info"
+rect = [0, 0, 196, 39]
+
+[[root.children]]
+kind = "image"
+id = "mins"
+rect = [0, 0, 196, 39]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [642, 74, 811, 106]
+
+[[root.children]]
+kind = "text"
+id = "string_0"
+rect = [8, 8, 188, 31]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_1"
+rect = [8, 31, 188, 54]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_2"
+rect = [8, 54, 188, 77]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_3"
+rect = [8, 77, 188, 100]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_4"
+rect = [8, 100, 188, 123]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_5"
+rect = [8, 123, 188, 146]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_6"
+rect = [8, 146, 188, 169]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_7"
+rect = [8, 169, 188, 192]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_8"
+rect = [8, 192, 188, 215]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_9"
+rect = [8, 215, 188, 238]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_10"
+rect = [8, 238, 188, 261]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_11"
+rect = [8, 261, 188, 284]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_12"
+rect = [8, 284, 188, 307]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_13"
+rect = [8, 307, 188, 330]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_14"
+rect = [8, 330, 188, 353]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_15"
+rect = [8, 353, 188, 376]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_16"
+rect = [8, 376, 188, 399]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_17"
+rect = [8, 399, 188, 422]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_18"
+rect = [8, 422, 188, 445]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_19"
+rect = [8, 445, 188, 468]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_20"
+rect = [8, 468, 188, 491]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_21"
+rect = [8, 491, 188, 514]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_22"
+rect = [8, 514, 188, 537]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_23"
+rect = [8, 537, 188, 560]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_24"
+rect = [8, 560, 188, 583]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_25"
+rect = [8, 583, 188, 606]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_26"
+rect = [8, 606, 188, 629]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_27"
+rect = [8, 629, 188, 652]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_28"
+rect = [8, 652, 188, 675]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_29"
+rect = [8, 675, 188, 698]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_30"
+rect = [8, 698, 188, 721]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_31"
+rect = [8, 721, 188, 744]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_32"
+rect = [8, 744, 188, 767]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_33"
+rect = [8, 767, 188, 790]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_34"
+rect = [8, 790, 188, 813]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_35"
+rect = [8, 813, 188, 836]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_36"
+rect = [8, 836, 188, 859]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_37"
+rect = [8, 859, 188, 882]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_38"
+rect = [8, 882, 188, 905]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "text"
+id = "string_39"
+rect = [8, 905, 188, 928]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true

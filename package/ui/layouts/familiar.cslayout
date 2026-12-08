@@ -1,0 +1,443 @@
+format = 1
+design_size = [1024, 768]
+
+[root]
+kind = "window"
+id = "familiar"
+rect = [0, 0, 633, 475]
+
+[[root.children]]
+kind = "window"
+id = "frame"
+rect = [0, 0, 633, 475]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 13, 13]
+texture = "ui/skin/enamel.ktx2"
+uv = [534, 158, 547, 171]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 0, 620, 13]
+texture = "ui/skin/enamel.ktx2"
+uv = [547, 158, 695, 171]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [620, 0, 633, 13]
+texture = "ui/skin/enamel.ktx2"
+uv = [695, 158, 708, 171]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 13, 13, 462]
+texture = "ui/skin/enamel.ktx2"
+uv = [534, 171, 547, 275]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 13, 620, 462]
+texture = "ui/skin/enamel.ktx2"
+uv = [547, 171, 695, 275]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [620, 13, 633, 462]
+texture = "ui/skin/enamel.ktx2"
+uv = [695, 171, 708, 275]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 462, 13, 475]
+texture = "ui/skin/enamel.ktx2"
+uv = [534, 275, 547, 288]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 462, 620, 475]
+texture = "ui/skin/enamel.ktx2"
+uv = [547, 275, 695, 288]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [620, 462, 633, 475]
+texture = "ui/skin/enamel.ktx2"
+uv = [695, 275, 708, 288]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 13, 620, 58]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [859, 292, 1019, 340]
+
+[[root.children]]
+kind = "text"
+id = "heading"
+rect = [48, 11, 585, 44]
+font = { role = "title", size = 20 }
+text = { literal = "Familiar harness" }
+colour = 4292920466
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "button"
+id = "btn_state"
+rect = [24, 64, 165, 97]
+mode = "toggle"
+hidden = false
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 141, 33]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 42, 93, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 141, 33]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [97, 42, 188, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 141, 33]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [192, 42, 283, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 141, 33]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [287, 42, 378, 70]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 140, 33]
+font = { role = "ui", size = 14 }
+text = { literal = "Condition" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "button"
+id = "btn_state_active"
+rect = [24, 64, 165, 97]
+mode = "toggle"
+hidden = true
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 141, 33]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 42, 93, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 141, 33]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [97, 42, 188, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 141, 33]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [192, 42, 283, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 141, 33]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [287, 42, 378, 70]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 140, 33]
+font = { role = "ui", size = 14 }
+text = { literal = "Condition" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "button"
+id = "btn_items"
+rect = [173, 64, 314, 97]
+mode = "toggle"
+hidden = false
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 141, 33]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 42, 93, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 141, 33]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [97, 42, 188, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 141, 33]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [192, 42, 283, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 141, 33]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [287, 42, 378, 70]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 140, 33]
+font = { role = "ui", size = 14 }
+text = { literal = "Pannier" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "button"
+id = "btn_items_active"
+rect = [173, 64, 314, 97]
+mode = "toggle"
+hidden = true
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 141, 33]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 42, 93, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 141, 33]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [97, 42, 188, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 141, 33]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [192, 42, 283, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 141, 33]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [287, 42, 378, 70]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 140, 33]
+font = { role = "ui", size = 14 }
+text = { literal = "Pannier" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "button"
+id = "btn_skills"
+rect = [322, 64, 463, 97]
+mode = "toggle"
+hidden = false
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 141, 33]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 42, 93, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 141, 33]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [97, 42, 188, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 141, 33]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [192, 42, 283, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 141, 33]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [287, 42, 378, 70]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 140, 33]
+font = { role = "ui", size = 14 }
+text = { literal = "Orders" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "button"
+id = "btn_skills_active"
+rect = [322, 64, 463, 97]
+mode = "toggle"
+hidden = true
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 141, 33]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 42, 93, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 141, 33]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [97, 42, 188, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 141, 33]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [192, 42, 283, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 141, 33]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [287, 42, 378, 70]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 140, 33]
+font = { role = "ui", size = 14 }
+text = { literal = "Orders" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "button"
+id = "btn_close"
+rect = [491, 63, 604, 96]
+mode = "push"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 113, 33]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 113, 33]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 113, 33]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 113, 33]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 112, 33]
+font = { role = "ui", size = 14 }
+text = { literal = "Close" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true

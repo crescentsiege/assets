@@ -1,0 +1,14 @@
+format = 1
+design_size = [1024, 768]
+
+[root]
+kind = "window"
+id = "end_screen"
+rect = [0, 0, 1024, 768]
+
+[[root.children]]
+kind = "image"
+id = "img_farewell"
+rect = [0, 0, 1024, 768]
+texture = "ui/skin/bellwater.ktx2"
+uv = [0, 128, 1024, 896]

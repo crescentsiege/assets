@@ -1,0 +1,63 @@
+[[row]]
+id = 1
+nation = 1
+name = "race.r1.name"
+default_class = 1
+looks = 101
+select_character = "chr/human_f/starter/player.cschr"
+
+[[row]]
+id = 2
+nation = 1
+name = "race.r2.name"
+default_class = 1
+looks = 102
+select_character = "chr/lunar_human_m/player.cschr"
+
+[[row]]
+id = 3
+nation = 1
+name = "race.r3.name"
+default_class = 1
+looks = 103
+select_character = "chr/lunar_elf_f/player.cschr"
+
+[[row]]
+id = 4
+nation = 1
+name = "race.r4.name"
+default_class = 1
+looks = 104
+select_character = "chr/lunar_elf_m/player.cschr"
+
+[[row]]
+id = 5
+nation = 2
+name = "race.r5.name"
+default_class = 1
+looks = 105
+select_character = "chr/solar_human_f/player.cschr"
+
+[[row]]
+id = 6
+nation = 2
+name = "race.r6.name"
+default_class = 1
+looks = 106
+select_character = "chr/solar_human_m/player.cschr"
+
+[[row]]
+id = 7
+nation = 2
+name = "race.r7.name"
+default_class = 1
+looks = 107
+select_character = "chr/solar_beast_f/player.cschr"
+
+[[row]]
+id = 8
+nation = 2
+name = "race.r8.name"
+default_class = 1
+looks = 108
+select_character = "chr/solar_beast_m/player.cschr"

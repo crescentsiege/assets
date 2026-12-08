@@ -1,0 +1,15 @@
+life = 0
+[[part]]
+kind = "billboard"
+frames = ["fx/sedge/available.ktx2"]
+blend = ["src_alpha","inv_src_alpha"]
+address = "clamp"
+offset = [0,2.35,0]
+life = 0
+fade_in = 0.12
+fade_out = 0.1
+frame_rate = 0
+[part.billboard]
+width = 0.46
+height = 0.46
+board_count = 1

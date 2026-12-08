@@ -1,0 +1,12 @@
+[[file]]
+path = "study.png"
+made_by = "generated-image"
+tools = ["OpenAI ImageGen (image_gen.imagegen)"]
+model = "gpt-image"
+request_id = "exec-7f93a38d-ed26-4e69-9d2f-cf85898bee65"
+generation_id = "836576e0-0a3c-47c0-bf39-8f0d3848740d"
+texture_script = "src/obj/build_props.py"
+prompt = "Original hand-painted diffuse texture atlas, landscape 3:2 aspect, strict 3 columns by 2 rows, six equal square texture paintings side-by-side without gaps, no labels. Top left: weathered pale blue-grey limestone with broad chipped facets, lichen freckles and dark cool crevices. Top middle: aged chestnut oak planks with directional grain, split ends, small nail heads and warm edge wear. Top right: dark forged iron with brushed silver highlights, oxidized edges, inset bronze rivets, narrow chased decorative bands. Bottom left: the flat frontal entire face of an indigo heraldic standard, large upright SILVER CRESCENT MOON on indigo, little pale silver stars, fine ornamental silver border, worn woven cloth folds, no text. Bottom middle: glowing orange embers in an iron brazier, irregular black coal with brilliant orange fissures and ashen edges seen from overhead. Bottom right: chipped pale carved stone relief of a single raised silver crescent emblem with graceful decorative incisions, moss in recesses, square plaque straight on. Each panel fills its square right to the edge. Painted gouache, cool slate shadows and warm rim-light strokes, clean readable silhouettes, restrained ornament. Material art only."
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

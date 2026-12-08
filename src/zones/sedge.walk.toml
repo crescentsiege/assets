@@ -1,0 +1,4 @@
+origin = [0,0]
+cell = 1.0
+z_high_closed = false
+image = "zones/sedge-walk.png"

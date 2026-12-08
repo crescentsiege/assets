@@ -1,0 +1,296 @@
+format = 1
+design_size = [1024, 768]
+
+[root]
+kind = "window"
+id = "task_bar_sub"
+rect = [18, 430, 445, 524]
+styles = ["hide_on_move"]
+
+[[root.children]]
+kind = "window"
+id = ""
+rect = [0, 0, 427, 94]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 13, 13]
+texture = "ui/skin/enamel.ktx2"
+uv = [534, 158, 547, 171]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 0, 414, 13]
+texture = "ui/skin/enamel.ktx2"
+uv = [547, 158, 695, 171]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [414, 0, 427, 13]
+texture = "ui/skin/enamel.ktx2"
+uv = [695, 158, 708, 171]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 13, 13, 81]
+texture = "ui/skin/enamel.ktx2"
+uv = [534, 171, 547, 275]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 13, 414, 81]
+texture = "ui/skin/enamel.ktx2"
+uv = [547, 171, 695, 275]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [414, 13, 427, 81]
+texture = "ui/skin/enamel.ktx2"
+uv = [695, 171, 708, 275]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 81, 13, 94]
+texture = "ui/skin/enamel.ktx2"
+uv = [534, 275, 547, 288]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 81, 414, 94]
+texture = "ui/skin/enamel.ktx2"
+uv = [547, 275, 695, 288]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [414, 81, 427, 94]
+texture = "ui/skin/enamel.ktx2"
+uv = [695, 275, 708, 288]
+
+[[root.children]]
+kind = "window"
+id = "base_head"
+rect = [0, 0, 427, 94]
+
+[[root.children.children]]
+kind = "image"
+id = "img_head_strip"
+rect = [8, 8, 419, 35]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [859, 292, 1019, 340]
+
+[[root.children.children]]
+kind = "text"
+id = ""
+rect = [21, 7, 266, 36]
+font = { role = "title", size = 13 }
+text = { literal = "Travel desk" }
+colour = 4292920466
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "button"
+id = "btn_atlas"
+rect = [9, 46, 105, 80]
+mode = "push"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 96, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 96, 34]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 96, 34]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 96, 34]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 95, 34]
+font = { role = "ui", size = 14 }
+text = { literal = "Weir atlas" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "button"
+id = "btn_pack"
+rect = [111, 46, 216, 80]
+mode = "push"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 105, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 105, 34]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 105, 34]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 105, 34]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 104, 34]
+font = { role = "ui", size = 14 }
+text = { literal = "Travel pack" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "button"
+id = "btn_character"
+rect = [222, 46, 328, 80]
+mode = "push"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 106, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 106, 34]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 106, 34]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 106, 34]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 105, 34]
+font = { role = "ui", size = 14 }
+text = { literal = "Character" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "button"
+id = "btn_leave"
+rect = [334, 46, 416, 80]
+mode = "push"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 82, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 82, 34]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 82, 34]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 82, 34]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 81, 34]
+font = { role = "ui", size = 14 }
+text = "guide.exit.open"
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true

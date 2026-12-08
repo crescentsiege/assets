@@ -1,0 +1,51 @@
+life = 0.64
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/electives/priest/bell.ktx2"]
+frame_rate = 0
+life = 0.64
+fade_in = 0.035
+fade_out = 0.14
+offset = [0, 0.06, 0]
+velocity = [0.0, 0.65625, 0.265625]
+[part.billboard]
+board_count = 1
+width = 0.83
+height = 0.97
+grow = [1.03125, 1.03125]
+turn_axis = [0, 0, 1]
+turn_rate = 0.71875
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/electives/priest/bell.ktx2"]
+frame_rate = 0
+life = 0.32
+fade_in = 0.009
+fade_out = 0.1
+offset = [0, 0.06, 0]
+velocity = [0.0, 0.65625, 0.265625]
+[part.particle]
+max_particles = 30
+no_thinning = true
+emit = "spread"
+burst = 9
+emit_interval = 0.068
+size_min = 0.13
+size_max = 0.32
+life_min = 0.14
+life_max = 0.29
+box_min = [-0.16, -0.05, -0.12]
+box_max = [0.16, 0.15, 0.12]
+emit_direction = [0, 1, 0]
+spread = 134
+speed = 2.5
+gravity = 1.6
+grow = [-0.18, -0.18]
+keys = ["#e1bd7eff", "#aa783ef0", "#aa783e82", "#aa783e00"]

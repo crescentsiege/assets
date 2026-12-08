@@ -1,0 +1,49 @@
+format=1
+
+[[event]]
+id = 8100
+when = [{ op = "quest", quest = 53, status = ["active"], step_min = 1, step_max = 1 }, { op = "item", item = 1130, not = true }]
+do = [{ op = "give_item", item = 1130, count = 1 }]
+else = 8101
+
+[[event]]
+id = 8101
+when = [{ op = "quest", quest = 56, status = ["active"], step_min = 1, step_max = 1 }, { op = "item", item = 1130, not = true }]
+do = [{ op = "give_item", item = 1130, count = 1 }]
+else = 8102
+
+[[event]]
+id = 8102
+when = [{ op = "quest", quest = 58, status = ["active"], step_min = 1, step_max = 1 }, { op = "item", item = 1130, not = true }]
+do = [{ op = "give_item", item = 1130, count = 1 }]
+
+[[event]]
+id = 8110
+when = [{ op = "quest", quest = 54, status = ["active"], step_min = 1, step_max = 1 }, { op = "item", item = 1131, not = true }]
+do = [{ op = "give_item", item = 1131, count = 1 }]
+else = 8111
+
+[[event]]
+id = 8111
+when = [{ op = "quest", quest = 60, status = ["active"], step_min = 1, step_max = 1 }, { op = "item", item = 1131, not = true }]
+do = [{ op = "give_item", item = 1131, count = 1 }]
+
+[[event]]
+id = 8120
+when = [{ op = "quest", quest = 55, status = ["active"], step_min = 1, step_max = 1 }, { op = "item", item = 1130, not = true }]
+do = [{ op = "give_item", item = 1130, count = 1 }]
+
+[[event]]
+id = 8130
+when = [{ op = "quest", quest = 57, status = ["active"], step_min = 1, step_max = 1 }, { op = "item", item = 1130, not = true }]
+do = [{ op = "give_item", item = 1130, count = 1 }]
+else = 8131
+
+[[event]]
+id = 8131
+when = [{ op = "quest", quest = 62, status = ["active"], step_min = 1, step_max = 1 }, { op = "item", item = 1130, not = true }]
+do = [{ op = "give_item", item = 1130, count = 1 }]
+
+[[event]]
+id = 8257
+do = [{ op = "story_scene", scene = 23, to = "self" }]

@@ -1,0 +1,88 @@
+life = 0.82
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/rogue/slack-line-bloom.ktx2"]
+life = 0.38539999999999996
+fade_in = 0.0533
+fade_out = 0.29519999999999996
+offset = [0, 0.07, 0]
+velocity = [0, 2.0121951219512195, 0]
+acceleration = [0, -2.9000594883997626, 0]
+frame_rate = 0
+[part.billboard]
+board_count = 1
+width = 0.8917499999999999
+height = 0.8917499999999999
+grow = [1.1670731707317072, 1.1670731707317072]
+grow_acceleration = [-2.063726948245092, -2.063726948245092]
+turn_rate = 1.7682926829268293
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+depth_test = false
+frames = ["fx/toll/rogue/slack-line-target-0.ktx2", "fx/toll/rogue/slack-line-target-1.ktx2", "fx/toll/rogue/slack-line-target-2.ktx2", "fx/toll/rogue/slack-line-target-3.ktx2", "fx/toll/rogue/slack-line-target-4.ktx2", "fx/toll/rogue/slack-line-target-5.ktx2", "fx/toll/rogue/slack-line-target-6.ktx2", "fx/toll/rogue/slack-line-target-7.ktx2", "fx/toll/rogue/slack-line-target-8.ktx2", "fx/toll/rogue/slack-line-target-9.ktx2"]
+life = 0.82
+fade_in = 0.026
+fade_out = 0.075
+offset = [0, 1.25, -0.43]
+velocity = [0, 0.21951, 0]
+frame_rate = 10.97561
+[part.billboard]
+board_count = 1
+width = 1.75
+height = 1.94
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/rogue/slack-line-mote-0.ktx2"]
+life = 0.5247999999999999
+fade_in = 0.001
+fade_out = 0.23779999999999996
+offset = [0, 0.07, 0]
+velocity = [0, 2.0121951219512195, 0]
+acceleration = [0, -2.9000594883997626, 0]
+[part.particle]
+max_particles = 28
+no_thinning = true
+emit = "spread"
+burst = 7
+emit_interval = 0.06149999999999999
+size_min = 0.105
+size_max = 0.19
+life_min = 0.17219999999999996
+life_max = 0.24599999999999997
+box_min = [-0.231, -0.07, -0.231]
+box_max = [0.231, 0.1, 0.231]
+emit_direction = [0, 1, 0]
+spread = 82
+speed = 1.9
+gravity = 0.65
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#caffd7ff", "#fffff2ff", "#25c79de8", "#25c79d75", "#25c79d00"]
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/road/rogue/slack-line.ktx2"]
+life = 0.82
+fade_in = 0.06
+fade_out = 0.18
+offset = [0, 0.16, 0]
+velocity = [0, -0.21951219512195122, 0]
+[part.billboard]
+board_count = 1
+width = 1.88
+height = 0.86
+grow = [0.32097560975609757, 0.14682926829268295]
+turn_axis = [0, 0, 1]
+turn_rate = 0.41463414634146345

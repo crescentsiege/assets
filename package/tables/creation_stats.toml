@@ -1,0 +1,23 @@
+[[row]]
+id = 1
+order = 1
+ui_key = "strength"
+name = "stat.strength"
+
+[[row]]
+id = 2
+order = 2
+ui_key = "agility"
+name = "stat.agility"
+
+[[row]]
+id = 3
+order = 3
+ui_key = "intellect"
+name = "stat.intellect"
+
+[[row]]
+id = 4
+order = 4
+ui_key = "spirit"
+name = "stat.spirit"

@@ -1,0 +1,200 @@
+"""Verify painted terrain joins using the release inputs and TER-020 UVs."""
+
+from functools import lru_cache
+from itertools import combinations
+from pathlib import Path
+import struct
+import sys
+import tomllib
+import zlib
+
+import numpy as np
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src/reach"))
+from groundcover import KINDS, fields
+
+# Source corners sampled at NW, NE, SW and SE respectively, from TER-020.
+UV = ("0123", "1302", "3210", "2031", "1032", "0213", "2301", "3120")
+SIDES = ((0, 2), (1, 3), (0, 1), (2, 3))
+CORNERS = np.array(((0, 0), (255, 0), (0, 255), (255, 255)))
+
+
+def cell_image(path):
+    raw = path.read_bytes()
+    width, height, depth, kind, *_ = struct.unpack_from(">IIBBBBB", raw, 16)
+    assert (depth, kind) == (16, 6)
+    offset = 8
+    compressed = bytearray()
+    while offset < len(raw):
+        size, chunk = struct.unpack_from(">I4s", raw, offset)
+        if chunk == b"IDAT":
+            compressed.extend(raw[offset + 8 : offset + 8 + size])
+        offset += 12 + size
+    rows = np.frombuffer(zlib.decompress(compressed), dtype=np.uint8).reshape(
+        height, width * 8 + 1
+    )
+    assert not rows[:, 0].any(), "unexpected row filter in the generated index image"
+    return rows[:, 1:].copy().view(">u2").reshape(height, width, 4)
+
+
+def main(zone="reach"):
+    names = KINDS
+    sample = lambda x, z: fields(x, z)[0]
+    if zone == "sedge":
+        sys.path.insert(0, str(ROOT / "src/sedge"))
+        from land import weights as sample
+        from terrain import KINDS as names
+
+    if zone == "chalkbank":
+        sys.path.insert(0, str(ROOT / "src/chalkbank"))
+        from basin import cover as sample, KINDS as names
+
+    if zone == "fen":
+        sys.path.insert(0, str(ROOT / "src/fen"))
+        from mire import weights as sample, KINDS as names
+
+    if zone == "copper":
+        sys.path.insert(0,str(ROOT/"src/copper"))
+        from sluices import weights as sample, KINDS as names
+
+    if zone == "terrace":
+        sys.path.insert(0,str(ROOT/"src/terrace"))
+        from banks import weights as sample, KINDS as names
+
+    if zone == "weir":
+        sys.path.insert(0,str(ROOT/"src/front"))
+        from front_basin import weights as sample, KINDS as names
+
+    package = ROOT / "package"
+    recipe = tomllib.loads((package / f"terrain/{zone}.terrain.toml").read_text())
+    cells = cell_image(package / recipe["tile_image"])
+    tiles = [(package / name).with_suffix(".png") for name in recipe["tile_textures"]]
+    assert recipe["layer_blend"] == "over"
+    assert np.max(cells[..., 2:]) < 8
+
+    @lru_cache(None)
+    def pixels(tile):
+        with Image.open(tiles[tile]) as image:
+            assert image.size == (256, 256)
+            return np.array(image.convert("RGBA"))
+
+    @lru_cache(None)
+    def strip(tile, orientation, side):
+        start, stop = (CORNERS[int(UV[orientation][i])] for i in SIDES[side])
+        x, z = np.linspace(start, stop, 256).round().astype(int).T
+        return pixels(tile)[z, x]
+
+    @lru_cache(None)
+    def border(first, second, turn1, turn2, side):
+        ground = strip(first, turn1, side)[:, :3]
+        if second == 65535:
+            return ground
+        layer = strip(second, turn2, side)
+        alpha = layer[:, 3:4] / 255.0
+        return np.rint(
+            encode_srgb(curve[ground] * (1 - alpha) + curve[layer[:, :3]] * alpha)
+        ).astype(np.uint8)
+
+    # Apply the same linear-light "over" to each side separately. The encoded
+    # composite is compared at display precision, including multi-material joins.
+    values = np.arange(256) / 255.0
+    curve = np.where(
+        values <= 0.04045, values / 12.92, ((values + 0.055) / 1.055) ** 2.4
+    )
+
+    def encode_srgb(values):
+        return 255 * np.where(
+            values <= 0.0031308, 12.92 * values, 1.055 * values ** (1 / 2.4) - 0.055
+        )
+
+    n = recipe["samples_per_side"]
+    axis = np.arange(n) * recipe["cell_size"]
+    x, z = np.meshgrid(axis, axis)
+    material_weights = sample(x, z)
+    kinds = material_weights.argmax(axis=2)
+    patterns = np.stack(
+        (kinds[:-1, :-1], kinds[:-1, 1:], kinds[1:, :-1], kinds[1:, 1:]), axis=2
+    )
+    if zone == "reach":
+        # Both dirt shoulders follow the toll road east of the village green.
+        cx, cz = x[:-1, :-1], z[:-1, :-1]
+        east_road = (cx >= 42) & (cx < 69) & (cz >= 38) & (cz < 54)
+        grass = np.isin(
+            patterns, [i for i, kind in enumerate(names) if kind.endswith("-grass")]
+        ).any(axis=2)
+        paving = (patterns == names.index("pale-road")).any(axis=2)
+        dirt = (patterns == names.index("packed-dirt")).any(axis=2)
+        assert np.any(east_road & paving & dirt) and np.any(east_road & grass & dirt)
+        assert not np.any(east_road & grass & paving & ~dirt), "gap in a toll-road shoulder"
+    mixed = np.ptp(patterns, axis=2) != 0
+    assert np.array_equal(mixed, cells[..., 1] != 65535)
+    assert set(np.unique(cells[..., 3][mixed])) == set(range(8))
+    assert set(np.unique(kinds)) == set(range(len(names)))
+    pairs = set()
+    worst = edges = 0
+    for (j, i), pattern in zip(np.ndindex(cells.shape[:2]), patterns.reshape(-1, 4)):
+        local = tuple(map(int, cells[j, i]))
+        pairs.update(combinations(sorted(set(pattern)), 2))
+        ground_name=tiles[local[0]].stem
+        if "--clover-" in ground_name:
+            assert len(set(pattern)) == 1 and local[1] == 65535
+        assert ground_name.split("--clover-")[0] == names[min(pattern)]
+        for side in (0, 1):
+            ends = border(*local, side)[[0, -1]]
+            expected = np.stack(
+                [pixels(int(pattern[k]))[0, 0, :3] for k in SIDES[side]]
+            )
+            assert np.max(np.abs(ends.astype(int) - expected)) <= 1, (
+                i,
+                j,
+                "corner coverage",
+            )
+        for side, dz, dx, opposite in ((1, 0, 1, 0), (3, 1, 0, 2)):
+            if i + dx >= n - 1 or j + dz >= n - 1:
+                continue
+            a = border(*local, side).astype(np.int16)
+            b = border(*map(int, cells[j + dz, i + dx]), opposite)
+            delta = int(np.abs(a - b).max())
+            assert delta <= 2, (i, j, side, "visible cell seam", delta)
+            worst = max(worst, delta)
+            edges += 1
+    with Image.open(package / recipe["colour_map"]["image"]) as image:
+        distant = np.asarray(image)
+    side = 1024 if zone == "weir" else 512
+    assert distant.shape == (side, side, 3)
+    for axis in (distant, distant.swapaxes(0, 1)):
+        for seam in range(128,side,128):
+            assert np.array_equal(axis[seam - 2 : seam], axis[seam : seam + 2]), (
+                "far-colour record seam"
+            )
+    for a, b in sorted(pairs):
+        for motif in ("edge", "outer", "inner"):
+            prefix = f"{names[a]}--{names[b]}-{motif}"
+            masks = []
+            for variant in (1, 2):
+                with Image.open(
+                    next(p for p in tiles if p.stem == f"{prefix}-{variant}")
+                ) as image:
+                    mask = np.array(image.getchannel("A"))
+                assert (
+                    mask.shape == (256, 256) and mask.min() == 0 and mask.max() == 255
+                )
+                assert np.count_nonzero((mask > 10) & (mask < 245)) > 1000
+                masks.append(mask)
+            assert np.count_nonzero(masks[0] != masks[1]) > 1000, prefix
+    print(
+        f"ART-005 {zone}: {len(names)} kinds, {len(pairs)} touching pairs, {mixed.sum()} mixed cells, "
+        f"eight overlay orientations, {edges} shared edges, worst RGB difference {worst}/255."
+    )
+
+
+if __name__ == "__main__":
+    main()
+    main("sedge")
+    main("chalkbank")
+    main("fen")
+    main("copper")
+    main("terrace")
+    main("weir")

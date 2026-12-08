@@ -1,0 +1,60 @@
+zone = "zones/stillmere.cszone"
+time_of_day = 14.0
+camera = { fov = 0.88, near = 0.1, far = 250.0 }
+opening = "profile/front/camera/stillmere-0.toml"
+clips = { waiting = "idle", in_view = "idle", chosen = "idle" }
+plug_joints = { right = 17, left = 14, shield = 14 }
+slot_order = [0, 1, 2]
+create_order = [0, 1, 2]
+first_slot = 0
+
+[[slots]]
+index = 0
+position = [89, 6.08457, 92]
+heading = 0.0
+create_heading = 0.0
+spot_from = [0, 2, 2]
+
+[[slots]]
+index = 1
+position = [94, 7.14318, 92]
+heading = 0.0
+create_heading = 0.0
+spot_from = [0, 2, 2]
+
+[[slots]]
+index = 2
+position = [99, 7.90222, 92]
+heading = 0.0
+create_heading = 0.0
+spot_from = [0, 2, 2]
+
+[[moves]]
+from = 0
+to = 1
+path = "profile/front/camera/stillmere-1.toml"
+
+[[moves]]
+from = 0
+to = 2
+path = "profile/front/camera/stillmere-2.toml"
+
+[[moves]]
+from = 1
+to = 0
+path = "profile/front/camera/stillmere-0.toml"
+
+[[moves]]
+from = 1
+to = 2
+path = "profile/front/camera/stillmere-2.toml"
+
+[[moves]]
+from = 2
+to = 0
+path = "profile/front/camera/stillmere-0.toml"
+
+[[moves]]
+from = 2
+to = 1
+path = "profile/front/camera/stillmere-1.toml"

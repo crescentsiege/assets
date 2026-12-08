@@ -1,0 +1,38 @@
+[[row]]
+section = 0
+group = "candidates"
+numbered = true
+rows = 8
+value_text = "weir.board_points"
+
+[[row]]
+section = 1
+group = "rulers"
+numbered = true
+rows = 1
+
+[[row]]
+section = 2
+group = "current"
+numbered = true
+rows = 8
+value_text = "weir.board_points"
+
+[[row]]
+section = 3
+group = "monthly"
+numbered = true
+rows = 8
+value_text = "weir.board_points"
+
+[[row]]
+section = 4
+group = "heroes"
+numbered = true
+rows = 2
+
+[[row]]
+section = 5
+group = "kills"
+numbered = true
+rows = 3

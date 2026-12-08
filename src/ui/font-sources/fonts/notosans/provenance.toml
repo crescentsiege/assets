@@ -1,0 +1,21 @@
+[[file]]
+path = "regular.ttf"
+made_by = "third-party"
+sha256 = "bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d"
+tools = []
+seed = 0
+prompt = ""
+author = "Noto Project"
+licence = "OFL-1.1"
+sources = [{ url = "https://raw.githubusercontent.com/google/fonts/3be84ecb1cb6f259e6766badc72d86fcb28f5232/ofl/notosans/NotoSans%5Bwdth%2Cwght%5D.ttf", version = "3be84ecb1cb6f259e6766badc72d86fcb28f5232", copyright = "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)", attribution = "Noto Project", licence = "OFL-1.1" }]
+
+[[file]]
+path = "ofl.txt"
+made_by = "third-party"
+sha256 = "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a"
+tools = []
+seed = 0
+prompt = ""
+author = "Noto Project"
+licence = "OFL-1.1"
+sources = [{ url = "https://raw.githubusercontent.com/google/fonts/3be84ecb1cb6f259e6766badc72d86fcb28f5232/ofl/notosans/OFL.txt", version = "3be84ecb1cb6f259e6766badc72d86fcb28f5232", copyright = "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)", attribution = "Noto Project", licence = "OFL-1.1" }]

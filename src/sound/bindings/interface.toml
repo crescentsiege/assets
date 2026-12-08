@@ -1,0 +1,95 @@
+[[cue]]
+id = 551
+event = "ui.pickup"
+kind = "ui"
+asset = "sound/starter/interface/pickup.opus"
+
+[[cue]]
+id = 552
+event = "ui.drop"
+kind = "ui"
+asset = "sound/starter/interface/drop.opus"
+
+[[cue]]
+id = 553
+event = "ui.equip"
+kind = "ui"
+asset = "sound/starter/interface/equip.opus"
+
+[[cue]]
+id = 554
+event = "ui.coin"
+kind = "ui"
+asset = "sound/starter/interface/coin.opus"
+
+[[cue]]
+id = 555
+event = "ui.quest-accepted"
+kind = "ui"
+asset = "sound/starter/interface/quest-accepted.opus"
+
+[[cue]]
+id = 556
+event = "ui.quest-completed"
+kind = "ui"
+asset = "sound/starter/interface/quest-completed.opus"
+
+[[cue]]
+id = 557
+event = "ui.level-up"
+kind = "ui"
+asset = "sound/starter/interface/level-up.opus"
+
+[[cue]]
+id = 558
+event = "world.door"
+kind = "positional"
+asset = "sound/starter/interface/door.opus"
+
+[[cue]]
+id = 559
+event = "ui.hover"
+kind = "ui"
+asset = "sound/starter/interface/hover.opus"
+
+[[cue]]
+id = 560
+event = "ui.click"
+kind = "ui"
+asset = "sound/starter/interface/click.opus"
+
+[[cue]]
+id = 561
+event = "ui.error"
+kind = "ui"
+asset = "sound/starter/interface/error.opus"
+
+[[cue]]
+id = 562
+event = "ui.inventory-drag"
+kind = "ui"
+asset = "sound/starter/interface/inventory-drag.opus"
+
+[[cue]]
+id = 563
+event = "ui.chat-notification"
+kind = "ui"
+asset = "sound/starter/interface/chat-notification.opus"
+
+[[cue]]
+id = 564
+event = "world.repair"
+kind = "positional"
+asset = "sound/starter/interface/repair.opus"
+
+[[cue]]
+id = 565
+event = "ui.logo"
+kind = "ui"
+asset = "sound/starter/interface/logo.opus"
+
+[[cue]]
+id = 566
+event = "world.bird-call"
+kind = "positional"
+asset = "sound/starter/interface/bird-call.opus"

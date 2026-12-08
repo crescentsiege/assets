@@ -1,0 +1,18 @@
+# UIS-023, for the ui values part (profile/ui.toml) when registered.
+[hide_all]
+restore = [
+    { window = "hp_bar" },
+    { window = "minimap" },
+    { window = "chat" },
+    { window = "info_box" },
+    { window = "hotkeys" },
+    { window = "buff_bar" },
+    { window = "task_bar" },
+    { window = "target_bar", when = ["target"] },
+    { window = "party", when = ["party_min:2"] },
+    { window = "quest_tracker" },
+    { window = "familiar_bar", when = ["familiar"] },
+    { window = "familiar_vitals", when = ["familiar"] },
+    { window = "top_notice" },
+    { window = "war_timer" },
+]

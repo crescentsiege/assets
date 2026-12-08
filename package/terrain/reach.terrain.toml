@@ -1,0 +1,146 @@
+samples_per_side = 129
+cell_size = 1.0
+origin = [0.0, 0.0]
+layer_blend = "over"
+tile_image = "terrain/data/reach/cells.png"
+tile_textures = ["terrain/reach-ground/meadow-grass.ktx2", "terrain/reach-ground/lake-grass.ktx2", "terrain/reach-ground/upland-grass.ktx2", "terrain/reach-ground/packed-dirt.ktx2", "terrain/reach-ground/root-dirt.ktx2", "terrain/reach-ground/pale-road.ktx2", "terrain/reach-ground/moss-road.ktx2", "terrain/reach-ground/slate-rock.ktx2", "terrain/reach-ground/scree-rock.ktx2", "terrain/reach-ground/forest-floor.ktx2", "terrain/reach-ground/lake-sand.ktx2", "terrain/reach-ground/wet-mud.ktx2", "terrain/reach-ground/snow-edge.ktx2", "terrain/reach-transitions/meadow-grass--lake-grass-edge-1.ktx2", "terrain/reach-transitions/meadow-grass--lake-grass-edge-2.ktx2", "terrain/reach-transitions/meadow-grass--lake-grass-outer-1.ktx2", "terrain/reach-transitions/meadow-grass--lake-grass-outer-2.ktx2", "terrain/reach-transitions/meadow-grass--lake-grass-inner-1.ktx2", "terrain/reach-transitions/meadow-grass--lake-grass-inner-2.ktx2", "terrain/reach-transitions/meadow-grass--upland-grass-edge-1.ktx2", "terrain/reach-transitions/meadow-grass--upland-grass-edge-2.ktx2", "terrain/reach-transitions/meadow-grass--upland-grass-outer-1.ktx2", "terrain/reach-transitions/meadow-grass--upland-grass-outer-2.ktx2", "terrain/reach-transitions/meadow-grass--upland-grass-inner-1.ktx2", "terrain/reach-transitions/meadow-grass--upland-grass-inner-2.ktx2", "terrain/reach-transitions/meadow-grass--packed-dirt-edge-1.ktx2", "terrain/reach-transitions/meadow-grass--packed-dirt-edge-2.ktx2", "terrain/reach-transitions/meadow-grass--packed-dirt-outer-1.ktx2", "terrain/reach-transitions/meadow-grass--packed-dirt-outer-2.ktx2", "terrain/reach-transitions/meadow-grass--packed-dirt-inner-1.ktx2", "terrain/reach-transitions/meadow-grass--packed-dirt-inner-2.ktx2", "terrain/reach-transitions/meadow-grass--root-dirt-edge-1.ktx2", "terrain/reach-transitions/meadow-grass--root-dirt-edge-2.ktx2", "terrain/reach-transitions/meadow-grass--root-dirt-outer-1.ktx2", "terrain/reach-transitions/meadow-grass--root-dirt-outer-2.ktx2", "terrain/reach-transitions/meadow-grass--root-dirt-inner-1.ktx2", "terrain/reach-transitions/meadow-grass--root-dirt-inner-2.ktx2", "terrain/reach-transitions/meadow-grass--pale-road-edge-1.ktx2", "terrain/reach-transitions/meadow-grass--pale-road-edge-2.ktx2", "terrain/reach-transitions/meadow-grass--pale-road-outer-1.ktx2", "terrain/reach-transitions/meadow-grass--pale-road-outer-2.ktx2", "terrain/reach-transitions/meadow-grass--pale-road-inner-1.ktx2", "terrain/reach-transitions/meadow-grass--pale-road-inner-2.ktx2", "terrain/reach-transitions/meadow-grass--moss-road-edge-1.ktx2", "terrain/reach-transitions/meadow-grass--moss-road-edge-2.ktx2", "terrain/reach-transitions/meadow-grass--moss-road-outer-1.ktx2", "terrain/reach-transitions/meadow-grass--moss-road-outer-2.ktx2", "terrain/reach-transitions/meadow-grass--moss-road-inner-1.ktx2", "terrain/reach-transitions/meadow-grass--moss-road-inner-2.ktx2", "terrain/reach-transitions/meadow-grass--slate-rock-edge-1.ktx2", "terrain/reach-transitions/meadow-grass--slate-rock-edge-2.ktx2", "terrain/reach-transitions/meadow-grass--slate-rock-outer-1.ktx2", "terrain/reach-transitions/meadow-grass--slate-rock-outer-2.ktx2", "terrain/reach-transitions/meadow-grass--slate-rock-inner-1.ktx2", "terrain/reach-transitions/meadow-grass--slate-rock-inner-2.ktx2", "terrain/reach-transitions/meadow-grass--scree-rock-edge-1.ktx2", "terrain/reach-transitions/meadow-grass--scree-rock-edge-2.ktx2", "terrain/reach-transitions/meadow-grass--scree-rock-outer-1.ktx2", "terrain/reach-transitions/meadow-grass--scree-rock-outer-2.ktx2", "terrain/reach-transitions/meadow-grass--scree-rock-inner-1.ktx2", "terrain/reach-transitions/meadow-grass--scree-rock-inner-2.ktx2", "terrain/reach-transitions/meadow-grass--forest-floor-edge-1.ktx2", "terrain/reach-transitions/meadow-grass--forest-floor-edge-2.ktx2", "terrain/reach-transitions/meadow-grass--forest-floor-outer-1.ktx2", "terrain/reach-transitions/meadow-grass--forest-floor-outer-2.ktx2", "terrain/reach-transitions/meadow-grass--forest-floor-inner-1.ktx2", "terrain/reach-transitions/meadow-grass--forest-floor-inner-2.ktx2", "terrain/reach-transitions/lake-grass--upland-grass-edge-1.ktx2", "terrain/reach-transitions/lake-grass--upland-grass-edge-2.ktx2", "terrain/reach-transitions/lake-grass--upland-grass-outer-1.ktx2", "terrain/reach-transitions/lake-grass--upland-grass-outer-2.ktx2", "terrain/reach-transitions/lake-grass--upland-grass-inner-1.ktx2", "terrain/reach-transitions/lake-grass--upland-grass-inner-2.ktx2", "terrain/reach-transitions/lake-grass--lake-sand-edge-1.ktx2", "terrain/reach-transitions/lake-grass--lake-sand-edge-2.ktx2", "terrain/reach-transitions/lake-grass--lake-sand-outer-1.ktx2", "terrain/reach-transitions/lake-grass--lake-sand-outer-2.ktx2", "terrain/reach-transitions/lake-grass--lake-sand-inner-1.ktx2", "terrain/reach-transitions/lake-grass--lake-sand-inner-2.ktx2", "terrain/reach-transitions/upland-grass--packed-dirt-edge-1.ktx2", "terrain/reach-transitions/upland-grass--packed-dirt-edge-2.ktx2", "terrain/reach-transitions/upland-grass--packed-dirt-outer-1.ktx2", "terrain/reach-transitions/upland-grass--packed-dirt-outer-2.ktx2", "terrain/reach-transitions/upland-grass--packed-dirt-inner-1.ktx2", "terrain/reach-transitions/upland-grass--packed-dirt-inner-2.ktx2", "terrain/reach-transitions/upland-grass--pale-road-edge-1.ktx2", "terrain/reach-transitions/upland-grass--pale-road-edge-2.ktx2", "terrain/reach-transitions/upland-grass--pale-road-outer-1.ktx2", "terrain/reach-transitions/upland-grass--pale-road-outer-2.ktx2", "terrain/reach-transitions/upland-grass--pale-road-inner-1.ktx2", "terrain/reach-transitions/upland-grass--pale-road-inner-2.ktx2", "terrain/reach-transitions/upland-grass--moss-road-edge-1.ktx2", "terrain/reach-transitions/upland-grass--moss-road-edge-2.ktx2", "terrain/reach-transitions/upland-grass--moss-road-outer-1.ktx2", "terrain/reach-transitions/upland-grass--moss-road-outer-2.ktx2", "terrain/reach-transitions/upland-grass--moss-road-inner-1.ktx2", "terrain/reach-transitions/upland-grass--moss-road-inner-2.ktx2", "terrain/reach-transitions/upland-grass--slate-rock-edge-1.ktx2", "terrain/reach-transitions/upland-grass--slate-rock-edge-2.ktx2", "terrain/reach-transitions/upland-grass--slate-rock-outer-1.ktx2", "terrain/reach-transitions/upland-grass--slate-rock-outer-2.ktx2", "terrain/reach-transitions/upland-grass--slate-rock-inner-1.ktx2", "terrain/reach-transitions/upland-grass--slate-rock-inner-2.ktx2", "terrain/reach-transitions/upland-grass--scree-rock-edge-1.ktx2", "terrain/reach-transitions/upland-grass--scree-rock-edge-2.ktx2", "terrain/reach-transitions/upland-grass--scree-rock-outer-1.ktx2", "terrain/reach-transitions/upland-grass--scree-rock-outer-2.ktx2", "terrain/reach-transitions/upland-grass--scree-rock-inner-1.ktx2", "terrain/reach-transitions/upland-grass--scree-rock-inner-2.ktx2", "terrain/reach-transitions/upland-grass--forest-floor-edge-1.ktx2", "terrain/reach-transitions/upland-grass--forest-floor-edge-2.ktx2", "terrain/reach-transitions/upland-grass--forest-floor-outer-1.ktx2", "terrain/reach-transitions/upland-grass--forest-floor-outer-2.ktx2", "terrain/reach-transitions/upland-grass--forest-floor-inner-1.ktx2", "terrain/reach-transitions/upland-grass--forest-floor-inner-2.ktx2", "terrain/reach-transitions/packed-dirt--root-dirt-edge-1.ktx2", "terrain/reach-transitions/packed-dirt--root-dirt-edge-2.ktx2", "terrain/reach-transitions/packed-dirt--root-dirt-outer-1.ktx2", "terrain/reach-transitions/packed-dirt--root-dirt-outer-2.ktx2", "terrain/reach-transitions/packed-dirt--root-dirt-inner-1.ktx2", "terrain/reach-transitions/packed-dirt--root-dirt-inner-2.ktx2", "terrain/reach-transitions/packed-dirt--pale-road-edge-1.ktx2", "terrain/reach-transitions/packed-dirt--pale-road-edge-2.ktx2", "terrain/reach-transitions/packed-dirt--pale-road-outer-1.ktx2", "terrain/reach-transitions/packed-dirt--pale-road-outer-2.ktx2", "terrain/reach-transitions/packed-dirt--pale-road-inner-1.ktx2", "terrain/reach-transitions/packed-dirt--pale-road-inner-2.ktx2", "terrain/reach-transitions/packed-dirt--moss-road-edge-1.ktx2", "terrain/reach-transitions/packed-dirt--moss-road-edge-2.ktx2", "terrain/reach-transitions/packed-dirt--moss-road-outer-1.ktx2", "terrain/reach-transitions/packed-dirt--moss-road-outer-2.ktx2", "terrain/reach-transitions/packed-dirt--moss-road-inner-1.ktx2", "terrain/reach-transitions/packed-dirt--moss-road-inner-2.ktx2", "terrain/reach-transitions/packed-dirt--slate-rock-edge-1.ktx2", "terrain/reach-transitions/packed-dirt--slate-rock-edge-2.ktx2", "terrain/reach-transitions/packed-dirt--slate-rock-outer-1.ktx2", "terrain/reach-transitions/packed-dirt--slate-rock-outer-2.ktx2", "terrain/reach-transitions/packed-dirt--slate-rock-inner-1.ktx2", "terrain/reach-transitions/packed-dirt--slate-rock-inner-2.ktx2", "terrain/reach-transitions/packed-dirt--scree-rock-edge-1.ktx2", "terrain/reach-transitions/packed-dirt--scree-rock-edge-2.ktx2", "terrain/reach-transitions/packed-dirt--scree-rock-outer-1.ktx2", "terrain/reach-transitions/packed-dirt--scree-rock-outer-2.ktx2", "terrain/reach-transitions/packed-dirt--scree-rock-inner-1.ktx2", "terrain/reach-transitions/packed-dirt--scree-rock-inner-2.ktx2", "terrain/reach-transitions/packed-dirt--forest-floor-edge-1.ktx2", "terrain/reach-transitions/packed-dirt--forest-floor-edge-2.ktx2", "terrain/reach-transitions/packed-dirt--forest-floor-outer-1.ktx2", "terrain/reach-transitions/packed-dirt--forest-floor-outer-2.ktx2", "terrain/reach-transitions/packed-dirt--forest-floor-inner-1.ktx2", "terrain/reach-transitions/packed-dirt--forest-floor-inner-2.ktx2", "terrain/reach-transitions/root-dirt--forest-floor-edge-1.ktx2", "terrain/reach-transitions/root-dirt--forest-floor-edge-2.ktx2", "terrain/reach-transitions/root-dirt--forest-floor-outer-1.ktx2", "terrain/reach-transitions/root-dirt--forest-floor-outer-2.ktx2", "terrain/reach-transitions/root-dirt--forest-floor-inner-1.ktx2", "terrain/reach-transitions/root-dirt--forest-floor-inner-2.ktx2", "terrain/reach-transitions/pale-road--moss-road-edge-1.ktx2", "terrain/reach-transitions/pale-road--moss-road-edge-2.ktx2", "terrain/reach-transitions/pale-road--moss-road-outer-1.ktx2", "terrain/reach-transitions/pale-road--moss-road-outer-2.ktx2", "terrain/reach-transitions/pale-road--moss-road-inner-1.ktx2", "terrain/reach-transitions/pale-road--moss-road-inner-2.ktx2", "terrain/reach-transitions/moss-road--slate-rock-edge-1.ktx2", "terrain/reach-transitions/moss-road--slate-rock-edge-2.ktx2", "terrain/reach-transitions/moss-road--slate-rock-outer-1.ktx2", "terrain/reach-transitions/moss-road--slate-rock-outer-2.ktx2", "terrain/reach-transitions/moss-road--slate-rock-inner-1.ktx2", "terrain/reach-transitions/moss-road--slate-rock-inner-2.ktx2", "terrain/reach-transitions/moss-road--scree-rock-edge-1.ktx2", "terrain/reach-transitions/moss-road--scree-rock-edge-2.ktx2", "terrain/reach-transitions/moss-road--scree-rock-outer-1.ktx2", "terrain/reach-transitions/moss-road--scree-rock-outer-2.ktx2", "terrain/reach-transitions/moss-road--scree-rock-inner-1.ktx2", "terrain/reach-transitions/moss-road--scree-rock-inner-2.ktx2", "terrain/reach-transitions/slate-rock--scree-rock-edge-1.ktx2", "terrain/reach-transitions/slate-rock--scree-rock-edge-2.ktx2", "terrain/reach-transitions/slate-rock--scree-rock-outer-1.ktx2", "terrain/reach-transitions/slate-rock--scree-rock-outer-2.ktx2", "terrain/reach-transitions/slate-rock--scree-rock-inner-1.ktx2", "terrain/reach-transitions/slate-rock--scree-rock-inner-2.ktx2", "terrain/reach-transitions/slate-rock--snow-edge-edge-1.ktx2", "terrain/reach-transitions/slate-rock--snow-edge-edge-2.ktx2", "terrain/reach-transitions/slate-rock--snow-edge-outer-1.ktx2", "terrain/reach-transitions/slate-rock--snow-edge-outer-2.ktx2", "terrain/reach-transitions/slate-rock--snow-edge-inner-1.ktx2", "terrain/reach-transitions/slate-rock--snow-edge-inner-2.ktx2", "terrain/reach-transitions/scree-rock--snow-edge-edge-1.ktx2", "terrain/reach-transitions/scree-rock--snow-edge-edge-2.ktx2", "terrain/reach-transitions/scree-rock--snow-edge-outer-1.ktx2", "terrain/reach-transitions/scree-rock--snow-edge-outer-2.ktx2", "terrain/reach-transitions/scree-rock--snow-edge-inner-1.ktx2", "terrain/reach-transitions/scree-rock--snow-edge-inner-2.ktx2", "terrain/reach-transitions/lake-sand--wet-mud-edge-1.ktx2", "terrain/reach-transitions/lake-sand--wet-mud-edge-2.ktx2", "terrain/reach-transitions/lake-sand--wet-mud-outer-1.ktx2", "terrain/reach-transitions/lake-sand--wet-mud-outer-2.ktx2", "terrain/reach-transitions/lake-sand--wet-mud-inner-1.ktx2", "terrain/reach-transitions/lake-sand--wet-mud-inner-2.ktx2", "terrain/reach-transitions/junction-00-00-02-03.ktx2", "terrain/reach-transitions/junction-00-00-02-08.ktx2", "terrain/reach-transitions/junction-00-00-02-09.ktx2", "terrain/reach-transitions/junction-00-00-03-09.ktx2", "terrain/reach-transitions/junction-00-00-04-09.ktx2", "terrain/reach-transitions/junction-00-00-07-08.ktx2", "terrain/reach-transitions/junction-00-01-02-01.ktx2", "terrain/reach-transitions/junction-00-02-02-03.ktx2", "terrain/reach-transitions/junction-00-02-03-03.ktx2", "terrain/reach-transitions/junction-00-02-09-09.ktx2", "terrain/reach-transitions/junction-00-03-03-05.ktx2", "terrain/reach-transitions/junction-00-03-03-06.ktx2", "terrain/reach-transitions/junction-00-03-09-03.ktx2", "terrain/reach-transitions/junction-00-03-09-09.ktx2", "terrain/reach-transitions/junction-00-04-09-04.ktx2", "terrain/reach-transitions/junction-00-04-09-09.ktx2", "terrain/reach-transitions/junction-00-07-08-08.ktx2", "terrain/reach-transitions/junction-02-02-03-08.ktx2", "terrain/reach-transitions/junction-02-03-03-05.ktx2", "terrain/reach-transitions/junction-02-03-03-06.ktx2", "terrain/reach-transitions/junction-02-03-07-03.ktx2", "terrain/reach-transitions/junction-02-03-07-07.ktx2", "terrain/reach-transitions/junction-02-03-08-03.ktx2", "terrain/reach-transitions/junction-02-07-08-07.ktx2", "terrain/reach-transitions/junction-02-07-08-08.ktx2", "terrain/reach-transitions/junction-03-03-04-09.ktx2", "terrain/reach-transitions/junction-03-03-05-06.ktx2", "terrain/reach-transitions/junction-03-04-09-09.ktx2", "terrain/reach-transitions/junction-03-05-06-06.ktx2", "terrain/reach-transitions/junction-03-06-07-03.ktx2", "terrain/reach-transitions/junction-03-06-07-06.ktx2", "terrain/reach-transitions/junction-03-06-07-07.ktx2", "terrain/reach-transitions/junction-03-06-08-03.ktx2", "terrain/reach-transitions/junction-03-07-08-07.ktx2", "terrain/reach-transitions/junction-07-07-08-12.ktx2", "terrain/reach-transitions/junction-07-08-12-08.ktx2", "terrain/reach-transitions/junction-07-08-12-12.ktx2", "terrain/reach-ground/meadow-grass--clover-1.ktx2", "terrain/reach-ground/meadow-grass--clover-2.ktx2", "terrain/reach-ground/lake-grass--clover-1.ktx2", "terrain/reach-ground/lake-grass--clover-2.ktx2", "terrain/reach-ground/upland-grass--clover-1.ktx2", "terrain/reach-ground/upland-grass--clover-2.ktx2"]
+[height]
+image = "terrain/data/reach/height.png"
+range = [0.0, 32.0]
+[colour_map]
+image = "terrain/data/reach/far-colour.png"
+patches_per_record = 4
+[light_map]
+image = "terrain/data/reach/meadow-light.png"
+texels_per_cell = 8
+used_texels = 6
+darkness = 1.0
+
+[[water]]
+kind = "pond"
+rows = 9
+columns = 13
+texture = "environment/water/lake.ktx2"
+centre = [88,1.34,24]
+radius = 33.0
+ceiling = 1.35
+ripple_limit = 0.0005
+vertices = [
+{position=[64,1.34,42.0],colour=4294967295,uv=[0.0,0.0]},
+{position=[68,1.34,42.0],colour=4294967295,uv=[0.5,0.0]},
+{position=[72,1.34,42.0],colour=4294967295,uv=[1.0,0.0]},
+{position=[76,1.34,42.0],colour=4294967295,uv=[1.5,0.0]},
+{position=[80,1.34,42.0],colour=4294967295,uv=[2.0,0.0]},
+{position=[84,1.34,42.0],colour=4294967295,uv=[2.5,0.0]},
+{position=[88,1.34,42.0],colour=4294967295,uv=[3.0,0.0]},
+{position=[92,1.34,42.0],colour=4294967295,uv=[3.5,0.0]},
+{position=[96,1.34,42.0],colour=4294967295,uv=[4.0,0.0]},
+{position=[100,1.34,42.0],colour=4294967295,uv=[4.5,0.0]},
+{position=[104,1.34,42.0],colour=4294967295,uv=[5.0,0.0]},
+{position=[108,1.34,42.0],colour=4294967295,uv=[5.5,0.0]},
+{position=[112,1.34,42.0],colour=4294967295,uv=[6.0,0.0]},
+{position=[64,1.34,37.5],colour=4294967295,uv=[0.0,0.5]},
+{position=[68,1.34,37.5],colour=4294967295,uv=[0.5,0.5]},
+{position=[72,1.34,37.5],colour=4294967295,uv=[1.0,0.5]},
+{position=[76,1.34,37.5],colour=4294967295,uv=[1.5,0.5]},
+{position=[80,1.34,37.5],colour=4294967295,uv=[2.0,0.5]},
+{position=[84,1.34,37.5],colour=4294967295,uv=[2.5,0.5]},
+{position=[88,1.34,37.5],colour=4294967295,uv=[3.0,0.5]},
+{position=[92,1.34,37.5],colour=4294967295,uv=[3.5,0.5]},
+{position=[96,1.34,37.5],colour=4294967295,uv=[4.0,0.5]},
+{position=[100,1.34,37.5],colour=4294967295,uv=[4.5,0.5]},
+{position=[104,1.34,37.5],colour=4294967295,uv=[5.0,0.5]},
+{position=[108,1.34,37.5],colour=4294967295,uv=[5.5,0.5]},
+{position=[112,1.34,37.5],colour=4294967295,uv=[6.0,0.5]},
+{position=[64,1.34,33.0],colour=4294967295,uv=[0.0,1.0]},
+{position=[68,1.34,33.0],colour=4294967295,uv=[0.5,1.0]},
+{position=[72,1.34,33.0],colour=4294967295,uv=[1.0,1.0]},
+{position=[76,1.34,33.0],colour=4294967295,uv=[1.5,1.0]},
+{position=[80,1.34,33.0],colour=4294967295,uv=[2.0,1.0]},
+{position=[84,1.34,33.0],colour=4294967295,uv=[2.5,1.0]},
+{position=[88,1.34,33.0],colour=4294967295,uv=[3.0,1.0]},
+{position=[92,1.34,33.0],colour=4294967295,uv=[3.5,1.0]},
+{position=[96,1.34,33.0],colour=4294967295,uv=[4.0,1.0]},
+{position=[100,1.34,33.0],colour=4294967295,uv=[4.5,1.0]},
+{position=[104,1.34,33.0],colour=4294967295,uv=[5.0,1.0]},
+{position=[108,1.34,33.0],colour=4294967295,uv=[5.5,1.0]},
+{position=[112,1.34,33.0],colour=4294967295,uv=[6.0,1.0]},
+{position=[64,1.34,28.5],colour=4294967295,uv=[0.0,1.5]},
+{position=[68,1.34,28.5],colour=4294967295,uv=[0.5,1.5]},
+{position=[72,1.34,28.5],colour=4294967295,uv=[1.0,1.5]},
+{position=[76,1.34,28.5],colour=4294967295,uv=[1.5,1.5]},
+{position=[80,1.34,28.5],colour=4294967295,uv=[2.0,1.5]},
+{position=[84,1.34,28.5],colour=4294967295,uv=[2.5,1.5]},
+{position=[88,1.34,28.5],colour=4294967295,uv=[3.0,1.5]},
+{position=[92,1.34,28.5],colour=4294967295,uv=[3.5,1.5]},
+{position=[96,1.34,28.5],colour=4294967295,uv=[4.0,1.5]},
+{position=[100,1.34,28.5],colour=4294967295,uv=[4.5,1.5]},
+{position=[104,1.34,28.5],colour=4294967295,uv=[5.0,1.5]},
+{position=[108,1.34,28.5],colour=4294967295,uv=[5.5,1.5]},
+{position=[112,1.34,28.5],colour=4294967295,uv=[6.0,1.5]},
+{position=[64,1.34,24.0],colour=4294967295,uv=[0.0,2.0]},
+{position=[68,1.34,24.0],colour=4294967295,uv=[0.5,2.0]},
+{position=[72,1.34,24.0],colour=4294967295,uv=[1.0,2.0]},
+{position=[76,1.34,24.0],colour=4294967295,uv=[1.5,2.0]},
+{position=[80,1.34,24.0],colour=4294967295,uv=[2.0,2.0]},
+{position=[84,1.34,24.0],colour=4294967295,uv=[2.5,2.0]},
+{position=[88,1.34,24.0],colour=4294967295,uv=[3.0,2.0]},
+{position=[92,1.34,24.0],colour=4294967295,uv=[3.5,2.0]},
+{position=[96,1.34,24.0],colour=4294967295,uv=[4.0,2.0]},
+{position=[100,1.34,24.0],colour=4294967295,uv=[4.5,2.0]},
+{position=[104,1.34,24.0],colour=4294967295,uv=[5.0,2.0]},
+{position=[108,1.34,24.0],colour=4294967295,uv=[5.5,2.0]},
+{position=[112,1.34,24.0],colour=4294967295,uv=[6.0,2.0]},
+{position=[64,1.34,19.5],colour=4294967295,uv=[0.0,2.5]},
+{position=[68,1.34,19.5],colour=4294967295,uv=[0.5,2.5]},
+{position=[72,1.34,19.5],colour=4294967295,uv=[1.0,2.5]},
+{position=[76,1.34,19.5],colour=4294967295,uv=[1.5,2.5]},
+{position=[80,1.34,19.5],colour=4294967295,uv=[2.0,2.5]},
+{position=[84,1.34,19.5],colour=4294967295,uv=[2.5,2.5]},
+{position=[88,1.34,19.5],colour=4294967295,uv=[3.0,2.5]},
+{position=[92,1.34,19.5],colour=4294967295,uv=[3.5,2.5]},
+{position=[96,1.34,19.5],colour=4294967295,uv=[4.0,2.5]},
+{position=[100,1.34,19.5],colour=4294967295,uv=[4.5,2.5]},
+{position=[104,1.34,19.5],colour=4294967295,uv=[5.0,2.5]},
+{position=[108,1.34,19.5],colour=4294967295,uv=[5.5,2.5]},
+{position=[112,1.34,19.5],colour=4294967295,uv=[6.0,2.5]},
+{position=[64,1.34,15.0],colour=4294967295,uv=[0.0,3.0]},
+{position=[68,1.34,15.0],colour=4294967295,uv=[0.5,3.0]},
+{position=[72,1.34,15.0],colour=4294967295,uv=[1.0,3.0]},
+{position=[76,1.34,15.0],colour=4294967295,uv=[1.5,3.0]},
+{position=[80,1.34,15.0],colour=4294967295,uv=[2.0,3.0]},
+{position=[84,1.34,15.0],colour=4294967295,uv=[2.5,3.0]},
+{position=[88,1.34,15.0],colour=4294967295,uv=[3.0,3.0]},
+{position=[92,1.34,15.0],colour=4294967295,uv=[3.5,3.0]},
+{position=[96,1.34,15.0],colour=4294967295,uv=[4.0,3.0]},
+{position=[100,1.34,15.0],colour=4294967295,uv=[4.5,3.0]},
+{position=[104,1.34,15.0],colour=4294967295,uv=[5.0,3.0]},
+{position=[108,1.34,15.0],colour=4294967295,uv=[5.5,3.0]},
+{position=[112,1.34,15.0],colour=4294967295,uv=[6.0,3.0]},
+{position=[64,1.34,10.5],colour=4294967295,uv=[0.0,3.5]},
+{position=[68,1.34,10.5],colour=4294967295,uv=[0.5,3.5]},
+{position=[72,1.34,10.5],colour=4294967295,uv=[1.0,3.5]},
+{position=[76,1.34,10.5],colour=4294967295,uv=[1.5,3.5]},
+{position=[80,1.34,10.5],colour=4294967295,uv=[2.0,3.5]},
+{position=[84,1.34,10.5],colour=4294967295,uv=[2.5,3.5]},
+{position=[88,1.34,10.5],colour=4294967295,uv=[3.0,3.5]},
+{position=[92,1.34,10.5],colour=4294967295,uv=[3.5,3.5]},
+{position=[96,1.34,10.5],colour=4294967295,uv=[4.0,3.5]},
+{position=[100,1.34,10.5],colour=4294967295,uv=[4.5,3.5]},
+{position=[104,1.34,10.5],colour=4294967295,uv=[5.0,3.5]},
+{position=[108,1.34,10.5],colour=4294967295,uv=[5.5,3.5]},
+{position=[112,1.34,10.5],colour=4294967295,uv=[6.0,3.5]},
+{position=[64,1.34,6.0],colour=4294967295,uv=[0.0,4.0]},
+{position=[68,1.34,6.0],colour=4294967295,uv=[0.5,4.0]},
+{position=[72,1.34,6.0],colour=4294967295,uv=[1.0,4.0]},
+{position=[76,1.34,6.0],colour=4294967295,uv=[1.5,4.0]},
+{position=[80,1.34,6.0],colour=4294967295,uv=[2.0,4.0]},
+{position=[84,1.34,6.0],colour=4294967295,uv=[2.5,4.0]},
+{position=[88,1.34,6.0],colour=4294967295,uv=[3.0,4.0]},
+{position=[92,1.34,6.0],colour=4294967295,uv=[3.5,4.0]},
+{position=[96,1.34,6.0],colour=4294967295,uv=[4.0,4.0]},
+{position=[100,1.34,6.0],colour=4294967295,uv=[4.5,4.0]},
+{position=[104,1.34,6.0],colour=4294967295,uv=[5.0,4.0]},
+{position=[108,1.34,6.0],colour=4294967295,uv=[5.5,4.0]},
+{position=[112,1.34,6.0],colour=4294967295,uv=[6.0,4.0]},
+]

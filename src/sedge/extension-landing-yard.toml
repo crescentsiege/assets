@@ -1,0 +1,17 @@
+[[object]]
+shape = "obj/blocking/landing-yard/sounding-lines.glb"
+xz = [19.1,43.3]
+angle = -39
+[[object]]
+shape = "obj/blocking/landing-yard/sounding-lines.glb"
+xz = [32.5,48.9]
+angle = 81
+[[object]]
+shape = "obj/blocking/landing-yard/tide-lamp.glb"
+xz = [22.9,42.2]
+[[object]]
+shape = "obj/blocking/landing-yard/tide-lamp.glb"
+xz = [28.5,49.6]
+[[object]]
+shape = "obj/blocking/landing-yard/tide-lamp.glb"
+xz = [88.1,42.3]

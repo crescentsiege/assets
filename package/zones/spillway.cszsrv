@@ -1,0 +1,39 @@
+format=1
+walk_grid="zones/spillway.cswalk"
+[start]
+position = [24,4.73872,44]
+heading=1.4
+
+[[warp]]
+id = 6
+nations = [1]
+trigger = { circle = [16, 50, 1.0] }
+to_zone = 3
+to_position = [64, 5.49764, 256]
+to_heading = 1.4
+spread = 0
+
+[[spawn]]
+template = 213
+position = [26,4.76559,43]
+count = 1
+move = "stand"
+heading = 0
+respawn = 30
+
+[[warp]]
+id = 16
+trigger = { circle = [36, 56, 1.0] }
+to_zone = 8
+to_position = [157, 19.54571, 153]
+to_heading = 1.4
+spread = 0
+
+[[warp]]
+id = 41
+nations = [2]
+trigger = { circle = [14, 40, 1.0] }
+to_zone = 3
+to_position = [448, 5.49764, 256]
+to_heading = 1.4
+spread = 0

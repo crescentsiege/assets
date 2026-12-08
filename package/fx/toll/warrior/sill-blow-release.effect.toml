@@ -1,0 +1,76 @@
+life = 0.48
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/warrior/sill-blow-bloom.ktx2"]
+life = 0.22559999999999997
+fade_in = 0.0312
+fade_out = 0.17279999999999998
+offset = [-0.4, 0.0, -0.22]
+velocity = [3.229166666666667, 1.3333333333333335, 1.2916666666666667]
+acceleration = [0, -4.991319444444444, 0]
+frame_rate = 0
+[part.billboard]
+board_count = 1
+width = 1.2915
+height = 1.2915
+grow = [2.8875, 2.8875]
+grow_acceleration = [-4.2109375, -4.2109375]
+turn_rate = -3.6458333333333335
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/warrior/sill-blow-release-0.ktx2", "fx/toll/warrior/sill-blow-release-1.ktx2", "fx/toll/warrior/sill-blow-release-2.ktx2", "fx/toll/warrior/sill-blow-release-3.ktx2", "fx/toll/warrior/sill-blow-release-4.ktx2", "fx/toll/warrior/sill-blow-release-5.ktx2", "fx/toll/warrior/sill-blow-release-6.ktx2", "fx/toll/warrior/sill-blow-release-7.ktx2", "fx/toll/warrior/sill-blow-release-8.ktx2", "fx/toll/warrior/sill-blow-release-9.ktx2"]
+life = 0.2976
+fade_in = 0.0312
+fade_out = 0.144
+offset = [-0.4, 0.0, -0.22]
+velocity = [3.229166666666667, 1.3333333333333335, 1.2916666666666667]
+acceleration = [0, -4.991319444444444, 0]
+frame_rate = 18.75
+[part.billboard]
+board_count = 1
+width = 1.05
+height = 1.05
+grow = [2.8875, 2.8875]
+grow_acceleration = [-4.2109375, -4.2109375]
+turn_rate = -3.6458333333333335
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/warrior/sill-blow-mote-0.ktx2"]
+life = 0.3072
+fade_in = 0.001
+fade_out = 0.1392
+offset = [-0.4, 0.0, -0.22]
+velocity = [3.229166666666667, 1.3333333333333335, 1.2916666666666667]
+acceleration = [0, -4.991319444444444, 0]
+[part.particle]
+max_particles = 36
+no_thinning = true
+emit = "spread"
+burst = 7
+emit_interval = 0.036
+size_min = 0.105
+size_max = 0.19
+life_min = 0.10079999999999999
+life_max = 0.144
+box_min = [-0.231, -0.07, -0.231]
+box_max = [0.231, 0.1, 0.231]
+emit_direction = [0, 1, 0]
+spread = 82
+speed = 1.9
+gravity = 0.65
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#fff0aeff", "#fffff2ff", "#e8a12de8", "#e8a12d75", "#e8a12d00"]

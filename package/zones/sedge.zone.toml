@@ -1,0 +1,4578 @@
+terrain = "terrain/sedge.csterrain"
+ray_top = 64
+[grid]
+sub_cell_size = 2
+sub_cells_per_cell = 8
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [1.7000,17.1477,4.8735]
+rotation = [0,0.93035683,0,0.36665539]
+scale = [1.01837,1.01837,1.01837]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [4.3000,17.5446,3.5962]
+rotation = [0,-0.99301948,0,0.11795046]
+scale = [0.99020,0.99020,0.99020]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [6.9000,17.5048,2.7983]
+rotation = [0,0.48491775,0,0.87455976]
+scale = [1.27956,1.27956,1.27956]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [9.5000,16.4119,4.3637]
+rotation = [0,0.94152722,0,0.33693694]
+scale = [0.86805,0.86805,0.86805]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [12.1000,14.9053,5.1336]
+rotation = [0,-0.12780385,0,0.99179946]
+scale = [1.06718,1.06718,1.06718]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [14.7000,14.2522,4.1114]
+rotation = [0,-0.99979099,0,0.02044429]
+scale = [1.04637,1.04637,1.04637]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [17.3000,12.8618,4.5494]
+rotation = [0,0.33672495,0,0.94160305]
+scale = [1.10835,1.10835,1.10835]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [19.9000,12.0554,3.2082]
+rotation = [0,0.45654968,0,0.88969792]
+scale = [1.04078,1.04078,1.04078]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [22.5000,11.0743,1.9273]
+rotation = [0,-0.65326290,0,0.75713115]
+scale = [1.21458,1.21458,1.21458]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [25.1000,10.4917,1.8160]
+rotation = [0,-0.02004257,0,0.99979913]
+scale = [1.14143,1.14143,1.14143]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [27.7000,10.7649,3.8846]
+rotation = [0,0.93233350,0,0.36159955]
+scale = [1.06683,1.06683,1.06683]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [30.3000,10.8158,4.8193]
+rotation = [0,0.19388268,0,0.98102472]
+scale = [0.97131,0.97131,0.97131]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [32.9000,10.8077,5.3658]
+rotation = [0,0.97970837,0,0.20042831]
+scale = [1.19641,1.19641,1.19641]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [35.5000,11.5681,3.2088]
+rotation = [0,0.97074163,0,0.24012638]
+scale = [1.09634,1.09634,1.09634]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [38.1000,11.8535,2.9149]
+rotation = [0,-0.04809843,0,0.99884260]
+scale = [0.99323,0.99323,0.99323]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [40.7000,11.9728,3.0382]
+rotation = [0,0.95950630,0,0.28168717]
+scale = [0.93726,0.93726,0.93726]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [43.3000,12.1923,2.3820]
+rotation = [0,-0.01628092,0,0.99986746]
+scale = [0.95139,0.95139,0.95139]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [45.9000,10.5498,5.1967]
+rotation = [0,-0.98532247,0,0.17070336]
+scale = [0.92693,0.92693,0.92693]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [48.5000,11.5952,3.4071]
+rotation = [0,0.84925421,0,0.52798417]
+scale = [0.90881,0.90881,0.90881]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [51.1000,12.2807,2.1067]
+rotation = [0,0.97691984,0,0.21360624]
+scale = [0.85640,0.85640,0.85640]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [53.7000,11.2031,5.1111]
+rotation = [0,0.95926938,0,0.28249293]
+scale = [1.18888,1.18888,1.18888]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [56.3000,12.3022,4.4047]
+rotation = [0,0.89776296,0,0.44047891]
+scale = [1.01220,1.01220,1.01220]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [58.9000,13.6952,2.2265]
+rotation = [0,0.42710325,0,0.90420286]
+scale = [0.86118,0.86118,0.86118]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [61.5000,14.3130,4.3367]
+rotation = [0,-0.29595082,0,0.95520318]
+scale = [0.84923,0.84923,0.84923]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [64.1000,15.4930,2.5882]
+rotation = [0,0.95943170,0,0.28194116]
+scale = [1.06491,1.06491,1.06491]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [66.7000,16.2043,2.0802]
+rotation = [0,-0.76826591,0,0.64013084]
+scale = [1.15282,1.15282,1.15282]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [69.3000,16.6444,2.0824]
+rotation = [0,0.29044716,0,0.95689103]
+scale = [0.87397,0.87397,0.87397]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [71.9000,16.0820,4.4465]
+rotation = [0,0.27322588,0,0.96194990]
+scale = [1.03327,1.03327,1.03327]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [74.5000,16.2526,1.9625]
+rotation = [0,-0.90075582,0,0.43432587]
+scale = [1.00287,1.00287,1.00287]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [77.1000,15.4297,1.9468]
+rotation = [0,-0.11144427,0,0.99377069]
+scale = [1.15740,1.15740,1.15740]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [79.7000,14.2340,2.8473]
+rotation = [0,0.88855691,0,0.45876641]
+scale = [0.98992,0.98992,0.98992]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [82.3000,12.9541,3.6748]
+rotation = [0,0.13371630,0,0.99101965]
+scale = [1.24543,1.24543,1.24543]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [84.9000,11.9274,2.4173]
+rotation = [0,0.99190569,0,0.12697678]
+scale = [0.90592,0.90592,0.90592]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [87.5000,11.1353,4.5294]
+rotation = [0,0.99080140,0,0.13532399]
+scale = [1.04757,1.04757,1.04757]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [90.1000,10.7554,4.0546]
+rotation = [0,-0.11396169,0,0.99348515]
+scale = [0.98941,0.98941,0.98941]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [92.7000,10.7904,4.9638]
+rotation = [0,0.96403967,0,0.26575839]
+scale = [0.89727,0.89727,0.89727]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [95.3000,11.0410,4.8654]
+rotation = [0,0.11557421,0,0.99329885]
+scale = [1.17749,1.17749,1.17749]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [97.9000,11.1412,2.3506]
+rotation = [0,0.11050690,0,0.99387536]
+scale = [0.95161,0.95161,0.95161]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [100.5000,11.7972,3.7477]
+rotation = [0,-0.94298600,0,0.33283240]
+scale = [0.99917,0.99917,0.99917]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [103.1000,12.2731,2.0240]
+rotation = [0,0.99762486,0,0.06888128]
+scale = [1.04286,1.04286,1.04286]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [105.7000,11.6282,5.1803]
+rotation = [0,-0.49561205,0,0.86854401]
+scale = [1.02984,1.02984,1.02984]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [108.3000,12.2413,3.7372]
+rotation = [0,0.51574294,0,0.85674338]
+scale = [1.14199,1.14199,1.14199]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [110.9000,11.7078,4.3354]
+rotation = [0,0.97777126,0,0.20967441]
+scale = [0.95558,0.95558,0.95558]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [113.5000,12.3740,3.0198]
+rotation = [0,0.46001106,0,0.88791319]
+scale = [0.86264,0.86264,0.86264]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [116.1000,11.7341,3.9739]
+rotation = [0,0.27390209,0,0.96175758]
+scale = [0.85996,0.85996,0.85996]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [118.7000,13.0024,1.8958]
+rotation = [0,0.22872485,0,0.97349111]
+scale = [1.24585,1.24585,1.24585]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [121.3000,11.2759,5.4787]
+rotation = [0,0.85264565,0,0.52248962]
+scale = [1.23922,1.23922,1.23922]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [123.9000,12.8971,5.2320]
+rotation = [0,0.85155531,0,0.52426477]
+scale = [1.26370,1.26370,1.26370]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [126.5000,14.3534,3.2361]
+rotation = [0,-0.80607392,0,0.59181487]
+scale = [0.87392,0.87392,0.87392]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [122.8220,13.5823,1.7000]
+rotation = [0,-0.74283334,0,0.66947638]
+scale = [1.19902,1.19902,1.19902]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [124.6157,13.5028,4.3000]
+rotation = [0,-0.98109294,0,0.19353721]
+scale = [0.90275,0.90275,0.90275]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [123.5916,12.4102,6.9000]
+rotation = [0,0.00710021,0,0.99997479]
+scale = [0.90032,0.90032,0.90032]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [125.1894,13.2369,9.5000]
+rotation = [0,0.18147481,0,0.98339559]
+scale = [0.97366,0.97366,0.97366]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [125.3413,12.9662,12.1000]
+rotation = [0,-0.93274734,0,0.36053071]
+scale = [1.21127,1.21127,1.21127]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [125.1819,12.6329,14.7000]
+rotation = [0,-0.62543976,0,0.78027246]
+scale = [1.22517,1.22517,1.22517]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [126.0588,12.4951,17.3000]
+rotation = [0,0.99043509,0,0.13797944]
+scale = [0.86774,0.86774,0.86774]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [125.0508,11.7431,19.9000]
+rotation = [0,-0.75675331,0,0.65370057]
+scale = [1.19819,1.19819,1.19819]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [124.6025,10.6135,22.5000]
+rotation = [0,-0.02914398,0,0.99957522]
+scale = [0.85123,0.85123,0.85123]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [126.1291,9.0119,25.1000]
+rotation = [0,-0.21434166,0,0.97675875]
+scale = [1.15998,1.15998,1.15998]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [125.6568,7.9949,27.7000]
+rotation = [0,-0.99537425,0,0.09607342]
+scale = [1.03684,1.03684,1.03684]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [125.0052,7.6952,30.3000]
+rotation = [0,0.10293924,0,0.99468765]
+scale = [1.00334,1.00334,1.00334]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [125.5765,7.5410,32.9000]
+rotation = [0,0.72067708,0,0.69327090]
+scale = [1.26535,1.26535,1.26535]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [123.6862,8.3387,35.5000]
+rotation = [0,-0.66496568,0,0.74687391]
+scale = [0.88569,0.88569,0.88569]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [122.7449,8.9284,38.1000]
+rotation = [0,0.47115590,0,0.88204995]
+scale = [1.04317,1.04317,1.04317]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [124.5614,10.5223,40.7000]
+rotation = [0,0.88622896,0,0.46324748]
+scale = [1.02872,1.02872,1.02872]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [123.4325,11.7647,43.3000]
+rotation = [0,0.52185436,0,0.85303460]
+scale = [1.25519,1.25519,1.25519]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [125.5208,14.0732,45.9000]
+rotation = [0,0.84263417,0,0.53848645]
+scale = [1.08979,1.08979,1.08979]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [124.1898,14.8575,48.5000]
+rotation = [0,0.92407583,0,0.38220919]
+scale = [1.27841,1.27841,1.27841]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [125.9483,16.0221,51.1000]
+rotation = [0,-0.86049923,0,0.50945174]
+scale = [0.88207,0.88207,0.88207]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [125.2838,16.3326,53.7000]
+rotation = [0,-0.66981654,0,0.74252663]
+scale = [1.24601,1.24601,1.24601]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [122.7175,15.0130,56.3000]
+rotation = [0,0.61750421,0,0.78656758]
+scale = [0.92678,0.92678,0.92678]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [125.3523,16.8126,58.9000]
+rotation = [0,0.62719903,0,0.77885902]
+scale = [0.88480,0.88480,0.88480]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [123.9631,16.4081,61.5000]
+rotation = [0,0.44953286,0,0.89326380]
+scale = [0.94683,0.94683,0.94683]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [124.9000,16.2586,64.1000]
+rotation = [0,0.90322890,0,0.42915912]
+scale = [1.16793,1.16793,1.16793]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [126.1676,15.6056,66.7000]
+rotation = [0,0.41583339,0,0.90944081]
+scale = [1.07861,1.07861,1.07861]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [122.7110,14.9683,69.3000]
+rotation = [0,-0.98989836,0,0.14177880]
+scale = [1.01075,1.01075,1.01075]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [122.6225,14.4292,71.9000]
+rotation = [0,-0.94155416,0,0.33686164]
+scale = [1.10247,1.10247,1.10247]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [125.2931,13.7567,74.5000]
+rotation = [0,0.34484582,0,0.93865934]
+scale = [1.04966,1.04966,1.04966]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [123.5771,13.4447,77.1000]
+rotation = [0,0.04095586,0,0.99916096]
+scale = [0.87713,0.87713,0.87713]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [123.7054,13.2072,79.7000]
+rotation = [0,-0.24283128,0,0.97006854]
+scale = [1.16233,1.16233,1.16233]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [124.4711,13.2871,82.3000]
+rotation = [0,0.33662856,0,0.94163752]
+scale = [1.05112,1.05112,1.05112]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [123.6391,13.5822,84.9000]
+rotation = [0,0.54103114,0,0.84100256]
+scale = [1.03259,1.03259,1.03259]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [123.9595,14.3088,87.5000]
+rotation = [0,-0.51689524,0,0.85604866]
+scale = [1.09611,1.09611,1.09611]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [125.7933,15.3485,90.1000]
+rotation = [0,0.98589323,0,0.16737543]
+scale = [0.96475,0.96475,0.96475]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [125.5632,16.5439,92.7000]
+rotation = [0,0.99756741,0,0.06970838]
+scale = [1.17342,1.17342,1.17342]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [125.7030,17.6433,95.3000]
+rotation = [0,-0.24343796,0,0.96991647]
+scale = [0.99436,0.99436,0.99436]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [124.1696,18.8009,97.9000]
+rotation = [0,-0.98123967,0,0.19279186]
+scale = [1.21824,1.21824,1.21824]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [122.8933,19.2004,100.5000]
+rotation = [0,0.58209118,0,0.81312352]
+scale = [0.90331,0.90331,0.90331]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [125.0705,20.6243,103.1000]
+rotation = [0,0.27231113,0,0.96220925]
+scale = [1.21588,1.21588,1.21588]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [125.3400,21.0836,105.7000]
+rotation = [0,-0.32396232,0,0.94606998]
+scale = [1.07647,1.07647,1.07647]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [124.4864,21.3306,108.3000]
+rotation = [0,0.93625837,0,0.35131220]
+scale = [1.24061,1.24061,1.24061]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [124.1423,21.1144,110.9000]
+rotation = [0,-0.88538274,0,0.46486278]
+scale = [0.90962,0.90962,0.90962]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [124.0503,20.5872,113.5000]
+rotation = [0,-0.88122779,0,0.47269184]
+scale = [0.85806,0.85806,0.85806]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [123.7578,19.7279,116.1000]
+rotation = [0,-0.94434568,0,0.32895476]
+scale = [1.07631,1.07631,1.07631]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [124.4059,18.9814,118.7000]
+rotation = [0,-0.99770389,0,0.06772701]
+scale = [0.96153,0.96153,0.96153]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [125.3797,18.2577,121.3000]
+rotation = [0,0.87025695,0,0.49259806]
+scale = [0.95059,0.95059,0.95059]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [123.5075,16.6524,123.9000]
+rotation = [0,-0.78510027,0,0.61936869]
+scale = [1.02545,1.02545,1.02545]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [123.0018,15.7479,126.5000]
+rotation = [0,0.87116436,0,0.49099151]
+scale = [1.14649,1.14649,1.14649]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [1.7000,18.8098,124.0900]
+rotation = [0,0.96885313,0,0.24763605]
+scale = [1.01580,1.01580,1.01580]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [4.3000,19.1596,123.2372]
+rotation = [0,-0.38359494,0,0.92350145]
+scale = [0.84166,0.84166,0.84166]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [6.9000,19.5110,125.8065]
+rotation = [0,0.86565005,0,0.50064956]
+scale = [1.23277,1.23277,1.23277]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [9.5000,18.8282,122.8237]
+rotation = [0,-0.54627550,0,0.83760556]
+scale = [1.24125,1.24125,1.24125]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [12.1000,18.8190,123.7469]
+rotation = [0,0.90224410,0,0.43122568]
+scale = [1.11602,1.11602,1.11602]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [14.7000,18.6319,124.9747]
+rotation = [0,-0.90752268,0,0.42000307]
+scale = [1.03699,1.03699,1.03699]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [17.3000,18.2398,124.9262]
+rotation = [0,0.27510229,0,0.96141496]
+scale = [0.87575,0.87575,0.87575]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [19.9000,17.5471,124.0427]
+rotation = [0,0.97771051,0,0.20995751]
+scale = [1.16753,1.16753,1.16753]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [22.5000,17.2809,123.8964]
+rotation = [0,0.52259607,0,0.85258041]
+scale = [0.88598,0.88598,0.88598]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [25.1000,16.2240,122.7122]
+rotation = [0,-0.42384663,0,0.90573397]
+scale = [1.19859,1.19859,1.19859]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [27.7000,18.3584,125.4835]
+rotation = [0,-0.94711143,0,0.32090488]
+scale = [0.85025,0.85025,0.85025]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [30.3000,16.3705,122.6822]
+rotation = [0,0.34209377,0,0.93966582]
+scale = [1.03821,1.03821,1.03821]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [32.9000,16.7202,122.9858]
+rotation = [0,0.99044737,0,0.13789127]
+scale = [0.84561,0.84561,0.84561]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [35.5000,17.5653,125.3037]
+rotation = [0,-0.99298957,0,0.11820200]
+scale = [1.05420,1.05420,1.05420]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [38.1000,16.5426,123.3194]
+rotation = [0,-0.72373237,0,0.69008076]
+scale = [1.19044,1.19044,1.19044]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [40.7000,16.1103,124.6892]
+rotation = [0,0.65276767,0,0.75755816]
+scale = [1.23787,1.23787,1.23787]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [43.3000,14.6397,126.1735]
+rotation = [0,0.74359804,0,0.66862692]
+scale = [0.85131,0.85131,0.85131]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [45.9000,14.1599,125.3578]
+rotation = [0,-0.56549506,0,0.82475168]
+scale = [0.95661,0.95661,0.95661]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [48.5000,13.7454,125.0895]
+rotation = [0,-0.84932672,0,0.52786752]
+scale = [1.21198,1.21198,1.21198]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [51.1000,14.0817,123.8253]
+rotation = [0,0.20919993,0,0.97787289]
+scale = [1.13862,1.13862,1.13862]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [53.7000,14.3594,123.3945]
+rotation = [0,-0.96552830,0,0.26029811]
+scale = [0.86550,0.86550,0.86550]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [56.3000,14.9264,122.7172]
+rotation = [0,0.98748352,0,0.15772219]
+scale = [1.00004,1.00004,1.00004]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [58.9000,15.4891,124.3513]
+rotation = [0,0.99318063,0,0.11658574]
+scale = [1.02993,1.02993,1.02993]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [61.5000,16.3513,124.9275]
+rotation = [0,0.74931270,0,0.66221634]
+scale = [1.07324,1.07324,1.07324]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [64.1000,17.3102,123.0140]
+rotation = [0,0.09880901,0,0.99510642]
+scale = [1.02330,1.02330,1.02330]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [66.7000,17.9659,123.1213]
+rotation = [0,0.87737500,0,0.47980528]
+scale = [1.10592,1.10592,1.10592]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [69.3000,18.0925,125.9511]
+rotation = [0,0.91780318,0,0.39703566]
+scale = [0.94093,0.94093,0.94093]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [71.9000,18.2392,125.3958]
+rotation = [0,0.08202211,0,0.99663051]
+scale = [1.17012,1.17012,1.17012]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [74.5000,17.9806,125.2576]
+rotation = [0,-0.92541665,0,0.37895121]
+scale = [1.05542,1.05542,1.05542]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [77.1000,17.1875,123.3863]
+rotation = [0,0.57773646,0,0.81622336]
+scale = [0.84901,0.84901,0.84901]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [79.7000,17.0361,125.9118]
+rotation = [0,-0.87477651,0,0.48452663]
+scale = [1.01852,1.01852,1.01852]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [82.3000,16.7802,126.0899]
+rotation = [0,0.99935653,0,0.03586830]
+scale = [1.23669,1.23669,1.23669]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [84.9000,15.2676,123.5213]
+rotation = [0,-0.30993664,0,0.95075721]
+scale = [0.87828,0.87828,0.87828]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [87.5000,16.8729,126.0561]
+rotation = [0,-0.50940225,0,0.86052853]
+scale = [0.88976,0.88976,0.88976]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [90.1000,14.3826,122.8851]
+rotation = [0,0.02789961,0,0.99961073]
+scale = [0.99422,0.99422,0.99422]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [92.7000,17.5163,125.8617]
+rotation = [0,0.81454468,0,0.58010082]
+scale = [1.00345,1.00345,1.00345]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [95.3000,16.6862,124.1537]
+rotation = [0,0.60806158,0,0.79388986]
+scale = [1.03891,1.03891,1.03891]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [97.9000,18.2491,126.1476]
+rotation = [0,0.80472087,0,0.59365337]
+scale = [0.86280,0.86280,0.86280]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [100.5000,17.5079,124.3983]
+rotation = [0,0.07831638,0,0.99692856]
+scale = [0.87378,0.87378,0.87378]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [103.1000,16.5555,122.6658]
+rotation = [0,0.07441894,0,0.99722707]
+scale = [1.25006,1.25006,1.25006]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [105.7000,17.2156,124.6068]
+rotation = [0,0.99533841,0,0.09644406]
+scale = [1.17655,1.17655,1.17655]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [108.3000,16.7153,123.1134]
+rotation = [0,0.36034245,0,0.93282009]
+scale = [1.11548,1.11548,1.11548]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [110.9000,16.2265,124.4453]
+rotation = [0,0.97716148,0,0.21249810]
+scale = [0.96612,0.96612,0.96612]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [113.5000,15.6498,124.8697]
+rotation = [0,-0.99521510,0,0.09770830]
+scale = [1.26058,1.26058,1.26058]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [116.1000,15.8552,123.5459]
+rotation = [0,-0.84456760,0,0.53544894]
+scale = [1.03733,1.03733,1.03733]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [118.7000,15.0501,126.0709]
+rotation = [0,0.60257610,0,0.79806143]
+scale = [0.97001,0.97001,0.97001]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [121.3000,15.7511,125.2779]
+rotation = [0,-0.77661619,0,0.62997404]
+scale = [0.99790,0.99790,0.99790]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [123.9000,16.1243,126.0887]
+rotation = [0,0.87536897,0,0.48345545]
+scale = [0.95312,0.95312,0.95312]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [126.5000,17.4039,124.5341]
+rotation = [0,0.99413075,0,0.10818530]
+scale = [0.90806,0.90806,0.90806]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [5.0473,17.6195,1.7000]
+rotation = [0,-0.69660474,0,0.71745511]
+scale = [0.91122,0.91122,0.91122]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [3.6445,17.4371,4.3000]
+rotation = [0,0.99394024,0,0.10992179]
+scale = [1.13433,1.13433,1.13433]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [3.7058,16.9018,6.9000]
+rotation = [0,-0.99995010,0,0.00998973]
+scale = [0.92373,0.92373,0.92373]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [3.2408,15.9791,9.5000]
+rotation = [0,-0.83427547,0,0.55134784]
+scale = [0.98234,0.98234,0.98234]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [2.6487,14.9785,12.1000]
+rotation = [0,-0.77792992,0,0.62835104]
+scale = [0.98628,0.98628,0.98628]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [2.8586,13.8776,14.7000]
+rotation = [0,-0.46291656,0,0.88640186]
+scale = [1.11527,1.11527,1.11527]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [5.0075,11.8330,17.3000]
+rotation = [0,-0.99778277,0,0.06655475]
+scale = [0.83963,0.83963,0.83963]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [4.8514,9.9969,19.9000]
+rotation = [0,-0.38300451,0,0.92374647]
+scale = [1.13821,1.13821,1.13821]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [3.2337,8.3596,22.5000]
+rotation = [0,0.37374923,0,0.92752979]
+scale = [0.84321,0.84321,0.84321]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [2.5889,6.7703,25.1000]
+rotation = [0,0.99999455,0,0.00330244]
+scale = [1.11915,1.11915,1.11915]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [3.8278,6.2866,27.7000]
+rotation = [0,0.87142799,0,0.49052346]
+scale = [1.13499,1.13499,1.13499]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [3.1809,6.3123,30.3000]
+rotation = [0,0.63759341,0,0.77037306]
+scale = [0.97918,0.97918,0.97918]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [2.9675,6.6957,32.9000]
+rotation = [0,0.91623614,0,0.40063867]
+scale = [1.05837,1.05837,1.05837]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [4.1454,7.4264,35.5000]
+rotation = [0,0.59476716,0,0.80389802]
+scale = [1.19206,1.19206,1.19206]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [5.2210,8.6491,38.1000]
+rotation = [0,-0.81055485,0,0.58566273]
+scale = [1.12324,1.12324,1.12324]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [2.1684,10.9826,40.7000]
+rotation = [0,-0.26868946,0,0.96322686]
+scale = [1.09035,1.09035,1.09035]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [1.8189,12.8785,43.3000]
+rotation = [0,-0.66771574,0,0.74441634]
+scale = [1.17403,1.17403,1.17403]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [3.3605,14.0910,45.9000]
+rotation = [0,0.17934188,0,0.98378681]
+scale = [0.98556,0.98556,0.98556]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [4.5779,13.9223,48.5000]
+rotation = [0,-0.99458938,0,0.10388437]
+scale = [0.92719,0.92719,0.92719]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [3.5852,14.7841,51.1000]
+rotation = [0,0.01340484,0,0.99991015]
+scale = [0.90811,0.90811,0.90811]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [1.9188,15.8843,53.7000]
+rotation = [0,0.57597311,0,0.81746864]
+scale = [0.96657,0.96657,0.96657]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [3.4396,15.5368,56.3000]
+rotation = [0,0.99094004,0,0.13430501]
+scale = [0.97868,0.97868,0.97868]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [2.3089,15.9676,58.9000]
+rotation = [0,-0.21446022,0,0.97673272]
+scale = [1.27466,1.27466,1.27466]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [4.2764,15.1775,61.5000]
+rotation = [0,0.57041901,0,0.82135385]
+scale = [1.18730,1.18730,1.18730]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [4.8329,14.7861,64.1000]
+rotation = [0,0.73958799,0,0.67305988]
+scale = [0.89038,0.89038,0.89038]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [2.1564,15.0357,66.7000]
+rotation = [0,0.00157994,0,0.99999875]
+scale = [1.27644,1.27644,1.27644]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [5.4591,14.4723,69.3000]
+rotation = [0,0.14129630,0,0.98996735]
+scale = [0.88099,0.88099,0.88099]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [2.8905,14.8665,71.9000]
+rotation = [0,0.56724097,0,0.82355187]
+scale = [1.09376,1.09376,1.09376]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [4.9971,15.4257,74.5000]
+rotation = [0,-0.96958106,0,0.24477042]
+scale = [0.94305,0.94305,0.94305]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [5.1069,16.1096,77.1000]
+rotation = [0,0.25442010,0,0.96709380]
+scale = [0.97731,0.97731,0.97731]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [2.3014,16.0208,79.7000]
+rotation = [0,0.86802763,0,0.49651590]
+scale = [1.17695,1.17695,1.17695]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [3.2888,17.6094,82.3000]
+rotation = [0,-0.49067713,0,0.87134147]
+scale = [0.98152,0.98152,0.98152]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [2.0128,18.1884,84.9000]
+rotation = [0,0.95176932,0,0.30681455]
+scale = [1.02860,1.02860,1.02860]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [2.4767,19.6821,87.5000]
+rotation = [0,-0.27889643,0,0.96032119]
+scale = [1.16306,1.16306,1.16306]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [2.2683,20.7890,90.1000]
+rotation = [0,0.52283574,0,0.85243345]
+scale = [0.97384,0.97384,0.97384]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [2.1309,21.4128,92.7000]
+rotation = [0,0.75188753,0,0.65929140]
+scale = [1.03291,1.03291,1.03291]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [2.1883,21.4144,95.3000]
+rotation = [0,0.10512665,0,0.99445884]
+scale = [0.98060,0.98060,0.98060]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [5.3861,20.3481,97.9000]
+rotation = [0,0.37133678,0,0.92849825]
+scale = [0.99884,0.99884,0.99884]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [3.6260,20.3192,100.5000]
+rotation = [0,-0.50393334,0,0.86374255]
+scale = [1.17556,1.17556,1.17556]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [2.2609,20.0926,103.1000]
+rotation = [0,0.15496721,0,0.98791961]
+scale = [1.26832,1.26832,1.26832]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [4.7313,18.6630,105.7000]
+rotation = [0,0.75466713,0,0.65610786]
+scale = [1.12842,1.12842,1.12842]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [4.3789,18.5499,108.3000]
+rotation = [0,0.99936603,0,0.03560255]
+scale = [1.09405,1.09405,1.09405]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [3.1394,18.9004,110.9000]
+rotation = [0,0.76242160,0,0.64708061]
+scale = [1.14290,1.14290,1.14290]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [5.4445,17.6302,113.5000]
+rotation = [0,-0.92435235,0,0.38153995]
+scale = [1.04552,1.04552,1.04552]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [2.4141,18.8799,116.1000]
+rotation = [0,0.30442940,0,0.95253490]
+scale = [1.17768,1.17768,1.17768]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [2.1916,18.9067,118.7000]
+rotation = [0,-0.84110724,0,0.54086839]
+scale = [0.86706,0.86706,0.86706]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [3.0458,19.1801,121.3000]
+rotation = [0,0.99649850,0,0.08361061]
+scale = [0.84160,0.84160,0.84160]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [4.2837,19.2280,123.9000]
+rotation = [0,-0.02591610,0,0.99966412]
+scale = [0.86424,0.86424,0.86424]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [4.2535,19.2555,126.5000]
+rotation = [0,-0.94357363,0,0.33116280]
+scale = [1.27057,1.27057,1.27057]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [31.7744,10.7565,82.9707]
+rotation = [0,-0.98448325,0,0.17547858]
+scale = [0.83109,0.83109,0.83109]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [17.9552,17.2464,94.4355]
+rotation = [0,0.99178934,0,0.12788239]
+scale = [0.94328,0.94328,0.94328]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [18.2934,9.0428,76.7549]
+rotation = [0,-0.82557922,0,0.56428624]
+scale = [1.16366,1.16366,1.16366]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [24.7218,11.2391,80.5262]
+rotation = [0,-0.02045005,0,0.99979088]
+scale = [0.75683,0.75683,0.75683]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [18.7383,12.0177,101.5313]
+rotation = [0,0.98061660,0,0.19593642]
+scale = [1.04820,1.04820,1.04820]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [16.9600,10.8894,78.6956]
+rotation = [0,0.80938088,0,0.58728408]
+scale = [0.96148,0.96148,0.96148]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [23.3031,8.0705,75.4517]
+rotation = [0,-0.76974052,0,0.63835690]
+scale = [1.03785,1.03785,1.03785]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [16.1109,11.9774,79.6156]
+rotation = [0,0.78494045,0,0.61957121]
+scale = [1.14440,1.14440,1.14440]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [6.6141,19.9423,85.9477]
+rotation = [0,0.96681005,0,0.25549624]
+scale = [0.96537,0.96537,0.96537]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [30.4276,12.8376,90.4706]
+rotation = [0,-0.99932231,0,0.03680923]
+scale = [0.85887,0.85887,0.85887]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [22.4808,11.5347,80.5673]
+rotation = [0,-0.05396725,0,0.99854271]
+scale = [1.06422,1.06422,1.06422]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [28.7413,8.6846,77.0207]
+rotation = [0,-0.96321611,0,0.26872797]
+scale = [0.82718,0.82718,0.82718]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [6.9833,18.1529,82.0163]
+rotation = [0,0.99171715,0,0.12844102]
+scale = [0.90416,0.90416,0.90416]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [23.4576,9.8992,78.3689]
+rotation = [0,0.56389756,0,0.82584475]
+scale = [0.91728,0.91728,0.91728]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [20.4291,10.8905,102.3955]
+rotation = [0,0.44151517,0,0.89725379]
+scale = [1.08261,1.08261,1.08261]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [19.5117,7.9946,75.3551]
+rotation = [0,-0.80410736,0,0.59448411]
+scale = [0.72794,0.72794,0.72794]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [17.8958,16.2673,96.1219]
+rotation = [0,-0.93989555,0,0.34146209]
+scale = [0.88350,0.88350,0.88350]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [25.8340,14.9422,88.1409]
+rotation = [0,0.41253927,0,0.91093982]
+scale = [0.85226,0.85226,0.85226]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [13.8564,13.9746,80.5884]
+rotation = [0,0.99999362,0,0.00357253]
+scale = [1.09138,1.09138,1.09138]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [25.8323,11.7420,81.6053]
+rotation = [0,-0.99689774,0,0.07870770]
+scale = [0.79366,0.79366,0.79366]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [16.7259,16.0123,96.8845]
+rotation = [0,-0.08321151,0,0.99653191]
+scale = [0.82886,0.82886,0.82886]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [13.1607,19.5093,92.0961]
+rotation = [0,-0.86457759,0,0.50249934]
+scale = [0.74771,0.74771,0.74771]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [8.2631,18.9283,84.3619]
+rotation = [0,0.88629015,0,0.46313041]
+scale = [0.73004,0.73004,0.73004]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [21.0906,17.5268,91.2233]
+rotation = [0,-0.50155946,0,0.86512318]
+scale = [0.96896,0.96896,0.96896]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [22.8888,12.9813,82.6231]
+rotation = [0,0.44317838,0,0.89643345]
+scale = [1.11867,1.11867,1.11867]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [5.7091,19.4262,84.5847]
+rotation = [0,0.99993077,0,0.01176672]
+scale = [1.06832,1.06832,1.06832]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [13.4991,16.2614,83.6773]
+rotation = [0,0.68533300,0,0.72822983]
+scale = [1.13540,1.13540,1.13540]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [9.3400,20.8549,92.7217]
+rotation = [0,0.43190113,0,0.90192096]
+scale = [1.00119,1.00119,1.00119]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [21.4576,16.7171,93.2387]
+rotation = [0,0.54266092,0,0.83995186]
+scale = [0.87026,0.87026,0.87026]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [17.3602,5.5649,69.2243]
+rotation = [0,0.99268173,0,0.12076004]
+scale = [0.81628,0.81628,0.81628]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [17.0523,12.8748,100.9830]
+rotation = [0,0.93688184,0,0.34964613]
+scale = [0.74414,0.74414,0.74414]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [20.0636,16.5438,94.6158]
+rotation = [0,0.08985488,0,0.99595487]
+scale = [0.91980,0.91980,0.91980]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [6.2384,21.5732,93.4422]
+rotation = [0,-0.93818407,0,0.34613674]
+scale = [0.86863,0.86863,0.86863]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [10.8954,20.4284,91.4944]
+rotation = [0,-0.86989243,0,0.49324148]
+scale = [1.08002,1.08002,1.08002]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [21.9091,13.5969,97.9896]
+rotation = [0,-0.84709547,0,0.53144074]
+scale = [0.84515,0.84515,0.84515]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [40.5676,6.0644,68.3051]
+rotation = [0,-0.33695280,0,0.94152154]
+scale = [1.14088,1.14088,1.14088]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [43.1179,6.5275,69.4501]
+rotation = [0,0.91251446,0,0.40904445]
+scale = [0.97524,0.97524,0.97524]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [37.9691,9.3203,84.8132]
+rotation = [0,0.79464816,0,0.60707027]
+scale = [0.92047,0.92047,0.92047]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [32.1903,11.9299,89.4208]
+rotation = [0,0.20496713,0,0.97876886]
+scale = [1.01880,1.01880,1.01880]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [30.8168,11.9501,85.6693]
+rotation = [0,0.99757762,0,0.06956218]
+scale = [0.88079,0.88079,0.88079]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [47.2370,7.6824,79.2104]
+rotation = [0,0.07833466,0,0.99692712]
+scale = [0.96761,0.96761,0.96761]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [44.0602,7.1828,72.6021]
+rotation = [0,0.00805104,0,0.99996759]
+scale = [0.82054,0.82054,0.82054]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [34.3459,9.1095,79.8262]
+rotation = [0,-0.17742638,0,0.98413408]
+scale = [0.86843,0.86843,0.86843]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [51.0968,7.5207,78.4361]
+rotation = [0,-0.98870269,0,0.14988994]
+scale = [0.98047,0.98047,0.98047]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [51.1010,7.5602,76.4730]
+rotation = [0,0.98726889,0,0.15906019]
+scale = [0.96004,0.96004,0.96004]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [49.8118,7.5836,76.8359]
+rotation = [0,-0.98969035,0,0.14322364]
+scale = [0.73992,0.73992,0.73992]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [31.2152,11.3876,84.3052]
+rotation = [0,-0.91689174,0,0.39913598]
+scale = [0.94535,0.94535,0.94535]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [34.0944,10.9177,87.4398]
+rotation = [0,0.74170603,0,0.67072511]
+scale = [1.15859,1.15859,1.15859]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [37.4984,9.1270,82.7728]
+rotation = [0,0.99371399,0,0.11194867]
+scale = [0.96760,0.96760,0.96760]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [36.0978,6.2463,70.4576]
+rotation = [0,-0.18771857,0,0.98222286]
+scale = [0.74070,0.74070,0.74070]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [37.2441,9.9175,87.7307]
+rotation = [0,-0.14570152,0,0.98932859]
+scale = [1.11538,1.11538,1.11538]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [38.3300,7.9418,76.9718]
+rotation = [0,-0.18758467,0,0.98224844]
+scale = [1.07742,1.07742,1.07742]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [43.9961,9.4039,88.4135]
+rotation = [0,0.28787535,0,0.95766789]
+scale = [0.75731,0.75731,0.75731]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [38.5079,10.0786,93.5646]
+rotation = [0,0.12448751,0,0.99222117]
+scale = [0.74920,0.74920,0.74920]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [32.0123,12.0374,90.0132]
+rotation = [0,0.99138763,0,0.13096019]
+scale = [0.85286,0.85286,0.85286]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [48.2324,7.2641,71.7070]
+rotation = [0,-0.95862728,0,0.28466425]
+scale = [0.71848,0.71848,0.71848]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [31.9937,11.7267,86.9527]
+rotation = [0,0.99984214,0,0.01776758]
+scale = [0.96853,0.96853,0.96853]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [41.5346,10.5456,93.2474]
+rotation = [0,-0.39442669,0,0.91892741]
+scale = [0.79794,0.79794,0.79794]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [42.4360,7.3925,74.2549]
+rotation = [0,0.88352601,0,0.46838210]
+scale = [0.74837,0.74837,0.74837]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [41.0641,6.4434,69.8255]
+rotation = [0,-0.12021758,0,0.99274757]
+scale = [1.15647,1.15647,1.15647]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [55.5684,12.9346,105.7001]
+rotation = [0,0.72062926,0,0.69332061]
+scale = [1.14220,1.14220,1.14220]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [78.9310,8.7518,107.4317]
+rotation = [0,0.81267540,0,0.58271666]
+scale = [0.87943,0.87943,0.87943]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [73.4354,9.8200,111.8338]
+rotation = [0,-0.26915654,0,0.96309644]
+scale = [1.03244,1.03244,1.03244]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [53.6172,11.9666,107.8787]
+rotation = [0,-0.92830926,0,0.37180898]
+scale = [0.82386,0.82386,0.82386]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [46.8822,10.2374,110.1104]
+rotation = [0,-0.66975679,0,0.74258053]
+scale = [1.02558,1.02558,1.02558]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [64.6123,13.9561,99.9004]
+rotation = [0,-0.96190017,0,0.27340091]
+scale = [1.07368,1.07368,1.07368]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [64.1210,14.9798,117.8218]
+rotation = [0,0.85117425,0,0.52488322]
+scale = [1.15885,1.15885,1.15885]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [63.7865,15.8574,119.0679]
+rotation = [0,0.69955698,0,0.71457682]
+scale = [0.86663,0.86663,0.86663]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [83.1773,6.9768,110.6505]
+rotation = [0,0.88803415,0,0.45977750]
+scale = [1.14149,1.14149,1.14149]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [77.5412,11.4748,101.1464]
+rotation = [0,-0.15750782,0,0.98751774]
+scale = [0.81250,0.81250,0.81250]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [76.3162,10.4749,104.3868]
+rotation = [0,0.63157515,0,0.77531466]
+scale = [1.09884,1.09884,1.09884]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [50.8124,11.7219,106.5510]
+rotation = [0,-0.12947006,0,0.99158333]
+scale = [1.14025,1.14025,1.14025]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [69.8980,11.1237,106.7136]
+rotation = [0,0.80176158,0,0.59764401]
+scale = [1.17337,1.17337,1.17337]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [61.4559,14.4009,101.4263]
+rotation = [0,-0.28194587,0,0.95943031]
+scale = [1.03327,1.03327,1.03327]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [68.6770,12.9462,99.0743]
+rotation = [0,-0.93115800,0,0.36461594]
+scale = [1.05986,1.05986,1.05986]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [49.7933,12.2827,103.9484]
+rotation = [0,0.98460812,0,0.17477657]
+scale = [0.74784,0.74784,0.74784]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [65.0618,12.5943,105.1086]
+rotation = [0,0.24599535,0,0.96927101]
+scale = [0.92041,0.92041,0.92041]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [60.5039,15.2233,119.0124]
+rotation = [0,0.10119631,0,0.99486648]
+scale = [0.87874,0.87874,0.87874]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [73.1634,11.7218,102.0137]
+rotation = [0,0.23259924,0,0.97257267]
+scale = [0.73283,0.73283,0.73283]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [74.7372,9.2941,111.1279]
+rotation = [0,-0.12043019,0,0.99272180]
+scale = [0.79672,0.79672,0.79672]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [74.0956,10.1009,112.6270]
+rotation = [0,-0.44263787,0,0.89670046]
+scale = [1.06037,1.06037,1.06037]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [61.3698,14.7072,100.3151]
+rotation = [0,0.48108127,0,0.87667600]
+scale = [0.97089,0.97089,0.97089]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [67.8184,12.9473,101.2367]
+rotation = [0,0.86714165,0,0.49806160]
+scale = [0.89189,0.89189,0.89189]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [46.4812,10.9868,103.8763]
+rotation = [0,-0.23741363,0,0.97140865]
+scale = [0.76965,0.76965,0.76965]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [83.3252,6.9326,110.7639]
+rotation = [0,-0.42210389,0,0.90654746]
+scale = [1.11197,1.11197,1.11197]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [80.9651,8.2173,107.6574]
+rotation = [0,0.52577960,0,0.85062084]
+scale = [0.83360,0.83360,0.83360]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [61.8023,14.7893,97.4027]
+rotation = [0,0.56941419,0,0.82205078]
+scale = [0.91691,0.91691,0.91691]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [53.1998,10.9428,113.6936]
+rotation = [0,0.17565477,0,0.98445183]
+scale = [0.95451,0.95451,0.95451]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [73.4340,11.6474,102.1417]
+rotation = [0,-0.54872632,0,0.83600205]
+scale = [1.05694,1.05694,1.05694]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [47.7330,10.4383,110.2347]
+rotation = [0,-0.98757869,0,0.15712522]
+scale = [1.13087,1.13087,1.13087]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [59.7668,14.8050,101.0365]
+rotation = [0,0.95130498,0,0.30825125]
+scale = [0.94809,0.94809,0.94809]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [47.8257,10.4393,112.7265]
+rotation = [0,0.95815934,0,0.28623536]
+scale = [0.92477,0.92477,0.92477]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [80.5745,9.6880,115.6755]
+rotation = [0,0.18808060,0,0.98215360]
+scale = [0.83094,0.83094,0.83094]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [60.6418,14.7373,118.2065]
+rotation = [0,-0.42224664,0,0.90648099]
+scale = [0.74723,0.74723,0.74723]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [68.2510,12.5964,102.5552]
+rotation = [0,-0.98727323,0,0.15903326]
+scale = [0.79010,0.79010,0.79010]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [73.2590,10.1862,107.1835]
+rotation = [0,0.28835908,0,0.95752234]
+scale = [0.83785,0.83785,0.83785]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [67.4940,12.1857,104.8464]
+rotation = [0,0.81133206,0,0.58458557]
+scale = [0.79329,0.79329,0.79329]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [79.1346,9.1043,106.4616]
+rotation = [0,-0.90334135,0,0.42892238]
+scale = [0.73384,0.73384,0.73384]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [67.9438,13.0611,100.1080]
+rotation = [0,-0.99813882,0,0.06098273]
+scale = [1.05862,1.05862,1.05862]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [55.5678,12.4726,107.0105]
+rotation = [0,-0.92689431,0,0.37532244]
+scale = [0.95966,0.95966,0.95966]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [64.8485,13.4181,102.3792]
+rotation = [0,-0.83485097,0,0.55047603]
+scale = [0.82928,0.82928,0.82928]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [73.4849,10.7793,105.1813]
+rotation = [0,-0.83140515,0,0.55566669]
+scale = [0.99455,0.99455,0.99455]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [102.2731,13.1757,96.6123]
+rotation = [0,-0.76886000,0,0.63941715]
+scale = [0.82252,0.82252,0.82252]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [107.5977,12.1596,92.6974]
+rotation = [0,-0.96773464,0,0.25197155]
+scale = [1.05560,1.05560,1.05560]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [94.8752,13.9220,98.5637]
+rotation = [0,-0.38494579,0,0.92293918]
+scale = [1.10700,1.10700,1.10700]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [90.2632,11.7048,82.4573]
+rotation = [0,0.70145124,0,0.71271744]
+scale = [0.77311,0.77311,0.77311]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [89.3238,13.4382,84.3232]
+rotation = [0,0.94819928,0,0.31767614]
+scale = [1.02144,1.02144,1.02144]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [94.5961,18.2075,92.9279]
+rotation = [0,0.98298364,0,0.18369311]
+scale = [0.89897,0.89897,0.89897]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [85.4601,12.3612,84.8995]
+rotation = [0,0.34758893,0,0.93764702]
+scale = [1.03188,1.03188,1.03188]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [99.3864,11.4043,81.7553]
+rotation = [0,-0.41709090,0,0.90886477]
+scale = [1.04208,1.04208,1.04208]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [83.7973,13.0301,86.9609]
+rotation = [0,-0.48044810,0,0.87702316]
+scale = [0.91272,0.91272,0.91272]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [94.3122,15.9226,96.5702]
+rotation = [0,-0.86677631,0,0.49869712]
+scale = [1.15836,1.15836,1.15836]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [91.6153,15.1414,85.4296]
+rotation = [0,0.26115295,0,0.96529743]
+scale = [1.10316,1.10316,1.10316]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [83.9404,14.9816,91.2324]
+rotation = [0,0.83494895,0,0.55032741]
+scale = [1.14926,1.14926,1.14926]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [106.5545,12.0091,94.6046]
+rotation = [0,0.77567350,0,0.63113439]
+scale = [0.72780,0.72780,0.72780]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [102.2737,13.0379,96.7927]
+rotation = [0,-0.93498335,0,0.35469159]
+scale = [0.89866,0.89866,0.89866]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [90.8870,14.8650,97.7747]
+rotation = [0,-0.55652935,0,0.83082795]
+scale = [0.75396,0.75396,0.75396]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [87.6387,12.8361,84.3572]
+rotation = [0,-0.72753271,0,0.68607300]
+scale = [0.78903,0.78903,0.78903]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [85.4769,14.4699,87.9024]
+rotation = [0,-0.63566563,0,0.77196451]
+scale = [0.94837,0.94837,0.94837]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [103.2627,15.2793,91.0994]
+rotation = [0,-0.99930120,0,0.03737785]
+scale = [0.73667,0.73667,0.73667]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [84.3068,13.4955,87.2909]
+rotation = [0,0.65227832,0,0.75797955]
+scale = [0.89304,0.89304,0.89304]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [84.7936,11.4798,84.1237]
+rotation = [0,-0.76151712,0,0.64814480]
+scale = [0.87061,0.87061,0.87061]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [103.1773,12.2436,83.7694]
+rotation = [0,-0.83725001,0,0.54682028]
+scale = [0.85584,0.85584,0.85584]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [96.1745,13.2964,83.3902]
+rotation = [0,0.94541998,0,0.32585436]
+scale = [0.89196,0.89196,0.89196]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [87.8551,15.5085,96.3051]
+rotation = [0,-0.57498605,0,0.81816321]
+scale = [1.11851,1.11851,1.11851]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [102.9803,14.3388,94.2460]
+rotation = [0,0.21566129,0,0.97646823]
+scale = [0.72840,0.72840,0.72840]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [97.4546,17.6848,92.8282]
+rotation = [0,0.18939884,0,0.98190024]
+scale = [1.06875,1.06875,1.06875]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [82.5882,14.3831,91.8016]
+rotation = [0,0.76658640,0,0.64214118]
+scale = [1.11512,1.11512,1.11512]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [95.5174,17.0712,87.2468]
+rotation = [0,-0.40938511,0,0.91236168]
+scale = [1.10463,1.10463,1.10463]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [93.5218,15.1039,84.9596]
+rotation = [0,0.88382371,0,0.46782011]
+scale = [1.00725,1.00725,1.00725]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [92.5832,16.3757,96.1226]
+rotation = [0,-0.10954189,0,0.99398218]
+scale = [1.04038,1.04038,1.04038]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [96.0229,16.8459,95.0839]
+rotation = [0,-0.98557302,0,0.16925075]
+scale = [0.86619,0.86619,0.86619]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [111.0544,6.8182,66.6722]
+rotation = [0,0.98363417,0,0.18017718]
+scale = [1.11807,1.11807,1.11807]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [113.0539,6.8065,65.2347]
+rotation = [0,0.33160510,0,0.94341828]
+scale = [0.89629,0.89629,0.89629]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [107.0911,12.0494,86.2953]
+rotation = [0,0.73307786,0,0.68014473]
+scale = [0.85242,0.85242,0.85242]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [110.8830,5.8659,62.3960]
+rotation = [0,-0.27469970,0,0.96153007]
+scale = [1.06857,1.06857,1.06857]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [113.4048,9.4507,92.9628]
+rotation = [0,-0.97948092,0,0.20153689]
+scale = [0.71883,0.71883,0.71883]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [108.3589,12.0975,89.5819]
+rotation = [0,-0.70748981,0,0.70672354]
+scale = [1.17519,1.17519,1.17519]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [110.4404,10.9023,90.9400]
+rotation = [0,0.50826997,0,0.86119780]
+scale = [1.12273,1.12273,1.12273]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [116.9307,11.0659,67.2422]
+rotation = [0,0.61788261,0,0.78627036]
+scale = [0.75166,0.75166,0.75166]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [117.8023,12.9761,78.6618]
+rotation = [0,-0.50803215,0,0.86133811]
+scale = [0.74020,0.74020,0.74020]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [116.2657,12.5053,78.1715]
+rotation = [0,0.35761091,0,0.93387067]
+scale = [0.89892,0.89892,0.89892]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [111.6420,6.7308,65.8501]
+rotation = [0,-0.33232504,0,0.94316492]
+scale = [0.86259,0.86259,0.86259]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [110.2248,11.0208,86.7290]
+rotation = [0,-0.72823014,0,0.68533266]
+scale = [0.76991,0.76991,0.76991]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [114.3782,11.6748,82.1162]
+rotation = [0,-0.97046343,0,0.24124826]
+scale = [0.91436,0.91436,0.91436]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [107.4297,10.8987,83.4962]
+rotation = [0,0.99998153,0,0.00607812]
+scale = [0.95891,0.95891,0.95891]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [110.3775,7.6592,71.0759]
+rotation = [0,-0.00028913,0,0.99999996]
+scale = [0.82803,0.82803,0.82803]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [113.5439,11.2939,84.2667]
+rotation = [0,-0.14598743,0,0.98928644]
+scale = [0.74341,0.74341,0.74341]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [118.0381,12.9167,79.8504]
+rotation = [0,-0.10892878,0,0.99404956]
+scale = [0.90922,0.90922,0.90922]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [119.3954,13.7932,73.9699]
+rotation = [0,-0.85665619,0,0.51588775]
+scale = [0.75640,0.75640,0.75640]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [107.3504,7.8836,74.4233]
+rotation = [0,0.47985172,0,0.87734960]
+scale = [1.06267,1.06267,1.06267]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [113.5480,11.3837,82.6523]
+rotation = [0,0.67658122,0,0.73636802]
+scale = [0.83875,0.83875,0.83875]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [117.1699,11.7663,68.4929]
+rotation = [0,0.34941688,0,0.93696736]
+scale = [0.89521,0.89521,0.89521]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [104.5530,9.0125,78.4736]
+rotation = [0,-0.99191800,0,0.12688054]
+scale = [0.84662,0.84662,0.84662]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [107.0288,7.9013,74.6763]
+rotation = [0,-0.95666018,0,0.29120662]
+scale = [1.02139,1.02139,1.02139]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [107.3074,6.9643,70.7798]
+rotation = [0,-0.99341867,0,0.11453968]
+scale = [1.00237,1.00237,1.00237]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [31.4586,7.0814,105.7905]
+rotation = [0,0.61972561,0,0.78481856]
+scale = [0.90192,0.90192,0.90192]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [24.4339,8.5836,113.7837]
+rotation = [0,0.12089509,0,0.99266529]
+scale = [1.03195,1.03195,1.03195]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [48.7573,11.0089,107.0920]
+rotation = [0,-0.16229499,0,0.98674228]
+scale = [0.81552,0.81552,0.81552]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [46.3453,10.2623,114.0314]
+rotation = [0,-0.37705209,0,0.92619205]
+scale = [1.10862,1.10862,1.10862]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [45.2194,10.4810,115.0265]
+rotation = [0,0.98087557,0,0.19463583]
+scale = [1.13723,1.13723,1.13723]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [31.4461,12.0521,118.0907]
+rotation = [0,0.99947555,0,0.03238234]
+scale = [0.71821,0.71821,0.71821]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [39.9807,8.3204,104.6891]
+rotation = [0,0.67999522,0,0.73321654]
+scale = [0.72395,0.72395,0.72395]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [44.7465,10.1269,104.3519]
+rotation = [0,0.85413776,0,0.52004682]
+scale = [1.15974,1.15974,1.15974]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [52.9776,11.1909,111.7637]
+rotation = [0,-0.82140537,0,0.57034482]
+scale = [1.14661,1.14661,1.14661]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [36.5833,11.2931,116.8074]
+rotation = [0,0.94940477,0,0.31405506]
+scale = [1.15357,1.15357,1.15357]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [41.3938,12.6518,118.2754]
+rotation = [0,0.70064822,0,0.71350688]
+scale = [0.99278,0.99278,0.99278]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [28.0982,6.9892,109.8854]
+rotation = [0,-0.73441055,0,0.67870549]
+scale = [1.06025,1.06025,1.06025]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [22.2341,7.6034,112.1097]
+rotation = [0,0.87778548,0,0.47905391]
+scale = [1.05157,1.05157,1.05157]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [23.5689,7.3903,107.8698]
+rotation = [0,0.92809350,0,0.37234722]
+scale = [0.86909,0.86909,0.86909]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [30.7261,10.6046,116.4560]
+rotation = [0,-0.69752785,0,0.71655767]
+scale = [0.73456,0.73456,0.73456]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [40.8697,12.7982,118.4543]
+rotation = [0,0.87082426,0,0.49159445]
+scale = [1.05894,1.05894,1.05894]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [24.4312,7.2369,111.1130]
+rotation = [0,0.97168022,0,0.23629971]
+scale = [1.17640,1.17640,1.17640]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [42.9745,9.1771,106.0906]
+rotation = [0,0.41795018,0,0.90846995]
+scale = [0.93448,0.93448,0.93448]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [46.7443,10.2526,112.6997]
+rotation = [0,-0.99426790,0,0.10691744]
+scale = [1.11210,1.11210,1.11210]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [47.8737,10.4495,112.3052]
+rotation = [0,-0.97248946,0,0.23294687]
+scale = [0.75542,0.75542,0.75542]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [49.8139,10.7549,112.4062]
+rotation = [0,-0.30238488,0,0.95318591]
+scale = [0.81300,0.81300,0.81300]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [39.0923,9.8154,114.4072]
+rotation = [0,-0.47373177,0,0.88066918]
+scale = [0.80187,0.80187,0.80187]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [47.5210,11.7525,116.7689]
+rotation = [0,0.62799328,0,0.77821876]
+scale = [1.03264,1.03264,1.03264]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [44.4439,10.9511,115.9592]
+rotation = [0,0.16484409,0,0.98631964]
+scale = [1.13869,1.13869,1.13869]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [26.7465,7.2578,106.8178]
+rotation = [0,-0.98867517,0,0.15007135]
+scale = [0.81218,0.81218,0.81218]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [40.4773,8.4417,104.9896]
+rotation = [0,0.99196930,0,0.12647890]
+scale = [0.85119,0.85119,0.85119]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [72.0244,6.8372,81.3038]
+rotation = [0,0.65662037,0,0.75422124]
+scale = [1.16663,1.16663,1.16663]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [74.5605,9.0042,86.0921]
+rotation = [0,0.06229284,0,0.99805792]
+scale = [0.84769,0.84769,0.84769]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [74.5038,8.7354,85.4910]
+rotation = [0,-0.95424333,0,0.29903120]
+scale = [0.81268,0.81268,0.81268]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [71.3719,6.4273,78.6179]
+rotation = [0,-0.66363763,0,0.74805420]
+scale = [0.90960,0.90960,0.90960]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [77.3382,7.4784,81.4936]
+rotation = [0,-0.99837890,0,0.05691718]
+scale = [0.83947,0.83947,0.83947]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [78.3132,7.3764,80.8992]
+rotation = [0,0.84773196,0,0.53042485]
+scale = [0.84663,0.84663,0.84663]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [75.4058,6.0878,76.1584]
+rotation = [0,0.11347513,0,0.99354084]
+scale = [0.73369,0.73369,0.73369]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [74.2083,6.3399,78.3277]
+rotation = [0,-0.31421201,0,0.94935284]
+scale = [0.96438,0.96438,0.96438]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [78.0608,6.3375,78.0023]
+rotation = [0,0.43115660,0,0.90227711]
+scale = [1.10645,1.10645,1.10645]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [69.9408,6.4946,78.8684]
+rotation = [0,0.70478978,0,0.70941621]
+scale = [1.00397,1.00397,1.00397]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [16.2232,10.9106,7.9009]
+rotation = [0,-0.89236601,0,0.45131243]
+scale = [0.71380,0.71380,0.71380]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [31.2107,9.2809,8.1154]
+rotation = [0,-0.97498426,0,0.22227393]
+scale = [0.79511,0.79511,0.79511]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [17.8847,5.5195,12.0088]
+rotation = [0,0.99120286,0,0.13235136]
+scale = [0.71551,0.71551,0.71551]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [28.1894,5.1546,12.9435]
+rotation = [0,0.11472660,0,0.99339710]
+scale = [0.80422,0.80422,0.80422]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [19.0008,4.9909,12.4659]
+rotation = [0,0.95837246,0,0.28552099]
+scale = [1.05036,1.05036,1.05036]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [22.0016,10.0250,7.4265]
+rotation = [0,-0.81567945,0,0.57850413]
+scale = [0.82166,0.82166,0.82166]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [33.5319,9.8191,7.5915]
+rotation = [0,-0.95819847,0,0.28610433]
+scale = [0.72083,0.72083,0.72083]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [21.0825,9.1519,8.4723]
+rotation = [0,0.82530404,0,0.56468862]
+scale = [0.99146,0.99146,0.99146]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [32.1518,7.1772,11.1223]
+rotation = [0,0.99865978,0,0.05175561]
+scale = [0.95889,0.95889,0.95889]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [20.9224,8.1481,9.3759]
+rotation = [0,0.98088921,0,0.19456710]
+scale = [1.06382,1.06382,1.06382]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [14.4428,9.1722,9.7668]
+rotation = [0,0.01788498,0,0.99984005]
+scale = [1.15236,1.15236,1.15236]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [24.2797,8.7327,8.5331]
+rotation = [0,0.61116987,0,0.79149946]
+scale = [0.97805,0.97805,0.97805]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [41.5950,7.5298,10.7532]
+rotation = [0,0.92440732,0,0.38140675]
+scale = [0.89212,0.89212,0.89212]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [33.8908,8.8968,8.8428]
+rotation = [0,0.79149652,0,0.61117368]
+scale = [0.73968,0.73968,0.73968]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [28.3900,8.3564,8.9348]
+rotation = [0,0.55018299,0,0.83504412]
+scale = [0.99619,0.99619,0.99619]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [55.6565,4.2520,15.7810]
+rotation = [0,-0.49781974,0,0.86728052]
+scale = [1.16634,1.16634,1.16634]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [68.0227,3.2659,15.7662]
+rotation = [0,0.96078287,0,0.27730178]
+scale = [1.01398,1.01398,1.01398]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [72.6513,6.0875,11.2563]
+rotation = [0,-0.98107656,0,0.19362019]
+scale = [0.87533,0.87533,0.87533]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [68.1672,5.6643,11.9259]
+rotation = [0,-0.62446936,0,0.78104931]
+scale = [1.16040,1.16040,1.16040]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [55.6465,4.2435,15.7968]
+rotation = [0,0.78594248,0,0.61829961]
+scale = [0.98137,0.98137,0.98137]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [68.0908,2.6761,17.5246]
+rotation = [0,-0.73425322,0,0.67887570]
+scale = [0.87952,0.87952,0.87952]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [64.3872,7.1671,11.2239]
+rotation = [0,0.79554510,0,0.60589437]
+scale = [1.08492,1.08492,1.08492]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [55.0764,4.5788,15.3889]
+rotation = [0,0.78962264,0,0.61359277]
+scale = [0.72755,0.72755,0.72755]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [69.2789,2.6833,17.0853]
+rotation = [0,0.97751572,0,0.21086254]
+scale = [0.99080,0.99080,0.99080]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [72.5257,5.1246,11.9786]
+rotation = [0,0.91209781,0,0.40997267]
+scale = [1.07632,1.07632,1.07632]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [67.1333,8.1929,10.2851]
+rotation = [0,0.10098175,0,0.99488828]
+scale = [1.03137,1.03137,1.03137]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [61.7673,4.1098,15.1321]
+rotation = [0,0.92165081,0,0.38802033]
+scale = [0.82265,0.82265,0.82265]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [62.3793,3.3892,17.1845]
+rotation = [0,0.45772869,0,0.88909192]
+scale = [0.77949,0.77949,0.77949]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [58.6423,4.2710,15.2959]
+rotation = [0,0.89432995,0,0.44740802]
+scale = [1.14569,1.14569,1.14569]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [68.4196,2.8879,16.7718]
+rotation = [0,-0.95543035,0,0.29521661]
+scale = [1.04661,1.04661,1.04661]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [78.0332,4.2489,13.0494]
+rotation = [0,-0.65718117,0,0.75373265]
+scale = [0.90239,0.90239,0.90239]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [59.5616,8.2676,10.7588]
+rotation = [0,-0.98610793,0,0.16610584]
+scale = [0.93102,0.93102,0.93102]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [64.1955,3.1572,17.3620]
+rotation = [0,0.94331683,0,0.33189360]
+scale = [1.17393,1.17393,1.17393]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [71.9199,3.6109,13.6886]
+rotation = [0,-0.62086579,0,0.78391687]
+scale = [1.09615,1.09615,1.09615]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [98.8614,9.4128,10.5818]
+rotation = [0,0.93155902,0,0.36359015]
+scale = [1.11034,1.11034,1.11034]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [85.4408,4.8870,13.9572]
+rotation = [0,0.91066876,0,0.41313728]
+scale = [1.07150,1.07150,1.07150]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [90.5812,9.9035,9.6689]
+rotation = [0,0.99905473,0,0.04347014]
+scale = [0.80332,0.80332,0.80332]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [86.0071,6.9000,11.9786]
+rotation = [0,0.50033236,0,0.86583343]
+scale = [0.92825,0.92825,0.92825]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [102.1112,5.9824,13.5456]
+rotation = [0,0.99363584,0,0.11264024]
+scale = [1.12042,1.12042,1.12042]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [92.1204,5.6112,14.4010]
+rotation = [0,-0.47538800,0,0.87977625]
+scale = [0.93295,0.93295,0.93295]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [101.8271,4.9112,14.7602]
+rotation = [0,0.99950246,0,0.03154101]
+scale = [1.10544,1.10544,1.10544]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [101.4502,7.3750,12.2609]
+rotation = [0,-0.79919510,0,0.60107171]
+scale = [0.83274,0.83274,0.83274]
+
+[[objects]]
+shape = "obj/blocking/forest/silver-fir.glb"
+position = [87.5522,6.0018,13.2985]
+rotation = [0,0.91928294,0,0.39359734]
+scale = [1.06524,1.06524,1.06524]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [87.7120,5.4248,13.9214]
+rotation = [0,0.99512898,0,0.09858151]
+scale = [1.16834,1.16834,1.16834]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [94.5183,4.8193,15.1572]
+rotation = [0,0.90924825,0,0.41625427]
+scale = [0.87711,0.87711,0.87711]
+
+[[objects]]
+shape = "obj/blocking/forest/forked-beech.glb"
+position = [95.8820,5.7219,14.4092]
+rotation = [0,0.64260064,0,0.76620129]
+scale = [0.92646,0.92646,0.92646]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [17.4416,15.8078,85.9913]
+rotation = [0,0.62720801,0,-0.77885179]
+scale = [1.34580,1.34580,1.34580]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [17.6799,17.2397,88.9702]
+rotation = [0,0.45933856,0,-0.88826127]
+scale = [2.54738,2.54738,2.54738]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [16.3549,18.1372,92.2896]
+rotation = [0,0.27302638,0,-0.96200655]
+scale = [1.69295,1.69295,1.69295]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [16.7461,18.0021,92.6010]
+rotation = [0,0.07575204,0,-0.99712669]
+scale = [1.73320,1.73320,1.73320]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [18.3699,17.7714,92.4215]
+rotation = [0,-0.12456379,0,-0.99221160]
+scale = [1.90910,1.90910,1.90910]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [16.8824,17.7257,90.3624]
+rotation = [0,-0.31987832,0,-0.94745863]
+scale = [2.95323,2.95323,2.95323]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [18.2318,16.2155,86.9081]
+rotation = [0,-0.50234953,0,-0.86466464]
+scale = [1.92636,1.92636,1.92636]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [19.3296,17.7460,91.5220]
+rotation = [0,-0.66465112,0,-0.74715386]
+scale = [2.26600,2.26600,2.26600]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [17.2856,16.6691,87.7233]
+rotation = [0,-0.80026658,0,-0.59964440]
+scale = [2.43261,2.43261,2.43261]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [17.3327,18.0689,92.0984]
+rotation = [0,-0.90375085,0,-0.42805887]
+scale = [1.81457,1.81457,1.81457]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [17.2416,17.9274,92.8451]
+rotation = [0,-0.97094900,0,-0.23928652]
+scale = [1.28902,1.28902,1.28902]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [17.7857,18.0302,91.3304]
+rotation = [0,-0.99916297,0,-0.04090667]
+scale = [2.02925,2.02925,2.02925]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [17.7900,15.6648,85.8948]
+rotation = [0,-0.98725996,0,0.15911560]
+scale = [1.45681,1.45681,1.45681]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [53.4338,14.0201,93.3508]
+rotation = [0,-0.69661330,0,-0.71744680]
+scale = [1.59580,1.59580,1.59580]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [52.8276,14.7653,100.0751]
+rotation = [0,-0.82566447,0,-0.56416149]
+scale = [1.19733,1.19733,1.19733]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [52.2258,14.8730,96.3111]
+rotation = [0,-0.92156472,0,-0.38822476]
+scale = [2.47964,2.47964,2.47964]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [53.0636,15.1399,96.4727]
+rotation = [0,-0.98046361,0,-0.19670058]
+scale = [2.12979,2.12979,2.12979]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [51.4540,14.6481,99.0917]
+rotation = [0,-0.99999630,0,0.00272124]
+scale = [1.36170,1.36170,1.36170]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [53.3048,14.8084,100.1735]
+rotation = [0,-0.97937855,0,0.20203381]
+scale = [1.39603,1.39603,1.39603]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [52.3529,13.7919,93.2305]
+rotation = [0,-0.91943817,0,0.39323460]
+scale = [1.59038,1.59038,1.59038]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [52.8838,14.5167,100.8325]
+rotation = [0,-0.82258181,0,0.56864679]
+scale = [0.99724,0.99724,0.99724]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [52.0741,12.5378,91.3160]
+rotation = [0,-0.69269830,0,0.72122747]
+scale = [0.87960,0.87960,0.87960]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [52.0479,14.4064,94.5450]
+rotation = [0,-0.53500255,0,0.84485045]
+scale = [1.75934,1.75934,1.75934]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [52.3918,14.6046,100.0455]
+rotation = [0,-0.35582612,0,0.93455218]
+scale = [1.55605,1.55605,1.55605]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [51.7192,12.9013,91.9890]
+rotation = [0,-0.16236307,0,0.98673108]
+scale = [1.30819,1.30819,1.30819]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [52.5747,14.8177,99.4148]
+rotation = [0,0.03761895,0,0.99929216]
+scale = [1.82005,1.82005,1.82005]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [96.4244,17.4143,93.2496]
+rotation = [0,0.76606901,0,0.64275833]
+scale = [2.74853,2.74853,2.74853]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [93.0862,16.5153,95.7979]
+rotation = [0,0.87883535,0,0.47712517]
+scale = [1.06130,1.06130,1.06130]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [92.9711,16.2696,96.0860]
+rotation = [0,0.95631593,0,0.29233515]
+scale = [1.17804,1.17804,1.17804]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [95.2159,17.9341,89.3669]
+rotation = [0,0.99539986,0,0.09580770]
+scale = [1.62184,1.62184,1.62184]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [93.6480,17.2508,94.6385]
+rotation = [0,0.99451790,0,-0.10456648]
+scale = [1.46628,1.46628,1.46628]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [95.0768,18.1872,91.0508]
+rotation = [0,0.95370546,0,-0.30074225]
+scale = [2.01963,2.01963,2.01963]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [93.1626,17.2103,87.9329]
+rotation = [0,0.87460118,0,-0.48484305]
+scale = [1.26155,1.26155,1.26155]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [94.8615,18.1458,91.7362]
+rotation = [0,0.76038114,0,-0.64947711]
+scale = [2.20832,2.20832,2.20832]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [94.0023,17.2083,87.7357]
+rotation = [0,0.61563135,0,-0.78803429]
+scale = [1.11740,1.11740,1.11740]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [94.9255,18.1066,90.1413]
+rotation = [0,0.44616361,0,-0.89495142]
+scale = [1.93651,1.93651,1.93651]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [95.4262,17.5797,88.3571]
+rotation = [0,0.25878212,0,-0.96593572]
+scale = [1.13854,1.13854,1.13854]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [95.1597,16.3597,95.6568]
+rotation = [0,0.06101039,0,-0.99813713]
+scale = [1.67018,1.67018,1.67018]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [94.2511,18.0288,89.5624]
+rotation = [0,-0.13921095,0,-0.99026275]
+scale = [1.51446,1.51446,1.51446]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [111.7488,7.6319,70.8782]
+rotation = [0,-0.68563995,0,0.72794084]
+scale = [2.27139,2.27139,2.27139]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [112.8719,9.1850,73.3769]
+rotation = [0,-0.52674746,0,0.85002183]
+scale = [2.25665,2.25665,2.25665]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [110.3746,7.7543,72.9125]
+rotation = [0,-0.34670576,0,0.93797394]
+scale = [2.16430,2.16430,2.16430]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [112.4918,9.1831,74.0462]
+rotation = [0,-0.15274361,0,0.98826585]
+scale = [1.84136,1.84136,1.84136]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [112.9871,9.7908,74.4657]
+rotation = [0,0.04735129,0,0.99887830]
+scale = [1.19431,1.19431,1.19431]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [112.5054,7.1806,68.0435]
+rotation = [0,0.24554500,0,0.96938519]
+scale = [1.87795,1.87795,1.87795]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [113.8211,8.5660,69.6014]
+rotation = [0,0.43387993,0,0.90097070]
+scale = [2.25263,2.25263,2.25263]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [111.3451,8.3856,73.7089]
+rotation = [0,0.60479433,0,0.79638170]
+scale = [1.54220,1.54220,1.54220]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [110.7945,8.7296,75.5156]
+rotation = [0,0.75142588,0,0.65981751]
+scale = [0.96457,0.96457,0.96457]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [112.1417,7.0520,67.7416]
+rotation = [0,0.86788724,0,0.49676125]
+scale = [1.52490,1.52490,1.52490]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [110.6729,7.4376,71.6668]
+rotation = [0,0.94950241,0,0.31375973]
+scale = [2.83443,2.83443,2.83443]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [111.8862,8.3355,72.8805]
+rotation = [0,0.99299450,0,0.11816058]
+scale = [2.17597,2.17597,2.17597]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [112.2254,9.6333,75.6047]
+rotation = [0,0.99661727,0,-0.08218279]
+scale = [0.81070,0.81070,0.81070]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [47.5435,0.9842,24.0406]
+rotation = [0,0.35736408,0,0.93396516]
+scale = [1.54318,1.54318,1.54318]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [43.9934,0.7919,21.6029]
+rotation = [0,0.53639260,0,0.84396859]
+scale = [2.51161,2.51161,2.51161]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [42.8054,0.2758,21.6382]
+rotation = [0,0.69388463,0,0.72008619]
+scale = [2.86156,2.86156,2.86156]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [41.1659,1.8916,19.2515]
+rotation = [0,0.82351679,0,0.56729190]
+scale = [1.40151,1.40151,1.40151]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [49.2773,1.4791,23.2304]
+rotation = [0,0.92008426,0,0.39172050]
+scale = [0.97024,0.97024,0.97024]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [43.3614,2.2920,18.5113]
+rotation = [0,0.97970981,0,0.20042130]
+scale = [1.34386,1.34386,1.34386]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [46.2369,2.4613,18.8184]
+rotation = [0,0.99999942,0,0.00107506]
+scale = [2.74778,2.74778,2.74778]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [44.3155,1.7247,19.6133]
+rotation = [0,0.98013847,0,-0.19831434]
+scale = [2.45293,2.45293,2.45293]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [44.0639,3.4166,16.5402]
+rotation = [0,0.92092438,0,-0.38974130]
+scale = [1.18862,1.18862,1.18862]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [40.3632,1.8464,19.5010]
+rotation = [0,0.82473464,0,-0.56551992]
+scale = [0.98205,0.98205,0.98205]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [43.4129,1.4229,19.7786]
+rotation = [0,0.69543131,0,-0.71859258]
+scale = [2.28011,2.28011,2.28011]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [48.8037,1.5674,23.0591]
+rotation = [0,0.53820600,0,-0.84281333]
+scale = [1.20308,1.20308,1.20308]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [41.5718,2.6118,18.5051]
+rotation = [0,0.35937140,0,-0.93319462]
+scale = [0.89398,0.89398,0.89398]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [77.3878,2.1089,15.8339]
+rotation = [0,-0.43129400,0,0.90221144]
+scale = [1.73846,1.73846,1.73846]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [77.0180,1.1785,18.3713]
+rotation = [0,-0.24276361,0,0.97008548]
+scale = [1.88696,1.88696,1.88696]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [73.6391,0.8339,23.0132]
+rotation = [0,-0.04448612,0,0.99901000]
+scale = [1.11236,1.11236,1.11236]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [75.1549,0.7047,21.7464]
+rotation = [0,0.15557751,0,0.98782369]
+scale = [1.93129,1.93129,1.93129]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [75.9714,1.3545,17.9268]
+rotation = [0,0.34939461,0,0.93697567]
+scale = [2.29106,2.29106,2.29106]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [79.2370,2.2480,15.8883]
+rotation = [0,0.52918332,0,0.84850752]
+scale = [1.07275,1.07275,1.07275]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [77.6879,1.8496,16.5196]
+rotation = [0,0.68772500,0,0.72597130]
+scale = [1.43737,1.43737,1.43737]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [76.7733,0.8992,19.2168]
+rotation = [0,0.81865411,0,0.57428690]
+scale = [1.98772,1.98772,1.98772]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [77.1879,0.8062,19.2884]
+rotation = [0,0.91671378,0,0.39954454]
+scale = [2.20090,2.20090,2.20090]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [75.9227,0.6294,20.9859]
+rotation = [0,0.97796685,0,0.20876023]
+scale = [2.41473,2.41473,2.41473]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [79.3481,1.6567,16.8780]
+rotation = [0,0.99995398,0,0.00959408]
+scale = [1.60075,1.60075,1.60075]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [74.2118,1.3081,18.7158]
+rotation = [0,0.98179236,0,-0.18995729]
+scale = [2.01234,2.01234,2.01234]
+
+[[objects]]
+shape = "obj/blocking/tower/fallen-ashlar.glb"
+position = [71.7174,0.9468,21.5095]
+rotation = [0,0.92421119,0,-0.38188175]
+scale = [0.78397,0.78397,0.78397]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [13.5620,3.5114,18.3639]
+rotation = [0,0.77286178,0,0.63457440]
+scale = [1.23947,1.23947,1.23947]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [12.5823,3.5033,20.0267]
+rotation = [0,0.76436673,0,0.64478175]
+scale = [0.88245,0.88245,0.88245]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [12.6278,3.4703,20.0307]
+rotation = [0,0.91519971,0,0.40300062]
+scale = [1.20425,1.20425,1.20425]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [12.8619,2.5165,23.2318]
+rotation = [0,-0.99996826,0,0.00796736]
+scale = [1.26876,1.26876,1.26876]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [15.6437,3.2256,18.3580]
+rotation = [0,0.31646612,0,0.94860381]
+scale = [0.96471,0.96471,0.96471]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [13.0325,2.7954,22.1269]
+rotation = [0,0.47946981,0,0.87755837]
+scale = [0.93860,0.93860,0.93860]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [15.2613,2.0715,20.1658]
+rotation = [0,0.98834265,0,0.15224586]
+scale = [1.23930,1.23930,1.23930]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [14.0472,2.5488,20.3112]
+rotation = [0,-0.99835877,0,0.05726920]
+scale = [1.26560,1.26560,1.26560]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [16.1154,3.2651,18.1557]
+rotation = [0,0.21537509,0,0.97653140]
+scale = [1.29191,1.29191,1.29191]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [12.7149,3.0407,22.2532]
+rotation = [0,0.99927507,0,0.03807010]
+scale = [1.25301,1.25301,1.25301]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [14.6585,1.9997,20.9836]
+rotation = [0,0.37392059,0,0.92746072]
+scale = [0.89464,0.89464,0.89464]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [15.7534,2.3113,19.4697]
+rotation = [0,-0.99579583,0,0.09160053]
+scale = [0.80238,0.80238,0.80238]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [14.8001,3.0184,18.9113]
+rotation = [0,0.95822516,0,0.28601493]
+scale = [1.10916,1.10916,1.10916]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [12.5627,3.5033,20.1333]
+rotation = [0,-0.99541615,0,0.09563837]
+scale = [0.97081,0.97081,0.97081]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [14.5741,3.6472,17.9731]
+rotation = [0,0.44284806,0,0.89659667]
+scale = [0.79715,0.79715,0.79715]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [25.9227,2.6628,16.5354]
+rotation = [0,-0.84377057,0,0.53670405]
+scale = [0.91240,0.91240,0.91240]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [27.5410,3.0714,15.5664]
+rotation = [0,0.08675145,0,0.99622999]
+scale = [1.09730,1.09730,1.09730]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [26.1739,2.7438,17.1724]
+rotation = [0,0.23310920,0,0.97245057]
+scale = [0.95560,0.95560,0.95560]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [29.7514,2.9407,15.8594]
+rotation = [0,0.15012999,0,0.98866627]
+scale = [1.14232,1.14232,1.14232]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [26.9221,3.0348,15.2166]
+rotation = [0,-0.90556026,0,0.42421765]
+scale = [1.10827,1.10827,1.10827]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [19.0039,3.2694,16.4977]
+rotation = [0,0.45315846,0,0.89142998]
+scale = [0.88337,0.88337,0.88337]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [27.9974,2.8019,16.2600]
+rotation = [0,-0.96888651,0,0.24750542]
+scale = [1.20584,1.20584,1.20584]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [26.0880,2.6692,15.7439]
+rotation = [0,0.79628845,0,0.60491710]
+scale = [0.92327,0.92327,0.92327]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [24.7272,2.3333,14.5912]
+rotation = [0,-0.04434170,0,0.99901642]
+scale = [1.27545,1.27545,1.27545]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [22.3509,2.0711,15.8688]
+rotation = [0,-0.82409152,0,0.56645667]
+scale = [0.94561,0.94561,0.94561]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [25.3870,3.6413,13.1083]
+rotation = [0,0.22269635,0,0.97488786]
+scale = [1.04737,1.04737,1.04737]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [21.1474,2.1710,17.5568]
+rotation = [0,-0.54416056,0,0.83898110]
+scale = [0.83119,0.83119,0.83119]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [27.4833,2.6094,17.2062]
+rotation = [0,-0.25090881,0,0.96801073]
+scale = [1.03561,1.03561,1.03561]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [30.4424,3.3329,15.4396]
+rotation = [0,0.66216766,0,0.74935572]
+scale = [0.80896,0.80896,0.80896]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [31.3825,2.9224,15.6944]
+rotation = [0,-0.35273925,0,0.93572166]
+scale = [1.03231,1.03231,1.03231]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [22.8139,2.0250,15.3045]
+rotation = [0,-0.77361574,0,0.63365502]
+scale = [1.22148,1.22148,1.22148]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [22.1648,2.2034,18.1550]
+rotation = [0,-0.78983705,0,0.61331675]
+scale = [0.82381,0.82381,0.82381]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [24.7171,2.6509,13.9530]
+rotation = [0,0.13167705,0,0.99129267]
+scale = [1.15709,1.15709,1.15709]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [18.3564,2.6523,17.9188]
+rotation = [0,-0.87229783,0,0.48897495]
+scale = [0.91864,0.91864,0.91864]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [26.3253,2.7528,17.3500]
+rotation = [0,-0.93504926,0,0.35451781]
+scale = [0.95725,0.95725,0.95725]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [23.3117,2.5111,18.5254]
+rotation = [0,0.64395617,0,0.76506239]
+scale = [0.89116,0.89116,0.89116]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [23.9557,2.0882,15.6055]
+rotation = [0,-0.81837619,0,0.57468288]
+scale = [0.92559,0.92559,0.92559]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [24.2012,2.1238,15.4677]
+rotation = [0,-0.81403367,0,0.58081768]
+scale = [1.17304,1.17304,1.17304]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [21.4196,2.1347,17.7763]
+rotation = [0,0.80641064,0,0.59135597]
+scale = [1.03746,1.03746,1.03746]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [29.3942,2.4300,16.5082]
+rotation = [0,0.15160195,0,0.98844163]
+scale = [0.76638,0.76638,0.76638]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [19.6542,2.6969,17.0456]
+rotation = [0,-0.19211624,0,0.98137218]
+scale = [1.29423,1.29423,1.29423]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [37.9299,2.6375,18.8672]
+rotation = [0,0.94777104,0,0.31895149]
+scale = [1.06070,1.06070,1.06070]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [39.6941,3.3005,18.2737]
+rotation = [0,0.21089633,0,0.97750843]
+scale = [0.82686,0.82686,0.82686]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [36.8721,1.9935,19.5311]
+rotation = [0,0.95850986,0,0.28505937]
+scale = [1.07938,1.07938,1.07938]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [34.5820,3.4281,15.4262]
+rotation = [0,-0.84137863,0,0.54044612]
+scale = [0.84957,0.84957,0.84957]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [37.1798,2.0558,19.5415]
+rotation = [0,0.49074672,0,0.87130228]
+scale = [0.91242,0.91242,0.91242]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [38.0681,2.5738,18.9814]
+rotation = [0,0.82172567,0,0.56988325]
+scale = [1.26055,1.26055,1.26055]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [33.3190,2.7009,15.8732]
+rotation = [0,-0.11272188,0,0.99362658]
+scale = [0.84625,0.84625,0.84625]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [50.4134,3.3394,19.1519]
+rotation = [0,0.24569261,0,0.96934779]
+scale = [1.09595,1.09595,1.09595]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [49.7189,2.0771,22.4510]
+rotation = [0,0.09068863,0,0.99587930]
+scale = [0.88593,0.88593,0.88593]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [51.1042,2.1943,21.9819]
+rotation = [0,-0.16541302,0,0.98622438]
+scale = [1.00234,1.00234,1.00234]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [53.8356,3.2445,18.3887]
+rotation = [0,0.02703646,0,0.99963445]
+scale = [0.93141,0.93141,0.93141]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [49.2522,3.4700,18.7183]
+rotation = [0,0.99019086,0,0.13972134]
+scale = [0.79784,0.79784,0.79784]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [52.3917,2.5926,20.6292]
+rotation = [0,-0.97448428,0,0.22445577]
+scale = [1.27145,1.27145,1.27145]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [48.6324,2.0205,22.6471]
+rotation = [0,-0.12136758,0,0.99260763]
+scale = [1.12086,1.12086,1.12086]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [51.7230,3.2919,18.7617]
+rotation = [0,-0.49256862,0,0.87027361]
+scale = [0.90499,0.90499,0.90499]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [49.3675,2.0650,22.5164]
+rotation = [0,0.07516363,0,0.99717121]
+scale = [0.78709,0.78709,0.78709]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [51.8420,2.8498,20.0891]
+rotation = [0,-0.98402725,0,0.17801791]
+scale = [1.21040,1.21040,1.21040]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [51.2172,3.1635,19.4078]
+rotation = [0,-0.92167205,0,0.38796989]
+scale = [1.06592,1.06592,1.06592]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [48.5446,3.4338,18.4606]
+rotation = [0,-0.56978131,0,0.82179636]
+scale = [0.96518,0.96518,0.96518]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [51.8073,2.9531,19.7927]
+rotation = [0,-0.74793915,0,0.66376730]
+scale = [1.06148,1.06148,1.06148]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [48.5271,2.4365,21.9523]
+rotation = [0,-0.63674135,0,0.77107746]
+scale = [0.98202,0.98202,0.98202]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [80.6844,2.8538,15.4125]
+rotation = [0,0.83426584,0,0.55136241]
+scale = [1.08732,1.08732,1.08732]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [83.6490,2.9754,15.8398]
+rotation = [0,-0.41235290,0,0.91102420]
+scale = [1.17814,1.17814,1.17814]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [79.3636,2.5365,15.7005]
+rotation = [0,0.58899661,0,0.80813550]
+scale = [0.91988,0.91988,0.91988]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [85.2513,3.5970,15.4088]
+rotation = [0,-0.67407492,0,0.73866298]
+scale = [0.86152,0.86152,0.86152]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [77.3796,3.0963,14.5441]
+rotation = [0,-0.51485988,0,0.85727435]
+scale = [1.03756,1.03756,1.03756]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [77.3929,2.9191,14.8332]
+rotation = [0,0.63538474,0,0.77219572]
+scale = [1.15067,1.15067,1.15067]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [77.8029,2.9354,14.8457]
+rotation = [0,0.58003220,0,0.81459355]
+scale = [1.28231,1.28231,1.28231]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [85.9389,2.4057,16.9599]
+rotation = [0,0.78948141,0,0.61377447]
+scale = [1.17434,1.17434,1.17434]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [78.2537,2.7514,15.2006]
+rotation = [0,0.76913644,0,0.63908461]
+scale = [0.99173,0.99173,0.99173]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [78.9013,3.3359,14.3954]
+rotation = [0,-0.74995771,0,0.66148578]
+scale = [0.86611,0.86611,0.86611]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [78.3053,2.6941,15.3043]
+rotation = [0,0.67044325,0,0.74196081]
+scale = [1.11831,1.11831,1.11831]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [85.8430,2.6718,16.6151]
+rotation = [0,0.55894119,0,0.82920730]
+scale = [0.77790,0.77790,0.77790]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [48.0640,6.1556,65.1911]
+rotation = [0,0.81945813,0,0.57313905]
+scale = [0.81311,0.81311,0.81311]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [51.9633,5.8448,61.8900]
+rotation = [0,-0.96868181,0,0.24830537]
+scale = [0.75686,0.75686,0.75686]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [59.9633,7.0865,64.8900]
+rotation = [0,0.99918134,0,0.04045560]
+scale = [0.79035,0.79035,0.79035]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [68.1744,7.1136,71.0728]
+rotation = [0,-0.52757168,0,0.84951052]
+scale = [0.81784,0.81784,0.81784]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [65.0640,7.0724,63.1911]
+rotation = [0,0.98053671,0,0.19633582]
+scale = [1.02498,1.02498,1.02498]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [68.9633,6.6896,59.8900]
+rotation = [0,0.11792453,0,0.99302256]
+scale = [1.07820,1.07820,1.07820]
+
+[[objects]]
+shape = "obj/blocking/forest/low-coppice.glb"
+position = [77.1744,6.3966,66.0728]
+rotation = [0,-0.45612373,0,0.88991637]
+scale = [0.96569,0.96569,0.96569]
+
+[[objects]]
+shape = "obj/blocking/lockyard/net-shed.glb"
+position = [85.0000,5.6227,57.0000]
+rotation = [0,-0.24192190,0,0.97029573]
+scale = [0.94000,0.94000,0.94000]
+
+[[objects]]
+shape = "obj/blocking/lockyard/net-shed.glb"
+position = [95.0000,4.6792,61.0000]
+rotation = [0,0.27563736,0,0.96126170]
+scale = [0.81000,0.81000,0.81000]
+
+[[objects]]
+shape = "obj/blocking/lockyard/net-shed.glb"
+position = [105.0000,4.5058,55.0000]
+rotation = [0,0.51503807,0,0.85716730]
+scale = [0.73000,0.73000,0.73000]
+
+[[objects]]
+shape = "obj/blocking/lockyard/net-shed.glb"
+position = [89.0000,4.9545,70.0000]
+rotation = [0,-0.10452846,0,0.99452190]
+scale = [0.72000,0.72000,0.72000]
+
+[[objects]]
+shape = "obj/blocking/ferry/sample-rack.glb"
+position = [87.0000,5.1782,53.0000]
+rotation = [0,0.06975647,0,0.99756405]
+scale = [1.00000,1.00000,1.00000]
+
+[[objects]]
+shape = "obj/blocking/supply-chest.glb"
+position = [99.0000,4.5630,56.0000]
+rotation = [0,-0.23344536,0,0.97236992]
+scale = [0.85000,0.85000,0.85000]
+
+[[objects]]
+shape = "obj/blocking/ferry/quench-trough.glb"
+position = [101.0000,4.6939,61.0000]
+rotation = [0,0.48480962,0,0.87461971]
+scale = [0.90000,0.90000,0.90000]
+
+[[objects]]
+shape = "obj/decor/accord-road-banner.glb"
+position = [86.0000,4.7035,49.0000]
+rotation = [0,0.08715574,0,0.99619470]
+scale = [0.75000,0.75000,0.75000]
+
+[[objects]]
+shape = "obj/blocking/sedge/mooring-bitts.glb"
+position = [82.0000,5.6035,54.0000]
+rotation = [0,0.06975647,0,0.99756405]
+scale = [0.85000,0.85000,0.85000]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [5.9669,13.5197,53.1018]
+rotation = [0,-0.93937969,0,0.34287870]
+scale = [0.89128,0.89128,0.89128]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [3.4115,12.7585,42.9726]
+rotation = [0,0.35393872,0,0.93526862]
+scale = [1.02925,1.02925,1.02925]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [2.4895,12.8731,42.8859]
+rotation = [0,0.77244558,0,0.63508096]
+scale = [0.82429,0.82429,0.82429]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [3.1713,15.4348,51.8294]
+rotation = [0,0.96055724,0,0.27808233]
+scale = [0.76898,0.76898,0.76898]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [5.3883,14.0048,52.6179]
+rotation = [0,0.35248968,0,0.93581570]
+scale = [0.88977,0.88977,0.88977]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [8.4333,9.4805,43.2120]
+rotation = [0,-0.70163544,0,0.71253611]
+scale = [1.14415,1.14415,1.14415]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [7.5849,10.0483,42.7994]
+rotation = [0,-0.37982333,0,0.92505905]
+scale = [0.87744,0.87744,0.87744]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [7.1759,10.6964,43.4637]
+rotation = [0,0.53160868,0,0.84699009]
+scale = [0.97561,0.97561,0.97561]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [7.8994,11.4210,53.7760]
+rotation = [0,0.03819793,0,0.99927019]
+scale = [0.87610,0.87610,0.87610]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [7.6161,11.5342,51.5113]
+rotation = [0,0.32691508,0,0.94505372]
+scale = [0.91306,0.91306,0.91306]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [13.4707,5.0510,42.6975]
+rotation = [0,-0.94458455,0,0.32826823]
+scale = [0.84122,0.84122,0.84122]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [14.3478,4.6038,51.5363]
+rotation = [0,0.99150896,0,0.13003837]
+scale = [0.92866,0.92866,0.92866]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [13.9855,5.0359,44.1481]
+rotation = [0,0.53608594,0,0.84416341]
+scale = [0.94416,0.94416,0.94416]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [14.5380,4.3954,42.9102]
+rotation = [0,0.06533374,0,0.99786347]
+scale = [0.85708,0.85708,0.85708]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [12.4392,6.1439,51.0169]
+rotation = [0,0.29996537,0,0.95395009]
+scale = [0.99571,0.99571,0.99571]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [17.3408,3.1307,42.7884]
+rotation = [0,0.69406176,0,0.71991546]
+scale = [0.99147,0.99147,0.99147]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [33.6199,3.9294,51.1342]
+rotation = [0,0.96104800,0,0.27638150]
+scale = [1.14308,1.14308,1.14308]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [33.0328,3.1374,43.0500]
+rotation = [0,0.99986613,0,0.01636206]
+scale = [0.81743,0.81743,0.81743]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [33.9887,2.8455,42.1903]
+rotation = [0,0.16098388,0,0.98695704]
+scale = [1.08453,1.08453,1.08453]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [34.6152,4.0283,52.7787]
+rotation = [0,-0.41888512,0,0.90803924]
+scale = [0.97059,0.97059,0.97059]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [35.0598,4.0548,53.2924]
+rotation = [0,0.57815846,0,0.81592450]
+scale = [1.15215,1.15215,1.15215]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [40.5531,2.8432,42.2854]
+rotation = [0,0.85350477,0,0.52108503]
+scale = [0.82972,0.82972,0.82972]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [37.7943,3.9316,50.0966]
+rotation = [0,-0.84948103,0,0.52761916]
+scale = [1.10029,1.10029,1.10029]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [40.9128,4.0805,52.7222]
+rotation = [0,-0.66742882,0,0.74467360]
+scale = [0.96513,0.96513,0.96513]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [39.9537,2.7884,42.1180]
+rotation = [0,-0.06942944,0,0.99758686]
+scale = [0.92093,0.92093,0.92093]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [40.2861,2.8245,42.2286]
+rotation = [0,0.42800631,0,0.90377575]
+scale = [0.90570,0.90570,0.90570]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [45.1338,3.2240,43.3316]
+rotation = [0,0.67765070,0,0.73538393]
+scale = [0.84777,0.84777,0.84777]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [43.4577,4.1302,52.8091]
+rotation = [0,-0.75075960,0,0.66057553]
+scale = [1.01694,1.01694,1.01694]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [42.9572,2.7663,42.0323]
+rotation = [0,0.70345463,0,0.71074017]
+scale = [0.81042,0.81042,0.81042]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [44.4289,2.8048,42.1043]
+rotation = [0,-0.80756468,0,0.58977902]
+scale = [0.78157,0.78157,0.78157]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [44.6138,3.3212,43.6450]
+rotation = [0,0.94179472,0,0.33618851]
+scale = [0.80290,0.80290,0.80290]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [50.5787,4.3191,52.9040]
+rotation = [0,-0.11278684,0,0.99361921]
+scale = [0.86663,0.86663,0.86663]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [48.6840,4.1153,50.5931]
+rotation = [0,0.98870678,0,0.14986295]
+scale = [1.05242,1.05242,1.05242]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [50.2578,4.2853,52.6634]
+rotation = [0,0.82590882,0,0.56380371]
+scale = [0.87793,0.87793,0.87793]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [50.4219,4.1498,50.7757]
+rotation = [0,-0.98608454,0,0.16624461]
+scale = [0.83078,0.83078,0.83078]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [49.5261,3.1882,42.8556]
+rotation = [0,0.57613611,0,0.81735377]
+scale = [0.89690,0.89690,0.89690]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [53.5608,3.1555,42.1072]
+rotation = [0,-0.03237113,0,0.99947592]
+scale = [1.07994,1.07994,1.07994]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [52.5609,3.0899,42.1002]
+rotation = [0,0.47304598,0,0.88103774]
+scale = [0.78226,0.78226,0.78226]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [52.9342,4.3811,52.7285]
+rotation = [0,0.58427837,0,0.81155331]
+scale = [0.82504,0.82504,0.82504]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [52.7598,4.1686,49.9282]
+rotation = [0,0.35593060,0,0.93451239]
+scale = [0.89596,0.89596,0.89596]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [53.1781,2.9649,41.6072]
+rotation = [0,-0.82024126,0,0.57201773]
+scale = [0.84244,0.84244,0.84244]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [59.4229,3.2088,40.7814]
+rotation = [0,-0.98655867,0,0.16340742]
+scale = [1.07956,1.07956,1.07956]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [60.6629,3.5122,41.3210]
+rotation = [0,-0.50466446,0,0.86331558]
+scale = [1.12336,1.12336,1.12336]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [58.4814,4.2123,48.8826]
+rotation = [0,-0.15969064,0,0.98716711]
+scale = [1.15320,1.15320,1.15320]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [58.4987,3.4190,41.6908]
+rotation = [0,0.55650289,0,0.83084567]
+scale = [0.76558,0.76558,0.76558]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [59.2704,4.4766,51.4363]
+rotation = [0,0.72544538,0,0.68827974]
+scale = [1.03514,1.03514,1.03514]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [63.1632,4.1942,47.2759]
+rotation = [0,0.79404537,0,0.60785850]
+scale = [0.75572,0.75572,0.75572]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [63.5518,3.3954,40.0152]
+rotation = [0,0.99527611,0,0.09708479]
+scale = [0.84407,0.84407,0.84407]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [65.4581,4.4468,49.3063]
+rotation = [0,0.65313513,0,0.75724138]
+scale = [0.79432,0.79432,0.79432]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [63.4180,3.3519,39.9273]
+rotation = [0,-0.88232696,0,0.47063694]
+scale = [0.86540,0.86540,0.86540]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [64.5752,3.3984,39.6746]
+rotation = [0,-0.07084685,0,0.99748720]
+scale = [1.09600,1.09600,1.09600]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [68.3716,3.3230,38.1425]
+rotation = [0,0.10620315,0,0.99434445]
+scale = [1.03216,1.03216,1.03216]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [69.3374,3.0780,37.0571]
+rotation = [0,0.86926044,0,0.49435442]
+scale = [1.14333,1.14333,1.14333]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [67.0007,4.1628,46.4899]
+rotation = [0,-0.99202078,0,0.12607447]
+scale = [0.76610,0.76610,0.76610]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [68.3327,3.4303,38.4890]
+rotation = [0,0.56805004,0,0.82299401]
+scale = [0.83726,0.83726,0.83726]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [69.0286,3.0646,37.1164]
+rotation = [0,-0.98620093,0,0.16555281]
+scale = [0.86623,0.86623,0.86623]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [75.5682,3.9953,43.3188]
+rotation = [0,0.32294011,0,0.94641940]
+scale = [1.01783,1.01783,1.01783]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [72.9048,3.4196,37.0623]
+rotation = [0,0.98639387,0,0.16439929]
+scale = [0.90459,0.90459,0.90459]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [74.4323,3.2736,36.2206]
+rotation = [0,0.80534967,0,0.59280006]
+scale = [1.08445,1.08445,1.08445]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [73.8398,3.0063,35.5141]
+rotation = [0,-0.83188961,0,0.55494115]
+scale = [0.94528,0.94528,0.94528]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [74.7419,4.2248,45.7918]
+rotation = [0,-0.86683697,0,0.49859169]
+scale = [1.14117,1.14117,1.14117]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [78.9663,3.9789,43.7517]
+rotation = [0,0.10146897,0,0.99483870]
+scale = [0.86377,0.86377,0.86377]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [77.0156,2.9239,34.5952]
+rotation = [0,0.46724088,0,0.88413006]
+scale = [1.12039,1.12039,1.12039]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [80.3211,3.2754,35.3693]
+rotation = [0,0.93344763,0,0.35871371]
+scale = [0.97392,0.97392,0.97392]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [79.2548,4.0754,44.4629]
+rotation = [0,-0.83302842,0,0.55323020]
+scale = [0.77783,0.77783,0.77783]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [80.9810,3.8839,42.1715]
+rotation = [0,0.71527664,0,0.69884142]
+scale = [1.12858,1.12858,1.12858]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [83.3163,3.2484,35.2961]
+rotation = [0,-0.85138936,0,0.52453423]
+scale = [1.02322,1.02322,1.02322]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [82.5917,2.9426,34.2830]
+rotation = [0,0.59325243,0,0.80501650]
+scale = [0.85494,0.85494,0.85494]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [85.3972,2.7991,34.0546]
+rotation = [0,0.99817923,0,0.06031772]
+scale = [1.05026,1.05026,1.05026]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [85.1439,4.0718,44.8713]
+rotation = [0,0.34167666,0,0.93981757]
+scale = [0.75904,0.75904,0.75904]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [82.4621,4.1207,44.8889]
+rotation = [0,0.35031524,0,0.93663186]
+scale = [1.09341,1.09341,1.09341]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [95.7635,3.0331,37.7306]
+rotation = [0,0.17820520,0,0.98399335]
+scale = [0.79168,0.79168,0.79168]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [97.5108,2.9067,38.0261]
+rotation = [0,0.64563160,0,0.76364903]
+scale = [0.98075,0.98075,0.98075]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [100.1181,4.0912,49.4861]
+rotation = [0,-0.87172072,0,0.49000305]
+scale = [0.91106,0.91106,0.91106]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [97.1419,4.0213,47.8920]
+rotation = [0,-0.23286540,0,0.97250897]
+scale = [1.02160,1.02160,1.02160]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [97.6031,3.1272,38.7480]
+rotation = [0,-0.52309068,0,0.85227703]
+scale = [1.14306,1.14306,1.14306]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [100.7312,3.0580,39.7883]
+rotation = [0,0.01778560,0,0.99984182]
+scale = [1.03989,1.03989,1.03989]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [103.1700,4.1771,51.1434]
+rotation = [0,-0.39979018,0,0.91660668]
+scale = [1.14470,1.14470,1.14470]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [104.4947,3.2196,41.7065]
+rotation = [0,-0.97187287,0,0.23550608]
+scale = [1.05357,1.05357,1.05357]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [104.1536,3.9505,48.8867]
+rotation = [0,0.98814866,0,0.15349991]
+scale = [1.05663,1.05663,1.05663]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [104.6956,3.9586,48.8802]
+rotation = [0,0.57575698,0,0.81762087]
+scale = [0.92803,0.92803,0.92803]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [102.0276,3.9929,49.1952]
+rotation = [0,-0.21689822,0,0.97619422]
+scale = [0.93747,0.93747,0.93747]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [109.2071,4.3872,53.5520]
+rotation = [0,-0.09056942,0,0.99589014]
+scale = [0.76866,0.76866,0.76866]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [109.5297,4.3577,53.3165]
+rotation = [0,0.27925838,0,0.96021600]
+scale = [0.86655,0.86655,0.86655]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [108.7745,4.1355,51.5972]
+rotation = [0,0.76563402,0,0.64327642]
+scale = [0.85552,0.85552,0.85552]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [108.3053,3.5655,41.9684]
+rotation = [0,0.93962534,0,0.34220495]
+scale = [1.05494,1.05494,1.05494]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [110.9731,5.6824,43.8315]
+rotation = [0,-0.55162080,0,0.83409502]
+scale = [1.08111,1.08111,1.08111]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [113.1956,7.4563,44.4089]
+rotation = [0,-0.94156485,0,0.33683177]
+scale = [0.89334,0.89334,0.89334]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [114.6618,4.7131,53.2308]
+rotation = [0,-0.90591938,0,0.42345022]
+scale = [1.06300,1.06300,1.06300]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [112.9829,4.5857,54.7729]
+rotation = [0,-0.31597045,0,0.94876903]
+scale = [1.11038,1.11038,1.11038]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [113.0940,7.4606,44.5124]
+rotation = [0,0.97607066,0,0.21745360]
+scale = [1.12745,1.12745,1.12745]
+
+[[objects]]
+shape = "obj/decor/meadow/oxeye-drift.glb"
+position = [115.1287,4.9293,53.7868]
+rotation = [0,-0.04782179,0,0.99885588]
+scale = [1.13942,1.13942,1.13942]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [118.7402,8.7048,54.6715]
+rotation = [0,0.99397125,0,0.10964099]
+scale = [1.07504,1.07504,1.07504]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [118.8334,8.7223,54.0341]
+rotation = [0,0.86706303,0,0.49819846]
+scale = [0.79503,0.79503,0.79503]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [118.0608,7.8533,55.3470]
+rotation = [0,0.02393396,0,0.99971354]
+scale = [1.12680,1.12680,1.12680]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [119.4316,9.5072,52.8415]
+rotation = [0,-0.51996854,0,0.85418541]
+scale = [1.14835,1.14835,1.14835]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [117.2830,6.6173,52.8648]
+rotation = [0,-0.59269536,0,0.80542672]
+scale = [0.83925,0.83925,0.83925]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [122.8439,14.7136,52.2526]
+rotation = [0,-0.93839902,0,0.34555359]
+scale = [1.10930,1.10930,1.10930]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [123.2766,12.9555,44.9041]
+rotation = [0,0.83901085,0,0.54411468]
+scale = [0.94194,0.94194,0.94194]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [123.4278,12.5723,44.0575]
+rotation = [0,-0.03585530,0,0.99935699]
+scale = [1.10257,1.10257,1.10257]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [122.5938,12.0990,44.2010]
+rotation = [0,-0.65455551,0,0.75601395]
+scale = [0.87713,0.87713,0.87713]
+
+[[objects]]
+shape = "obj/decor/meadow/white-clover.glb"
+position = [123.1351,12.6999,44.6165]
+rotation = [0,-0.90525589,0,0.42486678]
+scale = [1.04765,1.04765,1.04765]
+
+[[objects]]
+shape = "obj/blocking/sedge/rope-punt.glb"
+position = [21.0000,2.4300,36.8000]
+rotation = [0,0.66913061,0,0.74314483]
+scale = [1.00000,1.00000,1.00000]
+
+[[objects]]
+shape = "obj/blocking/sedge/pile-landing.glb"
+position = [24.0000,2.5700,40.0000]
+rotation = [0,0.00000000,0,1.00000000]
+scale = [1.00000,1.00000,1.00000]
+
+[[objects]]
+shape = "obj/blocking/sedge/tow-capstan.glb"
+position = [28.8000,3.3000,43.5000]
+rotation = [0,0.13052619,0,0.99144486]
+scale = [1.00000,1.00000,1.00000]
+
+[[objects]]
+shape = "obj/blocking/sedge/mooring-bitts.glb"
+position = [21.5000,2.5220,41.3000]
+rotation = [0,0.17364818,0,0.98480775]
+scale = [1.00000,1.00000,1.00000]
+
+[[objects]]
+shape = "obj/blocking/sedge/mooring-bitts.glb"
+position = [26.4000,2.3979,40.8000]
+rotation = [0,-0.12186934,0,0.99254615]
+scale = [0.86000,0.86000,0.86000]
+
+[[objects]]
+shape = "obj/blocking/sedge/last-gauge.glb"
+position = [90.0000,2.6367,34.5000]
+rotation = [0,0.07845910,0,0.99691733]
+scale = [1.00000,1.00000,1.00000]
+
+[[objects]]
+shape = "obj/blocking/sedge/passage-bell.glb"
+position = [92.6000,3.7270,39.5000]
+rotation = [0,-0.15643447,0,0.98768834]
+scale = [1.00000,1.00000,1.00000]
+
+[[objects]]
+shape = "obj/blocking/sedge/passage-bell.glb"
+position = [20.1000,3.8776,45.4000]
+rotation = [0,0.21643961,0,0.97629601]
+scale = [0.88000,0.88000,0.88000]
+
+[[objects]]
+shape = "obj/blocking/charter/lockkeepers-hall.glb"
+position = [81.0000,6.0496,63.0000]
+rotation = [0,0.00000000,0,1.00000000]
+scale = [1.00000,1.00000,1.00000]
+
+[[objects]]
+shape = "obj/blocking/charter/charter-desk.glb"
+position = [81.0000,6.0955,61.8000]
+rotation = [0,0.00000000,0,1.00000000]
+scale = [1.00000,1.00000,1.00000]
+
+[[objects]]
+shape = "obj/blocking/charter/roll-of-names.glb"
+position = [77.8000,6.4911,63.0000]
+rotation = [0,0.00000000,0,1.00000000]
+scale = [1.00000,1.00000,1.00000]
+
+[[objects]]
+shape = "obj/blocking/charter/letter-press.glb"
+position = [83.9000,5.7960,60.8000]
+rotation = [0,0.00000000,0,1.00000000]
+scale = [1.00000,1.00000,1.00000]
+
+[[objects]]
+shape = "obj/blocking/charter/charter-seal.glb"
+position = [81.0000,8.8596,66.7400]
+rotation = [0,0.00000000,0,1.00000000]
+scale = [1.00000,1.00000,1.00000]
+
+[[objects]]
+shape = "obj/blocking/charter/post-horn.glb"
+position = [83.6000,7.2496,60.1400]
+rotation = [0,0.00000000,0,1.00000000]
+scale = [1.00000,1.00000,1.00000]
+
+[[objects]]
+shape = "obj/blocking/landing-yard/sounding-lines.glb"
+position = [19.1000,3.1597,43.3000]
+rotation = [0,-0.33380686,0,0.94264149]
+scale = [1.00000,1.00000,1.00000]
+
+[[objects]]
+shape = "obj/blocking/landing-yard/sounding-lines.glb"
+position = [32.5000,3.8705,48.9000]
+rotation = [0,0.64944805,0,0.76040597]
+scale = [1.00000,1.00000,1.00000]
+
+[[objects]]
+shape = "obj/blocking/landing-yard/tide-lamp.glb"
+position = [22.9000,2.8343,42.2000]
+rotation = [0,0.00000000,0,1.00000000]
+scale = [1.00000,1.00000,1.00000]
+
+[[objects]]
+shape = "obj/blocking/landing-yard/tide-lamp.glb"
+position = [28.5000,3.8926,49.6000]
+rotation = [0,0.00000000,0,1.00000000]
+scale = [1.00000,1.00000,1.00000]
+
+[[objects]]
+shape = "obj/blocking/landing-yard/tide-lamp.glb"
+position = [88.1000,3.7819,42.3000]
+rotation = [0,0.00000000,0,1.00000000]
+scale = [1.00000,1.00000,1.00000]
+
+[[objects]]
+shape = "obj/decor/moonway-marker.glb"
+position = [109.0000,3.2788,36.0000]
+rotation = [0,-0.20791169,0,0.97814760]
+scale = [1.00000,1.00000,1.00000]
+
+[[objects]]
+shape = "obj/decor/moonway-marker.glb"
+position = [109.0000,4.6416,16.0000]
+rotation = [0,0.97029573,0,0.24192190]
+scale = [1.00000,1.00000,1.00000]
+
+[[objects]]
+shape = "obj/blocking/supply-chest.glb"
+position = [111.0000,4.6241,14.0000]
+rotation = [0,0.28401534,0,0.95881973]
+scale = [1.00000,1.00000,1.00000]
+
+[[objects]]
+shape = "obj/blocking/market/pilots-table.glb"
+position = [114.0000,4.5606,14.0000]
+rotation = [0,1.00000000,0,0.00000000]
+scale = [1.00000,1.00000,1.00000]
+
+[[objects]]
+shape = "obj/blocking/sedge/last-gauge.glb"
+position = [72.5000,8.4415,85.5000]
+rotation = [0,0.98162718,0,0.19080900]
+scale = [1.00000,1.00000,1.00000]
+
+[[objects]]
+shape = "obj/decor/spillway/river-stones.glb"
+position = [72.4000,8.4664,85.6000]
+rotation = [0,0.13917310,0,0.99026807]
+scale = [1.00000,1.00000,1.00000]
+
+[[objects]]
+shape = "obj/decor/sedge/reed-bed.glb"
+position = [73.3000,8.9332,86.4000]
+rotation = [0,0.43051110,0,0.90258528]
+scale = [1.00000,1.00000,1.00000]
+
+[[objects]]
+shape = "obj/blocking/market/boatside-stall.glb"
+position = [31.0000,3.9907,52.0000]
+rotation = [0,0.00000000,0,1.00000000]
+scale = [1.00000,1.00000,1.00000]
+
+[[objects]]
+shape = "obj/blocking/market/hatching-pen.glb"
+position = [25.0000,4.2623,55.0000]
+rotation = [0,-0.11320321,0,0.99357186]
+scale = [1.00000,1.00000,1.00000]
+
+[[objects]]
+shape = "obj/blocking/market/sale-board.glb"
+position = [36.0000,4.0440,53.0000]
+rotation = [0,-0.19936793,0,0.97992470]
+scale = [1.00000,1.00000,1.00000]
+
+[[objects]]
+shape = "obj/blocking/market/pilots-table.glb"
+position = [39.0000,4.1777,55.0000]
+rotation = [0,-0.19080900,0,0.98162718]
+scale = [1.00000,1.00000,1.00000]
+[[sound_sets]]
+loops = [{sound="sound/ambience/sedge/hollow-piles.opus"},{},{},{}]
+points = [{sound="sound/sedge/rope-bite.opus",interval=19},{sound="sound/sedge/gunwale-knock.opus",interval=31},{},{}]
+music = "music/sedge/three-notches.opus"
+[[sound_sets]]
+loops = [{sound="sound/ambience/sedge/sedge-wind.opus"},{},{},{}]
+music = "music/sedge/three-notches.opus"
+[[sound_sets]]
+loops = [{sound="sound/ambience/market/quayside-barter.opus"},{},{},{}]
+music = "music/sedge/three-notches.opus"
+[[sound_sets]]
+loops = [{sound="sound/ambience/lower-banks/south-bank-rushes.opus"},{},{},{}]
+music = "music/sedge/three-notches.opus"
+[[sound_sets]]
+loops = [{sound="sound/ambience/sedge/hollow-piles.opus"},{sound="sound/ambience/riverwork/punt-at-line.opus"},{},{}]
+points = [{sound="sound/sedge/rope-bite.opus",interval=19},{sound="sound/sedge/gunwale-knock.opus",interval=31},{},{}]
+music = "music/sedge/three-notches.opus"
+[[sound_areas]]
+min = [0,0]
+max = [128,18]
+set = 3
+[[sound_areas]]
+min = [0,18]
+max = [45,38]
+set = 0
+[[sound_areas]]
+min = [0,38]
+max = [12,49]
+set = 0
+[[sound_areas]]
+min = [12,38]
+max = [38,49]
+set = 4
+[[sound_areas]]
+min = [38,38]
+max = [45,49]
+set = 0
+[[sound_areas]]
+min = [0,49]
+max = [23,61]
+set = 0
+[[sound_areas]]
+min = [23,49]
+max = [43,61]
+set = 2
+[[sound_areas]]
+min = [43,49]
+max = [45,61]
+set = 0
+[[sound_areas]]
+min = [0,61]
+max = [45,128]
+set = 0
+[[sound_areas]]
+min = [45,18]
+max = [128,128]
+set = 1
+
+[[objects]]
+shape = "obj/blocking/waygates/reach.glb"
+position = [15, 4.66853, 56]
+rotation = [0, -0.99945022, 0, 0.03315518]
+
+[[object_effects]]
+object = 734
+effect = "fx/travel/threshold.cseffect"
+offset = [0, 1.65, 0]
+
+[[lights]]
+position = [15, 7.01853, 56]
+diffuse = [0.25, 0.85, 0.80, 1]
+range = 4.0
+attenuation = [1, 0.4, 0.30]
+
+[[objects]]
+shape = "obj/blocking/waygates/weir-accord.glb"
+position = [110, 4.45026, 54]
+rotation = [0, -0.99897057, 0, 0.04536299]
+
+[[object_effects]]
+object = 735
+effect = "fx/travel/threshold.cseffect"
+offset = [0, 1.65, 0]
+
+[[lights]]
+position = [110, 6.80026, 54]
+diffuse = [0.25, 0.85, 0.80, 1]
+range = 4.0
+attenuation = [1, 0.4, 0.30]
+
+[[objects]]
+shape = "obj/blocking/waygates/chalkbank.glb"
+position = [111, 5.73129, 43]
+rotation = [0, -0.15988119, 0, 0.98713627]
+
+[[object_effects]]
+object = 736
+effect = "fx/travel/threshold.cseffect"
+offset = [0, 1.65, 0]
+
+[[lights]]
+position = [111, 8.08129, 43]
+diffuse = [0.25, 0.85, 0.80, 1]
+range = 4.0
+attenuation = [1, 0.4, 0.30]
+
+[[objects]]
+shape = "obj/blocking/waygates/terrace.glb"
+position = [99, 4.7696, 65]
+rotation = [0, -0.73845534, 0, 0.67430239]
+
+[[object_effects]]
+object = 737
+effect = "fx/travel/threshold.cseffect"
+offset = [0, 1.65, 0]
+
+[[lights]]
+position = [99, 7.11960, 65]
+diffuse = [0.25, 0.85, 0.80, 1]
+range = 4.0
+attenuation = [1, 0.4, 0.30]
+
+[[objects]]
+shape = "obj/blocking/waygates/stillmere-accord.glb"
+position = [61, 5.00179, 54]
+rotation = [0, -0.84056660, 0, 0.54170821]
+
+[[object_effects]]
+object = 738
+effect = "fx/travel/threshold.cseffect"
+offset = [0, 1.65, 0]
+
+[[lights]]
+position = [61, 7.35179, 54]
+diffuse = [0.25, 0.85, 0.80, 1]
+range = 4.0
+attenuation = [1, 0.4, 0.30]
+
+[[objects]]
+shape = "obj/blocking/waygates/embercut-dominion.glb"
+position = [70, 4.59895, 49]
+rotation = [0, -0.97741589, 0, 0.21132480]
+
+[[object_effects]]
+object = 739
+effect = "fx/travel/threshold.cseffect"
+offset = [0, 1.65, 0]
+
+[[lights]]
+position = [70, 6.94895, 49]
+diffuse = [0.25, 0.85, 0.80, 1]
+range = 4.0
+attenuation = [1, 0.4, 0.30]
+
+[[objects]]
+shape = "obj/blocking/waygates/weir-dominion.glb"
+position = [80, 4.15363, 45]
+rotation = [0, -0.97741589, 0, 0.21132480]
+
+[[object_effects]]
+object = 740
+effect = "fx/travel/threshold.cseffect"
+offset = [0, 1.65, 0]
+
+[[lights]]
+position = [80, 6.50363, 45]
+diffuse = [0.25, 0.85, 0.80, 1]
+range = 4.0
+attenuation = [1, 0.4, 0.30]

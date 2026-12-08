@@ -1,0 +1,35 @@
+[[object]]
+shape = "obj/blocking/charter/lockkeepers-hall.glb"
+xz = [81, 63]
+base = [81, 63]
+lift = 0
+
+[[object]]
+shape = "obj/blocking/charter/charter-desk.glb"
+xz = [81, 61.8]
+base = [81, 61.8]
+lift = 0
+
+[[object]]
+shape = "obj/blocking/charter/roll-of-names.glb"
+xz = [77.8, 63]
+base = [77.8, 63]
+lift = 0.03
+
+[[object]]
+shape = "obj/blocking/charter/letter-press.glb"
+xz = [83.9, 60.8]
+base = [83.9, 60.8]
+lift = 0.04
+
+[[object]]
+shape = "obj/blocking/charter/charter-seal.glb"
+xz = [81, 66.74]
+base = [81, 63]
+lift = 2.81
+
+[[object]]
+shape = "obj/blocking/charter/post-horn.glb"
+xz = [83.6, 60.14]
+base = [81, 63]
+lift = 1.2

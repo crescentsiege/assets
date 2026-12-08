@@ -1,0 +1,18 @@
+skeleton = "chr/solar_beast_m/starter.skel.glb"
+timeline = "chr/solar_beast_f/base.timeline.glb"
+clips = "chr/solar_beast_f/base.csclips"
+
+[layers]
+lower = { first = 1, last = 7 }
+upper = { first = 8, last = 17 }
+
+[lod]
+thresholds = [[8.86109, 16.61454, 33.22908, 66.45817]]
+
+[parts]
+upper = "chr/solar_beast_m/rush-dancer/upper.part.glb"
+lower = "chr/solar_beast_m/rush-dancer/lower.part.glb"
+head = "chr/solar_beast_m/head.part.glb"
+hair = "chr/solar_beast_m/hair.part.glb"
+hands = "chr/solar_beast_m/hands.part.glb"
+feet = "chr/solar_beast_m/feet.part.glb"

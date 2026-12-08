@@ -1,0 +1,15 @@
+skeleton = "npc/guard/resident.skel.glb"
+timeline = "npc/guard/base.timeline.glb"
+clips = "npc/guard/base.csclips"
+collision = "npc/guard/pick.part.glb"
+
+[lod]
+thresholds = [[9.36551, 17.56032, 35.12065, 70.2413]]
+
+[parts]
+upper = "npc/guard/upper.part.glb"
+lower = "npc/guard/lower.part.glb"
+head = "npc/guard/head.part.glb"
+hair = "npc/guard/hair.part.glb"
+hands = "npc/guard/hands.part.glb"
+feet = "npc/guard/feet.part.glb"

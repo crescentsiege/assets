@@ -1,0 +1,547 @@
+format = 1
+design_size = [1024, 768]
+
+[root]
+kind = "window"
+id = "hotkeys"
+rect = [306, 673, 742, 746]
+
+[[root.children]]
+kind = "window"
+id = "bar"
+rect = [0, 0, 436, 73]
+
+[[root.children.children]]
+kind = "window"
+id = ""
+rect = [0, 0, 436, 73]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 3, 3]
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 406, 5, 409]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [3, 0, 433, 3]
+texture = "ui/skin/enamel.ktx2"
+uv = [5, 406, 127, 409]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [433, 0, 436, 3]
+texture = "ui/skin/enamel.ktx2"
+uv = [127, 406, 130, 409]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 3, 3, 70]
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 409, 5, 467]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [3, 3, 433, 70]
+texture = "ui/skin/enamel.ktx2"
+uv = [5, 409, 127, 467]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [433, 3, 436, 70]
+texture = "ui/skin/enamel.ktx2"
+uv = [127, 409, 130, 467]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 70, 3, 73]
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 467, 5, 470]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [3, 70, 433, 73]
+texture = "ui/skin/enamel.ktx2"
+uv = [5, 467, 127, 470]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [433, 70, 436, 73]
+texture = "ui/skin/enamel.ktx2"
+uv = [127, 467, 130, 470]
+
+[[root.children.children]]
+kind = "text"
+id = "page"
+rect = [396, 7, 430, 52]
+font = { role = "ui", size = 12 }
+text = { literal = "1" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "area"
+id = "hotkey_0"
+rect = [6, 6, 51, 51]
+area_kind = "hotkey"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 45, 45]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children.children]]
+kind = "image"
+id = "icon_0"
+rect = [12, 12, 44, 44]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "name_0"
+rect = [6, 7, 51, 42]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "count_0"
+rect = [8, 30, 48, 48]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "key_0"
+rect = [6, 50, 51, 69]
+font = { role = "ui", size = 12 }
+text = { literal = "1" }
+colour = 4292920466
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "area"
+id = "hotkey_1"
+rect = [55, 6, 100, 51]
+area_kind = "hotkey"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 45, 45]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children.children]]
+kind = "image"
+id = "icon_1"
+rect = [61, 12, 93, 44]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "name_1"
+rect = [55, 7, 100, 42]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "count_1"
+rect = [57, 30, 97, 48]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "key_1"
+rect = [55, 50, 100, 69]
+font = { role = "ui", size = 12 }
+text = { literal = "2" }
+colour = 4292920466
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "area"
+id = "hotkey_2"
+rect = [104, 6, 149, 51]
+area_kind = "hotkey"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 45, 45]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children.children]]
+kind = "image"
+id = "icon_2"
+rect = [110, 12, 142, 44]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "name_2"
+rect = [104, 7, 149, 42]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "count_2"
+rect = [106, 30, 146, 48]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "key_2"
+rect = [104, 50, 149, 69]
+font = { role = "ui", size = 12 }
+text = { literal = "3" }
+colour = 4292920466
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "area"
+id = "hotkey_3"
+rect = [153, 6, 198, 51]
+area_kind = "hotkey"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 45, 45]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children.children]]
+kind = "image"
+id = "icon_3"
+rect = [159, 12, 191, 44]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "name_3"
+rect = [153, 7, 198, 42]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "count_3"
+rect = [155, 30, 195, 48]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "key_3"
+rect = [153, 50, 198, 69]
+font = { role = "ui", size = 12 }
+text = { literal = "4" }
+colour = 4292920466
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "area"
+id = "hotkey_4"
+rect = [202, 6, 247, 51]
+area_kind = "hotkey"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 45, 45]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children.children]]
+kind = "image"
+id = "icon_4"
+rect = [208, 12, 240, 44]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "name_4"
+rect = [202, 7, 247, 42]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "count_4"
+rect = [204, 30, 244, 48]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "key_4"
+rect = [202, 50, 247, 69]
+font = { role = "ui", size = 12 }
+text = { literal = "5" }
+colour = 4292920466
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "area"
+id = "hotkey_5"
+rect = [251, 6, 296, 51]
+area_kind = "hotkey"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 45, 45]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children.children]]
+kind = "image"
+id = "icon_5"
+rect = [257, 12, 289, 44]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "name_5"
+rect = [251, 7, 296, 42]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "count_5"
+rect = [253, 30, 293, 48]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "key_5"
+rect = [251, 50, 296, 69]
+font = { role = "ui", size = 12 }
+text = { literal = "6" }
+colour = 4292920466
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "area"
+id = "hotkey_6"
+rect = [300, 6, 345, 51]
+area_kind = "hotkey"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 45, 45]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children.children]]
+kind = "image"
+id = "icon_6"
+rect = [306, 12, 338, 44]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "name_6"
+rect = [300, 7, 345, 42]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "count_6"
+rect = [302, 30, 342, 48]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "key_6"
+rect = [300, 50, 345, 69]
+font = { role = "ui", size = 12 }
+text = { literal = "7" }
+colour = 4292920466
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "area"
+id = "hotkey_7"
+rect = [349, 6, 394, 51]
+area_kind = "hotkey"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 45, 45]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children.children]]
+kind = "image"
+id = "icon_7"
+rect = [355, 12, 387, 44]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "name_7"
+rect = [349, 7, 394, 42]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "count_7"
+rect = [351, 30, 391, 48]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "key_7"
+rect = [349, 50, 394, 69]
+font = { role = "ui", size = 12 }
+text = { literal = "8" }
+colour = 4292920466
+align = "centre"
+valign = "middle"
+single_line = true

@@ -1,0 +1,8 @@
+mesh = "item/shields/river-patrol/square-buckler.glb"
+joint = "hand_l"
+offset = [0.048, -0.077, 0.043]
+rotation = [0.45, -0.52, -0.4, 0.60588778]
+
+[material]
+texture = "item/shields/river-patrol/square-buckler.ktx2"
+colour_op = "texture"

@@ -1,0 +1,9 @@
+skeleton = "npc/weir-bearing/journal.skel.glb"
+timeline = "npc/weir-bearing/base.timeline.glb"
+clips = "npc/weir-bearing/base.csclips"
+
+[lod]
+thresholds = [[17.60227, 33.00425, 66.0085, 132.01699]]
+
+[parts]
+upper = "npc/weir-bearing/bearing.part.glb"

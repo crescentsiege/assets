@@ -1,0 +1,8 @@
+mesh = "item/bows/river-patrol/horn-limb.glb"
+joint = "hand_l"
+offset = [0.012, -0.081, 0.016]
+rotation = [0.70710678, 0, 0, 0.70710678]
+
+[material]
+texture = "item/bows/river-patrol/horn-limb.ktx2"
+colour_op = "texture"

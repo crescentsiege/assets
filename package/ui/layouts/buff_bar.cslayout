@@ -1,0 +1,15 @@
+format = 1
+design_size = [1024, 768]
+
+[root]
+kind = "window"
+id = "buff_bar"
+rect = [0, 0, 32, 32]
+
+[[root.children]]
+kind = "image"
+id = "img_bar"
+rect = [0, 0, 32, 32]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]

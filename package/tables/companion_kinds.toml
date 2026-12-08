@@ -1,0 +1,24 @@
+[[row]]
+id = 1
+key = "wick_otter"
+role = "familiar"
+template = 321
+stances = ["assist", "protect", "loot"]
+stance = "protect"
+speed = 4.2
+item = 701
+level_max = 12
+hp_level = 3
+mp_level = 1
+attack_level = 0.7
+defence_level = 0.4
+follow_distance = 1.6
+
+[[row]]
+id = 2
+key = "sillback"
+role = "guard"
+template = 322
+stances = ["hold", "guard", "watch"]
+stance = "hold"
+speed = 2.4

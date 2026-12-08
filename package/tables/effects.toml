@@ -1,0 +1,647 @@
+[[row]]
+id = 701
+label = "gate-step-release"
+effect = "fx/starter/warrior/gate-step-release.cseffect"
+sound = 401
+
+[[row]]
+id = 702
+label = "gate-step-guard"
+effect = "fx/starter/warrior/gate-step-guard.cseffect"
+sound = 402
+
+[[row]]
+id = 703
+label = "rim-strike-release"
+effect = "fx/starter/warrior/rim-strike-release.cseffect"
+sound = 403
+
+[[row]]
+id = 704
+label = "rim-strike-hit"
+effect = "fx/starter/warrior/rim-strike-hit.cseffect"
+sound = 404
+
+[[row]]
+id = 705
+label = "slipthorn-release"
+effect = "fx/starter/rogue/slipthorn-release.cseffect"
+sound = 405
+
+[[row]]
+id = 706
+label = "slipthorn-hit"
+effect = "fx/starter/rogue/slipthorn-hit.cseffect"
+sound = 406
+
+[[row]]
+id = 707
+label = "reedshot-cast"
+effect = "fx/starter/rogue/reedshot-cast.cseffect"
+sound = 407
+
+[[row]]
+id = 708
+label = "reedshot-projectile"
+effect = "fx/starter/rogue/reedshot-projectile.cseffect"
+line_length = 0.52
+line_head = [204, 233, 208, 210]
+line_tail = [62, 134, 143, 0]
+
+[[row]]
+id = 709
+label = "reedshot-hit"
+effect = "fx/starter/rogue/reedshot-hit.cseffect"
+sound = 408
+
+[[row]]
+id = 710
+label = "glasswake-cast"
+effect = "fx/starter/mage/glasswake-cast.cseffect"
+sound = 409
+
+[[row]]
+id = 711
+label = "glasswake-projectile"
+effect = "fx/starter/mage/glasswake-projectile.cseffect"
+line_length = 0.36
+line_head = [204, 233, 208, 210]
+line_tail = [62, 134, 143, 0]
+
+[[row]]
+id = 712
+label = "glasswake-hit"
+effect = "fx/starter/mage/glasswake-hit.cseffect"
+sound = 410
+
+[[row]]
+id = 713
+label = "cinder-ring-cast"
+effect = "fx/starter/mage/cinder-ring-cast.cseffect"
+sound = 411
+
+[[row]]
+id = 714
+label = "cinder-ring-target"
+effect = "fx/starter/mage/cinder-ring-target.cseffect"
+sound = 412
+
+[[row]]
+id = 715
+label = "hearth-mend-cast"
+effect = "fx/starter/priest/hearth-mend-cast.cseffect"
+sound = 413
+
+[[row]]
+id = 716
+label = "hearth-mend-target"
+effect = "fx/starter/priest/hearth-mend-target.cseffect"
+sound = 414
+
+[[row]]
+id = 717
+label = "quiet-ward-cast"
+effect = "fx/starter/priest/quiet-ward-cast.cseffect"
+sound = 415
+
+[[row]]
+id = 718
+label = "quiet-ward-ward"
+effect = "fx/starter/priest/quiet-ward-ward.cseffect"
+sound = 416
+
+[[row]]
+id = 719
+label = "quiet-ward-crown"
+effect = "fx/starter/priest/quiet-ward-crown.cseffect"
+
+[[row]]
+id = 1301
+label = "quest-available"
+effect = "fx/sedge/available.cseffect"
+
+[[row]]
+id = 1302
+label = "quest-active"
+effect = "fx/sedge/active.cseffect"
+
+[[row]]
+id = 1303
+label = "quest-ready"
+effect = "fx/sedge/ready.cseffect"
+
+[[row]]
+id = 1001
+label = "rope-brace-release"
+effect = "fx/toll/warrior/rope-brace-release.cseffect"
+sound = 621
+
+[[row]]
+id = 1004
+label = "holdfast-release"
+effect = "fx/toll/warrior/holdfast-release.cseffect"
+sound = 622
+
+[[row]]
+id = 1007
+label = "sill-blow-release"
+effect = "fx/toll/warrior/sill-blow-release.cseffect"
+sound = 623
+
+[[row]]
+id = 1008
+label = "sill-blow-target"
+effect = "fx/toll/warrior/sill-blow-target.cseffect"
+
+[[row]]
+id = 1010
+label = "split-pin-release"
+effect = "fx/toll/warrior/split-pin-release.cseffect"
+sound = 624
+
+[[row]]
+id = 1011
+label = "split-pin-target"
+effect = "fx/toll/warrior/split-pin-target.cseffect"
+
+[[row]]
+id = 1013
+label = "reed-veil-release"
+effect = "fx/toll/rogue/reed-veil-release.cseffect"
+sound = 625
+
+[[row]]
+id = 1016
+label = "slack-line-release"
+effect = "fx/toll/rogue/slack-line-release.cseffect"
+sound = 626
+
+[[row]]
+id = 1017
+label = "slack-line-target"
+effect = "fx/toll/rogue/slack-line-target.cseffect"
+
+[[row]]
+id = 1019
+label = "skimming-shaft-projectile"
+effect = "fx/toll/rogue/skimming-shaft-projectile.cseffect"
+sound = 627
+
+[[row]]
+id = 1020
+label = "skimming-shaft-target"
+effect = "fx/toll/rogue/skimming-shaft-target.cseffect"
+
+[[row]]
+id = 1022
+label = "twin-ripple-projectile"
+effect = "fx/toll/rogue/twin-ripple-projectile.cseffect"
+sound = 628
+
+[[row]]
+id = 1023
+label = "twin-ripple-target"
+effect = "fx/toll/rogue/twin-ripple-target.cseffect"
+
+[[row]]
+id = 1025
+label = "clear-splinter-projectile"
+effect = "fx/toll/mage/clear-splinter-projectile.cseffect"
+sound = 629
+
+[[row]]
+id = 1026
+label = "clear-splinter-target"
+effect = "fx/toll/mage/clear-splinter-target.cseffect"
+
+[[row]]
+id = 1028
+label = "cold-pane-cast"
+effect = "fx/toll/mage/cold-pane-cast.cseffect"
+sound = 630
+
+[[row]]
+id = 1029
+label = "cold-pane-target"
+effect = "fx/toll/mage/cold-pane-target.cseffect"
+
+[[row]]
+id = 1031
+label = "wickfire-cast"
+effect = "fx/toll/mage/wickfire-cast.cseffect"
+sound = 631
+
+[[row]]
+id = 1032
+label = "wickfire-target"
+effect = "fx/toll/mage/wickfire-target.cseffect"
+
+[[row]]
+id = 1034
+label = "vent-flare-release"
+effect = "fx/toll/mage/vent-flare-release.cseffect"
+sound = 632
+
+[[row]]
+id = 1150
+label = "spillway-jet-cast"
+effect = "fx/toll/mage/spillway-jet-cast.cseffect"
+sound = 490
+
+[[row]]
+id = 1151
+label = "spillway-jet-projectile"
+effect = "fx/toll/mage/spillway-jet-projectile.cseffect"
+
+[[row]]
+id = 1152
+label = "spillway-jet-target"
+effect = "fx/toll/mage/spillway-jet-target.cseffect"
+
+[[row]]
+id = 1037
+label = "ferry-light-cast"
+effect = "fx/toll/priest/ferry-light-cast.cseffect"
+sound = 633
+
+[[row]]
+id = 1038
+label = "ferry-light-target"
+effect = "fx/toll/priest/ferry-light-target.cseffect"
+
+[[row]]
+id = 1040
+label = "clear-water-target"
+effect = "fx/toll/priest/clear-water-target.cseffect"
+sound = 634
+
+[[row]]
+id = 1043
+label = "shelter-note-cast"
+effect = "fx/toll/priest/shelter-note-cast.cseffect"
+sound = 635
+
+[[row]]
+id = 1044
+label = "shelter-note-target"
+effect = "fx/toll/priest/shelter-note-target.cseffect"
+
+[[row]]
+id = 1046
+label = "recall-chime-cast"
+effect = "fx/toll/priest/recall-chime-cast.cseffect"
+sound = 636
+
+[[row]]
+id = 1047
+label = "recall-chime-target"
+effect = "fx/toll/priest/recall-chime-target.cseffect"
+
+[[row]]
+id = 1201
+label = "rope-brace-held"
+effect = "fx/toll/warrior/rope-brace-held.cseffect"
+
+[[row]]
+id = 1205
+label = "reed-veil-held"
+effect = "fx/toll/rogue/reed-veil-held.cseffect"
+
+[[row]]
+id = 1213
+label = "ferry-light-held"
+effect = "fx/toll/priest/ferry-light-held.cseffect"
+
+[[row]]
+id = 1215
+label = "shelter-note-held"
+effect = "fx/toll/priest/shelter-note-held.cseffect"
+
+[[row]]
+id = 1401
+label = "bracepost-release"
+effect = "fx/electives/warrior/bracepost-release.cseffect"
+sound = 1120
+
+[[row]]
+id = 1402
+label = "bracepost-target"
+effect = "fx/electives/warrior/bracepost-target.cseffect"
+
+[[row]]
+id = 1403
+label = "bracepost-held"
+effect = "fx/electives/warrior/bracepost-held.cseffect"
+
+[[row]]
+id = 1404
+label = "warp-haul-release"
+effect = "fx/electives/warrior/warp-haul-release.cseffect"
+sound = 1121
+
+[[row]]
+id = 1405
+label = "warp-haul-target"
+effect = "fx/electives/warrior/warp-haul-target.cseffect"
+
+[[row]]
+id = 1406
+label = "lockwall-release"
+effect = "fx/electives/warrior/lockwall-release.cseffect"
+sound = 1122
+
+[[row]]
+id = 1407
+label = "lockwall-held"
+effect = "fx/electives/warrior/lockwall-held.cseffect"
+
+[[row]]
+id = 1408
+label = "wedge-tap-release"
+effect = "fx/electives/warrior/wedge-tap-release.cseffect"
+sound = 1123
+
+[[row]]
+id = 1409
+label = "wedge-tap-target"
+effect = "fx/electives/warrior/wedge-tap-target.cseffect"
+
+[[row]]
+id = 1410
+label = "flange-break-release"
+effect = "fx/electives/warrior/flange-break-release.cseffect"
+sound = 1124
+
+[[row]]
+id = 1411
+label = "last-rivet-cast"
+effect = "fx/electives/warrior/last-rivet-cast.cseffect"
+
+[[row]]
+id = 1412
+label = "last-rivet-release"
+effect = "fx/electives/warrior/last-rivet-release.cseffect"
+sound = 1125
+
+[[row]]
+id = 1413
+label = "last-rivet-target"
+effect = "fx/electives/warrior/last-rivet-target.cseffect"
+
+[[row]]
+id = 1500
+label = "sedge-cut-release"
+effect = "fx/electives/rogue/sedge-cut-release.cseffect"
+sound = 1130
+
+[[row]]
+id = 1501
+label = "sedge-cut-target"
+effect = "fx/electives/rogue/sedge-cut-target.cseffect"
+
+[[row]]
+id = 1505
+label = "hitch-turn-release"
+effect = "fx/electives/rogue/hitch-turn-release.cseffect"
+sound = 1131
+
+[[row]]
+id = 1510
+label = "bank-runner-release"
+effect = "fx/electives/rogue/bank-runner-release.cseffect"
+sound = 1132
+
+[[row]]
+id = 1511
+label = "bank-runner-held"
+effect = "fx/electives/rogue/bank-runner-held.cseffect"
+
+[[row]]
+id = 1515
+label = "threadshaft-release"
+effect = "fx/electives/rogue/threadshaft-release.cseffect"
+sound = 1133
+
+[[row]]
+id = 1516
+label = "threadshaft-projectile"
+effect = "fx/electives/rogue/threadshaft-projectile.cseffect"
+
+[[row]]
+id = 1517
+label = "threadshaft-target"
+effect = "fx/electives/rogue/threadshaft-target.cseffect"
+
+[[row]]
+id = 1520
+label = "mudpin-release"
+effect = "fx/electives/rogue/mudpin-release.cseffect"
+sound = 1134
+
+[[row]]
+id = 1521
+label = "mudpin-projectile"
+effect = "fx/electives/rogue/mudpin-projectile.cseffect"
+
+[[row]]
+id = 1522
+label = "mudpin-target"
+effect = "fx/electives/rogue/mudpin-target.cseffect"
+
+[[row]]
+id = 1525
+label = "rain-on-tin-cast"
+effect = "fx/electives/rogue/rain-on-tin-cast.cseffect"
+
+[[row]]
+id = 1526
+label = "rain-on-tin-projectile"
+effect = "fx/electives/rogue/rain-on-tin-projectile.cseffect"
+
+[[row]]
+id = 1527
+label = "rain-on-tin-target"
+effect = "fx/electives/rogue/rain-on-tin-target.cseffect"
+sound = 1135
+
+[[row]]
+id = 1600
+label = "chalk-needle-cast"
+effect = "fx/electives/mage/chalk-needle-cast.cseffect"
+
+[[row]]
+id = 1601
+label = "chalk-needle-projectile"
+effect = "fx/electives/mage/chalk-needle-projectile.cseffect"
+
+[[row]]
+id = 1602
+label = "chalk-needle-target"
+effect = "fx/electives/mage/chalk-needle-target.cseffect"
+sound = 1140
+
+[[row]]
+id = 1605
+label = "still-basin-cast"
+effect = "fx/electives/mage/still-basin-cast.cseffect"
+
+[[row]]
+id = 1606
+label = "still-basin-target"
+effect = "fx/electives/mage/still-basin-target.cseffect"
+sound = 1141
+
+[[row]]
+id = 1610
+label = "lensfall-cast"
+effect = "fx/electives/mage/lensfall-cast.cseffect"
+
+[[row]]
+id = 1611
+label = "lensfall-target"
+effect = "fx/electives/mage/lensfall-target.cseffect"
+sound = 1142
+
+[[row]]
+id = 1615
+label = "flue-tongue-release"
+effect = "fx/electives/mage/flue-tongue-release.cseffect"
+sound = 1143
+
+[[row]]
+id = 1616
+label = "flue-tongue-target"
+effect = "fx/electives/mage/flue-tongue-target.cseffect"
+
+[[row]]
+id = 1620
+label = "coal-breath-release"
+effect = "fx/electives/mage/coal-breath-release.cseffect"
+sound = 1144
+
+[[row]]
+id = 1625
+label = "kiln-bed-cast"
+effect = "fx/electives/mage/kiln-bed-cast.cseffect"
+
+[[row]]
+id = 1626
+label = "kiln-bed-target"
+effect = "fx/electives/mage/kiln-bed-target.cseffect"
+sound = 1145
+
+[[row]]
+id = 1700
+label = "lamp-dressing-cast"
+effect = "fx/electives/priest/lamp-dressing-cast.cseffect"
+
+[[row]]
+id = 1701
+label = "lamp-dressing-target"
+effect = "fx/electives/priest/lamp-dressing-target.cseffect"
+sound = 1150
+
+[[row]]
+id = 1705
+label = "wick-shelter-cast"
+effect = "fx/electives/priest/wick-shelter-cast.cseffect"
+
+[[row]]
+id = 1706
+label = "wick-shelter-target"
+effect = "fx/electives/priest/wick-shelter-target.cseffect"
+sound = 1151
+
+[[row]]
+id = 1707
+label = "wick-shelter-held"
+effect = "fx/electives/priest/wick-shelter-held.cseffect"
+
+[[row]]
+id = 1710
+label = "light-the-steps-cast"
+effect = "fx/electives/priest/light-the-steps-cast.cseffect"
+
+[[row]]
+id = 1711
+label = "light-the-steps-release"
+effect = "fx/electives/priest/light-the-steps-release.cseffect"
+sound = 1152
+
+[[row]]
+id = 1715
+label = "brass-verge-release"
+effect = "fx/electives/priest/brass-verge-release.cseffect"
+sound = 1153
+
+[[row]]
+id = 1716
+label = "brass-verge-target"
+effect = "fx/electives/priest/brass-verge-target.cseffect"
+
+[[row]]
+id = 1717
+label = "brass-verge-held"
+effect = "fx/electives/priest/brass-verge-held.cseffect"
+
+[[row]]
+id = 1720
+label = "quiet-peal-release"
+effect = "fx/electives/priest/quiet-peal-release.cseffect"
+sound = 1154
+
+[[row]]
+id = 1725
+label = "flood-bell-cast"
+effect = "fx/electives/priest/flood-bell-cast.cseffect"
+
+[[row]]
+id = 1726
+label = "flood-bell-release"
+effect = "fx/electives/priest/flood-bell-release.cseffect"
+sound = 1155
+
+[[row]]
+id = 1727
+label = "flood-bell-held"
+effect = "fx/electives/priest/flood-bell-held.cseffect"
+
+[[row]]
+id = 2201
+label = "gate-step-held"
+effect = "fx/road/warrior/gate-step-held.cseffect"
+
+[[row]]
+id = 2202
+label = "flange-break-target"
+effect = "fx/road/warrior/flange-break-target.cseffect"
+
+[[row]]
+id = 2203
+label = "reedshot-release"
+effect = "fx/road/rogue/reedshot-release.cseffect"
+
+[[row]]
+id = 2204
+label = "rain-on-tin-release"
+effect = "fx/road/rogue/rain-on-tin-release.cseffect"
+
+[[row]]
+id = 2205
+label = "glasswake-release"
+effect = "fx/road/mage/glasswake-release.cseffect"
+
+[[row]]
+id = 2206
+label = "cinder-ring-release"
+effect = "fx/road/mage/cinder-ring-release.cseffect"
+
+[[row]]
+id = 2207
+label = "hearth-mend-release"
+effect = "fx/road/priest/hearth-mend-release.cseffect"
+
+[[row]]
+id = 2208
+label = "quiet-ward-held"
+effect = "fx/road/priest/quiet-ward-held.cseffect"

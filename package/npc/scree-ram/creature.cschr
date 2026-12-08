@@ -1,0 +1,9 @@
+skeleton = "npc/scree-ram/creature.skel.glb"
+timeline = "npc/scree-ram/base.timeline.glb"
+clips = "npc/scree-ram/base.csclips"
+
+[lod]
+thresholds = [[13.7181, 25.72143, 51.44286, 102.88573]]
+
+[parts]
+upper = "npc/scree-ram/body.part.glb"

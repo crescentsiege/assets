@@ -1,0 +1,53 @@
+format = 1
+design_size = [1024, 768]
+
+[root]
+kind = "window"
+id = "cursor"
+rect = [0, 0, 32, 32]
+styles = ["never_focus", "always_on_top"]
+
+[[root.children]]
+kind = "image"
+id = "normal"
+rect = [0, 0, 32, 32]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [501, 110, 533, 142]
+hidden = false
+
+[[root.children]]
+kind = "image"
+id = "click"
+rect = [0, 0, 32, 32]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [537, 110, 569, 142]
+hidden = true
+
+[[root.children]]
+kind = "image"
+id = "attack"
+rect = [0, 0, 32, 32]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [573, 110, 605, 142]
+hidden = true
+
+[[root.children]]
+kind = "image"
+id = "repair"
+rect = [0, 0, 32, 32]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [609, 110, 641, 142]
+hidden = true
+
+[[root.children]]
+kind = "image"
+id = "repairing"
+rect = [0, 0, 32, 32]
+role = 4
+texture = "ui/skin/enamel.ktx2"
+uv = [645, 110, 677, 142]
+hidden = true

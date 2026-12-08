@@ -1,0 +1,100 @@
+life = 0.68
+speed = 0
+
+[[part]]
+kind = "ground"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/warrior/ring-light.ktx2"]
+life = 0.3196
+fade_in = 0.0442
+fade_out = 0.24480000000000002
+offset = [0, 0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 13.235294117647058
+[part.ground]
+size = [0.3936, 0.3936]
+grow = [6.330882352941176, 6.330882352941176]
+lift = 0.045
+
+[[part]]
+kind = "ground"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/warrior/gate-0.ktx2", "fx/starter/warrior/gate-1.ktx2", "fx/starter/warrior/gate-2.ktx2", "fx/starter/warrior/gate-3.ktx2", "fx/starter/warrior/gate-4.ktx2", "fx/starter/warrior/gate-5.ktx2", "fx/starter/warrior/gate-6.ktx2", "fx/starter/warrior/gate-7.ktx2", "fx/starter/warrior/gate-8.ktx2", "fx/starter/warrior/gate-9.ktx2"]
+life = 0.42160000000000003
+fade_in = 0.0442
+fade_out = 0.20400000000000001
+offset = [0, 0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 13.235294117647058
+[part.ground]
+size = [0.32, 0.32]
+grow = [5.147058823529411, 5.147058823529411]
+lift = 0.058
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/warrior/mote-0.ktx2"]
+life = 0.43520000000000003
+fade_in = 0.001
+fade_out = 0.19720000000000001
+offset = [-0.16, 0.08, 0]
+velocity = [-2.4705882352941173, 0, 0]
+acceleration = [0, 0, 0]
+[part.particle]
+max_particles = 20
+no_thinning = true
+emit = "spread"
+burst = 7
+emit_interval = 0.051000000000000004
+size_min = 0.105
+size_max = 0.23
+life_min = 0.1428
+life_max = 0.20400000000000001
+box_min = [-0.231, -0.07, -0.231]
+box_max = [0.231, 0.1, 0.231]
+emit_direction = [0, 1, 0]
+spread = 82
+speed = 1.9
+gravity = -1.5
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#fff0baff", "#fffff2ff", "#bf853fe8", "#bf853f75", "#bf853f00"]
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/warrior/mote-0.ktx2"]
+life = 0.43520000000000003
+fade_in = 0.001
+fade_out = 0.19720000000000001
+offset = [0.16, 0.08, 0]
+velocity = [2.4705882352941173, 0, 0]
+acceleration = [0, 0, 0]
+[part.particle]
+max_particles = 20
+no_thinning = true
+emit = "spread"
+burst = 7
+emit_interval = 0.051000000000000004
+size_min = 0.105
+size_max = 0.23
+life_min = 0.1428
+life_max = 0.20400000000000001
+box_min = [-0.231, -0.07, -0.231]
+box_max = [0.231, 0.1, 0.231]
+emit_direction = [0, 1, 0]
+spread = 82
+speed = 1.9
+gravity = -1.5
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#fff0baff", "#fffff2ff", "#bf853fe8", "#bf853f75", "#bf853f00"]

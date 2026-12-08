@@ -1,0 +1,582 @@
+[[row]]
+skill = 801
+order = 0
+kind = "status"
+amount = 0
+radius = 0
+duration = 1.2
+status = 801
+mods = [{ value = "defence", add = 4, percent = 100 }]
+beneficial = true
+
+[[row]]
+skill = 802
+order = 0
+kind = "strike"
+amount = 5
+radius = 0
+duration = 0
+
+[[row]]
+skill = 803
+order = 0
+kind = "strike"
+amount = 3
+radius = 0
+duration = 0
+
+[[row]]
+skill = 804
+order = 0
+kind = "strike"
+amount = 4
+radius = 0
+duration = 0
+
+[[row]]
+skill = 805
+order = 0
+kind = "spell"
+amount = -13
+radius = 0
+duration = 0
+
+[[row]]
+skill = 806
+order = 0
+kind = "spell"
+amount = -9
+radius = 2.1
+duration = 0
+
+[[row]]
+skill = 807
+order = 0
+kind = "spell"
+amount = 14
+radius = 0
+duration = 0
+
+[[row]]
+skill = 808
+order = 0
+kind = "status"
+amount = 0
+radius = 2.4
+duration = 4.5
+status = 808
+mods = [{ value = "defence", add = 3, percent = 100 }]
+beneficial = true
+
+[[row]]
+skill = 819
+order = 0
+kind = "spell"
+amount = 9
+radius = 0
+duration = 0
+
+[[row]]
+skill = 901
+order = 0
+kind = "status"
+duration = 5
+beneficial = true
+mods = [{ value = "defence", add = 5, percent = 100 }]
+status = 901
+
+[[row]]
+skill = 902
+order = 0
+kind = "taunt"
+radius = 3.4
+center = "caster"
+
+[[row]]
+skill = 903
+order = 0
+kind = "strike"
+amount = 9
+
+[[row]]
+skill = 904
+order = 0
+kind = "strike"
+amount = 4
+
+[[row]]
+skill = 904
+order = 1
+kind = "status"
+duration = 4
+beneficial = false
+mods = [{ value = "defence", add = 0, percent = 76 }]
+after_hit = true
+status = 904
+
+[[row]]
+skill = 905
+order = 0
+kind = "status"
+duration = 4
+beneficial = true
+mods = [{ value = "move_speed", add = 0, percent = 124 }]
+status = 905
+
+[[row]]
+skill = 906
+order = 0
+kind = "status"
+duration = 4
+beneficial = false
+mods = [{ value = "move_speed", add = 0, percent = 70 }]
+status = 906
+
+[[row]]
+skill = 907
+order = 0
+kind = "strike"
+amount = 7
+
+[[row]]
+skill = 908
+order = 0
+kind = "strike"
+amount = 5
+radius = 2
+
+[[row]]
+skill = 909
+order = 0
+kind = "spell"
+amount = -16
+
+[[row]]
+skill = 910
+order = 0
+kind = "status"
+duration = 4
+beneficial = false
+mods = [{ value = "move_speed", add = 0, percent = 63 }]
+radius = 1.8
+status = 910
+
+[[row]]
+skill = 911
+order = 0
+kind = "over_time"
+amount = -4
+total = -12
+duration = 6
+interval = 2
+beneficial = false
+status = 911
+
+[[row]]
+skill = 912
+order = 0
+kind = "spell"
+amount = -12
+center = "caster"
+radius = 2.9
+
+[[row]]
+skill = 950
+order = 0
+kind = "spell"
+amount = -11
+
+[[row]]
+skill = 913
+order = 0
+kind = "over_time"
+amount = 3
+total = 15
+duration = 6
+interval = 2
+beneficial = true
+status = 913
+
+[[row]]
+skill = 914
+order = 0
+kind = "cure"
+cure_side = "harmful"
+cure_max = 1
+
+[[row]]
+skill = 915
+order = 0
+kind = "status"
+duration = 6
+beneficial = true
+mods = [{ value = "defence", add = 6, percent = 100 }]
+status = 915
+
+[[row]]
+skill = 916
+order = 0
+kind = "resurrect"
+hp_percent = 35
+mp_percent = 15
+experience_percent = 0
+
+[[row]]
+skill = 970
+order = 0
+kind = "familiar"
+familiar_action = "summon"
+
+[[row]]
+skill = 971
+order = 0
+kind = "familiar"
+familiar_action = "dismiss"
+
+[[row]]
+skill = 972
+order = 0
+kind = "summon"
+companion = 2
+duration = 60
+
+[[row]]
+skill = 973
+order = 0
+kind = "spell"
+amount = 5
+stat = "hp"
+
+[[row]]
+skill = 974
+order = 0
+kind = "choice"
+choice_list = 1
+
+[[row]]
+skill = 975
+order = 0
+kind = "transform"
+form = 1
+duration = 60
+status = 975
+beneficial = true
+mods = [{ value = "defence", add = 1, percent = 100 }]
+
+[[row]]
+skill = 976
+order = 0
+kind = "over_time"
+stat = "hp"
+amount = 1
+total = 18
+duration = 18
+interval = 3
+status = 976
+beneficial = true
+
+[[row]]
+skill = 981
+order = 0
+kind = "status"
+status = 981
+duration = 6
+beneficial = true
+mods = [{ value = "defence", add = 8, percent = 100 }]
+
+[[row]]
+skill = 982
+order = 0
+kind = "taunt"
+affects = "npcs"
+
+[[row]]
+skill = 982
+order = 1
+kind = "status"
+status = 982
+duration = 3
+beneficial = false
+mods = [{ value = "move_speed", add = 0, percent = 72 }]
+affects = "npcs"
+
+[[row]]
+skill = 983
+order = 0
+kind = "status"
+status = 983
+duration = 8
+beneficial = true
+mods = [{ value = "defence", add = 10, percent = 100 }]
+center = "caster"
+radius = 4.5
+
+[[row]]
+skill = 984
+order = 0
+kind = "strike"
+amount = 5
+percent = 108
+
+[[row]]
+skill = 984
+order = 1
+kind = "status"
+status = 984
+duration = 4
+beneficial = false
+mods = [{ value = "attack", add = 0, percent = 86 }]
+after_hit = true
+
+[[row]]
+skill = 985
+order = 0
+kind = "strike"
+amount = 4
+percent = 118
+center = "caster"
+radius = 3.6
+
+[[row]]
+skill = 986
+order = 0
+kind = "strike"
+amount = 10
+percent = 145
+
+[[row]]
+skill = 986
+order = 1
+kind = "status"
+status = 986
+duration = 5
+beneficial = false
+mods = [{ value = "defence", add = 0, percent = 78 }]
+after_hit = true
+
+[[row]]
+skill = 987
+order = 0
+kind = "strike"
+amount = 5
+percent = 103
+
+[[row]]
+skill = 987
+order = 1
+kind = "over_time"
+total = -12
+duration = 4
+interval = 1
+beneficial = false
+after_hit = true
+status = 987
+
+[[row]]
+skill = 988
+order = 0
+kind = "status"
+beneficial = false
+duration = 3
+mods = [{ value = "move_speed", percent = 68, add = 0 }]
+radius = 3.1
+center = "caster"
+status = 988
+
+[[row]]
+skill = 989
+order = 0
+kind = "status"
+beneficial = true
+duration = 5
+mods = [{ value = "move_speed", percent = 118, add = 0 }]
+radius = 4
+center = "caster"
+status = 989
+
+[[row]]
+skill = 990
+order = 0
+kind = "strike"
+amount = 0
+percent = 78
+hit_percent = 145
+
+[[row]]
+skill = 991
+order = 0
+kind = "strike"
+amount = 4
+percent = 105
+
+[[row]]
+skill = 991
+order = 1
+kind = "status"
+beneficial = false
+duration = 4
+mods = [{ value = "move_speed", percent = 62, add = 0 }]
+after_hit = true
+status = 991
+
+[[row]]
+skill = 992
+order = 0
+kind = "strike"
+amount = 5
+percent = 112
+radius = 2.4
+
+[[row]]
+skill = 993
+order = 0
+kind = "spell"
+amount = -16
+
+[[row]]
+skill = 993
+order = 1
+kind = "status"
+beneficial = false
+duration = 4
+mods = [{ value = "attack", percent = 88, add = 0 }]
+status = 993
+
+[[row]]
+skill = 994
+order = 0
+kind = "spell"
+amount = -5
+radius = 2.8
+
+[[row]]
+skill = 994
+order = 1
+kind = "status"
+beneficial = false
+duration = 4
+mods = [{ value = "move_speed", percent = 65, add = 0 }]
+radius = 2.8
+status = 994
+
+[[row]]
+skill = 995
+order = 0
+kind = "spell"
+amount = -29
+radius = 3
+
+[[row]]
+skill = 996
+order = 0
+kind = "over_time"
+total = -16
+duration = 4
+interval = 1
+beneficial = false
+amount = -7
+status = 996
+
+[[row]]
+skill = 997
+order = 0
+kind = "spell"
+amount = -21
+radius = 3.5
+center = "caster"
+
+[[row]]
+skill = 998
+order = 0
+kind = "over_time"
+total = -18
+duration = 6
+interval = 1
+beneficial = false
+amount = -6
+radius = 2.6
+status = 998
+
+[[row]]
+skill = 999
+order = 0
+kind = "spell"
+amount = 24
+
+[[row]]
+skill = 1000
+order = 0
+kind = "over_time"
+total = 12
+duration = 6
+interval = 2
+beneficial = true
+stat = "mp"
+status = 1000
+
+[[row]]
+skill = 1001
+order = 0
+kind = "spell"
+amount = 18
+radius = 4.6
+center = "caster"
+
+[[row]]
+skill = 1002
+order = 0
+kind = "status"
+beneficial = true
+duration = 7
+mods = [{ value = "defence", percent = 100, add = 9 }]
+status = 1002
+
+[[row]]
+skill = 1003
+order = 0
+kind = "cure"
+cure_side = "harmful"
+cure_max = 1
+center = "caster"
+radius = 4
+
+[[row]]
+skill = 1004
+order = 0
+kind = "spell"
+amount = 15
+radius = 5
+center = "caster"
+
+[[row]]
+skill = 1004
+order = 1
+kind = "status"
+beneficial = true
+duration = 5
+mods = [{ value = "defence", percent = 100, add = 6 }]
+radius = 5
+center = "caster"
+status = 1004
+
+[[row]]
+skill = 951
+order = 0
+kind = "spell"
+amount = -27
+
+[[row]]
+skill = 977
+order = 0
+kind = "spell"
+stat = "mp"
+amount = 6
+beneficial = true
+
+[[row]]
+skill = 978
+order = 0
+kind = "spell"
+stat = "hp"
+amount = 12
+beneficial = true

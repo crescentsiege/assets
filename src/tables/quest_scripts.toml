@@ -1,0 +1,31 @@
+[[row]]
+quest = 4
+complete_event = 2104
+
+[[row]]
+quest = 21
+start_event = 5121
+
+[[row]]
+quest = 27
+start_event = 5127
+
+[[row]]
+quest = 33
+start_event = 6233
+
+[[row]]
+quest = 36
+start_event = 6236
+
+[[row]]
+quest = 37
+start_event = 6237
+
+[[row]]
+quest = 32
+complete_event = 6232
+
+[[row]]
+quest = 57
+complete_event = 8257

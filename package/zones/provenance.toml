@@ -1,0 +1,155 @@
+[[file]]
+path = "reach.zone.toml"
+made_by = "script"
+script = "src/reach/world.py"
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+
+[[file]]
+path = "sedge.zone.toml"
+made_by = "script"
+script = "src/sedge/zone.py"
+command = ["python3", "src/sedge/zone.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "weir.zone.toml"
+made_by = "script"
+script = "src/front/upper.py"
+command = ["python3", "src/front/upper.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "spillway.zone.toml"
+made_by = "script"
+script = "src/weir/basin.py"
+command = ["python3", "src/weir/basin.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "chalkbank.zone.toml"
+made_by = "script"
+script = "src/chalkbank/route.py"
+command = ["python3", "src/chalkbank/route.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "fen.zone.toml"
+made_by = "script"
+script = "src/fen/lamp_road.py"
+command = ["python3", "src/fen/lamp_road.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "copper.zone.toml"
+made_by = "script"
+script = "src/copper/haul.py"
+command = ["python3", "src/copper/haul.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "terrace.zone.toml"
+made_by = "script"
+script = "src/terrace/route.py"
+command = ["python3", "src/terrace/route.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "match-court.zone.toml"
+made_by = "script"
+script = "src/terrace/route.py"
+command = ["python3", "src/terrace/route.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "stillmere.zone.toml"
+made_by = "script"
+script = "src/homelands/towns.py"
+command = ["python3", "src/homelands/towns.py", "stillmere"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "embercut.zone.toml"
+made_by = "script"
+script = "src/homelands/towns.py"
+command = ["python3", "src/homelands/towns.py", "embercut"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "*.cswalk"
+made_by = "script"
+script = "src/zones/build.py"
+command = ["python3", "src/zones/build.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "*.cszsrv"
+made_by = "script"
+script = "src/zones/build.py"
+command = ["python3", "src/zones/build.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

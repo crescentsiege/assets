@@ -1,0 +1,25 @@
+[hlp.world_map]
+open = [{ zones = [3], areas = [], page = 2 }]
+links = [{ area = "index/weir", highlight = "index/highlight", page = 2 }]
+note_kinds = [{ kind = 0, image = "ui/charter/reed.ktx2", size = 16, button = "btn_kind_0" }]
+find_arrow = { frames = ["ui/charter/key.ktx2"], step = 0.3, size = 20 }
+
+[[hlp.subbar.buttons]]
+control = "base_head/btn_atlas"
+action = "window"
+arg = "world_map"
+
+[[hlp.subbar.buttons]]
+control = "base_head/btn_pack"
+action = "window"
+arg = "inventory"
+
+[[hlp.subbar.buttons]]
+control = "base_head/btn_character"
+action = "window"
+arg = "status"
+
+[[hlp.subbar.buttons]]
+control = "base_head/btn_leave"
+action = "window"
+arg = "exit_menu"

@@ -1,0 +1,93 @@
+life = 0.35
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/warrior/bloom.ktx2"]
+life = 0.16449999999999998
+fade_in = 0.02275
+fade_out = 0.126
+offset = [-0.4, 0, -0.22]
+velocity = [4.428571428571429, 1.8285714285714287, 1.7714285714285716]
+acceleration = [0, -9.387755102040817, 0]
+frame_rate = 25.714285714285715
+[part.billboard]
+board_count = 1
+width = 1.2915
+height = 1.2915
+grow = [3.9600000000000004, 3.9600000000000004]
+grow_acceleration = [-7.920000000000001, -7.920000000000001]
+turn_rate = -5.0
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/starter/warrior/edge-0.ktx2", "fx/starter/warrior/edge-1.ktx2", "fx/starter/warrior/edge-2.ktx2", "fx/starter/warrior/edge-3.ktx2", "fx/starter/warrior/edge-4.ktx2", "fx/starter/warrior/edge-5.ktx2", "fx/starter/warrior/edge-6.ktx2", "fx/starter/warrior/edge-7.ktx2", "fx/starter/warrior/edge-8.ktx2", "fx/starter/warrior/edge-9.ktx2"]
+life = 0.217
+fade_in = 0.02275
+fade_out = 0.105
+offset = [-0.4, 0, -0.22]
+velocity = [4.428571428571429, 1.8285714285714287, 1.7714285714285716]
+acceleration = [0, -9.387755102040817, 0]
+frame_rate = 25.714285714285715
+[part.billboard]
+board_count = 1
+width = 1.05
+height = 1.05
+grow = [3.9600000000000004, 3.9600000000000004]
+grow_acceleration = [-7.920000000000001, -7.920000000000001]
+turn_rate = -5.0
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/warrior/mote-0.ktx2"]
+life = 0.22399999999999998
+fade_in = 0.001
+fade_out = 0.10149999999999999
+offset = [-0.4, 0, -0.22]
+velocity = [4.428571428571429, 1.8285714285714287, 1.7714285714285716]
+acceleration = [0, -9.387755102040817, 0]
+[part.particle]
+max_particles = 36
+no_thinning = true
+emit = "spread"
+burst = 7
+emit_interval = 0.02625
+size_min = 0.105
+size_max = 0.19
+life_min = 0.0735
+life_max = 0.105
+box_min = [-0.231, -0.07, -0.231]
+box_max = [0.231, 0.1, 0.231]
+emit_direction = [0, 1, 0]
+spread = 82
+speed = 1.9
+gravity = 0.65
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#fff0baff", "#fffff2ff", "#bf853fe8", "#bf853f75", "#bf853f00"]
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/road/warrior/rim-strike.ktx2"]
+life = 0.35
+fade_in = 0.034999999999999996
+fade_out = 0.0875
+offset = [0, 0.16, 0]
+velocity = [0, 0.6285714285714287, 0]
+[part.billboard]
+board_count = 1
+width = 1.82
+height = 0.83
+grow = [0.7280000000000001, 0.3320000000000001]
+turn_axis = [0, 0, 1]
+turn_rate = -1.8571428571428574

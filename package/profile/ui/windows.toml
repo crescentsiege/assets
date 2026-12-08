@@ -1,0 +1,658 @@
+[login]
+layout = "ui/layouts/login.cslayout"
+place = { by_width = [
+    { min_width = 1024, layout = "ui/layouts/login-1280.cslayout" },
+    { min_width = 1281, layout = "ui/layouts/login-1920.cslayout" },
+    { min_width = 1921, layout = "ui/layouts/login-2560.cslayout" },
+    { min_width = 2561, layout = "ui/layouts/login-3840.cslayout" },
+    { min_width = 3841, layout = "ui/layouts/login-7680.cslayout" },
+    { min_width = 7681, layout = "ui/layouts/login-16384.cslayout" }
+] }
+
+[character_create]
+layout = { "1" = "ui/layouts/character_create.cslayout", "2" = "ui/layouts/character_create_solar.cslayout" }
+place = "full_viewport"
+
+[inventory]
+layout = "ui/layouts/inventory.cslayout"
+place = "centre"
+
+[hud]
+styles = ["never_focus", "keep_on_hide_all"]
+layout = "ui/layouts/hud.cslayout"
+place = "full_viewport"
+
+[cursor]
+layout = "ui/layouts/cursor.cslayout"
+place = "file"
+
+[tooltip]
+layout = "ui/layouts/tooltip.cslayout"
+place = "file"
+
+[message_box]
+layout = "ui/layouts/message_box.cslayout"
+place = "centre"
+
+[nation_select]
+layout = "ui/layouts/nation_select.cslayout"
+place = { by_width = [
+    { min_width = 1024, layout = "ui/layouts/nation-select-1280.cslayout" },
+    { min_width = 1281, layout = "ui/layouts/nation-select-1920.cslayout" },
+    { min_width = 1921, layout = "ui/layouts/nation-select-2560.cslayout" },
+    { min_width = 2561, layout = "ui/layouts/nation-select-3840.cslayout" },
+    { min_width = 3841, layout = "ui/layouts/nation-select-7680.cslayout" },
+    { min_width = 7681, layout = "ui/layouts/nation-select-16384.cslayout" }
+] }
+
+[character_select]
+layout = "ui/layouts/character_select.cslayout"
+place = "full_viewport"
+
+[skills]
+layout = "ui/layouts/skills.cslayout"
+place = "centre"
+
+[npc_menu]
+layout = "ui/layouts/npc_menu.cslayout"
+place = "centre"
+
+[shop]
+layout = "ui/layouts/shop.cslayout"
+place = "centre"
+
+[bank]
+layout = "ui/layouts/bank.cslayout"
+place = "centre"
+
+[quest]
+layout = "ui/layouts/quest.cslayout"
+place = "centre"
+
+[settings]
+layout = "ui/layouts/settings.cslayout"
+place = "centre"
+
+[map]
+layout = "ui/layouts/map.cslayout"
+place = "centre"
+
+[story_top]
+layout = "ui/layouts/story_top.cslayout"
+place = "file"
+
+[story_middle]
+layout = "ui/layouts/story_middle.cslayout"
+place = "file"
+
+[story_bottom]
+layout = "ui/layouts/story_bottom.cslayout"
+place = "file"
+
+[sale_board]
+layout = "ui/layouts/sale_board.cslayout"
+place = "centre"
+
+[sale_board_edit]
+layout = "ui/layouts/sale_board_edit.cslayout"
+place = "centre"
+
+[sale_board_select]
+layout = "ui/layouts/sale_board_select.cslayout"
+place = "centre"
+
+[sale_board_memo]
+layout = "ui/layouts/sale_board_memo.cslayout"
+place = "centre"
+
+[char_seal]
+layout = "ui/layouts/char_seal.cslayout"
+place = "centre"
+
+[char_seal_items]
+layout = "ui/layouts/char_seal_items.cslayout"
+place = "centre"
+
+[char_seal_info]
+layout = "ui/layouts/char_seal_info.cslayout"
+place = "centre"
+
+[fortune]
+layout = "ui/layouts/fortune.cslayout"
+place = "centre"
+
+[form_choice]
+layout = "ui/layouts/form_choice.cslayout"
+place = "centre"
+
+[preview]
+layout = "ui/layouts/preview.cslayout"
+place = "centre"
+
+[showcase]
+layout = "ui/layouts/showcase.cslayout"
+place = "centre"
+
+[stall_setup]
+layout = "ui/layouts/stall_setup.cslayout"
+place = "centre"
+
+[stall_buy]
+layout = "ui/layouts/stall_buy.cslayout"
+place = "centre"
+
+[mall]
+layout = "ui/layouts/mall.cslayout"
+place = "centre"
+
+[stall_price]
+layout = "ui/layouts/stall_price.cslayout"
+place = "centre"
+
+[stall_count]
+layout = "ui/layouts/stall_count.cslayout"
+place = "centre"
+
+[stall_advert]
+layout = "ui/layouts/stall_advert.cslayout"
+place = "centre"
+
+[stall_confirm]
+layout = "ui/layouts/stall_confirm.cslayout"
+place = "centre"
+
+[familiar_service]
+layout = "ui/layouts/familiar_service.cslayout"
+place = "centre"
+
+[count_dialog]
+layout = "ui/layouts/count_dialog.cslayout"
+place = "centre"
+
+[repair_tip]
+layout = "ui/layouts/repair_tip.cslayout"
+place = "file"
+
+[storage]
+layout = "ui/layouts/storage.cslayout"
+place = "centre"
+
+[item_service]
+layout = "ui/layouts/item_service.cslayout"
+place = "centre"
+
+[vote_board]
+layout = "ui/layouts/vote_board.cslayout"
+place = "centre"
+
+[hotkeys]
+styles = ["never_focus", "keep_on_hide_all"]
+layout = "ui/layouts/hotkeys.cslayout"
+place = { anchor = { edge = "bottom", offset = [0, -8] } }
+
+[castle_guard]
+layout = "ui/layouts/castle_guard.cslayout"
+place = "centre"
+
+[siege_applicants]
+layout = "ui/layouts/siege_applicants.cslayout"
+place = "centre"
+
+[siege_defenders]
+layout = "ui/layouts/siege_defenders.cslayout"
+place = "centre"
+
+[siege_schedule]
+layout = "ui/layouts/siege_schedule.cslayout"
+place = "centre"
+
+[confirm_box]
+layout = "ui/layouts/confirm_box.cslayout"
+place = "centre"
+
+[minimap]
+styles = ["never_focus", "keep_on_hide_all"]
+layout = "ui/layouts/minimap.cslayout"
+place = { anchor = { edge = "top-right", offset = [-12, 12] } }
+
+[world_map]
+layout = "ui/layouts/world_map.cslayout"
+place = "centre"
+
+[helper]
+layout = "ui/layouts/helper.cslayout"
+place = "centre"
+
+[help]
+layout = "ui/layouts/help.cslayout"
+place = "centre"
+
+[notice]
+layout = "ui/layouts/notice.cslayout"
+place = { anchor = { edge = "top-right", offset = [0, 10] } }
+slide = { from = "right", speed = 980, speed_out = 1200, min_step = 1 }
+
+[command_list]
+layout = "ui/layouts/command_list.cslayout"
+place = { anchor = { edge = "right", offset = [0, 0] } }
+slide = { from = "right", speed = 980, min_step = 1 }
+
+[command_prompt]
+layout = "ui/layouts/command_prompt.cslayout"
+place = "centre"
+
+[end_screen]
+layout = "ui/layouts/end_screen.cslayout"
+place = "centre"
+
+[task_bar]
+styles = ["never_focus", "keep_on_hide_all"]
+layout = "ui/layouts/task_bar.cslayout"
+place = { anchor = { edge = "bottom-left", offset = [12, -8] } }
+
+[task_bar_sub]
+layout = "ui/layouts/task_bar_sub.cslayout"
+place = { anchor = { edge = "top-left", offset = [0, -90], after = "task_bar" } }
+
+[stall_board]
+layout = "ui/layouts/stall_board.cslayout"
+place = "file"
+
+[solar_stall_board]
+layout = "ui/layouts/solar_stall_board.cslayout"
+place = "file"
+
+[symbol_source]
+layout = "ui/layouts/symbol_source.cslayout"
+place = "centre"
+
+[symbol_preview]
+layout = "ui/layouts/symbol_preview.cslayout"
+place = "centre"
+
+[symbol_preview_char]
+layout = "ui/layouts/symbol_preview_char.cslayout"
+place = "centre"
+
+[familiar]
+layout = "ui/layouts/familiar.cslayout"
+place = "centre"
+
+[familiar_state]
+layout = "ui/layouts/familiar_state.cslayout"
+place = "file"
+
+[familiar_items]
+layout = "ui/layouts/familiar_items.cslayout"
+place = "file"
+
+[familiar_skills]
+layout = "ui/layouts/familiar_skills.cslayout"
+place = "file"
+
+[familiar_bar]
+styles = ["never_focus", "keep_on_hide_all"]
+layout = "ui/layouts/familiar_bar.cslayout"
+place = "file"
+
+[familiar_vitals]
+styles = ["never_focus", "keep_on_hide_all"]
+layout = "ui/layouts/familiar_vitals.cslayout"
+place = "file"
+
+[familiar_balloon]
+styles = ["never_focus", "keep_on_hide_all"]
+template = true
+layout = "ui/layouts/familiar_balloon.cslayout"
+place = "file"
+
+[companion_commands]
+layout = "ui/layouts/companion_commands.cslayout"
+place = "centre"
+
+[npc_dialogue]
+layout = "ui/layouts/npc_dialogue.cslayout"
+place = "centre"
+
+[npc_dialogue_menu]
+layout = "ui/layouts/npc_dialogue_menu.cslayout"
+place = "centre"
+
+[quest_popup]
+layout = "ui/layouts/quest_popup.cslayout"
+place = "centre"
+
+[npc_prompt]
+layout = "ui/layouts/npc_prompt.cslayout"
+place = "centre"
+
+[reset_bill]
+layout = "ui/layouts/reset_bill.cslayout"
+place = "centre"
+
+[warp_list]
+layout = "ui/layouts/warp_list.cslayout"
+place = "centre"
+
+[quest_viewer]
+layout = "ui/layouts/quest_viewer.cslayout"
+place = "centre"
+
+[quest_map]
+layout = "ui/layouts/quest_map.cslayout"
+place = "centre"
+
+[quest_reward]
+layout = "ui/layouts/quest_reward.cslayout"
+place = "centre"
+
+[quest_complete]
+styles = ["never_focus", "keep_on_hide_all"]
+layout = "ui/layouts/quest_complete.cslayout"
+place = "centre"
+
+[quest_tracker]
+styles = ["never_focus", "keep_on_hide_all"]
+layout = "ui/layouts/quest_tracker.cslayout"
+place = "file"
+
+[party]
+styles = ["never_focus", "keep_on_hide_all"]
+layout = "ui/layouts/party.cslayout"
+place = "file"
+
+[party_ask]
+layout = "ui/layouts/party_ask.cslayout"
+place = "centre"
+
+[party_ask_bar]
+layout = "ui/layouts/party_ask_bar.cslayout"
+place = "file"
+
+[party_board]
+layout = "ui/layouts/party_board.cslayout"
+place = "centre"
+
+[board_party_dialog]
+layout = "ui/layouts/board_party_dialog.cslayout"
+place = "centre"
+
+[board_seeker_dialog]
+layout = "ui/layouts/board_seeker_dialog.cslayout"
+place = "centre"
+
+[clan]
+layout = "ui/layouts/clan.cslayout"
+place = { centre = { offset = [0, 40] } }
+
+[clan_alt]
+layout = "ui/layouts/clan_alt.cslayout"
+place = { centre = { offset = [0, 40] } }
+
+[alliance_leader]
+layout = "ui/layouts/alliance_leader.cslayout"
+place = "centre"
+
+[alliance_member]
+layout = "ui/layouts/alliance_member.cslayout"
+place = "centre"
+
+[clan_transfer]
+layout = "ui/layouts/clan_transfer.cslayout"
+place = "centre"
+
+[clan_name]
+layout = "ui/layouts/clan_name.cslayout"
+place = "centre"
+
+[clan_points]
+layout = "ui/layouts/clan_points.cslayout"
+place = "centre"
+
+[clan_donations]
+layout = "ui/layouts/clan_donations.cslayout"
+place = "centre"
+
+[clan_points_menu]
+layout = "ui/layouts/clan_points_menu.cslayout"
+place = "centre"
+
+[clan_points_method]
+layout = "ui/layouts/clan_points_method.cslayout"
+place = "centre"
+
+[friends]
+layout = "ui/layouts/friends.cslayout"
+place = "centre"
+
+[player_menu]
+layout = "ui/layouts/player_menu.cslayout"
+place = "file"
+
+[whisper_open]
+layout = "ui/layouts/whisper_open.cslayout"
+place = "centre"
+
+[whisper_folded]
+layout = "ui/layouts/whisper_folded.cslayout"
+place = "file"
+
+[mail]
+layout = "ui/layouts/mail.cslayout"
+place = "centre"
+
+[mail_read]
+layout = "ui/layouts/mail_read.cslayout"
+place = "centre"
+
+[mail_alarm]
+layout = "ui/layouts/mail_alarm.cslayout"
+place = "centre"
+
+[mail_address]
+layout = "ui/layouts/mail_address.cslayout"
+place = "centre"
+
+[name_change]
+layout = "ui/layouts/name_change.cslayout"
+place = "centre"
+
+[name_change_ok]
+layout = "ui/layouts/name_change_ok.cslayout"
+place = "centre"
+
+[name_change_confirm]
+layout = "ui/layouts/name_change_confirm.cslayout"
+place = "centre"
+
+[room]
+layout = "ui/layouts/room.cslayout"
+place = "centre"
+
+[room_create]
+layout = "ui/layouts/room_create.cslayout"
+place = "centre"
+
+[room_enter]
+layout = "ui/layouts/room_enter.cslayout"
+place = "centre"
+
+[room_title]
+template = true
+layout = "ui/layouts/room_title.cslayout"
+place = "file"
+
+[room_menu]
+layout = "ui/layouts/room_menu.cslayout"
+place = "centre"
+
+[status]
+layout = "ui/layouts/status.cslayout"
+place = { centre = { offset = [0, -283] } }
+
+[status_page]
+layout = "ui/layouts/status_page.cslayout"
+place = "centre"
+
+[charter_standings]
+layout = "ui/layouts/charter_standings.cslayout"
+place = "centre"
+
+[national_standings]
+layout = "ui/layouts/national_standings.cslayout"
+place = "centre"
+
+[monthly_standings]
+layout = "ui/layouts/monthly_standings.cslayout"
+place = "centre"
+
+[cloak_shop]
+layout = "ui/layouts/cloak_shop.cslayout"
+place = "centre"
+
+[cloak_list]
+layout = "ui/layouts/cloak_list.cslayout"
+place = "centre"
+
+[preview_tabs]
+layout = "ui/layouts/preview_tabs.cslayout"
+place = "file"
+
+[trade]
+layout = "ui/layouts/trade.cslayout"
+place = "centre"
+
+[item_info]
+layout = "ui/layouts/item_info.cslayout"
+place = "file"
+
+[loot]
+layout = "ui/layouts/loot.cslayout"
+place = "centre"
+
+[chat]
+styles = ["never_focus", "keep_on_hide_all"]
+layout = "ui/layouts/chat.cslayout"
+place = { anchor = { edge = "bottom-left", offset = [12, -83] } }
+
+[hp_bar]
+styles = ["never_focus", "keep_on_hide_all"]
+layout = "ui/layouts/hp_bar.cslayout"
+place = { anchor = { edge = "top-left", offset = [12, 12] } }
+
+[target_bar]
+styles = ["never_focus", "keep_on_hide_all"]
+layout = "ui/layouts/target_bar.cslayout"
+place = { anchor = { edge = "top", offset = [0, 12] } }
+
+[info_box]
+styles = ["never_focus", "keep_on_hide_all"]
+layout = "ui/layouts/info_box.cslayout"
+place = { anchor = { edge = "bottom-right", offset = [-12, -82] } }
+
+[buff_bar]
+styles = ["never_focus", "keep_on_hide_all"]
+layout = "ui/layouts/buff_bar.cslayout"
+place = { anchor = { edge = "top-right", offset = [-12, 12] } }
+
+[top_notice]
+styles = ["never_focus", "keep_on_hide_all"]
+layout = "ui/layouts/top_notice.cslayout"
+place = { anchor = { edge = "top", offset = [0, 0] } }
+
+[war_timer]
+styles = ["never_focus", "keep_on_hide_all"]
+layout = "ui/layouts/war_timer.cslayout"
+place = { anchor = { edge = "top", offset = [0, 68] } }
+
+[ruler_box]
+layout = "ui/layouts/ruler_box.cslayout"
+place = "centre"
+
+[ruler_choice]
+layout = "ui/layouts/ruler_choice.cslayout"
+place = "centre"
+
+[election]
+layout = "ui/layouts/election.cslayout"
+place = "centre"
+
+[election_nominate]
+layout = "ui/layouts/election_nominate.cslayout"
+place = "centre"
+
+[election_list]
+layout = "ui/layouts/election_list.cslayout"
+place = "centre"
+
+[election_board]
+layout = "ui/layouts/election_board.cslayout"
+place = "centre"
+
+[election_plan]
+layout = "ui/layouts/election_plan.cslayout"
+place = "centre"
+
+[treasury]
+layout = "ui/layouts/treasury.cslayout"
+place = "centre"
+
+[introduction]
+layout = "ui/layouts/introduction.cslayout"
+place = "centre"
+
+[tax_rate]
+layout = "ui/layouts/tax_rate.cslayout"
+place = "centre"
+
+[castle_rate]
+layout = "ui/layouts/castle_rate.cslayout"
+place = "centre"
+
+[castle_admin]
+layout = "ui/layouts/castle_admin.cslayout"
+place = "centre"
+
+[castle_collect]
+layout = "ui/layouts/castle_collect.cslayout"
+place = "centre"
+
+[castle_tariff]
+layout = "ui/layouts/castle_tariff.cslayout"
+place = "centre"
+
+[castle_rate_message]
+layout = "ui/layouts/castle_rate_message.cslayout"
+place = "centre"
+
+[arena_list]
+layout = "ui/layouts/arena_list.cslayout"
+place = "centre"
+
+[arena_create]
+layout = "ui/layouts/arena_create.cslayout"
+place = "centre"
+
+[arena_message]
+layout = "ui/layouts/arena_message.cslayout"
+place = "centre"
+
+[arena_password]
+layout = "ui/layouts/arena_password.cslayout"
+place = "centre"
+
+[arena_count]
+layout = "ui/layouts/arena_count.cslayout"
+place = "centre"
+
+[arena_lobby]
+layout = "ui/layouts/arena_lobby.cslayout"
+place = "centre"
+
+[report_check]
+layout = "ui/layouts/report_check.cslayout"
+place = "centre"
+
+[exit_menu]
+layout = "ui/layouts/exit_menu.cslayout"
+place = "centre"

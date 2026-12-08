@@ -1,0 +1,5 @@
+origin=[0,0]
+cell=1.0
+z_high_closed=false
+image="zones/terrace-walk.png"
+bounds = [78, 23, 126, 56]

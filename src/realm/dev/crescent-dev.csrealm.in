@@ -1,0 +1,5 @@
+id = "crescent-dev"
+name = "Crescent Siege Development"
+# The playtest supplies website and support from the assets checkout's web origin.
+# Append the operator's content_url, content_keys, login and channel here.
+# A separate client build host also needs build_url and build_keys.

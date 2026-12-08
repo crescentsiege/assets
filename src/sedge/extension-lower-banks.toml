@@ -1,0 +1,37 @@
+# Two sight marks frame the shallow traverse. The far scale marks the wharf desk.
+[[object]]
+shape = "obj/decor/moonway-marker.glb"
+xz = [109, 36]
+angle = -24
+
+[[object]]
+shape = "obj/decor/moonway-marker.glb"
+xz = [109, 16]
+angle = 152
+
+[[object]]
+shape = "obj/blocking/supply-chest.glb"
+xz = [111, 14]
+angle = 33
+
+[[object]]
+shape = "obj/blocking/market/pilots-table.glb"
+xz = [114, 14]
+angle = 180
+
+# A retired gauge marks the high lip of the deep wallow. Its striped staff
+# clears the rise before the boars themselves are visible from the ford.
+[[object]]
+shape = "obj/blocking/sedge/last-gauge.glb"
+xz = [72.5, 85.5]
+angle = 158
+
+[[object]]
+shape = "obj/decor/spillway/river-stones.glb"
+xz = [72.4, 85.6]
+angle = 16
+
+[[object]]
+shape = "obj/decor/sedge/reed-bed.glb"
+xz = [73.3, 86.4]
+angle = 51

@@ -1,0 +1,21 @@
+[[file]]
+path = "regular.otf"
+made_by = "third-party"
+sha256 = "14f0ac1c902bdb973136a80c7f45bfcbe0cea9306bee323886dd94d98061941b"
+tools = []
+seed = 0
+prompt = ""
+author = "Adobe"
+licence = "OFL-1.1"
+sources = [{ url = "https://raw.githubusercontent.com/adobe-fonts/source-han-sans/a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2/OTF/Korean/SourceHanSansK-Regular.otf", version = "a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2", copyright = "Copyright 2014-2025 Adobe (http://www.adobe.com/), with Reserved Font", attribution = "Adobe", licence = "OFL-1.1" }]
+
+[[file]]
+path = "ofl.txt"
+made_by = "third-party"
+sha256 = "fcac737e761ec63dbfbdce11030a1780161920d80315edba9c8beff1c2bac5a2"
+tools = []
+seed = 0
+prompt = ""
+author = "Adobe"
+licence = "OFL-1.1"
+sources = [{ url = "https://raw.githubusercontent.com/adobe-fonts/source-han-sans/a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2/LICENSE.txt", version = "a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2", copyright = "Copyright 2014-2025 Adobe (http://www.adobe.com/), with Reserved Font", attribution = "Adobe", licence = "OFL-1.1" }]

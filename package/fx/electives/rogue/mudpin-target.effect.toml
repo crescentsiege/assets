@@ -1,0 +1,68 @@
+life = 0.85
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/electives/rogue/barb.ktx2"]
+frame_rate = 0
+life = 0.85
+fade_in = 0.035
+fade_out = 0.14
+offset = [0, 0.56, -0.14]
+velocity = [0.0, -0.4117647058823529, 0.0]
+[part.billboard]
+board_count = 1
+width = 1.03
+height = 1.79
+grow = [0.7294117647058823, -0.3294117647058824]
+turn_axis = [0, 0, 1]
+turn_rate = 0.7176470588235294
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/electives/rogue/barb.ktx2"]
+frame_rate = 0
+life = 0.425
+fade_in = 0.009
+fade_out = 0.1
+offset = [0, 0.56, -0.14]
+velocity = [0.0, -0.4117647058823529, 0.0]
+[part.particle]
+max_particles = 30
+no_thinning = true
+emit = "spread"
+burst = 9
+emit_interval = 0.068
+size_min = 0.13
+size_max = 0.32
+life_min = 0.14
+life_max = 0.29
+box_min = [-0.16, -0.05, -0.12]
+box_max = [0.16, 0.15, 0.12]
+emit_direction = [0, 1, 0]
+spread = 134
+speed = 2.5
+gravity = 1.6
+grow = [-0.18, -0.18]
+keys = ["#96ccb0ff", "#27866df0", "#27866d82", "#27866d00"]
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/road/rogue/mudpin.ktx2"]
+life = 0.85
+fade_in = 0.06
+fade_out = 0.18
+offset = [0, 0.56, 0]
+velocity = [0, -0.49411764705882355, 0]
+[part.billboard]
+board_count = 1
+width = 1.05
+height = 1.55
+grow = [0.17294117647058826, 0.25529411764705884]
+turn_axis = [0, 0, 1]
+turn_rate = 0.15294117647058825

@@ -1,0 +1,11 @@
+life = 0
+[[part]]
+kind = "billboard"
+frames = ["fx/travel/threshold.ktx2"]
+blend = ["src_alpha", "one"]
+address = "clamp"
+life = 0
+[part.billboard]
+width = 3.45
+height = 3.55
+board_count = 1

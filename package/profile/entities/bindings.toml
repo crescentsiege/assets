@@ -1,0 +1,831 @@
+# ENT-056 runtime bindings. Clips are resolved against each look.
+
+[[binding]]
+kind = ["player"]
+action = "idle"
+weapon = "none"
+clips = ["idle"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "walk"
+weapon = "none"
+clips = ["walk"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "run"
+weapon = "none"
+clips = ["run"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "walk_back"
+weapon = "none"
+clips = ["walk_back"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "hit"
+weapon = "none"
+clips = ["hit"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "guard"
+weapon = "none"
+clips = ["guard"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "die"
+weapon = "none"
+clips = ["die"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "sit_down"
+weapon = "none"
+clips = ["sit_down"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "sitting"
+weapon = "none"
+clips = ["sitting"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "stand_up"
+weapon = "none"
+clips = ["stand_up"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "attack"
+weapon = "none"
+clips = ["attack"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "attack_moving"
+weapon = "none"
+clips = ["attack_moving"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "cast_start"
+weapon = "none"
+clips = ["cast_start"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "cast_release"
+weapon = "none"
+clips = ["cast_release"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "shoot"
+weapon = "none"
+clips = ["shoot"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "stance_idle"
+weapon = "none"
+clips = ["stance_idle"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "emote"
+weapon = "none"
+clips = ["emote"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "talk"
+weapon = "none"
+clips = ["talk"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "skill"
+weapon = "none"
+clips = ["skill"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "idle"
+weapon = "one_handed"
+clips = ["idle_one_handed"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "walk"
+weapon = "one_handed"
+clips = ["walk_one_handed"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "run"
+weapon = "one_handed"
+clips = ["run_one_handed"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "walk_back"
+weapon = "one_handed"
+clips = ["walk_back_one_handed"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "hit"
+weapon = "one_handed"
+clips = ["hit_one_handed"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "guard"
+weapon = "one_handed"
+clips = ["guard_one_handed"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "die"
+weapon = "one_handed"
+clips = ["die_one_handed"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "sit_down"
+weapon = "one_handed"
+clips = ["sit_down_one_handed"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "sitting"
+weapon = "one_handed"
+clips = ["sitting_one_handed"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "stand_up"
+weapon = "one_handed"
+clips = ["stand_up_one_handed"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "attack"
+weapon = "one_handed"
+clips = ["attack_one_handed"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "attack_moving"
+weapon = "one_handed"
+clips = ["attack_moving_one_handed"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "cast_start"
+weapon = "one_handed"
+clips = ["cast_start_one_handed"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "cast_release"
+weapon = "one_handed"
+clips = ["cast_release_one_handed"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "shoot"
+weapon = "one_handed"
+clips = ["shoot_one_handed"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "stance_idle"
+weapon = "one_handed"
+clips = ["stance_idle_one_handed"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "emote"
+weapon = "one_handed"
+clips = ["emote_one_handed"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "talk"
+weapon = "one_handed"
+clips = ["talk_one_handed"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "skill"
+weapon = "one_handed"
+clips = ["skill_one_handed"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "idle"
+weapon = "two_handed"
+clips = ["idle_two_handed"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "walk"
+weapon = "two_handed"
+clips = ["walk_two_handed"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "run"
+weapon = "two_handed"
+clips = ["run_two_handed"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "walk_back"
+weapon = "two_handed"
+clips = ["walk_back_two_handed"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "guard"
+weapon = "two_handed"
+clips = ["guard_two_handed"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "attack"
+weapon = "two_handed"
+clips = ["attack_two_handed"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "attack_moving"
+weapon = "two_handed"
+clips = ["attack_moving_two_handed"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "stance_idle"
+weapon = "two_handed"
+clips = ["stance_idle_two_handed"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "skill"
+weapon = "two_handed"
+clips = ["skill_two_handed"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "idle"
+weapon = "dagger"
+clips = ["idle_dagger"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "walk"
+weapon = "dagger"
+clips = ["walk_dagger"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "run"
+weapon = "dagger"
+clips = ["run_dagger"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "walk_back"
+weapon = "dagger"
+clips = ["walk_back_dagger"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "guard"
+weapon = "dagger"
+clips = ["guard_dagger"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "attack"
+weapon = "dagger"
+clips = ["attack_dagger"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "attack_moving"
+weapon = "dagger"
+clips = ["attack_moving_dagger"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "stance_idle"
+weapon = "dagger"
+clips = ["stance_idle_dagger"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "skill"
+weapon = "dagger"
+clips = ["skill_dagger"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "idle"
+weapon = "bow"
+clips = ["idle_bow"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "walk"
+weapon = "bow"
+clips = ["walk_bow"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "run"
+weapon = "bow"
+clips = ["run_bow"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "walk_back"
+weapon = "bow"
+clips = ["walk_back_bow"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "guard"
+weapon = "bow"
+clips = ["guard_bow"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "attack"
+weapon = "bow"
+clips = ["attack_bow"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "attack_moving"
+weapon = "bow"
+clips = ["attack_moving_bow"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "shoot"
+weapon = "bow"
+clips = ["shoot_bow"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "stance_idle"
+weapon = "bow"
+clips = ["stance_idle_bow"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "skill"
+weapon = "bow"
+clips = ["skill_bow"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "idle"
+weapon = "staff"
+clips = ["idle_staff"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "walk"
+weapon = "staff"
+clips = ["walk_staff"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "run"
+weapon = "staff"
+clips = ["run_staff"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "walk_back"
+weapon = "staff"
+clips = ["walk_back_staff"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "guard"
+weapon = "staff"
+clips = ["guard_staff"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "attack"
+weapon = "staff"
+clips = ["attack_staff"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "attack_moving"
+weapon = "staff"
+clips = ["attack_moving_staff"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "cast_start"
+weapon = "staff"
+clips = ["cast_start_staff"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "cast_release"
+weapon = "staff"
+clips = ["cast_release_staff"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "stance_idle"
+weapon = "staff"
+clips = ["stance_idle_staff"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "skill"
+weapon = "staff"
+clips = ["skill_staff"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "idle"
+weapon = "mace"
+clips = ["idle_mace"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "walk"
+weapon = "mace"
+clips = ["walk_mace"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "run"
+weapon = "mace"
+clips = ["run_mace"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "walk_back"
+weapon = "mace"
+clips = ["walk_back_mace"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "guard"
+weapon = "mace"
+clips = ["guard_mace"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "attack"
+weapon = "mace"
+clips = ["attack_mace"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "attack_moving"
+weapon = "mace"
+clips = ["attack_moving_mace"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "cast_start"
+weapon = "mace"
+clips = ["cast_start_mace"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "cast_release"
+weapon = "mace"
+clips = ["cast_release_mace"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "stance_idle"
+weapon = "mace"
+clips = ["stance_idle_mace"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "skill"
+weapon = "mace"
+clips = ["skill_mace"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "idle"
+weapon = "shield"
+clips = ["idle_shield"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "walk"
+weapon = "shield"
+clips = ["walk_shield"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "run"
+weapon = "shield"
+clips = ["run_shield"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "walk_back"
+weapon = "shield"
+clips = ["walk_back_shield"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "guard"
+weapon = "shield"
+clips = ["guard_shield"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "attack"
+weapon = "shield"
+clips = ["attack_shield"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "attack_moving"
+weapon = "shield"
+clips = ["attack_moving_shield"]
+upper = true
+
+[[binding]]
+kind = ["player"]
+action = "stance_idle"
+weapon = "shield"
+clips = ["stance_idle_shield"]
+upper = false
+
+[[binding]]
+kind = ["player"]
+action = "skill"
+weapon = "shield"
+clips = ["skill_shield"]
+upper = true
+
+[[binding]]
+kind = ["npc"]
+action = "run"
+clips = ["run"]
+
+[[binding]]
+kind = ["npc"]
+action = "attack"
+clips = ["attack"]
+
+[[binding]]
+kind = ["npc"]
+action = "bind_dressing"
+clips = ["bind_dressing"]
+
+[[binding]]
+kind = ["npc"]
+action = "die"
+clips = ["die"]
+
+[[binding]]
+kind = ["npc"]
+action = "fold_cloth"
+clips = ["fold_cloth"]
+
+[[binding]]
+kind = ["npc"]
+action = "hit"
+clips = ["hit"]
+
+[[binding]]
+kind = ["npc"]
+action = "idle"
+clips = ["idle"]
+
+[[binding]]
+kind = ["npc"]
+action = "point_ridge"
+clips = ["point_ridge"]
+
+[[binding]]
+kind = ["npc"]
+action = "salute"
+clips = ["salute"]
+
+[[binding]]
+kind = ["npc"]
+action = "seal_deposit"
+clips = ["seal_deposit"]
+
+[[binding]]
+kind = ["npc"]
+action = "strike_anvil"
+clips = ["strike_anvil"]
+
+[[binding]]
+kind = ["npc"]
+action = "talk"
+clips = ["talk"]
+
+[[binding]]
+kind = ["npc"]
+action = "turn"
+clips = ["turn"]
+
+[[binding]]
+kind = ["npc"]
+action = "walk"
+clips = ["walk"]
+
+[[binding]]
+kind = ["monster"]
+action = "attack"
+clips = ["attack", "attack2"]
+choice = "cycle"
+
+[[binding]]
+kind = ["monster"]
+action = "bank_leap"
+clips = ["bank_leap"]
+
+[[binding]]
+kind = ["monster"]
+action = "die"
+clips = ["die"]
+
+[[binding]]
+kind = ["monster"]
+action = "dust_veil"
+clips = ["dust_veil"]
+
+[[binding]]
+kind = ["monster"]
+action = "feint"
+clips = ["feint"]
+
+[[binding]]
+kind = ["monster"]
+action = "hit"
+clips = ["hit"]
+
+[[binding]]
+kind = ["monster"]
+action = "idle"
+clips = ["idle"]
+
+[[binding]]
+kind = ["monster"]
+action = "ridge_charge"
+clips = ["ridge_charge"]
+
+[[binding]]
+kind = ["monster"]
+action = "ripple_breath"
+clips = ["ripple_breath"]
+
+[[binding]]
+kind = ["monster"]
+action = "run"
+clips = ["run"]
+
+[[binding]]
+kind = ["monster"]
+action = "shell_brace"
+clips = ["shell_brace"]
+
+[[binding]]
+kind = ["monster"]
+action = "shoulder_rush"
+clips = ["shoulder_rush"]
+
+[[binding]]
+kind = ["monster"]
+action = "slab_fall"
+clips = ["slab_fall"]
+
+[[binding]]
+kind = ["monster"]
+action = "walk"
+clips = ["walk"]
+
+[[binding]]
+kind = ["monster"]
+action = "crest_spray"
+clips = ["crest_spray"]
+
+[[binding]]
+kind = ["monster"]
+action = "fold_jab"
+clips = ["fold_jab"]

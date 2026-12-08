@@ -1,0 +1,134 @@
+commander_duty = 4
+
+[[war]]
+id = 1
+commanders = 1
+timer = { kind = 1, slot = 0, zones = [3] }
+name = "weir.contest"
+kind = "nation"
+arrival_protect = 8
+cap = 64
+reward_min_seconds = 180
+zones = [3]
+nations = [1, 2]
+min_level = 6
+notices = { opened = "weir.open", royal_order = "weir.order", prize = "weir.prize", ruler_elected = "weir.elected", commanders = "weir.commanders", commander_killed = "weir.fallen", victory = "weir.victory", closing = "weir.closing", capture = "weir.capture", banish = "weir.recall", won = "weir.won", lost = "weir.lost", no_winner = "weir.draw" }
+reward_online = false
+max_minutes = 25
+hostility = 2
+victory = ["hold", "score"]
+hold_points = 18
+
+[[war]]
+id = 2
+name = "weir.siege"
+kind = "siege"
+arrival_protect = 8
+cap = 64
+zones = [3]
+nations = [1, 2]
+min_level = 6
+reward_online = false
+max_minutes = 35
+hostility = 3
+victory = ["hold"]
+notices = { banish = "weir.recall", capture = "weir.clan_holder" }
+
+[[war]]
+id = 3
+name = "weir.drawdown"
+kind = "event"
+zones = [4]
+nations = [1, 2]
+min_level = 6
+reward_online = false
+max_minutes = 12
+hostility = 1
+victory = ["cleared"]
+joinable = true
+cap = 12
+steps = [{ at = 20, action = "gather" }, { at = 30, action = "waves" }]
+notices = { upcoming = "weir.upcoming", opened = "weir.signup", waves = "weir.waves", stage = "weir.stage", cleared = "weir.cleared", banish = "weir.recall" }
+
+[[castle]]
+id = 1
+name = "weir.fort"
+war = 2
+objective = 0
+towns = [[3]]
+fee = 80
+challengers = 4
+rate_max = 12
+rate_default = 0
+tax_max = 1000000
+fee_step = 5
+fee_zones = [4]
+
+[ruler]
+title = 1
+senator_ranking = 1
+senators = 10
+nominees = 10
+nominate_hours = 23
+election_hours = 24
+vote_min_level = 20
+plan_max = 1024
+impeach_blackout_days = 5
+impeach_cost = 800
+senate_hours = 24
+public_hours = 48
+reelect_after_hours = 24
+coin_rates = [1, 2, 3]
+exp_rates = [10, 20, 30]
+event_minutes = 45
+weathers = [1, 2, 3]
+weather_minutes = 30
+prize_max = 800
+order_max = 100
+tax_default = 0
+tax_max = 10
+fund_share = 10
+treasury_max = 1000000
+item = 704
+item_limit = "term"
+intro_max = 200
+
+[board]
+sections = [{ section = 0, source = "ranking:1", rows = 8 }, { section = 1, source = "ruler", rows = 1 }, { section = 2, source = "ranking:2", rows = 8 }, { section = 3, source = "ranking:3", rows = 8 }, { section = 4, source = "war_heroes:1", rows = 2 }, { section = 5, source = "war_kills:1", rows = 3 }]
+
+[clan_battle]
+zones = [8]
+areas = [821, 822]
+stands = 823
+
+[duel]
+zones = [1, 2, 4, 8, 9, 10]
+same_zone = true
+no_party = true
+answer_time = 30.0
+max_seconds = 180
+hostility = 4
+arenas = [11]
+areas = [[89.0, 34.0, 91.0, 36.0], [113.0, 34.0, 115.0, 36.0]]
+
+[arena]
+rooms = 4
+group_size = 4
+stadiums = 1
+stadium_zones = [12]
+stands = [2]
+rules = 2
+rule_kinds = ["chief", "survival"]
+stake_step = 5
+stake_max = 80
+
+[report]
+charge_max = 30
+repeat_hours = 24
+consents = 3
+flag_days = 7
+keep_days = 30
+
+[cloaks]
+tint_min_tier = 1
+tint_points = 5

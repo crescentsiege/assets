@@ -1,0 +1,228 @@
+format = 1
+events = "events/sedge.csevt"
+walk_grid = "zones/sedge.cswalk"
+
+[start]
+position = [25,3.90744,49]
+heading = 1.3
+
+[[bind]]
+id = 3
+nation = 1
+position = [23,3.95410,50]
+heading = 1.3
+radius = 0.6
+
+[[bind]]
+id = 4
+nation = 2
+position = [26,3.91979,50]
+heading = 1.3
+radius = 0.6
+
+[[spawn]]
+template = 304
+position = [54,7.01714,67]
+count = 1
+move = "wander"
+confine = [51,64,57,70]
+respawn = 40
+
+[[spawn]]
+template = 304
+position = [62,7.52951,70]
+count = 1
+move = "wander"
+confine = [59,67,65,73]
+respawn = 40
+
+[[spawn]]
+template = 304
+position = [71,7.10139,65]
+count = 1
+move = "wander"
+confine = [68,62,74,68]
+respawn = 40
+
+[[spawn]]
+template = 301
+position = [32,3.79020,45]
+count = 1
+respawn = 24
+
+[[warp]]
+id = 2
+trigger = {circle = [15, 56, 1.1]}
+to_zone = 1
+to_position = [80,10.24939,81]
+to_heading = 3.1
+spread = 0
+
+[[spawn]]
+template = 207
+position = [89,3.75162,40]
+count = 1
+heading = -1.7
+move = "stand"
+respawn = 30
+
+[[spawn]]
+template = 307
+position = [99,4.18885,50]
+count = 1
+move = "stand"
+respawn = 60
+
+[[spawn]]
+template = 210
+position = [81.5,5.95401,63.5]
+count = 1
+move = "stand"
+heading = 0
+respawn = 30
+
+[[warp]]
+id = 3
+nations = [1]
+trigger = { circle = [110, 54, 1.0] }
+to_zone = 3
+to_position = [64, 5.49764, 256]
+to_heading = 1.4
+spread = 0
+
+[[spawn]]
+template = 321
+position = [25.2, 4.35046, 57.2]
+count = 1
+move = "stand"
+respawn = 45
+
+[[spawn]]
+template = 322
+position = [28.1, 3.97938, 51.6]
+count = 1
+move = "stand"
+respawn = 45
+
+[[spawn]]
+template = 214
+position = [27.6, 4.27759, 57.1]
+count = 1
+move = "stand"
+heading = 0
+respawn = 30
+
+[[spawn]]
+template = 215
+position = [33, 4.0793, 53.8]
+count = 1
+move = "stand"
+heading = 0
+respawn = 30
+
+[[spawn]]
+template = 216
+position = [40.7, 4.21263, 55]
+count = 1
+move = "stand"
+heading = 0
+respawn = 30
+
+[[spawn]]
+template = 331
+position = [82, 5.99716, 12]
+count = 1
+heading = 0.8
+move = "stand"
+respawn = 36
+
+[[spawn]]
+template = 331
+position = [54, 6.21909, 13]
+count = 1
+heading = 0.8
+move = "stand"
+respawn = 36
+
+[[spawn]]
+template = 332
+position = [46, 6.17954, 13]
+count = 1
+heading = 0.8
+move = "stand"
+respawn = 36
+
+[[spawn]]
+template = 332
+position = [68, 4.5843, 13]
+count = 1
+heading = 0.8
+move = "stand"
+respawn = 36
+
+[[spawn]]
+template = 333
+position = [70, 8.787, 87]
+count = 1
+heading = 0.8
+move = "stand"
+respawn = 36
+
+[[spawn]]
+template = 333
+position = [51, 8.6222, 86]
+count = 1
+heading = 0.8
+move = "stand"
+respawn = 36
+
+[[spawn]]
+template = 217
+position = [112, 5.16219, 16]
+count = 1
+heading = 0.8
+move = "stand"
+respawn = 30
+
+[[warp]]
+id=6
+trigger={circle=[111, 43, 1.0]}
+to_zone=5
+to_position=[52, 4.90291, 43]
+to_heading=0.8
+spread=0
+
+[[warp]]
+id = 18
+trigger = { circle = [99, 65, 1.0] }
+to_zone = 8
+to_position = [167, 16.74611, 156]
+to_heading = 1.4
+spread = 0
+
+[[warp]]
+id = 21
+nations = [1]
+trigger = { circle = [61, 54, 1.0] }
+to_zone = 9
+to_position = [33, 11.34978, 85]
+to_heading = 1.2
+spread = 0
+
+[[warp]]
+id = 23
+nations = [2]
+trigger = { circle = [70, 49, 1.0] }
+to_zone = 10
+to_position = [41, 5.10506, 52]
+to_heading = 1.2
+spread = 0
+
+[[warp]]
+id = 41
+nations = [2]
+trigger = { circle = [80, 45, 1.0] }
+to_zone = 3
+to_position = [448, 5.49764, 256]
+to_heading = 1.4
+spread = 0

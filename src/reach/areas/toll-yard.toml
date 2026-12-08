@@ -1,0 +1,4 @@
+# The two pairs of survey stones mark an eight-metre passage below the tower.
+[[place]]
+shape = "obj/decor/moonway-marker.glb"
+instances = [[76,70,90,0.72],[76,74,90,0.72],[84,70,-90,0.72],[84,74,-90,0.72]]

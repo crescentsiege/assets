@@ -1,0 +1,12 @@
+# provenance.toml (ART-032): one [[file]] per file or generated set in this folder.
+
+[[file]]
+path = "example.part.glb"            # relative to this folder; a glob for a generated set
+made_by = "script"                   # script | tool | generated-image | generated-audio | hand | third-party
+script = "src/<same path>/build.py"  # the generator that remakes it, if any
+tools = ["blender X.Y.Z", "python X.Y"]
+seed = 0
+prompt = ""                          # the full prompt for generated images and sounds
+sources = []                         # [{ path = "...", url = "...", licence = "CC0-1.0", attribution = "..." }]
+author = "Crescent Siege"               # or a person's name
+licence = "CC-BY-4.0"

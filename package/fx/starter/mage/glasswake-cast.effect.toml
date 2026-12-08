@@ -1,0 +1,76 @@
+life = 0.72
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/mage/bloom.ktx2"]
+life = 0.3384
+fade_in = 0.0468
+fade_out = 0.2592
+offset = [0, 0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 12.5
+[part.billboard]
+board_count = 1
+width = 0.80073
+height = 0.80073
+grow = [0.8525, 0.8525]
+grow_acceleration = [-0.8288194444444444, -0.8288194444444444]
+turn_rate = 0.5277777777777778
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/mage/bead-0.ktx2", "fx/starter/mage/bead-1.ktx2", "fx/starter/mage/bead-2.ktx2", "fx/starter/mage/bead-3.ktx2", "fx/starter/mage/bead-4.ktx2", "fx/starter/mage/bead-5.ktx2", "fx/starter/mage/bead-6.ktx2", "fx/starter/mage/bead-7.ktx2", "fx/starter/mage/bead-8.ktx2", "fx/starter/mage/bead-9.ktx2"]
+life = 0.44639999999999996
+fade_in = 0.0468
+fade_out = 0.216
+offset = [0, 0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 12.5
+[part.billboard]
+board_count = 1
+width = 0.651
+height = 0.651
+grow = [0.8525, 0.8525]
+grow_acceleration = [-0.8288194444444444, -0.8288194444444444]
+turn_rate = 0.5277777777777778
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/mage/mote-0.ktx2"]
+life = 0.4608
+fade_in = 0.001
+fade_out = 0.20879999999999999
+offset = [0, 0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+[part.particle]
+max_particles = 28
+no_thinning = true
+emit = "spread"
+burst = 7
+emit_interval = 0.054
+size_min = 0.105
+size_max = 0.19
+life_min = 0.1512
+life_max = 0.216
+box_min = [-0.231, -0.07, -0.231]
+box_max = [0.231, 0.1, 0.231]
+emit_direction = [0, 1, 0]
+spread = 82
+speed = 1.9
+gravity = 0.65
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#ddfaffff", "#fffff2ff", "#64a7cee8", "#64a7ce75", "#64a7ce00"]

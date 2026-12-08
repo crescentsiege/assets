@@ -1,0 +1,1252 @@
+[[row]]
+shop = 2
+item = 400
+page = 0
+place = 0
+price = 7
+
+[[row]]
+shop = 1
+item = 400
+page = 0
+place = 0
+price = 7
+
+[[row]]
+shop = 1
+item = 203
+page = 0
+place = 1
+price = 12
+
+[[row]]
+shop = 1
+item = 208
+page = 0
+place = 2
+price = 12
+
+[[row]]
+shop = 1
+item = 220
+page = 0
+place = 3
+price = 12
+
+[[row]]
+shop = 1
+item = 225
+page = 0
+place = 4
+price = 12
+
+[[row]]
+shop = 1
+page = 0
+place = 5
+item = 501
+price = 18
+
+[[row]]
+shop = 1
+page = 0
+place = 6
+item = 502
+price = 18
+
+[[row]]
+shop = 1
+page = 0
+place = 7
+item = 503
+price = 18
+
+[[row]]
+shop = 1
+page = 0
+place = 8
+item = 504
+price = 18
+
+[[row]]
+shop = 1
+page = 0
+place = 9
+item = 521
+price = 16
+
+[[row]]
+shop = 1
+page = 0
+place = 10
+item = 522
+price = 12
+
+[[row]]
+shop = 1
+page = 0
+place = 11
+item = 523
+price = 16
+
+[[row]]
+shop = 1
+page = 0
+place = 12
+item = 524
+price = 12
+
+[[row]]
+shop = 1
+page = 0
+place = 13
+item = 530
+price = 6
+
+[[row]]
+shop = 3
+item = 700
+page = 0
+place = 0
+price = 21
+
+[[row]]
+shop = 3
+item = 702
+page = 0
+place = 1
+price = 3
+
+[[row]]
+shop = 3
+item = 703
+page = 0
+place = 2
+price = 8
+
+[[row]]
+shop = 3
+page = 0
+place = 3
+item = 705
+price = 12
+
+[[row]]
+shop = 4
+page = 0
+place = 0
+item = 1200
+price = 38
+
+[[row]]
+shop = 4
+page = 0
+place = 1
+item = 1201
+price = 21
+
+[[row]]
+shop = 4
+page = 0
+place = 2
+item = 1202
+price = 44
+
+[[row]]
+shop = 4
+page = 0
+place = 3
+item = 1203
+price = 22
+
+[[row]]
+shop = 4
+page = 0
+place = 4
+item = 1204
+price = 22
+
+[[row]]
+shop = 4
+page = 0
+place = 5
+item = 1205
+price = 42
+
+[[row]]
+shop = 4
+page = 0
+place = 6
+item = 1206
+price = 40
+
+[[row]]
+shop = 4
+page = 0
+place = 7
+item = 1207
+price = 36
+
+[[row]]
+shop = 4
+page = 0
+place = 8
+item = 1208
+price = 38
+
+[[row]]
+shop = 4
+page = 0
+place = 9
+item = 1209
+price = 21
+
+[[row]]
+shop = 4
+page = 0
+place = 10
+item = 1210
+price = 44
+
+[[row]]
+shop = 4
+page = 0
+place = 11
+item = 1211
+price = 22
+
+[[row]]
+shop = 4
+page = 0
+place = 12
+item = 1212
+price = 22
+
+[[row]]
+shop = 4
+page = 0
+place = 13
+item = 1213
+price = 42
+
+[[row]]
+shop = 4
+page = 0
+place = 14
+item = 1214
+price = 40
+
+[[row]]
+shop = 4
+page = 0
+place = 15
+item = 1215
+price = 36
+
+[[row]]
+shop = 5
+page = 0
+place = 0
+item = 1216
+price = 32
+
+[[row]]
+shop = 5
+page = 0
+place = 1
+item = 1217
+price = 25
+
+[[row]]
+shop = 5
+page = 0
+place = 2
+item = 1218
+price = 32
+
+[[row]]
+shop = 5
+page = 0
+place = 3
+item = 1219
+price = 25
+
+[[row]]
+shop = 5
+page = 0
+place = 4
+item = 1220
+price = 32
+
+[[row]]
+shop = 5
+page = 0
+place = 5
+item = 1221
+price = 25
+
+[[row]]
+shop = 5
+page = 0
+place = 6
+item = 1222
+price = 32
+
+[[row]]
+shop = 5
+page = 0
+place = 7
+item = 1223
+price = 25
+
+[[row]]
+shop = 5
+page = 0
+place = 8
+item = 1224
+price = 32
+
+[[row]]
+shop = 5
+page = 0
+place = 9
+item = 1225
+price = 25
+
+[[row]]
+shop = 5
+page = 0
+place = 10
+item = 1226
+price = 32
+
+[[row]]
+shop = 5
+page = 0
+place = 11
+item = 1227
+price = 25
+
+[[row]]
+shop = 5
+page = 0
+place = 12
+item = 1228
+price = 32
+
+[[row]]
+shop = 5
+page = 0
+place = 13
+item = 1229
+price = 25
+
+[[row]]
+shop = 5
+page = 0
+place = 14
+item = 1230
+price = 32
+
+[[row]]
+shop = 5
+page = 0
+place = 15
+item = 1231
+price = 25
+
+[[row]]
+shop = 6
+page = 0
+place = 0
+item = 1300
+price = 52
+
+[[row]]
+shop = 6
+page = 0
+place = 1
+item = 1301
+price = 35
+
+[[row]]
+shop = 6
+page = 0
+place = 2
+item = 1302
+price = 58
+
+[[row]]
+shop = 6
+page = 0
+place = 3
+item = 1303
+price = 36
+
+[[row]]
+shop = 6
+page = 0
+place = 4
+item = 1304
+price = 36
+
+[[row]]
+shop = 6
+page = 0
+place = 5
+item = 1305
+price = 56
+
+[[row]]
+shop = 6
+page = 0
+place = 6
+item = 1306
+price = 54
+
+[[row]]
+shop = 6
+page = 0
+place = 7
+item = 1307
+price = 50
+
+[[row]]
+shop = 6
+page = 0
+place = 8
+item = 1308
+price = 52
+
+[[row]]
+shop = 6
+page = 0
+place = 9
+item = 1309
+price = 35
+
+[[row]]
+shop = 6
+page = 0
+place = 10
+item = 1310
+price = 58
+
+[[row]]
+shop = 6
+page = 0
+place = 11
+item = 1311
+price = 36
+
+[[row]]
+shop = 6
+page = 0
+place = 12
+item = 1312
+price = 36
+
+[[row]]
+shop = 6
+page = 0
+place = 13
+item = 1313
+price = 56
+
+[[row]]
+shop = 6
+page = 0
+place = 14
+item = 1314
+price = 54
+
+[[row]]
+shop = 6
+page = 0
+place = 15
+item = 1315
+price = 50
+
+[[row]]
+shop = 7
+page = 0
+place = 0
+item = 1316
+price = 46
+
+[[row]]
+shop = 7
+page = 0
+place = 1
+item = 1317
+price = 39
+
+[[row]]
+shop = 7
+page = 0
+place = 2
+item = 1318
+price = 46
+
+[[row]]
+shop = 7
+page = 0
+place = 3
+item = 1319
+price = 39
+
+[[row]]
+shop = 7
+page = 0
+place = 4
+item = 1320
+price = 46
+
+[[row]]
+shop = 7
+page = 0
+place = 5
+item = 1321
+price = 39
+
+[[row]]
+shop = 7
+page = 0
+place = 6
+item = 1322
+price = 46
+
+[[row]]
+shop = 7
+page = 0
+place = 7
+item = 1323
+price = 39
+
+[[row]]
+shop = 7
+page = 0
+place = 8
+item = 1324
+price = 46
+
+[[row]]
+shop = 7
+page = 0
+place = 9
+item = 1325
+price = 39
+
+[[row]]
+shop = 7
+page = 0
+place = 10
+item = 1326
+price = 46
+
+[[row]]
+shop = 7
+page = 0
+place = 11
+item = 1327
+price = 39
+
+[[row]]
+shop = 7
+page = 0
+place = 12
+item = 1328
+price = 46
+
+[[row]]
+shop = 7
+page = 0
+place = 13
+item = 1329
+price = 39
+
+[[row]]
+shop = 7
+page = 0
+place = 14
+item = 1330
+price = 46
+
+[[row]]
+shop = 7
+page = 0
+place = 15
+item = 1331
+price = 39
+
+[[row]]
+shop = 8
+page = 0
+place = 0
+item = 1400
+price = 66
+
+[[row]]
+shop = 8
+page = 0
+place = 1
+item = 1401
+price = 49
+
+[[row]]
+shop = 8
+page = 0
+place = 2
+item = 1402
+price = 72
+
+[[row]]
+shop = 8
+page = 0
+place = 3
+item = 1403
+price = 50
+
+[[row]]
+shop = 8
+page = 0
+place = 4
+item = 1404
+price = 50
+
+[[row]]
+shop = 8
+page = 0
+place = 5
+item = 1405
+price = 70
+
+[[row]]
+shop = 8
+page = 0
+place = 6
+item = 1406
+price = 68
+
+[[row]]
+shop = 8
+page = 0
+place = 7
+item = 1407
+price = 64
+
+[[row]]
+shop = 8
+page = 0
+place = 8
+item = 1408
+price = 66
+
+[[row]]
+shop = 8
+page = 0
+place = 9
+item = 1409
+price = 49
+
+[[row]]
+shop = 8
+page = 0
+place = 10
+item = 1410
+price = 72
+
+[[row]]
+shop = 8
+page = 0
+place = 11
+item = 1411
+price = 50
+
+[[row]]
+shop = 8
+page = 0
+place = 12
+item = 1412
+price = 50
+
+[[row]]
+shop = 8
+page = 0
+place = 13
+item = 1413
+price = 70
+
+[[row]]
+shop = 8
+page = 0
+place = 14
+item = 1414
+price = 68
+
+[[row]]
+shop = 8
+page = 0
+place = 15
+item = 1415
+price = 64
+
+[[row]]
+shop = 9
+page = 0
+place = 0
+item = 1416
+price = 60
+
+[[row]]
+shop = 9
+page = 0
+place = 1
+item = 1417
+price = 53
+
+[[row]]
+shop = 9
+page = 0
+place = 2
+item = 1418
+price = 60
+
+[[row]]
+shop = 9
+page = 0
+place = 3
+item = 1419
+price = 53
+
+[[row]]
+shop = 9
+page = 0
+place = 4
+item = 1420
+price = 60
+
+[[row]]
+shop = 9
+page = 0
+place = 5
+item = 1421
+price = 53
+
+[[row]]
+shop = 9
+page = 0
+place = 6
+item = 1422
+price = 60
+
+[[row]]
+shop = 9
+page = 0
+place = 7
+item = 1423
+price = 53
+
+[[row]]
+shop = 9
+page = 0
+place = 8
+item = 1424
+price = 60
+
+[[row]]
+shop = 9
+page = 0
+place = 9
+item = 1425
+price = 53
+
+[[row]]
+shop = 9
+page = 0
+place = 10
+item = 1426
+price = 60
+
+[[row]]
+shop = 9
+page = 0
+place = 11
+item = 1427
+price = 53
+
+[[row]]
+shop = 9
+page = 0
+place = 12
+item = 1428
+price = 60
+
+[[row]]
+shop = 9
+page = 0
+place = 13
+item = 1429
+price = 53
+
+[[row]]
+shop = 9
+page = 0
+place = 14
+item = 1430
+price = 60
+
+[[row]]
+shop = 9
+page = 0
+place = 15
+item = 1431
+price = 53
+
+[[row]]
+shop = 10
+page = 0
+place = 0
+item = 1500
+price = 84
+
+[[row]]
+shop = 10
+page = 0
+place = 1
+item = 1501
+price = 67
+
+[[row]]
+shop = 10
+page = 0
+place = 2
+item = 1502
+price = 90
+
+[[row]]
+shop = 10
+page = 0
+place = 3
+item = 1503
+price = 68
+
+[[row]]
+shop = 10
+page = 0
+place = 4
+item = 1504
+price = 68
+
+[[row]]
+shop = 10
+page = 0
+place = 5
+item = 1505
+price = 88
+
+[[row]]
+shop = 10
+page = 0
+place = 6
+item = 1506
+price = 86
+
+[[row]]
+shop = 10
+page = 0
+place = 7
+item = 1507
+price = 82
+
+[[row]]
+shop = 10
+page = 0
+place = 8
+item = 1508
+price = 84
+
+[[row]]
+shop = 10
+page = 0
+place = 9
+item = 1509
+price = 67
+
+[[row]]
+shop = 10
+page = 0
+place = 10
+item = 1510
+price = 90
+
+[[row]]
+shop = 10
+page = 0
+place = 11
+item = 1511
+price = 68
+
+[[row]]
+shop = 10
+page = 0
+place = 12
+item = 1512
+price = 68
+
+[[row]]
+shop = 10
+page = 0
+place = 13
+item = 1513
+price = 88
+
+[[row]]
+shop = 10
+page = 0
+place = 14
+item = 1514
+price = 86
+
+[[row]]
+shop = 10
+page = 0
+place = 15
+item = 1515
+price = 82
+
+[[row]]
+shop = 11
+page = 0
+place = 0
+item = 1516
+price = 78
+
+[[row]]
+shop = 11
+page = 0
+place = 1
+item = 1517
+price = 71
+
+[[row]]
+shop = 11
+page = 0
+place = 2
+item = 1518
+price = 78
+
+[[row]]
+shop = 11
+page = 0
+place = 3
+item = 1519
+price = 71
+
+[[row]]
+shop = 11
+page = 0
+place = 4
+item = 1520
+price = 78
+
+[[row]]
+shop = 11
+page = 0
+place = 5
+item = 1521
+price = 71
+
+[[row]]
+shop = 11
+page = 0
+place = 6
+item = 1522
+price = 78
+
+[[row]]
+shop = 11
+page = 0
+place = 7
+item = 1523
+price = 71
+
+[[row]]
+shop = 11
+page = 0
+place = 8
+item = 1524
+price = 78
+
+[[row]]
+shop = 11
+page = 0
+place = 9
+item = 1525
+price = 71
+
+[[row]]
+shop = 11
+page = 0
+place = 10
+item = 1526
+price = 78
+
+[[row]]
+shop = 11
+page = 0
+place = 11
+item = 1527
+price = 71
+
+[[row]]
+shop = 11
+page = 0
+place = 12
+item = 1528
+price = 78
+
+[[row]]
+shop = 11
+page = 0
+place = 13
+item = 1529
+price = 71
+
+[[row]]
+shop = 11
+page = 0
+place = 14
+item = 1530
+price = 78
+
+[[row]]
+shop = 11
+page = 0
+place = 15
+item = 1531
+price = 71
+
+[[row]]
+shop = 12
+page = 0
+place = 0
+item = 1600
+price = 105
+
+[[row]]
+shop = 12
+page = 0
+place = 1
+item = 1601
+price = 88
+
+[[row]]
+shop = 12
+page = 0
+place = 2
+item = 1602
+price = 111
+
+[[row]]
+shop = 12
+page = 0
+place = 3
+item = 1603
+price = 89
+
+[[row]]
+shop = 12
+page = 0
+place = 4
+item = 1604
+price = 89
+
+[[row]]
+shop = 12
+page = 0
+place = 5
+item = 1605
+price = 109
+
+[[row]]
+shop = 12
+page = 0
+place = 6
+item = 1606
+price = 107
+
+[[row]]
+shop = 12
+page = 0
+place = 7
+item = 1607
+price = 103
+
+[[row]]
+shop = 12
+page = 0
+place = 8
+item = 1608
+price = 105
+
+[[row]]
+shop = 12
+page = 0
+place = 9
+item = 1609
+price = 88
+
+[[row]]
+shop = 12
+page = 0
+place = 10
+item = 1610
+price = 111
+
+[[row]]
+shop = 12
+page = 0
+place = 11
+item = 1611
+price = 89
+
+[[row]]
+shop = 12
+page = 0
+place = 12
+item = 1612
+price = 89
+
+[[row]]
+shop = 12
+page = 0
+place = 13
+item = 1613
+price = 109
+
+[[row]]
+shop = 12
+page = 0
+place = 14
+item = 1614
+price = 107
+
+[[row]]
+shop = 12
+page = 0
+place = 15
+item = 1615
+price = 103
+
+[[row]]
+shop = 13
+page = 0
+place = 0
+item = 1616
+price = 99
+
+[[row]]
+shop = 13
+page = 0
+place = 1
+item = 1617
+price = 92
+
+[[row]]
+shop = 13
+page = 0
+place = 2
+item = 1618
+price = 99
+
+[[row]]
+shop = 13
+page = 0
+place = 3
+item = 1619
+price = 92
+
+[[row]]
+shop = 13
+page = 0
+place = 4
+item = 1620
+price = 99
+
+[[row]]
+shop = 13
+page = 0
+place = 5
+item = 1621
+price = 92
+
+[[row]]
+shop = 13
+page = 0
+place = 6
+item = 1622
+price = 99
+
+[[row]]
+shop = 13
+page = 0
+place = 7
+item = 1623
+price = 92
+
+[[row]]
+shop = 13
+page = 0
+place = 8
+item = 1624
+price = 99
+
+[[row]]
+shop = 13
+page = 0
+place = 9
+item = 1625
+price = 92
+
+[[row]]
+shop = 13
+page = 0
+place = 10
+item = 1626
+price = 99
+
+[[row]]
+shop = 13
+page = 0
+place = 11
+item = 1627
+price = 92
+
+[[row]]
+shop = 13
+page = 0
+place = 12
+item = 1628
+price = 99
+
+[[row]]
+shop = 13
+page = 0
+place = 13
+item = 1629
+price = 92
+
+[[row]]
+shop = 13
+page = 0
+place = 14
+item = 1630
+price = 99
+
+[[row]]
+shop = 13
+page = 0
+place = 15
+item = 1631
+price = 92

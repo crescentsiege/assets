@@ -1,0 +1,65 @@
+[[resident]]
+id = 251
+zone = "stillmere"
+slug = "quay-ledger"
+name = "Irell Vey, Quay Banker"
+body = "lunar_elf_f"
+trade = "banker"
+heading = 1.30
+cloth = [44, 78, 100]
+hair = [157, 143, 116]
+
+[[resident]]
+id = 252
+zone = "stillmere"
+slug = "bridge-smith"
+name = "Harl Tern, Bridge Smith"
+body = "lunar_human_m"
+trade = "smith"
+heading = -1.77
+cloth = [64, 76, 102]
+hair = [74, 63, 50]
+
+[[resident]]
+id = 253
+zone = "stillmere"
+slug = "moon-herald"
+name = "Sela Oren, Moon Herald"
+body = "lunar_elf_m"
+trade = "herald"
+heading = -1.55
+cloth = [54, 60, 112]
+hair = [126, 83, 53]
+
+[[resident]]
+id = 254
+zone = "embercut"
+slug = "tally-warden"
+name = "Orra Dask, Court Banker"
+body = "solar_beast_f"
+trade = "banker"
+heading = 1.48
+cloth = [125, 53, 43]
+hair = [94, 66, 39]
+
+[[resident]]
+id = 255
+zone = "embercut"
+slug = "tilewright"
+name = "Vessa Tal, Court Smith"
+body = "solar_human_f"
+trade = "smith"
+heading = -1.22
+cloth = [151, 102, 67]
+hair = [60, 42, 34]
+
+[[resident]]
+id = 256
+zone = "embercut"
+slug = "sun-herald"
+name = "Korr Issan, Sun Herald"
+body = "solar_beast_m"
+trade = "herald"
+heading = -1.78
+cloth = [146, 52, 42]
+hair = [66, 47, 36]

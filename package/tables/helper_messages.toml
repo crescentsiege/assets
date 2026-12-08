@@ -1,0 +1,89 @@
+[[row]]
+id = 1
+event = "zone_enter"
+key = 2
+speaker = "popup"
+nations = []
+zone = 2
+levels = [0, 0]
+experience = 0
+hours = [0, 0]
+weekday = 7
+portraits = []
+text = "guide.landing"
+answers = []
+time = 5
+sound = 0
+priority = 5
+pet_levels = [0, 0]
+pet_action = 0
+
+[[row]]
+id = 2
+event = "familiar_idle"
+key = 0
+speaker = "pet"
+nations = []
+zone = 0
+levels = [0, 0]
+experience = 0
+hours = [0, 0]
+weekday = 7
+portraits = []
+text = "guide.otter"
+answers = []
+time = 4
+sound = 0
+priority = 8
+pet_levels = [0, 0]
+pet_action = 0
+
+[[row]]
+id = 3
+event = "zone_enter"
+key = 1
+speaker = "popup"
+zone = 1
+text = "guide.route1_body"
+time = 8
+priority = 5
+
+[[row]]
+id = 5
+event = "zone_enter"
+key = 5
+speaker = "popup"
+zone = 5
+text = "guide.route5_body"
+time = 8
+priority = 5
+
+[[row]]
+id = 6
+event = "zone_enter"
+key = 6
+speaker = "popup"
+zone = 6
+text = "guide.route6_body"
+time = 8
+priority = 5
+
+[[row]]
+id = 7
+event = "zone_enter"
+key = 7
+speaker = "popup"
+zone = 7
+text = "guide.route7_body"
+time = 8
+priority = 5
+
+[[row]]
+id = 8
+event = "zone_enter"
+key = 8
+speaker = "popup"
+zone = 8
+text = "guide.route8_body"
+time = 8
+priority = 5

@@ -1,0 +1,278 @@
+format = 1
+
+[sky]
+sun_disc = "environment/sky/sun.ktx2"
+sun_glow = "environment/sky/halo.ktx2"
+sun_flare = "environment/sky/flare.ktx2"
+moon = "environment/sky/moon-phases.ktx2"
+moon_grid = [4,2]
+moon_phase_per_month = 8
+moon_size = 0.085
+clouds = ["environment/sky/mare-tails.ktx2","environment/sky/silver-cumulus.ktx2","environment/sky/storm.ktx2"]
+cloud_scroll = [[0.0018,0.0007],[0.0034,0.0011]]
+stars_max = 270
+
+[initial]
+sky_colour = "#81AFCCFF"
+fog_colour = "#BECBC9FF"
+sun_disc = { colour = "#FFF0BDFF", size = 0.070 }
+sun_glow = { colour = "#FFDDBBBA", size = 0.19 }
+sun_flare = { colour = "#FFEBC599", size = 0.11 }
+cloud_colour_1 = "#D7DEEBBF"
+cloud_colour_2 = "#EEF3F5DA"
+light_sun = { diffuse = "#F2DEBEFF", ambient = "#51495BFF" }
+light_support = { diffuse = "#ABC1CFFF", ambient = "#4A5260FF" }
+light_camera = { diffuse = "#292831FF", ambient = "#13161BFF" }
+stars = 0
+moon_phase = 2
+
+[[change]]
+at = "05:20"
+kind = "sky_colour"
+duration = 35
+colour = "#F0C2ACFF"
+
+[[change]]
+at = "05:20"
+kind = "fog_colour"
+duration = 35
+colour = "#DCA998FF"
+
+[[change]]
+at = "05:20"
+kind = "light_sun"
+duration = 35
+colour = "#F0B789FF"
+ambient = "#414352FF"
+
+[[change]]
+at = "05:20"
+kind = "light_support"
+duration = 35
+colour = "#A2A8C4FF"
+ambient = "#414352FF"
+
+[[change]]
+at = "05:20"
+kind = "cloud_colour_1"
+duration = 35
+colour = "#E9BEAFCA"
+
+[[change]]
+at = "05:20"
+kind = "cloud_colour_2"
+duration = 35
+colour = "#E9BEAFCA"
+
+[[change]]
+at = "05:20"
+kind = "stars"
+duration = 35
+count = 24
+
+[[change]]
+at = "08:30"
+kind = "sky_colour"
+duration = 35
+colour = "#96B6BCFF"
+
+[[change]]
+at = "08:30"
+kind = "fog_colour"
+duration = 35
+colour = "#C8D1C8FF"
+
+[[change]]
+at = "08:30"
+kind = "light_sun"
+duration = 35
+colour = "#F4DEB8FF"
+ambient = "#414352FF"
+
+[[change]]
+at = "08:30"
+kind = "light_support"
+duration = 35
+colour = "#AFCAD2FF"
+ambient = "#414352FF"
+
+[[change]]
+at = "08:30"
+kind = "cloud_colour_1"
+duration = 35
+colour = "#EFF4EFCA"
+
+[[change]]
+at = "08:30"
+kind = "cloud_colour_2"
+duration = 35
+colour = "#EFF4EFCA"
+
+[[change]]
+at = "08:30"
+kind = "stars"
+duration = 35
+count = 0
+
+[[change]]
+at = "16:45"
+kind = "sky_colour"
+duration = 35
+colour = "#AB9BB4FF"
+
+[[change]]
+at = "16:45"
+kind = "fog_colour"
+duration = 35
+colour = "#CEAB9DFF"
+
+[[change]]
+at = "16:45"
+kind = "light_sun"
+duration = 35
+colour = "#E7AE83FF"
+ambient = "#414352FF"
+
+[[change]]
+at = "16:45"
+kind = "light_support"
+duration = 35
+colour = "#A9A2BBFF"
+ambient = "#414352FF"
+
+[[change]]
+at = "16:45"
+kind = "cloud_colour_1"
+duration = 35
+colour = "#DAB8ADCA"
+
+[[change]]
+at = "16:45"
+kind = "cloud_colour_2"
+duration = 35
+colour = "#DAB8ADCA"
+
+[[change]]
+at = "16:45"
+kind = "stars"
+duration = 35
+count = 18
+
+[[change]]
+at = "19:10"
+kind = "sky_colour"
+duration = 35
+colour = "#4C5478FF"
+
+[[change]]
+at = "19:10"
+kind = "fog_colour"
+duration = 35
+colour = "#76758FFF"
+
+[[change]]
+at = "19:10"
+kind = "light_sun"
+duration = 35
+colour = "#A78DA2FF"
+ambient = "#414352FF"
+
+[[change]]
+at = "19:10"
+kind = "light_support"
+duration = 35
+colour = "#8592B4FF"
+ambient = "#414352FF"
+
+[[change]]
+at = "19:10"
+kind = "cloud_colour_1"
+duration = 35
+colour = "#A7A1BCCA"
+
+[[change]]
+at = "19:10"
+kind = "cloud_colour_2"
+duration = 35
+colour = "#A7A1BCCA"
+
+[[change]]
+at = "19:10"
+kind = "stars"
+duration = 35
+count = 130
+
+[[change]]
+at = "21:20"
+kind = "sky_colour"
+duration = 35
+colour = "#192A4CFF"
+
+[[change]]
+at = "21:20"
+kind = "fog_colour"
+duration = 35
+colour = "#34465FFF"
+
+[[change]]
+at = "21:20"
+kind = "light_sun"
+duration = 35
+colour = "#7184ACFF"
+ambient = "#414352FF"
+
+[[change]]
+at = "21:20"
+kind = "light_support"
+duration = 35
+colour = "#7787A6FF"
+ambient = "#414352FF"
+
+[[change]]
+at = "21:20"
+kind = "cloud_colour_1"
+duration = 35
+colour = "#66789CCA"
+
+[[change]]
+at = "21:20"
+kind = "cloud_colour_2"
+duration = 35
+colour = "#66789CCA"
+
+[[change]]
+at = "21:20"
+kind = "stars"
+duration = 35
+count = 255
+
+[[change]]
+at = "00:00"
+kind = "moon_phase"
+duration = 0
+[fog]
+start = 0.52
+[weather]
+snow_texture = "environment/sky/snow.ktx2"
+petal_textures = ["environment/clear.ktx2"]
+change_delay = 1
+change_duration = 2
+restore_duration = 3
+max_particles = 4200
+fade_in = 1.8
+[[weather.clouds]]
+above = -1
+textures = [2, 1]
+[[weather.preset]]
+id = 1
+role = "base"
+[[weather.preset]]
+id = 2
+role = "wet"
+visibility = [0.58,0.36]
+rain = { density = [0.08,0.20], fall = [5.0,3.0], drift = [0.8,1.6], drift_random = [1.0,0.3], length = [0.14,0.16] }
+[[weather.preset]]
+id = 3
+role = "wet"
+visibility = [0.65,0.3]
+snow = { density = [0.04,0.11], fall = [0.42,0.74], drift = [0.22,0.62], drift_random = [0.36,0.22], size = [0.035,0.041] }

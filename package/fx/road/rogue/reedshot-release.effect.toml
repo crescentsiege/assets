@@ -1,0 +1,44 @@
+life = 0.52
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/road/rogue/reedshot.ktx2"]
+life = 0.52
+fade_in = 0.052000000000000005
+fade_out = 0.13
+offset = [0, 0, 0]
+velocity = [0, 0.23076923076923075, 0]
+[part.billboard]
+board_count = 1
+width = 1.24
+height = 0.76
+grow = [0.33384615384615385, 0.20461538461538462]
+turn_axis = [0, 0, 1]
+turn_rate = 0.5961538461538461
+
+[[part]]
+kind = "particle"
+frames = ["fx/starter/rogue/mote-0.ktx2"]
+address = "clamp"
+blend = ["src_alpha", "one"]
+life = 0.3952
+fade_out = 0.10400000000000001
+offset = [0, 0, 0]
+[part.particle]
+max_particles = 24
+emit = "spread"
+burst = 4
+emit_interval = 0.065
+size_min = 0.025
+size_max = 0.085
+life_min = 0.14
+life_max = 0.28
+box_min = [-0.22, -0.09, -0.12]
+box_max = [0.22, 0.09, 0.12]
+emit_direction = [0, 1, 0]
+spread = 80
+speed = 0.82
+gravity = 0.38
+keys = ["#b7deb0b0", "#487b6290", "#487b6200"]

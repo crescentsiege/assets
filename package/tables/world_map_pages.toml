@@ -1,0 +1,22 @@
+[[row]]
+id = 1
+kind = "world"
+title = "weir.atlas"
+group = "index"
+zones = []
+list_order = 1
+npc_marks = false
+minimap_zones = []
+
+[[row]]
+id = 2
+kind = "zone"
+title = "weir.map"
+group = "field"
+area = "field/ground"
+world = [0, 0, 512, 512]
+uniform = true
+zones = [3]
+list_order = 2
+npc_marks = false
+minimap_zones = [3]

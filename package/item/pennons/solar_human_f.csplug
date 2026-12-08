@@ -1,0 +1,6 @@
+mesh = "item/pennons/solar_human_f.glb"
+joint = "chest"
+
+[material]
+texture = "item/pennons/dominion.ktx2"
+colour_op = "texture"

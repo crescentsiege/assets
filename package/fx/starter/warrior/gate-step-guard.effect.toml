@@ -1,0 +1,76 @@
+life = 1.2
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/warrior/bloom.ktx2"]
+life = 0.564
+fade_in = 0.078
+fade_out = 0.432
+offset = [0, 0.12, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 7.5
+[part.billboard]
+board_count = 1
+width = 0.817089
+height = 0.817089
+grow = [0.52195, 0.52195]
+grow_acceleration = [-0.30447083333333336, -0.30447083333333336]
+turn_rate = 0.3166666666666667
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/warrior/buckler-0.ktx2", "fx/starter/warrior/buckler-1.ktx2", "fx/starter/warrior/buckler-2.ktx2", "fx/starter/warrior/buckler-3.ktx2", "fx/starter/warrior/buckler-4.ktx2", "fx/starter/warrior/buckler-5.ktx2", "fx/starter/warrior/buckler-6.ktx2", "fx/starter/warrior/buckler-7.ktx2", "fx/starter/warrior/buckler-8.ktx2", "fx/starter/warrior/buckler-9.ktx2"]
+life = 0.744
+fade_in = 0.078
+fade_out = 0.36
+offset = [0, 0.12, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 7.5
+[part.billboard]
+board_count = 1
+width = 0.6642999999999999
+height = 0.6642999999999999
+grow = [0.52195, 0.52195]
+grow_acceleration = [-0.30447083333333336, -0.30447083333333336]
+turn_rate = 0.3166666666666667
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/warrior/mote-0.ktx2"]
+life = 0.768
+fade_in = 0.001
+fade_out = 0.348
+offset = [0, 0.12, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+[part.particle]
+max_particles = 28
+no_thinning = true
+emit = "spread"
+burst = 7
+emit_interval = 0.09
+size_min = 0.105
+size_max = 0.19
+life_min = 0.252
+life_max = 0.36
+box_min = [-0.231, -0.07, -0.231]
+box_max = [0.231, 0.1, 0.231]
+emit_direction = [0, 1, 0]
+spread = 82
+speed = 1.9
+gravity = 0.65
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#fff0baff", "#fffff2ff", "#bf853fe8", "#bf853f75", "#bf853f00"]

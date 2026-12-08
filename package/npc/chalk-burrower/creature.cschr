@@ -1,0 +1,7 @@
+skeleton="npc/chalk-burrower/creature.skel.glb"
+timeline="npc/chalk-burrower/base.timeline.glb"
+clips="npc/chalk-burrower/base.csclips"
+[lod]
+thresholds=[[15.25283, 28.59905, 57.19811, 114.39622]]
+[parts]
+upper="npc/chalk-burrower/body.part.glb"

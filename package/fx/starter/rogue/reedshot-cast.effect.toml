@@ -1,0 +1,76 @@
+life = 0.42
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/rogue/bloom.ktx2"]
+life = 0.1974
+fade_in = 0.0273
+fade_out = 0.1512
+offset = [0, 0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 21.42857142857143
+[part.billboard]
+board_count = 1
+width = 0.80073
+height = 0.80073
+grow = [1.4614285714285715, 1.4614285714285715]
+grow_acceleration = [-2.4357142857142855, -2.4357142857142855]
+turn_rate = 0.9047619047619048
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/rogue/fletch-0.ktx2", "fx/starter/rogue/fletch-1.ktx2", "fx/starter/rogue/fletch-2.ktx2", "fx/starter/rogue/fletch-3.ktx2", "fx/starter/rogue/fletch-4.ktx2", "fx/starter/rogue/fletch-5.ktx2", "fx/starter/rogue/fletch-6.ktx2", "fx/starter/rogue/fletch-7.ktx2", "fx/starter/rogue/fletch-8.ktx2", "fx/starter/rogue/fletch-9.ktx2"]
+life = 0.26039999999999996
+fade_in = 0.0273
+fade_out = 0.126
+offset = [0, 0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 21.42857142857143
+[part.billboard]
+board_count = 1
+width = 0.651
+height = 0.651
+grow = [1.4614285714285715, 1.4614285714285715]
+grow_acceleration = [-2.4357142857142855, -2.4357142857142855]
+turn_rate = 0.9047619047619048
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/rogue/mote-0.ktx2"]
+life = 0.2688
+fade_in = 0.001
+fade_out = 0.12179999999999999
+offset = [0, 0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+[part.particle]
+max_particles = 28
+no_thinning = true
+emit = "spread"
+burst = 7
+emit_interval = 0.0315
+size_min = 0.105
+size_max = 0.19
+life_min = 0.0882
+life_max = 0.126
+box_min = [-0.231, -0.07, -0.231]
+box_max = [0.231, 0.1, 0.231]
+emit_direction = [0, 1, 0]
+spread = 82
+speed = 1.9
+gravity = 0.65
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#e5f0ceff", "#fffff2ff", "#70ab99e8", "#70ab9975", "#70ab9900"]

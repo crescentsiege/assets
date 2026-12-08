@@ -1,0 +1,9 @@
+skeleton = "npc/bramble-vixen/creature.skel.glb"
+timeline = "npc/bramble-vixen/base.timeline.glb"
+clips = "npc/bramble-vixen/base.csclips"
+
+[lod]
+thresholds = [[13.10681, 24.57527, 49.15053, 98.30106]]
+
+[parts]
+upper = "npc/bramble-vixen/body.part.glb"

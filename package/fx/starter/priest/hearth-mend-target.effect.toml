@@ -1,0 +1,76 @@
+life = 1.16
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/priest/bloom.ktx2"]
+life = 0.5451999999999999
+fade_in = 0.0754
+fade_out = 0.41759999999999997
+offset = [0, 0.07, 0]
+velocity = [0, 1.4224137931034484, 0]
+acceleration = [0, -1.4491676575505352, 0]
+frame_rate = 7.758620689655173
+[part.billboard]
+board_count = 1
+width = 0.8917499999999999
+height = 0.8917499999999999
+grow = [0.8250000000000001, 0.8250000000000001]
+grow_acceleration = [-1.03125, -1.03125]
+turn_rate = 1.25
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/priest/petals-0.ktx2", "fx/starter/priest/petals-1.ktx2", "fx/starter/priest/petals-2.ktx2", "fx/starter/priest/petals-3.ktx2", "fx/starter/priest/petals-4.ktx2", "fx/starter/priest/petals-5.ktx2", "fx/starter/priest/petals-6.ktx2", "fx/starter/priest/petals-7.ktx2", "fx/starter/priest/petals-8.ktx2", "fx/starter/priest/petals-9.ktx2"]
+life = 0.7192
+fade_in = 0.0754
+fade_out = 0.348
+offset = [0, 0.07, 0]
+velocity = [0, 1.4224137931034484, 0]
+acceleration = [0, -1.4491676575505352, 0]
+frame_rate = 7.758620689655173
+[part.billboard]
+board_count = 1
+width = 0.725
+height = 0.725
+grow = [0.8250000000000001, 0.8250000000000001]
+grow_acceleration = [-1.03125, -1.03125]
+turn_rate = 1.25
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/priest/mote-0.ktx2"]
+life = 0.7424
+fade_in = 0.001
+fade_out = 0.3364
+offset = [0, 0.07, 0]
+velocity = [0, 1.4224137931034484, 0]
+acceleration = [0, -1.4491676575505352, 0]
+[part.particle]
+max_particles = 28
+no_thinning = true
+emit = "spread"
+burst = 7
+emit_interval = 0.087
+size_min = 0.105
+size_max = 0.19
+life_min = 0.24359999999999996
+life_max = 0.348
+box_min = [-0.231, -0.07, -0.231]
+box_max = [0.231, 0.1, 0.231]
+emit_direction = [0, 1, 0]
+spread = 82
+speed = 1.9
+gravity = 0.65
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#fff3c2ff", "#fffff2ff", "#e49f62e8", "#e49f6275", "#e49f6200"]

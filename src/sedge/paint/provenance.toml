@@ -1,0 +1,11 @@
+[[file]]
+path = "drowned-weir.png"
+made_by = "generated-image"
+tools = ["OpenAI ImageGen (image_gen.imagegen)"]
+model = "gpt-image"
+request_id = "exec-a3afd3aa-79c5-4ca6-9cef-8ddb97507ae1"
+texture_script = "src/sedge/journal.py"
+prompt = "Square hand-painted narrative illustration for an original river-ferry quest. At low water a drowned medieval weir emerges from green-grey water. From the near bank, one broken oak staff tipped with a pale shard frames three weathered masonry sluice mouths, a collapsed capstan wheel and the long dark notches of an old flood gauge. Copper evening light grazes wet stone. Indigo distance, olive sedges, warm oat timbers, tiny white water birds. Broad gouache strokes with crisp crafted details at the gauge, calm mysterious atmosphere. Compose the weir in the upper two thirds; the bottom quarter is quiet dark reflected water for a caption supplied later. No text, logos, lettering, people or borders."
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

@@ -1,0 +1,7 @@
+[[place]]
+shape = "obj/blocking/ferry/sample-rack.glb"
+instances = [[34.8,33.3,-26,1.0]]
+
+[[place]]
+shape = "obj/blocking/ferry/quench-trough.glb"
+instances = [[41.9,36.8,26,1.0]]

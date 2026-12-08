@@ -1,0 +1,323 @@
+[[row]]
+table = 301
+index = 0
+kind = "item"
+value = 410
+count_min = 1
+count_max = 1
+chance = 800000
+
+[[row]]
+table = 302
+index = 0
+kind = "item"
+value = 411
+count_min = 1
+count_max = 1
+chance = 760000
+
+[[row]]
+table = 303
+index = 0
+kind = "item"
+value = 412
+count_min = 1
+count_max = 1
+chance = 720000
+
+[[row]]
+table = 304
+index = 0
+kind = "item"
+value = 413
+count_min = 1
+count_max = 1
+chance = 680000
+
+[[row]]
+table = 305
+index = 0
+kind = "item"
+value = 414
+count_min = 1
+count_max = 1
+chance = 640000
+
+[[row]]
+table = 306
+index = 0
+kind = "item"
+value = 415
+count_min = 1
+count_max = 1
+chance = 600000
+
+[[row]]
+table = 307
+index = 0
+kind = "item"
+value = 416
+count_min = 1
+count_max = 1
+chance = 560000
+
+[[row]]
+table = 308
+index = 0
+kind = "item"
+value = 417
+count_min = 1
+count_max = 1
+chance = 520000
+
+[[row]]
+table = 305
+index = 1
+kind = "item"
+value = 530
+count_min = 1
+count_max = 1
+chance = 250000
+
+[[row]]
+table = 306
+index = 1
+kind = "item"
+value = 530
+count_min = 1
+count_max = 1
+chance = 300000
+
+[[row]]
+table = 307
+index = 1
+kind = "table"
+value = 310
+count_min = 1
+count_max = 1
+chance = 120000
+
+[[row]]
+table = 308
+index = 1
+kind = "table"
+value = 310
+count_min = 1
+count_max = 1
+chance = 120000
+
+[[row]]
+table = 310
+index = 0
+kind = "item"
+value = 530
+count_min = 1
+count_max = 1
+chance = 3
+
+[[row]]
+table = 310
+index = 1
+kind = "produce"
+value = 1
+count_min = 1
+count_max = 1
+chance = 1
+
+[[row]]
+table = 331
+index = 0
+kind = "item"
+value = 410
+count_min = 1
+count_max = 1
+chance = 800000
+
+[[row]]
+table = 332
+index = 0
+kind = "item"
+value = 414
+count_min = 1
+count_max = 1
+chance = 750000
+
+[[row]]
+table = 333
+index = 0
+kind = "item"
+value = 413
+count_min = 1
+count_max = 1
+chance = 800000
+
+[[row]]
+table = 333
+index = 1
+kind = "item"
+value = 1100
+chance = 1000000
+count_min = 1
+count_max = 1
+
+[[row]]
+table = 341
+index = 0
+kind = "item"
+value = 414
+chance = 850000
+count_min = 1
+count_max = 1
+
+[[row]]
+table = 342
+index = 0
+kind = "item"
+value = 415
+chance = 850000
+count_min = 1
+count_max = 1
+
+[[row]]
+table = 341
+index = 1
+kind = "item"
+value = 1102
+count_min = 1
+count_max = 1
+chance = 1000000
+
+[[row]]
+table = 340
+index = 0
+kind = "item"
+value = 415
+count_min = 1
+count_max = 1
+chance = 720000
+
+[[row]]
+table = 340
+index = 1
+kind = "item"
+value = 530
+count_min = 1
+count_max = 1
+chance = 200000
+
+[[row]]
+table = 350
+index = 0
+kind = "item"
+value = 411
+count_min = 1
+count_max = 1
+chance = 800000
+
+[[row]]
+table = 351
+index = 0
+kind = "item"
+value = 410
+count_min = 1
+count_max = 1
+chance = 1000000
+
+[[row]]
+table = 352
+index = 0
+kind = "item"
+value = 414
+count_min = 1
+count_max = 1
+chance = 1000000
+
+[[row]]
+table = 351
+index = 1
+kind = "item"
+value = 1111
+count_min = 1
+count_max = 1
+chance = 1000000
+
+[[row]]
+table = 352
+index = 1
+kind = "item"
+value = 1113
+count_min = 1
+count_max = 1
+chance = 1000000
+
+[[row]]
+table = 360
+index = 0
+kind = "item"
+value = 414
+count_min = 1
+count_max = 1
+chance = 800000
+
+[[row]]
+table = 361
+index = 0
+kind = "item"
+value = 1121
+count_min = 1
+count_max = 1
+chance = 1000000
+
+[[row]]
+table = 362
+index = 0
+kind = "item"
+value = 1123
+count_min = 1
+count_max = 1
+chance = 1000000
+
+[[row]]
+table = 362
+index = 1
+kind = "item"
+value = 414
+count_min = 1
+count_max = 1
+chance = 850000
+
+[[row]]
+table = 370
+index = 0
+kind = "item"
+value = 414
+count_min = 1
+count_max = 1
+chance = 800000
+
+[[row]]
+table = 371
+index = 0
+kind = "item"
+value = 1132
+count_min = 1
+count_max = 1
+chance = 1000000
+
+[[row]]
+table = 372
+index = 0
+kind = "item"
+value = 1133
+count_min = 1
+count_max = 1
+chance = 1000000
+
+[[row]]
+table = 372
+index = 1
+kind = "item"
+value = 414
+count_min = 1
+count_max = 1
+chance = 850000

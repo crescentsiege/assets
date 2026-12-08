@@ -1,0 +1,16 @@
+[[sound_sets]]
+loops=[{sound="sound/ambience/copper/settling-trickle.opus"},{},{},{}]
+points=[{sound="sound/copper/pan-drip.opus",interval=23},{sound="sound/copper/hopper-dump.opus",interval=48},{},{}]
+music="music/copper/water-on-copper.opus"
+[[sound_sets]]
+loops=[{sound="sound/ambience/copper/pump-resonance.opus"},{},{},{}]
+points=[{sound="sound/copper/wheel-clack.opus",interval=19},{sound="sound/copper/splitter-chime.opus",interval=53},{},{}]
+music="music/copper/water-on-copper.opus"
+[[sound_areas]]
+min=[0,0]
+max=[115,256]
+set=0
+[[sound_areas]]
+min=[115,0]
+max=[256,256]
+set=1

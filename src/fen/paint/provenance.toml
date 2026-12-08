@@ -1,0 +1,11 @@
+[[file]]
+path = "third-light.png"
+made_by = "generated-image"
+tools = ["OpenAI ImageGen (image_gen.imagegen)"]
+model = "gpt-image"
+request_id = "exec-c6467f4a-f8f4-4e7e-b418-4a44f0a86e3c"
+texture_script = "src/fen/register.py"
+prompt = "Square narrative painting for an original illustrated marsh journal. The viewer stands on a weathered plank causeway above three dark peat pools at evening. On the right a tall leaning wicker and timber lamp house, its pierced copper lantern crown restored and lit. Three amber points lead back over the water toward a low reedwright's cottage. In the near left corner an open register with a brass divider rests on a waxed oilskin. Paint distinct sedge and willow silhouettes, warm copper against deep blue green, soft gouache on fine grain paper. Keep the important panorama across the central horizontal band, leave a quiet dark area below for a later caption. No writing, people, lettering or border."
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

@@ -1,0 +1,23 @@
+[[file]]
+path = "*[!0-9].png"
+made_by = "script"
+script = "src/reach/terrain.py"
+texture_script = "src/reach/transitions.py"
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = [{ path = "src/terrain/study.png", licence = "CC-BY-4.0", attribution = "Crescent Siege" }]
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "*--clover-[12].png"
+made_by = "script"
+script = "src/reach/terrain.py"
+texture_script = "src/reach/meadow.py"
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = [{ path = "src/terrain/study.png", licence = "CC-BY-4.0", attribution = "Crescent Siege" }]
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

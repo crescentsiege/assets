@@ -1,0 +1,502 @@
+format = 1
+design_size = [1024, 768]
+
+[root]
+kind = "window"
+id = "familiar_state"
+rect = [16, 106, 617, 452]
+
+[[root.children]]
+kind = "window"
+id = ""
+rect = [0, 0, 601, 346]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 3, 3]
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 406, 5, 409]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [3, 0, 598, 3]
+texture = "ui/skin/enamel.ktx2"
+uv = [5, 406, 127, 409]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [598, 0, 601, 3]
+texture = "ui/skin/enamel.ktx2"
+uv = [127, 406, 130, 409]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 3, 3, 343]
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 409, 5, 467]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [3, 3, 598, 343]
+texture = "ui/skin/enamel.ktx2"
+uv = [5, 409, 127, 467]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [598, 3, 601, 343]
+texture = "ui/skin/enamel.ktx2"
+uv = [127, 409, 130, 467]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 343, 3, 346]
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 467, 5, 470]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [3, 343, 598, 346]
+texture = "ui/skin/enamel.ktx2"
+uv = [5, 467, 127, 470]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [598, 343, 601, 346]
+texture = "ui/skin/enamel.ktx2"
+uv = [127, 467, 130, 470]
+
+[[root.children]]
+kind = "window"
+id = ""
+rect = [12, 10, 193, 173]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 3, 3]
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 406, 5, 409]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [3, 0, 178, 3]
+texture = "ui/skin/enamel.ktx2"
+uv = [5, 406, 127, 409]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [178, 0, 181, 3]
+texture = "ui/skin/enamel.ktx2"
+uv = [127, 406, 130, 409]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 3, 3, 160]
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 409, 5, 467]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [3, 3, 178, 160]
+texture = "ui/skin/enamel.ktx2"
+uv = [5, 409, 127, 467]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [178, 3, 181, 160]
+texture = "ui/skin/enamel.ktx2"
+uv = [127, 409, 130, 467]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 160, 3, 163]
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 467, 5, 470]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [3, 160, 178, 163]
+texture = "ui/skin/enamel.ktx2"
+uv = [5, 467, 127, 470]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [178, 160, 181, 163]
+texture = "ui/skin/enamel.ktx2"
+uv = [127, 467, 130, 470]
+
+[[root.children]]
+kind = "image"
+id = "img_familiar"
+rect = [48, 36, 158, 146]
+texture = "ui/icons/market/wick-otter.ktx2"
+uv = [0, 0, 32, 32]
+
+[[root.children]]
+kind = "text"
+id = ""
+rect = [209, 16, 309, 41]
+font = { role = "ui", size = 14 }
+text = { literal = "Health" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "progress"
+id = "bar_hp"
+rect = [313, 21, 428, 34]
+direction = "right"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 115, 13]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [118, 158, 230, 170]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 115, 13]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [681, 110, 793, 122]
+
+[[root.children]]
+kind = "text"
+id = "txt_hp"
+rect = [440, 16, 590, 41]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = ""
+rect = [209, 57, 309, 82]
+font = { role = "ui", size = 14 }
+text = { literal = "Spirit" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "progress"
+id = "bar_mp"
+rect = [313, 62, 428, 75]
+direction = "right"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 115, 13]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [118, 158, 230, 170]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 115, 13]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [797, 110, 909, 122]
+
+[[root.children]]
+kind = "text"
+id = "txt_mp"
+rect = [440, 57, 590, 82]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = ""
+rect = [209, 98, 309, 123]
+font = { role = "ui", size = 14 }
+text = { literal = "Satiety" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "progress"
+id = "bar_satiety"
+rect = [313, 103, 428, 116]
+direction = "right"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 115, 13]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [118, 158, 230, 170]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 115, 13]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 158, 114, 170]
+
+[[root.children]]
+kind = "text"
+id = "txt_satiety"
+rect = [440, 98, 590, 123]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = ""
+rect = [209, 139, 309, 164]
+font = { role = "ui", size = 14 }
+text = { literal = "Experience" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "progress"
+id = "bar_progress"
+rect = [313, 144, 428, 157]
+direction = "right"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 115, 13]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [118, 158, 230, 170]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 115, 13]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 158, 114, 170]
+
+[[root.children]]
+kind = "text"
+id = "txt_progress"
+rect = [440, 139, 590, 164]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = ""
+rect = [14, 186, 109, 213]
+font = { role = "ui", size = 14 }
+text = { literal = "Name" }
+colour = 4292920466
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = "txt_name"
+rect = [108, 186, 293, 213]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = ""
+rect = [314, 186, 409, 213]
+font = { role = "ui", size = 14 }
+text = { literal = "Level" }
+colour = 4292920466
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = "txt_level"
+rect = [408, 186, 593, 213]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = ""
+rect = [14, 222, 109, 249]
+font = { role = "ui", size = 14 }
+text = { literal = "Attack" }
+colour = 4292920466
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = "txt_attack"
+rect = [108, 222, 293, 249]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = ""
+rect = [314, 222, 409, 249]
+font = { role = "ui", size = 14 }
+text = { literal = "Defence" }
+colour = 4292920466
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = "txt_defence"
+rect = [408, 222, 593, 249]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = "txt_resist_0"
+rect = [13, 274, 151, 296]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = "txt_resist_1"
+rect = [159, 274, 297, 296]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = "txt_resist_2"
+rect = [305, 274, 443, 296]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = "txt_resist_3"
+rect = [451, 274, 589, 296]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = "txt_resist_4"
+rect = [13, 298, 151, 320]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = "txt_resist_5"
+rect = [159, 298, 297, 320]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = "txt_resist_6"
+rect = [305, 298, 443, 320]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = "txt_resist_7"
+rect = [451, 298, 589, 320]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true

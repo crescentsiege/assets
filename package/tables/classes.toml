@@ -1,0 +1,23 @@
+[[row]]
+id = 1
+name = "class.c1.name"
+create_slot = 1
+favoured = [1]
+
+[[row]]
+id = 2
+name = "class.c2.name"
+create_slot = 2
+favoured = [2]
+
+[[row]]
+id = 3
+name = "class.c3.name"
+create_slot = 3
+favoured = [3]
+
+[[row]]
+id = 4
+name = "class.c4.name"
+create_slot = 4
+favoured = [4]

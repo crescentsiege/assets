@@ -1,0 +1,76 @@
+life = 1.05
+speed = 9
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/mage/prism-halo.ktx2"]
+life = 0.798
+fade_in = 0.06825
+fade_out = 0.24150000000000002
+offset = [0, 0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 0
+[part.billboard]
+board_count = 1
+width = 1.7449599999999998
+height = 1.7449599999999998
+grow = [0.9554285714285715, 0.9554285714285715]
+grow_acceleration = [-0.6369523809523809, -0.6369523809523809]
+turn_rate = 0.3619047619047619
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/mage/prism-0.ktx2", "fx/starter/mage/prism-1.ktx2", "fx/starter/mage/prism-2.ktx2", "fx/starter/mage/prism-3.ktx2", "fx/starter/mage/prism-4.ktx2", "fx/starter/mage/prism-5.ktx2", "fx/starter/mage/prism-6.ktx2", "fx/starter/mage/prism-7.ktx2", "fx/starter/mage/prism-8.ktx2", "fx/starter/mage/prism-9.ktx2"]
+life = 0.798
+fade_in = 0.06825
+fade_out = 0.24150000000000002
+offset = [0, 0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 8.571428571428571
+[part.billboard]
+board_count = 1
+width = 1.0639999999999998
+height = 1.0639999999999998
+grow = [0.9554285714285715, 0.9554285714285715]
+grow_acceleration = [-0.6369523809523809, -0.6369523809523809]
+turn_rate = 0.3619047619047619
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/mage/mote-0.ktx2"]
+life = 0.672
+fade_in = 0.001
+fade_out = 0.3045
+offset = [0, 0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+[part.particle]
+max_particles = 32
+no_thinning = true
+emit = "spread"
+burst = 3
+emit_interval = 0.0252
+size_min = 0.23
+size_max = 0.41
+life_min = 0.1323
+life_max = 0.189
+box_min = [-0.02475, -0.07, -0.02475]
+box_max = [0.02475, 0.1, 0.02475]
+emit_direction = [0, 0, -1]
+spread = 42
+speed = 0.85
+gravity = 0.65
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#ddfaffff", "#fffff2ff", "#64a7cee8", "#64a7ce75", "#64a7ce00"]

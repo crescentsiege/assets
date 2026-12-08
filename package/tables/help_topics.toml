@@ -1,0 +1,131 @@
+[[row]]
+id = 1
+kind = "menu"
+title = "guide.section1"
+order = 1
+
+[[row]]
+id = 2
+kind = "menu"
+title = "guide.section2"
+order = 2
+
+[[row]]
+id = 11
+title = "guide.page1.title"
+body = "guide.topic1.body"
+parent = 1
+kind = "page"
+order = 1
+
+[[row]]
+id = 12
+title = "guide.page2.title"
+body = "guide.topic2.body"
+parent = 1
+kind = "page"
+order = 2
+
+[[row]]
+id = 13
+title = "guide.page3.title"
+body = "guide.topic3.body"
+parent = 1
+kind = "page"
+order = 3
+
+[[row]]
+id = 14
+title = "guide.page4.title"
+body = "guide.topic4.body"
+parent = 2
+kind = "page"
+order = 4
+
+[[row]]
+id = 15
+title = "guide.page5.title"
+body = "guide.topic5.body"
+parent = 2
+kind = "page"
+order = 5
+
+[[row]]
+id = 16
+title = "guide.page6.title"
+body = "guide.topic6.body"
+parent = 2
+kind = "page"
+order = 6
+
+[[row]]
+id = 17
+title = "guide.route1"
+body = "guide.route1_body"
+parent = 2
+kind = "page"
+order = 7
+
+[[row]]
+id = 18
+title = "guide.route2"
+body = "guide.route2_body"
+parent = 2
+kind = "page"
+order = 8
+
+[[row]]
+id = 19
+title = "guide.route5"
+body = "guide.route5_body"
+parent = 2
+kind = "page"
+order = 9
+
+[[row]]
+id = 20
+title = "guide.route6"
+body = "guide.route6_body"
+parent = 2
+kind = "page"
+order = 10
+
+[[row]]
+id = 21
+title = "guide.route7"
+body = "guide.route7_body"
+parent = 2
+kind = "page"
+order = 11
+
+[[row]]
+id = 22
+title = "guide.route8"
+body = "guide.route8_body"
+parent = 2
+kind = "page"
+order = 12
+
+[[row]]
+id = 23
+title = "guide.charter13"
+body = "guide.charter13_body"
+parent = 1
+kind = "page"
+order = 13
+
+[[row]]
+id = 24
+title = "guide.charter14"
+body = "guide.charter14_body"
+parent = 1
+kind = "page"
+order = 14
+
+[[row]]
+id = 25
+title = "guide.charter15"
+body = "guide.charter15_body"
+parent = 1
+kind = "page"
+order = 15

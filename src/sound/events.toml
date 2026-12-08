@@ -1,0 +1,637 @@
+[audio]
+blow_sound = 364
+rain_sound = 581
+wind_sound = 582
+bird_sound = 566
+
+[player]
+sound_move = 309
+sound_breathe = 363
+sound_struck = 357
+sound_attack = 341
+sound_death_a = 359
+sound_death_b = 360
+
+[residents."merchant"]
+greeting = 521
+service = 522
+
+[residents."guard"]
+greeting = 523
+service = 524
+
+[residents."smith"]
+greeting = 525
+service = 526
+
+[residents."healer"]
+greeting = 527
+service = 528
+
+[residents."quest-giver"]
+greeting = 529
+service = 530
+
+[residents."banker"]
+greeting = 531
+service = 532
+
+[creatures."reed-skipper"]
+sound_breathe = 451
+sound_attack = 452
+sound_struck = 453
+sound_death_a = 454
+sound_death_b = 454
+special = 455
+
+[creatures."waxwing-moth"]
+sound_breathe = 456
+sound_attack = 457
+sound_struck = 458
+sound_death_a = 459
+sound_death_b = 459
+special = 460
+
+[creatures."bramble-vixen"]
+sound_breathe = 461
+sound_attack = 462
+sound_struck = 463
+sound_death_a = 464
+sound_death_b = 464
+special = 465
+
+[creatures."slateback-boar"]
+sound_breathe = 466
+sound_attack = 467
+sound_struck = 468
+sound_death_a = 469
+sound_death_b = 469
+special = 470
+
+[creatures."bellcap-crawler"]
+sound_breathe = 471
+sound_attack = 472
+sound_struck = 473
+sound_death_a = 474
+sound_death_b = 474
+special = 475
+
+[creatures."scree-ram"]
+sound_breathe = 476
+sound_attack = 477
+sound_struck = 478
+sound_death_a = 479
+sound_death_b = 479
+special = 480
+
+[creatures."hollow-warden"]
+sound_breathe = 481
+sound_attack = 482
+sound_struck = 483
+sound_death_a = 484
+sound_death_b = 484
+special = 485
+
+[creatures."pool-drake"]
+sound_breathe = 486
+sound_attack = 487
+sound_struck = 488
+sound_death_a = 489
+sound_death_b = 489
+special = 490
+
+[armour."tideguard"]
+movement = 315
+
+[equipment."crescent-sabre"]
+stance = "one_handed"
+swing = 341
+impact = 343
+
+[equipment."reed-shield"]
+stance = "shield"
+swing = 353
+impact = 354
+
+[equipment."ridge-greatsword"]
+stance = "two_handed"
+swing = 341
+impact = 343
+
+[armour."gatekeeper"]
+movement = 315
+
+[equipment."sun-cleaver"]
+stance = "one_handed"
+swing = 341
+impact = 343
+
+[equipment."disc-shield"]
+stance = "shield"
+swing = 353
+impact = 354
+
+[equipment."long-falchion"]
+stance = "two_handed"
+swing = 341
+impact = 343
+
+[armour."dapple"]
+movement = 313
+
+[equipment."thorn-knife"]
+stance = "dagger"
+swing = 345
+impact = 347
+
+[equipment."willow-bow"]
+stance = "bow"
+swing = 362
+impact = 355
+
+[armour."ember-runner"]
+movement = 313
+
+[equipment."bronze-hook"]
+stance = "dagger"
+swing = 345
+impact = 347
+
+[equipment."horn-bow"]
+stance = "bow"
+swing = 362
+impact = 355
+
+[armour."stillwater"]
+movement = 311
+
+[equipment."forked-reed-staff"]
+stance = "staff"
+swing = 349
+impact = 351
+
+[armour."ochre"]
+movement = 311
+
+[equipment."kiln-staff"]
+stance = "staff"
+swing = 349
+impact = 351
+
+[armour."votive"]
+movement = 315
+
+[equipment."bell-mace"]
+stance = "mace"
+swing = 349
+impact = 351
+
+[equipment."votive-shield"]
+stance = "shield"
+swing = 353
+impact = 354
+
+[armour."hearth"]
+movement = 313
+
+[equipment."fluted-mace"]
+stance = "mace"
+swing = 349
+impact = 351
+
+[equipment."bronze-ward"]
+stance = "shield"
+swing = 353
+impact = 354
+
+[[event]]
+name = "audio.rain_sound"
+variants = [581]
+
+[[event]]
+name = "audio.wind_sound"
+variants = [582]
+
+[[event]]
+name = "combat.arrow-impact"
+variants = [355, 356]
+
+[[event]]
+name = "combat.blow"
+variants = [364]
+
+[[event]]
+name = "combat.bow-draw"
+variants = [361]
+
+[[event]]
+name = "combat.bow-release"
+variants = [362]
+
+[[event]]
+name = "combat.knife-impact"
+variants = [347, 348]
+
+[[event]]
+name = "combat.knife-swing"
+variants = [345, 346]
+
+[[event]]
+name = "combat.mace-impact"
+variants = [351, 352]
+
+[[event]]
+name = "combat.mace-swing"
+variants = [349, 350]
+
+[[event]]
+name = "combat.player-breath"
+variants = [363]
+
+[[event]]
+name = "combat.player-death"
+variants = [359, 360]
+
+[[event]]
+name = "combat.player-hit"
+variants = [357, 358]
+
+[[event]]
+name = "combat.shield-block"
+variants = [353, 354]
+
+[[event]]
+name = "combat.sword-impact"
+variants = [343, 344]
+
+[[event]]
+name = "combat.sword-swing"
+variants = [341, 342]
+
+[[event]]
+name = "creature.bellcap-crawler-attack"
+variants = [472]
+
+[[event]]
+name = "creature.bellcap-crawler-call"
+variants = [471]
+
+[[event]]
+name = "creature.bellcap-crawler-death"
+variants = [474]
+
+[[event]]
+name = "creature.bellcap-crawler-hit"
+variants = [473]
+
+[[event]]
+name = "creature.bellcap-crawler-special"
+variants = [475]
+
+[[event]]
+name = "creature.bramble-vixen-attack"
+variants = [462]
+
+[[event]]
+name = "creature.bramble-vixen-call"
+variants = [461]
+
+[[event]]
+name = "creature.bramble-vixen-death"
+variants = [464]
+
+[[event]]
+name = "creature.bramble-vixen-hit"
+variants = [463]
+
+[[event]]
+name = "creature.bramble-vixen-special"
+variants = [465]
+
+[[event]]
+name = "creature.hollow-warden-attack"
+variants = [482]
+
+[[event]]
+name = "creature.hollow-warden-call"
+variants = [481]
+
+[[event]]
+name = "creature.hollow-warden-death"
+variants = [484]
+
+[[event]]
+name = "creature.hollow-warden-hit"
+variants = [483]
+
+[[event]]
+name = "creature.hollow-warden-special"
+variants = [485]
+
+[[event]]
+name = "creature.pool-drake-attack"
+variants = [487]
+
+[[event]]
+name = "creature.pool-drake-call"
+variants = [486]
+
+[[event]]
+name = "creature.pool-drake-death"
+variants = [489]
+
+[[event]]
+name = "creature.pool-drake-hit"
+variants = [488]
+
+[[event]]
+name = "creature.pool-drake-special"
+variants = [490]
+
+[[event]]
+name = "creature.reed-skipper-attack"
+variants = [452]
+
+[[event]]
+name = "creature.reed-skipper-call"
+variants = [451]
+
+[[event]]
+name = "creature.reed-skipper-death"
+variants = [454]
+
+[[event]]
+name = "creature.reed-skipper-hit"
+variants = [453]
+
+[[event]]
+name = "creature.reed-skipper-special"
+variants = [455]
+
+[[event]]
+name = "creature.scree-ram-attack"
+variants = [477]
+
+[[event]]
+name = "creature.scree-ram-call"
+variants = [476]
+
+[[event]]
+name = "creature.scree-ram-death"
+variants = [479]
+
+[[event]]
+name = "creature.scree-ram-hit"
+variants = [478]
+
+[[event]]
+name = "creature.scree-ram-special"
+variants = [480]
+
+[[event]]
+name = "creature.slateback-boar-attack"
+variants = [467]
+
+[[event]]
+name = "creature.slateback-boar-call"
+variants = [466]
+
+[[event]]
+name = "creature.slateback-boar-death"
+variants = [469]
+
+[[event]]
+name = "creature.slateback-boar-hit"
+variants = [468]
+
+[[event]]
+name = "creature.slateback-boar-special"
+variants = [470]
+
+[[event]]
+name = "creature.waxwing-moth-attack"
+variants = [457]
+
+[[event]]
+name = "creature.waxwing-moth-call"
+variants = [456]
+
+[[event]]
+name = "creature.waxwing-moth-death"
+variants = [459]
+
+[[event]]
+name = "creature.waxwing-moth-hit"
+variants = [458]
+
+[[event]]
+name = "creature.waxwing-moth-special"
+variants = [460]
+
+[[event]]
+name = "move.boot-contact"
+variants = [309, 310]
+
+[[event]]
+name = "move.cloth"
+variants = [311, 312]
+
+[[event]]
+name = "move.grass-step"
+variants = [301, 302]
+
+[[event]]
+name = "move.leather"
+variants = [313, 314]
+
+[[event]]
+name = "move.mail"
+variants = [315, 316]
+
+[[event]]
+name = "move.mud-step"
+variants = [305, 306]
+
+[[event]]
+name = "move.road-step"
+variants = [303, 304]
+
+[[event]]
+name = "move.stone-step"
+variants = [307, 308]
+
+[[event]]
+name = "resident.banker-greet"
+variants = [531]
+
+[[event]]
+name = "resident.banker-service"
+variants = [532]
+
+[[event]]
+name = "resident.guard-greet"
+variants = [523]
+
+[[event]]
+name = "resident.guard-service"
+variants = [524]
+
+[[event]]
+name = "resident.healer-greet"
+variants = [527]
+
+[[event]]
+name = "resident.healer-service"
+variants = [528]
+
+[[event]]
+name = "resident.merchant-greet"
+variants = [521]
+
+[[event]]
+name = "resident.merchant-service"
+variants = [522]
+
+[[event]]
+name = "resident.quest-giver-greet"
+variants = [529]
+
+[[event]]
+name = "resident.quest-giver-service"
+variants = [530]
+
+[[event]]
+name = "resident.smith-greet"
+variants = [525]
+
+[[event]]
+name = "resident.smith-service"
+variants = [526]
+
+[[event]]
+name = "skill.cinder-ring-cast"
+variants = [411]
+
+[[event]]
+name = "skill.cinder-ring-resolve"
+variants = [412]
+
+[[event]]
+name = "skill.gate-step-cast"
+variants = [401]
+
+[[event]]
+name = "skill.gate-step-resolve"
+variants = [402]
+
+[[event]]
+name = "skill.glasswake-cast"
+variants = [409]
+
+[[event]]
+name = "skill.glasswake-resolve"
+variants = [410]
+
+[[event]]
+name = "skill.hearth-mend-cast"
+variants = [413]
+
+[[event]]
+name = "skill.hearth-mend-resolve"
+variants = [414]
+
+[[event]]
+name = "skill.quiet-ward-cast"
+variants = [415]
+
+[[event]]
+name = "skill.quiet-ward-resolve"
+variants = [416]
+
+[[event]]
+name = "skill.reedshot-cast"
+variants = [407]
+
+[[event]]
+name = "skill.reedshot-resolve"
+variants = [408]
+
+[[event]]
+name = "skill.rim-strike-cast"
+variants = [403]
+
+[[event]]
+name = "skill.rim-strike-resolve"
+variants = [404]
+
+[[event]]
+name = "skill.slipthorn-cast"
+variants = [405]
+
+[[event]]
+name = "skill.slipthorn-resolve"
+variants = [406]
+
+[[event]]
+name = "ui.chat-notification"
+variants = [563]
+
+[[event]]
+name = "ui.click"
+variants = [560]
+
+[[event]]
+name = "ui.coin"
+variants = [554]
+
+[[event]]
+name = "ui.drop"
+variants = [552]
+
+[[event]]
+name = "ui.equip"
+variants = [553]
+
+[[event]]
+name = "ui.error"
+variants = [561]
+
+[[event]]
+name = "ui.hover"
+variants = [559]
+
+[[event]]
+name = "ui.inventory-drag"
+variants = [562]
+
+[[event]]
+name = "ui.level-up"
+variants = [557]
+
+[[event]]
+name = "ui.logo"
+variants = [565]
+
+[[event]]
+name = "ui.pickup"
+variants = [551]
+
+[[event]]
+name = "ui.quest-accepted"
+variants = [555]
+
+[[event]]
+name = "ui.quest-completed"
+variants = [556]
+
+[[event]]
+name = "world.bird-call"
+variants = [566]
+
+[[event]]
+name = "world.door"
+variants = [558]
+
+[[event]]
+name = "world.repair"
+variants = [564]

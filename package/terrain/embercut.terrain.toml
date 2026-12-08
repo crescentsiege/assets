@@ -1,0 +1,12 @@
+samples_per_side=129
+cell_size=1.5
+origin=[0,0]
+layer_blend="over"
+tile_image="terrain/data/embercut/cells.png"
+tile_textures=["terrain/embercut-ground/canyon-loam.ktx2", "terrain/embercut-ground/court-flags.ktx2", "terrain/embercut-ground/dry-wash.ktx2", "terrain/embercut-ground/ochre-beds.ktx2", "terrain/embercut-edges/canyon-loam--court-flags-edge-1.ktx2", "terrain/embercut-edges/canyon-loam--court-flags-edge-2.ktx2", "terrain/embercut-edges/canyon-loam--court-flags-outer-1.ktx2", "terrain/embercut-edges/canyon-loam--court-flags-outer-2.ktx2", "terrain/embercut-edges/canyon-loam--court-flags-inner-1.ktx2", "terrain/embercut-edges/canyon-loam--court-flags-inner-2.ktx2", "terrain/embercut-edges/canyon-loam--dry-wash-edge-1.ktx2", "terrain/embercut-edges/canyon-loam--dry-wash-edge-2.ktx2", "terrain/embercut-edges/canyon-loam--dry-wash-outer-1.ktx2", "terrain/embercut-edges/canyon-loam--dry-wash-outer-2.ktx2", "terrain/embercut-edges/canyon-loam--dry-wash-inner-1.ktx2", "terrain/embercut-edges/canyon-loam--dry-wash-inner-2.ktx2", "terrain/embercut-edges/canyon-loam--dry-wash-saddle-1.ktx2", "terrain/embercut-edges/canyon-loam--dry-wash-saddle-2.ktx2", "terrain/embercut-edges/canyon-loam--ochre-beds-edge-1.ktx2", "terrain/embercut-edges/canyon-loam--ochre-beds-edge-2.ktx2", "terrain/embercut-edges/canyon-loam--ochre-beds-outer-1.ktx2", "terrain/embercut-edges/canyon-loam--ochre-beds-outer-2.ktx2", "terrain/embercut-edges/canyon-loam--ochre-beds-inner-1.ktx2", "terrain/embercut-edges/canyon-loam--ochre-beds-inner-2.ktx2"]
+[height]
+image="terrain/data/embercut/height.png"
+range=[0,48]
+[colour_map]
+image="terrain/data/embercut/far.png"
+patches_per_record=4

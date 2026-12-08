@@ -1,0 +1,31 @@
+joint = "chest"
+
+[material]
+texture = "item/cloaks/ember-wheel.ktx2"
+colour_op = "texture"
+
+[cloak]
+grid = "item/cloaks/ember-wheel-solar_beast_f.glb"
+model = "simple"
+columns = 17
+rows = 11
+lod_grids = [
+  { columns = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16], rows = [0,1,2,3,4,5,6,7,8,9,10] },
+  { columns = [0,2,4,6,8,10,12,14,16], rows = [0,2,4,6,8,9,10] },
+  { columns = [0,4,8,12,16], rows = [0,3,6,9,10] },
+  { columns = [0,8,16], rows = [0,5,9,10] },
+]
+fixed_rows = 1
+anchor_row = 1
+emblem_cells = [[7,6],[8,6],[7,7],[8,7]]
+
+[cloak.simple]
+mass = 1.1
+damping = 0.86
+spring_k = 0.055
+angle_base = 0.48
+angle_step = 0.09
+stand = { gravity = [0,-0.001,0], force = 0, angle_scale = 1.0 }
+walk = { gravity = [0,-0.001,-0.0004], force = 0.0009, angle_scale = 1.0 }
+run = { gravity = [0,-0.001,-0.0008], force = 0.0025, angle_scale = 1.14 }
+back = { gravity = [0,-0.001,0], force = 0.0007, angle_scale = -0.8 }

@@ -1,0 +1,76 @@
+life = 0.63
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/mage/bloom.ktx2"]
+life = 0.2961
+fade_in = 0.04095
+fade_out = 0.2268
+offset = [0, 0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 14.285714285714286
+[part.billboard]
+board_count = 1
+width = 1.56825
+height = 1.56825
+grow = [3.723809523809524, 3.723809523809524]
+grow_acceleration = [-4.137566137566138, -4.137566137566138]
+turn_rate = 0.6031746031746031
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/mage/shards-0.ktx2", "fx/starter/mage/shards-1.ktx2", "fx/starter/mage/shards-2.ktx2", "fx/starter/mage/shards-3.ktx2", "fx/starter/mage/shards-4.ktx2", "fx/starter/mage/shards-5.ktx2", "fx/starter/mage/shards-6.ktx2", "fx/starter/mage/shards-7.ktx2", "fx/starter/mage/shards-8.ktx2", "fx/starter/mage/shards-9.ktx2"]
+life = 0.3906
+fade_in = 0.04095
+fade_out = 0.189
+offset = [0, 0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 14.285714285714286
+[part.billboard]
+board_count = 1
+width = 1.275
+height = 1.275
+grow = [3.723809523809524, 3.723809523809524]
+grow_acceleration = [-4.137566137566138, -4.137566137566138]
+turn_rate = 0.6031746031746031
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/mage/mote-0.ktx2"]
+life = 0.1953
+fade_in = 0.001
+fade_out = 0.1827
+offset = [0, 0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+[part.particle]
+max_particles = 36
+no_thinning = true
+emit = "spread"
+burst = 16
+emit_interval = 0.063
+size_min = 0.105
+size_max = 0.23
+life_min = 0.18522
+life_max = 0.2646
+box_min = [-0.0825, -0.07, -0.0825]
+box_max = [0.0825, 0.1, 0.0825]
+emit_direction = [0, 1, 0]
+spread = 165
+speed = 4.1
+gravity = 3.3
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#ddfaffff", "#fffff2ff", "#64a7cee8", "#64a7ce75", "#64a7ce00"]

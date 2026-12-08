@@ -1,0 +1,23 @@
+name = "crescent.base"
+version = "0.1.0"
+
+[textures]
+"ui/**/*.png" = { encode = "rgba8", mips = false }
+"chr/*/*.png" = { encode = "basis-uastc" }
+"chr/*/*/*.png" = { encode = "basis-uastc" }
+"chr/human_f/**/*.png" = { encode = "basis-uastc" }
+# TEX-030 encodings (ART-009): colour defaults to basis-etc1s; UI art is rgba8 without mips.
+
+[audio]
+# AUF-002 defaults (ART-008): 32 kbit/s per channel for sounds, 64 for music.
+
+[kinds]
+# Keep adjacent authoring records buildable pending the metadata convention.
+raw = ["**/provenance.toml", "fonts/*/ofl.txt"]
+
+[licences]
+"OFL-1.1" = ["fonts/*/*.ttf", "fonts/*/*.otf", "fonts/*/ofl.txt"]
+
+[roles]
+server = ["tables/schedules.toml", "tables/npc_combat.toml", "tables/respawn_points.toml", "profile/rules/level_rewards.luau", "profile/rules/combat.luau", "profile/rules/item_gained.luau", "profile/rules/stall_style.luau", "profile/rules/clan_*.luau", "profile/rules/war_rewards.luau", "profile/world/helper.toml", "profile/world/quests_party.toml", "profile/world/companions.toml", "profile/world/stalls.toml", "profile/world/item_extras.toml", "tables/mall_offers.toml", "tables/fortune_weights.toml"]
+client = ["profile/entities/*.toml", "profile/wkc.toml", "tables/help_topics.toml", "tables/item_looks.toml", "profile/ui/*.toml", "tables/fortune_cards.toml", "tables/preview_items.toml"]

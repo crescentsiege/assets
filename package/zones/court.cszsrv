@@ -1,0 +1,20 @@
+format = 1
+walk_grid = "zones/match-court.cswalk"
+
+[start]
+position = [102, 8.24849, 35]
+heading = 0.0
+
+[[bind]]
+id = 19
+nation = 1
+position = [90, 7.59483, 35]
+heading = 1.5708
+radius = 0.5
+
+[[bind]]
+id = 20
+nation = 2
+position = [114, 8.7118, 35]
+heading = -1.5708
+radius = 0.5

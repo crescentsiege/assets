@@ -1,0 +1,31 @@
+[nqp.dialogue]
+fit = false
+
+[nqp.quests]
+more = "quests.other_business"
+
+[[nqp.helper.tabs]]
+tab = "quests"
+button = "btn_tab_quests"
+groups = ["grp_quests"]
+
+[[nqp.helper.tabs]]
+tab = "guide"
+button = "btn_tab_guide"
+groups = ["grp_guide"]
+
+[[nqp.helper.tabs]]
+tab = "help"
+button = "btn_tab_help"
+groups = ["grp_help"]
+
+[nqp.board]
+rows = 12
+columns = [{ content = "kind", first = 0 }, { content = "name", first = 12 }, { content = "message", first = 24 }]
+kinds = ["guide.board.all", "guide.board.seekers", "guide.board.parties"]
+zones = [{ text = "guide.board.all" }, { zone = 1, text = "guide.route1" }, { zone = 2, text = "guide.route2" }, { zone = 5, text = "guide.route5" }, { zone = 6, text = "guide.route6" }, { zone = 7, text = "guide.route7" }, { zone = 8, text = "guide.route8" }]
+zone_names = [{ zone = 1, text = "guide.route1" }, { zone = 2, text = "guide.route2" }, { zone = 5, text = "guide.route5" }, { zone = 6, text = "guide.route6" }, { zone = 7, text = "guide.route7" }, { zone = 8, text = "guide.route8" }]
+level_texts = ["guide.board.all", "guide.band0", "guide.band1", "guide.band2", "guide.band3", "guide.band4", "guide.band5"]
+
+[nqp.party]
+leader_symbol = "ui/plates/party-pennant.ktx2"

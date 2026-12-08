@@ -1,0 +1,7 @@
+skeleton="npc/merchant/resident.skel.glb"
+timeline="npc/merchant/base.timeline.glb"
+clips="npc/merchant/base.csclips"
+[lod]
+thresholds=[[10.43149, 19.55905, 39.1181, 78.2362]]
+[parts]
+upper="npc/reedwright/body.part.glb"

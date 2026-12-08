@@ -1,0 +1,11 @@
+[[file]]
+path = "*.png"
+made_by = "script"
+script = "src/ui/skin.py"
+command = ["python3", "src/ui/skin.py"]
+tools = ["Python 3.14.8", "Pillow 13.0.0", "NumPy 2.5.4"]
+seed = 6179
+prompt = ""
+author = "Crescent Siege"
+sources = []
+licence = "CC-BY-4.0"

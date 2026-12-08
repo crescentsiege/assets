@@ -1,0 +1,12 @@
+[[file]]
+path = "study.png"
+made_by = "generated-image"
+tools = ["OpenAI ImageGen (image_gen.imagegen)"]
+model = "gpt-image"
+request_id = "exec-48c8d12c-083b-40fc-b92c-1b7c713afa00"
+generation_id = "7f6f8752-36b4-4bdc-a217-6d104a8b6a6e"
+texture_script = "src/terrain/build_tiles.py"
+prompt = "Paint an original orthographic ground-texture atlas in a perfectly regular four-column three-row grid. Landscape canvas aspect 4:3. Twelve equal square patches go right to all edges; absolutely no separators, lettering, margins, vignettes, shadow-casting objects or perspective. This is hand-painted ground seen directly overhead for a temperate fantasy valley. Each patch is an even sample of repeatable ground, without focal points. Row one left to right: (1) soft meadow green grass with small blades, (2) cool blue-green reeds and mossy lake grass, (3) packed reddish brown dirt with tiny worn pebbles, (4) darker root-tangled earth with little dry leaves. Row two: (1) worn buff limestone cobblestone road, (2) broken grey-blue cobbles with green moss between them, (3) chipped blue slate outcrop with irregular interlocking planes, (4) warm grey rocky scree with smaller angular fragments. Row three: (1) brown-green forest litter of scattered small curled leaves, (2) pale fine-grained lake shore sand with subtle ripples, (3) nearly black wet brown mud with restrained cool sheen, (4) yellow-green flowering upland grass with sparse tiny ivory blooms. Use distinct sophisticated painted colour and value groups, painterly variation over the entire swatch, overhead ambient light, tiny brushstrokes with larger soft broken shapes. All twelve flat square ground paintings form exactly 4 columns and 3 rows. No photographed scenery, no icons, no writing."
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

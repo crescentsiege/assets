@@ -1,0 +1,21 @@
+life = 8
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/electives/warrior/band.ktx2"]
+frame_rate = 0
+life = 8
+fade_in = 0.16
+fade_out = 0.18
+offset = [0, 1.01, 0]
+velocity = [0.0, 0.0125, 0.0]
+[part.billboard]
+board_count = 1
+width = 1.83
+height = 1.04
+grow = [0.0175, 0.015]
+turn_rate = -0.01
+turn_axis = [0, 0, 1]

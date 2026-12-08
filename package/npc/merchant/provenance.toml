@@ -1,0 +1,17 @@
+[[file]]
+path = "*"
+made_by = "script"
+texture_script = "src/npc/garments.py"
+script = "src/npc/garments.py"
+command = ["python3", "src/npc/garments.py", "merchant"]
+tools = ["Python 3.14.8", "Pillow 13.0.0", "NumPy 2.5.4"]
+seed = 0
+prompt = ""
+sources = [
+    { path = "src/chr/human_f/paint/face.png", licence = "CC-BY-4.0", attribution = "Crescent Siege" },
+    { path = "src/chr/starter/paint/faces.png", licence = "CC-BY-4.0", attribution = "Crescent Siege" },
+    { path = "src/chr/starter/paint/cloth.png", licence = "CC-BY-4.0", attribution = "Crescent Siege" },
+    { path = "src/chr/human_f/paint/materials.png", licence = "CC-BY-4.0", attribution = "Crescent Siege" },
+]
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

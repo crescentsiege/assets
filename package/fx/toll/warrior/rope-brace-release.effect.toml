@@ -1,0 +1,88 @@
+life = 0.92
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/warrior/rope-brace-bloom.ktx2"]
+life = 0.4324
+fade_in = 0.059800000000000006
+fade_out = 0.3312
+offset = [0, 0.0, 0]
+velocity = [0, 1.793478260869565, 0]
+acceleration = [0, -2.3038752362948958, 0]
+frame_rate = 0
+[part.billboard]
+board_count = 1
+width = 0.8917499999999999
+height = 0.8917499999999999
+grow = [1.0402173913043478, 1.0402173913043478]
+grow_acceleration = [-1.6394730623818523, -1.6394730623818523]
+turn_rate = 1.576086956521739
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+depth_test = false
+frames = ["fx/toll/warrior/rope-brace-release-0.ktx2", "fx/toll/warrior/rope-brace-release-1.ktx2", "fx/toll/warrior/rope-brace-release-2.ktx2", "fx/toll/warrior/rope-brace-release-3.ktx2", "fx/toll/warrior/rope-brace-release-4.ktx2", "fx/toll/warrior/rope-brace-release-5.ktx2", "fx/toll/warrior/rope-brace-release-6.ktx2", "fx/toll/warrior/rope-brace-release-7.ktx2", "fx/toll/warrior/rope-brace-release-8.ktx2", "fx/toll/warrior/rope-brace-release-9.ktx2"]
+life = 0.92
+fade_in = 0.026
+fade_out = 0.075
+offset = [0, 1.07, 0]
+velocity = [0, 0.15217, 0]
+frame_rate = 9.78261
+[part.billboard]
+board_count = 1
+width = 1.72
+height = 1.85
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/warrior/rope-brace-mote-0.ktx2"]
+life = 0.5888
+fade_in = 0.001
+fade_out = 0.2668
+offset = [0, 0.0, 0]
+velocity = [0, 1.793478260869565, 0]
+acceleration = [0, -2.3038752362948958, 0]
+[part.particle]
+max_particles = 28
+no_thinning = true
+emit = "spread"
+burst = 7
+emit_interval = 0.069
+size_min = 0.105
+size_max = 0.19
+life_min = 0.1932
+life_max = 0.276
+box_min = [-0.231, -0.07, -0.231]
+box_max = [0.231, 0.1, 0.231]
+emit_direction = [0, 1, 0]
+spread = 82
+speed = 1.9
+gravity = 0.65
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#fff0aeff", "#fffff2ff", "#e8a12de8", "#e8a12d75", "#e8a12d00"]
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/road/warrior/rope-brace.ktx2"]
+life = 0.92
+fade_in = 0.06
+fade_out = 0.18
+offset = [0, 0.16, 0]
+velocity = [0, 0.16304347826086954, 0]
+[part.billboard]
+board_count = 1
+width = 1.4
+height = 1.24
+grow = [0.21304347826086956, 0.18869565217391304]
+turn_axis = [0, 0, 1]
+turn_rate = 0.41304347826086957

@@ -1,0 +1,118 @@
+[[file]]
+path = "sedge-walk.png"
+made_by = "script"
+script = "src/sedge/zone.py"
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "weir-walk.png"
+made_by = "script"
+script = "src/front/upper.py"
+command = ["python3", "src/front/upper.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "spillway-walk.png"
+made_by = "script"
+script = "src/weir/basin.py"
+command = ["python3", "src/weir/basin.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "chalkbank-walk.png"
+made_by = "script"
+script = "src/chalkbank/route.py"
+command = ["python3", "src/chalkbank/route.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "fen-walk.png"
+made_by = "script"
+script = "src/fen/lamp_road.py"
+command = ["python3", "src/fen/lamp_road.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "copper-walk.png"
+made_by = "script"
+script = "src/copper/haul.py"
+command = ["python3", "src/copper/haul.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "terrace-walk.png"
+made_by = "script"
+script = "src/terrace/route.py"
+command = ["python3", "src/terrace/route.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "stillmere-walk.png"
+made_by = "script"
+script = "src/homelands/towns.py"
+command = ["python3", "src/homelands/towns.py", "stillmere"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "embercut-walk.png"
+made_by = "script"
+script = "src/homelands/towns.py"
+command = ["python3", "src/homelands/towns.py", "embercut"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "reach-walk.png"
+made_by = "script"
+script = "src/reach/walk.py"
+command = ["python3", "src/reach/walk.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

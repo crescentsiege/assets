@@ -1,0 +1,12 @@
+[[file]]
+path = "*"
+made_by = "script"
+script = "src/chr/equipment/build.py"
+texture_script = "src/chr/equipment/finish.py"
+command = ["python3", "src/chr/equipment/build.py", "stillwater"]
+tools = ["Python 3.14.8", "Pillow 13.0.0", "NumPy 2.5.4"]
+seed = 0
+prompt = ""
+sources = [{ path = "src/chr/human_f/paint/materials.png", licence = "CC-BY-4.0", attribution = "Crescent Siege" }]
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

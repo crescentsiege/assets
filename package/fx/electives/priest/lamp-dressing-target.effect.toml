@@ -1,0 +1,68 @@
+life = 0.86
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/electives/priest/wick.ktx2"]
+frame_rate = 0
+life = 0.86
+fade_in = 0.035
+fade_out = 0.14
+offset = [0, 0.45, 0]
+velocity = [0.0, 1.1162790697674418, 0.0]
+[part.billboard]
+board_count = 1
+width = 1.12
+height = 1.32
+grow = [0.6511627906976745, 0.627906976744186]
+turn_axis = [0, 0, 1]
+turn_rate = 0.23255813953488375
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/electives/priest/wick.ktx2"]
+frame_rate = 0
+life = 0.43
+fade_in = 0.009
+fade_out = 0.1
+offset = [0, 0.45, 0]
+velocity = [0.0, 1.1162790697674418, 0.0]
+[part.particle]
+max_particles = 30
+no_thinning = true
+emit = "spread"
+burst = 9
+emit_interval = 0.068
+size_min = 0.13
+size_max = 0.32
+life_min = 0.14
+life_max = 0.29
+box_min = [-0.16, -0.05, -0.12]
+box_max = [0.16, 0.15, 0.12]
+emit_direction = [0, 1, 0]
+spread = 134
+speed = 2.5
+gravity = 1.6
+grow = [-0.18, -0.18]
+keys = ["#dec59bff", "#9866baf0", "#9866ba82", "#9866ba00"]
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/road/priest/lamp-dressing.ktx2"]
+life = 0.86
+fade_in = 0.06
+fade_out = 0.18
+offset = [0, 0.45, 0]
+velocity = [0, 0.29069767441860467, 0]
+[part.billboard]
+board_count = 1
+width = 1.22
+height = 1.25
+grow = [0.19860465116279072, 0.20348837209302328]
+turn_axis = [0, 0, 1]
+turn_rate = 0.4651162790697675

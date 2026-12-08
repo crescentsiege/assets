@@ -1,0 +1,60 @@
+"""Check objective, wave, travel and wearable joins on the staged weir release."""
+from pathlib import Path
+from check_charter import ROOT,read,rows
+from check_sedge import reachable
+from PIL import Image
+import numpy as np
+from check_chalkbank import floor as terrain_height
+from functools import cache
+def check():
+    war=read('src/profile/m12/war.toml');nation,siege,event=war['war']
+    assert nation['zones']==siege['zones']==[3] and event['zones']==[4] and event['victory']==['cleared']
+    assert len({w['id'] for w in war['war']})==3 and war['castle'][0]['war']==siege['id']
+    objectives=list(rows('war_objectives').values())
+    assert len({(o['war'],o['index']) for o in objectives})==len(objectives)
+    zone=read('package/zones/weir.zone.toml')
+    placed={o['event_id'] for o in zone['objects'] if 'event_id' in o}
+    server=read('src/zones/weir.cszsrv')
+    for o in objectives:
+        if o['kind']=='monument':assert any(s.get('objective')==o['link'] and s['war']==o['war'] for s in server['spawn'])
+        else:assert o['link'] in placed
+    assert all(s['object'] in placed and s['gate'] in placed for s in server['switch'])
+    waves=list(rows('war_waves').values());assert [(w['at'],w['count']) for w in waves]==[(0,4),(30,3),(65,1)]
+    wave_start, = [s['at'] for s in event['steps'] if s['action'] == 'waves']
+    assert event['joinable'] and 0 < event['steps'][0]['at'] < wave_start
+    for sample in read('src/profile/m12/wave-session.toml')['sample']:
+        emitted=sum(w['count'] for w in waves if wave_start + w['at'] <= sample['at'])
+        alive=emitted-sample['defeated']
+        assert alive==sample['alive'] and sample['cleared']==(emitted==8 and alive==0)
+    @cache
+    def connected(name):
+        a=np.asarray(Image.open(ROOT/f'src/zones/{name}-walk.png'))
+        start=read(f'src/zones/{name}.cszsrv')['start']['position']
+        return reachable(a,(int(start[0]),int(start[2])))
+    area=connected('spillway')
+    for w in waves:
+        assert w['war']==event['id'] and w['template'] in rows('npc_templates')
+        assert all((x,z) in area for x in range(w['x']-3,w['x']+4) for z in range(w['z']-3,w['z']+4))
+    for name in ('sedge','weir','spillway'):
+        seen=connected(name)
+        for w in read(f'src/zones/{name}.cszsrv')['warp']:
+            x,z,_=w['trigger']['circle'];assert (int(x),int(z)) in seen
+            dest=Path(rows('zones')[w['to_zone']]['server']).stem
+            if dest!='reach':
+                x,_,z=w['to_position'];assert (int(x),int(z)) in connected(dest)
+    for zone_id,slug in ((3,'weir'),(4,'spillway')):
+        server=read(f'src/zones/{slug}.cszsrv')
+        arrivals=[w['to_position'] for other in ('sedge','weir','spillway')
+                  for w in read(f'src/zones/{other}.cszsrv')['warp'] if w['to_zone']==zone_id]
+        for x,y,z in [server['start']['position'],*(r['position'] for r in server['spawn']),*arrivals]:
+            assert abs(terrain_height(slug,x,z)-y)<.002
+    for home in rows('nation_homes').values():
+        from math import floor
+        dest=Path(rows('zones')[home['zone']]['server']).stem
+        seen=connected(dest)
+        x,z,u,v=map(floor,home['area']);assert all((a,b) in seen for a in range(x,u+1) for b in range(z,v+1))
+    for design in rows('clan_cloaks').values():
+        fits=[r for r in rows('item_looks').values() if r['model']==design['plug_model']]
+        assert {r['body'] for r in fits}==set(range(1,9)) and all((ROOT/'package'/r['plug']).is_file() for r in fits)
+    print(f'Weir: three wars, {len(objectives)} objectives, four linked gate levers, two home areas, eight wave spawns and sixteen cloak fits.')
+if __name__=='__main__':check()

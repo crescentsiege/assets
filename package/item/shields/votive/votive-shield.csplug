@@ -1,0 +1,8 @@
+mesh = "item/shields/votive/votive-shield.glb"
+joint = "hand_l"
+offset = [0.048, -0.077, 0.043]
+rotation = [0.45, -0.52, -0.4, 0.60588778]
+
+[material]
+texture = "item/shields/votive/votive-shield.ktx2"
+colour_op = "texture"

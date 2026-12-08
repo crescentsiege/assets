@@ -1,0 +1,21 @@
+skeleton = "chr/human_f/human.skel.glb"
+timeline = "chr/solar_human_f/ember-runner/equipped/bow.timeline.glb"
+clips = "chr/lunar_human_m/base.csclips"
+
+[layers]
+lower = { first = 1, last = 7 }
+upper = { first = 8, last = 17 }
+
+[lod]
+thresholds = [[10.22599, 19.17374, 38.34747, 76.69495]]
+
+[parts]
+upper = "chr/solar_human_f/rush-dancer/upper.part.glb"
+lower = "chr/solar_human_f/rush-dancer/lower.part.glb"
+head = "chr/solar_human_f/head.part.glb"
+hair = "chr/solar_human_f/hair.part.glb"
+hands = "chr/solar_human_f/hands.part.glb"
+feet = "chr/solar_human_f/feet.part.glb"
+
+[plugs]
+left = "item/bows/marsh-expedition/reed-reflex.csplug"

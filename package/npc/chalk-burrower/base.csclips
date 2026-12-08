@@ -1,0 +1,71 @@
+[[clip]]
+name = "idle"
+start = 0
+end = 54
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 29 }]
+
+[[clip]]
+name = "walk"
+start = 55
+end = 87
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 63 }, { kind = "sound1", frame = 79 }]
+
+[[clip]]
+name = "run"
+start = 88
+end = 112
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 94 }, { kind = "sound1", frame = 106 }]
+
+[[clip]]
+name = "attack"
+start = 113
+end = 140
+rate = 30
+blend_time = 0.12
+loop = "pause_blend"
+events = [{ kind = "sound0", frame = 124 }, { kind = "hit0", frame = 129 }]
+
+[[clip]]
+name = "attack2"
+start = 141
+end = 171
+rate = 30
+blend_time = 0.12
+loop = "pause_blend"
+events = [{ kind = "sound0", frame = 153 }, { kind = "hit0", frame = 158 }]
+
+[[clip]]
+name = "hit"
+start = 172
+end = 191
+rate = 30
+blend_time = 0.12
+loop = "pause_blend"
+events = []
+
+[[clip]]
+name = "die"
+start = 192
+end = 237
+rate = 30
+blend_time = 0.12
+loop = "pause_blend"
+events = [{ kind = "sound0", frame = 200 }]
+
+[[clip]]
+name = "spoil_shovel"
+start = 238
+end = 280
+rate = 30
+blend_time = 0.12
+loop = "pause_blend"
+events = []

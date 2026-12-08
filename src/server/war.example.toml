@@ -1,0 +1,8 @@
+[war]
+schedule = [{ war = 1, weekdays = [2, 4], start = "19:00", end = "19:30", warn = [10, 3] }, { war = 3, weekdays = [0, 3, 5], start = "18:00", end = "18:15", warn = [5] }]
+election = { every = "weeks:4", day = 0, time = "15:00" }
+
+[war.siege.1]
+register_from = { day = 3, time = "08:00" }
+register_until = { day = 5, time = "18:00" }
+start = { day = 6, time = "19:00" }

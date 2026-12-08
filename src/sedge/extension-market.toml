@@ -1,0 +1,19 @@
+[[object]]
+shape = "obj/blocking/market/boatside-stall.glb"
+xz = [31, 52]
+angle = 0
+
+[[object]]
+shape = "obj/blocking/market/hatching-pen.glb"
+xz = [25, 55]
+angle = -13
+
+[[object]]
+shape = "obj/blocking/market/sale-board.glb"
+xz = [36, 53]
+angle = -23
+
+[[object]]
+shape = "obj/blocking/market/pilots-table.glb"
+xz = [39, 55]
+angle = -22

@@ -1,0 +1,118 @@
+format = 1
+design_size = [1024, 768]
+
+[root]
+kind = "window"
+id = "story_bottom"
+rect = [0, 0, 1024, 128]
+
+[[root.children]]
+kind = "image"
+id = "img_background"
+rect = [0, 0, 1024, 128]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [534, 158, 708, 288]
+
+[[root.children]]
+kind = "button"
+id = "btn_0"
+rect = [88, 40, 460, 86]
+mode = "push"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 372, 46]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 372, 46]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 372, 46]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 372, 46]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children]]
+kind = "button"
+id = "btn_1"
+rect = [528, 40, 900, 86]
+mode = "push"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 372, 46]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 372, 46]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 372, 46]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 372, 46]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children]]
+kind = "image"
+id = "img_0"
+rect = [90, 89, 458, 93]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [703, 292, 855, 299]
+
+[[root.children]]
+kind = "image"
+id = "img_1"
+rect = [530, 89, 898, 93]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [703, 292, 855, 299]
+
+[[root.children]]
+kind = "text"
+id = "txt_skip"
+rect = [824, 2, 1000, 30]
+font = { role = "ui", size = 12 }
+text = { literal = "Esc  ·  Return" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true

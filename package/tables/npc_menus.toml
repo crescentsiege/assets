@@ -1,0 +1,125 @@
+[[row]]
+id = 203
+window = "npc_menu"
+title = "service.smith.title"
+choices = [{ control = "choice_1", label_control = "choice_1_label", label = "service.smith.choice", action = "repair", arg = 0 }, { control = "choice_2", label_control = "choice_2_label", label = "service.temper.choice", action = "service", arg = 1 }]
+
+[[row]]
+id = 204
+window = "npc_menu"
+title = "service.healer.title"
+choices = [{ control = "choice_1", label_control = "choice_1_label", label = "service.healer.choice", action = "shop", arg = 2 }, { control = "choice_2", label_control = "choice_2_label", label = "exit.training", action = "skill_reset", arg = 0 }]
+
+[[row]]
+id = 206
+window = "npc_menu"
+title = "service.banker.title"
+choices = [{ control = "choice_1", label_control = "choice_1_label", label = "service.banker.choice", action = "storage", arg = 0 }]
+
+[[row]]
+id = 210
+window = "npc_menu"
+title = "charter.clerk"
+choices = [{ control = "choice_1", label_control = "choice_1_label", label = "charter.open", action = "clan_create", arg = 0 }, { control = "choice_2", label_control = "choice_2_label", label = "charter.register", action = "clan_symbol", arg = 0 }]
+
+[[row]]
+id = 212
+window = "npc_menu"
+title = "weir.bailiff"
+choices = [{ control = "choice_1", label_control = "choice_1_label", label = "weir.vote", action = "board", arg = 0 }, { control = "choice_2", label_control = "choice_2_label", label = "weir.elect", action = "election", arg = 0 }, { control = "choice_3", label_control = "choice_3_label", label = "weir.apply", action = "castle_guard", arg = 1 }, { control = "choice_4", label_control = "choice_4_label", label = "weir.cloaks", action = "cloaks", arg = 0 }, { control = "choice_5", label_control = "choice_5_label", label = "weir.keep", action = "menu", arg = 2190 }]
+
+[[row]]
+id = 213
+window = "npc_menu"
+title = "weir.pilot"
+choices = [{ control = "choice_3", label_control = "choice_3_label", label = "weir.arenas", action = "arenas", arg = 0 }, { control = "choice_1", label_control = "choice_1_label", label = "weir.back", action = "close", arg = 0 }, { control = "choice_2", label_control = "choice_2_label", label = "exit.contracts", action = "quests", arg = 0 }]
+
+[[row]]
+id = 214
+window = "npc_menu"
+title = "quay.keeper"
+choices = [{ control = "choice_1", label_control = "choice_1_label", label = "quay.hatch", action = "service", arg = 2 }, { control = "choice_2", label_control = "choice_2_label", label = "quay.supplies", action = "shop", arg = 3 }, { control = "choice_3", label_control = "choice_3_label", label = "chalk.menu.quests", action = "quests", arg = 0 }]
+
+[[row]]
+id = 215
+window = "npc_menu"
+title = "quay.broker"
+choices = [{ control = "choice_1", label_control = "choice_1_label", label = "quay.sale", action = "sale_board", arg = 1 }, { control = "choice_2", label_control = "choice_2_label", label = "quay.buy", action = "sale_board", arg = 0 }, { control = "choice_3", label_control = "choice_3_label", label = "quay.points", action = "mall", arg = 0 }, { control = "choice_4", label_control = "choice_4_label", label = "quay.fits", action = "preview", arg = 0 }, { control = "choice_5", label_control = "choice_5_label", label = "quay.seal", action = "char_seal", arg = 0 }]
+
+[[row]]
+id = 216
+window = "npc_menu"
+title = "quay.pilot"
+choices = [{ control = "choice_1", label_control = "choice_1_label", label = "quay.draw", action = "fortune", arg = 0 }, { control = "choice_2", label_control = "choice_2_label", label = "banks.arms", action = "shop", arg = 4 }, { control = "choice_3", label_control = "choice_3_label", label = "banks.fits", action = "event", arg = 2212 }]
+
+[[row]]
+id = 218
+window = "npc_menu"
+title = "chalk.218"
+choices = [{ control = "choice_1", label_control = "choice_1_label", label = "chalk.menu.quests", action = "quests", arg = 0 }, { control = "choice_2", label_control = "choice_2_label", label = "chalk.menu.arms", action = "shop", arg = 6 }, { control = "choice_3", label_control = "choice_3_label", label = "chalk.menu.clothes", action = "shop", arg = 7 }]
+
+[[row]]
+id = 221
+window = "npc_menu"
+title = "fen.221"
+choices = [{ control = "choice_1", label_control = "choice_1_label", label = "fen.menu.1", action = "quests", arg = 0 }, { control = "choice_2", label_control = "choice_2_label", label = "fen.menu.2", action = "shop", arg = 8 }, { control = "choice_3", label_control = "choice_3_label", label = "fen.menu.3", action = "shop", arg = 9 }]
+
+[[row]]
+id = 232
+window = "npc_menu"
+title = "copper.232"
+choices = [{ control = "choice_1", label_control = "choice_1_label", label = "copper.menu.1", action = "quests", arg = 0 }, { control = "choice_2", label_control = "choice_2_label", label = "copper.menu.2", action = "shop", arg = 10 }, { control = "choice_3", label_control = "choice_3_label", label = "copper.menu.3", action = "shop", arg = 11 }]
+
+[[row]]
+id = 242
+window = "npc_menu"
+title = "terrace.242"
+choices = [{ control = "choice_1", label_control = "choice_1_label", label = "terrace.menu.1", action = "quests", arg = 0 }, { control = "choice_2", label_control = "choice_2_label", label = "terrace.menu.2", action = "shop", arg = 12 }, { control = "choice_3", label_control = "choice_3_label", label = "terrace.menu.3", action = "shop", arg = 13 }, { control = "choice_4", label_control = "choice_4_label", label = "terrace.menu.4", action = "service", arg = 3 }]
+
+[[row]]
+id = 251
+window = "npc_menu"
+title = "npc.quay_ledger.name"
+choices = [{ control = "choice_1", label_control = "choice_1_label", label = "service.banker.choice", action = "storage", arg = 0 }]
+
+[[row]]
+id = 252
+window = "npc_menu"
+title = "npc.bridge_smith.name"
+choices = [{ control = "choice_1", label_control = "choice_1_label", label = "service.smith.choice", action = "repair", arg = 0 }, { control = "choice_2", label_control = "choice_2_label", label = "exit.contracts", action = "quests", arg = 0 }]
+
+[[row]]
+id = 253
+window = "npc_menu"
+title = "npc.moon_herald.name"
+choices = [{ control = "choice_1", label_control = "choice_1_label", label = "service.herald.standings", action = "board", arg = 0 }, { control = "choice_2", label_control = "choice_2_label", label = "service.herald.register", action = "castle_guard", arg = 1 }, { control = "choice_3", label_control = "choice_3_label", label = "exit.treasury", action = "treasury", arg = 0 }, { control = "choice_4", label_control = "choice_4_label", label = "exit.contracts", action = "quests", arg = 0 }]
+
+[[row]]
+id = 254
+window = "npc_menu"
+title = "npc.tally_warden.name"
+choices = [{ control = "choice_1", label_control = "choice_1_label", label = "service.banker.choice", action = "storage", arg = 0 }]
+
+[[row]]
+id = 255
+window = "npc_menu"
+title = "npc.tilewright.name"
+choices = [{ control = "choice_1", label_control = "choice_1_label", label = "service.smith.choice", action = "repair", arg = 0 }, { control = "choice_2", label_control = "choice_2_label", label = "exit.contracts", action = "quests", arg = 0 }]
+
+[[row]]
+id = 256
+window = "npc_menu"
+title = "npc.sun_herald.name"
+choices = [{ control = "choice_1", label_control = "choice_1_label", label = "service.herald.standings", action = "board", arg = 0 }, { control = "choice_2", label_control = "choice_2_label", label = "service.herald.register", action = "castle_guard", arg = 1 }, { control = "choice_3", label_control = "choice_3_label", label = "exit.treasury", action = "treasury", arg = 0 }, { control = "choice_4", label_control = "choice_4_label", label = "exit.contracts", action = "quests", arg = 0 }]
+
+[[row]]
+id = 2190
+window = "npc_menu"
+title = "weir.keep"
+choices = [{ control = "choice_1", label_control = "choice_1_label", label = "weir.keep", action = "castle_admin", arg = 1 }, { control = "choice_2", label_control = "choice_2_label", label = "exit.counter", action = "shop", arg = 1 }, { control = "choice_3", label_control = "choice_3_label", label = "exit.contracts", action = "quests", arg = 0 }]
+
+[[row]]
+id = 217
+window = "npc_menu"
+title = "banks.clerk"
+choices = [{ control = "choice_1", label = "guide.register", action = "party_board", arg = 0, label_control = "choice_1_label" }, { control = "choice_2", label = "exit.contracts", action = "quests", arg = 0, label_control = "choice_2_label" }, { control = "choice_3", label = "exit.scene", action = "event", arg = 2104, label_control = "choice_3_label" }]

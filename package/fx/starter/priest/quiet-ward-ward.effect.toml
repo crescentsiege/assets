@@ -1,0 +1,100 @@
+life = 2.0
+speed = 0
+
+[[part]]
+kind = "ground"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/priest/ring-light.ktx2"]
+life = 0.94
+fade_in = 0.13
+fade_out = 0.72
+offset = [0, 0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 4.5
+[part.ground]
+size = [0.3936, 0.3936]
+grow = [2.1525, 2.1525]
+lift = 0.045
+
+[[part]]
+kind = "ground"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/priest/ward-0.ktx2", "fx/starter/priest/ward-1.ktx2", "fx/starter/priest/ward-2.ktx2", "fx/starter/priest/ward-3.ktx2", "fx/starter/priest/ward-4.ktx2", "fx/starter/priest/ward-5.ktx2", "fx/starter/priest/ward-6.ktx2", "fx/starter/priest/ward-7.ktx2", "fx/starter/priest/ward-8.ktx2", "fx/starter/priest/ward-9.ktx2"]
+life = 1.24
+fade_in = 0.13
+fade_out = 0.6
+offset = [0, 0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 4.5
+[part.ground]
+size = [0.32, 0.32]
+grow = [1.75, 1.75]
+lift = 0.058
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/priest/mote-0.ktx2"]
+life = 1.28
+fade_in = 0.001
+fade_out = 0.58
+offset = [-0.16, 0.08, 0]
+velocity = [-0.84, 0, 0]
+acceleration = [0, 0, 0]
+[part.particle]
+max_particles = 20
+no_thinning = true
+emit = "spread"
+burst = 7
+emit_interval = 0.15
+size_min = 0.105
+size_max = 0.23
+life_min = 0.42
+life_max = 0.6
+box_min = [-0.231, -0.07, -0.231]
+box_max = [0.231, 0.1, 0.231]
+emit_direction = [0, 1, 0]
+spread = 82
+speed = 1.9
+gravity = -1.5
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#fff3c2ff", "#fffff2ff", "#e49f62e8", "#e49f6275", "#e49f6200"]
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/priest/mote-0.ktx2"]
+life = 1.28
+fade_in = 0.001
+fade_out = 0.58
+offset = [0.16, 0.08, 0]
+velocity = [0.84, 0, 0]
+acceleration = [0, 0, 0]
+[part.particle]
+max_particles = 20
+no_thinning = true
+emit = "spread"
+burst = 7
+emit_interval = 0.15
+size_min = 0.105
+size_max = 0.23
+life_min = 0.42
+life_max = 0.6
+box_min = [-0.231, -0.07, -0.231]
+box_max = [0.231, 0.1, 0.231]
+emit_direction = [0, 1, 0]
+spread = 82
+speed = 1.9
+gravity = -1.5
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#fff3c2ff", "#fffff2ff", "#e49f62e8", "#e49f6275", "#e49f6200"]

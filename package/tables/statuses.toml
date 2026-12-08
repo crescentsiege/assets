@@ -1,0 +1,217 @@
+[[row]]
+id = 801
+key = "gate_step"
+name = "skill.gate_step.name"
+effect = 2201
+effect_joint = -1
+visible = true
+
+[[row]]
+id = 808
+key = "quiet_ward"
+name = "skill.quiet_ward.name"
+effect = 2208
+effect_joint = -1
+visible = true
+
+[[row]]
+id = 901
+key = "rope_brace"
+effect = 1201
+effect_joint = -1
+name = "skill.rope_brace.name"
+icon = "ui/icons/toll/warrior/rope-brace.ktx2"
+visible = true
+
+[[row]]
+id = 904
+key = "split_pin"
+name = "skill.split_pin.name"
+icon = "ui/icons/toll/warrior/split-pin.ktx2"
+visible = true
+
+[[row]]
+id = 905
+key = "reed_veil"
+effect = 1205
+effect_joint = -1
+name = "skill.reed_veil.name"
+icon = "ui/icons/toll/rogue/reed-veil.ktx2"
+visible = true
+
+[[row]]
+id = 906
+key = "slack_line"
+name = "skill.slack_line.name"
+icon = "ui/icons/toll/rogue/slack-line.ktx2"
+visible = true
+
+[[row]]
+id = 910
+key = "cold_pane"
+name = "skill.cold_pane.name"
+icon = "ui/icons/toll/mage/cold-pane.ktx2"
+visible = true
+
+[[row]]
+id = 911
+key = "wickfire"
+name = "skill.wickfire.name"
+icon = "ui/icons/toll/mage/wickfire.ktx2"
+visible = true
+
+[[row]]
+id = 913
+key = "ferry_light"
+effect = 1213
+effect_joint = -1
+name = "skill.ferry_light.name"
+icon = "ui/icons/toll/priest/ferry-light.ktx2"
+visible = true
+
+[[row]]
+id = 915
+key = "shelter_note"
+effect = 1215
+effect_joint = -1
+name = "skill.shelter_note.name"
+icon = "ui/icons/toll/priest/shelter-note.ktx2"
+visible = true
+
+[[row]]
+id = 976
+key = "lantern_recovery"
+name = "quay.skill976"
+
+[[row]]
+id = 975
+key = "wickshape"
+name = "quay.skill975"
+icon = "ui/icons/market/wick-otter.ktx2"
+repeat = "replace"
+max_instances = 1
+visible = true
+
+[[row]]
+id = 981
+key = "bracepost"
+name = "skill.bracepost.name"
+icon = "ui/icons/electives/warrior/bracepost.ktx2"
+visible = true
+effect = 1403
+effect_joint = -1
+
+[[row]]
+id = 982
+key = "warp_haul"
+name = "skill.warp_haul.name"
+icon = "ui/icons/electives/warrior/warp-haul.ktx2"
+visible = true
+
+[[row]]
+id = 983
+key = "lockwall"
+name = "skill.lockwall.name"
+icon = "ui/icons/electives/warrior/lockwall.ktx2"
+visible = true
+effect = 1407
+effect_joint = -1
+
+[[row]]
+id = 984
+key = "wedge_tap"
+name = "skill.wedge_tap.name"
+icon = "ui/icons/electives/warrior/wedge-tap.ktx2"
+visible = true
+
+[[row]]
+id = 986
+key = "last_rivet"
+name = "skill.last_rivet.name"
+icon = "ui/icons/electives/warrior/last-rivet.ktx2"
+visible = true
+
+[[row]]
+id = 987
+key = "sedge_cut"
+name = "skill.sedge_cut.name"
+icon = "ui/icons/electives/rogue/sedge-cut.ktx2"
+visible = true
+
+[[row]]
+id = 988
+key = "hitch_turn"
+name = "skill.hitch_turn.name"
+icon = "ui/icons/electives/rogue/hitch-turn.ktx2"
+visible = true
+
+[[row]]
+id = 989
+key = "bank_runner"
+name = "skill.bank_runner.name"
+icon = "ui/icons/electives/rogue/bank-runner.ktx2"
+visible = true
+effect = 1511
+effect_joint = -1
+
+[[row]]
+id = 991
+key = "mudpin"
+name = "skill.mudpin.name"
+icon = "ui/icons/electives/rogue/mudpin.ktx2"
+visible = true
+
+[[row]]
+id = 993
+key = "chalk_needle"
+name = "skill.chalk_needle.name"
+icon = "ui/icons/electives/mage/chalk-needle.ktx2"
+visible = true
+
+[[row]]
+id = 994
+key = "still_basin"
+name = "skill.still_basin.name"
+icon = "ui/icons/electives/mage/still-basin.ktx2"
+visible = true
+
+[[row]]
+id = 996
+key = "flue_tongue"
+name = "skill.flue_tongue.name"
+icon = "ui/icons/electives/mage/flue-tongue.ktx2"
+visible = true
+
+[[row]]
+id = 998
+key = "kiln_bed"
+name = "skill.kiln_bed.name"
+icon = "ui/icons/electives/mage/kiln-bed.ktx2"
+visible = true
+
+[[row]]
+id = 1000
+key = "wick_shelter"
+name = "skill.wick_shelter.name"
+icon = "ui/icons/electives/priest/wick-shelter.ktx2"
+visible = true
+effect = 1707
+effect_joint = -1
+
+[[row]]
+id = 1002
+key = "brass_verge"
+name = "skill.brass_verge.name"
+icon = "ui/icons/electives/priest/brass-verge.ktx2"
+visible = true
+effect = 1717
+effect_joint = -1
+
+[[row]]
+id = 1004
+key = "flood_bell"
+name = "skill.flood_bell.name"
+icon = "ui/icons/electives/priest/flood-bell.ktx2"
+visible = true
+effect = 1727
+effect_joint = -1

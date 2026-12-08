@@ -1,0 +1,1198 @@
+format = 1
+design_size = [1024, 768]
+
+[root]
+kind = "window"
+id = "charter_standings"
+rect = [0, 0, 916, 457]
+
+[[root.children]]
+kind = "window"
+id = "frame"
+rect = [0, 0, 916, 457]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 13, 13]
+texture = "ui/skin/enamel.ktx2"
+uv = [534, 158, 547, 171]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 0, 903, 13]
+texture = "ui/skin/enamel.ktx2"
+uv = [547, 158, 695, 171]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [903, 0, 916, 13]
+texture = "ui/skin/enamel.ktx2"
+uv = [695, 158, 708, 171]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 13, 13, 444]
+texture = "ui/skin/enamel.ktx2"
+uv = [534, 171, 547, 275]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 13, 903, 444]
+texture = "ui/skin/enamel.ktx2"
+uv = [547, 171, 695, 275]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [903, 13, 916, 444]
+texture = "ui/skin/enamel.ktx2"
+uv = [695, 171, 708, 275]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 444, 13, 457]
+texture = "ui/skin/enamel.ktx2"
+uv = [534, 275, 547, 288]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 444, 903, 457]
+texture = "ui/skin/enamel.ktx2"
+uv = [547, 275, 695, 288]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [903, 444, 916, 457]
+texture = "ui/skin/enamel.ktx2"
+uv = [695, 275, 708, 288]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 13, 903, 58]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [859, 292, 1019, 340]
+
+[[root.children]]
+kind = "text"
+id = "heading"
+rect = [48, 11, 868, 44]
+font = { role = "title", size = 20 }
+text = { literal = "Company standings" }
+colour = 4292920466
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "window"
+id = "accord"
+rect = [24, 74, 451, 434]
+
+[[root.children.children]]
+kind = "text"
+id = ""
+rect = [13, 6, 409, 37]
+font = { role = "title", size = 17 }
+text = { literal = "Lunar Accord" }
+colour = 4292920466
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "window"
+id = ""
+rect = [0, 46, 427, 353]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 3, 3]
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 406, 5, 409]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [3, 0, 424, 3]
+texture = "ui/skin/enamel.ktx2"
+uv = [5, 406, 127, 409]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [424, 0, 427, 3]
+texture = "ui/skin/enamel.ktx2"
+uv = [127, 406, 130, 409]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 3, 3, 304]
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 409, 5, 467]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [3, 3, 424, 304]
+texture = "ui/skin/enamel.ktx2"
+uv = [5, 409, 127, 467]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [424, 3, 427, 304]
+texture = "ui/skin/enamel.ktx2"
+uv = [127, 409, 130, 467]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 304, 3, 307]
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 467, 5, 470]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [3, 304, 424, 307]
+texture = "ui/skin/enamel.ktx2"
+uv = [5, 467, 127, 470]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [424, 304, 427, 307]
+texture = "ui/skin/enamel.ktx2"
+uv = [127, 467, 130, 470]
+
+[[root.children.children]]
+kind = "text"
+id = "accord_place_0"
+rect = [9, 54, 39, 78]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = "accord_mark_0"
+rect = [43, 54, 64, 75]
+texture = "ui/charter/rank.ktx2"
+uv = [0, 0, 32, 32]
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_name_0"
+rect = [74, 54, 204, 78]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_clan_0"
+rect = [210, 54, 332, 78]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_score_0"
+rect = [340, 54, 417, 78]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_place_1"
+rect = [9, 85, 39, 109]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = "accord_mark_1"
+rect = [43, 85, 64, 106]
+texture = "ui/charter/rank.ktx2"
+uv = [0, 0, 32, 32]
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_name_1"
+rect = [74, 85, 204, 109]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_clan_1"
+rect = [210, 85, 332, 109]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_score_1"
+rect = [340, 85, 417, 109]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_place_2"
+rect = [9, 116, 39, 140]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = "accord_mark_2"
+rect = [43, 116, 64, 137]
+texture = "ui/charter/rank.ktx2"
+uv = [0, 0, 32, 32]
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_name_2"
+rect = [74, 116, 204, 140]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_clan_2"
+rect = [210, 116, 332, 140]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_score_2"
+rect = [340, 116, 417, 140]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_place_3"
+rect = [9, 147, 39, 171]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = "accord_mark_3"
+rect = [43, 147, 64, 168]
+texture = "ui/charter/rank.ktx2"
+uv = [0, 0, 32, 32]
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_name_3"
+rect = [74, 147, 204, 171]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_clan_3"
+rect = [210, 147, 332, 171]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_score_3"
+rect = [340, 147, 417, 171]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_place_4"
+rect = [9, 178, 39, 202]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = "accord_mark_4"
+rect = [43, 178, 64, 199]
+texture = "ui/charter/rank.ktx2"
+uv = [0, 0, 32, 32]
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_name_4"
+rect = [74, 178, 204, 202]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_clan_4"
+rect = [210, 178, 332, 202]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_score_4"
+rect = [340, 178, 417, 202]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_place_5"
+rect = [9, 209, 39, 233]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = "accord_mark_5"
+rect = [43, 209, 64, 230]
+texture = "ui/charter/rank.ktx2"
+uv = [0, 0, 32, 32]
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_name_5"
+rect = [74, 209, 204, 233]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_clan_5"
+rect = [210, 209, 332, 233]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_score_5"
+rect = [340, 209, 417, 233]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_place_6"
+rect = [9, 240, 39, 264]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = "accord_mark_6"
+rect = [43, 240, 64, 261]
+texture = "ui/charter/rank.ktx2"
+uv = [0, 0, 32, 32]
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_name_6"
+rect = [74, 240, 204, 264]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_clan_6"
+rect = [210, 240, 332, 264]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_score_6"
+rect = [340, 240, 417, 264]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_place_7"
+rect = [9, 271, 39, 295]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = "accord_mark_7"
+rect = [43, 271, 64, 292]
+texture = "ui/charter/rank.ktx2"
+uv = [0, 0, 32, 32]
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_name_7"
+rect = [74, 271, 204, 295]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_clan_7"
+rect = [210, 271, 332, 295]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_score_7"
+rect = [340, 271, 417, 295]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_place_8"
+rect = [9, 317, 39, 341]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = "accord_mark_8"
+rect = [43, 317, 64, 338]
+texture = "ui/charter/rank.ktx2"
+uv = [0, 0, 32, 32]
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_name_8"
+rect = [74, 317, 204, 341]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_clan_8"
+rect = [210, 317, 332, 341]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "accord_score_8"
+rect = [340, 317, 417, 341]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "window"
+id = "dominion"
+rect = [465, 74, 892, 434]
+
+[[root.children.children]]
+kind = "text"
+id = ""
+rect = [13, 6, 409, 37]
+font = { role = "title", size = 17 }
+text = { literal = "Solar Dominion" }
+colour = 4292920466
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "window"
+id = ""
+rect = [0, 46, 427, 353]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 3, 3]
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 406, 5, 409]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [3, 0, 424, 3]
+texture = "ui/skin/enamel.ktx2"
+uv = [5, 406, 127, 409]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [424, 0, 427, 3]
+texture = "ui/skin/enamel.ktx2"
+uv = [127, 406, 130, 409]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 3, 3, 304]
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 409, 5, 467]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [3, 3, 424, 304]
+texture = "ui/skin/enamel.ktx2"
+uv = [5, 409, 127, 467]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [424, 3, 427, 304]
+texture = "ui/skin/enamel.ktx2"
+uv = [127, 409, 130, 467]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 304, 3, 307]
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 467, 5, 470]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [3, 304, 424, 307]
+texture = "ui/skin/enamel.ktx2"
+uv = [5, 467, 127, 470]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [424, 304, 427, 307]
+texture = "ui/skin/enamel.ktx2"
+uv = [127, 467, 130, 470]
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_place_0"
+rect = [9, 54, 39, 78]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = "dominion_mark_0"
+rect = [43, 54, 64, 75]
+texture = "ui/charter/rank.ktx2"
+uv = [0, 0, 32, 32]
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_name_0"
+rect = [74, 54, 204, 78]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_clan_0"
+rect = [210, 54, 332, 78]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_score_0"
+rect = [340, 54, 417, 78]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_place_1"
+rect = [9, 85, 39, 109]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = "dominion_mark_1"
+rect = [43, 85, 64, 106]
+texture = "ui/charter/rank.ktx2"
+uv = [0, 0, 32, 32]
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_name_1"
+rect = [74, 85, 204, 109]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_clan_1"
+rect = [210, 85, 332, 109]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_score_1"
+rect = [340, 85, 417, 109]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_place_2"
+rect = [9, 116, 39, 140]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = "dominion_mark_2"
+rect = [43, 116, 64, 137]
+texture = "ui/charter/rank.ktx2"
+uv = [0, 0, 32, 32]
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_name_2"
+rect = [74, 116, 204, 140]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_clan_2"
+rect = [210, 116, 332, 140]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_score_2"
+rect = [340, 116, 417, 140]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_place_3"
+rect = [9, 147, 39, 171]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = "dominion_mark_3"
+rect = [43, 147, 64, 168]
+texture = "ui/charter/rank.ktx2"
+uv = [0, 0, 32, 32]
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_name_3"
+rect = [74, 147, 204, 171]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_clan_3"
+rect = [210, 147, 332, 171]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_score_3"
+rect = [340, 147, 417, 171]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_place_4"
+rect = [9, 178, 39, 202]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = "dominion_mark_4"
+rect = [43, 178, 64, 199]
+texture = "ui/charter/rank.ktx2"
+uv = [0, 0, 32, 32]
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_name_4"
+rect = [74, 178, 204, 202]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_clan_4"
+rect = [210, 178, 332, 202]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_score_4"
+rect = [340, 178, 417, 202]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_place_5"
+rect = [9, 209, 39, 233]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = "dominion_mark_5"
+rect = [43, 209, 64, 230]
+texture = "ui/charter/rank.ktx2"
+uv = [0, 0, 32, 32]
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_name_5"
+rect = [74, 209, 204, 233]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_clan_5"
+rect = [210, 209, 332, 233]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_score_5"
+rect = [340, 209, 417, 233]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_place_6"
+rect = [9, 240, 39, 264]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = "dominion_mark_6"
+rect = [43, 240, 64, 261]
+texture = "ui/charter/rank.ktx2"
+uv = [0, 0, 32, 32]
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_name_6"
+rect = [74, 240, 204, 264]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_clan_6"
+rect = [210, 240, 332, 264]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_score_6"
+rect = [340, 240, 417, 264]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_place_7"
+rect = [9, 271, 39, 295]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = "dominion_mark_7"
+rect = [43, 271, 64, 292]
+texture = "ui/charter/rank.ktx2"
+uv = [0, 0, 32, 32]
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_name_7"
+rect = [74, 271, 204, 295]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_clan_7"
+rect = [210, 271, 332, 295]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_score_7"
+rect = [340, 271, 417, 295]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_place_8"
+rect = [9, 317, 39, 341]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = "dominion_mark_8"
+rect = [43, 317, 64, 338]
+texture = "ui/charter/rank.ktx2"
+uv = [0, 0, 32, 32]
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_name_8"
+rect = [74, 317, 204, 341]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_clan_8"
+rect = [210, 317, 332, 341]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "dominion_score_8"
+rect = [340, 317, 417, 341]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true

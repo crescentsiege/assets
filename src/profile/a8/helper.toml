@@ -1,0 +1,19 @@
+[[hlp.subbar.buttons]]
+control = "base_head/btn_atlas"
+action = "window"
+arg = "world_map"
+
+[[hlp.subbar.buttons]]
+control = "base_head/btn_pack"
+action = "window"
+arg = "inventory"
+
+[[hlp.subbar.buttons]]
+control = "base_head/btn_character"
+action = "window"
+arg = "status"
+
+[[hlp.subbar.buttons]]
+control = "base_head/btn_leave"
+action = "window"
+arg = "exit_menu"

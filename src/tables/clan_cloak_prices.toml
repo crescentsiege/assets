@@ -1,0 +1,53 @@
+[[row]]
+cloak = 1
+price = 65
+clan_points = 8
+min_tier = 2
+max_grade = 2
+owner_only = false
+listed = true
+
+[[row]]
+cloak = 2
+price = 80
+clan_points = 16
+min_tier = 2
+max_grade = 2
+owner_only = false
+listed = true
+
+[[row]]
+cloak = 3
+price = 18
+clan_points = 0
+min_tier = 1
+max_grade = 3
+owner_only = false
+listed = true
+
+[[row]]
+cloak = 4
+price = 18
+clan_points = 0
+min_tier = 1
+max_grade = 3
+owner_only = false
+listed = true
+
+[[row]]
+cloak = 5
+price = 220
+clan_points = 44
+min_tier = 5
+max_grade = 1
+owner_only = false
+listed = true
+
+[[row]]
+cloak = 6
+price = 220
+clan_points = 44
+min_tier = 5
+max_grade = 1
+owner_only = false
+listed = true

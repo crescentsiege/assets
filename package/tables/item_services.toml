@@ -1,0 +1,31 @@
+[[row]]
+id = 1
+help = 1
+key = "temper"
+window = "item_service"
+preview = true
+confirm = "service.temper.confirm"
+currency = 0
+inputs = [{ role = 0, key = "target", slots = 1, required = 1, accept = "number in [501, 502, 503, 504]", one_per_place = true, count = 1 }, { role = 1, key = "ferrule", slots = 1, required = 1, accept = "number = 530", one_per_place = true, count = 1 }]
+outcomes = [{ id = 1, key = "proofed", text = "service.temper.proofed", animation = "success", sound = 604 }, { id = 2, key = "kept", text = "service.temper.kept", animation = "failure" }]
+
+[[row]]
+id = 2
+help = 2
+key = "hatch"
+window = "familiar_service"
+preview = true
+text = "optional"
+inputs = [{ role = 0, key = "egg", slots = 1, required = 1, accept = "number = 700", one_per_place = true, count = 1 }]
+outcomes = [{ id = 1, key = "hatched", text = "quay.hatch.done", animation = "success", sound = 682 }]
+
+[[row]]
+id = 3
+help = 3
+key = "outlet_proof"
+window = "item_service"
+preview = true
+confirm = "terrace.proof.confirm"
+currency = 0
+inputs = [{ role = 0, key = "target", slots = 1, required = 1, accept = "number in [1600, 1601, 1602, 1603, 1604, 1605, 1606, 1607, 1608, 1609, 1610, 1611, 1612, 1613, 1614, 1615]", one_per_place = true, count = 1 }, { role = 1, key = "proof", slots = 1, required = 1, accept = "number = 1133", one_per_place = true, count = 1 }]
+outcomes = [{ id = 1, key = "proofed", text = "terrace.proof.done", animation = "success", sound = 604 }, { id = 2, key = "kept", text = "terrace.proof.kept", animation = "failure" }]

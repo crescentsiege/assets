@@ -1,0 +1,16 @@
+[[sound_sets]]
+loops=[{sound="sound/ambience/terrace/wind-on-wire.opus"},{},{},{}]
+points=[{sound="sound/terrace/datum-tap.opus",interval=23},{sound="sound/terrace/wire-pluck.opus",interval=48},{},{}]
+music="music/terrace/the-common-mark.opus"
+[[sound_sets]]
+loops=[{sound="sound/ambience/terrace/outlet-surge.opus"},{},{},{}]
+points=[{sound="sound/terrace/float-bump.opus",interval=19},{sound="sound/terrace/outlet-bell.opus",interval=53},{},{}]
+music="music/terrace/the-common-mark.opus"
+[[sound_areas]]
+min=[0,0]
+max=[103,192]
+set=0
+[[sound_areas]]
+min=[103,0]
+max=[192,192]
+set=1

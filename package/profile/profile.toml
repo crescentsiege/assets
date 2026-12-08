@@ -1,0 +1,6 @@
+name="crescent"
+version="0.1.0"
+profile_api="1.20"
+[parts]
+values = ["anim", "audio", "boards", "boards_ui", "characters", "companions", "companions_ui", "companions_world", "effects", "entities", "front", "helper_ui", "helper_world", "hud", "item_extras", "item_extras_ui", "item_extras_world", "items", "level", "looks", "quests_party", "quests_party_ui", "respawn", "skills", "social", "stalls", "stalls_ui", "stalls_world", "strings", "war", "wkc"]
+rules = ["clan_donation", "clan_tier", "derive_stats", "hit_chance", "damage", "item_gained", "level_rewards", "kill_points", "stall_style", "war_reward", "sell_price", "wear_amount"]

@@ -1,0 +1,1393 @@
+[[row]]
+quest = 1
+step = 1
+variant = 0
+npc = 202
+location = 102
+text_active = "quest.ridge.s1.active"
+text_done = "quest.ridge.s1.done"
+rewards = []
+
+[[row]]
+quest = 1
+step = 2
+variant = 0
+npc = 205
+location = 105
+text_active = "quest.ridge.s2.active"
+text_done = "quest.ridge.s2.done"
+rewards = [{ kind = "money", count = 7, pick = 0 }, { kind = "experience", count = 12, pick = 0 }]
+
+[[row]]
+quest = 2
+step = 1
+variant = 0
+npc = 207
+location = 22
+text_offer = "ferry.q2.offer"
+text_active = "ferry.q2.active"
+text_ready = "ferry.q2.ready"
+text_done = "ferry.q2.done"
+needs = [{ kind = "item", item = 410, count = 2, consume = true, source = 24 }]
+rewards = [{ kind = "money", count = 10, pick = 0 }]
+
+[[row]]
+quest = 3
+step = 1
+variant = 0
+npc = 207
+location = 22
+text_offer = "ferry.q3.offer"
+text_active = "ferry.q3.active"
+text_ready = "ferry.q3.ready"
+text_done = "ferry.q3.done"
+kills = [{ templates = [304], count = 3, label = 23 }]
+rewards = [{ kind = "money", count = 14, pick = 0 }]
+
+[[row]]
+quest = 4
+step = 1
+variant = 0
+npc = 207
+location = 22
+text_offer = "ferry.q4.offer"
+text_active = "ferry.q4.active"
+text_ready = "ferry.q4.ready"
+text_done = "ferry.q4.done"
+needs = [{ kind = "item", item = 416, count = 1, consume = true, source = 25 }]
+rewards = [{ kind = "experience", count = 28, pick = 0 }]
+
+[[row]]
+quest = 5
+step = 1
+variant = 0
+npc = 202
+location = 102
+text_offer = "banks.q5.1.offer"
+text_active = "banks.q5.1.active"
+text_ready = "banks.q5.1.ready"
+text_done = "banks.q5.1.done"
+rewards = [{ kind = "experience", count = 18, pick = 0 }, { kind = "money", count = 6, pick = 0 }]
+
+[[row]]
+quest = 6
+step = 1
+variant = 0
+npc = 205
+location = 105
+text_offer = "banks.q6.1.offer"
+text_active = "banks.q6.1.active"
+text_ready = "banks.q6.1.ready"
+text_done = "banks.q6.1.done"
+rewards = [{ kind = "experience", count = 18, pick = 0 }, { kind = "money", count = 8, pick = 0 }]
+
+[[row]]
+quest = 7
+step = 1
+variant = 0
+npc = 201
+location = 101
+text_offer = "banks.q7.1.offer"
+text_active = "banks.q7.1.active"
+text_ready = "banks.q7.1.ready"
+text_done = "banks.q7.1.done"
+rewards = [{ kind = "experience", count = 18, pick = 0 }, { kind = "money", count = 8, pick = 0 }]
+needs = [{ kind = "item", item = 411, count = 1, consume = true, source = 112 }]
+
+[[row]]
+quest = 8
+step = 1
+variant = 0
+npc = 201
+location = 101
+text_offer = "banks.q8.1.offer"
+text_active = "banks.q8.1.active"
+text_ready = "banks.q8.1.ready"
+text_done = "banks.q8.1.done"
+rewards = [{ kind = "experience", count = 22, pick = 0 }, { kind = "money", count = 10, pick = 0 }]
+needs = [{ kind = "item", item = 412, count = 2, consume = true, source = 113 }]
+
+[[row]]
+quest = 9
+step = 1
+variant = 0
+npc = 204
+location = 104
+text_offer = "banks.q9.1.offer"
+text_active = "banks.q9.1.active"
+text_ready = "banks.q9.1.ready"
+text_done = "banks.q9.1.done"
+rewards = [{ kind = "experience", count = 18, pick = 0 }, { kind = "money", count = 8, pick = 0 }]
+kills = [{ templates = [301], count = 3, label = 111 }]
+
+[[row]]
+quest = 10
+step = 1
+variant = 0
+npc = 203
+location = 103
+text_offer = "banks.q10.1.offer"
+text_active = "banks.q10.1.active"
+text_ready = "banks.q10.1.ready"
+text_done = "banks.q10.1.done"
+rewards = [{ kind = "experience", count = 26, pick = 0 }, { kind = "money", count = 12, pick = 0 }]
+needs = [{ kind = "item", item = 414, count = 2, consume = true, source = 114 }]
+
+[[row]]
+quest = 11
+step = 1
+variant = 0
+npc = 202
+location = 102
+text_offer = "banks.q11.1.offer"
+text_active = "banks.q11.1.active"
+text_ready = "banks.q11.1.ready"
+text_done = "banks.q11.1.done"
+rewards = [{ kind = "experience", count = 38, pick = 0 }, { kind = "money", count = 16, pick = 0 }]
+kills = [{ templates = [307], count = 1, label = 115 }]
+
+[[row]]
+quest = 12
+step = 1
+variant = 0
+npc = 217
+location = 125
+text_offer = "banks.q12.1.offer"
+text_active = "banks.q12.1.active"
+text_ready = "banks.q12.1.ready"
+text_done = "banks.q12.1.done"
+rewards = []
+
+[[row]]
+quest = 12
+step = 2
+variant = 0
+npc = 207
+location = 121
+text_offer = "banks.q12.2.offer"
+text_active = "banks.q12.2.active"
+text_ready = "banks.q12.2.ready"
+text_done = "banks.q12.2.done"
+rewards = [{ kind = "experience", count = 68, pick = 0 }, { kind = "money", count = 20, pick = 0 }]
+
+[[row]]
+quest = 13
+step = 1
+variant = 0
+npc = 217
+location = 125
+text_offer = "banks.q13.1.offer"
+text_active = "banks.q13.1.active"
+text_ready = "banks.q13.1.ready"
+text_done = "banks.q13.1.done"
+rewards = [{ kind = "experience", count = 72, pick = 0 }, { kind = "money", count = 24, pick = 0 }]
+
+[[row]]
+quest = 14
+step = 1
+variant = 0
+npc = 216
+location = 124
+text_offer = "banks.q14.1.offer"
+text_active = "banks.q14.1.active"
+text_ready = "banks.q14.1.ready"
+text_done = "banks.q14.1.done"
+rewards = [{ kind = "experience", count = 48, pick = 0 }, { kind = "money", count = 15, pick = 0 }]
+needs = [{ kind = "item", item = 410, count = 2, consume = true, source = 24 }]
+
+[[row]]
+quest = 15
+step = 1
+variant = 0
+npc = 215
+location = 122
+text_offer = "banks.q15.1.offer"
+text_active = "banks.q15.1.active"
+text_ready = "banks.q15.1.ready"
+text_done = "banks.q15.1.done"
+rewards = [{ kind = "experience", count = 52, pick = 0 }, { kind = "money", count = 16, pick = 0 }]
+needs = [{ kind = "item", item = 414, count = 2, consume = true, source = 132 }]
+
+[[row]]
+quest = 16
+step = 1
+variant = 0
+npc = 217
+location = 125
+text_offer = "banks.q16.1.offer"
+text_active = "banks.q16.1.active"
+text_ready = "banks.q16.1.ready"
+text_done = "banks.q16.1.done"
+rewards = [{ kind = "experience", count = 56, pick = 0 }, { kind = "money", count = 18, pick = 0 }]
+kills = [{ templates = [331], count = 2, label = 131 }]
+
+[[row]]
+quest = 17
+step = 1
+variant = 0
+npc = 214
+location = 123
+text_offer = "banks.q17.1.offer"
+text_active = "banks.q17.1.active"
+text_ready = "banks.q17.1.ready"
+text_done = "banks.q17.1.done"
+rewards = [{ kind = "experience", count = 54, pick = 0 }, { kind = "money", count = 17, pick = 0 }]
+needs = [{ kind = "item", item = 410, count = 3, consume = true, source = 131 }]
+
+[[row]]
+quest = 18
+step = 1
+variant = 0
+npc = 207
+location = 121
+text_offer = "banks.q18.1.offer"
+text_active = "banks.q18.1.active"
+text_ready = "banks.q18.1.ready"
+text_done = "banks.q18.1.done"
+rewards = [{ kind = "experience", count = 88, pick = 0 }, { kind = "money", count = 27, pick = 0 }]
+needs = [{ kind = "item", item = 1100, count = 1, consume = true, source = 133 }]
+kills = [{ templates = [333], count = 2, label = 133 }]
+
+[[row]]
+quest = 19
+step = 1
+variant = 0
+npc = 218
+location = 150
+text_offer = "chalk.q19.1.offer"
+text_active = "chalk.q19.1.active"
+text_ready = "chalk.q19.1.ready"
+text_done = "chalk.q19.1.done"
+needs = [{ kind = "item", item = 1101, count = 1, consume = true, source = 156 }]
+rewards = [{ kind = "experience", count = 90, pick = 0 }, { kind = "money", count = 22, pick = 0 }]
+
+[[row]]
+quest = 20
+step = 1
+variant = 0
+npc = 219
+location = 151
+text_offer = "chalk.q20.1.offer"
+text_active = "chalk.q20.1.active"
+text_ready = "chalk.q20.1.ready"
+text_done = "chalk.q20.1.done"
+needs = [{ kind = "item", item = 1102, count = 1, consume = true, source = 154 }]
+rewards = [{ kind = "experience", count = 95, pick = 0 }, { kind = "money", count = 25, pick = 0 }]
+
+[[row]]
+quest = 21
+step = 1
+variant = 0
+npc = 218
+location = 150
+text_offer = "chalk.q21.1.offer"
+text_active = "chalk.q21.1.active"
+text_ready = "chalk.q21.1.ready"
+text_done = "chalk.q21.1.done"
+needs = [{ kind = "item", item = 1103, count = 1, consume = true, source = 151 }]
+rewards = []
+
+[[row]]
+quest = 21
+step = 2
+variant = 0
+npc = 219
+location = 151
+text_offer = "chalk.q21.2.offer"
+text_active = "chalk.q21.2.active"
+text_ready = "chalk.q21.2.ready"
+text_done = "chalk.q21.2.done"
+rewards = [{ kind = "experience", count = 130, pick = 0 }, { kind = "money", count = 29, pick = 0 }]
+
+[[row]]
+quest = 22
+step = 1
+variant = 0
+npc = 220
+location = 152
+text_offer = "chalk.q22.1.offer"
+text_active = "chalk.q22.1.active"
+text_ready = "chalk.q22.1.ready"
+text_done = "chalk.q22.1.done"
+rewards = [{ kind = "experience", count = 155, pick = 0 }, { kind = "money", count = 39, pick = 0 }]
+
+[[row]]
+quest = 23
+step = 1
+variant = 0
+npc = 219
+location = 151
+text_offer = "chalk.q23.1.offer"
+text_active = "chalk.q23.1.active"
+text_ready = "chalk.q23.1.ready"
+text_done = "chalk.q23.1.done"
+needs = [{ kind = "item", item = 414, count = 2, consume = true, source = 154 }]
+rewards = [{ kind = "experience", count = 78, pick = 0 }, { kind = "money", count = 19, pick = 0 }]
+
+[[row]]
+quest = 24
+step = 1
+variant = 0
+npc = 219
+location = 151
+text_offer = "chalk.q24.1.offer"
+text_active = "chalk.q24.1.active"
+text_ready = "chalk.q24.1.ready"
+text_done = "chalk.q24.1.done"
+needs = [{ kind = "item", item = 1102, count = 1, consume = true, source = 154 }]
+rewards = [{ kind = "experience", count = 86, pick = 0 }, { kind = "money", count = 22, pick = 0 }]
+
+[[row]]
+quest = 25
+step = 1
+variant = 0
+npc = 218
+location = 150
+text_offer = "chalk.q25.1.offer"
+text_active = "chalk.q25.1.active"
+text_ready = "chalk.q25.1.ready"
+text_done = "chalk.q25.1.done"
+needs = [{ kind = "item", item = 415, count = 1, consume = true, source = 153 }]
+rewards = [{ kind = "experience", count = 80, pick = 0 }, { kind = "money", count = 22, pick = 0 }]
+
+[[row]]
+quest = 26
+step = 1
+variant = 0
+npc = 218
+location = 150
+text_offer = "chalk.q26.1.offer"
+text_active = "chalk.q26.1.active"
+text_ready = "chalk.q26.1.ready"
+text_done = "chalk.q26.1.done"
+kills = [{ templates = [341], count = 2, label = 154 }]
+rewards = [{ kind = "experience", count = 97, pick = 0 }, { kind = "money", count = 25, pick = 0 }]
+
+[[row]]
+quest = 27
+step = 1
+variant = 0
+npc = 220
+location = 152
+text_offer = "chalk.q27.1.offer"
+text_active = "chalk.q27.1.active"
+text_ready = "chalk.q27.1.ready"
+text_done = "chalk.q27.1.done"
+needs = [{ kind = "item", item = 1104, count = 1, consume = true, source = 150 }]
+rewards = [{ kind = "experience", count = 100, pick = 0 }, { kind = "money", count = 25, pick = 0 }]
+
+[[row]]
+quest = 28
+step = 1
+variant = 0
+npc = 220
+location = 152
+text_offer = "chalk.q28.1.offer"
+text_active = "chalk.q28.1.active"
+text_ready = "chalk.q28.1.ready"
+text_done = "chalk.q28.1.done"
+needs = [{ kind = "item", item = 415, count = 1, consume = true, source = 155 }]
+kills = [{ templates = [342], count = 3, label = 155 }]
+rewards = [{ kind = "experience", count = 138, pick = 0 }, { kind = "money", count = 37, pick = 0 }, { kind = "item", item = 1316, count = 1, pick = 1 }, { kind = "item", item = 1317, count = 1, pick = 1 }]
+classes = [1]
+nations = [1]
+
+[[row]]
+quest = 28
+step = 1
+variant = 1
+npc = 220
+location = 152
+text_offer = "chalk.q28.1.offer"
+text_active = "chalk.q28.1.active"
+text_ready = "chalk.q28.1.ready"
+text_done = "chalk.q28.1.done"
+needs = [{ kind = "item", item = 415, count = 1, consume = true, source = 155 }]
+kills = [{ templates = [342], count = 3, label = 155 }]
+rewards = [{ kind = "experience", count = 138, pick = 0 }, { kind = "money", count = 37, pick = 0 }, { kind = "item", item = 1318, count = 1, pick = 1 }, { kind = "item", item = 1319, count = 1, pick = 1 }]
+classes = [1]
+nations = [2]
+
+[[row]]
+quest = 28
+step = 1
+variant = 2
+npc = 220
+location = 152
+text_offer = "chalk.q28.1.offer"
+text_active = "chalk.q28.1.active"
+text_ready = "chalk.q28.1.ready"
+text_done = "chalk.q28.1.done"
+needs = [{ kind = "item", item = 415, count = 1, consume = true, source = 155 }]
+kills = [{ templates = [342], count = 3, label = 155 }]
+rewards = [{ kind = "experience", count = 138, pick = 0 }, { kind = "money", count = 37, pick = 0 }, { kind = "item", item = 1320, count = 1, pick = 1 }, { kind = "item", item = 1321, count = 1, pick = 1 }]
+classes = [2]
+nations = [1]
+
+[[row]]
+quest = 28
+step = 1
+variant = 3
+npc = 220
+location = 152
+text_offer = "chalk.q28.1.offer"
+text_active = "chalk.q28.1.active"
+text_ready = "chalk.q28.1.ready"
+text_done = "chalk.q28.1.done"
+needs = [{ kind = "item", item = 415, count = 1, consume = true, source = 155 }]
+kills = [{ templates = [342], count = 3, label = 155 }]
+rewards = [{ kind = "experience", count = 138, pick = 0 }, { kind = "money", count = 37, pick = 0 }, { kind = "item", item = 1322, count = 1, pick = 1 }, { kind = "item", item = 1323, count = 1, pick = 1 }]
+classes = [2]
+nations = [2]
+
+[[row]]
+quest = 28
+step = 1
+variant = 4
+npc = 220
+location = 152
+text_offer = "chalk.q28.1.offer"
+text_active = "chalk.q28.1.active"
+text_ready = "chalk.q28.1.ready"
+text_done = "chalk.q28.1.done"
+needs = [{ kind = "item", item = 415, count = 1, consume = true, source = 155 }]
+kills = [{ templates = [342], count = 3, label = 155 }]
+rewards = [{ kind = "experience", count = 138, pick = 0 }, { kind = "money", count = 37, pick = 0 }, { kind = "item", item = 1324, count = 1, pick = 1 }, { kind = "item", item = 1325, count = 1, pick = 1 }]
+classes = [3]
+nations = [1]
+
+[[row]]
+quest = 28
+step = 1
+variant = 5
+npc = 220
+location = 152
+text_offer = "chalk.q28.1.offer"
+text_active = "chalk.q28.1.active"
+text_ready = "chalk.q28.1.ready"
+text_done = "chalk.q28.1.done"
+needs = [{ kind = "item", item = 415, count = 1, consume = true, source = 155 }]
+kills = [{ templates = [342], count = 3, label = 155 }]
+rewards = [{ kind = "experience", count = 138, pick = 0 }, { kind = "money", count = 37, pick = 0 }, { kind = "item", item = 1326, count = 1, pick = 1 }, { kind = "item", item = 1327, count = 1, pick = 1 }]
+classes = [3]
+nations = [2]
+
+[[row]]
+quest = 28
+step = 1
+variant = 6
+npc = 220
+location = 152
+text_offer = "chalk.q28.1.offer"
+text_active = "chalk.q28.1.active"
+text_ready = "chalk.q28.1.ready"
+text_done = "chalk.q28.1.done"
+needs = [{ kind = "item", item = 415, count = 1, consume = true, source = 155 }]
+kills = [{ templates = [342], count = 3, label = 155 }]
+rewards = [{ kind = "experience", count = 138, pick = 0 }, { kind = "money", count = 37, pick = 0 }, { kind = "item", item = 1328, count = 1, pick = 1 }, { kind = "item", item = 1329, count = 1, pick = 1 }]
+classes = [4]
+nations = [1]
+
+[[row]]
+quest = 28
+step = 1
+variant = 7
+npc = 220
+location = 152
+text_offer = "chalk.q28.1.offer"
+text_active = "chalk.q28.1.active"
+text_ready = "chalk.q28.1.ready"
+text_done = "chalk.q28.1.done"
+needs = [{ kind = "item", item = 415, count = 1, consume = true, source = 155 }]
+kills = [{ templates = [342], count = 3, label = 155 }]
+rewards = [{ kind = "experience", count = 138, pick = 0 }, { kind = "money", count = 37, pick = 0 }, { kind = "item", item = 1330, count = 1, pick = 1 }, { kind = "item", item = 1331, count = 1, pick = 1 }]
+classes = [4]
+nations = [2]
+
+[[row]]
+quest = 29
+step = 1
+variant = 0
+npc = 221
+location = 171
+text_offer = "fen.q29.1.offer"
+text_active = "fen.q29.1.active"
+text_ready = "fen.q29.1.ready"
+text_done = "fen.q29.1.done"
+needs = [{ kind = "item", item = 1110, count = 1, consume = true, source = 177 }]
+rewards = [{ kind = "experience", count = 167, pick = 0 }, { kind = "money", count = 27, pick = 0 }]
+
+[[row]]
+quest = 30
+step = 1
+variant = 0
+npc = 223
+location = 173
+text_offer = "fen.q30.1.offer"
+text_active = "fen.q30.1.active"
+text_ready = "fen.q30.1.ready"
+text_done = "fen.q30.1.done"
+needs = [{ kind = "item", item = 1111, count = 1, consume = true, source = 175 }]
+rewards = [{ kind = "experience", count = 178, pick = 0 }, { kind = "money", count = 29, pick = 0 }]
+
+[[row]]
+quest = 31
+step = 1
+variant = 0
+npc = 222
+location = 172
+text_offer = "fen.q31.1.offer"
+text_active = "fen.q31.1.active"
+text_ready = "fen.q31.1.ready"
+text_done = "fen.q31.1.done"
+needs = [{ kind = "item", item = 1110, count = 1, consume = true, source = 177 }]
+rewards = []
+
+[[row]]
+quest = 31
+step = 2
+variant = 0
+npc = 222
+location = 172
+text_offer = "fen.q31.2.offer"
+text_active = "fen.q31.2.active"
+text_ready = "fen.q31.2.ready"
+text_done = "fen.q31.2.done"
+needs = [{ kind = "item", item = 1110, count = 1, consume = true, source = 178 }]
+rewards = []
+
+[[row]]
+quest = 31
+step = 3
+variant = 0
+npc = 223
+location = 173
+text_offer = "fen.q31.3.offer"
+text_active = "fen.q31.3.active"
+text_ready = "fen.q31.3.ready"
+text_done = "fen.q31.3.done"
+needs = [{ kind = "item", item = 1110, count = 1, consume = true, source = 179 }]
+rewards = [{ kind = "experience", count = 225, pick = 0 }, { kind = "money", count = 38, pick = 0 }]
+
+[[row]]
+quest = 32
+step = 1
+variant = 0
+npc = 223
+location = 173
+text_offer = "fen.q32.1.offer"
+text_active = "fen.q32.1.active"
+text_ready = "fen.q32.1.ready"
+text_done = "fen.q32.1.done"
+needs = [{ kind = "item", item = 1110, count = 1, consume = true, source = 173 }]
+rewards = [{ kind = "experience", count = 233, pick = 0 }, { kind = "money", count = 41, pick = 0 }]
+
+[[row]]
+quest = 33
+step = 1
+variant = 0
+npc = 221
+location = 171
+text_offer = "fen.q33.1.offer"
+text_active = "fen.q33.1.active"
+text_ready = "fen.q33.1.ready"
+text_done = "fen.q33.1.done"
+needs = [{ kind = "item", item = 1110, count = 1, consume = true, source = 173 }]
+rewards = [{ kind = "experience", count = 255, pick = 0 }, { kind = "money", count = 48, pick = 0 }]
+
+[[row]]
+quest = 34
+step = 1
+variant = 0
+npc = 221
+location = 171
+text_offer = "fen.q34.1.offer"
+text_active = "fen.q34.1.active"
+text_ready = "fen.q34.1.ready"
+text_done = "fen.q34.1.done"
+needs = [{ kind = "item", item = 410, count = 2, consume = true, source = 175 }]
+rewards = [{ kind = "experience", count = 142, pick = 0 }, { kind = "money", count = 25, pick = 0 }]
+
+[[row]]
+quest = 35
+step = 1
+variant = 0
+npc = 221
+location = 171
+text_offer = "fen.q35.1.offer"
+text_active = "fen.q35.1.active"
+text_ready = "fen.q35.1.ready"
+text_done = "fen.q35.1.done"
+needs = [{ kind = "item", item = 411, count = 2, consume = true, source = 174 }]
+rewards = [{ kind = "experience", count = 153, pick = 0 }, { kind = "money", count = 28, pick = 0 }]
+
+[[row]]
+quest = 36
+step = 1
+variant = 0
+npc = 223
+location = 173
+text_offer = "fen.q36.1.offer"
+text_active = "fen.q36.1.active"
+text_ready = "fen.q36.1.ready"
+text_done = "fen.q36.1.done"
+needs = [{ kind = "item", item = 1112, count = 1, consume = true, source = 172 }]
+rewards = [{ kind = "experience", count = 156, pick = 0 }, { kind = "money", count = 28, pick = 0 }]
+
+[[row]]
+quest = 37
+step = 1
+variant = 0
+npc = 221
+location = 171
+text_offer = "fen.q37.1.offer"
+text_active = "fen.q37.1.active"
+text_ready = "fen.q37.1.ready"
+text_done = "fen.q37.1.done"
+needs = [{ kind = "item", item = 1112, count = 1, consume = true, source = 172 }]
+rewards = [{ kind = "experience", count = 160, pick = 0 }, { kind = "money", count = 29, pick = 0 }]
+
+[[row]]
+quest = 38
+step = 1
+variant = 0
+npc = 221
+location = 171
+text_offer = "fen.q38.1.offer"
+text_active = "fen.q38.1.active"
+text_ready = "fen.q38.1.ready"
+text_done = "fen.q38.1.done"
+needs = [{ kind = "item", item = 1111, count = 1, consume = true, source = 175 }]
+rewards = [{ kind = "experience", count = 160, pick = 0 }, { kind = "money", count = 31, pick = 0 }]
+
+[[row]]
+quest = 39
+step = 1
+variant = 0
+npc = 223
+location = 173
+text_offer = "fen.q39.1.offer"
+text_active = "fen.q39.1.active"
+text_ready = "fen.q39.1.ready"
+text_done = "fen.q39.1.done"
+needs = [{ kind = "item", item = 414, count = 1, consume = true, source = 176 }]
+rewards = [{ kind = "experience", count = 170, pick = 0 }, { kind = "money", count = 33, pick = 0 }]
+
+[[row]]
+quest = 40
+step = 1
+variant = 0
+npc = 223
+location = 173
+text_offer = "fen.q40.1.offer"
+text_active = "fen.q40.1.active"
+text_ready = "fen.q40.1.ready"
+text_done = "fen.q40.1.done"
+needs = [{ kind = "item", item = 1113, count = 1, consume = true, source = 176 }]
+kills = [{ templates = [352], count = 3, label = 176 }]
+rewards = [{ kind = "experience", count = 236, pick = 0 }, { kind = "money", count = 50, pick = 0 }, { kind = "item", item = 1416, count = 1, pick = 1 }, { kind = "item", item = 1417, count = 1, pick = 1 }]
+classes = [1]
+nations = [1]
+
+[[row]]
+quest = 40
+step = 1
+variant = 1
+npc = 223
+location = 173
+text_offer = "fen.q40.1.offer"
+text_active = "fen.q40.1.active"
+text_ready = "fen.q40.1.ready"
+text_done = "fen.q40.1.done"
+needs = [{ kind = "item", item = 1113, count = 1, consume = true, source = 176 }]
+kills = [{ templates = [352], count = 3, label = 176 }]
+rewards = [{ kind = "experience", count = 236, pick = 0 }, { kind = "money", count = 50, pick = 0 }, { kind = "item", item = 1418, count = 1, pick = 1 }, { kind = "item", item = 1419, count = 1, pick = 1 }]
+classes = [1]
+nations = [2]
+
+[[row]]
+quest = 40
+step = 1
+variant = 2
+npc = 223
+location = 173
+text_offer = "fen.q40.1.offer"
+text_active = "fen.q40.1.active"
+text_ready = "fen.q40.1.ready"
+text_done = "fen.q40.1.done"
+needs = [{ kind = "item", item = 1113, count = 1, consume = true, source = 176 }]
+kills = [{ templates = [352], count = 3, label = 176 }]
+rewards = [{ kind = "experience", count = 236, pick = 0 }, { kind = "money", count = 50, pick = 0 }, { kind = "item", item = 1420, count = 1, pick = 1 }, { kind = "item", item = 1421, count = 1, pick = 1 }]
+classes = [2]
+nations = [1]
+
+[[row]]
+quest = 40
+step = 1
+variant = 3
+npc = 223
+location = 173
+text_offer = "fen.q40.1.offer"
+text_active = "fen.q40.1.active"
+text_ready = "fen.q40.1.ready"
+text_done = "fen.q40.1.done"
+needs = [{ kind = "item", item = 1113, count = 1, consume = true, source = 176 }]
+kills = [{ templates = [352], count = 3, label = 176 }]
+rewards = [{ kind = "experience", count = 236, pick = 0 }, { kind = "money", count = 50, pick = 0 }, { kind = "item", item = 1422, count = 1, pick = 1 }, { kind = "item", item = 1423, count = 1, pick = 1 }]
+classes = [2]
+nations = [2]
+
+[[row]]
+quest = 40
+step = 1
+variant = 4
+npc = 223
+location = 173
+text_offer = "fen.q40.1.offer"
+text_active = "fen.q40.1.active"
+text_ready = "fen.q40.1.ready"
+text_done = "fen.q40.1.done"
+needs = [{ kind = "item", item = 1113, count = 1, consume = true, source = 176 }]
+kills = [{ templates = [352], count = 3, label = 176 }]
+rewards = [{ kind = "experience", count = 236, pick = 0 }, { kind = "money", count = 50, pick = 0 }, { kind = "item", item = 1424, count = 1, pick = 1 }, { kind = "item", item = 1425, count = 1, pick = 1 }]
+classes = [3]
+nations = [1]
+
+[[row]]
+quest = 40
+step = 1
+variant = 5
+npc = 223
+location = 173
+text_offer = "fen.q40.1.offer"
+text_active = "fen.q40.1.active"
+text_ready = "fen.q40.1.ready"
+text_done = "fen.q40.1.done"
+needs = [{ kind = "item", item = 1113, count = 1, consume = true, source = 176 }]
+kills = [{ templates = [352], count = 3, label = 176 }]
+rewards = [{ kind = "experience", count = 236, pick = 0 }, { kind = "money", count = 50, pick = 0 }, { kind = "item", item = 1426, count = 1, pick = 1 }, { kind = "item", item = 1427, count = 1, pick = 1 }]
+classes = [3]
+nations = [2]
+
+[[row]]
+quest = 40
+step = 1
+variant = 6
+npc = 223
+location = 173
+text_offer = "fen.q40.1.offer"
+text_active = "fen.q40.1.active"
+text_ready = "fen.q40.1.ready"
+text_done = "fen.q40.1.done"
+needs = [{ kind = "item", item = 1113, count = 1, consume = true, source = 176 }]
+kills = [{ templates = [352], count = 3, label = 176 }]
+rewards = [{ kind = "experience", count = 236, pick = 0 }, { kind = "money", count = 50, pick = 0 }, { kind = "item", item = 1428, count = 1, pick = 1 }, { kind = "item", item = 1429, count = 1, pick = 1 }]
+classes = [4]
+nations = [1]
+
+[[row]]
+quest = 40
+step = 1
+variant = 7
+npc = 223
+location = 173
+text_offer = "fen.q40.1.offer"
+text_active = "fen.q40.1.active"
+text_ready = "fen.q40.1.ready"
+text_done = "fen.q40.1.done"
+needs = [{ kind = "item", item = 1113, count = 1, consume = true, source = 176 }]
+kills = [{ templates = [352], count = 3, label = 176 }]
+rewards = [{ kind = "experience", count = 236, pick = 0 }, { kind = "money", count = 50, pick = 0 }, { kind = "item", item = 1430, count = 1, pick = 1 }, { kind = "item", item = 1431, count = 1, pick = 1 }]
+classes = [4]
+nations = [2]
+
+[[row]]
+quest = 41
+step = 1
+variant = 0
+npc = 231
+location = 181
+text_offer = "copper.q41.offer"
+text_active = "copper.q41.active"
+text_ready = "copper.q41.ready"
+text_done = "copper.q41.done"
+needs = [{ kind = "item", item = 1120, count = 1, consume = true, source = 187 }]
+rewards = [{ kind = "experience", count = 258, pick = 0 }, { kind = "money", count = 40, pick = 0 }]
+
+[[row]]
+quest = 42
+step = 1
+variant = 0
+npc = 232
+location = 182
+text_offer = "copper.q42.offer"
+text_active = "copper.q42.active"
+text_ready = "copper.q42.ready"
+text_done = "copper.q42.done"
+needs = [{ kind = "item", item = 1121, count = 1, consume = true, source = 185 }]
+rewards = [{ kind = "experience", count = 264, pick = 0 }, { kind = "money", count = 46, pick = 0 }]
+
+[[row]]
+quest = 43
+step = 1
+variant = 0
+npc = 233
+location = 183
+text_offer = "copper.q43.offer"
+text_active = "copper.q43.active"
+text_ready = "copper.q43.ready"
+text_done = "copper.q43.done"
+needs = [{ kind = "item", item = 1122, count = 1, consume = true, source = 188 }]
+rewards = [{ kind = "experience", count = 275, pick = 0 }, { kind = "money", count = 48, pick = 0 }]
+
+[[row]]
+quest = 44
+step = 1
+variant = 0
+npc = 232
+location = 182
+text_offer = "copper.q44.offer"
+text_active = "copper.q44.active"
+text_ready = "copper.q44.ready"
+text_done = "copper.q44.done"
+needs = [{ kind = "item", item = 1120, count = 1, consume = true, source = 189 }]
+rewards = [{ kind = "experience", count = 287, pick = 0 }, { kind = "money", count = 55, pick = 0 }]
+
+[[row]]
+quest = 45
+step = 1
+variant = 0
+npc = 233
+location = 183
+text_offer = "copper.q45.offer"
+text_active = "copper.q45.active"
+text_ready = "copper.q45.ready"
+text_done = "copper.q45.done"
+needs = [{ kind = "item", item = 1120, count = 1, consume = true, source = 188 }]
+rewards = [{ kind = "experience", count = 315, pick = 0 }, { kind = "money", count = 78, pick = 0 }]
+
+[[row]]
+quest = 46
+step = 1
+variant = 0
+npc = 231
+location = 181
+text_offer = "copper.q46.offer"
+text_active = "copper.q46.active"
+text_ready = "copper.q46.ready"
+text_done = "copper.q46.done"
+needs = [{ kind = "item", item = 414, count = 2, consume = true, source = 184 }]
+rewards = [{ kind = "experience", count = 216, pick = 0 }, { kind = "money", count = 34, pick = 0 }]
+
+[[row]]
+quest = 47
+step = 1
+variant = 0
+npc = 232
+location = 182
+text_offer = "copper.q47.offer"
+text_active = "copper.q47.active"
+text_ready = "copper.q47.ready"
+text_done = "copper.q47.done"
+needs = [{ kind = "item", item = 1120, count = 1, consume = true, source = 187 }]
+rewards = [{ kind = "experience", count = 220, pick = 0 }, { kind = "money", count = 38, pick = 0 }]
+
+[[row]]
+quest = 48
+step = 1
+variant = 0
+npc = 232
+location = 182
+text_offer = "copper.q48.offer"
+text_active = "copper.q48.active"
+text_ready = "copper.q48.ready"
+text_done = "copper.q48.done"
+needs = [{ kind = "item", item = 1121, count = 2, consume = true, source = 185 }]
+rewards = [{ kind = "experience", count = 224, pick = 0 }, { kind = "money", count = 39, pick = 0 }]
+
+[[row]]
+quest = 49
+step = 1
+variant = 0
+npc = 231
+location = 181
+text_offer = "copper.q49.offer"
+text_active = "copper.q49.active"
+text_ready = "copper.q49.ready"
+text_done = "copper.q49.done"
+needs = [{ kind = "item", item = 1120, count = 1, consume = true, source = 188 }]
+rewards = [{ kind = "experience", count = 240, pick = 0 }, { kind = "money", count = 42, pick = 0 }]
+
+[[row]]
+quest = 50
+step = 1
+variant = 0
+npc = 233
+location = 183
+text_offer = "copper.q50.offer"
+text_active = "copper.q50.active"
+text_ready = "copper.q50.ready"
+text_done = "copper.q50.done"
+needs = [{ kind = "item", item = 1122, count = 1, consume = true, source = 188 }]
+rewards = [{ kind = "experience", count = 239, pick = 0 }, { kind = "money", count = 43, pick = 0 }]
+
+[[row]]
+quest = 51
+step = 1
+variant = 0
+npc = 232
+location = 182
+text_offer = "copper.q51.offer"
+text_active = "copper.q51.active"
+text_ready = "copper.q51.ready"
+text_done = "copper.q51.done"
+needs = [{ kind = "item", item = 414, count = 1, consume = true, source = 186 }]
+rewards = [{ kind = "experience", count = 251, pick = 0 }, { kind = "money", count = 46, pick = 0 }]
+
+[[row]]
+quest = 52
+step = 1
+variant = 0
+npc = 233
+location = 183
+text_offer = "copper.q52.offer"
+text_active = "copper.q52.active"
+text_ready = "copper.q52.ready"
+text_done = "copper.q52.done"
+needs = [{ kind = "item", item = 1123, count = 1, consume = true, source = 186 }]
+kills = [{ templates = [362], count = 3, label = 186 }]
+rewards = [{ kind = "experience", count = 322, pick = 0 }, { kind = "money", count = 78, pick = 0 }, { kind = "item", item = 1516, count = 1, pick = 1 }, { kind = "item", item = 1517, count = 1, pick = 1 }]
+classes = [1]
+nations = [1]
+
+[[row]]
+quest = 52
+step = 1
+variant = 1
+npc = 233
+location = 183
+text_offer = "copper.q52.offer"
+text_active = "copper.q52.active"
+text_ready = "copper.q52.ready"
+text_done = "copper.q52.done"
+needs = [{ kind = "item", item = 1123, count = 1, consume = true, source = 186 }]
+kills = [{ templates = [362], count = 3, label = 186 }]
+rewards = [{ kind = "experience", count = 322, pick = 0 }, { kind = "money", count = 78, pick = 0 }, { kind = "item", item = 1518, count = 1, pick = 1 }, { kind = "item", item = 1519, count = 1, pick = 1 }]
+classes = [1]
+nations = [2]
+
+[[row]]
+quest = 52
+step = 1
+variant = 2
+npc = 233
+location = 183
+text_offer = "copper.q52.offer"
+text_active = "copper.q52.active"
+text_ready = "copper.q52.ready"
+text_done = "copper.q52.done"
+needs = [{ kind = "item", item = 1123, count = 1, consume = true, source = 186 }]
+kills = [{ templates = [362], count = 3, label = 186 }]
+rewards = [{ kind = "experience", count = 322, pick = 0 }, { kind = "money", count = 78, pick = 0 }, { kind = "item", item = 1520, count = 1, pick = 1 }, { kind = "item", item = 1521, count = 1, pick = 1 }]
+classes = [2]
+nations = [1]
+
+[[row]]
+quest = 52
+step = 1
+variant = 3
+npc = 233
+location = 183
+text_offer = "copper.q52.offer"
+text_active = "copper.q52.active"
+text_ready = "copper.q52.ready"
+text_done = "copper.q52.done"
+needs = [{ kind = "item", item = 1123, count = 1, consume = true, source = 186 }]
+kills = [{ templates = [362], count = 3, label = 186 }]
+rewards = [{ kind = "experience", count = 322, pick = 0 }, { kind = "money", count = 78, pick = 0 }, { kind = "item", item = 1522, count = 1, pick = 1 }, { kind = "item", item = 1523, count = 1, pick = 1 }]
+classes = [2]
+nations = [2]
+
+[[row]]
+quest = 52
+step = 1
+variant = 4
+npc = 233
+location = 183
+text_offer = "copper.q52.offer"
+text_active = "copper.q52.active"
+text_ready = "copper.q52.ready"
+text_done = "copper.q52.done"
+needs = [{ kind = "item", item = 1123, count = 1, consume = true, source = 186 }]
+kills = [{ templates = [362], count = 3, label = 186 }]
+rewards = [{ kind = "experience", count = 322, pick = 0 }, { kind = "money", count = 78, pick = 0 }, { kind = "item", item = 1524, count = 1, pick = 1 }, { kind = "item", item = 1525, count = 1, pick = 1 }]
+classes = [3]
+nations = [1]
+
+[[row]]
+quest = 52
+step = 1
+variant = 5
+npc = 233
+location = 183
+text_offer = "copper.q52.offer"
+text_active = "copper.q52.active"
+text_ready = "copper.q52.ready"
+text_done = "copper.q52.done"
+needs = [{ kind = "item", item = 1123, count = 1, consume = true, source = 186 }]
+kills = [{ templates = [362], count = 3, label = 186 }]
+rewards = [{ kind = "experience", count = 322, pick = 0 }, { kind = "money", count = 78, pick = 0 }, { kind = "item", item = 1526, count = 1, pick = 1 }, { kind = "item", item = 1527, count = 1, pick = 1 }]
+classes = [3]
+nations = [2]
+
+[[row]]
+quest = 52
+step = 1
+variant = 6
+npc = 233
+location = 183
+text_offer = "copper.q52.offer"
+text_active = "copper.q52.active"
+text_ready = "copper.q52.ready"
+text_done = "copper.q52.done"
+needs = [{ kind = "item", item = 1123, count = 1, consume = true, source = 186 }]
+kills = [{ templates = [362], count = 3, label = 186 }]
+rewards = [{ kind = "experience", count = 322, pick = 0 }, { kind = "money", count = 78, pick = 0 }, { kind = "item", item = 1528, count = 1, pick = 1 }, { kind = "item", item = 1529, count = 1, pick = 1 }]
+classes = [4]
+nations = [1]
+
+[[row]]
+quest = 52
+step = 1
+variant = 7
+npc = 233
+location = 183
+text_offer = "copper.q52.offer"
+text_active = "copper.q52.active"
+text_ready = "copper.q52.ready"
+text_done = "copper.q52.done"
+needs = [{ kind = "item", item = 1123, count = 1, consume = true, source = 186 }]
+kills = [{ templates = [362], count = 3, label = 186 }]
+rewards = [{ kind = "experience", count = 322, pick = 0 }, { kind = "money", count = 78, pick = 0 }, { kind = "item", item = 1530, count = 1, pick = 1 }, { kind = "item", item = 1531, count = 1, pick = 1 }]
+classes = [4]
+nations = [2]
+
+[[row]]
+quest = 53
+step = 1
+variant = 0
+npc = 241
+location = 191
+text_offer = "terrace.q53.offer"
+text_active = "terrace.q53.active"
+text_ready = "terrace.q53.ready"
+text_done = "terrace.q53.done"
+needs = [{ kind = "item", item = 1130, count = 1, consume = true, source = 197 }]
+rewards = [{ kind = "experience", count = 405, pick = 0 }, { kind = "money", count = 52, pick = 0 }]
+
+[[row]]
+quest = 54
+step = 1
+variant = 0
+npc = 242
+location = 192
+text_offer = "terrace.q54.offer"
+text_active = "terrace.q54.active"
+text_ready = "terrace.q54.ready"
+text_done = "terrace.q54.done"
+needs = [{ kind = "item", item = 1131, count = 1, consume = true, source = 198 }]
+rewards = [{ kind = "experience", count = 435, pick = 0 }, { kind = "money", count = 57, pick = 0 }]
+
+[[row]]
+quest = 55
+step = 1
+variant = 0
+npc = 241
+location = 191
+text_offer = "terrace.q55.offer"
+text_active = "terrace.q55.active"
+text_ready = "terrace.q55.ready"
+text_done = "terrace.q55.done"
+needs = [{ kind = "item", item = 1130, count = 1, consume = true, source = 199 }]
+rewards = [{ kind = "experience", count = 450, pick = 0 }, { kind = "money", count = 61, pick = 0 }]
+
+[[row]]
+quest = 56
+step = 1
+variant = 0
+npc = 243
+location = 193
+text_offer = "terrace.q56.offer"
+text_active = "terrace.q56.active"
+text_ready = "terrace.q56.ready"
+text_done = "terrace.q56.done"
+needs = [{ kind = "item", item = 1130, count = 1, consume = true, source = 197 }]
+rewards = [{ kind = "experience", count = 475, pick = 0 }, { kind = "money", count = 65, pick = 0 }]
+
+[[row]]
+quest = 57
+step = 1
+variant = 0
+npc = 243
+location = 193
+text_offer = "terrace.q57.offer"
+text_active = "terrace.q57.active"
+text_ready = "terrace.q57.ready"
+text_done = "terrace.q57.done"
+needs = [{ kind = "item", item = 1130, count = 1, consume = true, source = 200 }]
+rewards = [{ kind = "experience", count = 610, pick = 0 }, { kind = "money", count = 115, pick = 0 }, { kind = "item", item = 1133, count = 1, pick = 0 }]
+
+[[row]]
+quest = 58
+step = 1
+variant = 0
+npc = 241
+location = 191
+text_offer = "terrace.q58.offer"
+text_active = "terrace.q58.active"
+text_ready = "terrace.q58.ready"
+text_done = "terrace.q58.done"
+needs = [{ kind = "item", item = 1130, count = 1, consume = true, source = 197 }]
+rewards = [{ kind = "experience", count = 346, pick = 0 }, { kind = "money", count = 43, pick = 0 }]
+
+[[row]]
+quest = 59
+step = 1
+variant = 0
+npc = 242
+location = 192
+text_offer = "terrace.q59.offer"
+text_active = "terrace.q59.active"
+text_ready = "terrace.q59.ready"
+text_done = "terrace.q59.done"
+needs = [{ kind = "item", item = 1132, count = 2, consume = true, source = 195 }]
+rewards = [{ kind = "experience", count = 357, pick = 0 }, { kind = "money", count = 46, pick = 0 }]
+
+[[row]]
+quest = 60
+step = 1
+variant = 0
+npc = 242
+location = 192
+text_offer = "terrace.q60.offer"
+text_active = "terrace.q60.active"
+text_ready = "terrace.q60.ready"
+text_done = "terrace.q60.done"
+needs = [{ kind = "item", item = 1131, count = 1, consume = true, source = 198 }]
+rewards = [{ kind = "experience", count = 360, pick = 0 }, { kind = "money", count = 49, pick = 0 }]
+
+[[row]]
+quest = 61
+step = 1
+variant = 0
+npc = 241
+location = 191
+text_offer = "terrace.q61.offer"
+text_active = "terrace.q61.active"
+text_ready = "terrace.q61.ready"
+text_done = "terrace.q61.done"
+needs = [{ kind = "item", item = 414, count = 2, consume = true, source = 194 }]
+rewards = [{ kind = "experience", count = 389, pick = 0 }, { kind = "money", count = 54, pick = 0 }]
+
+[[row]]
+quest = 62
+step = 1
+variant = 0
+npc = 241
+location = 191
+text_offer = "terrace.q62.offer"
+text_active = "terrace.q62.active"
+text_ready = "terrace.q62.ready"
+text_done = "terrace.q62.done"
+needs = [{ kind = "item", item = 1130, count = 1, consume = true, source = 200 }]
+rewards = [{ kind = "experience", count = 398, pick = 0 }, { kind = "money", count = 58, pick = 0 }]
+
+[[row]]
+quest = 63
+step = 1
+variant = 0
+npc = 241
+location = 191
+text_offer = "terrace.q63.offer"
+text_active = "terrace.q63.active"
+text_ready = "terrace.q63.ready"
+text_done = "terrace.q63.done"
+needs = [{ kind = "item", item = 414, count = 1, consume = true, source = 194 }]
+kills = [{ templates = [370], count = 3, label = 194 }]
+rewards = [{ kind = "experience", count = 490, pick = 0 }, { kind = "money", count = 78, pick = 0 }]
+
+[[row]]
+quest = 64
+step = 1
+variant = 0
+npc = 243
+location = 193
+text_offer = "terrace.q64.offer"
+text_active = "terrace.q64.active"
+text_ready = "terrace.q64.ready"
+text_done = "terrace.q64.done"
+needs = [{ kind = "item", item = 1133, count = 1, consume = true, source = 196 }]
+kills = [{ templates = [372], count = 3, label = 196 }]
+rewards = [{ kind = "experience", count = 550, pick = 0 }, { kind = "money", count = 92, pick = 0 }, { kind = "item", item = 1616, count = 1, pick = 1 }, { kind = "item", item = 1617, count = 1, pick = 1 }]
+classes = [1]
+nations = [1]
+
+[[row]]
+quest = 64
+step = 1
+variant = 1
+npc = 243
+location = 193
+text_offer = "terrace.q64.offer"
+text_active = "terrace.q64.active"
+text_ready = "terrace.q64.ready"
+text_done = "terrace.q64.done"
+needs = [{ kind = "item", item = 1133, count = 1, consume = true, source = 196 }]
+kills = [{ templates = [372], count = 3, label = 196 }]
+rewards = [{ kind = "experience", count = 550, pick = 0 }, { kind = "money", count = 92, pick = 0 }, { kind = "item", item = 1618, count = 1, pick = 1 }, { kind = "item", item = 1619, count = 1, pick = 1 }]
+classes = [1]
+nations = [2]
+
+[[row]]
+quest = 64
+step = 1
+variant = 2
+npc = 243
+location = 193
+text_offer = "terrace.q64.offer"
+text_active = "terrace.q64.active"
+text_ready = "terrace.q64.ready"
+text_done = "terrace.q64.done"
+needs = [{ kind = "item", item = 1133, count = 1, consume = true, source = 196 }]
+kills = [{ templates = [372], count = 3, label = 196 }]
+rewards = [{ kind = "experience", count = 550, pick = 0 }, { kind = "money", count = 92, pick = 0 }, { kind = "item", item = 1620, count = 1, pick = 1 }, { kind = "item", item = 1621, count = 1, pick = 1 }]
+classes = [2]
+nations = [1]
+
+[[row]]
+quest = 64
+step = 1
+variant = 3
+npc = 243
+location = 193
+text_offer = "terrace.q64.offer"
+text_active = "terrace.q64.active"
+text_ready = "terrace.q64.ready"
+text_done = "terrace.q64.done"
+needs = [{ kind = "item", item = 1133, count = 1, consume = true, source = 196 }]
+kills = [{ templates = [372], count = 3, label = 196 }]
+rewards = [{ kind = "experience", count = 550, pick = 0 }, { kind = "money", count = 92, pick = 0 }, { kind = "item", item = 1622, count = 1, pick = 1 }, { kind = "item", item = 1623, count = 1, pick = 1 }]
+classes = [2]
+nations = [2]
+
+[[row]]
+quest = 64
+step = 1
+variant = 4
+npc = 243
+location = 193
+text_offer = "terrace.q64.offer"
+text_active = "terrace.q64.active"
+text_ready = "terrace.q64.ready"
+text_done = "terrace.q64.done"
+needs = [{ kind = "item", item = 1133, count = 1, consume = true, source = 196 }]
+kills = [{ templates = [372], count = 3, label = 196 }]
+rewards = [{ kind = "experience", count = 550, pick = 0 }, { kind = "money", count = 92, pick = 0 }, { kind = "item", item = 1624, count = 1, pick = 1 }, { kind = "item", item = 1625, count = 1, pick = 1 }]
+classes = [3]
+nations = [1]
+
+[[row]]
+quest = 64
+step = 1
+variant = 5
+npc = 243
+location = 193
+text_offer = "terrace.q64.offer"
+text_active = "terrace.q64.active"
+text_ready = "terrace.q64.ready"
+text_done = "terrace.q64.done"
+needs = [{ kind = "item", item = 1133, count = 1, consume = true, source = 196 }]
+kills = [{ templates = [372], count = 3, label = 196 }]
+rewards = [{ kind = "experience", count = 550, pick = 0 }, { kind = "money", count = 92, pick = 0 }, { kind = "item", item = 1626, count = 1, pick = 1 }, { kind = "item", item = 1627, count = 1, pick = 1 }]
+classes = [3]
+nations = [2]
+
+[[row]]
+quest = 64
+step = 1
+variant = 6
+npc = 243
+location = 193
+text_offer = "terrace.q64.offer"
+text_active = "terrace.q64.active"
+text_ready = "terrace.q64.ready"
+text_done = "terrace.q64.done"
+needs = [{ kind = "item", item = 1133, count = 1, consume = true, source = 196 }]
+kills = [{ templates = [372], count = 3, label = 196 }]
+rewards = [{ kind = "experience", count = 550, pick = 0 }, { kind = "money", count = 92, pick = 0 }, { kind = "item", item = 1628, count = 1, pick = 1 }, { kind = "item", item = 1629, count = 1, pick = 1 }]
+classes = [4]
+nations = [1]
+
+[[row]]
+quest = 64
+step = 1
+variant = 7
+npc = 243
+location = 193
+text_offer = "terrace.q64.offer"
+text_active = "terrace.q64.active"
+text_ready = "terrace.q64.ready"
+text_done = "terrace.q64.done"
+needs = [{ kind = "item", item = 1133, count = 1, consume = true, source = 196 }]
+kills = [{ templates = [372], count = 3, label = 196 }]
+rewards = [{ kind = "experience", count = 550, pick = 0 }, { kind = "money", count = 92, pick = 0 }, { kind = "item", item = 1630, count = 1, pick = 1 }, { kind = "item", item = 1631, count = 1, pick = 1 }]
+classes = [4]
+nations = [2]
+
+[[row]]
+quest = 65
+step = 1
+variant = 0
+npc = 252
+location = 1252
+text_offer = "guide.errand65_route"
+text_active = "guide.errand65_route"
+text_ready = "guide.errand65_done"
+text_done = "guide.errand65_done"
+rewards = [{ kind = "money", count = 2, pick = 0 }]
+
+[[row]]
+quest = 66
+step = 1
+variant = 0
+npc = 255
+location = 1255
+text_offer = "guide.errand66_route"
+text_active = "guide.errand66_route"
+text_ready = "guide.errand66_done"
+text_done = "guide.errand66_done"
+rewards = [{ kind = "money", count = 2, pick = 0 }]
+
+[[row]]
+quest = 67
+step = 1
+variant = 0
+npc = 213
+location = 1213
+text_offer = "guide.errand67_route"
+text_active = "guide.errand67_route"
+text_ready = "guide.errand67_done"
+text_done = "guide.errand67_done"
+rewards = [{ kind = "money", count = 4, pick = 0 }]
+
+[[row]]
+quest = 68
+step = 1
+variant = 0
+npc = 212
+location = 1212
+text_offer = "guide.errand68_route"
+text_active = "guide.errand68_route"
+text_ready = "guide.errand68_done"
+text_done = "guide.errand68_done"
+rewards = [{ kind = "money", count = 4, pick = 0 }]

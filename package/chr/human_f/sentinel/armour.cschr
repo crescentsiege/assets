@@ -1,0 +1,18 @@
+skeleton = "chr/human_f/human.skel.glb"
+timeline = "chr/human_f/base.timeline.glb"
+clips = "chr/human_f/base.csclips"
+
+[layers]
+lower = { first = 1, last = 7 }
+upper = { first = 8, last = 17 }
+
+[lod]
+thresholds = [[10.22599, 19.17374, 38.34747, 76.69495]]
+
+[parts]
+upper = "chr/human_f/sentinel/upper.part.glb"
+lower = "chr/human_f/sentinel/lower.part.glb"
+head = "chr/human_f/head.part.glb"
+hands = "chr/human_f/sentinel/hands.part.glb"
+feet = "chr/human_f/sentinel/feet.part.glb"
+helmet = "chr/human_f/sentinel/helmet.part.glb"

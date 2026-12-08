@@ -1,0 +1,88 @@
+life = 1.12
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/priest/ferry-light-bloom.ktx2"]
+life = 0.5264
+fade_in = 0.0728
+fade_out = 0.4032
+offset = [0, 0.07, 0]
+velocity = [0, 1.4732142857142856, 0]
+acceleration = [0, -1.5545280612244896, 0]
+frame_rate = 0
+[part.billboard]
+board_count = 1
+width = 0.8917499999999999
+height = 0.8917499999999999
+grow = [0.8544642857142856, 0.8544642857142856]
+grow_acceleration = [-1.1062260841836733, -1.1062260841836733]
+turn_rate = 1.294642857142857
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+depth_test = false
+frames = ["fx/toll/priest/ferry-light-target-0.ktx2", "fx/toll/priest/ferry-light-target-1.ktx2", "fx/toll/priest/ferry-light-target-2.ktx2", "fx/toll/priest/ferry-light-target-3.ktx2", "fx/toll/priest/ferry-light-target-4.ktx2", "fx/toll/priest/ferry-light-target-5.ktx2", "fx/toll/priest/ferry-light-target-6.ktx2", "fx/toll/priest/ferry-light-target-7.ktx2", "fx/toll/priest/ferry-light-target-8.ktx2", "fx/toll/priest/ferry-light-target-9.ktx2"]
+life = 1.12
+fade_in = 0.026
+fade_out = 0.075
+offset = [0, 0.96, 0]
+velocity = [0, 0.29464, 0]
+frame_rate = 8.03571
+[part.billboard]
+board_count = 1
+width = 1.51
+height = 1.94
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/priest/ferry-light-mote-0.ktx2"]
+life = 0.7168000000000001
+fade_in = 0.001
+fade_out = 0.32480000000000003
+offset = [0, 0.07, 0]
+velocity = [0, 1.4732142857142856, 0]
+acceleration = [0, -1.5545280612244896, 0]
+[part.particle]
+max_particles = 28
+no_thinning = true
+emit = "spread"
+burst = 7
+emit_interval = 0.084
+size_min = 0.105
+size_max = 0.19
+life_min = 0.2352
+life_max = 0.336
+box_min = [-0.231, -0.07, -0.231]
+box_max = [0.231, 0.1, 0.231]
+emit_direction = [0, 1, 0]
+spread = 82
+speed = 1.9
+gravity = 0.65
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#fff1ffff", "#fffff2ff", "#bb84fde8", "#bb84fd75", "#bb84fd00"]
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/road/priest/ferry-light.ktx2"]
+life = 1.12
+fade_in = 0.06
+fade_out = 0.18
+offset = [0, 0.16, 0]
+velocity = [0, 0.39285714285714285, 0]
+[part.billboard]
+board_count = 1
+width = 1.18
+height = 1.58
+grow = [0.1475, 0.1975]
+turn_axis = [0, 0, 1]
+turn_rate = 0.07142857142857142

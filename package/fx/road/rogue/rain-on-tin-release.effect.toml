@@ -1,0 +1,44 @@
+life = 0.58
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/road/rogue/rain-on-tin.ktx2"]
+life = 0.58
+fade_in = 0.057999999999999996
+fade_out = 0.145
+offset = [0, 0, 0]
+velocity = [0, 0.3448275862068966, 0]
+[part.billboard]
+board_count = 1
+width = 1.65
+height = 1.15
+grow = [0.39827586206896554, 0.2775862068965517]
+turn_axis = [0, 0, 1]
+turn_rate = 0.08620689655172414
+
+[[part]]
+kind = "particle"
+frames = ["fx/starter/rogue/mote-0.ktx2"]
+address = "clamp"
+blend = ["src_alpha", "one"]
+life = 0.44079999999999997
+fade_out = 0.11599999999999999
+offset = [0, 0, 0]
+[part.particle]
+max_particles = 24
+emit = "spread"
+burst = 4
+emit_interval = 0.0725
+size_min = 0.025
+size_max = 0.085
+life_min = 0.14
+life_max = 0.28
+box_min = [-0.22, -0.09, -0.12]
+box_max = [0.22, 0.09, 0.12]
+emit_direction = [0, 1, 0]
+spread = 80
+speed = 0.82
+gravity = 0.38
+keys = ["#b8d8bdb0", "#417b8290", "#417b8200"]

@@ -1,0 +1,3 @@
+# CSC-012, for profile/social.toml when clans.title_symbols is registered.
+[clans]
+title_symbols = [{ title = 1, texture = "ui/plates/first-seal.ktx2" }]

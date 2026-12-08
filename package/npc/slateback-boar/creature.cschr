@@ -1,0 +1,9 @@
+skeleton = "npc/slateback-boar/creature.skel.glb"
+timeline = "npc/slateback-boar/base.timeline.glb"
+clips = "npc/slateback-boar/base.csclips"
+
+[lod]
+thresholds = [[12.11922, 22.72354, 45.44709, 90.89418]]
+
+[parts]
+upper = "npc/slateback-boar/body.part.glb"

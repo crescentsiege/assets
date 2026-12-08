@@ -1,0 +1,35 @@
+[[file]]
+path = "meadow-paint.png"
+made_by = "script"
+script = "src/reach/meadow_plants.py"
+texture_script = "src/reach/meadow_plants.py"
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "white-clover.glb"
+made_by = "script"
+script = "src/reach/meadow_plants.py"
+texture_script = "src/reach/meadow_plants.py"
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 714
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "oxeye-drift.glb"
+made_by = "script"
+script = "src/reach/meadow_plants.py"
+texture_script = "src/reach/meadow_plants.py"
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 715
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

@@ -1,0 +1,45 @@
+[[row]]
+id = 1
+label = "weir.tide-key"
+plug_model = 671
+tier = 2
+grade = 2
+
+[[row]]
+id = 2
+label = "weir.ember-wheel"
+plug_model = 672
+tier = 2
+grade = 2
+
+[[row]]
+id = 3
+label = "charter.reed"
+plug_model = 671
+texture = "item/cloaks/reed-bank.ktx2"
+tier = 1
+grade = 3
+
+[[row]]
+id = 4
+label = "charter.steps"
+plug_model = 672
+texture = "item/cloaks/canyon-steps.ktx2"
+tier = 1
+grade = 3
+
+[[row]]
+id = 5
+label = "charter.lamp"
+plug_model = 671
+texture = "item/cloaks/lantern-watch.ktx2"
+tier = 5
+grade = 1
+
+[[row]]
+id = 6
+label = "charter.bridge"
+plug_model = 672
+texture = "item/cloaks/bronze-span.ktx2"
+tier = 5
+grade = 1

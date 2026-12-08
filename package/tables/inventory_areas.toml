@@ -1,0 +1,31 @@
+[[row]]
+id = 0
+key = "worn"
+kind = "worn"
+size = 10
+pages = 1
+weight = true
+
+[[row]]
+id = 1
+key = "bag"
+kind = "bag"
+size = 32
+pages = 1
+weight = true
+
+[[row]]
+id = 2
+key = "storage"
+kind = "storage"
+size = 96
+pages = 4
+weight = false
+
+[[row]]
+id = 3
+key = "pannier"
+kind = "companion"
+size = 8
+pages = 1
+weight = false

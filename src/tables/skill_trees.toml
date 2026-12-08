@@ -1,0 +1,85 @@
+[[row]]
+id = 1
+label = "tree.t1"
+classes = [1]
+button = 0
+
+[[row]]
+id = 2
+label = "tree.t2"
+classes = [2]
+button = 1
+
+[[row]]
+id = 3
+label = "tree.t3"
+classes = [3]
+button = 2
+
+[[row]]
+id = 4
+label = "tree.t4"
+classes = [4]
+button = 3
+
+[[row]]
+id = 5
+label = "tree.mooring"
+classes = [1]
+page = 1
+button = 4
+
+[[row]]
+id = 6
+label = "tree.breaker"
+classes = [1]
+page = 2
+button = 5
+
+[[row]]
+id = 7
+label = "tree.towpath"
+classes = [2]
+page = 3
+button = 6
+
+[[row]]
+id = 8
+label = "tree.far_bank"
+classes = [2]
+page = 4
+button = 7
+
+[[row]]
+id = 9
+label = "tree.siltglass"
+classes = [3]
+page = 5
+button = 8
+
+[[row]]
+id = 10
+label = "tree.kiln"
+classes = [3]
+page = 6
+button = 9
+
+[[row]]
+id = 11
+label = "tree.lantern"
+classes = [4]
+page = 7
+button = 10
+
+[[row]]
+id = 12
+label = "tree.bell"
+classes = [4]
+page = 8
+button = 11
+
+[[row]]
+id = 13
+label = "tree.companions"
+classes = [1, 2, 3, 4]
+button = 12

@@ -1,0 +1,21 @@
+life = 7
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/electives/priest/bell.ktx2"]
+frame_rate = 0
+life = 7
+fade_in = 0.14
+fade_out = 0.14
+offset = [0, 1.18, 0]
+velocity = [0.0, 0.011428571428571429, 0.0]
+[part.billboard]
+board_count = 1
+width = 1.24
+height = 0.81
+grow = [0.02142857142857143, 0.015714285714285715]
+turn_axis = [0, 0, 1]
+turn_rate = 0.011428571428571429

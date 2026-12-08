@@ -1,0 +1,574 @@
+[[row]]
+id = 201
+name = "npc.merchant.name"
+kind = "npc"
+look = 201
+level = 1
+attackable = false
+body_radius = 0.38
+
+[[row]]
+id = 202
+name = "npc.guard.name"
+kind = "npc"
+look = 202
+level = 1
+attackable = false
+body_radius = 0.38
+
+[[row]]
+id = 203
+name = "npc.smith.name"
+kind = "npc"
+look = 203
+level = 1
+attackable = false
+body_radius = 0.38
+
+[[row]]
+id = 204
+name = "npc.healer.name"
+kind = "npc"
+look = 204
+level = 1
+attackable = false
+body_radius = 0.38
+
+[[row]]
+id = 205
+name = "npc.quest_giver.name"
+kind = "npc"
+look = 205
+level = 1
+attackable = false
+body_radius = 0.38
+
+[[row]]
+id = 206
+name = "npc.banker.name"
+kind = "npc"
+look = 206
+level = 1
+attackable = false
+body_radius = 0.38
+
+[[row]]
+id = 301
+name = "npc.reed_skipper.name"
+kind = "monster"
+look = 301
+level = 1
+attackable = true
+body_radius = 0.38
+
+[[row]]
+id = 302
+name = "npc.waxwing_moth.name"
+kind = "monster"
+look = 302
+level = 1
+attackable = true
+body_radius = 0.28
+
+[[row]]
+id = 303
+name = "npc.bramble_vixen.name"
+kind = "monster"
+look = 303
+level = 2
+attackable = true
+body_radius = 0.45
+
+[[row]]
+id = 304
+name = "npc.slateback_boar.name"
+kind = "monster"
+look = 304
+level = 2
+attackable = true
+body_radius = 0.62
+
+[[row]]
+id = 305
+name = "npc.bellcap_crawler.name"
+kind = "monster"
+look = 305
+level = 2
+attackable = true
+body_radius = 0.5
+
+[[row]]
+id = 306
+name = "npc.scree_ram.name"
+kind = "monster"
+look = 306
+level = 3
+attackable = true
+body_radius = 0.55
+
+[[row]]
+id = 307
+name = "npc.hollow_warden.name"
+kind = "monster"
+look = 307
+level = 4
+attackable = true
+body_radius = 0.72
+
+[[row]]
+id = 308
+name = "npc.pool_drake.name"
+kind = "monster"
+look = 308
+level = 4
+attackable = true
+body_radius = 0.65
+
+[[row]]
+id = 207
+name = "npc.lockkeeper.name"
+kind = "npc"
+look = 207
+level = 5
+attackable = false
+body_radius = 0.39
+
+[[row]]
+id = 210
+name = "charter.clerk"
+kind = "npc"
+look = 206
+level = 6
+attackable = false
+body_radius = 0.35
+
+[[row]]
+id = 211
+name = "weir.central"
+kind = "npc"
+look = 307
+zone_object = 310
+level = 8
+attackable = true
+body_radius = 0.85
+
+[[row]]
+id = 212
+name = "weir.bailiff"
+kind = "npc"
+look = 202
+level = 6
+attackable = false
+body_radius = 0.35
+
+[[row]]
+id = 213
+name = "weir.pilot"
+kind = "npc"
+look = 205
+level = 6
+attackable = false
+body_radius = 0.35
+
+[[row]]
+id = 321
+name = "quay.wick_otter"
+kind = "npc"
+look = 321
+level = 1
+attackable = true
+body_radius = 0.24
+
+[[row]]
+id = 322
+name = "quay.sillback"
+kind = "npc"
+look = 322
+level = 1
+attackable = true
+body_radius = 0.48
+
+[[row]]
+id = 214
+name = "quay.keeper"
+kind = "npc"
+look = 204
+level = 6
+attackable = false
+body_radius = 0.35
+
+[[row]]
+id = 215
+name = "quay.broker"
+kind = "npc"
+look = 201
+level = 6
+attackable = false
+body_radius = 0.35
+
+[[row]]
+id = 216
+name = "quay.pilot"
+kind = "npc"
+look = 205
+level = 6
+attackable = false
+body_radius = 0.35
+
+[[row]]
+id = 331
+name = "banks.331"
+kind = "monster"
+look = 301
+level = 5
+attackable = true
+body_radius = 0.38
+
+[[row]]
+id = 332
+name = "banks.332"
+kind = "monster"
+look = 305
+level = 7
+attackable = true
+body_radius = 0.5
+
+[[row]]
+id = 333
+name = "banks.333"
+kind = "monster"
+look = 304
+level = 9
+attackable = true
+body_radius = 0.62
+
+[[row]]
+id = 217
+name = "banks.clerk"
+kind = "npc"
+look = 205
+level = 9
+attackable = false
+body_radius = 0.38
+
+[[row]]
+id = 340
+name = "chalk.ram"
+kind = "monster"
+look = 306
+level = 10
+attackable = true
+body_radius = 0.55
+
+[[row]]
+id = 341
+name = "chalk.341"
+kind = "monster"
+look = 341
+level = 11
+attackable = true
+body_radius = 0.32
+
+[[row]]
+id = 342
+name = "chalk.342"
+kind = "monster"
+look = 342
+level = 14
+attackable = true
+body_radius = 0.79
+
+[[row]]
+id = 218
+name = "chalk.218"
+kind = "npc"
+look = 218
+level = 12
+attackable = false
+body_radius = 0.36
+
+[[row]]
+id = 219
+name = "chalk.219"
+kind = "npc"
+look = 219
+level = 12
+attackable = false
+body_radius = 0.36
+
+[[row]]
+id = 220
+name = "chalk.220"
+kind = "npc"
+look = 204
+level = 12
+attackable = false
+body_radius = 0.36
+
+[[row]]
+id = 350
+name = "fen.350"
+kind = "monster"
+look = 302
+level = 15
+attackable = true
+body_radius = 0.37
+
+[[row]]
+id = 351
+name = "fen.351"
+kind = "monster"
+look = 351
+level = 16
+attackable = true
+body_radius = 0.26
+
+[[row]]
+id = 352
+name = "fen.352"
+kind = "monster"
+look = 352
+level = 19
+attackable = true
+body_radius = 0.91
+
+[[row]]
+id = 221
+name = "fen.221"
+kind = "npc"
+look = 221
+level = 16
+attackable = false
+body_radius = 0.38
+
+[[row]]
+id = 222
+name = "fen.222"
+kind = "npc"
+look = 222
+level = 16
+attackable = false
+body_radius = 0.38
+
+[[row]]
+id = 223
+name = "fen.223"
+kind = "npc"
+look = 202
+level = 16
+attackable = false
+body_radius = 0.38
+
+[[row]]
+id = 360
+name = "copper.360"
+kind = "monster"
+look = 305
+level = 20
+attackable = true
+body_radius = 0.48
+
+[[row]]
+id = 361
+name = "copper.361"
+kind = "monster"
+look = 361
+level = 22
+attackable = true
+body_radius = 0.6
+
+[[row]]
+id = 362
+name = "copper.362"
+kind = "monster"
+look = 362
+level = 24
+attackable = true
+body_radius = 1.02
+
+[[row]]
+id = 231
+name = "copper.231"
+kind = "npc"
+look = 231
+level = 22
+attackable = false
+body_radius = 0.38
+
+[[row]]
+id = 232
+name = "copper.232"
+kind = "npc"
+look = 232
+level = 22
+attackable = false
+body_radius = 0.38
+
+[[row]]
+id = 233
+name = "copper.233"
+kind = "npc"
+look = 202
+level = 22
+attackable = false
+body_radius = 0.38
+
+[[row]]
+id = 370
+name = "terrace.370"
+kind = "monster"
+look = 307
+level = 24
+attackable = true
+body_radius = 0.69
+
+[[row]]
+id = 371
+name = "terrace.371"
+kind = "monster"
+look = 371
+level = 27
+attackable = true
+body_radius = 0.43
+
+[[row]]
+id = 372
+name = "terrace.372"
+kind = "monster"
+look = 372
+level = 29
+attackable = true
+body_radius = 0.93
+
+[[row]]
+id = 241
+name = "terrace.241"
+kind = "npc"
+look = 241
+level = 26
+attackable = false
+body_radius = 0.38
+
+[[row]]
+id = 242
+name = "terrace.242"
+kind = "npc"
+look = 242
+level = 26
+attackable = false
+body_radius = 0.38
+
+[[row]]
+id = 243
+name = "terrace.243"
+kind = "npc"
+look = 201
+level = 26
+attackable = false
+body_radius = 0.38
+
+[[row]]
+id = 251
+name = "npc.quay_ledger.name"
+kind = "npc"
+look = 251
+nation = 1
+level = 6
+attackable = false
+body_radius = 0.35
+
+[[row]]
+id = 252
+name = "npc.bridge_smith.name"
+kind = "npc"
+look = 252
+nation = 1
+level = 6
+attackable = false
+body_radius = 0.35
+
+[[row]]
+id = 253
+name = "npc.moon_herald.name"
+kind = "npc"
+look = 253
+nation = 1
+level = 6
+attackable = false
+body_radius = 0.35
+
+[[row]]
+id = 254
+name = "npc.tally_warden.name"
+kind = "npc"
+look = 254
+nation = 2
+level = 6
+attackable = false
+body_radius = 0.45
+
+[[row]]
+id = 255
+name = "npc.tilewright.name"
+kind = "npc"
+look = 255
+nation = 2
+level = 6
+attackable = false
+body_radius = 0.35
+
+[[row]]
+id = 256
+name = "npc.sun_herald.name"
+kind = "npc"
+look = 256
+nation = 2
+level = 6
+attackable = false
+body_radius = 0.45
+
+[[row]]
+id = 257
+name = "weir.reedcut"
+kind = "npc"
+look = 307
+zone_object = 319
+level = 8
+attackable = true
+body_radius = 0.85
+
+[[row]]
+id = 258
+name = "weir.kiln"
+kind = "npc"
+look = 307
+zone_object = 320
+level = 8
+attackable = true
+body_radius = 0.85
+
+[[row]]
+id = 259
+name = "weir.lift"
+kind = "npc"
+look = 259
+attackable = false
+body_radius = 0.35
+
+[[row]]
+id = 260
+name = "weir.leaf"
+kind = "npc"
+look = 259
+attackable = false
+body_radius = 0.35
+
+[[row]]
+id = 261
+name = "npc.caravan_factor.name"
+kind = "npc"
+look = 201
+nation = 2
+level = 1
+attackable = false
+body_radius = 0.38

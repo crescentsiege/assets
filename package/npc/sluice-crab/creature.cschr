@@ -1,0 +1,9 @@
+skeleton = "npc/sluice-crab/creature.skel.glb"
+timeline = "npc/sluice-crab/base.timeline.glb"
+clips = "npc/sluice-crab/base.csclips"
+
+[lod]
+thresholds = [[10.0708, 18.88274, 37.76549, 75.53097]]
+
+[parts]
+upper = "npc/sluice-crab/body.part.glb"

@@ -1,0 +1,35 @@
+[[row]]
+code = 1
+index = 0
+item = 501
+weight = 1
+level_min = 4
+level_max = 4
+nation = 0
+
+[[row]]
+code = 1
+index = 1
+item = 502
+weight = 1
+level_min = 4
+level_max = 4
+nation = 0
+
+[[row]]
+code = 1
+index = 2
+item = 503
+weight = 1
+level_min = 4
+level_max = 4
+nation = 0
+
+[[row]]
+code = 1
+index = 3
+item = 504
+weight = 1
+level_min = 4
+level_max = 4
+nation = 0

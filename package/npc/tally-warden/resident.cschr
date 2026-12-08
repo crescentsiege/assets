@@ -1,0 +1,8 @@
+skeleton="chr/solar_beast_f/beast.skel.glb"
+timeline="npc/banker/base.timeline.glb"
+clips="npc/banker/base.csclips"
+collision="npc/tally-warden/body.part.glb"
+[lod]
+thresholds=[[9.08476, 17.03393, 34.06785, 68.1357]]
+[parts]
+upper="npc/tally-warden/body.part.glb"

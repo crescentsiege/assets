@@ -1,0 +1,218 @@
+# The two war schedules share the Crown pole. The castle clan flies separately.
+[wkc]
+objective_own = "weir.ours"
+objective_other = "weir.theirs"
+objective_colour = 0xffedd49e
+objective_route = "info"
+objective_sound = [
+    { war = 1, owner = 1, sound = 1301 },
+    { war = 1, owner = 2, sound = 1302 },
+    { war = 2, owner = 1, sound = 1303 },
+    { war = 2, owner = 2, sound = 1303 },
+]
+
+[wkc.timer]
+anchor = "hp_bar/war_clock_anchor"
+
+[[wkc.objective_flags]]
+war = 1
+index = 0
+slot = 41
+textures = [
+    { owner = 0, texture = "environment/standards/neutral.ktx2" },
+    { owner = 1, texture = "environment/standards/accord.ktx2" },
+    { owner = 2, texture = "environment/standards/dominion.ktx2" },
+]
+
+[[wkc.objective_flags]]
+war = 1
+index = 5
+slot = 42
+textures = [
+    { owner = 0, texture = "environment/standards/neutral.ktx2" },
+    { owner = 1, texture = "environment/standards/accord.ktx2" },
+    { owner = 2, texture = "environment/standards/dominion.ktx2" },
+]
+
+[[wkc.objective_flags]]
+war = 1
+index = 6
+slot = 43
+textures = [
+    { owner = 0, texture = "environment/standards/neutral.ktx2" },
+    { owner = 1, texture = "environment/standards/accord.ktx2" },
+    { owner = 2, texture = "environment/standards/dominion.ktx2" },
+]
+
+[[wkc.objective_flags]]
+war = 2
+index = 0
+slot = 41
+textures = [
+    { owner = 0, texture = "environment/standards/neutral.ktx2" },
+    { owner = 1, texture = "environment/standards/accord.ktx2" },
+    { owner = 2, texture = "environment/standards/dominion.ktx2" },
+]
+
+[wkc.board]
+empty = "weir.board-empty"
+
+[wkc.siege]
+towns = [{ control = "btn_town", town = 0, message = "weir.town_rate", prompt = "weir.set_rate", changed = "weir.rate_changed" }]
+fee_button = "request:set_fee"
+fee_prompt = "weir.toll_prompt"
+fee_changed = "weir.toll_set"
+no_tax = "weir.no_receipts"
+collect_text = "weir.collect_levy"
+flag_slot = 44
+cancel_confirm = "weir.withdraw"
+dates = "weir.register-dates"
+dates_none = "weir.no-dates"
+no_nation = "weir.no-nation"
+day = { 1 = "weir.sun", 2 = "weir.mon", 3 = "weir.tue", 4 = "weir.wed", 5 = "weir.thu", 6 = "weir.fri", 7 = "weir.sat" }
+kind = { register_from = "weir.reg-open", register_until = "weir.reg-close", siege = "weir.siege-start" }
+
+[wkc.siege.guard]
+btn_sudden = "none"
+
+[[wkc.war_map]]
+window = "minimap"
+full_view = "Group_MiniMap/war_view"
+zones = [3]
+group = "Group_MiniMap/war_marks"
+area = "a{n:02}"
+pictures = [
+    { owner = 0, texture = "ui/front/owners.ktx2", uv = [0, 0, 32, 32] },
+    { owner = 1, texture = "ui/front/owners.ktx2", uv = [32, 0, 64, 32] },
+    { owner = 2, texture = "ui/front/owners.ktx2", uv = [64, 0, 96, 32] },
+]
+totals = { "1" = "standing/total_1", "2" = "standing/total_2" }
+scores = { "1" = "standing/score_1", "2" = "standing/score_2" }
+toggle = "Group_Toggle/flags"
+show = ["Group_MiniMap/war_view", "Group_MiniMap/war_marks", "standing"]
+
+[[wkc.war_map]]
+window = "world_map"
+zones = [3]
+page = 2
+group = "field/war_marks"
+area = "a{n:02}"
+pictures = [
+    { owner = 0, texture = "ui/front/owners.ktx2", uv = [0, 0, 32, 32] },
+    { owner = 1, texture = "ui/front/owners.ktx2", uv = [32, 0, 64, 32] },
+    { owner = 2, texture = "ui/front/owners.ktx2", uv = [64, 0, 96, 32] },
+]
+totals = { "1" = "standing/total_1", "2" = "standing/total_2" }
+scores = { "1" = "standing/score_1", "2" = "standing/score_2" }
+toggle = "flags"
+show = ["field/war_marks", "standing", "legend"]
+
+[wkc.cloak]
+mode = "rows"
+confirm = "guide.cloak.confirm"
+
+[wkc.cloak.price]
+money = "guide.cloak.copper"
+points = "guide.cloak.points"
+
+[[wkc.titles]]
+title = 1
+text = "weir.first_seal"
+
+[wkc.election]
+start_page = 0
+schedule_page = 2
+no_ruler = "weir.vacant"
+nominate_text = "weir.nom_hours"
+no_schedule = "weir.no-dates"
+enter_name = "weir.enter_name"
+bad_name = "weir.bad_name"
+no_clan = "weir.independent"
+
+[[wkc.election.pages]]
+page = 0
+texts = { textmain_full = "weir.office" }
+buttons = [
+  { control = "btn00", label = "weir.nominate", action = "request:schedule", for_nomination = true },
+  { control = "btn01", label = "weir.ballot", action = "request:nominees" },
+  { control = "btn02", label = "weir.read_plans", action = "request:plans" },
+  { control = "btn03", label = "weir.file_plan", action = "window:election_plan" },
+  { control = "btn04", label = "weir.council_business", action = "page:1" }
+]
+
+[[wkc.election.pages]]
+page = 1
+texts = { textmain_full = "weir.council_business" }
+buttons = [
+  { control = "btn00", label = "weir.calendar", action = "request:schedule" },
+  { control = "btn01", label = "weir.petition", action = "choice:impeach" },
+  { control = "btn02", label = "weir.senate_vote", action = "choice:senate_vote" },
+  { control = "btn03", label = "weir.public_vote", action = "choice:public_vote" },
+  { control = "btn04", label = "weir.back_page", action = "back" }
+]
+
+[[wkc.election.pages]]
+page = 2
+texts = { textmain_full = "weir.schedule" }
+buttons = [{ control = "btn00", label = "weir.back_page", action = "back" }]
+
+[wkc.ruler_choice]
+nominate = { text = "weir.nom_confirm", ok = "request:nominate" }
+vote = { text = "weir.vote_confirm", ok = "request:vote" }
+collect = { text = "weir.collect_fund", ok = "request:collect" }
+impeach = { text = "weir.petition_cost", ok = "request:propose" }
+senate_vote = { text = "weir.senate_question", ok = "request:senate_vote", against = "request:senate_vote" }
+public_vote = { text = "weir.public_question", ok = "request:public_vote", against = "request:public_vote" }
+
+[wkc.ruler]
+order_max = 100
+coin_rates = [1, 2, 3]
+exp_rates = [10, 20, 30]
+exp_rates_text = "weir.exp_rates"
+coin_rates_text = "weir.coin_rates"
+same_weather = "weir.same_weather"
+commands = [
+  { word = "weir.order_word", command = "royal_order", args = ["text"] },
+  { word = "weir.prize_word", command = "prize", args = ["name", "amount"] },
+  { word = "weir.coin_word", command = "coin_event", args = ["rate"] },
+  { word = "weir.exp_word", command = "exp_event", args = ["rate"] },
+  { word = "weir.weather_word", command = "weather", args = ["weather"] }
+]
+
+[wkc.treasury]
+amount = "weir.treasury_amount"
+check = "weir.treasury_amount"
+ruler = { 1 = "weir.accord_office", 2 = "weir.dominion_office" }
+citizen = { 1 = "weir.accord_accounts", 2 = "weir.dominion_accounts" }
+have_item = "weir.have_pennant"
+
+[wkc.introduction]
+default = "weir.no_dispatch"
+saved = "weir.saved"
+failed = "weir.failed"
+too_long = "weir.dispatch_long"
+
+[wkc.duel]
+no_party = true
+in_party = "weir.duel_party"
+challenged = "weir.duel_offer"
+waiting = "weir.duel_wait"
+fighting = "weir.duel_start"
+result = { won = "weir.duel_won", lost = "weir.duel_lost", draw = "weir.duel_draw" }
+
+[wkc.arena]
+stadium = { 1 = "weir.court" }
+rule = { 1 = "weir.chief", 2 = "weir.survival" }
+kind = { clan = "weir.clans", single = "weir.singles" }
+state = { waiting = "weir.waiting", playing = "weir.playing" }
+visit = "weir.watch"
+password_prompt = "weir.password"
+count_prompt = "weir.stake_count"
+not_manager = "weir.manager"
+
+[wkc.report]
+max_bytes = 30
+prompt = "weir.reason"
+empty = "weir.empty_reason"
+too_long = "weir.long_reason"
+labels = { cancel = "weir.withdraw_report", close = "weir.close", consent = "weir.consent", object = "weir.object" }

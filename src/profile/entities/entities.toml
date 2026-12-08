@@ -1,0 +1,114 @@
+# First matching ENT-055 hand condition wins.
+[[weapon_kinds]]
+name="mace"
+right=[7]
+
+[[weapon_kinds]]
+name="shield"
+left=[2]
+
+[[weapon_kinds]]
+name="two_handed"
+right=[3]
+
+[[weapon_kinds]]
+name="dagger"
+right=[4]
+
+[[weapon_kinds]]
+name="bow"
+left=[5]
+
+[[weapon_kinds]]
+name="staff"
+right=[6]
+
+[[weapon_kinds]]
+name="one_handed"
+right=[1]
+
+# ENT-057 overlay numbers for the resident trades and creature actions.
+[[actions]]
+id = 1000
+kinds = ["npc"]
+action = "bind_dressing"
+
+[[actions]]
+id = 1001
+kinds = ["npc"]
+action = "fold_cloth"
+
+[[actions]]
+id = 1002
+kinds = ["npc"]
+action = "point_ridge"
+
+[[actions]]
+id = 1003
+kinds = ["npc"]
+action = "salute"
+
+[[actions]]
+id = 1004
+kinds = ["npc"]
+action = "seal_deposit"
+
+[[actions]]
+id = 1005
+kinds = ["npc"]
+action = "strike_anvil"
+
+[[actions]]
+id = 1006
+kinds = ["npc"]
+action = "turn"
+
+[[actions]]
+id = 1100
+kinds = ["monster"]
+action = "bank_leap"
+
+[[actions]]
+id = 1101
+kinds = ["monster"]
+action = "dust_veil"
+
+[[actions]]
+id = 1102
+kinds = ["monster"]
+action = "feint"
+
+[[actions]]
+id = 1103
+kinds = ["monster"]
+action = "ridge_charge"
+
+[[actions]]
+id = 1104
+kinds = ["monster"]
+action = "ripple_breath"
+
+[[actions]]
+id = 1105
+kinds = ["monster"]
+action = "shell_brace"
+
+[[actions]]
+id = 1106
+kinds = ["monster"]
+action = "shoulder_rush"
+
+[[actions]]
+id = 1107
+kinds = ["monster"]
+action = "slab_fall"
+
+[[actions]]
+id = 1108
+kinds = ["monster"]
+action = "crest_spray"
+
+[[actions]]
+id = 1109
+kinds = ["monster"]
+action = "fold_jab"

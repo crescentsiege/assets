@@ -1,0 +1,8 @@
+skeleton="chr/solar_beast_m/starter.skel.glb"
+timeline="npc/guard/base.timeline.glb"
+clips="npc/guard/base.csclips"
+collision="npc/sun-herald/body.part.glb"
+[lod]
+thresholds=[[8.86109, 16.61454, 33.22908, 66.45817]]
+[parts]
+upper="npc/sun-herald/body.part.glb"

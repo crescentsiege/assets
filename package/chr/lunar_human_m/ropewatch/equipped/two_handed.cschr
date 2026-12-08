@@ -1,0 +1,21 @@
+skeleton = "chr/lunar_human_m/starter.skel.glb"
+timeline = "chr/lunar_human_m/tideguard/equipped/two_handed.timeline.glb"
+clips = "chr/lunar_human_m/base.csclips"
+
+[layers]
+lower = { first = 1, last = 7 }
+upper = { first = 8, last = 17 }
+
+[lod]
+thresholds = [[9.99579, 18.7421, 37.4842, 74.96839]]
+
+[parts]
+upper = "chr/lunar_human_m/ropewatch/upper.part.glb"
+lower = "chr/lunar_human_m/ropewatch/lower.part.glb"
+head = "chr/lunar_human_m/head.part.glb"
+hair = "chr/lunar_human_m/hair.part.glb"
+hands = "chr/lunar_human_m/hands.part.glb"
+feet = "chr/lunar_human_m/feet.part.glb"
+
+[plugs]
+right = "item/melee/towpath/rivet-shear.csplug"

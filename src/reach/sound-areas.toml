@@ -1,0 +1,51 @@
+[[sound_sets]]
+loops = [{sound="sound/ambience/reach/market-green.opus"},{},{},{}]
+music = "music/reach/lanterns-on-the-green.opus"
+[[sound_sets]]
+loops = [{sound="sound/ambience/reach/lake-margin.opus"},{},{},{}]
+music = "music/reach/lanterns-on-the-green.opus"
+[[sound_sets]]
+loops = [{sound="sound/ambience/reach/beech-canopy.opus"},{},{},{}]
+music = "music/reach/under-the-watchfires.opus"
+[[sound_sets]]
+loops = [{sound="sound/ambience/reach/hollow-stone.opus"},{},{},{}]
+music = "music/reach/under-the-watchfires.opus"
+[[sound_sets]]
+loops = [{sound="sound/ambience/reach/market-green.opus"},{sound="sound/ambience/riverwork/dyers-rail.opus"},{},{}]
+music = "music/reach/lanterns-on-the-green.opus"
+[[sound_areas]]
+min = [0,0]
+max = [60,26]
+set = 0
+[[sound_areas]]
+min = [0,26]
+max = [23,45]
+set = 0
+[[sound_areas]]
+min = [23,26]
+max = [42,45]
+set = 4
+[[sound_areas]]
+min = [42,26]
+max = [60,45]
+set = 0
+[[sound_areas]]
+min = [0,45]
+max = [60,54]
+set = 0
+[[sound_areas]]
+min = [60,0]
+max = [128,54]
+set = 1
+[[sound_areas]]
+min = [0,54]
+max = [99,128]
+set = 2
+[[sound_areas]]
+min = [99,54]
+max = [128,81]
+set = 2
+[[sound_areas]]
+min = [99,81]
+max = [128,128]
+set = 3

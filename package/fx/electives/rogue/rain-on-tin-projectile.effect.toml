@@ -1,0 +1,51 @@
+life = 1.15
+speed = 16
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/electives/rogue/quill.ktx2"]
+frame_rate = 0
+life = 1.15
+fade_in = 0.035
+fade_out = 0.14
+offset = [0, 0, 0]
+velocity = [0.0, 0.0, 0.0]
+[part.billboard]
+board_count = 1
+width = 1.05
+height = 0.6
+grow = [0.06956521739130435, 0.026086956521739132]
+turn_axis = [0, 0, 1]
+turn_rate = 0.0
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/electives/rogue/barb.ktx2"]
+frame_rate = 0
+life = 1.012
+fade_in = 0.009
+fade_out = 0.1
+offset = [0, 0, 0]
+velocity = [0.0, 0.0, 0.0]
+[part.particle]
+max_particles = 30
+no_thinning = true
+emit = "spread"
+burst = 5
+emit_interval = 0.045
+size_min = 0.06
+size_max = 0.15
+life_min = 0.1
+life_max = 0.18
+box_min = [-0.16, -0.05, -0.12]
+box_max = [0.16, 0.15, 0.12]
+emit_direction = [0, 0, -1]
+spread = 35
+speed = 1.4
+gravity = 0.35
+grow = [-0.18, -0.18]
+keys = ["#8bc9aaff", "#398f82f0", "#398f8282", "#398f8200"]

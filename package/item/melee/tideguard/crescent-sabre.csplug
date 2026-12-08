@@ -1,0 +1,14 @@
+mesh = "item/melee/tideguard/crescent-sabre.glb"
+joint = "hand_r"
+offset = [-0.012, -0.081, 0.016]
+rotation = [0.70710678, 0, 0, 0.70710678]
+
+[material]
+texture = "item/melee/tideguard/crescent-sabre.ktx2"
+colour_op = "texture"
+
+[trail]
+steps = 9
+point_a = 0.1000
+point_b = 0.9900
+colour = [153, 205, 239, 202]

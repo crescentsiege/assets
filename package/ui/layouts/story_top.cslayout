@@ -1,0 +1,25 @@
+format = 1
+design_size = [1024, 768]
+
+[root]
+kind = "window"
+id = "story_top"
+rect = [0, 128, 1024, 768]
+
+[[root.children]]
+kind = "image"
+id = "img_background"
+rect = [0, 0, 1024, 640]
+texture = "ui/sedge/drowned-weir.ktx2"
+uv = [0, 105, 1024, 745]
+
+[[root.children]]
+kind = "text"
+id = "str_story"
+rect = [32, 548, 992, 606]
+font = { role = "title", size = 19 }
+text = { literal = "" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true

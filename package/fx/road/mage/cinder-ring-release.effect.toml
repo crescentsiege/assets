@@ -1,0 +1,44 @@
+life = 0.72
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/road/mage/cinder-ring.ktx2"]
+life = 0.72
+fade_in = 0.06
+fade_out = 0.18
+offset = [0, 0, 0]
+velocity = [0, 0.5, 0]
+[part.billboard]
+board_count = 1
+width = 1.56
+height = 1.31
+grow = [0.3033333333333334, 0.2547222222222223]
+turn_axis = [0, 0, 1]
+turn_rate = -0.7500000000000001
+
+[[part]]
+kind = "particle"
+frames = ["fx/starter/mage/mote-0.ktx2"]
+address = "clamp"
+blend = ["src_alpha", "one"]
+life = 0.5472
+fade_out = 0.144
+offset = [0, 0, 0]
+[part.particle]
+max_particles = 24
+emit = "spread"
+burst = 4
+emit_interval = 0.09
+size_min = 0.025
+size_max = 0.085
+life_min = 0.14
+life_max = 0.28
+box_min = [-0.22, -0.09, -0.12]
+box_max = [0.22, 0.09, 0.12]
+emit_direction = [0, 1, 0]
+spread = 80
+speed = 0.82
+gravity = 0.38
+keys = ["#f4ac62b0", "#b4502990", "#b4502900"]

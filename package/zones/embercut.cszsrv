@@ -1,0 +1,94 @@
+format = 1
+walk_grid = "zones/embercut.cswalk"
+
+[start]
+position = [41, 5.10506, 52]
+heading = 1.2
+
+[[bind]]
+id = 15
+nation = 2
+position = [96, 17.3301, 87]
+heading = 1.1
+radius = 0.6
+
+[[object]]
+event_id = 901
+service = "bind"
+bind = 15
+position = [94, 17.31179, 87]
+nation = 2
+range = 3.5
+
+[[bind]]
+id = 16
+nation = 2
+position = [144, 22.45054, 121]
+heading = 1.1
+radius = 0.6
+
+[[object]]
+event_id = 902
+service = "bind"
+bind = 16
+position = [142, 22.45615, 121]
+nation = 2
+range = 3.5
+
+[[warp]]
+id = 24
+nations = [2]
+trigger = { circle = [31, 56, 1.0] }
+to_zone = 2
+to_position = [36, 3.93536, 51]
+to_heading = 1.15
+spread = 0
+
+[[warp]]
+id = 30
+nations = [2]
+trigger = { circle = [142, 103, 1.0] }
+to_zone = 3
+to_position = [448, 5.49764, 256]
+to_heading = 1.4
+spread = 0
+
+[[spawn]]
+template = 254
+position = [92, 17.38381, 92]
+heading = 1.48
+count = 1
+move = "stand"
+respawn = 30
+
+[[spawn]]
+template = 255
+position = [107, 17.55496, 94]
+heading = -1.22
+count = 1
+move = "stand"
+respawn = 30
+
+[[spawn]]
+template = 256
+position = [129, 22.21323, 114]
+heading = -1.78
+count = 1
+move = "stand"
+respawn = 30
+
+[[spawn]]
+template = 261
+position = [44, 5.07796, 49]
+heading = 2.4
+count = 1
+move = "stand"
+respawn = 30
+
+[[spawn]]
+template = 301
+position = [50, 5.23983, 55]
+heading = 1.0
+count = 1
+move = "stand"
+respawn = 20

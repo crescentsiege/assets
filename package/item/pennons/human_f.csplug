@@ -1,0 +1,6 @@
+mesh = "item/pennons/human_f.glb"
+joint = "chest"
+
+[material]
+texture = "item/pennons/accord.ktx2"
+colour_op = "texture"

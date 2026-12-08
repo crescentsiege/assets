@@ -1,0 +1,239 @@
+[[cue]]
+id = 451
+event = "creature.reed-skipper-call"
+kind = "positional"
+asset = "sound/starter/wildlife/reed-skipper-call.opus"
+
+[[cue]]
+id = 452
+event = "creature.reed-skipper-attack"
+kind = "positional"
+asset = "sound/starter/wildlife/reed-skipper-attack.opus"
+
+[[cue]]
+id = 453
+event = "creature.reed-skipper-hit"
+kind = "positional"
+asset = "sound/starter/wildlife/reed-skipper-hit.opus"
+
+[[cue]]
+id = 454
+event = "creature.reed-skipper-death"
+kind = "positional"
+asset = "sound/starter/wildlife/reed-skipper-death.opus"
+
+[[cue]]
+id = 455
+event = "creature.reed-skipper-special"
+kind = "positional"
+asset = "sound/starter/wildlife/reed-skipper-special.opus"
+
+[[cue]]
+id = 456
+event = "creature.waxwing-moth-call"
+kind = "positional"
+asset = "sound/starter/wildlife/waxwing-moth-call.opus"
+
+[[cue]]
+id = 457
+event = "creature.waxwing-moth-attack"
+kind = "positional"
+asset = "sound/starter/wildlife/waxwing-moth-attack.opus"
+
+[[cue]]
+id = 458
+event = "creature.waxwing-moth-hit"
+kind = "positional"
+asset = "sound/starter/wildlife/waxwing-moth-hit.opus"
+
+[[cue]]
+id = 459
+event = "creature.waxwing-moth-death"
+kind = "positional"
+asset = "sound/starter/wildlife/waxwing-moth-death.opus"
+
+[[cue]]
+id = 460
+event = "creature.waxwing-moth-special"
+kind = "positional"
+asset = "sound/starter/wildlife/waxwing-moth-special.opus"
+
+[[cue]]
+id = 461
+event = "creature.bramble-vixen-call"
+kind = "positional"
+asset = "sound/starter/wildlife/bramble-vixen-call.opus"
+
+[[cue]]
+id = 462
+event = "creature.bramble-vixen-attack"
+kind = "positional"
+asset = "sound/starter/wildlife/bramble-vixen-attack.opus"
+
+[[cue]]
+id = 463
+event = "creature.bramble-vixen-hit"
+kind = "positional"
+asset = "sound/starter/wildlife/bramble-vixen-hit.opus"
+
+[[cue]]
+id = 464
+event = "creature.bramble-vixen-death"
+kind = "positional"
+asset = "sound/starter/wildlife/bramble-vixen-death.opus"
+
+[[cue]]
+id = 465
+event = "creature.bramble-vixen-special"
+kind = "positional"
+asset = "sound/starter/wildlife/bramble-vixen-special.opus"
+
+[[cue]]
+id = 466
+event = "creature.slateback-boar-call"
+kind = "positional"
+asset = "sound/starter/wildlife/slateback-boar-call.opus"
+
+[[cue]]
+id = 467
+event = "creature.slateback-boar-attack"
+kind = "positional"
+asset = "sound/starter/wildlife/slateback-boar-attack.opus"
+
+[[cue]]
+id = 468
+event = "creature.slateback-boar-hit"
+kind = "positional"
+asset = "sound/starter/wildlife/slateback-boar-hit.opus"
+
+[[cue]]
+id = 469
+event = "creature.slateback-boar-death"
+kind = "positional"
+asset = "sound/starter/wildlife/slateback-boar-death.opus"
+
+[[cue]]
+id = 470
+event = "creature.slateback-boar-special"
+kind = "positional"
+asset = "sound/starter/wildlife/slateback-boar-special.opus"
+
+[[cue]]
+id = 471
+event = "creature.bellcap-crawler-call"
+kind = "positional"
+asset = "sound/starter/wildlife/bellcap-crawler-call.opus"
+
+[[cue]]
+id = 472
+event = "creature.bellcap-crawler-attack"
+kind = "positional"
+asset = "sound/starter/wildlife/bellcap-crawler-attack.opus"
+
+[[cue]]
+id = 473
+event = "creature.bellcap-crawler-hit"
+kind = "positional"
+asset = "sound/starter/wildlife/bellcap-crawler-hit.opus"
+
+[[cue]]
+id = 474
+event = "creature.bellcap-crawler-death"
+kind = "positional"
+asset = "sound/starter/wildlife/bellcap-crawler-death.opus"
+
+[[cue]]
+id = 475
+event = "creature.bellcap-crawler-special"
+kind = "positional"
+asset = "sound/starter/wildlife/bellcap-crawler-special.opus"
+
+[[cue]]
+id = 476
+event = "creature.scree-ram-call"
+kind = "positional"
+asset = "sound/starter/wildlife/scree-ram-call.opus"
+
+[[cue]]
+id = 477
+event = "creature.scree-ram-attack"
+kind = "positional"
+asset = "sound/starter/wildlife/scree-ram-attack.opus"
+
+[[cue]]
+id = 478
+event = "creature.scree-ram-hit"
+kind = "positional"
+asset = "sound/starter/wildlife/scree-ram-hit.opus"
+
+[[cue]]
+id = 479
+event = "creature.scree-ram-death"
+kind = "positional"
+asset = "sound/starter/wildlife/scree-ram-death.opus"
+
+[[cue]]
+id = 480
+event = "creature.scree-ram-special"
+kind = "positional"
+asset = "sound/starter/wildlife/scree-ram-special.opus"
+
+[[cue]]
+id = 481
+event = "creature.hollow-warden-call"
+kind = "positional"
+asset = "sound/starter/wildlife/hollow-warden-call.opus"
+
+[[cue]]
+id = 482
+event = "creature.hollow-warden-attack"
+kind = "positional"
+asset = "sound/starter/wildlife/hollow-warden-attack.opus"
+
+[[cue]]
+id = 483
+event = "creature.hollow-warden-hit"
+kind = "positional"
+asset = "sound/starter/wildlife/hollow-warden-hit.opus"
+
+[[cue]]
+id = 484
+event = "creature.hollow-warden-death"
+kind = "positional"
+asset = "sound/starter/wildlife/hollow-warden-death.opus"
+
+[[cue]]
+id = 485
+event = "creature.hollow-warden-special"
+kind = "positional"
+asset = "sound/starter/wildlife/hollow-warden-special.opus"
+
+[[cue]]
+id = 486
+event = "creature.pool-drake-call"
+kind = "positional"
+asset = "sound/starter/wildlife/pool-drake-call.opus"
+
+[[cue]]
+id = 487
+event = "creature.pool-drake-attack"
+kind = "positional"
+asset = "sound/starter/wildlife/pool-drake-attack.opus"
+
+[[cue]]
+id = 488
+event = "creature.pool-drake-hit"
+kind = "positional"
+asset = "sound/starter/wildlife/pool-drake-hit.opus"
+
+[[cue]]
+id = 489
+event = "creature.pool-drake-death"
+kind = "positional"
+asset = "sound/starter/wildlife/pool-drake-death.opus"
+
+[[cue]]
+id = 490
+event = "creature.pool-drake-special"
+kind = "positional"
+asset = "sound/starter/wildlife/pool-drake-special.opus"

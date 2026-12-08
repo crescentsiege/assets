@@ -1,0 +1,14 @@
+mesh = "item/melee/hearth/fluted-mace.glb"
+joint = "hand_r"
+offset = [-0.012, -0.081, 0.016]
+rotation = [0.70710678, 0, 0, 0.70710678]
+
+[material]
+texture = "item/melee/hearth/fluted-mace.ktx2"
+colour_op = "texture"
+
+[trail]
+steps = 9
+point_a = 0.3800
+point_b = 0.6100
+colour = [249, 160, 71, 202]

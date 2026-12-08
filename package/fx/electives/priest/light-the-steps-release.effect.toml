@@ -1,0 +1,84 @@
+life = 1.05
+speed = 0
+
+[[part]]
+kind = "ground"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/electives/priest/cord.ktx2"]
+frame_rate = 0
+life = 1.05
+fade_in = 0.035
+fade_out = 0.14
+offset = [0, 0.04, 0]
+velocity = [0.0, 0.0, 0.0]
+[part.ground]
+size = [0.82, 0.82]
+grow = [5.6190476190476195, 5.6190476190476195]
+lift = 0.06
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/electives/priest/cord.ktx2"]
+frame_rate = 0
+life = 0.7140000000000001
+fade_in = 0.055
+fade_out = 0.22
+offset = [0, 0.72, -0.36]
+velocity = [0, 0.5428571428571428, -0.22857142857142856]
+[part.billboard]
+board_count = 1
+width = 1.55
+height = 1.18
+grow = [0.5047619047619047, 0.6095238095238095]
+turn_axis = [0, 0, 1]
+turn_rate = 0.18095238095238095
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/electives/priest/cord.ktx2"]
+frame_rate = 0
+life = 0.525
+fade_in = 0.009
+fade_out = 0.1
+offset = [0, 0.04, 0]
+velocity = [0.0, 0.0, 0.0]
+[part.particle]
+max_particles = 30
+no_thinning = true
+emit = "spread"
+burst = 9
+emit_interval = 0.068
+size_min = 0.13
+size_max = 0.32
+life_min = 0.14
+life_max = 0.29
+box_min = [-0.16, -0.05, -0.12]
+box_max = [0.16, 0.15, 0.12]
+emit_direction = [0, 1, 0]
+spread = 134
+speed = 2.5
+gravity = 1.6
+grow = [-0.18, -0.18]
+keys = ["#cdb1d8ff", "#865da5f0", "#865da582", "#865da500"]
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/road/priest/light-the-steps.ktx2"]
+life = 1.05
+fade_in = 0.06
+fade_out = 0.18
+offset = [0, 0.16, 0]
+velocity = [0, 0.3142857142857143, 0]
+[part.billboard]
+board_count = 1
+width = 2.18
+height = 1.39
+grow = [0.2906666666666667, 0.18533333333333332]
+turn_axis = [0, 0, 1]
+turn_rate = 0.06666666666666667

@@ -1,0 +1,241 @@
+format = 1
+design_size = [1024, 768]
+
+[root]
+kind = "window"
+id = "count_dialog"
+rect = [0, 0, 322, 204]
+styles = ["exclusive_mouse"]
+
+[[root.children]]
+kind = "window"
+id = "base_tradeedit"
+rect = [0, 0, 322, 204]
+
+[[root.children.children]]
+kind = "window"
+id = ""
+rect = [0, 0, 322, 204]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 13, 13]
+texture = "ui/skin/enamel.ktx2"
+uv = [534, 158, 547, 171]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [13, 0, 309, 13]
+texture = "ui/skin/enamel.ktx2"
+uv = [547, 158, 695, 171]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [309, 0, 322, 13]
+texture = "ui/skin/enamel.ktx2"
+uv = [695, 158, 708, 171]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 13, 13, 191]
+texture = "ui/skin/enamel.ktx2"
+uv = [534, 171, 547, 275]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [13, 13, 309, 191]
+texture = "ui/skin/enamel.ktx2"
+uv = [547, 171, 695, 275]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [309, 13, 322, 191]
+texture = "ui/skin/enamel.ktx2"
+uv = [695, 171, 708, 275]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 191, 13, 204]
+texture = "ui/skin/enamel.ktx2"
+uv = [534, 275, 547, 288]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [13, 191, 309, 204]
+texture = "ui/skin/enamel.ktx2"
+uv = [547, 275, 695, 288]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [309, 191, 322, 204]
+texture = "ui/skin/enamel.ktx2"
+uv = [695, 275, 708, 288]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [13, 13, 309, 61]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [859, 292, 1019, 340]
+
+[[root.children.children]]
+kind = "text"
+id = "String_PersonTradeEdit_Msg"
+rect = [48, 14, 278, 49]
+font = { role = "title", size = 17 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "area"
+id = "area_trade_icon"
+rect = [35, 81, 79, 125]
+area_kind = "icon"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 44, 44]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children.children]]
+kind = "entry"
+id = "edit_trade"
+rect = [94, 85, 284, 122]
+password = false
+max_bytes = 20
+font = { role = "ui", size = 12 }
+digits = true
+replace_on_first_key = true
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 190, 37]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [642, 74, 811, 106]
+
+[[root.children.children.children]]
+kind = "text"
+id = "value"
+rect = [9, 1, 181, 36]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "button"
+id = "btn_ok"
+rect = [35, 147, 147, 179]
+mode = "push"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 112, 32]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 112, 32]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 112, 32]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 112, 32]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 111, 32]
+font = { role = "ui", size = 11 }
+text = { literal = "Accept" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "button"
+id = "btn_cancel"
+rect = [161, 147, 284, 179]
+mode = "push"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 123, 32]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 123, 32]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 123, 32]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 123, 32]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 122, 32]
+font = { role = "ui", size = 11 }
+text = { literal = "Cancel" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true

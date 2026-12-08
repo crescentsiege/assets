@@ -1,0 +1,9 @@
+skeleton = "npc/bellcap-crawler/creature.skel.glb"
+timeline = "npc/bellcap-crawler/base.timeline.glb"
+clips = "npc/bellcap-crawler/base.csclips"
+
+[lod]
+thresholds = [[11.02705, 20.67571, 41.35143, 82.70285]]
+
+[parts]
+upper = "npc/bellcap-crawler/body.part.glb"

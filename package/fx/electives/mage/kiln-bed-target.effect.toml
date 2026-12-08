@@ -1,0 +1,84 @@
+life = 1.08
+speed = 0
+
+[[part]]
+kind = "ground"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/electives/mage/flame.ktx2"]
+frame_rate = 0
+life = 1.08
+fade_in = 0.035
+fade_out = 0.14
+offset = [0, 0.05, 0]
+velocity = [0.0, 0.0, 0.0]
+[part.ground]
+size = [0.77, 0.77]
+grow = [4.305555555555555, 4.305555555555555]
+lift = 0.06
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/electives/mage/flame.ktx2"]
+frame_rate = 0
+life = 0.7344
+fade_in = 0.055
+fade_out = 0.22
+offset = [0, 0.72, -0.36]
+velocity = [0, 0.5277777777777777, -0.2222222222222222]
+[part.billboard]
+board_count = 1
+width = 1.55
+height = 1.18
+grow = [0.49074074074074076, 0.5925925925925926]
+turn_axis = [0, 0, 1]
+turn_rate = 0.17592592592592593
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/electives/mage/flame.ktx2"]
+frame_rate = 0
+life = 0.54
+fade_in = 0.009
+fade_out = 0.1
+offset = [0, 0.05, 0]
+velocity = [0.0, 0.0, 0.0]
+[part.particle]
+max_particles = 30
+no_thinning = true
+emit = "spread"
+burst = 9
+emit_interval = 0.068
+size_min = 0.13
+size_max = 0.32
+life_min = 0.14
+life_max = 0.29
+box_min = [-0.16, -0.05, -0.12]
+box_max = [0.16, 0.15, 0.12]
+emit_direction = [0, 1, 0]
+spread = 134
+speed = 2.5
+gravity = 1.6
+grow = [-0.18, -0.18]
+keys = ["#edaa54ff", "#be4c27f0", "#be4c2782", "#be4c2700"]
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/road/mage/kiln-bed.ktx2"]
+life = 1.08
+fade_in = 0.06
+fade_out = 0.18
+offset = [0, 0.16, 0]
+velocity = [0, 0.25, 0]
+[part.billboard]
+board_count = 1
+width = 2.21
+height = 1.14
+grow = [0.28648148148148145, 0.14777777777777776]
+turn_axis = [0, 0, 1]
+turn_rate = 0.09259259259259259

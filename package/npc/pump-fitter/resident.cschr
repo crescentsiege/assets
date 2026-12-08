@@ -1,0 +1,7 @@
+skeleton="npc/smith/resident.skel.glb"
+timeline="npc/smith/base.timeline.glb"
+clips="npc/smith/base.csclips"
+[lod]
+thresholds=[[9.10657, 17.07481, 34.14963, 68.29925]]
+[parts]
+upper="npc/pump-fitter/body.part.glb"

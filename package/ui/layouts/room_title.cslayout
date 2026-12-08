@@ -1,0 +1,26 @@
+format = 1
+design_size = [1024, 768]
+
+[root]
+kind = "window"
+id = "room_title"
+rect = [0, 0, 244, 40]
+
+[[root.children]]
+kind = "image"
+id = "img_secret"
+rect = [4, 5, 32, 33]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [234, 158, 292, 216]
+
+[[root.children]]
+kind = "text"
+id = "str_room_name"
+rect = [41, 3, 233, 35]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true

@@ -1,0 +1,90 @@
+
+[[cue]]
+id = 1900
+event = "terrace.datum-tap"
+kind = "positional"
+asset = "sound/terrace/datum-tap.opus"
+
+[[cue]]
+id = 1901
+event = "terrace.float-bump"
+kind = "positional"
+asset = "sound/terrace/float-bump.opus"
+
+[[cue]]
+id = 1902
+event = "terrace.wire-pluck"
+kind = "positional"
+asset = "sound/terrace/wire-pluck.opus"
+
+[[cue]]
+id = 1903
+event = "terrace.outlet-bell"
+kind = "positional"
+asset = "sound/terrace/outlet-bell.opus"
+
+[[cue]]
+id = 1904
+event = "terrace.heron-call"
+kind = "positional"
+asset = "sound/terrace/heron-call.opus"
+
+[[cue]]
+id = 1905
+event = "terrace.bill-jab"
+kind = "positional"
+asset = "sound/terrace/bill-jab.opus"
+
+[[cue]]
+id = 1906
+event = "terrace.wing-beat"
+kind = "positional"
+asset = "sound/terrace/wing-beat.opus"
+
+[[cue]]
+id = 1907
+event = "terrace.heron-fall"
+kind = "positional"
+asset = "sound/terrace/heron-fall.opus"
+
+[[cue]]
+id = 1908
+event = "terrace.drake-draw"
+kind = "positional"
+asset = "sound/terrace/drake-draw.opus"
+
+[[cue]]
+id = 1909
+event = "terrace.crest-spray"
+kind = "positional"
+asset = "sound/terrace/crest-spray.opus"
+
+[[cue]]
+id = 1910
+event = "terrace.drake-click"
+kind = "positional"
+asset = "sound/terrace/drake-click.opus"
+
+[[cue]]
+id = 1911
+event = "terrace.drake-settle"
+kind = "positional"
+asset = "sound/terrace/drake-settle.opus"
+
+[[cue]]
+id = 1912
+event = "terrace.the-common-mark"
+kind = "music"
+asset = "music/terrace/the-common-mark.opus"
+
+[[cue]]
+id = 1913
+event = "terrace.wind-on-wire"
+kind = "positional"
+asset = "sound/ambience/terrace/wind-on-wire.opus"
+
+[[cue]]
+id = 1914
+event = "terrace.outlet-surge"
+kind = "positional"
+asset = "sound/ambience/terrace/outlet-surge.opus"

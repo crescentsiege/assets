@@ -1,0 +1,8 @@
+skeleton="chr/human_f/human.skel.glb"
+timeline="npc/smith/base.timeline.glb"
+clips="npc/smith/base.csclips"
+collision="npc/tilewright/body.part.glb"
+[lod]
+thresholds=[[10.22599, 19.17374, 38.34747, 76.69495]]
+[parts]
+upper="npc/tilewright/body.part.glb"

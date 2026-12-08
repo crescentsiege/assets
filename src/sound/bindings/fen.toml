@@ -1,0 +1,90 @@
+
+[[cue]]
+id = 1700
+event = "fen.wick-click"
+kind = "positional"
+asset = "sound/fen/wick-click.opus"
+
+[[cue]]
+id = 1701
+event = "fen.cane-creak"
+kind = "positional"
+asset = "sound/fen/cane-creak.opus"
+
+[[cue]]
+id = 1702
+event = "fen.bottle-chime"
+kind = "positional"
+asset = "sound/fen/bottle-chime.opus"
+
+[[cue]]
+id = 1703
+event = "fen.float-knock"
+kind = "positional"
+asset = "sound/fen/float-knock.opus"
+
+[[cue]]
+id = 1704
+event = "fen.gnat-wings"
+kind = "positional"
+asset = "sound/fen/gnat-wings.opus"
+
+[[cue]]
+id = 1705
+event = "fen.gnat-dart"
+kind = "positional"
+asset = "sound/fen/gnat-dart.opus"
+
+[[cue]]
+id = 1706
+event = "fen.gnat-recoil"
+kind = "positional"
+asset = "sound/fen/gnat-recoil.opus"
+
+[[cue]]
+id = 1707
+event = "fen.gnat-fall"
+kind = "positional"
+asset = "sound/fen/gnat-fall.opus"
+
+[[cue]]
+id = 1708
+event = "fen.fenback-throat"
+kind = "positional"
+asset = "sound/fen/fenback-throat.opus"
+
+[[cue]]
+id = 1709
+event = "fen.fenback-splash"
+kind = "positional"
+asset = "sound/fen/fenback-splash.opus"
+
+[[cue]]
+id = 1710
+event = "fen.fenback-grunt"
+kind = "positional"
+asset = "sound/fen/fenback-grunt.opus"
+
+[[cue]]
+id = 1711
+event = "fen.fenback-sink"
+kind = "positional"
+asset = "sound/fen/fenback-sink.opus"
+
+[[cue]]
+id = 1712
+event = "fen.lights-across-peat"
+kind = "music"
+asset = "music/fen/lights-across-peat.opus"
+
+[[cue]]
+id = 1713
+event = "fen.pool-crickets"
+kind = "positional"
+asset = "sound/ambience/fen/pool-crickets.opus"
+
+[[cue]]
+id = 1714
+event = "fen.under-the-boards"
+kind = "positional"
+asset = "sound/ambience/fen/under-the-boards.opus"

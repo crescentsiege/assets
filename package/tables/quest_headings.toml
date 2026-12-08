@@ -1,0 +1,49 @@
+[[row]]
+id = 2
+title = "ferry.heading"
+order = 2
+
+[[row]]
+id = 1
+title = "banks.heading"
+order = 1
+
+[[row]]
+id = 5
+title = "chalk.heading"
+order = 5
+
+[[row]]
+id = 6
+title = "fen.heading"
+order = 6
+
+[[row]]
+id = 7
+title = "copper.heading"
+order = 7
+
+[[row]]
+id = 8
+title = "terrace.heading"
+order = 8
+
+[[row]]
+id = 9
+title = "zone.stillmere.name"
+order = 19
+
+[[row]]
+id = 10
+title = "zone.embercut.name"
+order = 20
+
+[[row]]
+id = 3
+title = "zone.weir.name"
+order = 13
+
+[[row]]
+id = 4
+title = "zone.spillway.name"
+order = 14

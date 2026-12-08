@@ -1,0 +1,21 @@
+life = 5
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/electives/rogue/hitch.ktx2"]
+frame_rate = 0
+life = 5
+fade_in = 0.14
+fade_out = 0.14
+offset = [0, 0.46, 0]
+velocity = [0.0, 0.026000000000000002, 0.0]
+[part.billboard]
+board_count = 1
+width = 1.45
+height = 0.62
+grow = [0.018, 0.024]
+turn_axis = [0, 0, 1]
+turn_rate = 0.036

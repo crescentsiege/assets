@@ -1,0 +1,9 @@
+skeleton = "npc/silt-heron/creature.skel.glb"
+timeline = "npc/silt-heron/base.timeline.glb"
+clips = "npc/silt-heron/base.csclips"
+
+[lod]
+thresholds = [[9.85941, 18.4864, 36.9728, 73.9456]]
+
+[parts]
+upper = "npc/silt-heron/body.part.glb"

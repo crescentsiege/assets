@@ -1,0 +1,9 @@
+skeleton = "npc/waxwing-moth/creature.skel.glb"
+timeline = "npc/waxwing-moth/base.timeline.glb"
+clips = "npc/waxwing-moth/base.csclips"
+
+[lod]
+thresholds = [[14.17493, 26.57799, 53.15599, 106.31198]]
+
+[parts]
+upper = "npc/waxwing-moth/body.part.glb"

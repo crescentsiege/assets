@@ -1,0 +1,38 @@
+[mch.stall]
+board_when = "!gm"
+
+[mch.cells.stall_setup]
+stall = ["wares_0", "wares_1", "wares_2", "wares_3", "wares_4", "wares_5", "wares_6", "wares_7"]
+stall_counts = ["n_0", "n_1", "n_2", "n_3", "n_4", "n_5", "n_6", "n_7"]
+copy = ["bag_0", "bag_1", "bag_2", "bag_3", "bag_4", "bag_5", "bag_6", "bag_7", "bag_8", "bag_9", "bag_10", "bag_11", "bag_12", "bag_13", "bag_14", "bag_15", "bag_16", "bag_17", "bag_18", "bag_19", "bag_20", "bag_21", "bag_22", "bag_23", "bag_24", "bag_25", "bag_26", "bag_27", "bag_28", "bag_29", "bag_30", "bag_31"]
+
+[mch.cells.stall_buy]
+stall = ["wares_0", "wares_1", "wares_2", "wares_3", "wares_4", "wares_5", "wares_6", "wares_7"]
+stall_counts = ["n_0", "n_1", "n_2", "n_3", "n_4", "n_5", "n_6", "n_7"]
+copy = ["bag_0", "bag_1", "bag_2", "bag_3", "bag_4", "bag_5", "bag_6", "bag_7", "bag_8", "bag_9", "bag_10", "bag_11", "bag_12", "bag_13", "bag_14", "bag_15", "bag_16", "bag_17", "bag_18", "bag_19", "bag_20", "bag_21", "bag_22", "bag_23", "bag_24", "bag_25", "bag_26", "bag_27", "bag_28", "bag_29", "bag_30", "bag_31"]
+
+[[mch.stall.styles]]
+style = 0
+model = "obj/blocking/market/boatside-stall.glb"
+offset = 0.8
+board = "stall_board"
+board_gap = 20
+board_cells = 4
+
+[mch.cells.stall_board]
+board = ["good_0", "good_1", "good_2", "good_3"]
+
+[[mch.stall.styles]]
+style = 1
+model = "obj/blocking/market/boatside-stall.glb"
+offset = 0.8
+board = "solar_stall_board"
+board_gap = 20
+board_cells = 4
+
+[mch.cells.solar_stall_board]
+board = ["good_0", "good_1", "good_2", "good_3"]
+
+[mch.cells.mall]
+mall = ["wares_0", "wares_1", "wares_2", "wares_3", "wares_4", "wares_5", "wares_6", "wares_7"]
+mall_counts = ["n_0", "n_1", "n_2", "n_3", "n_4", "n_5", "n_6", "n_7"]

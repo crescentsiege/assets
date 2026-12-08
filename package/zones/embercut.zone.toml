@@ -1,0 +1,1738 @@
+terrain="terrain/embercut.csterrain"
+ray_top=80
+[grid]
+sub_cell_size=2
+sub_cells_per_cell=8
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[12.1208, 6.3443, 35.5191]
+rotation=[0, 0.9917812, 0, 0.1279456]
+scale=[1.6079, 1.227, 1.227]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[19.2634, 6.5541, 36.1183]
+rotation=[0, 0.999668, 0, -0.0257655]
+scale=[1.0525, 1.0605, 1.0605]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[24.0865, 6.8364, 35.8411]
+rotation=[0, 0.9998748, 0, -0.0158228]
+scale=[1.747, 1.0171, 1.0171]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[33.3188, 6.4074, 36.7728]
+rotation=[0, 0.9931555, 0, 0.1167993]
+scale=[1.3504, 1.0787, 1.0787]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[39.9718, 6.8651, 38.3612]
+rotation=[0, 0.9965794, 0, 0.0826404]
+scale=[1.5953, 1.0402, 1.0402]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[48.3305, 7.1203, 37.3334]
+rotation=[0, 0.9669753, 0, -0.25487]
+scale=[1.8808, 0.9505, 0.9505]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[77.5181, 6.5847, 35.4437]
+rotation=[0, 0.8961624, 0, 0.4437262]
+scale=[1.4379, 1.0863, 1.0863]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[83.8573, 7.1961, 41.8788]
+rotation=[0, 0.955782, 0, 0.2940761]
+scale=[1.3365, 0.9305, 0.9305]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[89.2989, 7.1654, 44.5246]
+rotation=[0, 0.9889551, 0, 0.1482157]
+scale=[1.4163, 1.1487, 1.1487]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[95.6452, 7.2165, 45.971]
+rotation=[0, 0.9950256, 0, 0.0996194]
+scale=[1.5777, 1.0279, 1.0279]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[103.1443, 7.1168, 48.1998]
+rotation=[0, 0.9781063, 0, 0.2081058]
+scale=[1.2716, 1.0263, 1.0263]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[108.5321, 7.3919, 51.1157]
+rotation=[0, 0.9608994, 0, 0.2768977]
+scale=[1.0767, 1.1106, 1.1106]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[113.0915, 13.2491, 54.0402]
+rotation=[0, 0.9615473, 0, 0.2746395]
+scale=[1.6034, 0.9791, 0.9791]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[121.2086, 13.0519, 57.6541]
+rotation=[0, 0.9963637, 0, 0.085202]
+scale=[1.9919, 0.8777, 0.8777]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[130.7002, 13.1575, 56.3102]
+rotation=[0, 0.9824786, 0, -0.1863755]
+scale=[1.2991, 0.9734, 0.9734]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[137.0098, 13.5368, 53.7711]
+rotation=[0, 0.9863354, 0, -0.1647497]
+scale=[1.9584, 0.8985, 0.8985]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[146.3054, 11.3086, 52.6219]
+rotation=[0, 0.9979865, 0, 0.063426]
+scale=[1.0875, 1.0399, 1.0399]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[151.4026, 11.9606, 53.6683]
+rotation=[0, 0.9918326, 0, 0.1275461]
+scale=[1.6386, 0.909, 0.909]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[159.1493, 9.2802, 55.3737]
+rotation=[0, 0.9983044, 0, 0.0582092]
+scale=[1.4075, 1.0009, 1.0009]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[13.8701, 12.8368, 26.4032]
+rotation=[0, 0.9970786, 0, 0.0763818]
+scale=[1.0518, 1.1562, 1.1562]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[18.7801, 13.4107, 26.6394]
+rotation=[0, 0.9997697, 0, -0.0214614]
+scale=[1.3451, 0.9242, 0.9242]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[24.7748, 13.7741, 26.3215]
+rotation=[0, 0.9999698, 0, -0.0077683]
+scale=[1.5741, 1.0246, 1.0246]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[32.1717, 14.3656, 27.017]
+rotation=[0, 0.994418, 0, 0.105512]
+scale=[1.4379, 1.2043, 1.2043]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[38.0189, 14.5144, 28.4529]
+rotation=[0, 0.9935345, 0, 0.1135303]
+scale=[1.5752, 1.1199, 1.1199]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[45.6549, 13.6835, 28.8592]
+rotation=[0, 0.9921681, 0, -0.1249098]
+scale=[1.7982, 1.2032, 1.2032]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[76.3745, 13.524, 24.3712]
+rotation=[0, 0.8889305, 0, 0.4580421]
+scale=[1.1588, 1.2268, 1.2268]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[82.3864, 14.1761, 31.2496]
+rotation=[0, 0.9416398, 0, 0.336622]
+scale=[1.1225, 1.1622, 1.1622]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[88.31, 15.2215, 34.688]
+rotation=[0, 0.9854507, 0, 0.1699615]
+scale=[1.2104, 1.0846, 1.0846]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[94.6042, 14.6417, 36.2663]
+rotation=[0, 0.9953633, 0, 0.0961868]
+scale=[1.6816, 1.1619, 1.1619]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[103.3091, 14.37, 38.7724]
+rotation=[0, 0.9774929, 0, 0.2109683]
+scale=[1.6102, 1.0582, 1.0582]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[110.2331, 15.2793, 42.701]
+rotation=[0, 0.9589259, 0, 0.2836568]
+scale=[1.896, 0.9906, 0.9906]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[120.1808, 14.991, 47.9217]
+rotation=[0, 0.9925317, 0, 0.1219868]
+scale=[1.5789, 1.0816, 1.0816]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[128.369, 14.7993, 47.6247]
+rotation=[0, 0.9886611, 0, -0.150164]
+scale=[1.3845, 0.9681, 0.9681]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[135.2881, 15.3366, 44.9204]
+rotation=[0, 0.9823704, 0, -0.1869451]
+scale=[1.658, 1.0296, 1.0296]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[142.1291, 15.5931, 43.0681]
+rotation=[0, 0.999, 0, -0.0447093]
+scale=[1.1323, 0.8641, 0.8641]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[147.8561, 16.237, 43.3565]
+rotation=[0, 0.9956712, 0, 0.0929451]
+scale=[1.3434, 0.9764, 0.9764]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[153.967, 15.6267, 44.8399]
+rotation=[0, 0.9923444, 0, 0.1235016]
+scale=[1.0256, 0.9269, 0.9269]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[159.0962, 15.1513, 45.8671]
+rotation=[0, 0.9982518, 0, 0.0591048]
+scale=[1.5664, 1.0438, 1.0438]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[24.6003, 20.4572, 147.0736]
+rotation=[0, 0.09326, 0, 0.9956418]
+scale=[1.2709, 0.9722, 0.9722]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[30.3582, 20.2221, 145.8072]
+rotation=[0, 0.1091143, 0, 0.9940292]
+scale=[1.7937, 1.0682, 1.0682]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[39.5122, 22.241, 144.605]
+rotation=[0, -0.0003432, 0, 0.9999999]
+scale=[1.8968, 1.1138, 1.1138]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[48.2952, 23.3295, 145.493]
+rotation=[0, -0.0824863, 0, 0.9965922]
+scale=[1.7462, 1.0466, 1.0466]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[57.041, 23.9593, 146.5137]
+rotation=[0, -0.0013584, 0, 0.9999991]
+scale=[1.4679, 0.8633, 0.8633]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[63.1023, 24.305, 145.8455]
+rotation=[0, 0.1197285, 0, 0.9928067]
+scale=[1.163, 0.9336, 0.9336]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[68.28, 23.4212, 144.1117]
+rotation=[0, 0.1997233, 0, 0.9798523]
+scale=[1.2459, 1.1561, 1.1561]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[98.6141, 24.5522, 142.8785]
+rotation=[0, -0.3071303, 0, 0.9516675]
+scale=[1.4956, 0.9321, 0.9321]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[106.4107, 24.4482, 148.8739]
+rotation=[0, -0.3187599, 0, 0.9478355]
+scale=[1.8503, 0.9363, 0.9363]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[115.3233, 24.7968, 154.5611]
+rotation=[0, -0.2201865, 0, 0.9754578]
+scale=[1.0089, 1.2317, 1.2317]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[119.4507, 25.1154, 156.2539]
+rotation=[0, -0.1619288, 0, 0.9868024]
+scale=[1.5727, 0.9794, 0.9794]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[126.4353, 24.9626, 158.1678]
+rotation=[0, -0.1183167, 0, 0.9929759]
+scale=[1.3743, 1.1992, 1.1992]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[132.3517, 24.3046, 159.7848]
+rotation=[0, -0.1611044, 0, 0.9869374]
+scale=[1.2052, 1.2351, 1.2351]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[138.7323, 24.7758, 162.5206]
+rotation=[0, -0.2455977, 0, 0.9693718]
+scale=[1.3025, 1.2386, 1.2386]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[144.0234, 25.5282, 165.767]
+rotation=[0, -0.2949682, 0, 0.9555071]
+scale=[1.9045, 0.8962, 0.8962]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[152.9378, 23.516, 171.92]
+rotation=[0, -0.2732601, 0, 0.9619402]
+scale=[1.5692, 1.2062, 1.2062]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[159.5915, 22.5837, 175.0999]
+rotation=[0, -0.138678, 0, 0.9903375]
+scale=[1.8236, 0.8841, 0.8841]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[22.5866, 26.6906, 156.8894]
+rotation=[0, 0.0657009, 0, 0.9978394]
+scale=[1.9279, 1.0817, 1.0817]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[32.7377, 27.9778, 154.8094]
+rotation=[0, 0.0919129, 0, 0.9957671]
+scale=[1.7387, 1.1947, 1.1947]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[41.8629, 29.2295, 154.1736]
+rotation=[0, -0.033768, 0, 0.9994297]
+scale=[1.4181, 1.1869, 1.1869]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[49.1091, 30.3997, 155.1287]
+rotation=[0, -0.0823902, 0, 0.9966001]
+scale=[1.4311, 0.9625, 0.9625]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[55.7503, 31.2313, 155.9723]
+rotation=[0, -0.0234424, 0, 0.9997252]
+scale=[1.3788, 0.9655, 0.9655]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[62.7038, 30.6101, 155.4364]
+rotation=[0, 0.1119471, 0, 0.9937142]
+scale=[1.6524, 1.2135, 1.2135]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[70.1163, 29.9047, 152.8005]
+rotation=[0, 0.2154621, 0, 0.9765122]
+scale=[1.6984, 0.9243, 0.9243]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[98.6188, 30.7304, 152.3819]
+rotation=[0, -0.3071732, 0, 0.9516536]
+scale=[1.7882, 0.8926, 0.8926]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[108.054, 31.6201, 159.5999]
+rotation=[0, -0.3079914, 0, 0.9513891]
+scale=[1.5606, 1.0122, 1.0122]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[115.4755, 31.64, 164.1341]
+rotation=[0, -0.2179391, 0, 0.9759624]
+scale=[1.6875, 0.921, 0.921]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[123.0424, 31.6179, 166.8274]
+rotation=[0, -0.1271212, 0, 0.9918872]
+scale=[1.0992, 0.8824, 0.8824]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[128.7273, 30.8907, 168.2349]
+rotation=[0, -0.1270205, 0, 0.9919001]
+scale=[1.0804, 0.8699, 0.8699]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[133.8735, 31.4502, 169.8194]
+rotation=[0, -0.1804356, 0, 0.9835868]
+scale=[1.9586, 1.1559, 1.1559]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[143.6863, 32.4353, 175.0392]
+rotation=[0, -0.2929757, 0, 0.9561199]
+scale=[1.4266, 1.1911, 1.1911]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[149.8714, 30.7899, 179.3803]
+rotation=[0, -0.2984653, 0, 0.9544205]
+scale=[1.8145, 1.122, 1.122]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[158.7187, 29.5435, 184.3164]
+rotation=[0, -0.1627727, 0, 0.9866636]
+scale=[1.1211, 0.9853, 0.9853]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[163.496, 29.1097, 185.2737]
+rotation=[0, -0.0155115, 0, 0.9998797]
+scale=[1.9306, 1.1671, 1.1671]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[47.3, 10.4783, 64.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.944, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[51.9, 10.9088, 64.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.944, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[56.5, 10.9502, 64.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.944, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[61.1, 10.9916, 64.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.944, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[65.7, 11.033, 64.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.944, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[74.25, 11.1099, 64.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.924, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[78.75, 11.1505, 64.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.924, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[83.25, 11.1909, 64.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.924, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[87.75, 11.2315, 64.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.924, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[95.0, 11.2967, 64.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.824, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[99.0, 11.3327, 64.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.824, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[77.8333, 16.24, 72.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.7573, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[81.5, 15.8191, 72.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.7573, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[85.1667, 15.2327, 72.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.7573, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[89.0, 17.0027, 84.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.824, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[93.0, 17.0387, 84.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.824, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[97.0, 17.0747, 84.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.824, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[108.1667, 17.1752, 84.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.8907, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[112.5, 17.2142, 84.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.8907, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[116.8333, 17.2532, 84.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.8907, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[128.5, 17.3582, 84.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[1.024, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[133.5, 17.4032, 84.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[1.024, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[101.2, 17.8265, 99.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.904, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[105.6, 18.3192, 99.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.904, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[110.0, 18.9049, 99.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.904, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[114.4, 19.5376, 99.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.904, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[118.8, 20.1714, 99.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.904, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[128.0, 21.2973, 99.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.824, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[132.0, 21.6191, 99.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.824, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[136.0, 21.7897, 99.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.824, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[90.3333, 21.5827, 110.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.9573, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[95.0, 21.6247, 110.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.9573, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[99.6667, 21.6667, 110.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.9573, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[109.0, 21.7507, 110.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.824, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[113.0, 21.7867, 110.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.824, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[117.0, 21.8227, 110.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.824, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/parapet.glb"
+position=[121.0, 21.8587, 110.0]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.824, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/bank.glb"
+position=[85.0, 17.339, 93.0]
+rotation=[0, 0.7547096, 0, 0.656059]
+scale=[1.08, 1.08, 1.08]
+
+[[objects]]
+shape="obj/blocking/embercut/forge.glb"
+position=[113.0, 17.627, 95.0]
+rotation=[0, -0.7372773, 0, 0.6755902]
+scale=[0.93, 0.93, 0.93]
+
+[[objects]]
+shape="obj/blocking/embercut/herald.glb"
+position=[135.0, 22.303, 116.0]
+rotation=[0, -0.809017, 0, 0.5877853]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/gate.glb"
+position=[151.0, 21.6599, 129.0]
+rotation=[0, -0.8870108, 0, 0.4617486]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/landing.glb"
+position=[99.0, 17.447, 92.0]
+rotation=[0, 0.0, 0, 1.0]
+scale=[0.84, 0.84, 0.84]
+
+[[objects]]
+shape="obj/blocking/embercut/forge.glb"
+position=[61.0, 11.273, 68.0]
+rotation=[0, -0.9945219, 0, 0.1045285]
+scale=[0.65, 0.65, 0.65]
+
+[[objects]]
+shape="obj/blocking/embercut/awning.glb"
+position=[71.0, 11.363, 68.0]
+rotation=[0, 0.9975641, 0, 0.0697565]
+scale=[0.8, 0.8, 0.8]
+
+[[objects]]
+shape="obj/blocking/embercut/bank.glb"
+position=[87.0, 11.525, 69.0]
+rotation=[0, 0.9990482, 0, 0.0436194]
+scale=[0.67, 0.67, 0.67]
+
+[[objects]]
+shape="obj/blocking/embercut/awning.glb"
+position=[98.0, 11.606, 68.0]
+rotation=[0, 0.9993908, 0, 0.0348995]
+scale=[0.79, 0.79, 0.79]
+
+[[objects]]
+shape="obj/blocking/embercut/forge.glb"
+position=[125.0, 11.831, 67.0]
+rotation=[0, -0.7313537, 0, 0.6819984]
+scale=[0.74, 0.74, 0.74]
+
+[[objects]]
+shape="obj/blocking/embercut/awning.glb"
+position=[115.0, 11.813, 71.0]
+rotation=[0, 0.9781476, 0, 0.2079117]
+scale=[0.63, 0.63, 0.63]
+
+[[objects]]
+shape="obj/blocking/embercut/awning.glb"
+position=[56.0, 5.222, 51.0]
+rotation=[0, 0.0610485, 0, 0.9981348]
+scale=[0.85, 0.85, 0.85]
+
+[[objects]]
+shape="obj/blocking/embercut/forge.glb"
+position=[69.0, 5.285, 48.0]
+rotation=[0, 0.0348995, 0, 0.9993908]
+scale=[0.67, 0.67, 0.67]
+
+[[objects]]
+shape="obj/blocking/embercut/awning.glb"
+position=[80.0, 7.298, 53.0]
+rotation=[0, 0.0087265, 0, 0.9999619]
+scale=[0.76, 0.76, 0.76]
+
+[[objects]]
+shape="obj/blocking/embercut/bank.glb"
+position=[61.0, 17.141, 94.0]
+rotation=[0, 0.2840153, 0, 0.9588197]
+scale=[0.69, 0.69, 0.69]
+
+[[objects]]
+shape="obj/blocking/embercut/awning.glb"
+position=[74.0, 17.258, 94.0]
+rotation=[0, -0.5372996, 0, 0.8433914]
+scale=[0.8, 0.8, 0.8]
+
+[[objects]]
+shape="obj/blocking/embercut/awning.glb"
+position=[126.0, 17.744, 95.0]
+rotation=[0, -0.9848078, 0, 0.1736482]
+scale=[0.8, 0.8, 0.8]
+
+[[objects]]
+shape="obj/blocking/embercut/forge.glb"
+position=[117.0, 22.195, 119.0]
+rotation=[0, -0.1305262, 0, 0.9914449]
+scale=[0.7, 0.7, 0.7]
+
+[[objects]]
+shape="obj/blocking/embercut/bank.glb"
+position=[132.0, 22.492, 128.0]
+rotation=[0, 0.9953962, 0, 0.0958458]
+scale=[0.72, 0.72, 0.72]
+
+[[objects]]
+shape="obj/blocking/embercut/awning.glb"
+position=[122.0, 22.132, 113.0]
+rotation=[0, -0.2249511, 0, 0.9743701]
+scale=[0.77, 0.77, 0.77]
+
+[[objects]]
+shape="obj/blocking/embercut/awning.glb"
+position=[141.0, 22.681, 134.0]
+rotation=[0, 0.9702957, 0, 0.2419219]
+scale=[0.78, 0.78, 0.78]
+
+[[objects]]
+shape="obj/blocking/waystation-brazier.glb"
+position=[51.0, 5.339, 60.0]
+rotation=[0, 0.1045285, 0, 0.9945219]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/waystation-brazier.glb"
+position=[72.0, 6.825, 60.0]
+rotation=[0, 0.1045285, 0, 0.9945219]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/waystation-brazier.glb"
+position=[102.0, 11.1713, 60.0]
+rotation=[0, 0.1045285, 0, 0.9945219]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/waystation-brazier.glb"
+position=[116.0, 11.714, 65.0]
+rotation=[0, 0.1045285, 0, 0.9945219]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/waystation-brazier.glb"
+position=[104.0, 12.1479, 74.0]
+rotation=[0, 0.1045285, 0, 0.9945219]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/waystation-brazier.glb"
+position=[79.0, 16.6171, 77.0]
+rotation=[0, 0.1045285, 0, 0.9945219]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/waystation-brazier.glb"
+position=[73.0, 17.141, 88.0]
+rotation=[0, 0.1045285, 0, 0.9945219]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/waystation-brazier.glb"
+position=[86.0, 17.51, 102.0]
+rotation=[0, 0.1045285, 0, 0.9945219]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/waystation-brazier.glb"
+position=[105.0, 18.5818, 106.0]
+rotation=[0, 0.1045285, 0, 0.9945219]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/waystation-brazier.glb"
+position=[130.0, 21.8112, 106.0]
+rotation=[0, 0.1045285, 0, 0.9945219]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/waystation-brazier.glb"
+position=[142.0, 22.384, 117.0]
+rotation=[0, 0.1045285, 0, 0.9945219]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/chalkbank/spoil-sledge.glb"
+position=[47.0, 5.177, 53.0]
+rotation=[0, 0.1822355, 0, 0.9832549]
+scale=[0.67, 0.67, 0.67]
+
+[[objects]]
+shape="obj/blocking/embercut/awning.glb"
+position=[82.0, 17.276, 91.0]
+rotation=[0, 0.9935719, 0, 0.1132032]
+scale=[0.57, 0.57, 0.57]
+
+[[objects]]
+shape="obj/blocking/embercut/awning.glb"
+position=[49.0, 5.141, 50.0]
+rotation=[0, 0.1391731, 0, 0.9902681]
+scale=[0.57, 0.57, 0.57]
+
+[[objects]]
+shape="obj/blocking/embercut/awning.glb"
+position=[78.0, 10.4354, 64.0]
+rotation=[0, 0.9993908, 0, 0.0348995]
+scale=[0.57, 0.57, 0.57]
+
+[[objects]]
+shape="obj/blocking/embercut/awning.glb"
+position=[109.0, 11.741, 70.0]
+rotation=[0, -0.9925462, 0, 0.1218693]
+scale=[0.57, 0.57, 0.57]
+
+[[objects]]
+shape="obj/blocking/embercut/awning.glb"
+position=[81.0, 17.339, 95.0]
+rotation=[0, 0.2079117, 0, 0.9781476]
+scale=[0.57, 0.57, 0.57]
+
+[[objects]]
+shape="obj/blocking/embercut/awning.glb"
+position=[137.0, 22.231, 111.0]
+rotation=[0, -0.1305262, 0, 0.9914449]
+scale=[0.57, 0.57, 0.57]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[76.0, 16.8873, 78.0]
+rotation=[0, 0.3665012, 0, 0.9304176]
+scale=[0.83, 0.83, 0.83]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[81.0, 16.3668, 77.0]
+rotation=[0, 0.9366722, 0, 0.3502074]
+scale=[0.65, 0.65, 0.65]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[91.0, 14.5324, 78.0]
+rotation=[0, 0.1650476, 0, 0.9862856]
+scale=[0.84, 0.84, 0.84]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[102.0, 12.3982, 74.0]
+rotation=[0, 0.5, 0, 0.8660254]
+scale=[0.97, 0.97, 0.97]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[111.0, 11.831, 74.0]
+rotation=[0, 0.8910065, 0, 0.4539905]
+scale=[0.7, 0.7, 0.7]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[118.0, 11.93, 76.0]
+rotation=[0, 0.7132504, 0, 0.7009093]
+scale=[1.02, 1.02, 1.02]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[85.0, 12.6147, 72.0]
+rotation=[0, 0.9588197, 0, 0.2840153]
+scale=[1.04, 1.04, 1.04]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[97.0, 11.561, 66.0]
+rotation=[0, 0.8141155, 0, 0.580703]
+scale=[0.74, 0.74, 0.74]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[38.0, 5.7682, 41.0]
+rotation=[0, 0.4067366, 0, 0.9135455]
+scale=[1.25, 1.25, 1.25]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[40.3, 6.2262, 40.2]
+rotation=[0, 0.601815, 0, 0.7986355]
+scale=[0.63, 0.63, 0.63]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[48.0, 6.4992, 39.0]
+rotation=[0, 0.8241262, 0, 0.5664062]
+scale=[0.85, 0.85, 0.85]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[57.0, 5.069, 42.0]
+rotation=[0, 0.1478094, 0, 0.9890159]
+scale=[1.45, 1.45, 1.45]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[59.3, 5.0753, 41.2]
+rotation=[0, 0.3665012, 0, 0.9304176]
+scale=[0.63, 0.63, 0.63]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[78.0, 5.294, 44.0]
+rotation=[0, 0.6883546, 0, 0.7253744]
+scale=[1.18, 1.18, 1.18]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[80.3, 5.6319, 43.2]
+rotation=[0, 0.8338858, 0, 0.551937]
+scale=[0.63, 0.63, 0.63]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[93.0, 8.248, 45.0]
+rotation=[0, 0.9426415, 0, 0.3338069]
+scale=[1.33, 1.33, 1.33]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[95.3, 9.6024, 44.2]
+rotation=[0, 0.9935719, 0, 0.1132032]
+scale=[0.63, 0.63, 0.63]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[104.0, 8.3232, 48.0]
+rotation=[0, 0.2756374, 0, 0.9612617]
+scale=[0.89, 0.89, 0.89]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[119.0, 14.2564, 49.0]
+rotation=[0, 0.0697565, 0, 0.9975641]
+scale=[1.39, 1.39, 1.39]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[121.3, 15.5316, 48.2]
+rotation=[0, 0.2923717, 0, 0.9563048]
+scale=[0.63, 0.63, 0.63]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[136.0, 14.2899, 54.0]
+rotation=[0, 0.9025853, 0, 0.4305111]
+scale=[1.48, 1.48, 1.48]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[138.3, 13.4526, 53.2]
+rotation=[0, 0.976296, 0, 0.2164396]
+scale=[0.63, 0.63, 0.63]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[145.0, 11.827, 63.0]
+rotation=[0, 0.5299193, 0, 0.8480481]
+scale=[1.08, 1.08, 1.08]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[154.0, 9.6875, 69.0]
+rotation=[0, 0.7880108, 0, 0.6156615]
+scale=[1.28, 1.28, 1.28]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[156.3, 8.8758, 68.2]
+rotation=[0, 0.9063078, 0, 0.4226183]
+scale=[0.63, 0.63, 0.63]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[162.0, 7.8264, 77.0]
+rotation=[0, 0.9981348, 0, 0.0610485]
+scale=[0.96, 0.96, 0.96]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[46.0, 15.4463, 77.0]
+rotation=[0, 0.819152, 0, 0.5735764]
+scale=[0.94, 0.94, 0.94]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[58.0, 16.862, 80.0]
+rotation=[0, 0.2419219, 0, 0.9702957]
+scale=[1.04, 1.04, 1.04]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[81.0, 16.3308, 75.0]
+rotation=[0, 0.6883546, 0, 0.7253744]
+scale=[0.72, 0.72, 0.72]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[96.0, 13.4303, 74.0]
+rotation=[0, 0.1478094, 0, 0.9890159]
+scale=[0.74, 0.74, 0.74]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[111.0, 11.939, 80.0]
+rotation=[0, 0.4924236, 0, 0.8703557]
+scale=[0.88, 0.88, 0.88]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[123.0, 12.047, 80.0]
+rotation=[0, 0.9271839, 0, 0.3746066]
+scale=[0.98, 0.98, 0.98]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[135.0, 17.645, 85.0]
+rotation=[0, 0.3173047, 0, 0.9483237]
+scale=[1.11, 1.11, 1.11]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[137.3, 16.7041, 84.2]
+rotation=[0, 0.5224986, 0, 0.8526402]
+scale=[0.63, 0.63, 0.63]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[148.0, 16.8305, 90.0]
+rotation=[0, 0.6946584, 0, 0.7193398]
+scale=[1.23, 1.23, 1.23]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[150.3, 15.8036, 89.2]
+rotation=[0, 0.8386706, 0, 0.544639]
+scale=[0.63, 0.63, 0.63]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[37.0, 13.4952, 106.0]
+rotation=[0, 0.309017, 0, 0.9510565]
+scale=[1.06, 1.06, 1.06]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[50.0, 21.4112, 111.0]
+rotation=[0, 0.8746197, 0, 0.4848096]
+scale=[1.54, 1.54, 1.54]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[52.3, 20.7351, 110.2]
+rotation=[0, 0.9612617, 0, 0.2756374]
+scale=[0.63, 0.63, 0.63]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[66.0, 21.628, 113.0]
+rotation=[0, 0.5948228, 0, 0.8038569]
+scale=[1.14, 1.14, 1.14]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[68.3, 21.6343, 112.2]
+rotation=[0, 0.760406, 0, 0.649448]
+scale=[0.63, 0.63, 0.63]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[79.0, 21.871, 120.0]
+rotation=[0, 0.0958458, 0, 0.9953962]
+scale=[0.93, 0.93, 0.93]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[97.0, 22.087, 123.0]
+rotation=[0, 0.9510565, 0, 0.309017]
+scale=[1.21, 1.21, 1.21]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[99.3, 22.0933, 122.2]
+rotation=[0, 0.9961947, 0, 0.0871557]
+scale=[0.63, 0.63, 0.63]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[104.0, 22.366, 135.0]
+rotation=[0, 0.4694716, 0, 0.8829476]
+scale=[1.3, 1.3, 1.3]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[106.3, 22.3723, 134.2]
+rotation=[0, 0.656059, 0, 0.7547096]
+scale=[0.63, 0.63, 0.63]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[147.0, 22.6991, 146.0]
+rotation=[0, 0.7132504, 0, 0.7009093]
+scale=[1.06, 1.06, 1.06]
+
+[[objects]]
+shape="obj/blocking/chalkbank/weigh-table.glb"
+position=[91.8794, 17.4719, 96.9409]
+rotation=[0, 0.819152, 0, 0.5735764]
+scale=[0.972, 0.972, 0.972]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[90.4029, 17.2974, 87.9873]
+rotation=[0, 0.7193398, 0, 0.6946584]
+scale=[1.512, 1.512, 1.512]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[90.0856, 17.2679, 86.505]
+rotation=[0, 0.7933533, 0, 0.6087614]
+scale=[1.296, 1.296, 1.296]
+
+[[objects]]
+shape="obj/blocking/fen/lamp-post.glb"
+position=[92.9003, 17.5013, 97.9971]
+rotation=[0, 0.7547096, 0, 0.656059]
+scale=[0.8316, 0.8316, 0.8316]
+
+[[objects]]
+shape="obj/blocking/terrace/proof-anvil.glb"
+position=[108.2125, 17.5125, 91.0336]
+rotation=[0, -0.6225146, 0, 0.7826082]
+scale=[0.8835, 0.8835, 0.8835]
+
+[[objects]]
+shape="obj/blocking/ferry/quench-trough.glb"
+position=[107.1239, 17.5346, 92.8055]
+rotation=[0, -0.6883546, 0, 0.7253744]
+scale=[0.93, 0.93, 0.93]
+
+[[objects]]
+shape="obj/blocking/chalkbank/rake-rack.glb"
+position=[108.1118, 18.2997, 98.5866]
+rotation=[0, -0.7933533, 0, 0.6087614]
+scale=[0.7347, 0.7347, 0.7347]
+
+[[objects]]
+shape="obj/blocking/waystation-brazier.glb"
+position=[109.059, 17.4996, 89.8941]
+rotation=[0, -0.7372773, 0, 0.6755902]
+scale=[0.8835, 0.8835, 0.8835]
+
+[[objects]]
+shape="obj/blocking/terrace/proof-anvil.glb"
+position=[62.6727, 9.7913, 63.9896]
+rotation=[0, -0.9659258, 0, 0.258819]
+scale=[0.6175, 0.6175, 0.6175]
+
+[[objects]]
+shape="obj/blocking/ferry/quench-trough.glb"
+position=[61.266, 8.7893, 63.6241]
+rotation=[0, -0.9848078, 0, 0.1736482]
+scale=[0.65, 0.65, 0.65]
+
+[[objects]]
+shape="obj/blocking/chalkbank/rake-rack.glb"
+position=[57.6039, 11.1968, 65.4657]
+rotation=[0, -0.9998477, 0, 0.0174524]
+scale=[0.5135, 0.5135, 0.5135]
+
+[[objects]]
+shape="obj/blocking/waystation-brazier.glb"
+position=[63.6074, 10.5383, 64.3225]
+rotation=[0, -0.9945219, 0, 0.1045285]
+scale=[0.6175, 0.6175, 0.6175]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[73.4464, 11.3614, 66.6877]
+rotation=[0, 0.9862856, 0, 0.1650476]
+scale=[0.976, 0.976, 0.976]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[72.3874, 11.3426, 66.1753]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.696, 0.696, 0.696]
+
+[[objects]]
+shape="obj/blocking/fen/medicine-rack.glb"
+position=[68.8585, 11.318, 66.568]
+rotation=[0, 0.9975641, 0, -0.0697565]
+scale=[0.576, 0.576, 0.576]
+
+[[objects]]
+shape="obj/blocking/chalkbank/weigh-table.glb"
+position=[90.3422, 11.4901, 65.3916]
+rotation=[0, 0.9981348, 0, -0.0610485]
+scale=[0.603, 0.603, 0.603]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[84.724, 11.4331, 65.0345]
+rotation=[0, 0.9953962, 0, 0.0958458]
+scale=[0.938, 0.938, 0.938]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[83.7837, 11.4244, 65.0195]
+rotation=[0, 0.9998477, 0, -0.0174524]
+scale=[0.804, 0.804, 0.804]
+
+[[objects]]
+shape="obj/blocking/fen/lamp-post.glb"
+position=[91.1231, 11.4856, 64.9218]
+rotation=[0, 0.9990482, 0, 0.0436194]
+scale=[0.5159, 0.5159, 0.5159]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[100.3196, 11.6006, 66.5387]
+rotation=[0, 0.9914449, 0, 0.1305262]
+scale=[0.9638, 0.9638, 0.9638]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[99.2411, 11.5831, 66.107]
+rotation=[0, 0.9993908, 0, -0.0348995]
+scale=[0.6873, 0.6873, 0.6873]
+
+[[objects]]
+shape="obj/blocking/fen/medicine-rack.glb"
+position=[95.7917, 11.5634, 66.7369]
+rotation=[0, 0.9945219, 0, -0.1045285]
+scale=[0.5688, 0.5688, 0.5688]
+
+[[objects]]
+shape="obj/blocking/terrace/proof-anvil.glb"
+position=[121.1361, 11.7406, 63.9109]
+rotation=[0, -0.6156615, 0, 0.7880108]
+scale=[0.703, 0.703, 0.703]
+
+[[objects]]
+shape="obj/blocking/ferry/quench-trough.glb"
+position=[120.2946, 11.7587, 65.3357]
+rotation=[0, -0.6819984, 0, 0.7313537]
+scale=[0.74, 0.74, 0.74]
+
+[[objects]]
+shape="obj/blocking/chalkbank/rake-rack.glb"
+position=[121.1609, 11.849, 69.9213]
+rotation=[0, -0.7880108, 0, 0.6156615]
+scale=[0.5846, 0.5846, 0.5846]
+
+[[objects]]
+shape="obj/blocking/waystation-brazier.glb"
+position=[121.7937, 11.73, 62.9926]
+rotation=[0, -0.7313537, 0, 0.6819984]
+scale=[0.703, 0.703, 0.703]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[117.1368, 11.8239, 70.5376]
+rotation=[0, 0.953717, 0, 0.3007058]
+scale=[0.7686, 0.7686, 0.7686]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[116.4464, 11.8066, 69.9199]
+rotation=[0, 0.9902681, 0, 0.1391731]
+scale=[0.5481, 0.5481, 0.5481]
+
+[[objects]]
+shape="obj/blocking/fen/medicine-rack.glb"
+position=[113.6897, 11.7733, 69.4511]
+rotation=[0, 0.9975641, 0, 0.0697565]
+scale=[0.4536, 0.4536, 0.4536]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[53.8501, 5.239, 53.0196]
+rotation=[0, -0.0348995, 0, 0.9993908]
+scale=[1.037, 1.037, 1.037]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[55.0778, 5.2543, 53.2542]
+rotation=[0, 0.1305262, 0, 0.9914449]
+scale=[0.7395, 0.7395, 0.7395]
+
+[[objects]]
+shape="obj/blocking/fen/medicine-rack.glb"
+position=[58.5917, 5.2757, 51.8807]
+rotation=[0, 0.1993679, 0, 0.9799247]
+scale=[0.612, 0.612, 0.612]
+
+[[objects]]
+shape="obj/blocking/terrace/proof-anvil.glb"
+position=[66.7173, 5.4649, 51.8536]
+rotation=[0, 0.190809, 0, 0.9816272]
+scale=[0.6365, 0.6365, 0.6365]
+
+[[objects]]
+shape="obj/blocking/ferry/quench-trough.glb"
+position=[68.1007, 5.7355, 52.4285]
+rotation=[0, 0.1045285, 0, 0.9945219]
+scale=[0.67, 0.67, 0.67]
+
+[[objects]]
+shape="obj/blocking/chalkbank/rake-rack.glb"
+position=[72.103, 5.3706, 51.074]
+rotation=[0, -0.052336, 0, 0.9986295]
+scale=[0.5293, 0.5293, 0.5293]
+
+[[objects]]
+shape="obj/blocking/waystation-brazier.glb"
+position=[65.811, 5.3424, 51.3797]
+rotation=[0, 0.0348995, 0, 0.9993908]
+scale=[0.6365, 0.6365, 0.6365]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[77.8995, 7.6253, 54.5949]
+rotation=[0, -0.0871557, 0, 0.9961947]
+scale=[0.9272, 0.9272, 0.9272]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[78.9693, 7.8034, 54.9183]
+rotation=[0, 0.0784591, 0, 0.9969173]
+scale=[0.6612, 0.6612, 0.6612]
+
+[[objects]]
+shape="obj/blocking/fen/medicine-rack.glb"
+position=[82.2222, 8.3193, 54.0254]
+rotation=[0, 0.1478094, 0, 0.9890159]
+scale=[0.5472, 0.5472, 0.5472]
+
+[[objects]]
+shape="obj/blocking/chalkbank/weigh-table.glb"
+position=[60.5756, 17.228, 99.0475]
+rotation=[0, 0.3826834, 0, 0.9238795]
+scale=[0.621, 0.621, 0.621]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[65.3613, 17.2122, 95.775]
+rotation=[0, 0.2334454, 0, 0.9723699]
+scale=[0.966, 0.966, 0.966]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[66.1339, 17.2086, 95.191]
+rotation=[0, 0.3420201, 0, 0.9396926]
+scale=[0.828, 0.828, 0.828]
+
+[[objects]]
+shape="obj/blocking/fen/lamp-post.glb"
+position=[60.2397, 17.2408, 99.9238]
+rotation=[0, 0.2840153, 0, 0.9588197]
+scale=[0.5313, 0.5313, 0.5313]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[71.567, 17.212, 92.663]
+rotation=[0, -0.6156615, 0, 0.7880108]
+scale=[0.976, 0.976, 0.976]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[71.7141, 17.2344, 93.8302]
+rotation=[0, -0.4771588, 0, 0.8788171]
+scale=[0.696, 0.696, 0.696]
+
+[[objects]]
+shape="obj/blocking/fen/medicine-rack.glb"
+position=[73.9654, 17.3041, 96.576]
+rotation=[0, -0.4146932, 0, 0.9099613]
+scale=[0.576, 0.576, 0.576]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[127.544, 17.7164, 92.6928]
+rotation=[0, -0.9969173, 0, 0.0784591]
+scale=[0.976, 0.976, 0.976]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[126.3684, 17.7066, 92.7376]
+rotation=[0, -0.9702957, 0, 0.2419219]
+scale=[0.696, 0.696, 0.696]
+
+[[objects]]
+shape="obj/blocking/fen/medicine-rack.glb"
+position=[123.4369, 17.7163, 94.741]
+rotation=[0, -0.9510565, 0, 0.309017]
+scale=[0.576, 0.576, 0.576]
+
+[[objects]]
+shape="obj/blocking/terrace/proof-anvil.glb"
+position=[113.4342, 22.2175, 122.0304]
+rotation=[0, 0.0261769, 0, 0.9996573]
+scale=[0.665, 0.665, 0.665]
+
+[[objects]]
+shape="obj/blocking/ferry/quench-trough.glb"
+position=[114.6053, 22.2467, 123.0689]
+rotation=[0, -0.0610485, 0, 0.9981348]
+scale=[0.7, 0.7, 0.7]
+
+[[objects]]
+shape="obj/blocking/chalkbank/rake-rack.glb"
+position=[119.0197, 22.2868, 123.0922]
+rotation=[0, -0.2164396, 0, 0.976296]
+scale=[0.553, 0.553, 0.553]
+
+[[objects]]
+shape="obj/blocking/waystation-brazier.glb"
+position=[112.7001, 22.1969, 121.2539]
+rotation=[0, -0.1305262, 0, 0.9914449]
+scale=[0.665, 0.665, 0.665]
+
+[[objects]]
+shape="obj/blocking/chalkbank/weigh-table.glb"
+position=[135.9773, 22.4651, 124.5189]
+rotation=[0, 0.9999619, 0, -0.0087265]
+scale=[0.648, 0.648, 0.648]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[130.0129, 22.3932, 123.5063]
+rotation=[0, 0.9890159, 0, 0.1478094]
+scale=[1.008, 1.008, 1.008]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[129.0097, 22.382, 123.3846]
+rotation=[0, 0.9993908, 0, 0.0348995]
+scale=[0.864, 0.864, 0.864]
+
+[[objects]]
+shape="obj/blocking/fen/lamp-post.glb"
+position=[136.8646, 22.4657, 124.1046]
+rotation=[0, 0.9953962, 0, 0.0958458]
+scale=[0.5544, 0.5544, 0.5544]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[119.3702, 22.1169, 113.4736]
+rotation=[0, -0.3173047, 0, 0.9483237]
+scale=[0.9394, 0.9394, 0.9394]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[120.1872, 22.1383, 114.2576]
+rotation=[0, -0.1564345, 0, 0.9876883]
+scale=[0.6699, 0.6699, 0.6699]
+
+[[objects]]
+shape="obj/blocking/fen/medicine-rack.glb"
+position=[123.5344, 22.1809, 114.9478]
+rotation=[0, -0.0871557, 0, 0.9961947]
+scale=[0.5544, 0.5544, 0.5544]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[143.679, 22.6901, 133.6135]
+rotation=[0, 0.9426415, 0, 0.3338069]
+scale=[0.9516, 0.9516, 0.9516]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[142.8796, 22.6762, 132.7909]
+rotation=[0, 0.9848078, 0, 0.1736482]
+scale=[0.6786, 0.6786, 0.6786]
+
+[[objects]]
+shape="obj/blocking/fen/medicine-rack.glb"
+position=[139.5154, 22.6312, 131.9739]
+rotation=[0, 0.9945219, 0, 0.1045285]
+scale=[0.5616, 0.5616, 0.5616]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[83.8179, 17.2783, 90.2205]
+rotation=[0, 0.9781476, 0, 0.2079117]
+scale=[0.6954, 0.6954, 0.6954]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[83.0981, 17.2641, 89.791]
+rotation=[0, 0.9990482, 0, 0.0436194]
+scale=[0.4959, 0.4959, 0.4959]
+
+[[objects]]
+shape="obj/blocking/fen/medicine-rack.glb"
+position=[80.5689, 17.2424, 89.8506]
+rotation=[0, 0.9996573, 0, -0.0261769]
+scale=[0.4104, 0.4104, 0.4104]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[47.7879, 5.1582, 51.5632]
+rotation=[0, 0.0436194, 0, 0.9990482]
+scale=[0.6954, 0.6954, 0.6954]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[48.6257, 5.1662, 51.5898]
+rotation=[0, 0.2079117, 0, 0.9781476]
+scale=[0.4959, 0.4959, 0.4959]
+
+[[objects]]
+shape="obj/blocking/fen/medicine-rack.glb"
+position=[50.8089, 5.1629, 50.3115]
+rotation=[0, 0.2756374, 0, 0.9612617]
+scale=[0.4104, 0.4104, 0.4104]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[79.6736, 8.8364, 62.9457]
+rotation=[0, 0.9914449, 0, 0.1305262]
+scale=[0.6954, 0.6954, 0.6954]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[78.8955, 8.3227, 62.6341]
+rotation=[0, 0.9993908, 0, -0.0348995]
+scale=[0.4959, 0.4959, 0.4959]
+
+[[objects]]
+shape="obj/blocking/fen/medicine-rack.glb"
+position=[76.4067, 8.6741, 63.0886]
+rotation=[0, 0.9945219, 0, -0.1045285]
+scale=[0.4104, 0.4104, 0.4104]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[110.2659, 11.725, 68.4801]
+rotation=[0, -0.9996573, 0, 0.0261769]
+scale=[0.6954, 0.6954, 0.6954]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[109.4296, 11.7165, 68.4243]
+rotation=[0, -0.9816272, 0, 0.190809]
+scale=[0.4959, 0.4959, 0.4959]
+
+[[objects]]
+shape="obj/blocking/fen/medicine-rack.glb"
+position=[107.203, 11.7181, 69.6256]
+rotation=[0, -0.9659258, 0, 0.258819]
+scale=[0.4104, 0.4104, 0.4104]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[80.0173, 17.3611, 96.7166]
+rotation=[0, 0.1132032, 0, 0.9935719]
+scale=[0.6954, 0.6954, 0.6954]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[80.8506, 17.3669, 96.6264]
+rotation=[0, 0.2756374, 0, 0.9612617]
+scale=[0.4959, 0.4959, 0.4959]
+
+[[objects]]
+shape="obj/blocking/fen/medicine-rack.glb"
+position=[82.8347, 17.3565, 95.0567]
+rotation=[0, 0.3420201, 0, 0.9396926]
+scale=[0.4104, 0.4104, 0.4104]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[135.156, 22.2273, 111.7156]
+rotation=[0, -0.2249511, 0, 0.9743701]
+scale=[0.6954, 0.6954, 0.6954]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[135.8604, 22.2418, 112.1699]
+rotation=[0, -0.0610485, 0, 0.9981348]
+scale=[0.4959, 0.4959, 0.4959]
+
+[[objects]]
+shape="obj/blocking/fen/medicine-rack.glb"
+position=[138.3901, 22.2651, 112.1986]
+rotation=[0, 0.0087265, 0, 0.9999619]
+scale=[0.4104, 0.4104, 0.4104]
+
+[[objects]]
+shape="obj/blocking/copper/haul-beacon.glb"
+position=[94.0, 17.312, 87.0]
+rotation=[0, 0.1305262, 0, 0.9914449]
+scale=[0.78, 0.78, 0.78]
+event_id=901
+
+[[objects]]
+shape="obj/blocking/copper/haul-beacon.glb"
+position=[142.0, 22.456, 121.0]
+rotation=[0, 0.1305262, 0, 0.9914449]
+scale=[0.78, 0.78, 0.78]
+event_id=902
+
+[[sound_sets]]
+loops=[{sound="sound/ambience/sedge/sedge-wind.opus"},{},{},{}]
+
+[[sound_sets]]
+loops=[{sound="sound/ambience/sedge/sedge-wind.opus"},{sound="sound/ambience/chalkbank/kiln-draught.opus"},{},{}]
+
+[[sound_areas]]
+min=[0,0]
+max=[192,86]
+set=0
+
+[[sound_areas]]
+min=[0,102]
+max=[192,192]
+set=0
+
+[[sound_areas]]
+min=[0,86]
+max=[98,102]
+set=0
+
+[[sound_areas]]
+min=[116,86]
+max=[192,102]
+set=0
+
+[[sound_areas]]
+min=[98,86]
+max=[116,102]
+set=1
+
+[[objects]]
+shape = "obj/blocking/waygates/sedge-dominion.glb"
+position = [31, 5.08699, 56]
+rotation = [0, 0.99424483, 0, 0.10713175]
+
+[[object_effects]]
+object = 278
+effect = "fx/travel/threshold.cseffect"
+offset = [0, 1.65, 0]
+
+[[lights]]
+position = [31, 7.43699, 56]
+diffuse = [0.25, 0.85, 0.80, 1]
+range = 4.0
+attenuation = [1, 0.4, 0.30]
+
+[[objects]]
+shape = "obj/blocking/waygates/weir-dominion.glb"
+position = [142, 22.13217, 103]
+rotation = [0, -0.32061299, 0, 0.94721028]
+
+[[object_effects]]
+object = 279
+effect = "fx/travel/threshold.cseffect"
+offset = [0, 1.65, 0]
+
+[[lights]]
+position = [142, 24.48217, 103]
+diffuse = [0.25, 0.85, 0.80, 1]
+range = 4.0
+attenuation = [1, 0.4, 0.30]

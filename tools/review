@@ -1,0 +1,104 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+if [[ $# != 1 || ! $1 =~ ^[a-z0-9-]+$ ]]; then
+    printf '%s\n' 'Usage: tools/review <set-name>' >&2
+    exit 2
+fi
+
+engine_bin="${XDG_CACHE_HOME:-$HOME/.cache}/crescent-engine-target/release"
+export PATH="$PATH:$engine_bin"
+if [[ $1 == a2 || $1 == a2-* ]]; then
+    tools/check --milestone A2
+elif [[ $1 == a3-* ]]; then
+    tools/check --milestone A3
+elif [[ $1 == a1 ]]; then
+    tools/check --milestone A1
+else
+    tools/check
+fi
+channel="review-$1"
+cs-pack release --out out/ --realm crescent-dev --channel "$channel" \
+    --number "$(date +%s)" --created "$(date -u +%FT%TZ)" --package crescent.base@0.1.0
+if [[ $1 == a5-rogue || $1 == a5-mage || $1 == a5-priest ]]; then
+    python3 tools/review_pages.py "${1#a5-}" out/ "$channel"
+    exit
+elif [[ $1 == a5-warrior ]]; then
+    for group in polish fx audio; do
+        python3 tools/review_warrior.py "$group" out/ "$channel"
+    done
+    exit
+elif [[ $1 == a7-road ]]; then
+    python3 tools/check_road_trade.py --channel "$channel"
+    python3 tools/review_road_skills.py --channel "$channel"
+    python3 tools/check_launch.py --report /tmp/cs-review/a7-priest/route
+    exit
+elif [[ $1 == a7-bellwater ]]; then
+    python3 tools/check_bellwater_stock.py --review /tmp/cs-review/a7-bellwater --channel "$channel"
+    exit
+elif [[ $1 == a6-acceptance ]]; then
+    python3 tools/review_front_audio.py --channel "$channel"
+    exit
+elif [[ $1 == a6-rewards ]]; then
+    python3 tools/review_muster.py
+    python3 tools/review_honours.py "$channel"
+    python3 tools/check_launch.py --report /tmp/cs-review/a6-rewards/pve
+    exit
+elif [[ $1 == a6-contest ]]; then
+    python3 tools/review_contest.py "$channel"
+    python3 tools/bench_front.py "$channel" /tmp/cs-review/a6-contest
+    exit
+elif [[ $1 == a6-front ]]; then
+    python3 tools/front_review_release.py
+    python3 tools/review_front.py "$channel"
+    python3 tools/bench_front.py "$channel"
+    exit
+elif [[ $1 == a6-residents ]]; then
+    python3 tools/review_homeland_residents.py "$channel" out/
+    exit
+elif [[ $1 == a6-towns ]]; then
+    python3 tools/review_homelands.py "$channel" out/
+    exit
+elif [[ $1 == a5-acceptance ]]; then
+    python3 tools/review_launch.py "$channel" out/
+    exit
+elif [[ $1 == a5-terrace ]]; then
+    python3 tools/review_terrace.py "$channel" out/
+    exit
+elif [[ $1 == a5-copper ]]; then
+    python3 tools/review_copper.py "$channel" out/
+    exit
+elif [[ $1 == a5-lantern-fen ]]; then
+    python3 tools/review_fen.py "$channel" out/
+    exit
+elif [[ $1 == a5-chalkbank ]]; then
+    python3 tools/review_chalkbank.py "$channel" out/
+    exit
+elif [[ $1 == a5-lower-banks ]]; then
+    for group in route gear media; do
+        python3 tools/review_lower_banks.py "$group" out/ "$channel"
+    done
+    exit
+elif [[ $1 == a3-body-refinements ]]; then
+    python3 tools/review_a3_bodies.py --refinements
+    exit
+elif [[ $1 == a3-bodies ]]; then
+    python3 tools/review_a3_bodies.py
+    exit
+elif [[ $1 == a3-armour-* ]]; then
+    python3 tools/review_a3_armour.py "${1#a3-armour-}"
+    exit
+elif [[ $1 == a2 ]]; then
+    python3 tools/check_reach.py
+    cs-viewer out/ --unsigned --channel "$channel" --fly-through 1 --frames 72
+    python3 tools/review_a2.py all "$channel"
+    exit
+elif [[ $1 == a2-* ]]; then
+    python3 tools/review_a2.py "${1#a2-}" "$channel"
+    exit
+fi
+cs-viewer out/ --unsigned --channel "$channel" --render-all --out-dir "out/review/$1"
+
+if [[ $1 == a1 ]]; then
+    python3 tools/review_a1.py /tmp/cs-review
+fi

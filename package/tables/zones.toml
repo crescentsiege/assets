@@ -1,0 +1,111 @@
+[[row]]
+id = 1
+name = "zone.bellwater_reach.name"
+label = "zone.bellwater_reach.label"
+minimap = "ui/reach/bellwater-map.ktx2"
+zone = "zones/reach.cszone"
+environment = "environment/bellwater.csenv"
+server = "zones/reach.cszsrv"
+tax_nation = 1
+
+[[row]]
+id = 2
+name = "zone.sedge.name"
+label = "zone.sedge.label"
+zone = "zones/sedge.cszone"
+environment = "environment/sedge.csenv"
+server = "zones/sedge.cszsrv"
+tax_nation = 2
+
+[[row]]
+id = 3
+name = "zone.weir.name"
+label = "zone.weir.label"
+zone = "zones/weir.cszone"
+environment = "environment/weir.csenv"
+minimap = "ui/front/upper-weir.ktx2"
+music_battle = [1304]
+server = "zones/weir.cszsrv"
+hostility = 1
+tax_castle = 1
+
+[[row]]
+id = 4
+name = "zone.spillway.name"
+label = "zone.spillway.label"
+zone = "zones/spillway.cszone"
+environment = "environment/reach.csenv"
+server = "zones/spillway.cszsrv"
+hostility = 1
+
+[[row]]
+id = 5
+name = "zone.chalkbank.name"
+label = "zone.chalkbank.label"
+zone = "zones/chalkbank.cszone"
+environment = "environment/reach.csenv"
+server = "zones/chalkbank.cszsrv"
+
+[[row]]
+id = 6
+name = "zone.fen.name"
+label = "zone.fen.label"
+zone = "zones/fen.cszone"
+environment = "environment/fen.csenv"
+server = "zones/fen.cszsrv"
+
+[[row]]
+id = 7
+name = "zone.copper.name"
+label = "zone.copper.label"
+zone = "zones/copper.cszone"
+environment = "environment/copper.csenv"
+server = "zones/copper.cszsrv"
+
+[[row]]
+id = 8
+name = "zone.terrace.name"
+label = "zone.terrace.label"
+zone = "zones/terrace.cszone"
+environment = "environment/terrace.csenv"
+server = "zones/terrace.cszsrv"
+
+[[row]]
+id = 9
+name = "zone.stillmere.name"
+label = "zone.stillmere.label"
+zone = "zones/stillmere.cszone"
+environment = "environment/stillmere.csenv"
+server = "zones/stillmere.cszsrv"
+hostility = 1
+home_nation = 1
+
+[[row]]
+id = 10
+name = "zone.embercut.name"
+label = "zone.embercut.label"
+zone = "zones/embercut.cszone"
+environment = "environment/embercut.csenv"
+server = "zones/embercut.cszsrv"
+minimap = "ui/reach/embercut-map.ktx2"
+talk_other_nations = true
+hostility = 1
+home_nation = 2
+
+[[row]]
+id = 11
+name = "weir.measure"
+label = "weir.measure"
+zone = "zones/match-court.cszone"
+environment = "environment/terrace.csenv"
+server = "zones/measure.cszsrv"
+hostility = 4
+
+[[row]]
+id = 12
+name = "weir.court"
+label = "weir.court"
+zone = "zones/match-court.cszone"
+environment = "environment/terrace.csenv"
+server = "zones/court.cszsrv"
+hostility = 4

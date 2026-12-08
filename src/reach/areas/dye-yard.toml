@@ -1,0 +1,6 @@
+[[place]]
+shape = "obj/blocking/green-yard/dye-horse.glb"
+instances = [[31.9,32.3,-62,1.0],[35.1,43.7,14,0.88]]
+[[place]]
+shape = "obj/blocking/green-yard/linen-hampers.glb"
+instances = [[31.1,33.9,29,1.0],[34.3,42.5,-22,0.95],[23.4,32.3,48,0.8]]

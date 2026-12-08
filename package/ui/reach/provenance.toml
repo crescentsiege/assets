@@ -1,0 +1,47 @@
+[[file]]
+path = "bellwater-map.png"
+made_by = "script"
+script = "src/reach/minimap.py"
+texture_script = "src/reach/minimap.py"
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "embercut-map.png"
+made_by = "script"
+script = "src/homelands/embercut_map.py"
+texture_script = "src/homelands/embercut_map.py"
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "stillmere-map.png"
+made_by = "script"
+script = "src/homelands/embercut_map.py"
+texture_script = "src/homelands/embercut_map.py"
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "spillway-map.png"
+made_by = "script"
+script = "src/homelands/embercut_map.py"
+texture_script = "src/homelands/embercut_map.py"
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

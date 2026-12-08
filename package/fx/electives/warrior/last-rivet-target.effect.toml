@@ -1,0 +1,87 @@
+life = 0.86
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/electives/warrior/spark.ktx2"]
+frame_rate = 0
+life = 0.602
+fade_in = 0.03
+fade_out = 0.258
+offset = [0, 1.2, -0.43]
+velocity = [0.0, -0.8023255813953488, -0.3604651162790698]
+[part.billboard]
+board_count = 1
+width = 0.75
+height = 1.3
+grow = [0.85, 1.24]
+turn_axis = [0, 0, 1]
+turn_rate = -0.7209302325581396
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/electives/warrior/iron.ktx2"]
+frame_rate = 0
+life = 0.86
+fade_in = 0.035
+fade_out = 0.17
+offset = [0, 1.2, -0.43]
+velocity = [0.0, -0.8023255813953488, -0.3604651162790698]
+[part.billboard]
+board_count = 1
+width = 1.12
+height = 1.78
+grow = [1.5116279069767442, 0.18604651162790697]
+turn_rate = -0.7209302325581396
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/electives/warrior/spark.ktx2"]
+frame_rate = 0
+life = 0.4128
+fade_in = 0.005
+fade_out = 0.12
+offset = [0, 1.2, -0.43]
+velocity = [0.0, -0.8023255813953488, -0.3604651162790698]
+[part.particle]
+max_particles = 32
+no_thinning = true
+emit = "spread"
+burst = 8
+emit_interval = 0.062
+size_min = 0.07
+size_max = 0.18
+life_min = 0.15
+life_max = 0.31
+box_min = [-0.12, -0.08, -0.09]
+box_max = [0.12, 0.1, 0.09]
+emit_direction = [0, 1, 0]
+spread = 158
+speed = 2.9
+gravity = 2.3
+grow = [-0.13, -0.13]
+keys = ["#fff5bfff", "#ffc272ed", "#ce6d3299", "#a6522200"]
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/road/warrior/last-rivet.ktx2"]
+life = 0.86
+fade_in = 0.06
+fade_out = 0.18
+offset = [0, 1.2, 0]
+velocity = [0, -0.5348837209302326, 0]
+[part.billboard]
+board_count = 1
+width = 1.35
+height = 1.73
+grow = [0.21976744186046515, 0.2816279069767442]
+turn_axis = [0, 0, 1]
+turn_rate = 0.12790697674418605

@@ -1,0 +1,24 @@
+
+[[file]]
+path = "dyers-rail.wav"
+made_by = "script"
+script = "src/obj/riverwork/sound.py"
+command = ["python3", "src/obj/riverwork/sound.py", "bellwater"]
+tools = ["Python 3.14.8", "NumPy 2.5.4"]
+seed = 172
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "punt-at-line.wav"
+made_by = "script"
+script = "src/obj/riverwork/sound.py"
+command = ["python3", "src/obj/riverwork/sound.py", "sedge"]
+tools = ["Python 3.14.8", "NumPy 2.5.4"]
+seed = 239
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

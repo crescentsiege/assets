@@ -1,0 +1,9 @@
+skeleton = "npc/lamp-gnat/creature.skel.glb"
+timeline = "npc/lamp-gnat/base.timeline.glb"
+clips = "npc/lamp-gnat/base.csclips"
+
+[lod]
+thresholds = [[11.69194, 21.9224, 43.84479, 87.68958]]
+
+[parts]
+upper = "npc/lamp-gnat/body.part.glb"

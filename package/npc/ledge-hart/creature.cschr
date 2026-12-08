@@ -1,0 +1,7 @@
+skeleton="npc/ledge-hart/creature.skel.glb"
+timeline="npc/ledge-hart/base.timeline.glb"
+clips="npc/ledge-hart/base.csclips"
+[lod]
+thresholds=[[8.59741, 16.12015, 32.24029, 64.48058]]
+[parts]
+upper="npc/ledge-hart/body.part.glb"

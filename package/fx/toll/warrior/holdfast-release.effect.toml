@@ -1,0 +1,100 @@
+life = 0.96
+speed = 0
+
+[[part]]
+kind = "ground"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/warrior/holdfast-release-0.ktx2", "fx/toll/warrior/holdfast-release-1.ktx2", "fx/toll/warrior/holdfast-release-2.ktx2", "fx/toll/warrior/holdfast-release-3.ktx2", "fx/toll/warrior/holdfast-release-4.ktx2", "fx/toll/warrior/holdfast-release-5.ktx2", "fx/toll/warrior/holdfast-release-6.ktx2", "fx/toll/warrior/holdfast-release-7.ktx2", "fx/toll/warrior/holdfast-release-8.ktx2", "fx/toll/warrior/holdfast-release-9.ktx2"]
+life = 0.5952
+fade_in = 0.0624
+fade_out = 0.288
+offset = [0, 0.0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 9.375
+[part.ground]
+size = [0.32, 0.32]
+grow = [3.6458333333333335, 3.6458333333333335]
+lift = 0.058
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/warrior/holdfast-mote-0.ktx2"]
+life = 0.6144
+fade_in = 0.001
+fade_out = 0.2784
+offset = [-0.16, 0.08, 0]
+velocity = [-1.75, 0, 0]
+acceleration = [0, 0, 0]
+[part.particle]
+max_particles = 20
+no_thinning = true
+emit = "spread"
+burst = 7
+emit_interval = 0.072
+size_min = 0.105
+size_max = 0.23
+life_min = 0.20159999999999997
+life_max = 0.288
+box_min = [-0.231, -0.07, -0.231]
+box_max = [0.231, 0.1, 0.231]
+emit_direction = [0, 1, 0]
+spread = 82
+speed = 1.9
+gravity = -1.5
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#fff0b8ff", "#fffff2ff", "#dc984be8", "#dc984b75", "#dc984b00"]
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/warrior/holdfast-mote-0.ktx2"]
+life = 0.6144
+fade_in = 0.001
+fade_out = 0.2784
+offset = [0.16, 0.08, 0]
+velocity = [1.75, 0, 0]
+acceleration = [0, 0, 0]
+[part.particle]
+max_particles = 20
+no_thinning = true
+emit = "spread"
+burst = 7
+emit_interval = 0.072
+size_min = 0.105
+size_max = 0.23
+life_min = 0.20159999999999997
+life_max = 0.288
+box_min = [-0.231, -0.07, -0.231]
+box_max = [0.231, 0.1, 0.231]
+emit_direction = [0, 1, 0]
+spread = 82
+speed = 1.9
+gravity = -1.5
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#fff0b8ff", "#fffff2ff", "#dc984be8", "#dc984b75", "#dc984b00"]
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/road/warrior/holdfast.ktx2"]
+life = 0.96
+fade_in = 0.06
+fade_out = 0.18
+offset = [0, 0.16, 0]
+velocity = [0, 0.33333333333333337, 0]
+[part.billboard]
+board_count = 1
+width = 2.12
+height = 1.2
+grow = [0.30916666666666676, 0.17500000000000002]
+turn_axis = [0, 0, 1]
+turn_rate = -0.125

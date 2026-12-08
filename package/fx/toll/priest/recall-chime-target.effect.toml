@@ -1,0 +1,93 @@
+life = 1.36
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/priest/recall-chime-bloom.ktx2"]
+life = 0.6392
+fade_in = 0.0884
+fade_out = 0.48960000000000004
+offset = [0, 0.07, 0]
+velocity = [0, 1.213235294117647, 0]
+acceleration = [0, -1.054282006920415, 0]
+frame_rate = 0
+[part.billboard]
+board_count = 1
+width = 0.8917499999999999
+height = 0.8917499999999999
+grow = [0.7036764705882352, 0.7036764705882352]
+grow_acceleration = [-0.7502432958477507, -0.7502432958477507]
+turn_rate = 1.0661764705882353
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/toll/priest/recall-chime-target-0.ktx2", "fx/toll/priest/recall-chime-target-1.ktx2", "fx/toll/priest/recall-chime-target-2.ktx2", "fx/toll/priest/recall-chime-target-3.ktx2", "fx/toll/priest/recall-chime-target-4.ktx2", "fx/toll/priest/recall-chime-target-5.ktx2", "fx/toll/priest/recall-chime-target-6.ktx2", "fx/toll/priest/recall-chime-target-7.ktx2", "fx/toll/priest/recall-chime-target-8.ktx2", "fx/toll/priest/recall-chime-target-9.ktx2"]
+life = 0.8432000000000001
+fade_in = 0.0884
+fade_out = 0.40800000000000003
+offset = [0, 0.07, 0]
+velocity = [0, 1.213235294117647, 0]
+acceleration = [0, -1.054282006920415, 0]
+frame_rate = 6.617647058823529
+[part.billboard]
+board_count = 1
+width = 0.725
+height = 0.725
+grow = [0.7036764705882352, 0.7036764705882352]
+grow_acceleration = [-0.7502432958477507, -0.7502432958477507]
+turn_rate = 1.0661764705882353
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/priest/recall-chime-mote-0.ktx2"]
+life = 0.8704000000000001
+fade_in = 0.001
+fade_out = 0.39440000000000003
+offset = [0, 0.07, 0]
+velocity = [0, 1.213235294117647, 0]
+acceleration = [0, -1.054282006920415, 0]
+[part.particle]
+max_particles = 28
+no_thinning = true
+emit = "spread"
+burst = 7
+emit_interval = 0.10200000000000001
+size_min = 0.105
+size_max = 0.19
+life_min = 0.2856
+life_max = 0.40800000000000003
+box_min = [-0.231, -0.07, -0.231]
+box_max = [0.231, 0.1, 0.231]
+emit_direction = [0, 1, 0]
+spread = 82
+speed = 1.9
+gravity = 0.65
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#ffffd7ff", "#fffff2ff", "#e7ba8ae8", "#e7ba8a75", "#e7ba8a00"]
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/road/priest/recall-chime.ktx2"]
+life = 1.36
+fade_in = 0.06
+fade_out = 0.18
+offset = [0, 0.16, 0]
+velocity = [0, 0.4926470588235294, 0]
+[part.billboard]
+board_count = 1
+width = 1.3
+height = 1.71
+grow = [0.1338235294117647, 0.17602941176470588]
+turn_axis = [0, 0, 1]
+turn_rate = 0.14705882352941177

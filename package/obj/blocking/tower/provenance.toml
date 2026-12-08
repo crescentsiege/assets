@@ -1,0 +1,11 @@
+[[file]]
+path = "*"
+made_by = "script"
+script = "src/reach/tower.py"
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 641
+prompt = ""
+texture_script = "src/reach/ruin_paint.py"
+sources = [{ path = "src/reach/paint/masonry.png", licence = "CC-BY-4.0", attribution = "Crescent Siege" }]
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

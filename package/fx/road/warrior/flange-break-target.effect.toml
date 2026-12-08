@@ -1,0 +1,44 @@
+life = 0.68
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/road/warrior/flange-break.ktx2"]
+life = 0.68
+fade_in = 0.06
+fade_out = 0.17
+offset = [0, 0.58, 0]
+velocity = [0, 0.5294117647058822, 0]
+[part.billboard]
+board_count = 1
+width = 1.83
+height = 1.14
+grow = [0.37676470588235295, 0.23470588235294115]
+turn_axis = [0, 0, 1]
+turn_rate = -0.7941176470588235
+
+[[part]]
+kind = "particle"
+frames = ["fx/starter/warrior/mote-0.ktx2"]
+address = "clamp"
+blend = ["src_alpha", "one"]
+life = 0.5168
+fade_out = 0.136
+offset = [0, 0.58, 0]
+[part.particle]
+max_particles = 24
+emit = "spread"
+burst = 4
+emit_interval = 0.085
+size_min = 0.025
+size_max = 0.085
+life_min = 0.14
+life_max = 0.28
+box_min = [-0.22, -0.09, -0.12]
+box_max = [0.22, 0.09, 0.12]
+emit_direction = [0, 1, 0]
+spread = 80
+speed = 0.82
+gravity = 0.38
+keys = ["#efa06ab0", "#95493190", "#95493100"]

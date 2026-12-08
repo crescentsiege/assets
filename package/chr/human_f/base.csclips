@@ -1,0 +1,395 @@
+[[clip]]
+name = "idle"
+start = 0
+end = 60
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 32 }]
+
+[[clip]]
+name = "walk"
+start = 61
+end = 93
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 69 }, { kind = "sound1", frame = 85 }]
+
+[[clip]]
+name = "run"
+start = 94
+end = 118
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 100 }, { kind = "sound1", frame = 112 }]
+
+[[clip]]
+name = "walk_back"
+start = 119
+end = 155
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 128 }, { kind = "sound1", frame = 146 }]
+
+[[clip]]
+name = "hit"
+start = 156
+end = 176
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = []
+
+[[clip]]
+name = "guard"
+start = 177
+end = 207
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = []
+
+[[clip]]
+name = "die"
+start = 208
+end = 256
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 217 }]
+
+[[clip]]
+name = "sit_down"
+start = 257
+end = 289
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = []
+
+[[clip]]
+name = "sitting"
+start = 290
+end = 320
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = []
+
+[[clip]]
+name = "stand_up"
+start = 321
+end = 353
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = []
+
+[[clip]]
+name = "attack"
+start = 354
+end = 386
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 367 }, { kind = "hit0", frame = 373 }]
+
+[[clip]]
+name = "attack_moving"
+start = 387
+end = 419
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 395 }, { kind = "hit0", frame = 406 }, { kind = "sound1", frame = 411 }]
+
+[[clip]]
+name = "cast_start"
+start = 420
+end = 450
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = []
+
+[[clip]]
+name = "cast_release"
+start = 451
+end = 475
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = []
+
+[[clip]]
+name = "shoot"
+start = 476
+end = 506
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "hit0", frame = 494 }]
+
+[[clip]]
+name = "stance_idle"
+start = 507
+end = 555
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 532 }]
+
+[[clip]]
+name = "emote"
+start = 556
+end = 601
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = []
+
+[[clip]]
+name = "talk"
+start = 602
+end = 638
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = []
+
+[[clip]]
+name = "skill"
+start = 639
+end = 677
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "hit0", frame = 661 }]
+
+[[clip]]
+name = "stance_idle_one_handed"
+start = 678
+end = 726
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 703 }]
+
+[[clip]]
+name = "stance_idle_two_handed"
+start = 727
+end = 775
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 752 }]
+
+[[clip]]
+name = "stance_idle_dagger"
+start = 776
+end = 824
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 801 }]
+
+[[clip]]
+name = "stance_idle_bow"
+start = 825
+end = 873
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 850 }]
+
+[[clip]]
+name = "stance_idle_staff"
+start = 874
+end = 922
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 899 }]
+
+[[clip]]
+name = "stance_idle_mace"
+start = 923
+end = 971
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 948 }]
+
+[[clip]]
+name = "stance_idle_shield"
+start = 972
+end = 1020
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 997 }]
+
+[[clip]]
+name = "idle_one_handed"
+start = 1021
+end = 1081
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 1053 }]
+
+[[clip]]
+name = "walk_one_handed"
+start = 1082
+end = 1114
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 1090 }, { kind = "sound1", frame = 1106 }]
+
+[[clip]]
+name = "run_one_handed"
+start = 1115
+end = 1139
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 1121 }, { kind = "sound1", frame = 1133 }]
+
+[[clip]]
+name = "walk_back_one_handed"
+start = 1140
+end = 1176
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 1149 }, { kind = "sound1", frame = 1167 }]
+
+[[clip]]
+name = "hit_one_handed"
+start = 1177
+end = 1197
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = []
+
+[[clip]]
+name = "guard_one_handed"
+start = 1198
+end = 1228
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = []
+
+[[clip]]
+name = "die_one_handed"
+start = 1229
+end = 1277
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 1238 }]
+
+[[clip]]
+name = "sit_down_one_handed"
+start = 1278
+end = 1310
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = []
+
+[[clip]]
+name = "sitting_one_handed"
+start = 1311
+end = 1341
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = []
+
+[[clip]]
+name = "stand_up_one_handed"
+start = 1342
+end = 1374
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = []
+
+[[clip]]
+name = "attack_one_handed"
+start = 1375
+end = 1407
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "trail_start", frame = 1387 }, { kind = "sound0", frame = 1388 }, { kind = "hit0", frame = 1394 }, { kind = "trail_end", frame = 1400 }]
+
+[[clip]]
+name = "attack_moving_one_handed"
+start = 1408
+end = 1440
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 1416 }, { kind = "trail_start", frame = 1420 }, { kind = "hit0", frame = 1427 }, { kind = "sound1", frame = 1432 }, { kind = "trail_end", frame = 1433 }]
+
+[[clip]]
+name = "cast_start_one_handed"
+start = 1441
+end = 1471
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = []
+
+[[clip]]
+name = "cast_release_one_handed"
+start = 1472
+end = 1496
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = []
+
+[[clip]]
+name = "shoot_one_handed"
+start = 1497
+end = 1527
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "hit0", frame = 1515 }]
+
+[[clip]]
+name = "emote_one_handed"
+start = 1528
+end = 1573
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = []
+
+[[clip]]
+name = "talk_one_handed"
+start = 1574
+end = 1610
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = []
+
+[[clip]]
+name = "skill_one_handed"
+start = 1611
+end = 1649
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "trail_start", frame = 1625 }, { kind = "hit0", frame = 1633 }, { kind = "trail_end", frame = 1641 }]

@@ -1,0 +1,100 @@
+life = 0.95
+speed = 0
+
+[[part]]
+kind = "ground"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/mage/vent-flare-release-0.ktx2", "fx/toll/mage/vent-flare-release-1.ktx2", "fx/toll/mage/vent-flare-release-2.ktx2", "fx/toll/mage/vent-flare-release-3.ktx2", "fx/toll/mage/vent-flare-release-4.ktx2", "fx/toll/mage/vent-flare-release-5.ktx2", "fx/toll/mage/vent-flare-release-6.ktx2", "fx/toll/mage/vent-flare-release-7.ktx2", "fx/toll/mage/vent-flare-release-8.ktx2", "fx/toll/mage/vent-flare-release-9.ktx2"]
+life = 0.589
+fade_in = 0.06175
+fade_out = 0.285
+offset = [0, 0.0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 9.473684210526317
+[part.ground]
+size = [0.32, 0.32]
+grow = [3.68421052631579, 3.68421052631579]
+lift = 0.058
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/mage/vent-flare-mote-0.ktx2"]
+life = 0.608
+fade_in = 0.001
+fade_out = 0.27549999999999997
+offset = [-0.16, 0.08, 0]
+velocity = [-1.768421052631579, 0, 0]
+acceleration = [0, 0, 0]
+[part.particle]
+max_particles = 20
+no_thinning = true
+emit = "spread"
+burst = 7
+emit_interval = 0.07125
+size_min = 0.105
+size_max = 0.23
+life_min = 0.19949999999999998
+life_max = 0.285
+box_min = [-0.231, -0.07, -0.231]
+box_max = [0.231, 0.1, 0.231]
+emit_direction = [0, 1, 0]
+spread = 82
+speed = 1.9
+gravity = -1.5
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#ffdb72ff", "#fffff2ff", "#ec6741e8", "#ec674175", "#ec674100"]
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/mage/vent-flare-mote-0.ktx2"]
+life = 0.608
+fade_in = 0.001
+fade_out = 0.27549999999999997
+offset = [0.16, 0.08, 0]
+velocity = [1.768421052631579, 0, 0]
+acceleration = [0, 0, 0]
+[part.particle]
+max_particles = 20
+no_thinning = true
+emit = "spread"
+burst = 7
+emit_interval = 0.07125
+size_min = 0.105
+size_max = 0.23
+life_min = 0.19949999999999998
+life_max = 0.285
+box_min = [-0.231, -0.07, -0.231]
+box_max = [0.231, 0.1, 0.231]
+emit_direction = [0, 1, 0]
+spread = 82
+speed = 1.9
+gravity = -1.5
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#ffdb72ff", "#fffff2ff", "#ec6741e8", "#ec674175", "#ec674100"]
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/road/mage/vent-flare.ktx2"]
+life = 0.95
+fade_in = 0.06
+fade_out = 0.18
+offset = [0, 0.16, 0]
+velocity = [0, 0.41052631578947374, 0]
+[part.billboard]
+board_count = 1
+width = 2.0
+height = 1.21
+grow = [0.2947368421052632, 0.17831578947368423]
+turn_axis = [0, 0, 1]
+turn_rate = -0.3157894736842105

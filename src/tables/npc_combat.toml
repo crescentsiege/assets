@@ -1,0 +1,809 @@
+[[row]]
+id = 201
+hp_max = 45
+attack = 0
+defence = 2
+experience = 0
+money_min = 0
+money_max = 0
+aggression = "peaceful"
+search_range = 0
+chase_range = 0
+flags = ["invulnerable"]
+talk = "auto"
+shop = 1
+
+[[row]]
+id = 202
+hp_max = 45
+attack = 0
+defence = 2
+experience = 0
+money_min = 0
+money_max = 0
+aggression = "peaceful"
+search_range = 0
+chase_range = 0
+flags = ["invulnerable"]
+talk = "quests"
+
+[[row]]
+id = 203
+hp_max = 45
+attack = 0
+defence = 2
+experience = 0
+money_min = 0
+money_max = 0
+aggression = "peaceful"
+search_range = 0
+chase_range = 0
+flags = ["invulnerable"]
+talk = "auto"
+menu = 203
+
+[[row]]
+id = 204
+hp_max = 45
+attack = 0
+defence = 2
+experience = 0
+money_min = 0
+money_max = 0
+aggression = "peaceful"
+search_range = 0
+chase_range = 0
+flags = ["invulnerable"]
+talk = "auto"
+menu = 204
+
+[[row]]
+id = 205
+hp_max = 45
+attack = 0
+defence = 2
+experience = 0
+money_min = 0
+money_max = 0
+aggression = "peaceful"
+search_range = 0
+chase_range = 0
+flags = ["invulnerable"]
+talk = "quests"
+
+[[row]]
+id = 206
+hp_max = 45
+attack = 0
+defence = 2
+experience = 0
+money_min = 0
+money_max = 0
+aggression = "peaceful"
+search_range = 0
+chase_range = 0
+flags = ["invulnerable"]
+talk = "auto"
+menu = 206
+
+[[row]]
+id = 301
+hp_max = 18
+attack = 3
+defence = 1
+experience = 5
+money_min = 0
+money_max = 1
+aggression = "passive"
+search_range = 0
+chase_range = 10
+flags = []
+talk = "none"
+drop_table = 301
+
+[[row]]
+id = 302
+hp_max = 17
+attack = 3
+defence = 0
+experience = 5
+money_min = 0
+money_max = 1
+aggression = "passive"
+search_range = 0
+chase_range = 10
+flags = []
+attack_style = "ranged"
+attack_range = 8
+cast_skill = 950
+talk = "none"
+drop_table = 302
+
+[[row]]
+id = 303
+hp_max = 26
+attack = 5
+defence = 2
+experience = 8
+money_min = 0
+money_max = 2
+aggression = "passive"
+search_range = 0
+chase_range = 10
+flags = ["healer"]
+attack_range = 6
+heal_skill = 807
+talk = "none"
+drop_table = 303
+
+[[row]]
+id = 304
+hp_max = 38
+attack = 6
+defence = 4
+experience = 10
+money_min = 0
+money_max = 2
+aggression = "aggressive"
+search_range = 4.0
+chase_range = 10
+flags = []
+talk = "none"
+drop_table = 304
+
+[[row]]
+id = 305
+hp_max = 32
+attack = 4
+defence = 6
+experience = 9
+money_min = 0
+money_max = 2
+aggression = "aggressive"
+search_range = 4.5
+chase_range = 10
+flags = []
+talk = "none"
+drop_table = 305
+
+[[row]]
+id = 306
+hp_max = 43
+attack = 8
+defence = 4
+experience = 13
+money_min = 0
+money_max = 3
+aggression = "aggressive"
+search_range = 5.0
+chase_range = 10
+flags = []
+talk = "none"
+drop_table = 306
+
+[[row]]
+id = 307
+hp_max = 60
+attack = 10
+defence = 8
+experience = 18
+money_min = 0
+money_max = 3
+aggression = "aggressive"
+search_range = 5.5
+chase_range = 10
+flags = []
+talk = "none"
+drop_table = 307
+
+[[row]]
+id = 308
+hp_max = 54
+attack = 11
+defence = 5
+experience = 17
+money_min = 0
+money_max = 3
+aggression = "aggressive"
+search_range = 6.0
+chase_range = 10
+flags = []
+talk = "none"
+drop_table = 308
+special_skill = 950
+special_chance = 2500
+special_area = false
+special_delay = 1.2
+
+[[row]]
+id = 207
+hp_max = 74
+attack = 0
+defence = 5
+experience = 0
+aggression = "peaceful"
+flags = ["invulnerable"]
+talk = "quests"
+talk_arg = 2100
+quest_text = "ferry.keeper.list"
+
+[[row]]
+id = 210
+hp_max = 65
+attack = 0
+defence = 3
+experience = 0
+aggression = "peaceful"
+flags = ["invulnerable"]
+talk = "auto"
+menu = 210
+
+[[row]]
+id = 211
+hp_max = 340
+attack = 0
+defence = 6
+experience = 0
+aggression = "peaceful"
+talk = "none"
+flags = []
+
+[[row]]
+id = 212
+hp_max = 65
+attack = 0
+defence = 3
+experience = 0
+aggression = "peaceful"
+flags = ["invulnerable"]
+talk = "auto"
+menu = 212
+
+[[row]]
+id = 213
+hp_max = 65
+attack = 0
+defence = 3
+experience = 0
+aggression = "peaceful"
+flags = ["invulnerable"]
+talk = "auto"
+menu = 213
+
+[[row]]
+id = 321
+hp_max = 32
+mp_max = 18
+attack = 6
+defence = 4
+experience = 0
+aggression = "peaceful"
+talk = "none"
+flags = []
+
+[[row]]
+id = 322
+hp_max = 97
+mp_max = 18
+attack = 8
+defence = 6
+experience = 0
+aggression = "peaceful"
+talk = "none"
+flags = []
+
+[[row]]
+id = 214
+hp_max = 65
+attack = 0
+defence = 3
+experience = 0
+aggression = "peaceful"
+flags = ["invulnerable"]
+talk = "auto"
+menu = 214
+
+[[row]]
+id = 215
+hp_max = 65
+attack = 0
+defence = 3
+experience = 0
+aggression = "peaceful"
+flags = ["invulnerable"]
+talk = "auto"
+menu = 215
+
+[[row]]
+id = 216
+hp_max = 65
+attack = 0
+defence = 3
+experience = 0
+aggression = "peaceful"
+flags = ["invulnerable"]
+talk = "auto"
+menu = 216
+
+[[row]]
+id = 331
+hp_max = 46
+attack = 8
+defence = 3
+experience = 20
+money_min = 2
+money_max = 5
+aggression = "passive"
+search_range = 0
+chase_range = 10
+flags = []
+talk = "none"
+drop_table = 331
+
+[[row]]
+id = 332
+hp_max = 78
+attack = 12
+defence = 8
+experience = 35
+money_min = 2
+money_max = 5
+aggression = "aggressive"
+search_range = 4.5
+chase_range = 10
+flags = []
+talk = "none"
+drop_table = 332
+
+[[row]]
+id = 333
+hp_max = 133
+attack = 17
+defence = 9
+experience = 65
+money_min = 2
+money_max = 5
+aggression = "aggressive"
+search_range = 4.0
+chase_range = 10
+flags = []
+talk = "none"
+drop_table = 333
+
+[[row]]
+id = 217
+hp_max = 68
+attack = 0
+defence = 4
+experience = 0
+aggression = "peaceful"
+flags = ["invulnerable"]
+talk = "event"
+talk_arg = 2214
+
+[[row]]
+id = 340
+hp_max = 150
+attack = 21
+defence = 10
+experience = 78
+money_min = 4
+money_max = 7
+aggression = "aggressive"
+search_range = 5.0
+chase_range = 10
+flags = []
+talk = "none"
+drop_table = 340
+
+[[row]]
+id = 341
+hp_max = 158
+attack = 23
+defence = 11
+experience = 85
+money_min = 4
+money_max = 9
+aggression = "aggressive"
+search_range = 4.0
+chase_range = 11
+flags = []
+talk = "none"
+drop_table = 341
+
+[[row]]
+id = 342
+hp_max = 236
+attack = 33
+defence = 16
+experience = 115
+money_min = 4
+money_max = 9
+aggression = "aggressive"
+search_range = 4.0
+chase_range = 11
+flags = []
+talk = "none"
+drop_table = 342
+
+[[row]]
+id = 218
+hp_max = 85
+attack = 0
+defence = 5
+experience = 0
+aggression = "peaceful"
+flags = ["invulnerable"]
+talk = "auto"
+menu = 218
+
+[[row]]
+id = 219
+hp_max = 85
+attack = 0
+defence = 5
+experience = 0
+aggression = "peaceful"
+flags = ["invulnerable"]
+talk = "quests"
+
+[[row]]
+id = 220
+hp_max = 85
+attack = 0
+defence = 5
+experience = 0
+aggression = "peaceful"
+flags = ["invulnerable"]
+talk = "quests"
+
+[[row]]
+id = 350
+hp_max = 219
+attack = 31
+defence = 17
+experience = 114
+money_min = 6
+money_max = 12
+aggression = "aggressive"
+search_range = 4.5
+chase_range = 9
+flags = []
+talk = "none"
+drop_table = 350
+
+[[row]]
+id = 351
+hp_max = 192
+attack = 37
+defence = 15
+experience = 134
+money_min = 6
+money_max = 12
+aggression = "aggressive"
+search_range = 4.5
+chase_range = 9
+flags = []
+talk = "none"
+drop_table = 351
+
+[[row]]
+id = 352
+hp_max = 362
+attack = 44
+defence = 24
+experience = 173
+money_min = 6
+money_max = 12
+aggression = "aggressive"
+search_range = 4.5
+chase_range = 9
+flags = []
+talk = "none"
+drop_table = 352
+
+[[row]]
+id = 221
+hp_max = 101
+attack = 0
+defence = 6
+experience = 0
+aggression = "peaceful"
+flags = ["invulnerable"]
+talk = "auto"
+menu = 221
+
+[[row]]
+id = 222
+hp_max = 101
+attack = 0
+defence = 6
+experience = 0
+aggression = "peaceful"
+flags = ["invulnerable"]
+talk = "quests"
+
+[[row]]
+id = 223
+hp_max = 101
+attack = 0
+defence = 6
+experience = 0
+aggression = "peaceful"
+flags = ["invulnerable"]
+talk = "quests"
+
+[[row]]
+id = 360
+hp_max = 321
+attack = 47
+defence = 25
+experience = 174
+money_min = 10
+money_max = 16
+aggression = "aggressive"
+search_range = 4.5
+chase_range = 9
+flags = []
+talk = "none"
+drop_table = 360
+
+[[row]]
+id = 361
+hp_max = 369
+attack = 54
+defence = 30
+experience = 208
+money_min = 10
+money_max = 16
+aggression = "aggressive"
+search_range = 4.5
+chase_range = 9
+flags = []
+talk = "none"
+drop_table = 361
+
+[[row]]
+id = 362
+hp_max = 487
+attack = 64
+defence = 33
+experience = 269
+money_min = 10
+money_max = 16
+aggression = "aggressive"
+search_range = 4.5
+chase_range = 9
+flags = []
+talk = "none"
+drop_table = 362
+
+[[row]]
+id = 231
+hp_max = 101
+attack = 0
+defence = 6
+experience = 0
+aggression = "peaceful"
+flags = ["invulnerable"]
+talk = "quests"
+
+[[row]]
+id = 232
+hp_max = 101
+attack = 0
+defence = 6
+experience = 0
+aggression = "peaceful"
+flags = ["invulnerable"]
+talk = "auto"
+menu = 232
+
+[[row]]
+id = 233
+hp_max = 101
+attack = 0
+defence = 6
+experience = 0
+aggression = "peaceful"
+flags = ["invulnerable"]
+talk = "quests"
+
+[[row]]
+id = 370
+hp_max = 584
+attack = 66
+defence = 37
+experience = 285
+money_min = 13
+money_max = 20
+aggression = "aggressive"
+search_range = 4.5
+chase_range = 9
+flags = []
+talk = "none"
+drop_table = 370
+
+[[row]]
+id = 371
+hp_max = 494
+attack = 73
+defence = 32
+experience = 325
+money_min = 13
+money_max = 20
+aggression = "aggressive"
+search_range = 4.5
+chase_range = 9
+flags = []
+talk = "none"
+drop_table = 371
+
+[[row]]
+id = 372
+hp_max = 714
+attack = 86
+defence = 44
+experience = 435
+money_min = 13
+money_max = 20
+aggression = "aggressive"
+search_range = 4.5
+chase_range = 9
+flags = []
+talk = "none"
+drop_table = 372
+special_skill = 951
+special_chance = 2800
+special_area = false
+special_delay = 1.2
+
+[[row]]
+id = 241
+hp_max = 101
+attack = 0
+defence = 6
+experience = 0
+aggression = "peaceful"
+flags = ["invulnerable"]
+talk = "quests"
+
+[[row]]
+id = 242
+hp_max = 101
+attack = 0
+defence = 6
+experience = 0
+aggression = "peaceful"
+flags = ["invulnerable"]
+talk = "auto"
+menu = 242
+
+[[row]]
+id = 243
+hp_max = 101
+attack = 0
+defence = 6
+experience = 0
+aggression = "peaceful"
+flags = ["invulnerable"]
+talk = "quests"
+
+[[row]]
+id = 251
+hp_max = 65
+attack = 0
+defence = 3
+experience = 0
+aggression = "peaceful"
+flags = ["invulnerable"]
+talk = "auto"
+menu = 251
+
+[[row]]
+id = 252
+hp_max = 65
+attack = 0
+defence = 3
+experience = 0
+aggression = "peaceful"
+flags = ["invulnerable"]
+talk = "auto"
+menu = 252
+
+[[row]]
+id = 253
+hp_max = 65
+attack = 0
+defence = 3
+experience = 0
+aggression = "peaceful"
+flags = ["invulnerable"]
+talk = "auto"
+menu = 253
+
+[[row]]
+id = 254
+hp_max = 65
+attack = 0
+defence = 3
+experience = 0
+aggression = "peaceful"
+flags = ["invulnerable"]
+talk = "auto"
+menu = 254
+
+[[row]]
+id = 255
+hp_max = 65
+attack = 0
+defence = 3
+experience = 0
+aggression = "peaceful"
+flags = ["invulnerable"]
+talk = "auto"
+menu = 255
+
+[[row]]
+id = 256
+hp_max = 65
+attack = 0
+defence = 3
+experience = 0
+aggression = "peaceful"
+flags = ["invulnerable"]
+talk = "auto"
+menu = 256
+
+[[row]]
+id = 257
+hp_max = 340
+attack = 0
+defence = 6
+experience = 0
+aggression = "peaceful"
+talk = "none"
+
+[[row]]
+id = 258
+hp_max = 340
+attack = 0
+defence = 6
+experience = 0
+aggression = "peaceful"
+talk = "none"
+
+[[row]]
+id = 259
+hp_max = 1
+attack = 0
+defence = 0
+experience = 0
+aggression = "peaceful"
+talk = "none"
+flags = ["invulnerable"]
+
+[[row]]
+id = 260
+hp_max = 1
+attack = 0
+defence = 0
+experience = 0
+aggression = "peaceful"
+talk = "none"
+flags = ["invulnerable"]
+
+[[row]]
+id = 261
+hp_max = 45
+attack = 0
+defence = 2
+experience = 0
+money_min = 0
+money_max = 0
+aggression = "peaceful"
+search_range = 0
+chase_range = 0
+flags = ["invulnerable"]
+talk = "auto"
+shop = 1

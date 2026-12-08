@@ -1,0 +1,37 @@
+# Independent expected results for the two scheduled instances. Each contest
+# starts with a fresh owner snapshot. Capture pairs are [objective index, nation].
+[[contest]]
+name = "Reedcut recaptured; Crown and Kiln complete the hold"
+captures = [[5, 2], [0, 1], [5, 1], [6, 1]]
+scores = [[0, 6], [6, 6], [12, 0], [18, 0]]
+late_entry_after = 2
+late_entry_owners = [1, 2, 0] # Crown, Reedcut, Kiln
+winner = 1
+decided_by = "hold"
+
+[[contest]]
+name = "Dominion holds two at the bell"
+captures = [[0, 2], [5, 1], [6, 2]]
+scores = [[0, 6], [6, 6], [6, 12]]
+winner = 2
+decided_by = "score"
+
+[[contest]]
+name = "Equal banks at the bell"
+captures = [[6, 1], [5, 2]]
+scores = [[6, 0], [6, 6]]
+winner = 0
+decided_by = "draw"
+
+[siege]
+# IDs are fictional clans in the rehearsal realm, in application order.
+previous_owner = 91
+defending_alliance = [91, 92]
+applicants = [51, 52, 53, 54, 55]
+ranks = [4, 1, 3, 2, 0]
+selected = [52, 54, 53, 51]
+refunded = [55]
+# The clanless top damager (0) leaves the previous holder intact.
+capture_clans = [52, 0, 54]
+holders = [52, 52, 54]
+winner = 54

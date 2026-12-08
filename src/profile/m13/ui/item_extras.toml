@@ -1,0 +1,22 @@
+[ixc.preview]
+tab_layout = "ui/layouts/preview_tabs.cslayout"
+tab_marker = "tab_end"
+tabs = [{ tab = 0, kind = "item", label = "quay.wardrobe", sub_tabs = [{ sub_tab = 0, label = "quay.outfits" }] }]
+
+[ixc.cells.preview]
+entries=["entry_0"]
+entry_names=["entry_name_0"]
+entry_texts=["entry_text_0"]
+
+[ixc.seal]
+sound = "sound/market/counter-trade.opus"
+
+[ixc.cells.char_seal_items]
+copy = ["seal_bag_0", "seal_bag_1", "seal_bag_2", "seal_bag_3", "seal_bag_4", "seal_bag_5", "seal_bag_6", "seal_bag_7", "seal_bag_8", "seal_bag_9", "seal_bag_10", "seal_bag_11", "seal_bag_12", "seal_bag_13", "seal_bag_14", "seal_bag_15", "seal_bag_16", "seal_bag_17", "seal_bag_18", "seal_bag_19", "seal_bag_20", "seal_bag_21", "seal_bag_22", "seal_bag_23", "seal_bag_24", "seal_bag_25", "seal_bag_26", "seal_bag_27", "seal_bag_28", "seal_bag_29", "seal_bag_30", "seal_bag_31"]
+copy_counts = ["seal_count_0", "seal_count_1", "seal_count_2", "seal_count_3", "seal_count_4", "seal_count_5", "seal_count_6", "seal_count_7", "seal_count_8", "seal_count_9", "seal_count_10", "seal_count_11", "seal_count_12", "seal_count_13", "seal_count_14", "seal_count_15", "seal_count_16", "seal_count_17", "seal_count_18", "seal_count_19", "seal_count_20", "seal_count_21", "seal_count_22", "seal_count_23", "seal_count_24", "seal_count_25", "seal_count_26", "seal_count_27", "seal_count_28", "seal_count_29", "seal_count_30", "seal_count_31"]
+
+[ixc.seal.info]
+strings = [{ control = "text_name", text = "guide.seal.name" }, { control = "text_level", text = "guide.seal.level" }, { control = "text_class", text = "guide.seal.calling" }]
+
+[ixc.cells.char_seal_info]
+places = [{ control = "worn_0", pos = { area = 0, index = 0 } }, { control = "worn_1", pos = { area = 0, index = 1 } }, { control = "worn_2", pos = { area = 0, index = 2 } }, { control = "worn_3", pos = { area = 0, index = 3 } }, { control = "worn_4", pos = { area = 0, index = 4 } }, { control = "worn_5", pos = { area = 0, index = 5 } }, { control = "worn_6", pos = { area = 0, index = 6 } }, { control = "worn_7", pos = { area = 0, index = 7 } }, { control = "worn_8", pos = { area = 0, index = 8 } }, { control = "worn_9", pos = { area = 0, index = 9 } }]

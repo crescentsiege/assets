@@ -1,0 +1,12 @@
+[[file]]
+path = "*"
+made_by = "script"
+texture_script = "src/npc/pelage.py"
+script = "src/npc/pelage.py"
+command = ["python3", "src/npc/pelage.py", "pool-drake"]
+tools = ["Python 3.14.8", "Pillow 13.0.0", "NumPy 2.5.4"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

@@ -1,0 +1,76 @@
+life = 1.3
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/priest/recall-chime-bloom.ktx2"]
+life = 0.611
+fade_in = 0.0845
+fade_out = 0.46799999999999997
+offset = [0, 0.0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 0
+[part.billboard]
+board_count = 1
+width = 1.656564
+height = 1.656564
+grow = [0.9768, 0.9768]
+grow_acceleration = [-0.5259692307692306, -0.5259692307692306]
+turn_rate = 0.2923076923076923
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/priest/recall-chime-cast-0.ktx2", "fx/toll/priest/recall-chime-cast-1.ktx2", "fx/toll/priest/recall-chime-cast-2.ktx2", "fx/toll/priest/recall-chime-cast-3.ktx2", "fx/toll/priest/recall-chime-cast-4.ktx2", "fx/toll/priest/recall-chime-cast-5.ktx2", "fx/toll/priest/recall-chime-cast-6.ktx2", "fx/toll/priest/recall-chime-cast-7.ktx2", "fx/toll/priest/recall-chime-cast-8.ktx2", "fx/toll/priest/recall-chime-cast-9.ktx2"]
+life = 0.806
+fade_in = 0.0845
+fade_out = 0.39
+offset = [0, 0.0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 6.9230769230769225
+[part.billboard]
+board_count = 1
+width = 1.3467999999999998
+height = 1.3467999999999998
+grow = [0.9768, 0.9768]
+grow_acceleration = [-0.5259692307692306, -0.5259692307692306]
+turn_rate = 0.2923076923076923
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/priest/recall-chime-mote-0.ktx2"]
+life = 0.8320000000000001
+fade_in = 0.001
+fade_out = 0.377
+offset = [0, 0.0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+[part.particle]
+max_particles = 28
+no_thinning = true
+emit = "spread"
+burst = 7
+emit_interval = 0.0975
+size_min = 0.105
+size_max = 0.19
+life_min = 0.27299999999999996
+life_max = 0.39
+box_min = [-0.231, -0.07, -0.231]
+box_max = [0.231, 0.1, 0.231]
+emit_direction = [0, 1, 0]
+spread = 82
+speed = 1.9
+gravity = 0.65
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#ffffd7ff", "#fffff2ff", "#e7ba8ae8", "#e7ba8a75", "#e7ba8a00"]

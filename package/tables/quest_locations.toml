@@ -1,0 +1,762 @@
+[[row]]
+id = 21
+template = 205
+kind = "npc"
+name = "ferry.loc21.name"
+description = "ferry.loc21.desc"
+caption = "ferry.loc21.cap"
+portrait = 0
+zone = 1
+points = [{ nation = 0, x = 31, z = 39 }]
+show_point = true
+
+[[row]]
+id = 22
+template = 207
+kind = "npc"
+name = "ferry.loc22.name"
+description = "ferry.loc22.desc"
+caption = "ferry.loc22.cap"
+portrait = 0
+zone = 2
+points = [{ nation = 0, x = 89, z = 40 }]
+show_point = true
+
+[[row]]
+id = 23
+template = 304
+kind = "monster"
+name = "ferry.loc23.name"
+description = "ferry.loc23.desc"
+caption = "ferry.loc23.cap"
+portrait = 0
+zone = 2
+points = [{ nation = 0, x = 62, z = 70 }]
+show_point = true
+
+[[row]]
+id = 24
+template = 301
+kind = "monster"
+name = "ferry.loc24.name"
+description = "ferry.loc24.desc"
+caption = "ferry.loc24.cap"
+portrait = 0
+zone = 2
+points = [{ nation = 0, x = 32, z = 45 }]
+show_point = true
+
+[[row]]
+id = 25
+template = 307
+kind = "monster"
+name = "ferry.loc25.name"
+description = "ferry.loc25.desc"
+caption = "ferry.loc25.cap"
+portrait = 0
+zone = 2
+points = [{ nation = 0, x = 99, z = 50 }]
+show_point = true
+
+[[row]]
+id = 101
+template = 201
+kind = "npc"
+name = "banks.loc101"
+description = "banks.pin101"
+caption = "banks.loc101"
+portrait = 0
+zone = 1
+points = [{ nation = 0, x = 33, z = 34 }]
+show_point = true
+
+[[row]]
+id = 102
+template = 202
+kind = "npc"
+name = "banks.loc102"
+description = "banks.pin102"
+caption = "banks.loc102"
+portrait = 0
+zone = 1
+points = [{ nation = 0, x = 76, z = 77 }]
+show_point = true
+
+[[row]]
+id = 103
+template = 203
+kind = "npc"
+name = "banks.loc103"
+description = "banks.pin103"
+caption = "banks.loc103"
+portrait = 0
+zone = 1
+points = [{ nation = 0, x = 40, z = 38 }]
+show_point = true
+
+[[row]]
+id = 104
+template = 204
+kind = "npc"
+name = "banks.loc104"
+description = "banks.pin104"
+caption = "banks.loc104"
+portrait = 0
+zone = 1
+points = [{ nation = 0, x = 24, z = 35 }]
+show_point = true
+
+[[row]]
+id = 105
+template = 205
+kind = "npc"
+name = "banks.loc105"
+description = "banks.pin105"
+caption = "banks.loc105"
+portrait = 0
+zone = 1
+points = [{ nation = 0, x = 31, z = 39 }]
+show_point = true
+
+[[row]]
+id = 106
+template = 206
+kind = "npc"
+name = "banks.loc106"
+description = "banks.pin106"
+caption = "banks.loc106"
+portrait = 0
+zone = 1
+points = [{ nation = 0, x = 34, z = 40 }]
+show_point = true
+
+[[row]]
+id = 111
+template = 301
+kind = "monster"
+name = "banks.loc111"
+description = "banks.pin111"
+caption = "banks.loc111"
+portrait = 0
+zone = 1
+points = [{ nation = 0, x = 48, z = 23 }]
+show_point = true
+
+[[row]]
+id = 112
+template = 302
+kind = "monster"
+name = "banks.loc112"
+description = "banks.pin112"
+caption = "banks.loc112"
+portrait = 0
+zone = 1
+points = [{ nation = 0, x = 50, z = 33 }]
+show_point = true
+
+[[row]]
+id = 113
+template = 303
+kind = "monster"
+name = "banks.loc113"
+description = "banks.pin113"
+caption = "banks.loc113"
+portrait = 0
+zone = 1
+points = [{ nation = 0, x = 55, z = 60 }]
+show_point = true
+
+[[row]]
+id = 114
+template = 305
+kind = "monster"
+name = "banks.loc114"
+description = "banks.pin114"
+caption = "banks.loc114"
+portrait = 0
+zone = 1
+points = [{ nation = 0, x = 75, z = 63 }]
+show_point = true
+
+[[row]]
+id = 115
+template = 307
+kind = "monster"
+name = "banks.loc115"
+description = "banks.pin115"
+caption = "banks.loc115"
+portrait = 0
+zone = 1
+points = [{ nation = 0, x = 87, z = 89 }]
+show_point = true
+
+[[row]]
+id = 121
+template = 207
+kind = "npc"
+name = "banks.loc121"
+description = "banks.pin121"
+caption = "banks.loc121"
+portrait = 0
+zone = 2
+points = [{ nation = 0, x = 89, z = 40 }]
+show_point = true
+
+[[row]]
+id = 122
+template = 215
+kind = "npc"
+name = "banks.loc122"
+description = "banks.pin122"
+caption = "banks.loc122"
+portrait = 0
+zone = 2
+points = [{ nation = 0, x = 33, z = 53 }]
+show_point = true
+
+[[row]]
+id = 123
+template = 214
+kind = "npc"
+name = "banks.loc123"
+description = "banks.pin123"
+caption = "banks.loc123"
+portrait = 0
+zone = 2
+points = [{ nation = 0, x = 28, z = 57 }]
+show_point = true
+
+[[row]]
+id = 124
+template = 216
+kind = "npc"
+name = "banks.loc124"
+description = "banks.pin124"
+caption = "banks.loc124"
+portrait = 0
+zone = 2
+points = [{ nation = 0, x = 41, z = 55 }]
+show_point = true
+
+[[row]]
+id = 125
+template = 217
+kind = "npc"
+name = "banks.loc125"
+description = "banks.pin125"
+caption = "banks.loc125"
+portrait = 0
+zone = 2
+points = [{ nation = 0, x = 112, z = 16 }]
+show_point = true
+
+[[row]]
+id = 131
+template = 331
+kind = "monster"
+name = "banks.loc131"
+description = "banks.pin131"
+caption = "banks.loc131"
+portrait = 0
+zone = 2
+points = [{ nation = 0, x = 82, z = 12 }]
+show_point = true
+
+[[row]]
+id = 132
+template = 332
+kind = "monster"
+name = "banks.loc132"
+description = "banks.pin132"
+caption = "banks.loc132"
+portrait = 0
+zone = 2
+points = [{ nation = 0, x = 46, z = 13 }]
+show_point = true
+
+[[row]]
+id = 133
+template = 333
+kind = "monster"
+name = "banks.loc133"
+description = "banks.pin133"
+caption = "banks.loc133"
+portrait = 0
+zone = 2
+points = [{ nation = 0, x = 70, z = 87 }]
+show_point = true
+
+[[row]]
+id = 150
+kind = "npc"
+name = "chalk.pin150"
+description = "chalk.pin150"
+caption = "chalk.pin150"
+portrait = 0
+zone = 5
+points = [{ nation = 0, x = 55, z = 45 }]
+show_point = true
+template = 218
+
+[[row]]
+id = 151
+kind = "npc"
+name = "chalk.pin151"
+description = "chalk.pin151"
+caption = "chalk.pin151"
+portrait = 0
+zone = 5
+points = [{ nation = 0, x = 158, z = 116 }]
+show_point = true
+template = 219
+
+[[row]]
+id = 152
+kind = "npc"
+name = "chalk.pin152"
+description = "chalk.pin152"
+caption = "chalk.pin152"
+portrait = 0
+zone = 5
+points = [{ nation = 0, x = 172, z = 183 }]
+show_point = true
+template = 220
+
+[[row]]
+id = 153
+kind = "monster"
+name = "chalk.pin153"
+description = "chalk.pin153"
+caption = "chalk.pin153"
+portrait = 0
+zone = 5
+points = [{ nation = 0, x = 90, z = 93 }]
+show_point = true
+template = 340
+
+[[row]]
+id = 154
+kind = "monster"
+name = "chalk.pin154"
+description = "chalk.pin154"
+caption = "chalk.pin154"
+portrait = 0
+zone = 5
+points = [{ nation = 0, x = 114, z = 134 }]
+show_point = true
+template = 341
+
+[[row]]
+id = 155
+kind = "monster"
+name = "chalk.pin155"
+description = "chalk.pin155"
+caption = "chalk.pin155"
+portrait = 0
+zone = 5
+points = [{ nation = 0, x = 148, z = 164 }]
+show_point = true
+template = 342
+
+[[row]]
+id = 156
+kind = "place"
+name = "chalk.pin156"
+description = "chalk.pin156"
+caption = "chalk.pin156"
+portrait = 0
+zone = 5
+points = [{ nation = 0, x = 84, z = 101 }]
+show_point = true
+
+[[row]]
+id = 171
+kind = "npc"
+name = "fen.pin171"
+description = "fen.pin171"
+caption = "fen.pin171"
+portrait = 0
+zone = 6
+points = [{ nation = 0, x = 36, z = 52 }]
+show_point = true
+template = 221
+
+[[row]]
+id = 172
+kind = "npc"
+name = "fen.pin172"
+description = "fen.pin172"
+caption = "fen.pin172"
+portrait = 0
+zone = 6
+points = [{ nation = 0, x = 48, z = 148 }]
+show_point = true
+template = 222
+
+[[row]]
+id = 173
+kind = "npc"
+name = "fen.pin173"
+description = "fen.pin173"
+caption = "fen.pin173"
+portrait = 0
+zone = 6
+points = [{ nation = 0, x = 205, z = 183 }]
+show_point = true
+template = 223
+
+[[row]]
+id = 174
+kind = "monster"
+name = "fen.pin174"
+description = "fen.pin174"
+caption = "fen.pin174"
+portrait = 0
+zone = 6
+points = [{ nation = 0, x = 61, z = 63 }]
+show_point = true
+template = 350
+
+[[row]]
+id = 175
+kind = "monster"
+name = "fen.pin175"
+description = "fen.pin175"
+caption = "fen.pin175"
+portrait = 0
+zone = 6
+points = [{ nation = 0, x = 119, z = 107 }]
+show_point = true
+template = 351
+
+[[row]]
+id = 176
+kind = "monster"
+name = "fen.pin176"
+description = "fen.pin176"
+caption = "fen.pin176"
+portrait = 0
+zone = 6
+points = [{ nation = 0, x = 182, z = 152 }]
+show_point = true
+template = 352
+
+[[row]]
+id = 177
+kind = "place"
+name = "fen.pin177"
+description = "fen.pin177"
+caption = "fen.pin177"
+portrait = 0
+zone = 6
+points = [{ nation = 0, x = 57, z = 63 }]
+show_point = true
+
+[[row]]
+id = 178
+kind = "place"
+name = "fen.pin178"
+description = "fen.pin178"
+caption = "fen.pin178"
+portrait = 0
+zone = 6
+points = [{ nation = 0, x = 109, z = 98 }]
+show_point = true
+
+[[row]]
+id = 179
+kind = "place"
+name = "fen.pin179"
+description = "fen.pin179"
+caption = "fen.pin179"
+portrait = 0
+zone = 6
+points = [{ nation = 0, x = 164, z = 137 }]
+show_point = true
+
+[[row]]
+id = 181
+kind = "npc"
+name = "copper.pin181"
+description = "copper.pin181"
+caption = "copper.pin181"
+portrait = 0
+zone = 7
+points = [{ nation = 0, x = 35, z = 43 }]
+show_point = true
+template = 231
+
+[[row]]
+id = 182
+kind = "npc"
+name = "copper.pin182"
+description = "copper.pin182"
+caption = "copper.pin182"
+portrait = 0
+zone = 7
+points = [{ nation = 0, x = 132, z = 100 }]
+show_point = true
+template = 232
+
+[[row]]
+id = 183
+kind = "npc"
+name = "copper.pin183"
+description = "copper.pin183"
+caption = "copper.pin183"
+portrait = 0
+zone = 7
+points = [{ nation = 0, x = 208, z = 181 }]
+show_point = true
+template = 233
+
+[[row]]
+id = 184
+kind = "monster"
+name = "copper.pin184"
+description = "copper.pin184"
+caption = "copper.pin184"
+portrait = 0
+zone = 7
+points = [{ nation = 0, x = 60, z = 66 }]
+show_point = true
+template = 360
+
+[[row]]
+id = 185
+kind = "monster"
+name = "copper.pin185"
+description = "copper.pin185"
+caption = "copper.pin185"
+portrait = 0
+zone = 7
+points = [{ nation = 0, x = 114, z = 102 }]
+show_point = true
+template = 361
+
+[[row]]
+id = 186
+kind = "monster"
+name = "copper.pin186"
+description = "copper.pin186"
+caption = "copper.pin186"
+portrait = 0
+zone = 7
+points = [{ nation = 0, x = 162, z = 178 }]
+show_point = true
+template = 362
+
+[[row]]
+id = 187
+kind = "place"
+name = "copper.pin187"
+description = "copper.pin187"
+caption = "copper.pin187"
+portrait = 0
+zone = 7
+points = [{ nation = 0, x = 65, z = 68 }]
+show_point = true
+
+[[row]]
+id = 188
+kind = "place"
+name = "copper.pin188"
+description = "copper.pin188"
+caption = "copper.pin188"
+portrait = 0
+zone = 7
+points = [{ nation = 0, x = 143, z = 103 }]
+show_point = true
+
+[[row]]
+id = 189
+kind = "place"
+name = "copper.pin189"
+description = "copper.pin189"
+caption = "copper.pin189"
+portrait = 0
+zone = 7
+points = [{ nation = 0, x = 205, z = 174 }]
+show_point = true
+
+[[row]]
+id = 191
+kind = "npc"
+name = "terrace.pin191"
+description = "terrace.pin191"
+caption = "terrace.pin191"
+portrait = 0
+zone = 8
+points = [{ nation = 0, x = 27, z = 38 }]
+show_point = true
+template = 241
+
+[[row]]
+id = 192
+kind = "npc"
+name = "terrace.pin192"
+description = "terrace.pin192"
+caption = "terrace.pin192"
+portrait = 0
+zone = 8
+points = [{ nation = 0, x = 29, z = 35 }]
+show_point = true
+template = 242
+
+[[row]]
+id = 193
+kind = "npc"
+name = "terrace.pin193"
+description = "terrace.pin193"
+caption = "terrace.pin193"
+portrait = 0
+zone = 8
+points = [{ nation = 0, x = 158, z = 145 }]
+show_point = true
+template = 243
+
+[[row]]
+id = 194
+kind = "monster"
+name = "terrace.pin194"
+description = "terrace.pin194"
+caption = "terrace.pin194"
+portrait = 0
+zone = 8
+points = [{ nation = 0, x = 61, z = 75 }]
+show_point = true
+template = 370
+
+[[row]]
+id = 195
+kind = "monster"
+name = "terrace.pin195"
+description = "terrace.pin195"
+caption = "terrace.pin195"
+portrait = 0
+zone = 8
+points = [{ nation = 0, x = 102, z = 117 }]
+show_point = true
+template = 371
+
+[[row]]
+id = 196
+kind = "monster"
+name = "terrace.pin196"
+description = "terrace.pin196"
+caption = "terrace.pin196"
+portrait = 0
+zone = 8
+points = [{ nation = 0, x = 143, z = 124 }]
+show_point = true
+template = 372
+
+[[row]]
+id = 197
+kind = "place"
+name = "terrace.pin197"
+description = "terrace.pin197"
+caption = "terrace.pin197"
+portrait = 0
+zone = 8
+points = [{ nation = 0, x = 49, z = 50 }]
+show_point = true
+
+[[row]]
+id = 198
+kind = "place"
+name = "terrace.pin198"
+description = "terrace.pin198"
+caption = "terrace.pin198"
+portrait = 0
+zone = 8
+points = [{ nation = 0, x = 62, z = 81 }]
+show_point = true
+
+[[row]]
+id = 199
+kind = "place"
+name = "terrace.pin199"
+description = "terrace.pin199"
+caption = "terrace.pin199"
+portrait = 0
+zone = 8
+points = [{ nation = 0, x = 112, z = 119 }]
+show_point = true
+
+[[row]]
+id = 200
+kind = "place"
+name = "terrace.pin200"
+description = "terrace.pin200"
+caption = "terrace.pin200"
+portrait = 0
+zone = 8
+points = [{ nation = 0, x = 158, z = 140 }]
+show_point = true
+
+[[row]]
+id = 1252
+template = 252
+kind = "npc"
+name = "npc.bridge_smith.name"
+caption = "zone.stillmere.label"
+description = "zone.stillmere.name"
+zone = 9
+points = [{ nation = 0, x = 114, z = 109 }]
+show_point = true
+
+[[row]]
+id = 1253
+template = 253
+kind = "npc"
+name = "npc.moon_herald.name"
+caption = "zone.stillmere.label"
+description = "zone.stillmere.name"
+zone = 9
+points = [{ nation = 0, x = 125, z = 106 }]
+show_point = true
+
+[[row]]
+id = 1255
+template = 255
+kind = "npc"
+name = "npc.tilewright.name"
+caption = "zone.embercut.label"
+description = "zone.embercut.name"
+zone = 10
+points = [{ nation = 0, x = 107, z = 94 }]
+show_point = true
+
+[[row]]
+id = 1256
+template = 256
+kind = "npc"
+name = "npc.sun_herald.name"
+caption = "zone.embercut.label"
+description = "zone.embercut.name"
+zone = 10
+points = [{ nation = 0, x = 129, z = 114 }]
+show_point = true
+
+[[row]]
+id = 1212
+template = 212
+kind = "npc"
+name = "weir.bailiff"
+caption = "zone.weir.label"
+description = "zone.weir.name"
+zone = 3
+points = [{ nation = 0, x = 64, z = 238 }]
+show_point = true
+
+[[row]]
+id = 1213
+template = 213
+kind = "npc"
+name = "weir.pilot"
+caption = "zone.spillway.label"
+description = "zone.spillway.name"
+zone = 4
+points = [{ nation = 0, x = 26, z = 43 }]
+show_point = true

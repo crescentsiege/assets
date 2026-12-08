@@ -1,0 +1,8 @@
+name = "crescent.fonts"
+version = "0.1.0"
+
+[kinds]
+raw = ["**/provenance.toml", "fonts/*/ofl.txt"]
+
+[licences]
+"OFL-1.1" = ["fonts/*/*.ttf", "fonts/*/*.otf", "fonts/*/ofl.txt"]

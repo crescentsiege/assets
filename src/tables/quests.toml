@@ -1,0 +1,812 @@
+[[row]]
+id = 1
+title = "quest.ridge.title"
+summary = "quest.ridge.summary"
+description = "quest.ridge.description"
+heading = 1
+giver = [{ template = 205 }]
+location = 105
+level_min = 1
+repeat = "once"
+
+[[row]]
+id = 2
+title = "ferry.q2.title"
+summary = "ferry.q2.summary"
+description = "ferry.q2.desc"
+heading = 2
+giver = [{ template = 205 }]
+location = 21
+level_min = 4
+requires = [1]
+repeat = "once"
+
+[[row]]
+id = 3
+title = "ferry.q3.title"
+summary = "ferry.q3.summary"
+description = "ferry.q3.desc"
+heading = 2
+giver = [{ template = 207 }]
+location = 22
+level_min = 4
+requires = [2]
+repeat = "once"
+
+[[row]]
+id = 4
+title = "ferry.q4.title"
+summary = "ferry.q4.summary"
+description = "ferry.q4.desc"
+heading = 2
+giver = [{ template = 207 }]
+location = 22
+level_min = 4
+requires = [3]
+repeat = "once"
+
+[[row]]
+id = 5
+title = "banks.q5.title"
+summary = "banks.q5.summary"
+description = "banks.q5.desc"
+heading = 1
+giver = [{ template = 205 }]
+location = 105
+level_min = 1
+requires = []
+repeat = "once"
+
+[[row]]
+id = 6
+title = "banks.q6.title"
+summary = "banks.q6.summary"
+description = "banks.q6.desc"
+heading = 1
+giver = [{ template = 202 }]
+location = 102
+level_min = 2
+requires = [5]
+repeat = "once"
+
+[[row]]
+id = 7
+title = "banks.q7.title"
+summary = "banks.q7.summary"
+description = "banks.q7.desc"
+heading = 1
+giver = [{ template = 201 }]
+location = 101
+level_min = 1
+requires = []
+repeat = "once"
+
+[[row]]
+id = 8
+title = "banks.q8.title"
+summary = "banks.q8.summary"
+description = "banks.q8.desc"
+heading = 1
+giver = [{ template = 206 }]
+location = 106
+level_min = 2
+requires = []
+repeat = "once"
+
+[[row]]
+id = 9
+title = "banks.q9.title"
+summary = "banks.q9.summary"
+description = "banks.q9.desc"
+heading = 1
+giver = [{ template = 204 }]
+location = 104
+level_min = 1
+requires = []
+repeat = "once"
+
+[[row]]
+id = 10
+title = "banks.q10.title"
+summary = "banks.q10.summary"
+description = "banks.q10.desc"
+heading = 1
+giver = [{ template = 203 }]
+location = 103
+level_min = 3
+requires = []
+repeat = "once"
+
+[[row]]
+id = 11
+title = "banks.q11.title"
+summary = "banks.q11.summary"
+description = "banks.q11.desc"
+heading = 1
+giver = [{ template = 202 }]
+location = 102
+level_min = 4
+requires = [1]
+repeat = "once"
+
+[[row]]
+id = 12
+title = "banks.q12.title"
+summary = "banks.q12.summary"
+description = "banks.q12.desc"
+heading = 2
+giver = [{ template = 207 }]
+location = 121
+level_min = 5
+requires = [4]
+repeat = "once"
+
+[[row]]
+id = 13
+title = "banks.q13.title"
+summary = "banks.q13.summary"
+description = "banks.q13.desc"
+heading = 2
+giver = [{ template = 207 }]
+location = 121
+level_min = 7
+requires = [12]
+repeat = "once"
+
+[[row]]
+id = 14
+title = "banks.q14.title"
+summary = "banks.q14.summary"
+description = "banks.q14.desc"
+heading = 2
+giver = [{ template = 216 }]
+location = 124
+level_min = 4
+requires = []
+repeat = "once"
+
+[[row]]
+id = 15
+title = "banks.q15.title"
+summary = "banks.q15.summary"
+description = "banks.q15.desc"
+heading = 2
+giver = [{ template = 215 }]
+location = 122
+level_min = 5
+requires = []
+repeat = "once"
+
+[[row]]
+id = 16
+title = "banks.q16.title"
+summary = "banks.q16.summary"
+description = "banks.q16.desc"
+heading = 2
+giver = [{ template = 207 }]
+location = 121
+level_min = 6
+requires = []
+repeat = "once"
+
+[[row]]
+id = 17
+title = "banks.q17.title"
+summary = "banks.q17.summary"
+description = "banks.q17.desc"
+heading = 2
+giver = [{ template = 214 }, { template = 207 }]
+location = 123
+level_min = 6
+requires = []
+repeat = "once"
+
+[[row]]
+id = 18
+title = "banks.q18.title"
+summary = "banks.q18.summary"
+description = "banks.q18.desc"
+heading = 2
+giver = [{ template = 217 }]
+location = 125
+level_min = 8
+requires = [12]
+repeat = "once"
+
+[[row]]
+id = 19
+title = "chalk.q19.title"
+summary = "chalk.q19.summary"
+description = "chalk.q19.desc"
+heading = 5
+giver = [{ template = 218 }]
+location = 150
+level_min = 9
+requires = [13]
+repeat = "once"
+
+[[row]]
+id = 20
+title = "chalk.q20.title"
+summary = "chalk.q20.summary"
+description = "chalk.q20.desc"
+heading = 5
+giver = [{ template = 218 }]
+location = 150
+level_min = 10
+requires = [19]
+repeat = "once"
+
+[[row]]
+id = 21
+title = "chalk.q21.title"
+summary = "chalk.q21.summary"
+description = "chalk.q21.desc"
+heading = 5
+giver = [{ template = 219 }]
+location = 151
+level_min = 11
+requires = [20]
+repeat = "once"
+
+[[row]]
+id = 22
+title = "chalk.q22.title"
+summary = "chalk.q22.summary"
+description = "chalk.q22.desc"
+heading = 5
+giver = [{ template = 219 }]
+location = 151
+level_min = 13
+requires = [21]
+repeat = "once"
+
+[[row]]
+id = 23
+title = "chalk.q23.title"
+summary = "chalk.q23.summary"
+description = "chalk.q23.desc"
+heading = 5
+giver = [{ template = 219 }]
+location = 151
+level_min = 9
+requires = []
+repeat = "once"
+
+[[row]]
+id = 24
+title = "chalk.q24.title"
+summary = "chalk.q24.summary"
+description = "chalk.q24.desc"
+heading = 5
+giver = [{ template = 219 }]
+location = 151
+level_min = 10
+requires = [23]
+repeat = "once"
+
+[[row]]
+id = 25
+title = "chalk.q25.title"
+summary = "chalk.q25.summary"
+description = "chalk.q25.desc"
+heading = 5
+giver = [{ template = 218 }]
+location = 150
+level_min = 9
+requires = []
+repeat = "once"
+
+[[row]]
+id = 26
+title = "chalk.q26.title"
+summary = "chalk.q26.summary"
+description = "chalk.q26.desc"
+heading = 5
+giver = [{ template = 218 }]
+location = 150
+level_min = 10
+requires = [25]
+repeat = "once"
+
+[[row]]
+id = 27
+title = "chalk.q27.title"
+summary = "chalk.q27.summary"
+description = "chalk.q27.desc"
+heading = 5
+giver = [{ template = 218 }]
+location = 150
+level_min = 10
+requires = []
+repeat = "once"
+
+[[row]]
+id = 28
+title = "chalk.q28.title"
+summary = "chalk.q28.summary"
+description = "chalk.q28.desc"
+heading = 5
+giver = [{ template = 220 }]
+location = 152
+level_min = 12
+requires = [19]
+repeat = "once"
+
+[[row]]
+id = 29
+title = "fen.q29.title"
+summary = "fen.q29.summary"
+description = "fen.q29.description"
+heading = 6
+giver = [{ template = 221 }]
+location = 171
+level_min = 14
+requires = [22]
+repeat = "once"
+
+[[row]]
+id = 30
+title = "fen.q30.title"
+summary = "fen.q30.summary"
+description = "fen.q30.description"
+heading = 6
+giver = [{ template = 221 }]
+location = 171
+level_min = 15
+requires = [29]
+repeat = "once"
+
+[[row]]
+id = 31
+title = "fen.q31.title"
+summary = "fen.q31.summary"
+description = "fen.q31.description"
+heading = 6
+giver = [{ template = 223 }]
+location = 173
+level_min = 15
+requires = [30]
+repeat = "once"
+
+[[row]]
+id = 32
+title = "fen.q32.title"
+summary = "fen.q32.summary"
+description = "fen.q32.description"
+heading = 6
+giver = [{ template = 223 }]
+location = 173
+level_min = 17
+requires = [31]
+repeat = "once"
+
+[[row]]
+id = 33
+title = "fen.q33.title"
+summary = "fen.q33.summary"
+description = "fen.q33.description"
+heading = 6
+giver = [{ template = 223 }]
+location = 173
+level_min = 18
+requires = [32]
+repeat = "once"
+
+[[row]]
+id = 34
+title = "fen.q34.title"
+summary = "fen.q34.summary"
+description = "fen.q34.description"
+heading = 6
+giver = [{ template = 221 }]
+location = 171
+level_min = 14
+requires = []
+repeat = "once"
+
+[[row]]
+id = 35
+title = "fen.q35.title"
+summary = "fen.q35.summary"
+description = "fen.q35.description"
+heading = 6
+giver = [{ template = 221 }]
+location = 171
+level_min = 15
+requires = [34]
+repeat = "once"
+
+[[row]]
+id = 36
+title = "fen.q36.title"
+summary = "fen.q36.summary"
+description = "fen.q36.description"
+heading = 6
+giver = [{ template = 222 }]
+location = 172
+level_min = 14
+requires = []
+repeat = "once"
+
+[[row]]
+id = 37
+title = "fen.q37.title"
+summary = "fen.q37.summary"
+description = "fen.q37.description"
+heading = 6
+giver = [{ template = 222 }]
+location = 172
+level_min = 15
+requires = [36]
+repeat = "once"
+
+[[row]]
+id = 38
+title = "fen.q38.title"
+summary = "fen.q38.summary"
+description = "fen.q38.description"
+heading = 6
+giver = [{ template = 223 }]
+location = 173
+level_min = 16
+requires = []
+repeat = "once"
+
+[[row]]
+id = 39
+title = "fen.q39.title"
+summary = "fen.q39.summary"
+description = "fen.q39.description"
+heading = 6
+giver = [{ template = 221 }]
+location = 171
+level_min = 16
+requires = [38]
+repeat = "once"
+
+[[row]]
+id = 40
+title = "fen.q40.title"
+summary = "fen.q40.summary"
+description = "fen.q40.description"
+heading = 6
+giver = [{ template = 223 }]
+location = 173
+level_min = 17
+requires = [30]
+repeat = "once"
+
+[[row]]
+id = 41
+title = "copper.q41.title"
+summary = "copper.q41.summary"
+description = "copper.q41.description"
+heading = 7
+giver = [{ template = 231 }]
+location = 181
+level_min = 19
+requires = [33]
+repeat = "once"
+
+[[row]]
+id = 42
+title = "copper.q42.title"
+summary = "copper.q42.summary"
+description = "copper.q42.description"
+heading = 7
+giver = [{ template = 231 }]
+location = 181
+level_min = 20
+requires = [41]
+repeat = "once"
+
+[[row]]
+id = 43
+title = "copper.q43.title"
+summary = "copper.q43.summary"
+description = "copper.q43.description"
+heading = 7
+giver = [{ template = 232 }]
+location = 182
+level_min = 20
+requires = [42]
+repeat = "once"
+
+[[row]]
+id = 44
+title = "copper.q44.title"
+summary = "copper.q44.summary"
+description = "copper.q44.description"
+heading = 7
+giver = [{ template = 233 }]
+location = 183
+level_min = 22
+requires = [43]
+repeat = "once"
+
+[[row]]
+id = 45
+title = "copper.q45.title"
+summary = "copper.q45.summary"
+description = "copper.q45.description"
+heading = 7
+giver = [{ template = 232 }]
+location = 182
+level_min = 23
+requires = [44]
+repeat = "once"
+
+[[row]]
+id = 46
+title = "copper.q46.title"
+summary = "copper.q46.summary"
+description = "copper.q46.description"
+heading = 7
+giver = [{ template = 231 }]
+location = 181
+level_min = 19
+requires = []
+repeat = "once"
+
+[[row]]
+id = 47
+title = "copper.q47.title"
+summary = "copper.q47.summary"
+description = "copper.q47.description"
+heading = 7
+giver = [{ template = 231 }]
+location = 181
+level_min = 20
+requires = [46]
+repeat = "once"
+
+[[row]]
+id = 48
+title = "copper.q48.title"
+summary = "copper.q48.summary"
+description = "copper.q48.description"
+heading = 7
+giver = [{ template = 232 }]
+location = 182
+level_min = 20
+requires = []
+repeat = "once"
+
+[[row]]
+id = 49
+title = "copper.q49.title"
+summary = "copper.q49.summary"
+description = "copper.q49.description"
+heading = 7
+giver = [{ template = 232 }]
+location = 182
+level_min = 21
+requires = [48]
+repeat = "once"
+
+[[row]]
+id = 50
+title = "copper.q50.title"
+summary = "copper.q50.summary"
+description = "copper.q50.description"
+heading = 7
+giver = [{ template = 232 }]
+location = 182
+level_min = 21
+requires = []
+repeat = "once"
+
+[[row]]
+id = 51
+title = "copper.q51.title"
+summary = "copper.q51.summary"
+description = "copper.q51.description"
+heading = 7
+giver = [{ template = 233 }]
+location = 183
+level_min = 22
+requires = [50]
+repeat = "once"
+
+[[row]]
+id = 52
+title = "copper.q52.title"
+summary = "copper.q52.summary"
+description = "copper.q52.description"
+heading = 7
+giver = [{ template = 233 }]
+location = 183
+level_min = 22
+requires = [43]
+repeat = "once"
+
+[[row]]
+id = 53
+title = "terrace.q53.title"
+summary = "terrace.q53.summary"
+description = "terrace.q53.description"
+heading = 8
+giver = [{ template = 241 }]
+location = 191
+level_min = 24
+requires = [45]
+repeat = "once"
+
+[[row]]
+id = 54
+title = "terrace.q54.title"
+summary = "terrace.q54.summary"
+description = "terrace.q54.description"
+heading = 8
+giver = [{ template = 241 }]
+location = 191
+level_min = 25
+requires = [53]
+repeat = "once"
+
+[[row]]
+id = 55
+title = "terrace.q55.title"
+summary = "terrace.q55.summary"
+description = "terrace.q55.description"
+heading = 8
+giver = [{ template = 242 }]
+location = 192
+level_min = 26
+requires = [54]
+repeat = "once"
+
+[[row]]
+id = 56
+title = "terrace.q56.title"
+summary = "terrace.q56.summary"
+description = "terrace.q56.description"
+heading = 8
+giver = [{ template = 241 }]
+location = 191
+level_min = 27
+requires = [55]
+repeat = "once"
+
+[[row]]
+id = 57
+title = "terrace.q57.title"
+summary = "terrace.q57.summary"
+description = "terrace.q57.description"
+heading = 8
+giver = [{ template = 243 }]
+location = 193
+level_min = 29
+requires = [56]
+repeat = "once"
+
+[[row]]
+id = 58
+title = "terrace.q58.title"
+summary = "terrace.q58.summary"
+description = "terrace.q58.description"
+heading = 8
+giver = [{ template = 241 }]
+location = 191
+level_min = 24
+requires = []
+repeat = "once"
+
+[[row]]
+id = 59
+title = "terrace.q59.title"
+summary = "terrace.q59.summary"
+description = "terrace.q59.description"
+heading = 8
+giver = [{ template = 241 }]
+location = 191
+level_min = 25
+requires = [58]
+repeat = "once"
+
+[[row]]
+id = 60
+title = "terrace.q60.title"
+summary = "terrace.q60.summary"
+description = "terrace.q60.description"
+heading = 8
+giver = [{ template = 242 }]
+location = 192
+level_min = 25
+requires = []
+repeat = "once"
+
+[[row]]
+id = 61
+title = "terrace.q61.title"
+summary = "terrace.q61.summary"
+description = "terrace.q61.description"
+heading = 8
+giver = [{ template = 242 }]
+location = 192
+level_min = 26
+requires = [60]
+repeat = "once"
+
+[[row]]
+id = 62
+title = "terrace.q62.title"
+summary = "terrace.q62.summary"
+description = "terrace.q62.description"
+heading = 8
+giver = [{ template = 243 }]
+location = 193
+level_min = 27
+requires = []
+repeat = "once"
+
+[[row]]
+id = 63
+title = "terrace.q63.title"
+summary = "terrace.q63.summary"
+description = "terrace.q63.description"
+heading = 8
+giver = [{ template = 241 }]
+location = 191
+level_min = 26
+requires = [53]
+repeat = "once"
+
+[[row]]
+id = 64
+title = "terrace.q64.title"
+summary = "terrace.q64.summary"
+description = "terrace.q64.description"
+heading = 8
+giver = [{ template = 243 }]
+location = 193
+level_min = 28
+requires = [55]
+repeat = "once"
+
+[[row]]
+id = 65
+title = "guide.errand65"
+summary = "guide.errand65_route"
+description = "guide.errand65_route"
+heading = 9
+giver = [{ template = 253, nations = [1] }]
+location = 1253
+level_min = 1
+repeat = "once"
+nations = [1]
+
+[[row]]
+id = 66
+title = "guide.errand66"
+summary = "guide.errand66_route"
+description = "guide.errand66_route"
+heading = 10
+giver = [{ template = 256, nations = [2] }]
+location = 1256
+level_min = 1
+repeat = "once"
+nations = [2]
+
+[[row]]
+id = 67
+title = "guide.errand67"
+summary = "guide.errand67_route"
+description = "guide.errand67_route"
+heading = 3
+giver = [{ template = 212 }]
+location = 1212
+level_min = 6
+repeat = "once"
+
+[[row]]
+id = 68
+title = "guide.errand68"
+summary = "guide.errand68_route"
+description = "guide.errand68_route"
+heading = 4
+giver = [{ template = 213 }]
+location = 1213
+level_min = 6
+repeat = "once"

@@ -1,0 +1,152 @@
+"""Build one modular starter body and the shared rig's original stance library."""
+from functools import partial
+from math import pi, sin
+from pathlib import Path
+import sys
+
+sys.path.append(str(Path(__file__).resolve().parent.parent / "human_f"))
+from build_body import ACTIONS, STANCES, RIG, SLOTS, Glb, PACKAGE, hierarchy, skin, pose, write_part, write_motion
+from assetlib import Mesh, material
+from assetlib import lod_thresholds
+from proportions import BODIES
+from pigments import bake
+from anatomy import Workshop
+from surfaces import assemble, layout, resolutions
+
+HUMANOID = "lunar_human_m"
+BEAST = "solar_beast_f"
+ELF = "lunar_elf_f"
+CONTEXT = {"idle","stance_idle","walk","walk_back","run","guard","attack","attack_moving","skill"}
+
+
+# Frames per cycle and ground speed at the stock movement multiplier.
+GAIT = {"walk": (28, 1.5), "walk_back": (28, -1.5), "run": (16, 4.5),
+        "attack_moving": (32, 1.5)}
+
+def clips():
+    for action,length in ACTIONS.items():
+        yield action, action, GAIT.get(action, (length, 0))[0], None
+    for stance in STANCES:
+        extra = {"shoot"} if stance=="bow" else {"cast_start","cast_release"} if stance in {"mace","staff"} else set()
+        for action,length in ACTIONS.items():
+            if stance=="one_handed" or action in CONTEXT | extra:
+                yield f"{action}_{stance}", action, GAIT.get(action, (length, 0))[0], stance
+
+
+def motion(action, t, stance, stride_scale=1.0):
+    travel = None
+    if action in GAIT:
+        frames, speed = GAIT[action]
+        travel = frames / 30 * speed / stride_scale
+    joints,height = pose(action, t, stance, travel)
+    if not stance or stance=="one_handed":
+        return joints,height
+    ls,le,rs,re,twist = STANCES[stance]
+    wave,arc = sin(2*pi*t),sin(pi*t)
+    if action in {"walk","walk_back","run","attack_moving"}:
+        joints[12]=(ls+.10*wave,-.13)
+        joints[13]=(le-.06*wave,0)
+    attack = action in {"attack","attack_moving","skill"}
+    if attack or (stance=="bow" and action=="shoot"):
+        wind = sin(pi*min(t/.40,1)/2)*(1-min(1,max(0,(t-.4)/.19)))
+        drive = sin(pi*min(1,max(0,(t-.39)/.61)))
+        # Each tuple is a shoulder pitch/yaw and elbow pitch for each arm.
+        if stance=="bow":
+            left=(ls-.12*wind,.45-.22*wind,le+.10*wind)
+            right=(rs-.19*wind+.28*drive,-.45*wind+.52*drive,re-.51*wind+.70*drive)
+        elif stance=="two_handed":
+            left=(ls-1.08*wind+.19*drive,-.38-.50*wind+.64*drive,le-.39*wind+.59*drive)
+            right=(rs-1.13*wind+.12*drive,.41-.51*wind+.76*drive,re-.49*wind+.69*drive)
+        elif stance=="dagger":
+            left=(ls-1.08*wind,-.18+.54*wind,le+.75*wind)
+            right=(rs-1.32*drive,.26-.71*drive,re+.91*drive)
+        elif stance=="staff":
+            left=(ls+.38*wind-.38*drive,-.27+.27*drive,le-.49*wind+.42*drive)
+            right=(rs+.10*wind-1.14*drive,.40-.45*drive,re-.96*wind+.51*drive)
+        elif stance=="mace":
+            left=(ls-.27*wind,-.20+.16*drive,le-.32*wind)
+            right=(rs-1.65*wind-.35*drive,.29+.33*wind-.56*drive,re-.52*wind+.81*drive)
+        else:
+            left=(ls-.35*drive,-.30-.37*drive,le+.54*drive)
+            right=(rs-.65*wind-.73*drive,.22+.38*wind-.52*drive,re-.25*wind+.62*drive)
+        for shoulder,elbow,(pitch,yaw,bend) in ((12,13,left),(15,16,right)):
+            joints[shoulder]=(pitch,yaw)
+            joints[elbow]=(bend,0)
+        joints[9]=(.11*drive,twist-.38*wind+.42*drive)
+    elif action=="guard" and stance=="shield":
+        joints[12]=(ls-.52*arc,-.22-.57*arc)
+        joints[13]=(le-.35*arc,0)
+    elif action.startswith("cast_"):
+        joints[9]=(.10*arc,twist+.24*arc)
+        joints[17]=(-.20*arc,.30*arc)
+    return joints,height
+
+
+def descriptor(key, owner, skeleton):
+    lines=[f'skeleton = "{skeleton}"',f'timeline = "chr/{owner}/base.timeline.glb"',
+           f'clips = "chr/{owner}/base.csclips"',"","[layers]","lower = { first = 1, last = 7 }",
+           "upper = { first = 8, last = 17 }","","[lod]",f'thresholds = {lod_thresholds(skeleton)}',"","[parts]"]
+    lines += [f'{slot} = "chr/{key}/{slot}.part.glb"' for slot in SLOTS]
+    return "\n".join(lines)+"\n"
+
+
+def bind_rig(body):
+    return tuple((name,parent,tuple(body.bind(position,arm=i>=12)))
+                 for i,(name,parent,position) in enumerate(RIG))
+
+
+def player_pick(body, rig, slots, resolution, base):
+    # Keep character picking on the shared skeleton when the visible outfit changes.
+    # Combine the lowest authored meshes into one skinned primitive for ray queries.
+    hull = Mesh()
+    for patches in slots.values():
+        part = assemble(patches, layout(patches), resolution)
+        first = len(hull.positions)
+        hull.indices.extend(first + index for index in part.indices)
+        for field in ("positions", "normals", "uv", "joints", "weights"):
+            getattr(hull, field).extend(getattr(part, field))
+    glb = Glb()
+    nodes = hierarchy(rig)
+    nodes.append({"name": "lod0", "mesh": 0, "skin": 0})
+    glb.doc.update(nodes=nodes, meshes=[{"primitives": [hull.primitive(glb, skinned=True)]}],
+                   scenes=[{"nodes": [0, len(rig)]}], scene=0)
+    skin(glb, rig)
+    material(glb, f"chr/{body.path}/upper.ktx2")
+    folder = PACKAGE / "chr" / body.path
+    glb.write(folder / "pick.part.glb")
+    (folder / "player.cschr").write_text(f'collision = "chr/{body.path}/pick.part.glb"\n' + base)
+
+
+def build(key):
+    body=BODIES[key]
+    owner=BEAST if body.beast else ELF if body.elf else HUMANOID
+    rig=bind_rig(body)
+    folder=PACKAGE/"chr"/body.path
+    folder.mkdir(parents=True,exist_ok=True)
+    if body.key=="solar_human_m":
+        skeleton=f"chr/{HUMANOID}/starter.skel.glb"
+    elif not (body.male or body.elf or body.beast):
+        skeleton="chr/human_f/human.skel.glb"
+    else:
+        filename="beast.skel.glb" if key==BEAST else "starter.skel.glb"
+        skeleton=f"chr/{body.path}/{filename}"
+        glb=Glb()
+        glb.doc.update(nodes=hierarchy(rig),scenes=[{"nodes":[0]}],scene=0)
+        skin(glb,rig)
+        glb.write(PACKAGE/skeleton)
+    if key==owner:
+        write_motion(folder, rig, clips(), partial(motion, stride_scale=body.stride), body.stride, starter=True)
+    slots=Workshop(body).slots
+    levels=[resolutions(slots,lod) for lod in range(4)]
+    for slot,patches in slots.items():
+        rects=layout(patches)
+        write_part(folder/f"{slot}.part.glb",f"chr/{body.path}/{slot}.ktx2",rig,
+                   lambda lod:assemble(patches,rects,levels[lod]))
+        bake(folder/f"{slot}.png",body,patches,rects)
+    base = descriptor(body.path,owner,skeleton)
+    (folder/"base.cschr").write_text(base)
+    player_pick(body, rig, slots, levels[3], base)
+
+
+if __name__=="__main__":
+    build(sys.argv[1])

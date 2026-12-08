@@ -1,0 +1,100 @@
+life = 0.96
+speed = 0
+
+[[part]]
+kind = "ground"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/mage/ring-light.ktx2"]
+life = 0.45119999999999993
+fade_in = 0.0624
+fade_out = 0.34559999999999996
+offset = [0, 0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 9.375
+[part.ground]
+size = [0.3936, 0.3936]
+grow = [4.484375, 4.484375]
+lift = 0.045
+
+[[part]]
+kind = "ground"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/mage/embers-0.ktx2", "fx/starter/mage/embers-1.ktx2", "fx/starter/mage/embers-2.ktx2", "fx/starter/mage/embers-3.ktx2", "fx/starter/mage/embers-4.ktx2", "fx/starter/mage/embers-5.ktx2", "fx/starter/mage/embers-6.ktx2", "fx/starter/mage/embers-7.ktx2", "fx/starter/mage/embers-8.ktx2", "fx/starter/mage/embers-9.ktx2"]
+life = 0.5952
+fade_in = 0.0624
+fade_out = 0.288
+offset = [0, 0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 9.375
+[part.ground]
+size = [0.32, 0.32]
+grow = [3.6458333333333335, 3.6458333333333335]
+lift = 0.058
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/mage/mote-0.ktx2"]
+life = 0.6144
+fade_in = 0.001
+fade_out = 0.2784
+offset = [-0.16, 0.08, 0]
+velocity = [-1.75, 0, 0]
+acceleration = [0, 0, 0]
+[part.particle]
+max_particles = 20
+no_thinning = true
+emit = "spread"
+burst = 7
+emit_interval = 0.072
+size_min = 0.105
+size_max = 0.23
+life_min = 0.20159999999999997
+life_max = 0.288
+box_min = [-0.231, -0.07, -0.231]
+box_max = [0.231, 0.1, 0.231]
+emit_direction = [0, 1, 0]
+spread = 82
+speed = 1.9
+gravity = -1.5
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#ffe5a0ff", "#fffff2ff", "#f38036e8", "#f3803675", "#f3803600"]
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/mage/mote-0.ktx2"]
+life = 0.6144
+fade_in = 0.001
+fade_out = 0.2784
+offset = [0.16, 0.08, 0]
+velocity = [1.75, 0, 0]
+acceleration = [0, 0, 0]
+[part.particle]
+max_particles = 20
+no_thinning = true
+emit = "spread"
+burst = 7
+emit_interval = 0.072
+size_min = 0.105
+size_max = 0.23
+life_min = 0.20159999999999997
+life_max = 0.288
+box_min = [-0.231, -0.07, -0.231]
+box_max = [0.231, 0.1, 0.231]
+emit_direction = [0, 1, 0]
+spread = 82
+speed = 1.9
+gravity = -1.5
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#ffe5a0ff", "#fffff2ff", "#f38036e8", "#f3803675", "#f3803600"]

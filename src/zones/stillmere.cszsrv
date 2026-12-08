@@ -1,0 +1,78 @@
+format = 1
+walk_grid = "zones/stillmere.cswalk"
+
+[start]
+position = [33, 11.34978, 85]
+heading = 1.2
+
+[[bind]]
+id = 13
+nation = 1
+position = [83, 5.89999, 91]
+heading = 1.1
+radius = 0.6
+
+[[object]]
+event_id = 901
+service = "bind"
+bind = 13
+position = [81, 5.89975, 91]
+nation = 1
+range = 3.5
+
+[[bind]]
+id = 14
+nation = 1
+position = [144, 9.89883, 115]
+heading = 1.1
+radius = 0.6
+
+[[object]]
+event_id = 902
+service = "bind"
+bind = 14
+position = [142, 9.28774, 115]
+nation = 1
+range = 3.5
+
+[[warp]]
+id = 22
+nations = [1]
+trigger = { circle = [31, 75, 1.0] }
+to_zone = 2
+to_position = [31, 3.84967, 48]
+to_heading = 1.15
+spread = 0
+
+[[warp]]
+id = 30
+nations = [1]
+trigger = { circle = [157, 122, 1.0] }
+to_zone = 3
+to_position = [64, 5.49764, 256]
+to_heading = 1.4
+spread = 0
+
+[[spawn]]
+template = 251
+position = [71, 5.93344, 90]
+heading = 1.3
+count = 1
+move = "stand"
+respawn = 30
+
+[[spawn]]
+template = 252
+position = [114, 5.94711, 109]
+heading = -1.77
+count = 1
+move = "stand"
+respawn = 30
+
+[[spawn]]
+template = 253
+position = [125, 7.59680, 106]
+heading = -1.55
+count = 1
+move = "stand"
+respawn = 30

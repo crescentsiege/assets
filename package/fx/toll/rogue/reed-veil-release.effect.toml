@@ -1,0 +1,88 @@
+life = 0.94
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/rogue/reed-veil-bloom.ktx2"]
+life = 0.44179999999999997
+fade_in = 0.0611
+fade_out = 0.3384
+offset = [0, 0.0, 0]
+velocity = [0, 1.7553191489361701, 0]
+acceleration = [0, -2.206880941602535, 0]
+frame_rate = 0
+[part.billboard]
+board_count = 1
+width = 0.8917499999999999
+height = 0.8917499999999999
+grow = [1.0180851063829788, 1.0180851063829788]
+grow_acceleration = [-1.5704504300588502, -1.5704504300588502]
+turn_rate = 1.5425531914893618
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+depth_test = false
+frames = ["fx/toll/rogue/reed-veil-release-0.ktx2", "fx/toll/rogue/reed-veil-release-1.ktx2", "fx/toll/rogue/reed-veil-release-2.ktx2", "fx/toll/rogue/reed-veil-release-3.ktx2", "fx/toll/rogue/reed-veil-release-4.ktx2", "fx/toll/rogue/reed-veil-release-5.ktx2", "fx/toll/rogue/reed-veil-release-6.ktx2", "fx/toll/rogue/reed-veil-release-7.ktx2", "fx/toll/rogue/reed-veil-release-8.ktx2", "fx/toll/rogue/reed-veil-release-9.ktx2"]
+life = 0.94
+fade_in = 0.026
+fade_out = 0.075
+offset = [0, 1.02, 0]
+velocity = [0, 0.25532, 0]
+frame_rate = 9.57447
+[part.billboard]
+board_count = 1
+width = 1.7
+height = 2.04
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/rogue/reed-veil-mote-0.ktx2"]
+life = 0.6016
+fade_in = 0.001
+fade_out = 0.27259999999999995
+offset = [0, 0.0, 0]
+velocity = [0, 1.7553191489361701, 0]
+acceleration = [0, -2.206880941602535, 0]
+[part.particle]
+max_particles = 28
+no_thinning = true
+emit = "spread"
+burst = 7
+emit_interval = 0.0705
+size_min = 0.105
+size_max = 0.19
+life_min = 0.19739999999999996
+life_max = 0.282
+box_min = [-0.231, -0.07, -0.231]
+box_max = [0.231, 0.1, 0.231]
+emit_direction = [0, 1, 0]
+spread = 82
+speed = 1.9
+gravity = 0.65
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#caffd7ff", "#fffff2ff", "#25c79de8", "#25c79d75", "#25c79d00"]
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/road/rogue/reed-veil.ktx2"]
+life = 0.94
+fade_in = 0.06
+fade_out = 0.18
+offset = [0, 0.16, 0]
+velocity = [0, 0.30851063829787234, 0]
+[part.billboard]
+board_count = 1
+width = 1.4
+height = 1.64
+grow = [0.20851063829787236, 0.2442553191489362]
+turn_axis = [0, 0, 1]
+turn_rate = -0.19148936170212766

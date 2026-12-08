@@ -1,0 +1,27 @@
+[[row]]
+kind = 61
+open = false
+parts = [{ part = 0, axis = "y", angle = 0.0 }]
+colour = 4294967295
+rate = 1.25
+
+[[row]]
+kind = 61
+open = true
+parts = [{ part = 0, axis = "y", angle = 1.5707963 }]
+colour = 4294967295
+rate = 1.25
+
+[[row]]
+kind = 62
+open = false
+parts = [{ part = 0, axis = "x", angle = 0.0 }]
+colour = 4294967295
+rate = 1.7
+
+[[row]]
+kind = 62
+open = true
+parts = [{ part = 0, axis = "x", angle = -0.83 }]
+colour = 4294967295
+rate = 1.7

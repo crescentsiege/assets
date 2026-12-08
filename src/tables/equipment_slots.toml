@@ -1,0 +1,13 @@
+[[row]]
+id = 8
+key = "familiar"
+role = "other"
+armour_sound = "none"
+label = "quay.slot"
+
+[[row]]
+id = 9
+key = "pennant"
+role = "back"
+armour_sound = "none"
+label = "slot.pennant"

@@ -1,0 +1,11 @@
+[[file]]
+path = "*"
+made_by = "script"
+texture_script = "src/item/melee/build_weapons.py"
+script = "src/item/melee/build_weapons.py"
+tools = ["Python 3.14.8", "Pillow 13.0.0", "NumPy 2.5.4"]
+seed = 0
+prompt = ""
+sources = [{ path = "src/item/melee/study.png", licence = "CC-BY-4.0", attribution = "Crescent Siege" }]
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

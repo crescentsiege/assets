@@ -1,0 +1,93 @@
+life = 0.46
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/rogue/bloom.ktx2"]
+life = 0.2162
+fade_in = 0.029900000000000003
+fade_out = 0.1656
+offset = [-0.4, 0.04, -0.22]
+velocity = [3.369565217391304, 1.391304347826087, 1.3478260869565217]
+acceleration = [0, -5.434782608695651, 0]
+frame_rate = 19.565217391304348
+[part.billboard]
+board_count = 1
+width = 1.2915
+height = 1.2915
+grow = [3.0130434782608697, 3.0130434782608697]
+grow_acceleration = [-4.585066162570888, -4.585066162570888]
+turn_rate = -3.8043478260869565
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/starter/rogue/thorns-0.ktx2", "fx/starter/rogue/thorns-1.ktx2", "fx/starter/rogue/thorns-2.ktx2", "fx/starter/rogue/thorns-3.ktx2", "fx/starter/rogue/thorns-4.ktx2", "fx/starter/rogue/thorns-5.ktx2", "fx/starter/rogue/thorns-6.ktx2", "fx/starter/rogue/thorns-7.ktx2", "fx/starter/rogue/thorns-8.ktx2", "fx/starter/rogue/thorns-9.ktx2"]
+life = 0.2852
+fade_in = 0.029900000000000003
+fade_out = 0.138
+offset = [-0.4, 0.04, -0.22]
+velocity = [3.369565217391304, 1.391304347826087, 1.3478260869565217]
+acceleration = [0, -5.434782608695651, 0]
+frame_rate = 19.565217391304348
+[part.billboard]
+board_count = 1
+width = 1.05
+height = 1.05
+grow = [3.0130434782608697, 3.0130434782608697]
+grow_acceleration = [-4.585066162570888, -4.585066162570888]
+turn_rate = -3.8043478260869565
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/rogue/mote-0.ktx2"]
+life = 0.2944
+fade_in = 0.001
+fade_out = 0.1334
+offset = [-0.4, 0.04, -0.22]
+velocity = [3.369565217391304, 1.391304347826087, 1.3478260869565217]
+acceleration = [0, -5.434782608695651, 0]
+[part.particle]
+max_particles = 36
+no_thinning = true
+emit = "spread"
+burst = 7
+emit_interval = 0.0345
+size_min = 0.105
+size_max = 0.19
+life_min = 0.0966
+life_max = 0.138
+box_min = [-0.231, -0.07, -0.231]
+box_max = [0.231, 0.1, 0.231]
+emit_direction = [0, 1, 0]
+spread = 82
+speed = 1.9
+gravity = 0.65
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#e5f0ceff", "#fffff2ff", "#70ab99e8", "#70ab9975", "#70ab9900"]
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/road/rogue/slipthorn.ktx2"]
+life = 0.46
+fade_in = 0.046000000000000006
+fade_out = 0.115
+offset = [0, 0.16, 0]
+velocity = [0, 0.30434782608695654, 0]
+[part.billboard]
+board_count = 1
+width = 1.63
+height = 0.84
+grow = [0.4960869565217391, 0.2556521739130435]
+turn_axis = [0, 0, 1]
+turn_rate = -1.6956521739130435

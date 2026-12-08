@@ -1,0 +1,223 @@
+[[row]]
+id = 10
+war = 1
+index = 0
+kind = "monument"
+points = 6
+name = "weir.central"
+zone = 3
+link = 10
+area = [244, 244, 268, 268]
+on_destroy = "capture"
+
+[[row]]
+id = 11
+war = 1
+index = 1
+kind = "lever"
+points = 0
+name = "weir.westarm"
+zone = 3
+link = 311
+on_destroy = "none"
+
+[[row]]
+id = 12
+war = 1
+index = 2
+kind = "gate"
+points = 0
+name = "weir.westgate"
+zone = 3
+link = 312
+on_destroy = "none"
+
+[[row]]
+id = 13
+war = 1
+index = 3
+kind = "lever"
+points = 0
+name = "weir.eastarm"
+zone = 3
+link = 313
+on_destroy = "none"
+
+[[row]]
+id = 14
+war = 1
+index = 4
+kind = "gate"
+points = 0
+name = "weir.eastgate"
+zone = 3
+link = 314
+on_destroy = "none"
+
+[[row]]
+id = 20
+war = 2
+index = 0
+kind = "monument"
+points = 0
+name = "weir.central"
+zone = 3
+link = 20
+area = [244, 244, 268, 268]
+on_destroy = "capture"
+
+[[row]]
+id = 21
+war = 2
+index = 1
+kind = "lever"
+points = 0
+name = "weir.westarm"
+zone = 3
+link = 311
+on_destroy = "none"
+
+[[row]]
+id = 22
+war = 2
+index = 2
+kind = "gate"
+points = 0
+name = "weir.westgate"
+zone = 3
+link = 312
+on_destroy = "none"
+
+[[row]]
+id = 23
+war = 2
+index = 3
+kind = "lever"
+points = 0
+name = "weir.eastarm"
+zone = 3
+link = 313
+on_destroy = "none"
+
+[[row]]
+id = 24
+war = 2
+index = 4
+kind = "gate"
+points = 0
+name = "weir.eastgate"
+zone = 3
+link = 314
+on_destroy = "none"
+
+[[row]]
+id = 15
+war = 1
+index = 5
+kind = "monument"
+points = 6
+name = "weir.reedcut"
+zone = 3
+link = 15
+on_destroy = "capture"
+area = [244, 120, 268, 144]
+
+[[row]]
+id = 16
+war = 1
+index = 6
+kind = "monument"
+points = 6
+name = "weir.kiln"
+zone = 3
+link = 16
+on_destroy = "capture"
+area = [244, 368, 268, 392]
+
+[[row]]
+id = 30
+war = 1
+index = 7
+kind = "lever"
+points = 0
+name = "weir.reedcut-arm"
+zone = 3
+link = 315
+on_destroy = "none"
+
+[[row]]
+id = 31
+war = 1
+index = 8
+kind = "gate"
+points = 0
+name = "weir.reedcut-gate"
+zone = 3
+link = 316
+on_destroy = "none"
+
+[[row]]
+id = 32
+war = 1
+index = 9
+kind = "lever"
+points = 0
+name = "weir.kiln-arm"
+zone = 3
+link = 317
+on_destroy = "none"
+
+[[row]]
+id = 33
+war = 1
+index = 10
+kind = "gate"
+points = 0
+name = "weir.kiln-gate"
+zone = 3
+link = 318
+on_destroy = "none"
+
+[[row]]
+id = 40
+war = 2
+index = 7
+kind = "lever"
+points = 0
+name = "weir.reedcut-arm"
+zone = 3
+link = 315
+on_destroy = "none"
+
+[[row]]
+id = 41
+war = 2
+index = 8
+kind = "gate"
+points = 0
+name = "weir.reedcut-gate"
+zone = 3
+link = 316
+on_destroy = "none"
+
+[[row]]
+id = 42
+war = 2
+index = 9
+kind = "lever"
+points = 0
+name = "weir.kiln-arm"
+zone = 3
+link = 317
+on_destroy = "none"
+
+[[row]]
+id = 43
+war = 2
+index = 10
+kind = "gate"
+points = 0
+name = "weir.kiln-gate"
+zone = 3
+link = 318
+on_destroy = "none"

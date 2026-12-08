@@ -1,0 +1,2695 @@
+format = 1
+design_size = [1024, 768]
+
+[root]
+kind = "window"
+id = "mail"
+rect = [0, 0, 709, 530]
+
+[[root.children]]
+kind = "window"
+id = "frame"
+rect = [0, 0, 709, 530]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 13, 13]
+texture = "ui/skin/enamel.ktx2"
+uv = [534, 158, 547, 171]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 0, 696, 13]
+texture = "ui/skin/enamel.ktx2"
+uv = [547, 158, 695, 171]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [696, 0, 709, 13]
+texture = "ui/skin/enamel.ktx2"
+uv = [695, 158, 708, 171]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 13, 13, 517]
+texture = "ui/skin/enamel.ktx2"
+uv = [534, 171, 547, 275]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 13, 696, 517]
+texture = "ui/skin/enamel.ktx2"
+uv = [547, 171, 695, 275]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [696, 13, 709, 517]
+texture = "ui/skin/enamel.ktx2"
+uv = [695, 171, 708, 275]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 517, 13, 530]
+texture = "ui/skin/enamel.ktx2"
+uv = [534, 275, 547, 288]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 517, 696, 530]
+texture = "ui/skin/enamel.ktx2"
+uv = [547, 275, 695, 288]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [696, 517, 709, 530]
+texture = "ui/skin/enamel.ktx2"
+uv = [695, 275, 708, 288]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 13, 696, 58]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [859, 292, 1019, 340]
+
+[[root.children]]
+kind = "text"
+id = "heading"
+rect = [48, 11, 661, 44]
+font = { role = "title", size = 20 }
+text = { literal = "Charter post" }
+colour = 4292920466
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "button"
+id = "btn_receive_item"
+rect = [24, 64, 182, 95]
+mode = "push"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 158, 31]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 158, 31]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 158, 31]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 158, 31]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 157, 31]
+font = { role = "ui", size = 11 }
+text = { literal = "Received" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "button"
+id = "btn_remove_item"
+rect = [187, 64, 345, 95]
+mode = "push"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 158, 31]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 158, 31]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 158, 31]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 158, 31]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 157, 31]
+font = { role = "ui", size = 11 }
+text = { literal = "Withdraw" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "button"
+id = "btn_mailsend"
+rect = [350, 64, 508, 95]
+mode = "push"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 158, 31]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 158, 31]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 158, 31]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 158, 31]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 157, 31]
+font = { role = "ui", size = 11 }
+text = { literal = "Write" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "button"
+id = "btn_close"
+rect = [513, 64, 671, 95]
+mode = "push"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 158, 31]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 158, 31]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 158, 31]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 158, 31]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 157, 31]
+font = { role = "ui", size = 11 }
+text = { literal = "Close" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "window"
+id = "group_receive_item"
+rect = [24, 113, 677, 502]
+hidden = false
+
+[[root.children.children]]
+kind = "window"
+id = ""
+rect = [0, 0, 650, 295]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 3, 3]
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 406, 5, 409]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [3, 0, 647, 3]
+texture = "ui/skin/enamel.ktx2"
+uv = [5, 406, 127, 409]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [647, 0, 650, 3]
+texture = "ui/skin/enamel.ktx2"
+uv = [127, 406, 130, 409]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 3, 3, 292]
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 409, 5, 467]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [3, 3, 647, 292]
+texture = "ui/skin/enamel.ktx2"
+uv = [5, 409, 127, 467]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [647, 3, 650, 292]
+texture = "ui/skin/enamel.ktx2"
+uv = [127, 409, 130, 467]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 292, 3, 295]
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 467, 5, 470]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [3, 292, 647, 295]
+texture = "ui/skin/enamel.ktx2"
+uv = [5, 467, 127, 470]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [647, 292, 650, 295]
+texture = "ui/skin/enamel.ktx2"
+uv = [127, 467, 130, 470]
+
+[[root.children.children]]
+kind = "window"
+id = "group_mail00"
+rect = [7, 12, 639, 46]
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_mail"
+rect = [0, 0, 633, 35]
+area_kind = 0
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_subject"
+rect = [45, 2, 247, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_sendretext"
+rect = [257, 2, 413, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_date"
+rect = [424, 2, 527, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_item"
+rect = [596, 0, 628, 32]
+area_kind = "icon"
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 32, 32]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_eliminateday"
+rect = [530, 3, 594, 31]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_count"
+rect = [595, 17, 623, 32]
+font = { role = "ui", size = 9 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "window"
+id = "group_mail01"
+rect = [7, 47, 639, 81]
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_mail"
+rect = [0, 0, 633, 35]
+area_kind = 0
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_subject"
+rect = [45, 2, 247, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_sendretext"
+rect = [257, 2, 413, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_date"
+rect = [424, 2, 527, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_item"
+rect = [596, 0, 628, 32]
+area_kind = "icon"
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 32, 32]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_eliminateday"
+rect = [530, 3, 594, 31]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_count"
+rect = [595, 17, 623, 32]
+font = { role = "ui", size = 9 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "window"
+id = "group_mail02"
+rect = [7, 82, 639, 116]
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_mail"
+rect = [0, 0, 633, 35]
+area_kind = 0
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_subject"
+rect = [45, 2, 247, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_sendretext"
+rect = [257, 2, 413, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_date"
+rect = [424, 2, 527, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_item"
+rect = [596, 0, 628, 32]
+area_kind = "icon"
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 32, 32]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_eliminateday"
+rect = [530, 3, 594, 31]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_count"
+rect = [595, 17, 623, 32]
+font = { role = "ui", size = 9 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "window"
+id = "group_mail03"
+rect = [7, 117, 639, 151]
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_mail"
+rect = [0, 0, 633, 35]
+area_kind = 0
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_subject"
+rect = [45, 2, 247, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_sendretext"
+rect = [257, 2, 413, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_date"
+rect = [424, 2, 527, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_item"
+rect = [596, 0, 628, 32]
+area_kind = "icon"
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 32, 32]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_eliminateday"
+rect = [530, 3, 594, 31]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_count"
+rect = [595, 17, 623, 32]
+font = { role = "ui", size = 9 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "window"
+id = "group_mail04"
+rect = [7, 152, 639, 186]
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_mail"
+rect = [0, 0, 633, 35]
+area_kind = 0
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_subject"
+rect = [45, 2, 247, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_sendretext"
+rect = [257, 2, 413, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_date"
+rect = [424, 2, 527, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_item"
+rect = [596, 0, 628, 32]
+area_kind = "icon"
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 32, 32]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_eliminateday"
+rect = [530, 3, 594, 31]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_count"
+rect = [595, 17, 623, 32]
+font = { role = "ui", size = 9 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "window"
+id = "group_mail05"
+rect = [7, 187, 639, 221]
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_mail"
+rect = [0, 0, 633, 35]
+area_kind = 0
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_subject"
+rect = [45, 2, 247, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_sendretext"
+rect = [257, 2, 413, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_date"
+rect = [424, 2, 527, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_item"
+rect = [596, 0, 628, 32]
+area_kind = "icon"
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 32, 32]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_eliminateday"
+rect = [530, 3, 594, 31]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_count"
+rect = [595, 17, 623, 32]
+font = { role = "ui", size = 9 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "window"
+id = "group_mail06"
+rect = [7, 222, 639, 256]
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_mail"
+rect = [0, 0, 633, 35]
+area_kind = 0
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_subject"
+rect = [45, 2, 247, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_sendretext"
+rect = [257, 2, 413, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_date"
+rect = [424, 2, 527, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_item"
+rect = [596, 0, 628, 32]
+area_kind = "icon"
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 32, 32]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_eliminateday"
+rect = [530, 3, 594, 31]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_count"
+rect = [595, 17, 623, 32]
+font = { role = "ui", size = 9 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "window"
+id = "group_mail07"
+rect = [7, 257, 639, 291]
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_mail"
+rect = [0, 0, 633, 35]
+area_kind = 0
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_subject"
+rect = [45, 2, 247, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_sendretext"
+rect = [257, 2, 413, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_date"
+rect = [424, 2, 527, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_item"
+rect = [596, 0, 628, 32]
+area_kind = "icon"
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 32, 32]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_eliminateday"
+rect = [530, 3, 594, 31]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_count"
+rect = [595, 17, 623, 32]
+font = { role = "ui", size = 9 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "button"
+id = "btn_pre"
+rect = [350, 325, 489, 356]
+mode = "push"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 139, 31]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 139, 31]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 139, 31]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 139, 31]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 138, 31]
+font = { role = "ui", size = 11 }
+text = { literal = "Previous" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "button"
+id = "btn_next"
+rect = [494, 325, 633, 356]
+mode = "push"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 139, 31]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 139, 31]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 139, 31]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 139, 31]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 138, 31]
+font = { role = "ui", size = 11 }
+text = { literal = "Next" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "str_page"
+rect = [17, 302, 195, 331]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "str_mailcount"
+rect = [17, 337, 265, 364]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "window"
+id = "group_remove_item"
+rect = [24, 113, 677, 502]
+hidden = true
+
+[[root.children.children]]
+kind = "window"
+id = ""
+rect = [0, 0, 650, 295]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 3, 3]
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 406, 5, 409]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [3, 0, 647, 3]
+texture = "ui/skin/enamel.ktx2"
+uv = [5, 406, 127, 409]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [647, 0, 650, 3]
+texture = "ui/skin/enamel.ktx2"
+uv = [127, 406, 130, 409]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 3, 3, 292]
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 409, 5, 467]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [3, 3, 647, 292]
+texture = "ui/skin/enamel.ktx2"
+uv = [5, 409, 127, 467]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [647, 3, 650, 292]
+texture = "ui/skin/enamel.ktx2"
+uv = [127, 409, 130, 467]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 292, 3, 295]
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 467, 5, 470]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [3, 292, 647, 295]
+texture = "ui/skin/enamel.ktx2"
+uv = [5, 467, 127, 470]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [647, 292, 650, 295]
+texture = "ui/skin/enamel.ktx2"
+uv = [127, 467, 130, 470]
+
+[[root.children.children]]
+kind = "window"
+id = "group_remove_mail00"
+rect = [7, 12, 639, 46]
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_remove_mail"
+rect = [0, 0, 633, 35]
+area_kind = 0
+
+[[root.children.children.children]]
+kind = "button"
+id = "btn_check"
+rect = [3, 5, 27, 29]
+mode = "toggle"
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [382, 42, 401, 61]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [405, 42, 424, 61]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 42, 447, 61]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [451, 42, 470, 61]
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_remove_subject"
+rect = [45, 2, 247, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_remove_sender"
+rect = [257, 2, 413, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_remove_date"
+rect = [424, 2, 527, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_remove_item"
+rect = [596, 0, 628, 32]
+area_kind = "icon"
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 32, 32]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_eliminateday"
+rect = [530, 3, 594, 31]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "window"
+id = "group_remove_mail01"
+rect = [7, 47, 639, 81]
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_remove_mail"
+rect = [0, 0, 633, 35]
+area_kind = 0
+
+[[root.children.children.children]]
+kind = "button"
+id = "btn_check"
+rect = [3, 5, 27, 29]
+mode = "toggle"
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [382, 42, 401, 61]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [405, 42, 424, 61]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 42, 447, 61]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [451, 42, 470, 61]
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_remove_subject"
+rect = [45, 2, 247, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_remove_sender"
+rect = [257, 2, 413, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_remove_date"
+rect = [424, 2, 527, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_remove_item"
+rect = [596, 0, 628, 32]
+area_kind = "icon"
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 32, 32]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_eliminateday"
+rect = [530, 3, 594, 31]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "window"
+id = "group_remove_mail02"
+rect = [7, 82, 639, 116]
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_remove_mail"
+rect = [0, 0, 633, 35]
+area_kind = 0
+
+[[root.children.children.children]]
+kind = "button"
+id = "btn_check"
+rect = [3, 5, 27, 29]
+mode = "toggle"
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [382, 42, 401, 61]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [405, 42, 424, 61]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 42, 447, 61]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [451, 42, 470, 61]
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_remove_subject"
+rect = [45, 2, 247, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_remove_sender"
+rect = [257, 2, 413, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_remove_date"
+rect = [424, 2, 527, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_remove_item"
+rect = [596, 0, 628, 32]
+area_kind = "icon"
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 32, 32]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_eliminateday"
+rect = [530, 3, 594, 31]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "window"
+id = "group_remove_mail03"
+rect = [7, 117, 639, 151]
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_remove_mail"
+rect = [0, 0, 633, 35]
+area_kind = 0
+
+[[root.children.children.children]]
+kind = "button"
+id = "btn_check"
+rect = [3, 5, 27, 29]
+mode = "toggle"
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [382, 42, 401, 61]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [405, 42, 424, 61]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 42, 447, 61]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [451, 42, 470, 61]
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_remove_subject"
+rect = [45, 2, 247, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_remove_sender"
+rect = [257, 2, 413, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_remove_date"
+rect = [424, 2, 527, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_remove_item"
+rect = [596, 0, 628, 32]
+area_kind = "icon"
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 32, 32]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_eliminateday"
+rect = [530, 3, 594, 31]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "window"
+id = "group_remove_mail04"
+rect = [7, 152, 639, 186]
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_remove_mail"
+rect = [0, 0, 633, 35]
+area_kind = 0
+
+[[root.children.children.children]]
+kind = "button"
+id = "btn_check"
+rect = [3, 5, 27, 29]
+mode = "toggle"
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [382, 42, 401, 61]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [405, 42, 424, 61]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 42, 447, 61]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [451, 42, 470, 61]
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_remove_subject"
+rect = [45, 2, 247, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_remove_sender"
+rect = [257, 2, 413, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_remove_date"
+rect = [424, 2, 527, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_remove_item"
+rect = [596, 0, 628, 32]
+area_kind = "icon"
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 32, 32]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_eliminateday"
+rect = [530, 3, 594, 31]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "window"
+id = "group_remove_mail05"
+rect = [7, 187, 639, 221]
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_remove_mail"
+rect = [0, 0, 633, 35]
+area_kind = 0
+
+[[root.children.children.children]]
+kind = "button"
+id = "btn_check"
+rect = [3, 5, 27, 29]
+mode = "toggle"
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [382, 42, 401, 61]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [405, 42, 424, 61]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 42, 447, 61]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [451, 42, 470, 61]
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_remove_subject"
+rect = [45, 2, 247, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_remove_sender"
+rect = [257, 2, 413, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_remove_date"
+rect = [424, 2, 527, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_remove_item"
+rect = [596, 0, 628, 32]
+area_kind = "icon"
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 32, 32]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_eliminateday"
+rect = [530, 3, 594, 31]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "window"
+id = "group_remove_mail06"
+rect = [7, 222, 639, 256]
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_remove_mail"
+rect = [0, 0, 633, 35]
+area_kind = 0
+
+[[root.children.children.children]]
+kind = "button"
+id = "btn_check"
+rect = [3, 5, 27, 29]
+mode = "toggle"
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [382, 42, 401, 61]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [405, 42, 424, 61]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 42, 447, 61]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [451, 42, 470, 61]
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_remove_subject"
+rect = [45, 2, 247, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_remove_sender"
+rect = [257, 2, 413, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_remove_date"
+rect = [424, 2, 527, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_remove_item"
+rect = [596, 0, 628, 32]
+area_kind = "icon"
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 32, 32]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_eliminateday"
+rect = [530, 3, 594, 31]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "window"
+id = "group_remove_mail07"
+rect = [7, 257, 639, 291]
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_remove_mail"
+rect = [0, 0, 633, 35]
+area_kind = 0
+
+[[root.children.children.children]]
+kind = "button"
+id = "btn_check"
+rect = [3, 5, 27, 29]
+mode = "toggle"
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [382, 42, 401, 61]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [405, 42, 424, 61]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 42, 447, 61]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 24, 24]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [451, 42, 470, 61]
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_remove_subject"
+rect = [45, 2, 247, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_remove_sender"
+rect = [257, 2, 413, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_remove_date"
+rect = [424, 2, 527, 31]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children.children]]
+kind = "area"
+id = "area_remove_item"
+rect = [596, 0, 628, 32]
+area_kind = "icon"
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 32, 32]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children.children.children]]
+kind = "text"
+id = "str_eliminateday"
+rect = [530, 3, 594, 31]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "button"
+id = "btn_remove_check_all"
+rect = [8, 338, 130, 369]
+mode = "push"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 122, 31]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 122, 31]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 122, 31]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 122, 31]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 121, 31]
+font = { role = "ui", size = 11 }
+text = { literal = "Select all" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "button"
+id = "btn_remove_pre"
+rect = [135, 338, 257, 369]
+mode = "push"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 122, 31]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 122, 31]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 122, 31]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 122, 31]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 121, 31]
+font = { role = "ui", size = 11 }
+text = { literal = "Previous" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "button"
+id = "btn_remove_next"
+rect = [262, 338, 384, 369]
+mode = "push"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 122, 31]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 122, 31]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 122, 31]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 122, 31]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 121, 31]
+font = { role = "ui", size = 11 }
+text = { literal = "Next" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "button"
+id = "btn_remove_delete"
+rect = [389, 338, 511, 369]
+mode = "push"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 122, 31]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 122, 31]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 122, 31]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 122, 31]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 121, 31]
+font = { role = "ui", size = 11 }
+text = { literal = "Remove" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "button"
+id = "btn_remove_close"
+rect = [516, 338, 638, 369]
+mode = "push"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 122, 31]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 122, 31]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 122, 31]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 122, 31]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 121, 31]
+font = { role = "ui", size = 11 }
+text = { literal = "Close" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "str_remove_page"
+rect = [16, 298, 226, 329]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "window"
+id = "group_mailsend"
+rect = [24, 113, 677, 502]
+hidden = true
+
+[[root.children.children]]
+kind = "text"
+id = ""
+rect = [13, 6, 106, 35]
+font = { role = "ui", size = 12 }
+text = { literal = "To" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "entry"
+id = "edit_receivername"
+rect = [107, 4, 414, 41]
+password = false
+max_bytes = 32
+font = { role = "ui", size = 12 }
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 307, 37]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [642, 74, 811, 106]
+
+[[root.children.children.children]]
+kind = "text"
+id = "value"
+rect = [9, 1, 298, 36]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "button"
+id = "btn_address_list"
+rect = [427, 6, 618, 37]
+mode = "push"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 191, 31]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 191, 31]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 191, 31]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 191, 31]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 190, 31]
+font = { role = "ui", size = 11 }
+text = { literal = "Address book" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = ""
+rect = [13, 56, 105, 85]
+font = { role = "ui", size = 12 }
+text = { literal = "Subject" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "entry"
+id = "edit_subject"
+rect = [107, 51, 619, 88]
+password = false
+max_bytes = 32
+font = { role = "ui", size = 12 }
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 512, 37]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [642, 74, 811, 106]
+
+[[root.children.children.children]]
+kind = "text"
+id = "value"
+rect = [9, 1, 503, 36]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "entry"
+id = "edit_text"
+rect = [12, 108, 590, 214]
+password = false
+max_bytes = 512
+font = { role = "ui", size = 12 }
+multi_line = true
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 578, 37]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [642, 74, 811, 106]
+
+[[root.children.children.children]]
+kind = "text"
+id = "value"
+rect = [9, 1, 569, 36]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "scrollbar"
+id = "scroll"
+rect = [603, 106, 621, 218]
+vertical = true
+
+[[root.children.children.children]]
+kind = "button"
+id = "start"
+rect = [0, 0, 18, 18]
+mode = "push"
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 18, 18]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [654, 42, 672, 60]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 18, 18]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [676, 42, 694, 60]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 18, 18]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [698, 42, 716, 60]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 18, 18]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [720, 42, 738, 60]
+
+[[root.children.children.children]]
+kind = "button"
+id = "end"
+rect = [0, 94, 18, 112]
+mode = "push"
+role = 1
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 18, 18]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [742, 42, 760, 60]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 18, 18]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [764, 42, 782, 60]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 18, 18]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [786, 42, 804, 60]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 18, 18]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [808, 42, 826, 60]
+
+[[root.children.children.children]]
+kind = "slider"
+id = "position"
+rect = [0, 18, 18, 94]
+vertical = true
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 18, 76]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [472, 292, 480, 384]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 18, 18]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [506, 292, 521, 310]
+
+[[root.children.children]]
+kind = "area"
+id = "area_item"
+rect = [12, 239, 56, 283]
+area_kind = "bag"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 44, 44]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children.children]]
+kind = "area"
+id = "area_sendmoney"
+rect = [84, 239, 128, 283]
+area_kind = "icon"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 44, 44]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children.children]]
+kind = "text"
+id = "str_count"
+rect = [13, 259, 52, 280]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "str_mymoney"
+rect = [146, 233, 365, 262]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "str_sendmoney"
+rect = [373, 233, 616, 262]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "str_mailmoney"
+rect = [146, 268, 531, 297]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "button"
+id = "btn_mailsend"
+rect = [475, 328, 622, 359]
+mode = "push"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 147, 31]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 147, 31]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 147, 31]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 147, 31]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 146, 31]
+font = { role = "ui", size = 11 }
+text = { literal = "Post letter" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true

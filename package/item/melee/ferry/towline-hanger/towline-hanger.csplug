@@ -1,0 +1,12 @@
+mesh = "item/melee/ferry/towline-hanger/towline-hanger.glb"
+joint = "hand_r"
+offset = [-0.012, -0.081, 0.016]
+rotation = [0.70710678, 0, 0, 0.70710678]
+[material]
+texture = "item/melee/ferry/towline-hanger/towline-hanger.ktx2"
+colour_op = "texture"
+[trail]
+steps = 9
+point_a = 0.1
+point_b = 0.83
+colour = [189, 215, 212, 192]

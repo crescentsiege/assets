@@ -1,0 +1,9 @@
+[[place]]
+shape="obj/blocking/tower/broken-ring.glb"
+instances=[[79,86,204,1.0]]
+[[place]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+instances=[[76,89,26,1.10],[83,84,120,1.1],[83,88,30,0.98],[74,85,70,0.9]]
+[[place]]
+shape="obj/blocking/crossroads-cairn.glb"
+instances=[[74,78,80,1.40]]

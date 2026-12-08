@@ -1,0 +1,76 @@
+life = 0.66
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/mage/wickfire-bloom.ktx2"]
+life = 0.3102
+fade_in = 0.0429
+fade_out = 0.2376
+offset = [0, 0.0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 0
+[part.billboard]
+board_count = 1
+width = 1.656564
+height = 1.656564
+grow = [1.924, 1.924]
+grow_acceleration = [-2.0406060606060605, -2.0406060606060605]
+turn_rate = 0.5757575757575757
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/mage/wickfire-cast-0.ktx2", "fx/toll/mage/wickfire-cast-1.ktx2", "fx/toll/mage/wickfire-cast-2.ktx2", "fx/toll/mage/wickfire-cast-3.ktx2", "fx/toll/mage/wickfire-cast-4.ktx2", "fx/toll/mage/wickfire-cast-5.ktx2", "fx/toll/mage/wickfire-cast-6.ktx2", "fx/toll/mage/wickfire-cast-7.ktx2", "fx/toll/mage/wickfire-cast-8.ktx2", "fx/toll/mage/wickfire-cast-9.ktx2"]
+life = 0.4092
+fade_in = 0.0429
+fade_out = 0.198
+offset = [0, 0.0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 13.636363636363635
+[part.billboard]
+board_count = 1
+width = 1.3467999999999998
+height = 1.3467999999999998
+grow = [1.924, 1.924]
+grow_acceleration = [-2.0406060606060605, -2.0406060606060605]
+turn_rate = 0.5757575757575757
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/mage/wickfire-mote-0.ktx2"]
+life = 0.42240000000000005
+fade_in = 0.001
+fade_out = 0.1914
+offset = [0, 0.0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+[part.particle]
+max_particles = 28
+no_thinning = true
+emit = "spread"
+burst = 7
+emit_interval = 0.0495
+size_min = 0.105
+size_max = 0.19
+life_min = 0.1386
+life_max = 0.198
+box_min = [-0.231, -0.07, -0.231]
+box_max = [0.231, 0.1, 0.231]
+emit_direction = [0, 1, 0]
+spread = 82
+speed = 1.9
+gravity = 0.65
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#ffdb85ff", "#fffff2ff", "#fc493be8", "#fc493b75", "#fc493b00"]

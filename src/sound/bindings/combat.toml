@@ -1,0 +1,143 @@
+[[cue]]
+id = 341
+event = "combat.sword-swing"
+kind = "positional"
+asset = "sound/starter/combat/sword-swing-a.opus"
+
+[[cue]]
+id = 342
+event = "combat.sword-swing"
+kind = "positional"
+asset = "sound/starter/combat/sword-swing-b.opus"
+
+[[cue]]
+id = 343
+event = "combat.sword-impact"
+kind = "positional"
+asset = "sound/starter/combat/sword-impact-a.opus"
+
+[[cue]]
+id = 344
+event = "combat.sword-impact"
+kind = "positional"
+asset = "sound/starter/combat/sword-impact-b.opus"
+
+[[cue]]
+id = 345
+event = "combat.knife-swing"
+kind = "positional"
+asset = "sound/starter/combat/knife-swing-a.opus"
+
+[[cue]]
+id = 346
+event = "combat.knife-swing"
+kind = "positional"
+asset = "sound/starter/combat/knife-swing-b.opus"
+
+[[cue]]
+id = 347
+event = "combat.knife-impact"
+kind = "positional"
+asset = "sound/starter/combat/knife-impact-a.opus"
+
+[[cue]]
+id = 348
+event = "combat.knife-impact"
+kind = "positional"
+asset = "sound/starter/combat/knife-impact-b.opus"
+
+[[cue]]
+id = 349
+event = "combat.mace-swing"
+kind = "positional"
+asset = "sound/starter/combat/mace-swing-a.opus"
+
+[[cue]]
+id = 350
+event = "combat.mace-swing"
+kind = "positional"
+asset = "sound/starter/combat/mace-swing-b.opus"
+
+[[cue]]
+id = 351
+event = "combat.mace-impact"
+kind = "positional"
+asset = "sound/starter/combat/mace-impact-a.opus"
+
+[[cue]]
+id = 352
+event = "combat.mace-impact"
+kind = "positional"
+asset = "sound/starter/combat/mace-impact-b.opus"
+
+[[cue]]
+id = 353
+event = "combat.shield-block"
+kind = "positional"
+asset = "sound/starter/combat/shield-block-a.opus"
+
+[[cue]]
+id = 354
+event = "combat.shield-block"
+kind = "positional"
+asset = "sound/starter/combat/shield-block-b.opus"
+
+[[cue]]
+id = 355
+event = "combat.arrow-impact"
+kind = "positional"
+asset = "sound/starter/combat/arrow-impact-a.opus"
+
+[[cue]]
+id = 356
+event = "combat.arrow-impact"
+kind = "positional"
+asset = "sound/starter/combat/arrow-impact-b.opus"
+
+[[cue]]
+id = 357
+event = "combat.player-hit"
+kind = "positional"
+asset = "sound/starter/combat/player-hit-a.opus"
+
+[[cue]]
+id = 358
+event = "combat.player-hit"
+kind = "positional"
+asset = "sound/starter/combat/player-hit-b.opus"
+
+[[cue]]
+id = 359
+event = "combat.player-death"
+kind = "positional"
+asset = "sound/starter/combat/player-death-a.opus"
+
+[[cue]]
+id = 360
+event = "combat.player-death"
+kind = "positional"
+asset = "sound/starter/combat/player-death-b.opus"
+
+[[cue]]
+id = 361
+event = "combat.bow-draw"
+kind = "positional"
+asset = "sound/starter/combat/bow-draw.opus"
+
+[[cue]]
+id = 362
+event = "combat.bow-release"
+kind = "positional"
+asset = "sound/starter/combat/bow-release.opus"
+
+[[cue]]
+id = 363
+event = "combat.player-breath"
+kind = "positional"
+asset = "sound/starter/combat/player-breath.opus"
+
+[[cue]]
+id = 364
+event = "combat.blow"
+kind = "positional"
+asset = "sound/starter/combat/blow.opus"

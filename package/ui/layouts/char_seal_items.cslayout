@@ -1,0 +1,1067 @@
+format = 1
+design_size = [1024, 768]
+
+[root]
+kind = "window"
+id = "char_seal_items"
+rect = [152, 125, 872, 607]
+drag = [16, 8, 704, 62]
+
+[[root.children]]
+kind = "window"
+id = "frame"
+rect = [0, 0, 720, 482]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 13, 13]
+texture = "ui/skin/enamel.ktx2"
+uv = [534, 158, 547, 171]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 0, 707, 13]
+texture = "ui/skin/enamel.ktx2"
+uv = [547, 158, 695, 171]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [707, 0, 720, 13]
+texture = "ui/skin/enamel.ktx2"
+uv = [695, 158, 708, 171]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 13, 13, 469]
+texture = "ui/skin/enamel.ktx2"
+uv = [534, 171, 547, 275]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 13, 707, 469]
+texture = "ui/skin/enamel.ktx2"
+uv = [547, 171, 695, 275]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [707, 13, 720, 469]
+texture = "ui/skin/enamel.ktx2"
+uv = [695, 171, 708, 275]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 469, 13, 482]
+texture = "ui/skin/enamel.ktx2"
+uv = [534, 275, 547, 288]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 469, 707, 482]
+texture = "ui/skin/enamel.ktx2"
+uv = [547, 275, 695, 288]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [707, 469, 720, 482]
+texture = "ui/skin/enamel.ktx2"
+uv = [695, 275, 708, 288]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 13, 707, 66]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [859, 292, 1019, 340]
+
+[[root.children]]
+kind = "text"
+id = "heading"
+rect = [48, 14, 665, 49]
+font = { role = "title", size = 23 }
+text = { literal = "Place the travel seal" }
+colour = 4292920466
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "area_input"
+rect = [58, 101, 102, 145]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 44, 44]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "text_money"
+rect = [123, 108, 543, 134]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "button"
+id = "btn_ok"
+rect = [36, 416, 162, 453]
+mode = "push"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 126, 37]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 126, 37]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 126, 37]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 126, 37]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 125, 37]
+font = { role = "ui", size = 11 }
+text = { literal = "Continue" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "button"
+id = "btn_cancel"
+rect = [168, 416, 294, 453]
+mode = "push"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 126, 37]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 126, 37]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 126, 37]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 126, 37]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 125, 37]
+font = { role = "ui", size = 11 }
+text = { literal = "Cancel" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "button"
+id = "btn_close"
+rect = [300, 416, 426, 453]
+mode = "push"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 126, 37]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 126, 37]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 126, 37]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 126, 37]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 125, 37]
+font = { role = "ui", size = 11 }
+text = { literal = "Close" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_0"
+rect = [293, 157, 333, 197]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_0"
+rect = [293, 176, 330, 193]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_1"
+rect = [338, 157, 378, 197]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_1"
+rect = [338, 176, 375, 193]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_2"
+rect = [383, 157, 423, 197]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_2"
+rect = [383, 176, 420, 193]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_3"
+rect = [428, 157, 468, 197]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_3"
+rect = [428, 176, 465, 193]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_4"
+rect = [473, 157, 513, 197]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_4"
+rect = [473, 176, 510, 193]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_5"
+rect = [518, 157, 558, 197]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_5"
+rect = [518, 176, 555, 193]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_6"
+rect = [563, 157, 603, 197]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_6"
+rect = [563, 176, 600, 193]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_7"
+rect = [608, 157, 648, 197]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_7"
+rect = [608, 176, 645, 193]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_8"
+rect = [293, 202, 333, 242]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_8"
+rect = [293, 221, 330, 238]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_9"
+rect = [338, 202, 378, 242]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_9"
+rect = [338, 221, 375, 238]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_10"
+rect = [383, 202, 423, 242]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_10"
+rect = [383, 221, 420, 238]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_11"
+rect = [428, 202, 468, 242]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_11"
+rect = [428, 221, 465, 238]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_12"
+rect = [473, 202, 513, 242]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_12"
+rect = [473, 221, 510, 238]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_13"
+rect = [518, 202, 558, 242]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_13"
+rect = [518, 221, 555, 238]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_14"
+rect = [563, 202, 603, 242]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_14"
+rect = [563, 221, 600, 238]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_15"
+rect = [608, 202, 648, 242]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_15"
+rect = [608, 221, 645, 238]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_16"
+rect = [293, 247, 333, 287]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_16"
+rect = [293, 266, 330, 283]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_17"
+rect = [338, 247, 378, 287]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_17"
+rect = [338, 266, 375, 283]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_18"
+rect = [383, 247, 423, 287]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_18"
+rect = [383, 266, 420, 283]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_19"
+rect = [428, 247, 468, 287]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_19"
+rect = [428, 266, 465, 283]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_20"
+rect = [473, 247, 513, 287]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_20"
+rect = [473, 266, 510, 283]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_21"
+rect = [518, 247, 558, 287]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_21"
+rect = [518, 266, 555, 283]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_22"
+rect = [563, 247, 603, 287]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_22"
+rect = [563, 266, 600, 283]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_23"
+rect = [608, 247, 648, 287]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_23"
+rect = [608, 266, 645, 283]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_24"
+rect = [293, 292, 333, 332]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_24"
+rect = [293, 311, 330, 328]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_25"
+rect = [338, 292, 378, 332]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_25"
+rect = [338, 311, 375, 328]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_26"
+rect = [383, 292, 423, 332]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_26"
+rect = [383, 311, 420, 328]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_27"
+rect = [428, 292, 468, 332]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_27"
+rect = [428, 311, 465, 328]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_28"
+rect = [473, 292, 513, 332]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_28"
+rect = [473, 311, 510, 328]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_29"
+rect = [518, 292, 558, 332]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_29"
+rect = [518, 311, 555, 328]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_30"
+rect = [563, 292, 603, 332]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_30"
+rect = [563, 311, 600, 328]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "seal_bag_31"
+rect = [608, 292, 648, 332]
+area_kind = "bag"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "seal_count_31"
+rect = [608, 311, 645, 328]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
+valign = "middle"
+single_line = true

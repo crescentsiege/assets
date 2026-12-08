@@ -1,0 +1,19 @@
+[iwn]
+area_kinds = [
+  { kind = "worn", role = "inv", area = "worn", window = "inventory", count_offset = 32 },
+  { kind = "bag", role = "inv", area = "bag", window = "inventory" },
+  { kind = "shop", role = "shop", area = "worn", window = "shop" },
+  { kind = "bag", role = "inv", area = "bag", window = "storage", count_offset = 32 },
+  { kind = "storage", role = "storage", area = "storage", window = "storage" },
+  { kind = "bag", role = "copy", area = "bag", window = "item_service" },
+  { kind = "service", role = "service", area = "worn", window = "item_service" },
+]
+
+[iwn.count_dialog]
+above = 80
+
+[iwn.shop]
+buy_count_start = 1
+
+[iwn.services.temper]
+cells = [{ role = 0, controls = ["target_0"] }, { role = 1, controls = ["ferrule_0"] }]

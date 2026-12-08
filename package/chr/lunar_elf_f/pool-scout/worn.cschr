@@ -1,0 +1,18 @@
+skeleton = "chr/lunar_elf_f/starter.skel.glb"
+timeline = "chr/lunar_elf_f/base.timeline.glb"
+clips = "chr/lunar_elf_f/base.csclips"
+
+[layers]
+lower = { first = 1, last = 7 }
+upper = { first = 8, last = 17 }
+
+[lod]
+thresholds = [[9.44401, 17.70751, 35.41503, 70.83006]]
+
+[parts]
+upper = "chr/lunar_elf_f/pool-scout/upper.part.glb"
+lower = "chr/lunar_elf_f/pool-scout/lower.part.glb"
+head = "chr/lunar_elf_f/head.part.glb"
+hair = "chr/lunar_elf_f/hair.part.glb"
+hands = "chr/lunar_elf_f/hands.part.glb"
+feet = "chr/lunar_elf_f/feet.part.glb"

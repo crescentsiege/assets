@@ -1,0 +1,80 @@
+[[clip]]
+name = "idle"
+start = 0
+end = 60
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 32 }]
+
+[[clip]]
+name = "walk"
+start = 61
+end = 91
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 68 }, { kind = "sound1", frame = 83 }]
+
+[[clip]]
+name = "turn"
+start = 92
+end = 122
+rate = 30
+blend_time = 0.12
+loop = "pause_blend"
+events = []
+
+[[clip]]
+name = "talk"
+start = 123
+end = 163
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = []
+
+[[clip]]
+name = "strike_anvil"
+start = 164
+end = 206
+rate = 30
+blend_time = 0.12
+loop = "pause_blend"
+events = []
+
+[[clip]]
+name = "hit"
+start = 207
+end = 225
+rate = 30
+blend_time = 0.12
+loop = "pause_blend"
+events = []
+
+[[clip]]
+name = "die"
+start = 226
+end = 270
+rate = 30
+blend_time = 0.12
+loop = "pause_blend"
+events = [{ kind = "sound0", frame = 234 }]
+
+[[clip]]
+name = "run"
+start = 271
+end = 295
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 277 }, { kind = "sound1", frame = 289 }]
+
+[[clip]]
+name = "attack"
+start = 296
+end = 328
+rate = 30
+blend_time = 0.12
+loop = "pause_blend"
+events = [{ kind = "sound0", frame = 309 }, { kind = "hit0", frame = 315 }]

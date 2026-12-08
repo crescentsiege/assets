@@ -1,0 +1,11 @@
+[[file]]
+path = "*"
+made_by = "script"
+texture_script = "src/terrain/build_tiles.py"
+script = "src/terrain/build_tiles.py"
+tools = ["Python 3.14.8", "Pillow 13.0.0", "NumPy 2.5.4"]
+seed = 0
+prompt = ""
+sources = [{ path = "src/terrain/study.png", licence = "CC-BY-4.0", attribution = "Crescent Siege" }]
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

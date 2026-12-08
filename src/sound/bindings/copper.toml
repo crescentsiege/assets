@@ -1,0 +1,90 @@
+
+[[cue]]
+id = 1800
+event = "copper.pan-drip"
+kind = "positional"
+asset = "sound/copper/pan-drip.opus"
+
+[[cue]]
+id = 1801
+event = "copper.wheel-clack"
+kind = "positional"
+asset = "sound/copper/wheel-clack.opus"
+
+[[cue]]
+id = 1802
+event = "copper.splitter-chime"
+kind = "positional"
+asset = "sound/copper/splitter-chime.opus"
+
+[[cue]]
+id = 1803
+event = "copper.hopper-dump"
+kind = "positional"
+asset = "sound/copper/hopper-dump.opus"
+
+[[cue]]
+id = 1804
+event = "copper.crab-skit"
+kind = "positional"
+asset = "sound/copper/crab-skit.opus"
+
+[[cue]]
+id = 1805
+event = "copper.crab-brace"
+kind = "positional"
+asset = "sound/copper/crab-brace.opus"
+
+[[cue]]
+id = 1806
+event = "copper.crab-chip"
+kind = "positional"
+asset = "sound/copper/crab-chip.opus"
+
+[[cue]]
+id = 1807
+event = "copper.crab-fold"
+kind = "positional"
+asset = "sound/copper/crab-fold.opus"
+
+[[cue]]
+id = 1808
+event = "copper.shelf-huff"
+kind = "positional"
+asset = "sound/copper/shelf-huff.opus"
+
+[[cue]]
+id = 1809
+event = "copper.plate-roll"
+kind = "positional"
+asset = "sound/copper/plate-roll.opus"
+
+[[cue]]
+id = 1810
+event = "copper.scale-knock"
+kind = "positional"
+asset = "sound/copper/scale-knock.opus"
+
+[[cue]]
+id = 1811
+event = "copper.shelf-fall"
+kind = "positional"
+asset = "sound/copper/shelf-fall.opus"
+
+[[cue]]
+id = 1812
+event = "copper.water-on-copper"
+kind = "music"
+asset = "music/copper/water-on-copper.opus"
+
+[[cue]]
+id = 1813
+event = "copper.settling-trickle"
+kind = "positional"
+asset = "sound/ambience/copper/settling-trickle.opus"
+
+[[cue]]
+id = 1814
+event = "copper.pump-resonance"
+kind = "positional"
+asset = "sound/ambience/copper/pump-resonance.opus"

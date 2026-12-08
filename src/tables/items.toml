@@ -1,0 +1,3731 @@
+[[row]]
+id = 400
+name = "item.field_dressing.name"
+icon = "ui/icons/field-dressing.ktx2"
+category = "consumable"
+stack_max = 16
+price = 7
+use_skill = 819
+use_consume = 1
+use_cooldown = 6
+
+[[row]]
+id = 501
+name = "item.towline_hanger.name"
+icon = "ui/icons/ferry/towline-hanger.ktx2"
+model = 501
+category = "weapon"
+kind = 1
+slots = [0]
+blocks = []
+grade = 1
+level_min = 2
+classes = [1]
+races = [1, 2, 3, 4, 5, 6, 7, 8]
+attack = 9
+attack_interval = 1.55
+reach = 2.1
+price = 18
+weight = 9
+durability_max = 40
+swing_sound = 341
+struck_sound = 343
+
+[[row]]
+id = 502
+name = "item.osier_bow.name"
+icon = "ui/icons/ferry/osier-bow.ktx2"
+model = 502
+category = "weapon"
+kind = 5
+slots = [1]
+blocks = [0]
+grade = 1
+level_min = 2
+classes = [2]
+races = [1, 2, 3, 4, 5, 6, 7, 8]
+attack = 8
+attack_interval = 1.55
+reach = 11
+price = 18
+weight = 9
+durability_max = 40
+swing_sound = 362
+struck_sound = 355
+
+[[row]]
+id = 503
+name = "item.plumb_staff.name"
+icon = "ui/icons/ferry/plumb-staff.ktx2"
+model = 503
+category = "weapon"
+kind = 6
+slots = [0]
+blocks = [1]
+grade = 1
+level_min = 2
+classes = [3]
+races = [1, 2, 3, 4, 5, 6, 7, 8]
+attack = 6
+attack_interval = 1.55
+reach = 2.1
+price = 18
+weight = 9
+durability_max = 40
+swing_sound = 349
+struck_sound = 351
+
+[[row]]
+id = 504
+name = "item.sounding_mace.name"
+icon = "ui/icons/ferry/sounding-mace.ktx2"
+model = 504
+category = "weapon"
+kind = 7
+slots = [0]
+blocks = []
+grade = 1
+level_min = 2
+classes = [4]
+races = [1, 2, 3, 4, 5, 6, 7, 8]
+attack = 8
+attack_interval = 1.55
+reach = 2.1
+price = 18
+weight = 9
+durability_max = 40
+swing_sound = 349
+struck_sound = 351
+
+[[row]]
+id = 511
+name = "item.proofed_towline_hanger.name"
+icon = "ui/icons/ferry/proofed-towline-hanger.ktx2"
+model = 501
+category = "weapon"
+kind = 1
+slots = [0]
+blocks = []
+grade = 2
+level_min = 3
+classes = [1]
+races = [1, 2, 3, 4, 5, 6, 7, 8]
+attack = 11
+attack_interval = 1.55
+reach = 2.1
+price = 24
+weight = 9
+durability_max = 56
+swing_sound = 341
+struck_sound = 343
+
+[[row]]
+id = 512
+name = "item.proofed_osier_bow.name"
+icon = "ui/icons/ferry/proofed-osier-bow.ktx2"
+model = 502
+category = "weapon"
+kind = 5
+slots = [1]
+blocks = [0]
+grade = 2
+level_min = 3
+classes = [2]
+races = [1, 2, 3, 4, 5, 6, 7, 8]
+attack = 10
+attack_interval = 1.55
+reach = 11
+price = 24
+weight = 9
+durability_max = 56
+swing_sound = 362
+struck_sound = 355
+
+[[row]]
+id = 513
+name = "item.proofed_plumb_staff.name"
+icon = "ui/icons/ferry/proofed-plumb-staff.ktx2"
+model = 503
+category = "weapon"
+kind = 6
+slots = [0]
+blocks = [1]
+grade = 2
+level_min = 3
+classes = [3]
+races = [1, 2, 3, 4, 5, 6, 7, 8]
+attack = 8
+attack_interval = 1.55
+reach = 2.1
+price = 24
+weight = 9
+durability_max = 56
+swing_sound = 349
+struck_sound = 351
+
+[[row]]
+id = 514
+name = "item.proofed_sounding_mace.name"
+icon = "ui/icons/ferry/proofed-sounding-mace.ktx2"
+model = 504
+category = "weapon"
+kind = 7
+slots = [0]
+blocks = []
+grade = 2
+level_min = 3
+classes = [4]
+races = [1, 2, 3, 4, 5, 6, 7, 8]
+attack = 10
+attack_interval = 1.55
+reach = 2.1
+price = 24
+weight = 9
+durability_max = 56
+swing_sound = 349
+struck_sound = 351
+
+[[row]]
+id = 521
+name = "item.sounder_upper.name"
+icon = "ui/icons/ferry/sounder-upper.ktx2"
+model = 521
+category = "armour"
+slots = [2]
+grade = 1
+level_min = 2
+classes = [1, 2, 3, 4]
+races = [1, 2, 3, 4]
+defence = 6
+weight = 7
+price = 16
+durability_max = 48
+struck_sound = 313
+
+[[row]]
+id = 522
+name = "item.sounder_lower.name"
+icon = "ui/icons/ferry/sounder-lower.ktx2"
+model = 522
+category = "armour"
+slots = [3]
+grade = 1
+level_min = 2
+classes = [1, 2, 3, 4]
+races = [1, 2, 3, 4]
+defence = 5
+weight = 6
+price = 12
+durability_max = 48
+struck_sound = 313
+
+[[row]]
+id = 523
+name = "item.kilnwright_upper.name"
+icon = "ui/icons/ferry/kilnwright-upper.ktx2"
+model = 523
+category = "armour"
+slots = [2]
+grade = 1
+level_min = 2
+classes = [1, 2, 3, 4]
+races = [5, 6, 7, 8]
+defence = 6
+weight = 7
+price = 16
+durability_max = 48
+struck_sound = 313
+
+[[row]]
+id = 524
+name = "item.kilnwright_lower.name"
+icon = "ui/icons/ferry/kilnwright-lower.ktx2"
+model = 524
+category = "armour"
+slots = [3]
+grade = 1
+level_min = 2
+classes = [1, 2, 3, 4]
+races = [5, 6, 7, 8]
+defence = 5
+weight = 6
+price = 12
+durability_max = 48
+struck_sound = 313
+
+[[row]]
+id = 530
+name = "item.copper_ferrule.name"
+icon = "ui/icons/ferry/copper-ferrule.ktx2"
+category = "other"
+stack_max = 25
+weight = 1
+price = 6
+
+[[row]]
+id = 700
+name = "quay.item700"
+icon = "ui/icons/market/wick-egg.ktx2"
+category = "other"
+price = 21
+stack_max = 1
+familiar = "egg"
+familiar_kind = 1
+
+[[row]]
+id = 701
+name = "quay.item701"
+icon = "ui/icons/market/wick-otter.ktx2"
+category = "other"
+price = 0
+stack_max = 1
+familiar = "familiar"
+familiar_kind = 1
+slots = [8]
+
+[[row]]
+id = 702
+name = "quay.item702"
+icon = "ui/icons/market/feed-pouch.ktx2"
+category = "consumable"
+price = 3
+stack_max = 16
+familiar_food = 1750
+
+[[row]]
+id = 703
+name = "quay.item703"
+icon = "ui/icons/market/reed-pannier.ktx2"
+category = "other"
+price = 8
+stack_max = 1
+
+[[row]]
+id = 704
+model = 672
+slots = [9]
+name = "quay.item704"
+icon = "ui/icons/market/quay-pennant.ktx2"
+category = "other"
+price = 0
+stack_max = 1
+
+[[row]]
+id = 705
+name = "quay.item705"
+icon = "ui/charter/seal.ktx2"
+category = "other"
+price = 12
+stack_max = 1
+
+[[row]]
+id = 706
+name = "quay.item706"
+icon = "ui/charter/key.ktx2"
+category = "other"
+price = 0
+stack_max = 1
+
+[[row]]
+id = 1100
+name = "banks.stake"
+icon = "ui/lower-banks/wallow-stake.ktx2"
+category = "other"
+stack_max = 8
+price = 3
+
+[[row]]
+id = 1200
+name = "banks.notch-hanger"
+icon = "ui/icons/towpath/notch-hanger.ktx2"
+model = 1200
+category = "weapon"
+grade = 2
+level_min = 6
+classes = [1]
+races = [1, 2, 3, 4]
+price = 38
+durability_max = 64
+kind = 1
+slots = [0]
+blocks = []
+attack = 15
+attack_interval = 1.5
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1201
+name = "banks.lock-board"
+icon = "ui/icons/towpath/lock-board.ktx2"
+model = 1201
+category = "shield"
+grade = 2
+level_min = 6
+classes = [1, 4]
+races = [1, 2, 3, 4]
+price = 21
+durability_max = 64
+kind = 2
+slots = [1]
+defence = 8
+weight = 9
+
+[[row]]
+id = 1202
+name = "banks.rivet-shear"
+icon = "ui/icons/towpath/rivet-shear.ktx2"
+model = 1202
+category = "weapon"
+grade = 2
+level_min = 6
+classes = [1]
+races = [1, 2, 3, 4]
+price = 44
+durability_max = 64
+kind = 3
+slots = [0]
+blocks = [1]
+attack = 19
+attack_interval = 1.82
+reach = 2.3
+weight = 11
+
+[[row]]
+id = 1203
+name = "banks.splice-knife"
+icon = "ui/icons/towpath/splice-knife.ktx2"
+model = 1203
+category = "weapon"
+grade = 2
+level_min = 6
+classes = [2]
+races = [1, 2, 3, 4]
+price = 22
+durability_max = 64
+kind = 4
+slots = [0]
+blocks = []
+attack = 12
+attack_interval = 1.16
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1204
+name = "banks.splice-knife-left"
+icon = "ui/icons/towpath/splice-knife-left.ktx2"
+model = 1204
+category = "weapon"
+grade = 2
+level_min = 6
+classes = [2]
+races = [1, 2, 3, 4]
+price = 22
+durability_max = 64
+kind = 4
+slots = [1]
+blocks = []
+attack = 12
+attack_interval = 1.16
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1205
+name = "banks.water-yew"
+icon = "ui/icons/towpath/water-yew.ktx2"
+model = 1205
+category = "weapon"
+grade = 2
+level_min = 6
+classes = [2]
+races = [1, 2, 3, 4]
+price = 42
+durability_max = 64
+kind = 5
+slots = [1]
+blocks = [0]
+attack = 15
+attack_interval = 1.5
+reach = 12
+weight = 11
+
+[[row]]
+id = 1206
+name = "banks.float-stave"
+icon = "ui/icons/towpath/float-stave.ktx2"
+model = 1206
+category = "weapon"
+grade = 2
+level_min = 6
+classes = [3]
+races = [1, 2, 3, 4]
+price = 40
+durability_max = 64
+kind = 6
+slots = [0]
+blocks = [1]
+attack = 12
+attack_interval = 1.5
+reach = 2.3
+weight = 11
+
+[[row]]
+id = 1207
+name = "banks.gauge-mallet"
+icon = "ui/icons/towpath/gauge-mallet.ktx2"
+model = 1207
+category = "weapon"
+grade = 2
+level_min = 6
+classes = [4]
+races = [1, 2, 3, 4]
+price = 36
+durability_max = 64
+kind = 7
+slots = [0]
+blocks = []
+attack = 15
+attack_interval = 1.5
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1208
+name = "banks.eye-hanger"
+icon = "ui/icons/towpath/eye-hanger.ktx2"
+model = 1208
+category = "weapon"
+grade = 2
+level_min = 6
+classes = [1]
+races = [5, 6, 7, 8]
+price = 38
+durability_max = 64
+kind = 1
+slots = [0]
+blocks = []
+attack = 15
+attack_interval = 1.5
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1209
+name = "banks.rope-buckler"
+icon = "ui/icons/towpath/rope-buckler.ktx2"
+model = 1209
+category = "shield"
+grade = 2
+level_min = 6
+classes = [1, 4]
+races = [5, 6, 7, 8]
+price = 21
+durability_max = 64
+kind = 2
+slots = [1]
+defence = 8
+weight = 9
+
+[[row]]
+id = 1210
+name = "banks.haul-cleaver"
+icon = "ui/icons/towpath/haul-cleaver.ktx2"
+model = 1210
+category = "weapon"
+grade = 2
+level_min = 6
+classes = [1]
+races = [5, 6, 7, 8]
+price = 44
+durability_max = 64
+kind = 3
+slots = [0]
+blocks = [1]
+attack = 19
+attack_interval = 1.82
+reach = 2.3
+weight = 11
+
+[[row]]
+id = 1211
+name = "banks.sail-hook"
+icon = "ui/icons/towpath/sail-hook.ktx2"
+model = 1211
+category = "weapon"
+grade = 2
+level_min = 6
+classes = [2]
+races = [5, 6, 7, 8]
+price = 22
+durability_max = 64
+kind = 4
+slots = [0]
+blocks = []
+attack = 12
+attack_interval = 1.16
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1212
+name = "banks.sail-hook-left"
+icon = "ui/icons/towpath/sail-hook-left.ktx2"
+model = 1212
+category = "weapon"
+grade = 2
+level_min = 6
+classes = [2]
+races = [5, 6, 7, 8]
+price = 22
+durability_max = 64
+kind = 4
+slots = [1]
+blocks = []
+attack = 12
+attack_interval = 1.16
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1213
+name = "banks.rush-horn"
+icon = "ui/icons/towpath/rush-horn.ktx2"
+model = 1213
+category = "weapon"
+grade = 2
+level_min = 6
+classes = [2]
+races = [5, 6, 7, 8]
+price = 42
+durability_max = 64
+kind = 5
+slots = [1]
+blocks = [0]
+attack = 15
+attack_interval = 1.5
+reach = 12
+weight = 11
+
+[[row]]
+id = 1214
+name = "banks.sun-float"
+icon = "ui/icons/towpath/sun-float.ktx2"
+model = 1214
+category = "weapon"
+grade = 2
+level_min = 6
+classes = [3]
+races = [5, 6, 7, 8]
+price = 40
+durability_max = 64
+kind = 6
+slots = [0]
+blocks = [1]
+attack = 12
+attack_interval = 1.5
+reach = 2.3
+weight = 11
+
+[[row]]
+id = 1215
+name = "banks.capstan-mace"
+icon = "ui/icons/towpath/capstan-mace.ktx2"
+model = 1215
+category = "weapon"
+grade = 2
+level_min = 6
+classes = [4]
+races = [5, 6, 7, 8]
+price = 36
+durability_max = 64
+kind = 7
+slots = [0]
+blocks = []
+attack = 15
+attack_interval = 1.5
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1216
+name = "banks.ropewatchupper"
+icon = "ui/icons/towpath/ropewatch-upper.ktx2"
+model = 1216
+category = "armour"
+slots = [2]
+grade = 2
+level_min = 8
+classes = [1]
+races = [1, 2, 3, 4]
+price = 32
+weight = 7
+durability_max = 68
+defence = 12
+struck_sound = 313
+
+[[row]]
+id = 1217
+name = "banks.ropewatchlower"
+icon = "ui/icons/towpath/ropewatch-lower.ktx2"
+model = 1217
+category = "armour"
+slots = [3]
+grade = 2
+level_min = 8
+classes = [1]
+races = [1, 2, 3, 4]
+price = 25
+weight = 7
+durability_max = 68
+defence = 10
+struck_sound = 313
+
+[[row]]
+id = 1218
+name = "banks.haulguardupper"
+icon = "ui/icons/towpath/haulguard-upper.ktx2"
+model = 1218
+category = "armour"
+slots = [2]
+grade = 2
+level_min = 8
+classes = [1]
+races = [5, 6, 7, 8]
+price = 32
+weight = 7
+durability_max = 68
+defence = 12
+struck_sound = 313
+
+[[row]]
+id = 1219
+name = "banks.haulguardlower"
+icon = "ui/icons/towpath/haulguard-lower.ktx2"
+model = 1219
+category = "armour"
+slots = [3]
+grade = 2
+level_min = 8
+classes = [1]
+races = [5, 6, 7, 8]
+price = 25
+weight = 7
+durability_max = 68
+defence = 10
+struck_sound = 313
+
+[[row]]
+id = 1220
+name = "banks.linewalkerupper"
+icon = "ui/icons/towpath/linewalker-upper.ktx2"
+model = 1220
+category = "armour"
+slots = [2]
+grade = 2
+level_min = 8
+classes = [2]
+races = [1, 2, 3, 4]
+price = 32
+weight = 7
+durability_max = 68
+defence = 11
+struck_sound = 313
+
+[[row]]
+id = 1221
+name = "banks.linewalkerlower"
+icon = "ui/icons/towpath/linewalker-lower.ktx2"
+model = 1221
+category = "armour"
+slots = [3]
+grade = 2
+level_min = 8
+classes = [2]
+races = [1, 2, 3, 4]
+price = 25
+weight = 7
+durability_max = 68
+defence = 9
+struck_sound = 313
+
+[[row]]
+id = 1222
+name = "banks.knotrunnerupper"
+icon = "ui/icons/towpath/knotrunner-upper.ktx2"
+model = 1222
+category = "armour"
+slots = [2]
+grade = 2
+level_min = 8
+classes = [2]
+races = [5, 6, 7, 8]
+price = 32
+weight = 7
+durability_max = 68
+defence = 11
+struck_sound = 313
+
+[[row]]
+id = 1223
+name = "banks.knotrunnerlower"
+icon = "ui/icons/towpath/knotrunner-lower.ktx2"
+model = 1223
+category = "armour"
+slots = [3]
+grade = 2
+level_min = 8
+classes = [2]
+races = [5, 6, 7, 8]
+price = 25
+weight = 7
+durability_max = 68
+defence = 9
+struck_sound = 313
+
+[[row]]
+id = 1224
+name = "banks.leadsmanupper"
+icon = "ui/icons/towpath/leadsman-upper.ktx2"
+model = 1224
+category = "armour"
+slots = [2]
+grade = 2
+level_min = 8
+classes = [3]
+races = [1, 2, 3, 4]
+price = 32
+weight = 7
+durability_max = 68
+defence = 11
+struck_sound = 313
+
+[[row]]
+id = 1225
+name = "banks.leadsmanlower"
+icon = "ui/icons/towpath/leadsman-lower.ktx2"
+model = 1225
+category = "armour"
+slots = [3]
+grade = 2
+level_min = 8
+classes = [3]
+races = [1, 2, 3, 4]
+price = 25
+weight = 7
+durability_max = 68
+defence = 9
+struck_sound = 313
+
+[[row]]
+id = 1226
+name = "banks.sunplumbupper"
+icon = "ui/icons/towpath/sunplumb-upper.ktx2"
+model = 1226
+category = "armour"
+slots = [2]
+grade = 2
+level_min = 8
+classes = [3]
+races = [5, 6, 7, 8]
+price = 32
+weight = 7
+durability_max = 68
+defence = 11
+struck_sound = 313
+
+[[row]]
+id = 1227
+name = "banks.sunplumblower"
+icon = "ui/icons/towpath/sunplumb-lower.ktx2"
+model = 1227
+category = "armour"
+slots = [3]
+grade = 2
+level_min = 8
+classes = [3]
+races = [5, 6, 7, 8]
+price = 25
+weight = 7
+durability_max = 68
+defence = 9
+struck_sound = 313
+
+[[row]]
+id = 1228
+name = "banks.ferrylightupper"
+icon = "ui/icons/towpath/ferrylight-upper.ktx2"
+model = 1228
+category = "armour"
+slots = [2]
+grade = 2
+level_min = 8
+classes = [4]
+races = [1, 2, 3, 4]
+price = 32
+weight = 7
+durability_max = 68
+defence = 11
+struck_sound = 313
+
+[[row]]
+id = 1229
+name = "banks.ferrylightlower"
+icon = "ui/icons/towpath/ferrylight-lower.ktx2"
+model = 1229
+category = "armour"
+slots = [3]
+grade = 2
+level_min = 8
+classes = [4]
+races = [1, 2, 3, 4]
+price = 25
+weight = 7
+durability_max = 68
+defence = 9
+struck_sound = 313
+
+[[row]]
+id = 1230
+name = "banks.banksingerupper"
+icon = "ui/icons/towpath/banksinger-upper.ktx2"
+model = 1230
+category = "armour"
+slots = [2]
+grade = 2
+level_min = 8
+classes = [4]
+races = [5, 6, 7, 8]
+price = 32
+weight = 7
+durability_max = 68
+defence = 11
+struck_sound = 313
+
+[[row]]
+id = 1231
+name = "banks.banksingerlower"
+icon = "ui/icons/towpath/banksinger-lower.ktx2"
+model = 1231
+category = "armour"
+slots = [3]
+grade = 2
+level_min = 8
+classes = [4]
+races = [5, 6, 7, 8]
+price = 25
+weight = 7
+durability_max = 68
+defence = 9
+struck_sound = 313
+
+[[row]]
+id = 1101
+name = "chalk.1101"
+icon = "ui/chalkbank/datum-squeeze.ktx2"
+category = "other"
+stack_max = 8
+price = 0
+
+[[row]]
+id = 1102
+name = "chalk.1102"
+icon = "ui/chalkbank/chalk-weight.ktx2"
+category = "other"
+stack_max = 8
+price = 0
+
+[[row]]
+id = 1103
+name = "chalk.1103"
+icon = "ui/chalkbank/kiln-tally.ktx2"
+category = "other"
+stack_max = 8
+price = 0
+
+[[row]]
+id = 1104
+name = "chalk.1104"
+icon = "ui/chalkbank/step-sling.ktx2"
+category = "other"
+stack_max = 8
+price = 0
+
+[[row]]
+id = 1300
+name = "chalk.issue.bench-hanger"
+icon = "ui/icons/river-patrol/bench-hanger.ktx2"
+model = 1300
+category = "weapon"
+grade = 3
+level_min = 11
+classes = [1]
+races = [1, 2, 3, 4]
+price = 52
+durability_max = 84
+kind = 1
+slots = [0]
+blocks = []
+attack = 22
+attack_interval = 1.5
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1301
+name = "chalk.issue.survey-board"
+icon = "ui/icons/river-patrol/survey-board.ktx2"
+model = 1301
+category = "shield"
+grade = 3
+level_min = 11
+classes = [1, 4]
+races = [1, 2, 3, 4]
+price = 35
+durability_max = 84
+kind = 2
+slots = [1]
+defence = 14
+weight = 9
+
+[[row]]
+id = 1302
+name = "chalk.issue.chalk-shear"
+icon = "ui/icons/river-patrol/chalk-shear.ktx2"
+model = 1302
+category = "weapon"
+grade = 3
+level_min = 11
+classes = [1]
+races = [1, 2, 3, 4]
+price = 58
+durability_max = 84
+kind = 3
+slots = [0]
+blocks = [1]
+attack = 26
+attack_interval = 1.82
+reach = 2.3
+weight = 11
+
+[[row]]
+id = 1303
+name = "chalk.issue.notch-knife"
+icon = "ui/icons/river-patrol/notch-knife.ktx2"
+model = 1303
+category = "weapon"
+grade = 3
+level_min = 11
+classes = [2]
+races = [1, 2, 3, 4]
+price = 36
+durability_max = 84
+kind = 4
+slots = [0]
+blocks = []
+attack = 19
+attack_interval = 1.16
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1304
+name = "chalk.issue.notch-knife-left"
+icon = "ui/icons/river-patrol/notch-knife-left.ktx2"
+model = 1304
+category = "weapon"
+grade = 3
+level_min = 11
+classes = [2]
+races = [1, 2, 3, 4]
+price = 36
+durability_max = 84
+kind = 4
+slots = [1]
+blocks = []
+attack = 19
+attack_interval = 1.16
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1305
+name = "chalk.issue.cut-yew"
+icon = "ui/icons/river-patrol/cut-yew.ktx2"
+model = 1305
+category = "weapon"
+grade = 3
+level_min = 11
+classes = [2]
+races = [1, 2, 3, 4]
+price = 56
+durability_max = 84
+kind = 5
+slots = [1]
+blocks = [0]
+attack = 22
+attack_interval = 1.5
+reach = 12
+weight = 11
+
+[[row]]
+id = 1306
+name = "chalk.issue.datum-staff"
+icon = "ui/icons/river-patrol/datum-staff.ktx2"
+model = 1306
+category = "weapon"
+grade = 3
+level_min = 11
+classes = [3]
+races = [1, 2, 3, 4]
+price = 54
+durability_max = 84
+kind = 6
+slots = [0]
+blocks = [1]
+attack = 19
+attack_interval = 1.5
+reach = 2.3
+weight = 11
+
+[[row]]
+id = 1307
+name = "chalk.issue.bench-mace"
+icon = "ui/icons/river-patrol/bench-mace.ktx2"
+model = 1307
+category = "weapon"
+grade = 3
+level_min = 11
+classes = [4]
+races = [1, 2, 3, 4]
+price = 50
+durability_max = 84
+kind = 7
+slots = [0]
+blocks = []
+attack = 22
+attack_interval = 1.5
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1308
+name = "chalk.issue.weight-sabre"
+icon = "ui/icons/river-patrol/weight-sabre.ktx2"
+model = 1308
+category = "weapon"
+grade = 3
+level_min = 11
+classes = [1]
+races = [5, 6, 7, 8]
+price = 52
+durability_max = 84
+kind = 1
+slots = [0]
+blocks = []
+attack = 22
+attack_interval = 1.5
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1309
+name = "chalk.issue.square-buckler"
+icon = "ui/icons/river-patrol/square-buckler.ktx2"
+model = 1309
+category = "shield"
+grade = 3
+level_min = 11
+classes = [1, 4]
+races = [5, 6, 7, 8]
+price = 35
+durability_max = 84
+kind = 2
+slots = [1]
+defence = 14
+weight = 9
+
+[[row]]
+id = 1310
+name = "chalk.issue.kiln-bill"
+icon = "ui/icons/river-patrol/kiln-bill.ktx2"
+model = 1310
+category = "weapon"
+grade = 3
+level_min = 11
+classes = [1]
+races = [5, 6, 7, 8]
+price = 58
+durability_max = 84
+kind = 3
+slots = [0]
+blocks = [1]
+attack = 26
+attack_interval = 1.82
+reach = 2.3
+weight = 11
+
+[[row]]
+id = 1311
+name = "chalk.issue.flint-knife"
+icon = "ui/icons/river-patrol/flint-knife.ktx2"
+model = 1311
+category = "weapon"
+grade = 3
+level_min = 11
+classes = [2]
+races = [5, 6, 7, 8]
+price = 36
+durability_max = 84
+kind = 4
+slots = [0]
+blocks = []
+attack = 19
+attack_interval = 1.16
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1312
+name = "chalk.issue.flint-knife-left"
+icon = "ui/icons/river-patrol/flint-knife-left.ktx2"
+model = 1312
+category = "weapon"
+grade = 3
+level_min = 11
+classes = [2]
+races = [5, 6, 7, 8]
+price = 36
+durability_max = 84
+kind = 4
+slots = [1]
+blocks = []
+attack = 19
+attack_interval = 1.16
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1313
+name = "chalk.issue.horn-limb"
+icon = "ui/icons/river-patrol/horn-limb.ktx2"
+model = 1313
+category = "weapon"
+grade = 3
+level_min = 11
+classes = [2]
+races = [5, 6, 7, 8]
+price = 56
+durability_max = 84
+kind = 5
+slots = [1]
+blocks = [0]
+attack = 22
+attack_interval = 1.5
+reach = 12
+weight = 11
+
+[[row]]
+id = 1314
+name = "chalk.issue.sun-balance"
+icon = "ui/icons/river-patrol/sun-balance.ktx2"
+model = 1314
+category = "weapon"
+grade = 3
+level_min = 11
+classes = [3]
+races = [5, 6, 7, 8]
+price = 54
+durability_max = 84
+kind = 6
+slots = [0]
+blocks = [1]
+attack = 19
+attack_interval = 1.5
+reach = 2.3
+weight = 11
+
+[[row]]
+id = 1315
+name = "chalk.issue.weigh-maul"
+icon = "ui/icons/river-patrol/weigh-maul.ktx2"
+model = 1315
+category = "weapon"
+grade = 3
+level_min = 11
+classes = [4]
+races = [5, 6, 7, 8]
+price = 50
+durability_max = 84
+kind = 7
+slots = [0]
+blocks = []
+attack = 22
+attack_interval = 1.5
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1316
+name = "chalk.issue.cutwatch-upper"
+icon = "ui/icons/river-patrol/cutwatch-upper.ktx2"
+model = 1316
+category = "armour"
+slots = [2]
+grade = 3
+level_min = 11
+classes = [1]
+races = [1, 2, 3, 4]
+price = 46
+weight = 7
+durability_max = 84
+defence = 18
+struck_sound = 313
+
+[[row]]
+id = 1317
+name = "chalk.issue.cutwatch-lower"
+icon = "ui/icons/river-patrol/cutwatch-lower.ktx2"
+model = 1317
+category = "armour"
+slots = [3]
+grade = 3
+level_min = 11
+classes = [1]
+races = [1, 2, 3, 4]
+price = 39
+weight = 7
+durability_max = 84
+defence = 16
+struck_sound = 313
+
+[[row]]
+id = 1318
+name = "chalk.issue.tileward-upper"
+icon = "ui/icons/river-patrol/tileward-upper.ktx2"
+model = 1318
+category = "armour"
+slots = [2]
+grade = 3
+level_min = 11
+classes = [1]
+races = [5, 6, 7, 8]
+price = 46
+weight = 7
+durability_max = 84
+defence = 18
+struck_sound = 313
+
+[[row]]
+id = 1319
+name = "chalk.issue.tileward-lower"
+icon = "ui/icons/river-patrol/tileward-lower.ktx2"
+model = 1319
+category = "armour"
+slots = [3]
+grade = 3
+level_min = 11
+classes = [1]
+races = [5, 6, 7, 8]
+price = 39
+weight = 7
+durability_max = 84
+defence = 16
+struck_sound = 313
+
+[[row]]
+id = 1320
+name = "chalk.issue.ledge-strider-upper"
+icon = "ui/icons/river-patrol/ledge-strider-upper.ktx2"
+model = 1320
+category = "armour"
+slots = [2]
+grade = 3
+level_min = 11
+classes = [2]
+races = [1, 2, 3, 4]
+price = 46
+weight = 7
+durability_max = 84
+defence = 17
+struck_sound = 313
+
+[[row]]
+id = 1321
+name = "chalk.issue.ledge-strider-lower"
+icon = "ui/icons/river-patrol/ledge-strider-lower.ktx2"
+model = 1321
+category = "armour"
+slots = [3]
+grade = 3
+level_min = 11
+classes = [2]
+races = [1, 2, 3, 4]
+price = 39
+weight = 7
+durability_max = 84
+defence = 15
+struck_sound = 313
+
+[[row]]
+id = 1322
+name = "chalk.issue.flint-runner-upper"
+icon = "ui/icons/river-patrol/flint-runner-upper.ktx2"
+model = 1322
+category = "armour"
+slots = [2]
+grade = 3
+level_min = 11
+classes = [2]
+races = [5, 6, 7, 8]
+price = 46
+weight = 7
+durability_max = 84
+defence = 17
+struck_sound = 313
+
+[[row]]
+id = 1323
+name = "chalk.issue.flint-runner-lower"
+icon = "ui/icons/river-patrol/flint-runner-lower.ktx2"
+model = 1323
+category = "armour"
+slots = [3]
+grade = 3
+level_min = 11
+classes = [2]
+races = [5, 6, 7, 8]
+price = 39
+weight = 7
+durability_max = 84
+defence = 15
+struck_sound = 313
+
+[[row]]
+id = 1324
+name = "chalk.issue.bar-reader-upper"
+icon = "ui/icons/river-patrol/bar-reader-upper.ktx2"
+model = 1324
+category = "armour"
+slots = [2]
+grade = 3
+level_min = 11
+classes = [3]
+races = [1, 2, 3, 4]
+price = 46
+weight = 7
+durability_max = 84
+defence = 17
+struck_sound = 313
+
+[[row]]
+id = 1325
+name = "chalk.issue.bar-reader-lower"
+icon = "ui/icons/river-patrol/bar-reader-lower.ktx2"
+model = 1325
+category = "armour"
+slots = [3]
+grade = 3
+level_min = 11
+classes = [3]
+races = [1, 2, 3, 4]
+price = 39
+weight = 7
+durability_max = 84
+defence = 15
+struck_sound = 313
+
+[[row]]
+id = 1326
+name = "chalk.issue.sun-fulcrum-upper"
+icon = "ui/icons/river-patrol/sun-fulcrum-upper.ktx2"
+model = 1326
+category = "armour"
+slots = [2]
+grade = 3
+level_min = 11
+classes = [3]
+races = [5, 6, 7, 8]
+price = 46
+weight = 7
+durability_max = 84
+defence = 17
+struck_sound = 313
+
+[[row]]
+id = 1327
+name = "chalk.issue.sun-fulcrum-lower"
+icon = "ui/icons/river-patrol/sun-fulcrum-lower.ktx2"
+model = 1327
+category = "armour"
+slots = [3]
+grade = 3
+level_min = 11
+classes = [3]
+races = [5, 6, 7, 8]
+price = 39
+weight = 7
+durability_max = 84
+defence = 15
+struck_sound = 313
+
+[[row]]
+id = 1328
+name = "chalk.issue.white-cantor-upper"
+icon = "ui/icons/river-patrol/white-cantor-upper.ktx2"
+model = 1328
+category = "armour"
+slots = [2]
+grade = 3
+level_min = 11
+classes = [4]
+races = [1, 2, 3, 4]
+price = 46
+weight = 7
+durability_max = 84
+defence = 17
+struck_sound = 313
+
+[[row]]
+id = 1329
+name = "chalk.issue.white-cantor-lower"
+icon = "ui/icons/river-patrol/white-cantor-lower.ktx2"
+model = 1329
+category = "armour"
+slots = [3]
+grade = 3
+level_min = 11
+classes = [4]
+races = [1, 2, 3, 4]
+price = 39
+weight = 7
+durability_max = 84
+defence = 15
+struck_sound = 313
+
+[[row]]
+id = 1330
+name = "chalk.issue.dawn-scale-upper"
+icon = "ui/icons/river-patrol/dawn-scale-upper.ktx2"
+model = 1330
+category = "armour"
+slots = [2]
+grade = 3
+level_min = 11
+classes = [4]
+races = [5, 6, 7, 8]
+price = 46
+weight = 7
+durability_max = 84
+defence = 17
+struck_sound = 313
+
+[[row]]
+id = 1331
+name = "chalk.issue.dawn-scale-lower"
+icon = "ui/icons/river-patrol/dawn-scale-lower.ktx2"
+model = 1331
+category = "armour"
+slots = [3]
+grade = 3
+level_min = 11
+classes = [4]
+races = [5, 6, 7, 8]
+price = 39
+weight = 7
+durability_max = 84
+defence = 15
+struck_sound = 313
+
+[[row]]
+id = 1110
+name = "fen.1110"
+icon = "ui/fen/spacing-stick.ktx2"
+category = "other"
+stack_max = 12
+price = 0
+
+[[row]]
+id = 1111
+name = "fen.1111"
+icon = "ui/fen/wick-shield.ktx2"
+category = "other"
+stack_max = 12
+price = 0
+
+[[row]]
+id = 1112
+name = "fen.1112"
+icon = "ui/fen/island-tonic.ktx2"
+category = "other"
+stack_max = 12
+price = 0
+
+[[row]]
+id = 1113
+name = "fen.1113"
+icon = "ui/fen/last-shade.ktx2"
+category = "other"
+stack_max = 12
+price = 0
+
+[[row]]
+id = 1400
+name = "fen.issue.rush-sabre"
+icon = "ui/icons/marsh-expedition/rush-sabre.ktx2"
+model = 1400
+category = "weapon"
+grade = 4
+level_min = 16
+classes = [1]
+races = [1, 2, 3, 4]
+price = 66
+durability_max = 96
+kind = 1
+slots = [0]
+blocks = []
+attack = 29
+attack_interval = 1.5
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1401
+name = "fen.issue.wick-board"
+icon = "ui/icons/marsh-expedition/wick-board.ktx2"
+model = 1401
+category = "shield"
+grade = 4
+level_min = 16
+classes = [1, 4]
+races = [1, 2, 3, 4]
+price = 49
+durability_max = 96
+kind = 2
+slots = [1]
+defence = 20
+weight = 9
+
+[[row]]
+id = 1402
+name = "fen.issue.sedge-cleaver"
+icon = "ui/icons/marsh-expedition/sedge-cleaver.ktx2"
+model = 1402
+category = "weapon"
+grade = 4
+level_min = 16
+classes = [1]
+races = [1, 2, 3, 4]
+price = 72
+durability_max = 96
+kind = 3
+slots = [0]
+blocks = [1]
+attack = 33
+attack_interval = 1.82
+reach = 2.3
+weight = 11
+
+[[row]]
+id = 1403
+name = "fen.issue.rush-lancet"
+icon = "ui/icons/marsh-expedition/rush-lancet.ktx2"
+model = 1403
+category = "weapon"
+grade = 4
+level_min = 16
+classes = [2]
+races = [1, 2, 3, 4]
+price = 50
+durability_max = 96
+kind = 4
+slots = [0]
+blocks = []
+attack = 26
+attack_interval = 1.16
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1404
+name = "fen.issue.rush-lancet-left"
+icon = "ui/icons/marsh-expedition/rush-lancet-left.ktx2"
+model = 1404
+category = "weapon"
+grade = 4
+level_min = 16
+classes = [2]
+races = [1, 2, 3, 4]
+price = 50
+durability_max = 96
+kind = 4
+slots = [1]
+blocks = []
+attack = 26
+attack_interval = 1.16
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1405
+name = "fen.issue.osier-bow"
+icon = "ui/icons/marsh-expedition/osier-bow.ktx2"
+model = 1405
+category = "weapon"
+grade = 4
+level_min = 16
+classes = [2]
+races = [1, 2, 3, 4]
+price = 70
+durability_max = 96
+kind = 5
+slots = [1]
+blocks = [0]
+attack = 29
+attack_interval = 1.5
+reach = 12
+weight = 11
+
+[[row]]
+id = 1406
+name = "fen.issue.mist-crook"
+icon = "ui/icons/marsh-expedition/mist-crook.ktx2"
+model = 1406
+category = "weapon"
+grade = 4
+level_min = 16
+classes = [3]
+races = [1, 2, 3, 4]
+price = 68
+durability_max = 96
+kind = 6
+slots = [0]
+blocks = [1]
+attack = 26
+attack_interval = 1.5
+reach = 2.3
+weight = 11
+
+[[row]]
+id = 1407
+name = "fen.issue.cage-mallet"
+icon = "ui/icons/marsh-expedition/cage-mallet.ktx2"
+model = 1407
+category = "weapon"
+grade = 4
+level_min = 16
+classes = [4]
+races = [1, 2, 3, 4]
+price = 64
+durability_max = 96
+kind = 7
+slots = [0]
+blocks = []
+attack = 29
+attack_interval = 1.5
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1408
+name = "fen.issue.oil-hanger"
+icon = "ui/icons/marsh-expedition/oil-hanger.ktx2"
+model = 1408
+category = "weapon"
+grade = 4
+level_min = 16
+classes = [1]
+races = [5, 6, 7, 8]
+price = 66
+durability_max = 96
+kind = 1
+slots = [0]
+blocks = []
+attack = 29
+attack_interval = 1.5
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1409
+name = "fen.issue.shade-disc"
+icon = "ui/icons/marsh-expedition/shade-disc.ktx2"
+model = 1409
+category = "shield"
+grade = 4
+level_min = 16
+classes = [1, 4]
+races = [5, 6, 7, 8]
+price = 49
+durability_max = 96
+kind = 2
+slots = [1]
+defence = 20
+weight = 9
+
+[[row]]
+id = 1410
+name = "fen.issue.marsh-glaive"
+icon = "ui/icons/marsh-expedition/marsh-glaive.ktx2"
+model = 1410
+category = "weapon"
+grade = 4
+level_min = 16
+classes = [1]
+races = [5, 6, 7, 8]
+price = 72
+durability_max = 96
+kind = 3
+slots = [0]
+blocks = [1]
+attack = 33
+attack_interval = 1.82
+reach = 2.3
+weight = 11
+
+[[row]]
+id = 1411
+name = "fen.issue.lamp-lancet"
+icon = "ui/icons/marsh-expedition/lamp-lancet.ktx2"
+model = 1411
+category = "weapon"
+grade = 4
+level_min = 16
+classes = [2]
+races = [5, 6, 7, 8]
+price = 50
+durability_max = 96
+kind = 4
+slots = [0]
+blocks = []
+attack = 26
+attack_interval = 1.16
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1412
+name = "fen.issue.lamp-lancet-left"
+icon = "ui/icons/marsh-expedition/lamp-lancet-left.ktx2"
+model = 1412
+category = "weapon"
+grade = 4
+level_min = 16
+classes = [2]
+races = [5, 6, 7, 8]
+price = 50
+durability_max = 96
+kind = 4
+slots = [1]
+blocks = []
+attack = 26
+attack_interval = 1.16
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1413
+name = "fen.issue.reed-reflex"
+icon = "ui/icons/marsh-expedition/reed-reflex.ktx2"
+model = 1413
+category = "weapon"
+grade = 4
+level_min = 16
+classes = [2]
+races = [5, 6, 7, 8]
+price = 70
+durability_max = 96
+kind = 5
+slots = [1]
+blocks = [0]
+attack = 29
+attack_interval = 1.5
+reach = 12
+weight = 11
+
+[[row]]
+id = 1414
+name = "fen.issue.fen-crook"
+icon = "ui/icons/marsh-expedition/fen-crook.ktx2"
+model = 1414
+category = "weapon"
+grade = 4
+level_min = 16
+classes = [3]
+races = [5, 6, 7, 8]
+price = 68
+durability_max = 96
+kind = 6
+slots = [0]
+blocks = [1]
+attack = 26
+attack_interval = 1.5
+reach = 2.3
+weight = 11
+
+[[row]]
+id = 1415
+name = "fen.issue.vent-maul"
+icon = "ui/icons/marsh-expedition/vent-maul.ktx2"
+model = 1415
+category = "weapon"
+grade = 4
+level_min = 16
+classes = [4]
+races = [5, 6, 7, 8]
+price = 64
+durability_max = 96
+kind = 7
+slots = [0]
+blocks = []
+attack = 29
+attack_interval = 1.5
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1416
+name = "fen.issue.wickwarden-upper"
+icon = "ui/icons/marsh-expedition/wickwarden-upper.ktx2"
+model = 1416
+category = "armour"
+slots = [2]
+grade = 4
+level_min = 16
+classes = [1]
+races = [1, 2, 3, 4]
+price = 60
+weight = 7
+durability_max = 96
+defence = 24
+struck_sound = 313
+
+[[row]]
+id = 1417
+name = "fen.issue.wickwarden-lower"
+icon = "ui/icons/marsh-expedition/wickwarden-lower.ktx2"
+model = 1417
+category = "armour"
+slots = [3]
+grade = 4
+level_min = 16
+classes = [1]
+races = [1, 2, 3, 4]
+price = 53
+weight = 7
+durability_max = 96
+defence = 22
+struck_sound = 313
+
+[[row]]
+id = 1418
+name = "fen.issue.shadeguard-upper"
+icon = "ui/icons/marsh-expedition/shadeguard-upper.ktx2"
+model = 1418
+category = "armour"
+slots = [2]
+grade = 4
+level_min = 16
+classes = [1]
+races = [5, 6, 7, 8]
+price = 60
+weight = 7
+durability_max = 96
+defence = 24
+struck_sound = 313
+
+[[row]]
+id = 1419
+name = "fen.issue.shadeguard-lower"
+icon = "ui/icons/marsh-expedition/shadeguard-lower.ktx2"
+model = 1419
+category = "armour"
+slots = [3]
+grade = 4
+level_min = 16
+classes = [1]
+races = [5, 6, 7, 8]
+price = 53
+weight = 7
+durability_max = 96
+defence = 22
+struck_sound = 313
+
+[[row]]
+id = 1420
+name = "fen.issue.pool-scout-upper"
+icon = "ui/icons/marsh-expedition/pool-scout-upper.ktx2"
+model = 1420
+category = "armour"
+slots = [2]
+grade = 4
+level_min = 16
+classes = [2]
+races = [1, 2, 3, 4]
+price = 60
+weight = 7
+durability_max = 96
+defence = 23
+struck_sound = 313
+
+[[row]]
+id = 1421
+name = "fen.issue.pool-scout-lower"
+icon = "ui/icons/marsh-expedition/pool-scout-lower.ktx2"
+model = 1421
+category = "armour"
+slots = [3]
+grade = 4
+level_min = 16
+classes = [2]
+races = [1, 2, 3, 4]
+price = 53
+weight = 7
+durability_max = 96
+defence = 21
+struck_sound = 313
+
+[[row]]
+id = 1422
+name = "fen.issue.rush-dancer-upper"
+icon = "ui/icons/marsh-expedition/rush-dancer-upper.ktx2"
+model = 1422
+category = "armour"
+slots = [2]
+grade = 4
+level_min = 16
+classes = [2]
+races = [5, 6, 7, 8]
+price = 60
+weight = 7
+durability_max = 96
+defence = 23
+struck_sound = 313
+
+[[row]]
+id = 1423
+name = "fen.issue.rush-dancer-lower"
+icon = "ui/icons/marsh-expedition/rush-dancer-lower.ktx2"
+model = 1423
+category = "armour"
+slots = [3]
+grade = 4
+level_min = 16
+classes = [2]
+races = [5, 6, 7, 8]
+price = 53
+weight = 7
+durability_max = 96
+defence = 21
+struck_sound = 313
+
+[[row]]
+id = 1424
+name = "fen.issue.mist-reader-upper"
+icon = "ui/icons/marsh-expedition/mist-reader-upper.ktx2"
+model = 1424
+category = "armour"
+slots = [2]
+grade = 4
+level_min = 16
+classes = [3]
+races = [1, 2, 3, 4]
+price = 60
+weight = 7
+durability_max = 96
+defence = 23
+struck_sound = 313
+
+[[row]]
+id = 1425
+name = "fen.issue.mist-reader-lower"
+icon = "ui/icons/marsh-expedition/mist-reader-lower.ktx2"
+model = 1425
+category = "armour"
+slots = [3]
+grade = 4
+level_min = 16
+classes = [3]
+races = [1, 2, 3, 4]
+price = 53
+weight = 7
+durability_max = 96
+defence = 21
+struck_sound = 313
+
+[[row]]
+id = 1426
+name = "fen.issue.amber-flue-upper"
+icon = "ui/icons/marsh-expedition/amber-flue-upper.ktx2"
+model = 1426
+category = "armour"
+slots = [2]
+grade = 4
+level_min = 16
+classes = [3]
+races = [5, 6, 7, 8]
+price = 60
+weight = 7
+durability_max = 96
+defence = 23
+struck_sound = 313
+
+[[row]]
+id = 1427
+name = "fen.issue.amber-flue-lower"
+icon = "ui/icons/marsh-expedition/amber-flue-lower.ktx2"
+model = 1427
+category = "armour"
+slots = [3]
+grade = 4
+level_min = 16
+classes = [3]
+races = [5, 6, 7, 8]
+price = 53
+weight = 7
+durability_max = 96
+defence = 21
+struck_sound = 313
+
+[[row]]
+id = 1428
+name = "fen.issue.night-vigil-upper"
+icon = "ui/icons/marsh-expedition/night-vigil-upper.ktx2"
+model = 1428
+category = "armour"
+slots = [2]
+grade = 4
+level_min = 16
+classes = [4]
+races = [1, 2, 3, 4]
+price = 60
+weight = 7
+durability_max = 96
+defence = 23
+struck_sound = 313
+
+[[row]]
+id = 1429
+name = "fen.issue.night-vigil-lower"
+icon = "ui/icons/marsh-expedition/night-vigil-lower.ktx2"
+model = 1429
+category = "armour"
+slots = [3]
+grade = 4
+level_min = 16
+classes = [4]
+races = [1, 2, 3, 4]
+price = 53
+weight = 7
+durability_max = 96
+defence = 21
+struck_sound = 313
+
+[[row]]
+id = 1430
+name = "fen.issue.wick-bearer-upper"
+icon = "ui/icons/marsh-expedition/wick-bearer-upper.ktx2"
+model = 1430
+category = "armour"
+slots = [2]
+grade = 4
+level_min = 16
+classes = [4]
+races = [5, 6, 7, 8]
+price = 60
+weight = 7
+durability_max = 96
+defence = 23
+struck_sound = 313
+
+[[row]]
+id = 1431
+name = "fen.issue.wick-bearer-lower"
+icon = "ui/icons/marsh-expedition/wick-bearer-lower.ktx2"
+model = 1431
+category = "armour"
+slots = [3]
+grade = 4
+level_min = 16
+classes = [4]
+races = [5, 6, 7, 8]
+price = 53
+weight = 7
+durability_max = 96
+defence = 21
+struck_sound = 313
+
+[[row]]
+id = 1120
+name = "copper.1120"
+icon = "ui/copper/sound-rod.ktx2"
+category = "other"
+stack_max = 12
+price = 0
+
+[[row]]
+id = 1121
+name = "copper.1121"
+icon = "ui/copper/orange-residue.ktx2"
+category = "other"
+stack_max = 12
+price = 0
+
+[[row]]
+id = 1122
+name = "copper.1122"
+icon = "ui/copper/pump-spindle.ktx2"
+category = "other"
+stack_max = 12
+price = 0
+
+[[row]]
+id = 1123
+name = "copper.1123"
+icon = "ui/copper/keel-scute.ktx2"
+category = "other"
+stack_max = 12
+price = 0
+
+[[row]]
+id = 1500
+name = "copper.issue.stop-sword"
+icon = "ui/icons/sluice-guard/stop-sword.ktx2"
+model = 1500
+category = "weapon"
+grade = 5
+level_min = 21
+classes = [1]
+races = [1, 2, 3, 4]
+price = 84
+durability_max = 112
+kind = 1
+slots = [0]
+blocks = []
+attack = 36
+attack_interval = 1.5
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1501
+name = "copper.issue.pan-shield"
+icon = "ui/icons/sluice-guard/pan-shield.ktx2"
+model = 1501
+category = "shield"
+grade = 5
+level_min = 21
+classes = [1, 4]
+races = [1, 2, 3, 4]
+price = 67
+durability_max = 112
+kind = 2
+slots = [1]
+defence = 26
+weight = 9
+
+[[row]]
+id = 1502
+name = "copper.issue.haul-cleaver"
+icon = "ui/icons/sluice-guard/haul-cleaver.ktx2"
+model = 1502
+category = "weapon"
+grade = 5
+level_min = 21
+classes = [1]
+races = [1, 2, 3, 4]
+price = 90
+durability_max = 112
+kind = 3
+slots = [0]
+blocks = [1]
+attack = 40
+attack_interval = 1.82
+reach = 2.3
+weight = 11
+
+[[row]]
+id = 1503
+name = "copper.issue.gauge-knife"
+icon = "ui/icons/sluice-guard/gauge-knife.ktx2"
+model = 1503
+category = "weapon"
+grade = 5
+level_min = 21
+classes = [2]
+races = [1, 2, 3, 4]
+price = 68
+durability_max = 112
+kind = 4
+slots = [0]
+blocks = []
+attack = 33
+attack_interval = 1.16
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1504
+name = "copper.issue.gauge-knife-left"
+icon = "ui/icons/sluice-guard/gauge-knife-left.ktx2"
+model = 1504
+category = "weapon"
+grade = 5
+level_min = 21
+classes = [2]
+races = [1, 2, 3, 4]
+price = 68
+durability_max = 112
+kind = 4
+slots = [1]
+blocks = []
+attack = 33
+attack_interval = 1.16
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1505
+name = "copper.issue.split-bow"
+icon = "ui/icons/sluice-guard/split-bow.ktx2"
+model = 1505
+category = "weapon"
+grade = 5
+level_min = 21
+classes = [2]
+races = [1, 2, 3, 4]
+price = 88
+durability_max = 112
+kind = 5
+slots = [1]
+blocks = [0]
+attack = 36
+attack_interval = 1.5
+reach = 12
+weight = 11
+
+[[row]]
+id = 1506
+name = "copper.issue.spill-staff"
+icon = "ui/icons/sluice-guard/spill-staff.ktx2"
+model = 1506
+category = "weapon"
+grade = 5
+level_min = 21
+classes = [3]
+races = [1, 2, 3, 4]
+price = 86
+durability_max = 112
+kind = 6
+slots = [0]
+blocks = [1]
+attack = 33
+attack_interval = 1.5
+reach = 2.3
+weight = 11
+
+[[row]]
+id = 1507
+name = "copper.issue.rivet-mace"
+icon = "ui/icons/sluice-guard/rivet-mace.ktx2"
+model = 1507
+category = "weapon"
+grade = 5
+level_min = 21
+classes = [4]
+races = [1, 2, 3, 4]
+price = 82
+durability_max = 112
+kind = 7
+slots = [0]
+blocks = []
+attack = 36
+attack_interval = 1.5
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1508
+name = "copper.issue.slag-sabre"
+icon = "ui/icons/sluice-guard/slag-sabre.ktx2"
+model = 1508
+category = "weapon"
+grade = 5
+level_min = 21
+classes = [1]
+races = [5, 6, 7, 8]
+price = 84
+durability_max = 112
+kind = 1
+slots = [0]
+blocks = []
+attack = 36
+attack_interval = 1.5
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1509
+name = "copper.issue.gate-disc"
+icon = "ui/icons/sluice-guard/gate-disc.ktx2"
+model = 1509
+category = "shield"
+grade = 5
+level_min = 21
+classes = [1, 4]
+races = [5, 6, 7, 8]
+price = 67
+durability_max = 112
+kind = 2
+slots = [1]
+defence = 26
+weight = 9
+
+[[row]]
+id = 1510
+name = "copper.issue.ore-pole"
+icon = "ui/icons/sluice-guard/ore-pole.ktx2"
+model = 1510
+category = "weapon"
+grade = 5
+level_min = 21
+classes = [1]
+races = [5, 6, 7, 8]
+price = 90
+durability_max = 112
+kind = 3
+slots = [0]
+blocks = [1]
+attack = 40
+attack_interval = 1.82
+reach = 2.3
+weight = 11
+
+[[row]]
+id = 1511
+name = "copper.issue.pin-knife"
+icon = "ui/icons/sluice-guard/pin-knife.ktx2"
+model = 1511
+category = "weapon"
+grade = 5
+level_min = 21
+classes = [2]
+races = [5, 6, 7, 8]
+price = 68
+durability_max = 112
+kind = 4
+slots = [0]
+blocks = []
+attack = 33
+attack_interval = 1.16
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1512
+name = "copper.issue.pin-knife-left"
+icon = "ui/icons/sluice-guard/pin-knife-left.ktx2"
+model = 1512
+category = "weapon"
+grade = 5
+level_min = 21
+classes = [2]
+races = [5, 6, 7, 8]
+price = 68
+durability_max = 112
+kind = 4
+slots = [1]
+blocks = []
+attack = 33
+attack_interval = 1.16
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1513
+name = "copper.issue.haul-reflex"
+icon = "ui/icons/sluice-guard/haul-reflex.ktx2"
+model = 1513
+category = "weapon"
+grade = 5
+level_min = 21
+classes = [2]
+races = [5, 6, 7, 8]
+price = 88
+durability_max = 112
+kind = 5
+slots = [1]
+blocks = [0]
+attack = 36
+attack_interval = 1.5
+reach = 12
+weight = 11
+
+[[row]]
+id = 1514
+name = "copper.issue.turn-staff"
+icon = "ui/icons/sluice-guard/turn-staff.ktx2"
+model = 1514
+category = "weapon"
+grade = 5
+level_min = 21
+classes = [3]
+races = [5, 6, 7, 8]
+price = 86
+durability_max = 112
+kind = 6
+slots = [0]
+blocks = [1]
+attack = 33
+attack_interval = 1.5
+reach = 2.3
+weight = 11
+
+[[row]]
+id = 1515
+name = "copper.issue.lip-hammer"
+icon = "ui/icons/sluice-guard/lip-hammer.ktx2"
+model = 1515
+category = "weapon"
+grade = 5
+level_min = 21
+classes = [4]
+races = [5, 6, 7, 8]
+price = 82
+durability_max = 112
+kind = 7
+slots = [0]
+blocks = []
+attack = 36
+attack_interval = 1.5
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1516
+name = "copper.issue.gate-rivet-upper"
+icon = "ui/icons/sluice-guard/gate-rivet-upper.ktx2"
+model = 1516
+category = "armour"
+slots = [2]
+grade = 5
+level_min = 21
+classes = [1]
+races = [1, 2, 3, 4]
+price = 78
+weight = 7
+durability_max = 112
+defence = 30
+struck_sound = 313
+
+[[row]]
+id = 1517
+name = "copper.issue.gate-rivet-lower"
+icon = "ui/icons/sluice-guard/gate-rivet-lower.ktx2"
+model = 1517
+category = "armour"
+slots = [3]
+grade = 5
+level_min = 21
+classes = [1]
+races = [1, 2, 3, 4]
+price = 71
+weight = 7
+durability_max = 112
+defence = 28
+struck_sound = 313
+
+[[row]]
+id = 1518
+name = "copper.issue.sun-rivet-upper"
+icon = "ui/icons/sluice-guard/sun-rivet-upper.ktx2"
+model = 1518
+category = "armour"
+slots = [2]
+grade = 5
+level_min = 21
+classes = [1]
+races = [5, 6, 7, 8]
+price = 78
+weight = 7
+durability_max = 112
+defence = 30
+struck_sound = 313
+
+[[row]]
+id = 1519
+name = "copper.issue.sun-rivet-lower"
+icon = "ui/icons/sluice-guard/sun-rivet-lower.ktx2"
+model = 1519
+category = "armour"
+slots = [3]
+grade = 5
+level_min = 21
+classes = [1]
+races = [5, 6, 7, 8]
+price = 71
+weight = 7
+durability_max = 112
+defence = 28
+struck_sound = 313
+
+[[row]]
+id = 1520
+name = "copper.issue.sluice-runner-upper"
+icon = "ui/icons/sluice-guard/sluice-runner-upper.ktx2"
+model = 1520
+category = "armour"
+slots = [2]
+grade = 5
+level_min = 21
+classes = [2]
+races = [1, 2, 3, 4]
+price = 78
+weight = 7
+durability_max = 112
+defence = 29
+struck_sound = 313
+
+[[row]]
+id = 1521
+name = "copper.issue.sluice-runner-lower"
+icon = "ui/icons/sluice-guard/sluice-runner-lower.ktx2"
+model = 1521
+category = "armour"
+slots = [3]
+grade = 5
+level_min = 21
+classes = [2]
+races = [1, 2, 3, 4]
+price = 71
+weight = 7
+durability_max = 112
+defence = 27
+struck_sound = 313
+
+[[row]]
+id = 1522
+name = "copper.issue.ore-scout-upper"
+icon = "ui/icons/sluice-guard/ore-scout-upper.ktx2"
+model = 1522
+category = "armour"
+slots = [2]
+grade = 5
+level_min = 21
+classes = [2]
+races = [5, 6, 7, 8]
+price = 78
+weight = 7
+durability_max = 112
+defence = 29
+struck_sound = 313
+
+[[row]]
+id = 1523
+name = "copper.issue.ore-scout-lower"
+icon = "ui/icons/sluice-guard/ore-scout-lower.ktx2"
+model = 1523
+category = "armour"
+slots = [3]
+grade = 5
+level_min = 21
+classes = [2]
+races = [5, 6, 7, 8]
+price = 71
+weight = 7
+durability_max = 112
+defence = 27
+struck_sound = 313
+
+[[row]]
+id = 1524
+name = "copper.issue.water-clerk-upper"
+icon = "ui/icons/sluice-guard/water-clerk-upper.ktx2"
+model = 1524
+category = "armour"
+slots = [2]
+grade = 5
+level_min = 21
+classes = [3]
+races = [1, 2, 3, 4]
+price = 78
+weight = 7
+durability_max = 112
+defence = 29
+struck_sound = 313
+
+[[row]]
+id = 1525
+name = "copper.issue.water-clerk-lower"
+icon = "ui/icons/sluice-guard/water-clerk-lower.ktx2"
+model = 1525
+category = "armour"
+slots = [3]
+grade = 5
+level_min = 21
+classes = [3]
+races = [1, 2, 3, 4]
+price = 71
+weight = 7
+durability_max = 112
+defence = 27
+struck_sound = 313
+
+[[row]]
+id = 1526
+name = "copper.issue.burnished-rod-upper"
+icon = "ui/icons/sluice-guard/burnished-rod-upper.ktx2"
+model = 1526
+category = "armour"
+slots = [2]
+grade = 5
+level_min = 21
+classes = [3]
+races = [5, 6, 7, 8]
+price = 78
+weight = 7
+durability_max = 112
+defence = 29
+struck_sound = 313
+
+[[row]]
+id = 1527
+name = "copper.issue.burnished-rod-lower"
+icon = "ui/icons/sluice-guard/burnished-rod-lower.ktx2"
+model = 1527
+category = "armour"
+slots = [3]
+grade = 5
+level_min = 21
+classes = [3]
+races = [5, 6, 7, 8]
+price = 71
+weight = 7
+durability_max = 112
+defence = 27
+struck_sound = 313
+
+[[row]]
+id = 1528
+name = "copper.issue.pan-vigil-upper"
+icon = "ui/icons/sluice-guard/pan-vigil-upper.ktx2"
+model = 1528
+category = "armour"
+slots = [2]
+grade = 5
+level_min = 21
+classes = [4]
+races = [1, 2, 3, 4]
+price = 78
+weight = 7
+durability_max = 112
+defence = 29
+struck_sound = 313
+
+[[row]]
+id = 1529
+name = "copper.issue.pan-vigil-lower"
+icon = "ui/icons/sluice-guard/pan-vigil-lower.ktx2"
+model = 1529
+category = "armour"
+slots = [3]
+grade = 5
+level_min = 21
+classes = [4]
+races = [1, 2, 3, 4]
+price = 71
+weight = 7
+durability_max = 112
+defence = 27
+struck_sound = 313
+
+[[row]]
+id = 1530
+name = "copper.issue.forge-votive-upper"
+icon = "ui/icons/sluice-guard/forge-votive-upper.ktx2"
+model = 1530
+category = "armour"
+slots = [2]
+grade = 5
+level_min = 21
+classes = [4]
+races = [5, 6, 7, 8]
+price = 78
+weight = 7
+durability_max = 112
+defence = 29
+struck_sound = 313
+
+[[row]]
+id = 1531
+name = "copper.issue.forge-votive-lower"
+icon = "ui/icons/sluice-guard/forge-votive-lower.ktx2"
+model = 1531
+category = "armour"
+slots = [3]
+grade = 5
+level_min = 21
+classes = [4]
+races = [5, 6, 7, 8]
+price = 71
+weight = 7
+durability_max = 112
+defence = 27
+struck_sound = 313
+
+[[row]]
+id = 1130
+name = "terrace.1130"
+icon = "ui/terrace/flood-ledger.ktx2"
+category = "other"
+stack_max = 24
+price = 0
+
+[[row]]
+id = 1131
+name = "terrace.1131"
+icon = "ui/terrace/west-float.ktx2"
+category = "other"
+stack_max = 24
+price = 0
+
+[[row]]
+id = 1132
+name = "terrace.1132"
+icon = "ui/terrace/silt-pennon.ktx2"
+category = "other"
+stack_max = 24
+price = 0
+
+[[row]]
+id = 1133
+name = "terrace.1133"
+icon = "ui/terrace/outlet-proof.ktx2"
+category = "other"
+stack_max = 24
+price = 0
+
+[[row]]
+id = 1600
+name = "terrace.issue.hinge-sabre"
+icon = "ui/icons/gatewarden/hinge-sabre.ktx2"
+model = 1600
+category = "weapon"
+grade = 6
+level_min = 26
+classes = [1]
+races = [1, 2, 3, 4]
+price = 105
+durability_max = 128
+kind = 1
+slots = [0]
+blocks = []
+attack = 43
+attack_interval = 1.5
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1601
+name = "terrace.issue.glass-board"
+icon = "ui/icons/gatewarden/glass-board.ktx2"
+model = 1601
+category = "shield"
+grade = 6
+level_min = 26
+classes = [1, 4]
+races = [1, 2, 3, 4]
+price = 88
+durability_max = 128
+kind = 2
+slots = [1]
+defence = 32
+weight = 9
+
+[[row]]
+id = 1602
+name = "terrace.issue.datum-glaive"
+icon = "ui/icons/gatewarden/datum-glaive.ktx2"
+model = 1602
+category = "weapon"
+grade = 6
+level_min = 26
+classes = [1]
+races = [1, 2, 3, 4]
+price = 111
+durability_max = 128
+kind = 3
+slots = [0]
+blocks = [1]
+attack = 47
+attack_interval = 1.82
+reach = 2.3
+weight = 11
+
+[[row]]
+id = 1603
+name = "terrace.issue.sill-lancet"
+icon = "ui/icons/gatewarden/sill-lancet.ktx2"
+model = 1603
+category = "weapon"
+grade = 6
+level_min = 26
+classes = [2]
+races = [1, 2, 3, 4]
+price = 89
+durability_max = 128
+kind = 4
+slots = [0]
+blocks = []
+attack = 40
+attack_interval = 1.16
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1604
+name = "terrace.issue.sill-lancet-left"
+icon = "ui/icons/gatewarden/sill-lancet-left.ktx2"
+model = 1604
+category = "weapon"
+grade = 6
+level_min = 26
+classes = [2]
+races = [1, 2, 3, 4]
+price = 89
+durability_max = 128
+kind = 4
+slots = [1]
+blocks = []
+attack = 40
+attack_interval = 1.16
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1605
+name = "terrace.issue.wire-bow"
+icon = "ui/icons/gatewarden/wire-bow.ktx2"
+model = 1605
+category = "weapon"
+grade = 6
+level_min = 26
+classes = [2]
+races = [1, 2, 3, 4]
+price = 109
+durability_max = 128
+kind = 5
+slots = [1]
+blocks = [0]
+attack = 43
+attack_interval = 1.5
+reach = 12
+weight = 11
+
+[[row]]
+id = 1606
+name = "terrace.issue.weir-crook"
+icon = "ui/icons/gatewarden/weir-crook.ktx2"
+model = 1606
+category = "weapon"
+grade = 6
+level_min = 26
+classes = [3]
+races = [1, 2, 3, 4]
+price = 107
+durability_max = 128
+kind = 6
+slots = [0]
+blocks = [1]
+attack = 40
+attack_interval = 1.5
+reach = 2.3
+weight = 11
+
+[[row]]
+id = 1607
+name = "terrace.issue.gate-mallet"
+icon = "ui/icons/gatewarden/gate-mallet.ktx2"
+model = 1607
+category = "weapon"
+grade = 6
+level_min = 26
+classes = [4]
+races = [1, 2, 3, 4]
+price = 103
+durability_max = 128
+kind = 7
+slots = [0]
+blocks = []
+attack = 43
+attack_interval = 1.5
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1608
+name = "terrace.issue.outlet-sword"
+icon = "ui/icons/gatewarden/outlet-sword.ktx2"
+model = 1608
+category = "weapon"
+grade = 6
+level_min = 26
+classes = [1]
+races = [5, 6, 7, 8]
+price = 105
+durability_max = 128
+kind = 1
+slots = [0]
+blocks = []
+attack = 43
+attack_interval = 1.5
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1609
+name = "terrace.issue.sun-buckler"
+icon = "ui/icons/gatewarden/sun-buckler.ktx2"
+model = 1609
+category = "shield"
+grade = 6
+level_min = 26
+classes = [1, 4]
+races = [5, 6, 7, 8]
+price = 88
+durability_max = 128
+kind = 2
+slots = [1]
+defence = 32
+weight = 9
+
+[[row]]
+id = 1610
+name = "terrace.issue.gate-cleaver"
+icon = "ui/icons/gatewarden/gate-cleaver.ktx2"
+model = 1610
+category = "weapon"
+grade = 6
+level_min = 26
+classes = [1]
+races = [5, 6, 7, 8]
+price = 111
+durability_max = 128
+kind = 3
+slots = [0]
+blocks = [1]
+attack = 47
+attack_interval = 1.82
+reach = 2.3
+weight = 11
+
+[[row]]
+id = 1611
+name = "terrace.issue.brass-spur"
+icon = "ui/icons/gatewarden/brass-spur.ktx2"
+model = 1611
+category = "weapon"
+grade = 6
+level_min = 26
+classes = [2]
+races = [5, 6, 7, 8]
+price = 89
+durability_max = 128
+kind = 4
+slots = [0]
+blocks = []
+attack = 40
+attack_interval = 1.16
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1612
+name = "terrace.issue.brass-spur-left"
+icon = "ui/icons/gatewarden/brass-spur-left.ktx2"
+model = 1612
+category = "weapon"
+grade = 6
+level_min = 26
+classes = [2]
+races = [5, 6, 7, 8]
+price = 89
+durability_max = 128
+kind = 4
+slots = [1]
+blocks = []
+attack = 40
+attack_interval = 1.16
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1613
+name = "terrace.issue.high-reflex"
+icon = "ui/icons/gatewarden/high-reflex.ktx2"
+model = 1613
+category = "weapon"
+grade = 6
+level_min = 26
+classes = [2]
+races = [5, 6, 7, 8]
+price = 109
+durability_max = 128
+kind = 5
+slots = [1]
+blocks = [0]
+attack = 43
+attack_interval = 1.5
+reach = 12
+weight = 11
+
+[[row]]
+id = 1614
+name = "terrace.issue.sun-stave"
+icon = "ui/icons/gatewarden/sun-stave.ktx2"
+model = 1614
+category = "weapon"
+grade = 6
+level_min = 26
+classes = [3]
+races = [5, 6, 7, 8]
+price = 107
+durability_max = 128
+kind = 6
+slots = [0]
+blocks = [1]
+attack = 40
+attack_interval = 1.5
+reach = 2.3
+weight = 11
+
+[[row]]
+id = 1615
+name = "terrace.issue.knuckle-maul"
+icon = "ui/icons/gatewarden/knuckle-maul.ktx2"
+model = 1615
+category = "weapon"
+grade = 6
+level_min = 26
+classes = [4]
+races = [5, 6, 7, 8]
+price = 103
+durability_max = 128
+kind = 7
+slots = [0]
+blocks = []
+attack = 43
+attack_interval = 1.5
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1616
+name = "terrace.issue.hingeward-upper"
+icon = "ui/icons/gatewarden/hingeward-upper.ktx2"
+model = 1616
+category = "armour"
+slots = [2]
+grade = 6
+level_min = 26
+classes = [1]
+races = [1, 2, 3, 4]
+price = 99
+weight = 7
+durability_max = 128
+defence = 36
+struck_sound = 313
+
+[[row]]
+id = 1617
+name = "terrace.issue.hingeward-lower"
+icon = "ui/icons/gatewarden/hingeward-lower.ktx2"
+model = 1617
+category = "armour"
+slots = [3]
+grade = 6
+level_min = 26
+classes = [1]
+races = [1, 2, 3, 4]
+price = 92
+weight = 7
+durability_max = 128
+defence = 34
+struck_sound = 313
+
+[[row]]
+id = 1618
+name = "terrace.issue.bronze-knuckle-upper"
+icon = "ui/icons/gatewarden/bronze-knuckle-upper.ktx2"
+model = 1618
+category = "armour"
+slots = [2]
+grade = 6
+level_min = 26
+classes = [1]
+races = [5, 6, 7, 8]
+price = 99
+weight = 7
+durability_max = 128
+defence = 36
+struck_sound = 313
+
+[[row]]
+id = 1619
+name = "terrace.issue.bronze-knuckle-lower"
+icon = "ui/icons/gatewarden/bronze-knuckle-lower.ktx2"
+model = 1619
+category = "armour"
+slots = [3]
+grade = 6
+level_min = 26
+classes = [1]
+races = [5, 6, 7, 8]
+price = 92
+weight = 7
+durability_max = 128
+defence = 34
+struck_sound = 313
+
+[[row]]
+id = 1620
+name = "terrace.issue.glass-strider-upper"
+icon = "ui/icons/gatewarden/glass-strider-upper.ktx2"
+model = 1620
+category = "armour"
+slots = [2]
+grade = 6
+level_min = 26
+classes = [2]
+races = [1, 2, 3, 4]
+price = 99
+weight = 7
+durability_max = 128
+defence = 35
+struck_sound = 313
+
+[[row]]
+id = 1621
+name = "terrace.issue.glass-strider-lower"
+icon = "ui/icons/gatewarden/glass-strider-lower.ktx2"
+model = 1621
+category = "armour"
+slots = [3]
+grade = 6
+level_min = 26
+classes = [2]
+races = [1, 2, 3, 4]
+price = 92
+weight = 7
+durability_max = 128
+defence = 33
+struck_sound = 313
+
+[[row]]
+id = 1622
+name = "terrace.issue.sun-step-upper"
+icon = "ui/icons/gatewarden/sun-step-upper.ktx2"
+model = 1622
+category = "armour"
+slots = [2]
+grade = 6
+level_min = 26
+classes = [2]
+races = [5, 6, 7, 8]
+price = 99
+weight = 7
+durability_max = 128
+defence = 35
+struck_sound = 313
+
+[[row]]
+id = 1623
+name = "terrace.issue.sun-step-lower"
+icon = "ui/icons/gatewarden/sun-step-lower.ktx2"
+model = 1623
+category = "armour"
+slots = [3]
+grade = 6
+level_min = 26
+classes = [2]
+races = [5, 6, 7, 8]
+price = 92
+weight = 7
+durability_max = 128
+defence = 33
+struck_sound = 313
+
+[[row]]
+id = 1624
+name = "terrace.issue.datum-reader-upper"
+icon = "ui/icons/gatewarden/datum-reader-upper.ktx2"
+model = 1624
+category = "armour"
+slots = [2]
+grade = 6
+level_min = 26
+classes = [3]
+races = [1, 2, 3, 4]
+price = 99
+weight = 7
+durability_max = 128
+defence = 35
+struck_sound = 313
+
+[[row]]
+id = 1625
+name = "terrace.issue.datum-reader-lower"
+icon = "ui/icons/gatewarden/datum-reader-lower.ktx2"
+model = 1625
+category = "armour"
+slots = [3]
+grade = 6
+level_min = 26
+classes = [3]
+races = [1, 2, 3, 4]
+price = 92
+weight = 7
+durability_max = 128
+defence = 33
+struck_sound = 313
+
+[[row]]
+id = 1626
+name = "terrace.issue.outlet-seer-upper"
+icon = "ui/icons/gatewarden/outlet-seer-upper.ktx2"
+model = 1626
+category = "armour"
+slots = [2]
+grade = 6
+level_min = 26
+classes = [3]
+races = [5, 6, 7, 8]
+price = 99
+weight = 7
+durability_max = 128
+defence = 35
+struck_sound = 313
+
+[[row]]
+id = 1627
+name = "terrace.issue.outlet-seer-lower"
+icon = "ui/icons/gatewarden/outlet-seer-lower.ktx2"
+model = 1627
+category = "armour"
+slots = [3]
+grade = 6
+level_min = 26
+classes = [3]
+races = [5, 6, 7, 8]
+price = 92
+weight = 7
+durability_max = 128
+defence = 33
+struck_sound = 313
+
+[[row]]
+id = 1628
+name = "terrace.issue.silver-vigil-upper"
+icon = "ui/icons/gatewarden/silver-vigil-upper.ktx2"
+model = 1628
+category = "armour"
+slots = [2]
+grade = 6
+level_min = 26
+classes = [4]
+races = [1, 2, 3, 4]
+price = 99
+weight = 7
+durability_max = 128
+defence = 35
+struck_sound = 313
+
+[[row]]
+id = 1629
+name = "terrace.issue.silver-vigil-lower"
+icon = "ui/icons/gatewarden/silver-vigil-lower.ktx2"
+model = 1629
+category = "armour"
+slots = [3]
+grade = 6
+level_min = 26
+classes = [4]
+races = [1, 2, 3, 4]
+price = 92
+weight = 7
+durability_max = 128
+defence = 33
+struck_sound = 313
+
+[[row]]
+id = 1630
+name = "terrace.issue.daybreak-bell-upper"
+icon = "ui/icons/gatewarden/daybreak-bell-upper.ktx2"
+model = 1630
+category = "armour"
+slots = [2]
+grade = 6
+level_min = 26
+classes = [4]
+races = [5, 6, 7, 8]
+price = 99
+weight = 7
+durability_max = 128
+defence = 35
+struck_sound = 313
+
+[[row]]
+id = 1631
+name = "terrace.issue.daybreak-bell-lower"
+icon = "ui/icons/gatewarden/daybreak-bell-lower.ktx2"
+model = 1631
+category = "armour"
+slots = [3]
+grade = 6
+level_min = 26
+classes = [4]
+races = [5, 6, 7, 8]
+price = 92
+weight = 7
+durability_max = 128
+defence = 33
+struck_sound = 313
+
+[[row]]
+id = 1640
+name = "terrace.proof.hinge-sabre"
+icon = "ui/icons/gatewarden/proof-hinge-sabre.ktx2"
+model = 1600
+category = "weapon"
+grade = 7
+level_min = 30
+classes = [1]
+races = [1, 2, 3, 4]
+price = 137
+durability_max = 144
+kind = 1
+slots = [0]
+blocks = []
+attack = 47
+attack_interval = 1.5
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1641
+name = "terrace.proof.glass-board"
+icon = "ui/icons/gatewarden/proof-glass-board.ktx2"
+model = 1601
+category = "shield"
+grade = 7
+level_min = 30
+classes = [1, 4]
+races = [1, 2, 3, 4]
+price = 120
+durability_max = 144
+kind = 2
+slots = [1]
+defence = 36
+weight = 9
+
+[[row]]
+id = 1642
+name = "terrace.proof.datum-glaive"
+icon = "ui/icons/gatewarden/proof-datum-glaive.ktx2"
+model = 1602
+category = "weapon"
+grade = 7
+level_min = 30
+classes = [1]
+races = [1, 2, 3, 4]
+price = 143
+durability_max = 144
+kind = 3
+slots = [0]
+blocks = [1]
+attack = 51
+attack_interval = 1.82
+reach = 2.3
+weight = 11
+
+[[row]]
+id = 1643
+name = "terrace.proof.sill-lancet"
+icon = "ui/icons/gatewarden/proof-sill-lancet.ktx2"
+model = 1603
+category = "weapon"
+grade = 7
+level_min = 30
+classes = [2]
+races = [1, 2, 3, 4]
+price = 121
+durability_max = 144
+kind = 4
+slots = [0]
+blocks = []
+attack = 44
+attack_interval = 1.16
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1644
+name = "terrace.proof.sill-lancet-left"
+icon = "ui/icons/gatewarden/proof-sill-lancet-left.ktx2"
+model = 1604
+category = "weapon"
+grade = 7
+level_min = 30
+classes = [2]
+races = [1, 2, 3, 4]
+price = 121
+durability_max = 144
+kind = 4
+slots = [1]
+blocks = []
+attack = 44
+attack_interval = 1.16
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1645
+name = "terrace.proof.wire-bow"
+icon = "ui/icons/gatewarden/proof-wire-bow.ktx2"
+model = 1605
+category = "weapon"
+grade = 7
+level_min = 30
+classes = [2]
+races = [1, 2, 3, 4]
+price = 141
+durability_max = 144
+kind = 5
+slots = [1]
+blocks = [0]
+attack = 47
+attack_interval = 1.5
+reach = 12
+weight = 11
+
+[[row]]
+id = 1646
+name = "terrace.proof.weir-crook"
+icon = "ui/icons/gatewarden/proof-weir-crook.ktx2"
+model = 1606
+category = "weapon"
+grade = 7
+level_min = 30
+classes = [3]
+races = [1, 2, 3, 4]
+price = 139
+durability_max = 144
+kind = 6
+slots = [0]
+blocks = [1]
+attack = 44
+attack_interval = 1.5
+reach = 2.3
+weight = 11
+
+[[row]]
+id = 1647
+name = "terrace.proof.gate-mallet"
+icon = "ui/icons/gatewarden/proof-gate-mallet.ktx2"
+model = 1607
+category = "weapon"
+grade = 7
+level_min = 30
+classes = [4]
+races = [1, 2, 3, 4]
+price = 135
+durability_max = 144
+kind = 7
+slots = [0]
+blocks = []
+attack = 47
+attack_interval = 1.5
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1648
+name = "terrace.proof.outlet-sword"
+icon = "ui/icons/gatewarden/proof-outlet-sword.ktx2"
+model = 1608
+category = "weapon"
+grade = 7
+level_min = 30
+classes = [1]
+races = [5, 6, 7, 8]
+price = 137
+durability_max = 144
+kind = 1
+slots = [0]
+blocks = []
+attack = 47
+attack_interval = 1.5
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1649
+name = "terrace.proof.sun-buckler"
+icon = "ui/icons/gatewarden/proof-sun-buckler.ktx2"
+model = 1609
+category = "shield"
+grade = 7
+level_min = 30
+classes = [1, 4]
+races = [5, 6, 7, 8]
+price = 120
+durability_max = 144
+kind = 2
+slots = [1]
+defence = 36
+weight = 9
+
+[[row]]
+id = 1650
+name = "terrace.proof.gate-cleaver"
+icon = "ui/icons/gatewarden/proof-gate-cleaver.ktx2"
+model = 1610
+category = "weapon"
+grade = 7
+level_min = 30
+classes = [1]
+races = [5, 6, 7, 8]
+price = 143
+durability_max = 144
+kind = 3
+slots = [0]
+blocks = [1]
+attack = 51
+attack_interval = 1.82
+reach = 2.3
+weight = 11
+
+[[row]]
+id = 1651
+name = "terrace.proof.brass-spur"
+icon = "ui/icons/gatewarden/proof-brass-spur.ktx2"
+model = 1611
+category = "weapon"
+grade = 7
+level_min = 30
+classes = [2]
+races = [5, 6, 7, 8]
+price = 121
+durability_max = 144
+kind = 4
+slots = [0]
+blocks = []
+attack = 44
+attack_interval = 1.16
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1652
+name = "terrace.proof.brass-spur-left"
+icon = "ui/icons/gatewarden/proof-brass-spur-left.ktx2"
+model = 1612
+category = "weapon"
+grade = 7
+level_min = 30
+classes = [2]
+races = [5, 6, 7, 8]
+price = 121
+durability_max = 144
+kind = 4
+slots = [1]
+blocks = []
+attack = 44
+attack_interval = 1.16
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1653
+name = "terrace.proof.high-reflex"
+icon = "ui/icons/gatewarden/proof-high-reflex.ktx2"
+model = 1613
+category = "weapon"
+grade = 7
+level_min = 30
+classes = [2]
+races = [5, 6, 7, 8]
+price = 141
+durability_max = 144
+kind = 5
+slots = [1]
+blocks = [0]
+attack = 47
+attack_interval = 1.5
+reach = 12
+weight = 11
+
+[[row]]
+id = 1654
+name = "terrace.proof.sun-stave"
+icon = "ui/icons/gatewarden/proof-sun-stave.ktx2"
+model = 1614
+category = "weapon"
+grade = 7
+level_min = 30
+classes = [3]
+races = [5, 6, 7, 8]
+price = 139
+durability_max = 144
+kind = 6
+slots = [0]
+blocks = [1]
+attack = 44
+attack_interval = 1.5
+reach = 2.3
+weight = 11
+
+[[row]]
+id = 1655
+name = "terrace.proof.knuckle-maul"
+icon = "ui/icons/gatewarden/proof-knuckle-maul.ktx2"
+model = 1615
+category = "weapon"
+grade = 7
+level_min = 30
+classes = [4]
+races = [5, 6, 7, 8]
+price = 135
+durability_max = 144
+kind = 7
+slots = [0]
+blocks = []
+attack = 47
+attack_interval = 1.5
+reach = 1.8
+weight = 11
+
+[[row]]
+id = 1801
+name = "weir.accord_pennon"
+icon = "ui/front/honours/accord.ktx2"
+category = "accessory"
+model = 1801
+slots = [9]
+races = [1, 2, 3, 4]
+classes = [1, 2, 3, 4]
+flags = ["no_trade", "no_sell"]
+wear = "none"
+
+[[row]]
+id = 1802
+name = "weir.dominion_pennon"
+icon = "ui/front/honours/dominion.ktx2"
+category = "accessory"
+model = 1802
+slots = [9]
+races = [5, 6, 7, 8]
+classes = [1, 2, 3, 4]
+flags = ["no_trade", "no_sell"]
+wear = "none"

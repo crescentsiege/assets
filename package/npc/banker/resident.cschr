@@ -1,0 +1,15 @@
+skeleton = "npc/banker/resident.skel.glb"
+timeline = "npc/banker/base.timeline.glb"
+clips = "npc/banker/base.csclips"
+collision = "npc/banker/pick.part.glb"
+
+[lod]
+thresholds = [[10.11804, 18.97133, 37.94266, 75.88532]]
+
+[parts]
+upper = "npc/banker/upper.part.glb"
+lower = "npc/banker/lower.part.glb"
+head = "npc/banker/head.part.glb"
+hair = "npc/banker/hair.part.glb"
+hands = "npc/banker/hands.part.glb"
+feet = "npc/banker/feet.part.glb"

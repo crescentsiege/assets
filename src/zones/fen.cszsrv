@@ -1,0 +1,182 @@
+format=1
+events="events/fen.csevt"
+walk_grid="zones/fen.cswalk"
+[start]
+position=[34, 3.98248, 46]
+heading=0.8
+
+[[bind]]
+id = 7
+nation = 1
+position = [34, 3.98248, 46]
+heading = 0.8
+radius = 0.6
+
+[[bind]]
+id = 8
+nation = 2
+position = [36, 3.99176, 46]
+heading = 0.8
+radius = 0.6
+
+[[warp]]
+id = 9
+trigger = { circle = [25, 57, 1.0] }
+to_zone = 5
+to_position = [199, 30.97704, 208]
+to_heading = 2.8
+spread = 0
+
+[[spawn]]
+template = 350
+position = [61, 3.64019, 63]
+heading = 0.7
+move = "stand"
+count = 1
+respawn = 52
+
+[[spawn]]
+template = 350
+position = [86, 3.64019, 83]
+heading = 0.7
+move = "stand"
+count = 1
+respawn = 52
+
+[[spawn]]
+template = 350
+position = [99, 3.64019, 91]
+heading = 0.7
+move = "wander"
+count = 1
+respawn = 52
+confine = [97, 89, 101, 93]
+
+[[spawn]]
+template = 351
+position = [91, 3.64019, 87]
+heading = 0.7
+move = "stand"
+count = 1
+respawn = 52
+
+[[spawn]]
+template = 351
+position = [119, 3.64019, 107]
+heading = 0.7
+move = "stand"
+count = 1
+respawn = 52
+
+[[spawn]]
+template = 351
+position = [135, 3.64019, 120]
+heading = 0.7
+move = "stand"
+count = 1
+respawn = 52
+
+[[spawn]]
+template = 351
+position = [153, 3.64019, 133]
+heading = 0.7
+move = "wander"
+count = 1
+respawn = 52
+confine = [151, 131, 155, 135]
+
+[[spawn]]
+template = 352
+position = [165, 3.7359, 138]
+heading = 0.7
+move = "stand"
+count = 1
+respawn = 52
+
+[[spawn]]
+template = 352
+position = [182, 3.68951, 152]
+heading = 0.7
+move = "stand"
+count = 1
+respawn = 52
+
+[[spawn]]
+template = 352
+position = [196, 3.77447, 151]
+heading = 0.7
+move = "stand"
+count = 1
+respawn = 52
+
+[[spawn]]
+template = 221
+position = [36, 3.88238, 52]
+heading = 0.7
+move = "stand"
+count = 1
+respawn = 52
+
+[[spawn]]
+template = 222
+position = [48, 7.17198, 148]
+heading = 0.7
+move = "stand"
+count = 1
+respawn = 52
+
+[[spawn]]
+template = 223
+position = [205, 8.15467, 183]
+heading = 0.7
+move = "stand"
+count = 1
+respawn = 52
+
+[[object]]
+event_id = 604
+event = 6100
+position = [57, 2.49613, 65]
+service = "event"
+range = 4
+nation = 0
+
+[[object]]
+event_id = 605
+event = 6110
+position = [110, 3.72613, 96]
+service = "event"
+range = 4
+nation = 0
+
+[[object]]
+event_id = 606
+event = 6120
+position = [164, 3.73541, 136]
+service = "event"
+range = 4
+nation = 0
+
+[[object]]
+event_id = 603
+event = 6130
+position = [201, 8.31385, 178]
+service = "event"
+range = 4
+nation = 0
+
+[[object]]
+event_id = 602
+event = 6140
+position = [46, 7.18859, 146]
+service = "event"
+range = 4
+nation = 0
+
+[[warp]]
+id = 10
+trigger = { circle = [204, 193, 1.0] }
+to_zone = 7
+to_position = [33, 6.21909, 45]
+to_heading = 0.9
+spread = 0

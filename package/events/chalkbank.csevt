@@ -1,0 +1,24 @@
+format=1
+
+[[event]]
+id = 5010
+when = [{ op = "quest", quest = 19, status = ["active"] }, { op = "item", item = 1101, not = true }]
+do = [{ op = "give_item", item = 1101, count = 1 }, { op = "say", text = "chalk.squeeze" }]
+
+[[event]]
+id = 5121
+do = [{ op = "give_item", item = 1103, count = 1 }]
+
+[[event]]
+id = 5127
+do = [{ op = "give_item", item = 1104, count = 1 }]
+
+[[event]]
+id = 5020
+when = [{ op = "quest", quest = 27, status = ["active"], step_max = 1 }, { op = "item", item = 1104, not = true }]
+do = [{ op = "give_item", item = 1104, count = 1 }]
+
+[[event]]
+id = 5030
+when = [{ op = "quest", quest = 21, status = ["active"], step_max = 1 }, { op = "item", item = 1103, not = true }]
+do = [{ op = "give_item", item = 1103, count = 1 }]

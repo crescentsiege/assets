@@ -1,0 +1,116 @@
+[[row]]
+id = 701
+label = "gate-step-release"
+effect = "fx/starter/warrior/gate-step-release.cseffect"
+sound = 401
+
+[[row]]
+id = 702
+label = "gate-step-guard"
+effect = "fx/starter/warrior/gate-step-guard.cseffect"
+sound = 402
+
+[[row]]
+id = 703
+label = "rim-strike-release"
+effect = "fx/starter/warrior/rim-strike-release.cseffect"
+sound = 403
+
+[[row]]
+id = 704
+label = "rim-strike-hit"
+effect = "fx/starter/warrior/rim-strike-hit.cseffect"
+sound = 404
+
+[[row]]
+id = 705
+label = "slipthorn-release"
+effect = "fx/starter/rogue/slipthorn-release.cseffect"
+sound = 405
+
+[[row]]
+id = 706
+label = "slipthorn-hit"
+effect = "fx/starter/rogue/slipthorn-hit.cseffect"
+sound = 406
+
+[[row]]
+id = 707
+label = "reedshot-cast"
+effect = "fx/starter/rogue/reedshot-cast.cseffect"
+sound = 407
+
+[[row]]
+id = 708
+label = "reedshot-projectile"
+effect = "fx/starter/rogue/reedshot-projectile.cseffect"
+line_length = 0.52
+line_head = [204, 233, 208, 210]
+line_tail = [62, 134, 143, 0]
+
+[[row]]
+id = 709
+label = "reedshot-hit"
+effect = "fx/starter/rogue/reedshot-hit.cseffect"
+sound = 408
+
+[[row]]
+id = 710
+label = "glasswake-cast"
+effect = "fx/starter/mage/glasswake-cast.cseffect"
+sound = 409
+
+[[row]]
+id = 711
+label = "glasswake-projectile"
+effect = "fx/starter/mage/glasswake-projectile.cseffect"
+line_length = 0.36
+line_head = [204, 233, 208, 210]
+line_tail = [62, 134, 143, 0]
+
+[[row]]
+id = 712
+label = "glasswake-hit"
+effect = "fx/starter/mage/glasswake-hit.cseffect"
+sound = 410
+
+[[row]]
+id = 713
+label = "cinder-ring-cast"
+effect = "fx/starter/mage/cinder-ring-cast.cseffect"
+sound = 411
+
+[[row]]
+id = 714
+label = "cinder-ring-target"
+effect = "fx/starter/mage/cinder-ring-target.cseffect"
+sound = 412
+
+[[row]]
+id = 715
+label = "hearth-mend-cast"
+effect = "fx/starter/priest/hearth-mend-cast.cseffect"
+sound = 413
+
+[[row]]
+id = 716
+label = "hearth-mend-target"
+effect = "fx/starter/priest/hearth-mend-target.cseffect"
+sound = 414
+
+[[row]]
+id = 717
+label = "quiet-ward-cast"
+effect = "fx/starter/priest/quiet-ward-cast.cseffect"
+sound = 415
+
+[[row]]
+id = 718
+label = "quiet-ward-ward"
+effect = "fx/starter/priest/quiet-ward-ward.cseffect"
+sound = 416
+
+[[row]]
+id = 719
+label = "quiet-ward-crown"
+effect = "fx/starter/priest/quiet-ward-crown.cseffect"

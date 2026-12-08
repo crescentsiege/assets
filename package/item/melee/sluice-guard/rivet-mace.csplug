@@ -1,0 +1,14 @@
+mesh = "item/melee/sluice-guard/rivet-mace.glb"
+joint = "hand_r"
+offset = [-0.012, -0.081, 0.016]
+rotation = [0.70710678, 0, 0, 0.70710678]
+
+[material]
+texture = "item/melee/sluice-guard/rivet-mace.ktx2"
+colour_op = "texture"
+
+[trail]
+steps = 9
+point_a = 0.3600
+point_b = 0.6200
+colour = [174, 215, 225, 192]

@@ -1,0 +1,9 @@
+skeleton = "npc/hollow-warden/creature.skel.glb"
+timeline = "npc/hollow-warden/base.timeline.glb"
+clips = "npc/hollow-warden/base.csclips"
+
+[lod]
+thresholds = [[7.75455, 14.53979, 29.07958, 58.15916]]
+
+[parts]
+upper = "npc/hollow-warden/body.part.glb"

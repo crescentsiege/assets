@@ -1,0 +1,93 @@
+life = 0.59
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/mage/clear-splinter-bloom.ktx2"]
+life = 0.2773
+fade_in = 0.03835
+fade_out = 0.21239999999999998
+offset = [0, 0.0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 0
+[part.billboard]
+board_count = 1
+width = 1.56825
+height = 1.56825
+grow = [3.976271186440678, 3.976271186440678]
+grow_acceleration = [-4.717609882217754, -4.717609882217754]
+turn_rate = 0.6440677966101696
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/toll/mage/clear-splinter-target-0.ktx2", "fx/toll/mage/clear-splinter-target-1.ktx2", "fx/toll/mage/clear-splinter-target-2.ktx2", "fx/toll/mage/clear-splinter-target-3.ktx2", "fx/toll/mage/clear-splinter-target-4.ktx2", "fx/toll/mage/clear-splinter-target-5.ktx2", "fx/toll/mage/clear-splinter-target-6.ktx2", "fx/toll/mage/clear-splinter-target-7.ktx2", "fx/toll/mage/clear-splinter-target-8.ktx2", "fx/toll/mage/clear-splinter-target-9.ktx2"]
+life = 0.36579999999999996
+fade_in = 0.03835
+fade_out = 0.177
+offset = [0, 0.0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 15.254237288135593
+[part.billboard]
+board_count = 1
+width = 1.275
+height = 1.275
+grow = [3.976271186440678, 3.976271186440678]
+grow_acceleration = [-4.717609882217754, -4.717609882217754]
+turn_rate = 0.6440677966101696
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/mage/clear-splinter-mote-0.ktx2"]
+life = 0.18289999999999998
+fade_in = 0.001
+fade_out = 0.17109999999999997
+offset = [0, 0.0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+[part.particle]
+max_particles = 36
+no_thinning = true
+emit = "spread"
+burst = 16
+emit_interval = 0.059
+size_min = 0.105
+size_max = 0.23
+life_min = 0.17345999999999998
+life_max = 0.24779999999999996
+box_min = [-0.0825, -0.07, -0.0825]
+box_max = [0.0825, 0.1, 0.0825]
+emit_direction = [0, 1, 0]
+spread = 165
+speed = 4.1
+gravity = 3.3
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#e4ffffff", "#fffff2ff", "#66bbd7e8", "#66bbd775", "#66bbd700"]
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/road/mage/clear-splinter.ktx2"]
+life = 0.59
+fade_in = 0.059
+fade_out = 0.1475
+offset = [0, 0.16, 0]
+velocity = [0, 0.42372881355932207, 0]
+[part.billboard]
+board_count = 1
+width = 1.05
+height = 1.73
+grow = [0.2491525423728814, 0.41050847457627127]
+turn_axis = [0, 0, 1]
+turn_rate = 0.6779661016949153

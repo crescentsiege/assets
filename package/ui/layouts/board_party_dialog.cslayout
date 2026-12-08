@@ -1,0 +1,426 @@
+format = 1
+design_size = [1024, 768]
+
+[root]
+kind = "window"
+id = "board_party_dialog"
+rect = [0, 0, 470, 277]
+
+[[root.children]]
+kind = "window"
+id = "frame"
+rect = [0, 0, 470, 277]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 13, 13]
+texture = "ui/skin/enamel.ktx2"
+uv = [534, 158, 547, 171]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 0, 457, 13]
+texture = "ui/skin/enamel.ktx2"
+uv = [547, 158, 695, 171]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [457, 0, 470, 13]
+texture = "ui/skin/enamel.ktx2"
+uv = [695, 158, 708, 171]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 13, 13, 264]
+texture = "ui/skin/enamel.ktx2"
+uv = [534, 171, 547, 275]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 13, 457, 264]
+texture = "ui/skin/enamel.ktx2"
+uv = [547, 171, 695, 275]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [457, 13, 470, 264]
+texture = "ui/skin/enamel.ktx2"
+uv = [695, 171, 708, 275]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 264, 13, 277]
+texture = "ui/skin/enamel.ktx2"
+uv = [534, 275, 547, 288]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 264, 457, 277]
+texture = "ui/skin/enamel.ktx2"
+uv = [547, 275, 695, 288]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [457, 264, 470, 277]
+texture = "ui/skin/enamel.ktx2"
+uv = [695, 275, 708, 288]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 13, 457, 58]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [859, 292, 1019, 340]
+
+[[root.children]]
+kind = "text"
+id = "heading"
+rect = [48, 11, 422, 44]
+font = { role = "title", size = 20 }
+text = { literal = "Crew board entry" }
+colour = 4292920466
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = ""
+rect = [27, 69, 452, 96]
+font = { role = "ui", size = 12 }
+text = { literal = "Message" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "entry"
+id = "edit_message"
+rect = [26, 103, 438, 140]
+password = false
+max_bytes = 32
+font = { role = "ui", size = 12 }
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 412, 37]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [642, 74, 811, 106]
+
+[[root.children.children]]
+kind = "text"
+id = "value"
+rect = [9, 1, 403, 36]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "button"
+id = "btn_class_0"
+rect = [26, 163, 126, 195]
+mode = "toggle"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 100, 32]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [382, 42, 401, 61]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 100, 32]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [405, 42, 424, 61]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 100, 32]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 42, 447, 61]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 100, 32]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [451, 42, 470, 61]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 99, 32]
+font = { role = "ui", size = 11 }
+text = { literal = "Warrior" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "button"
+id = "btn_class_1"
+rect = [131, 163, 231, 195]
+mode = "toggle"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 100, 32]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [382, 42, 401, 61]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 100, 32]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [405, 42, 424, 61]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 100, 32]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 42, 447, 61]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 100, 32]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [451, 42, 470, 61]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 99, 32]
+font = { role = "ui", size = 11 }
+text = { literal = "Rogue" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "button"
+id = "btn_class_2"
+rect = [236, 163, 336, 195]
+mode = "toggle"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 100, 32]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [382, 42, 401, 61]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 100, 32]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [405, 42, 424, 61]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 100, 32]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 42, 447, 61]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 100, 32]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [451, 42, 470, 61]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 99, 32]
+font = { role = "ui", size = 11 }
+text = { literal = "Mage" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "button"
+id = "btn_class_3"
+rect = [341, 163, 441, 195]
+mode = "toggle"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 100, 32]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [382, 42, 401, 61]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 100, 32]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [405, 42, 424, 61]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 100, 32]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 42, 447, 61]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 100, 32]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [451, 42, 470, 61]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 99, 32]
+font = { role = "ui", size = 11 }
+text = { literal = "Priest" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "button"
+id = "btn_ok"
+rect = [165, 217, 298, 248]
+mode = "push"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 133, 31]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 133, 31]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 133, 31]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 133, 31]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 132, 31]
+font = { role = "ui", size = 11 }
+text = { literal = "Post" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "button"
+id = "btn_cancel"
+rect = [304, 217, 437, 248]
+mode = "push"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 133, 31]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 133, 31]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 133, 31]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 133, 31]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 132, 31]
+font = { role = "ui", size = 11 }
+text = { literal = "Cancel" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true

@@ -1,0 +1,72 @@
+range_margin = 0.0
+range_margin_ground = 0.0
+range_target_radius = true
+range_caster_radius = false
+range_tolerance = 1.0
+area_skip_protected = false
+
+[window]
+slots = 6
+slot_area_kind = "skill"
+
+[[window.show]]
+classes = [1]
+controls = ["spend_1", "page_points_1", "spend_2", "page_points_2"]
+
+[[window.show]]
+classes = [2]
+controls = ["spend_3", "page_points_3", "spend_4", "page_points_4"]
+
+[[window.show]]
+classes = [3]
+controls = ["spend_5", "page_points_5", "spend_6", "page_points_6"]
+
+[[window.show]]
+classes = [4]
+controls = ["spend_7", "page_points_7", "spend_8", "page_points_8"]
+
+[[tooltip.lines]]
+control = "tip_0"
+source = "description"
+
+[[tooltip.lines]]
+control = "tip_1"
+source = "level"
+string = "skills.tip.level"
+
+[[tooltip.lines]]
+control = "tip_1"
+source = "points"
+string = "skills.tip.points"
+
+[[tooltip.lines]]
+control = "tip_2"
+source = "mp_need"
+string = "skills.tip.mana"
+
+[[tooltip.lines]]
+control = "tip_3"
+source = "cast_time"
+string = "skills.tip.cast"
+zero_string = "skills.tip.instant"
+
+[[tooltip.lines]]
+control = "tip_4"
+source = "cooldown"
+string = "skills.tip.cooldown"
+
+[[tooltip.lines]]
+control = "tip_5"
+source = "range"
+string = "skills.tip.range"
+
+[hotkeys.cooldown]
+shape = "fan"
+
+[[hotkeys.window.layouts]]
+group = "bar"
+slots = ["hotkey_0", "hotkey_1", "hotkey_2", "hotkey_3", "hotkey_4", "hotkey_5", "hotkey_6", "hotkey_7"]
+icons = ["icon_0", "icon_1", "icon_2", "icon_3", "icon_4", "icon_5", "icon_6", "icon_7"]
+names = ["name_0", "name_1", "name_2", "name_3", "name_4", "name_5", "name_6", "name_7"]
+counts = ["count_0", "count_1", "count_2", "count_3", "count_4", "count_5", "count_6", "count_7"]
+page = "page"

@@ -1,0 +1,53 @@
+[[cue]]
+id = 1301
+event = "front.accord-bells"
+kind = "ui"
+asset = "sound/front/accord-bells.opus"
+
+[[cue]]
+id = 1302
+event = "front.dominion-bronze"
+kind = "ui"
+asset = "sound/front/dominion-bronze.opus"
+
+[[cue]]
+id = 1303
+event = "front.clan-seal"
+kind = "ui"
+asset = "sound/front/clan-seal.opus"
+
+[[cue]]
+id = 1304
+event = "front.the-divided-measure"
+kind = "music"
+asset = "music/front/the-divided-measure.opus"
+
+[[cue]]
+id = 1305
+event = "front.across-the-muster"
+kind = "stream"
+asset = "sound/ambience/front/across-the-muster.opus"
+
+[[cue]]
+id = 1306
+event = "front.chain-in-the-cut"
+kind = "stream"
+asset = "sound/ambience/front/chain-in-the-cut.opus"
+
+[[cue]]
+id = 1307
+event = "front.underflow"
+kind = "stream"
+asset = "sound/ambience/weir/underflow.opus"
+
+[[cue]]
+id = 1308
+event = "front.weight-of-the-gates"
+kind = "music"
+asset = "music/weir/weight-of-the-gates.opus"
+
+[[cue]]
+id = 1309
+event = "front.sedge-wind"
+kind = "stream"
+asset = "sound/ambience/sedge/sedge-wind.opus"

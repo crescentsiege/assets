@@ -1,0 +1,93 @@
+life = 0.93
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/priest/clear-water-bloom.ktx2"]
+life = 0.4371
+fade_in = 0.060450000000000004
+fade_out = 0.3348
+offset = [0, 0.0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 0
+[part.billboard]
+board_count = 1
+width = 1.56825
+height = 1.56825
+grow = [2.52258064516129, 2.52258064516129]
+grow_acceleration = [-1.89871661463753, -1.89871661463753]
+turn_rate = 0.4086021505376344
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/toll/priest/clear-water-target-0.ktx2", "fx/toll/priest/clear-water-target-1.ktx2", "fx/toll/priest/clear-water-target-2.ktx2", "fx/toll/priest/clear-water-target-3.ktx2", "fx/toll/priest/clear-water-target-4.ktx2", "fx/toll/priest/clear-water-target-5.ktx2", "fx/toll/priest/clear-water-target-6.ktx2", "fx/toll/priest/clear-water-target-7.ktx2", "fx/toll/priest/clear-water-target-8.ktx2", "fx/toll/priest/clear-water-target-9.ktx2"]
+life = 0.5766
+fade_in = 0.060450000000000004
+fade_out = 0.279
+offset = [0, 0.0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 9.67741935483871
+[part.billboard]
+board_count = 1
+width = 1.275
+height = 1.275
+grow = [2.52258064516129, 2.52258064516129]
+grow_acceleration = [-1.89871661463753, -1.89871661463753]
+turn_rate = 0.4086021505376344
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/priest/clear-water-mote-0.ktx2"]
+life = 0.2883
+fade_in = 0.001
+fade_out = 0.2697
+offset = [0, 0.0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+[part.particle]
+max_particles = 36
+no_thinning = true
+emit = "spread"
+burst = 16
+emit_interval = 0.09300000000000001
+size_min = 0.105
+size_max = 0.23
+life_min = 0.27342
+life_max = 0.3906
+box_min = [-0.0825, -0.07, -0.0825]
+box_max = [0.0825, 0.1, 0.0825]
+emit_direction = [0, 1, 0]
+spread = 165
+speed = 4.1
+gravity = 3.3
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#f0fff2ff", "#fffff2ff", "#83d8cfe8", "#83d8cf75", "#83d8cf00"]
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/road/priest/clear-water.ktx2"]
+life = 0.93
+fade_in = 0.06
+fade_out = 0.18
+offset = [0, 0.16, 0]
+velocity = [0, 0.3763440860215053, 0]
+[part.billboard]
+board_count = 1
+width = 1.24
+height = 1.54
+grow = [0.18666666666666668, 0.23182795698924732]
+turn_axis = [0, 0, 1]
+turn_rate = -0.25806451612903225

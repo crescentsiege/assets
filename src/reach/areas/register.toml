@@ -1,0 +1,3 @@
+[[place]]
+shape = "obj/decor/moonway-marker.glb"
+instances = [[74, 76, 32, 0.78], [81, 79, 105, 0.78]]

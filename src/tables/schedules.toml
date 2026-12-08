@@ -1,0 +1,54 @@
+
+[[row]]
+id = 1
+when = "daily"
+at = 28800
+action = "notice"
+kind = "route"
+text = "guide.dispatch1"
+to = "world"
+
+[[row]]
+id = 2
+when = "daily"
+at = 36000
+action = "notice"
+kind = "route"
+text = "guide.dispatch2"
+to = "world"
+
+[[row]]
+id = 3
+when = "daily"
+at = 43200
+action = "notice"
+kind = "route"
+text = "guide.dispatch5"
+to = "world"
+
+[[row]]
+id = 4
+when = "daily"
+at = 50400
+action = "notice"
+kind = "route"
+text = "guide.dispatch6"
+to = "world"
+
+[[row]]
+id = 5
+when = "daily"
+at = 57600
+action = "notice"
+kind = "route"
+text = "guide.dispatch7"
+to = "world"
+
+[[row]]
+id = 6
+when = "daily"
+at = 64800
+action = "notice"
+kind = "route"
+text = "guide.dispatch8"
+to = "world"

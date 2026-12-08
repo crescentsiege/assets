@@ -1,0 +1,10 @@
+[[file]]
+path = "*.wav"
+made_by = "script"
+script = "src/sound/weather.py"
+tools = ["Python 3.14.8", "NumPy 2.5.4"]
+seed = 6291
+prompt = ""
+author = "Crescent Siege"
+sources = []
+licence = "CC-BY-4.0"

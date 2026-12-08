@@ -1,0 +1,619 @@
+format = 1
+design_size = [1024, 768]
+
+[root]
+kind = "window"
+id = "familiar_skills"
+rect = [16, 106, 617, 452]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_0"
+rect = [12, 25, 46, 59]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_1"
+rect = [49, 25, 83, 59]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_2"
+rect = [86, 25, 120, 59]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_3"
+rect = [123, 25, 157, 59]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_4"
+rect = [160, 25, 194, 59]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_5"
+rect = [197, 25, 231, 59]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_6"
+rect = [234, 25, 268, 59]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_7"
+rect = [271, 25, 305, 59]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_8"
+rect = [12, 62, 46, 96]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_9"
+rect = [49, 62, 83, 96]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_10"
+rect = [86, 62, 120, 96]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_11"
+rect = [123, 62, 157, 96]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_12"
+rect = [160, 62, 194, 96]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_13"
+rect = [197, 62, 231, 96]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_14"
+rect = [234, 62, 268, 96]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_15"
+rect = [271, 62, 305, 96]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_16"
+rect = [12, 99, 46, 133]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_17"
+rect = [49, 99, 83, 133]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_18"
+rect = [86, 99, 120, 133]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_19"
+rect = [123, 99, 157, 133]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_20"
+rect = [160, 99, 194, 133]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_21"
+rect = [197, 99, 231, 133]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_22"
+rect = [234, 99, 268, 133]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_23"
+rect = [271, 99, 305, 133]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_24"
+rect = [12, 136, 46, 170]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_25"
+rect = [49, 136, 83, 170]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_26"
+rect = [86, 136, 120, 170]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_27"
+rect = [123, 136, 157, 170]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_28"
+rect = [160, 136, 194, 170]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_29"
+rect = [197, 136, 231, 170]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_30"
+rect = [234, 136, 268, 170]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "area"
+id = "area_skill_31"
+rect = [271, 136, 305, 170]
+area_kind = "skill"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = "txt_name"
+rect = [333, 20, 593, 53]
+font = { role = "ui", size = 13 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = "txt_info"
+rect = [333, 58, 593, 91]
+font = { role = "ui", size = 13 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = "txt_mp"
+rect = [333, 96, 593, 129]
+font = { role = "ui", size = 13 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = "txt_level"
+rect = [333, 134, 593, 167]
+font = { role = "ui", size = 13 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = "txt_auto"
+rect = [333, 172, 593, 205]
+font = { role = "ui", size = 13 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = "txt_item"
+rect = [333, 210, 593, 243]
+font = { role = "ui", size = 13 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "button"
+id = "btn_prev"
+rect = [12, 211, 137, 244]
+mode = "push"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 125, 33]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 125, 33]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 125, 33]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 125, 33]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 124, 33]
+font = { role = "ui", size = 14 }
+text = { literal = "Previous" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "button"
+id = "btn_next"
+rect = [170, 211, 295, 244]
+mode = "push"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 125, 33]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 125, 33]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 125, 33]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 125, 33]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 124, 33]
+font = { role = "ui", size = 14 }
+text = { literal = "Next" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true

@@ -1,0 +1,11 @@
+[[cue]]
+id = 581
+event = "audio.rain_sound"
+kind = "stream"
+asset = "sound/ambience/weather/rain.opus"
+
+[[cue]]
+id = 582
+event = "audio.wind_sound"
+kind = "stream"
+asset = "sound/ambience/weather/snow-wind.opus"

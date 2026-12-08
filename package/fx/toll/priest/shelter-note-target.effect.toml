@@ -1,0 +1,88 @@
+life = 1.1
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/priest/shelter-note-bloom.ktx2"]
+life = 0.517
+fade_in = 0.07150000000000001
+fade_out = 0.396
+offset = [0, 0.07, 0]
+velocity = [0, 1.4999999999999998, 0]
+acceleration = [0, -1.611570247933884, 0]
+frame_rate = 0
+[part.billboard]
+board_count = 1
+width = 0.8917499999999999
+height = 0.8917499999999999
+grow = [0.8699999999999999, 0.8699999999999999]
+grow_acceleration = [-1.1468181818181815, -1.1468181818181815]
+turn_rate = 1.3181818181818181
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+depth_test = false
+frames = ["fx/toll/priest/shelter-note-target-0.ktx2", "fx/toll/priest/shelter-note-target-1.ktx2", "fx/toll/priest/shelter-note-target-2.ktx2", "fx/toll/priest/shelter-note-target-3.ktx2", "fx/toll/priest/shelter-note-target-4.ktx2", "fx/toll/priest/shelter-note-target-5.ktx2", "fx/toll/priest/shelter-note-target-6.ktx2", "fx/toll/priest/shelter-note-target-7.ktx2", "fx/toll/priest/shelter-note-target-8.ktx2", "fx/toll/priest/shelter-note-target-9.ktx2"]
+life = 1.1
+fade_in = 0.026
+fade_out = 0.075
+offset = [0, 1.13, 0]
+velocity = [0, 0.16364, 0]
+frame_rate = 8.18182
+[part.billboard]
+board_count = 1
+width = 1.9
+height = 2.06
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/priest/shelter-note-mote-0.ktx2"]
+life = 0.7040000000000001
+fade_in = 0.001
+fade_out = 0.319
+offset = [0, 0.07, 0]
+velocity = [0, 1.4999999999999998, 0]
+acceleration = [0, -1.611570247933884, 0]
+[part.particle]
+max_particles = 28
+no_thinning = true
+emit = "spread"
+burst = 7
+emit_interval = 0.0825
+size_min = 0.105
+size_max = 0.19
+life_min = 0.23099999999999998
+life_max = 0.33
+box_min = [-0.231, -0.07, -0.231]
+box_max = [0.231, 0.1, 0.231]
+emit_direction = [0, 1, 0]
+spread = 82
+speed = 1.9
+gravity = 0.65
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#fff1ffff", "#fffff2ff", "#bb84fde8", "#bb84fd75", "#bb84fd00"]
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/road/priest/shelter-note.ktx2"]
+life = 1.1
+fade_in = 0.06
+fade_out = 0.18
+offset = [0, 0.16, 0]
+velocity = [0, 0.21818181818181814, 0]
+[part.billboard]
+board_count = 1
+width = 1.72
+height = 1.17
+grow = [0.21890909090909091, 0.1489090909090909]
+turn_axis = [0, 0, 1]
+turn_rate = 0.09090909090909091

@@ -1,0 +1,100 @@
+life = 1.05
+speed = 0
+
+[[part]]
+kind = "ground"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/mage/cold-pane-target-0.ktx2", "fx/toll/mage/cold-pane-target-1.ktx2", "fx/toll/mage/cold-pane-target-2.ktx2", "fx/toll/mage/cold-pane-target-3.ktx2", "fx/toll/mage/cold-pane-target-4.ktx2", "fx/toll/mage/cold-pane-target-5.ktx2", "fx/toll/mage/cold-pane-target-6.ktx2", "fx/toll/mage/cold-pane-target-7.ktx2", "fx/toll/mage/cold-pane-target-8.ktx2", "fx/toll/mage/cold-pane-target-9.ktx2"]
+life = 0.651
+fade_in = 0.06825
+fade_out = 0.315
+offset = [0, 0.0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 8.571428571428571
+[part.ground]
+size = [0.32, 0.32]
+grow = [3.333333333333333, 3.333333333333333]
+lift = 0.058
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/mage/cold-pane-mote-0.ktx2"]
+life = 0.672
+fade_in = 0.001
+fade_out = 0.3045
+offset = [-0.16, 0.08, 0]
+velocity = [-1.5999999999999999, 0, 0]
+acceleration = [0, 0, 0]
+[part.particle]
+max_particles = 20
+no_thinning = true
+emit = "spread"
+burst = 7
+emit_interval = 0.07875
+size_min = 0.105
+size_max = 0.23
+life_min = 0.22049999999999997
+life_max = 0.315
+box_min = [-0.231, -0.07, -0.231]
+box_max = [0.231, 0.1, 0.231]
+emit_direction = [0, 1, 0]
+spread = 82
+speed = 1.9
+gravity = -1.5
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#e3ffffff", "#fffff2ff", "#94c5ede8", "#94c5ed75", "#94c5ed00"]
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/mage/cold-pane-mote-0.ktx2"]
+life = 0.672
+fade_in = 0.001
+fade_out = 0.3045
+offset = [0.16, 0.08, 0]
+velocity = [1.5999999999999999, 0, 0]
+acceleration = [0, 0, 0]
+[part.particle]
+max_particles = 20
+no_thinning = true
+emit = "spread"
+burst = 7
+emit_interval = 0.07875
+size_min = 0.105
+size_max = 0.23
+life_min = 0.22049999999999997
+life_max = 0.315
+box_min = [-0.231, -0.07, -0.231]
+box_max = [0.231, 0.1, 0.231]
+emit_direction = [0, 1, 0]
+spread = 82
+speed = 1.9
+gravity = -1.5
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#e3ffffff", "#fffff2ff", "#94c5ede8", "#94c5ed75", "#94c5ed00"]
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/road/mage/cold-pane.ktx2"]
+life = 1.05
+fade_in = 0.06
+fade_out = 0.18
+offset = [0, 0.16, 0]
+velocity = [0, 0.22857142857142856, 0]
+[part.billboard]
+board_count = 1
+width = 1.88
+height = 1.4
+grow = [0.25066666666666665, 0.18666666666666668]
+turn_axis = [0, 0, 1]
+turn_rate = 0.07619047619047618

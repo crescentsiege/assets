@@ -1,0 +1,23 @@
+[[file]]
+path = "faces.png"
+made_by = "generated-image"
+tools = ["OpenAI ImageGen (image_gen.imagegen)"]
+model = "gpt-image"
+request_id = "exec-c2c2b9a5-8d48-4aff-b16b-6dece1db16a4"
+texture_script = "src/chr/starter/pigments.py"
+prompt = "Landscape 2:1 sheet of eight hand-painted diffuse face texture studies. A perfectly regular four-column by two-row grid of eight equal square cells, no gaps, rules, lettering or labels. Each square is a tight, perfectly front-facing orthographic close-up of a wholly invented adult head, head fills square, no shoulders, neutral expression, eyes directly level, hair scraped away from forehead and cheeks. Top row left to right: a square-jawed fair olive human man with a short chestnut beard and warm grey eyes; a tawny slender elven woman with arched silver brows, long tapered ears and green eyes; a copper-tan elven man with sharp cheekbones, angled auburn brows and moss eyes; a dark umber human woman with brown eyes, broad nose and gold undertones. Bottom row left to right: a sun-browned human man with close black beard, thick brows and amber eyes; a fictional horned beastfolk woman with ochre hide, short copper cheek fur, broad antelope nose pad and golden eyes; a fictional horned beastfolk man with dark earthen hide, square muzzle, dark nose pad and amber eyes; another flat painted study of rough striated ivory and charcoal horn material, filling that entire last square. No horns across the faces. Controlled gouache strokes, clear eyelids, mouth and brow planes, soft ambient overhead lighting. All individual faces are imaginary, conceived entirely from text."
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "cloth.png"
+made_by = "generated-image"
+tools = ["OpenAI ImageGen (image_gen.imagegen)"]
+model = "gpt-image"
+request_id = "exec-d8e7b07d-f54f-4224-9bf4-700184b04fbe"
+texture_script = "src/chr/starter/pigments.py"
+prompt = "A square, four-panel hand-painted diffuse texture source for plain travel clothing. Strict 2 by 2 atlas, no gutters. Each panel is a perfectly front-on orthographic torso garment seen flat from neck to low hip, filling the square edge to edge. No heads, hands, arms, scenery, armour or weapons. Upper left: midnight-indigo quilted travel doublet, narrow chalk linen standing collar, a single silver crescent clasp over the sternum and straight belt. Upper right: reed-green long fine linen surcoat with a leaf-shaped ivory overlapping neckline, pearl thread embroidery, pale tapering vertical placket and braided belt. Lower left: crimson sun-country wrap tunic with a wide diagonal saffron sash, a modest weathered bronze disc brooch, dusty woven hems and ochre edging. Lower right: deep oxblood canvas vest for a heavy-set highland traveller, square ochre shoulder yoke, pressed bronze sun-disc fastener, three wide horizontal tanned leather ties. Strong distinct original silhouettes implied by collars and seams. Cloth, soft leather and metal each have different wear and painted shading. Dry gouache with hand-painted light in the folds. No writing, borders, badges with letters, logos, person or watermark."
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

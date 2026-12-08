@@ -1,0 +1,377 @@
+[[row]]
+id = 601
+asset = "sound/ferry/ferrule-pickup.opus"
+kind = "ui"
+max_instances = 2
+
+[[row]]
+id = 602
+asset = "sound/ferry/tempering.opus"
+kind = "positional"
+max_instances = 2
+
+[[row]]
+id = 603
+asset = "sound/ferry/quenching.opus"
+kind = "positional"
+max_instances = 2
+
+[[row]]
+id = 604
+asset = "sound/ferry/proof-stamp.opus"
+kind = "ui"
+max_instances = 2
+
+[[row]]
+id = 621
+asset = "sound/toll/warrior/rope-brace.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 622
+asset = "sound/toll/warrior/holdfast.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 623
+asset = "sound/toll/warrior/sill-blow.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 624
+asset = "sound/toll/warrior/split-pin.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 625
+asset = "sound/toll/rogue/reed-veil.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 626
+asset = "sound/toll/rogue/slack-line.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 627
+asset = "sound/toll/rogue/skimming-shaft.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 628
+asset = "sound/toll/rogue/twin-ripple.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 629
+asset = "sound/toll/mage/clear-splinter.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 630
+asset = "sound/toll/mage/cold-pane.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 631
+asset = "sound/toll/mage/wickfire.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 632
+asset = "sound/toll/mage/vent-flare.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 633
+asset = "sound/toll/priest/ferry-light.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 634
+asset = "sound/toll/priest/clear-water.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 635
+asset = "sound/toll/priest/shelter-note.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 636
+asset = "sound/toll/priest/recall-chime.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 650
+asset = "sound/ambience/sedge/hollow-piles.opus"
+kind = "positional"
+max_instances = 0
+
+[[row]]
+id = 651
+asset = "sound/ambience/sedge/sedge-wind.opus"
+kind = "positional"
+max_instances = 0
+
+[[row]]
+id = 652
+asset = "music/sedge/three-notches.opus"
+kind = "music"
+max_instances = 0
+
+[[row]]
+id = 653
+asset = "sound/sedge/rope-bite.opus"
+kind = "positional"
+max_instances = 3
+
+[[row]]
+id = 654
+asset = "sound/sedge/gunwale-knock.opus"
+kind = "positional"
+max_instances = 3
+
+[[row]]
+id = 655
+asset = "sound/sedge/spur-whistle.opus"
+kind = "ui"
+max_instances = 3
+
+[[row]]
+id = 656
+asset = "sound/sedge/gauge-chime.opus"
+kind = "ui"
+max_instances = 3
+
+[[row]]
+id = 660
+asset = "sound/charter/charter-stamp.opus"
+kind = "ui"
+max_instances = 3
+
+[[row]]
+id = 661
+asset = "sound/charter/parcel-seal.opus"
+kind = "ui"
+max_instances = 3
+
+[[row]]
+id = 662
+asset = "sound/charter/rank-notice.opus"
+kind = "ui"
+max_instances = 3
+
+[[row]]
+id = 670
+asset = "sound/weir/gauge-captured.opus"
+kind = "positional"
+max_instances = 3
+
+[[row]]
+id = 671
+asset = "sound/weir/lift-pawl.opus"
+kind = "positional"
+max_instances = 3
+
+[[row]]
+id = 672
+asset = "sound/weir/first-surge.opus"
+kind = "positional"
+max_instances = 3
+
+[[row]]
+id = 673
+asset = "sound/weir/water-cleared.opus"
+kind = "positional"
+max_instances = 3
+
+[[row]]
+id = 682
+asset = "sound/market/reed-hatch.opus"
+kind = "positional"
+max_instances = 3
+
+[[row]]
+id = 683
+asset = "sound/market/counter-trade.opus"
+kind = "positional"
+max_instances = 3
+
+[[row]]
+id = 684
+asset = "sound/market/turn-a-card.opus"
+kind = "positional"
+max_instances = 3
+
+[[row]]
+id = 685
+asset = "sound/market/pannier-rustle.opus"
+kind = "positional"
+max_instances = 3
+
+[[row]]
+id = 1110
+asset = "sound/ambience/lower-banks/south-bank-rushes.opus"
+kind = "positional"
+max_instances = 0
+
+[[row]]
+id = 1120
+asset = "sound/electives/warrior/bracepost.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 1121
+asset = "sound/electives/warrior/warp-haul.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 1122
+asset = "sound/electives/warrior/lockwall.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 1123
+asset = "sound/electives/warrior/wedge-tap.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 1124
+asset = "sound/electives/warrior/flange-break.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 1125
+asset = "sound/electives/warrior/last-rivet.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 1130
+asset = "sound/electives/rogue/sedge-cut.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 1131
+asset = "sound/electives/rogue/hitch-turn.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 1132
+asset = "sound/electives/rogue/bank-runner.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 1133
+asset = "sound/electives/rogue/threadshaft.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 1134
+asset = "sound/electives/rogue/mudpin.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 1135
+asset = "sound/electives/rogue/rain-on-tin.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 1140
+asset = "sound/electives/mage/chalk-needle.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 1141
+asset = "sound/electives/mage/still-basin.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 1142
+asset = "sound/electives/mage/lensfall.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 1143
+asset = "sound/electives/mage/flue-tongue.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 1144
+asset = "sound/electives/mage/coal-breath.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 1145
+asset = "sound/electives/mage/kiln-bed.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 1150
+asset = "sound/electives/priest/lamp-dressing.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 1151
+asset = "sound/electives/priest/wick-shelter.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 1152
+asset = "sound/electives/priest/light-the-steps.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 1153
+asset = "sound/electives/priest/brass-verge.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 1154
+asset = "sound/electives/priest/quiet-peal.opus"
+kind = "positional"
+max_instances = 4
+
+[[row]]
+id = 1155
+asset = "sound/electives/priest/flood-bell.opus"
+kind = "positional"
+max_instances = 4

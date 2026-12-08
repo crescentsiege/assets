@@ -1,0 +1,34 @@
+format = 1
+design_size = [1024, 768]
+
+[root]
+kind = "window"
+id = "story_middle"
+rect = [0, 240, 1024, 528]
+
+[[root.children]]
+kind = "image"
+id = "img_left"
+rect = [0, 0, 512, 288]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [534, 158, 708, 288]
+
+[[root.children]]
+kind = "image"
+id = "img_right"
+rect = [512, 0, 1024, 288]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [534, 158, 708, 288]
+
+[[root.children]]
+kind = "text"
+id = "str_intro"
+rect = [24, 190, 1000, 254]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true

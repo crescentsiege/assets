@@ -1,0 +1,7 @@
+skeleton="npc/healer/resident.skel.glb"
+timeline="npc/healer/base.timeline.glb"
+clips="npc/healer/base.csclips"
+[lod]
+thresholds=[[9.71486, 18.21536, 36.43073, 72.86146]]
+[parts]
+upper="npc/lamp-nurse/body.part.glb"

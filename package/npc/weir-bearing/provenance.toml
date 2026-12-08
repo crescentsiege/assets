@@ -1,0 +1,11 @@
+[[file]]
+path = "*"
+made_by = "script"
+script = "src/front/gate_bearing.py"
+command = ["python3", "src/front/gate_bearing.py"]
+tools = ["Python", "NumPy"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

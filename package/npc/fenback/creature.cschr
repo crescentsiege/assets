@@ -1,0 +1,9 @@
+skeleton = "npc/fenback/creature.skel.glb"
+timeline = "npc/fenback/base.timeline.glb"
+clips = "npc/fenback/base.csclips"
+
+[lod]
+thresholds = [[7.04474, 13.20889, 26.41777, 52.83554]]
+
+[parts]
+upper = "npc/fenback/body.part.glb"

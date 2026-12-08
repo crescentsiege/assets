@@ -1,0 +1,39 @@
+[[row]]
+id = 1
+key = "strength"
+
+[[row]]
+id = 2
+key = "agility"
+
+[[row]]
+id = 3
+key = "intellect"
+
+[[row]]
+id = 4
+key = "spirit"
+
+[[row]]
+id = 101
+key = "free_stat_points"
+
+[[row]]
+id = 102
+key = "free_skill_points"
+
+[[row]]
+id = 103
+key = "national_points"
+
+[[row]]
+id = 104
+key = "national_points_month"
+
+[[row]]
+id = 105
+key = "move_speed"
+
+[[row]]
+id = 106
+key = "attack_speed"

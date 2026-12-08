@@ -1,0 +1,76 @@
+life = 0.38
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/rogue/bloom.ktx2"]
+life = 0.17859999999999998
+fade_in = 0.0247
+fade_out = 0.1368
+offset = [0, 0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 23.684210526315788
+[part.billboard]
+board_count = 1
+width = 1.56825
+height = 1.56825
+grow = [6.173684210526316, 6.173684210526316]
+grow_acceleration = [-11.372576177285318, -11.372576177285318]
+turn_rate = 1.0
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/rogue/cross-0.ktx2", "fx/starter/rogue/cross-1.ktx2", "fx/starter/rogue/cross-2.ktx2", "fx/starter/rogue/cross-3.ktx2", "fx/starter/rogue/cross-4.ktx2", "fx/starter/rogue/cross-5.ktx2", "fx/starter/rogue/cross-6.ktx2", "fx/starter/rogue/cross-7.ktx2", "fx/starter/rogue/cross-8.ktx2", "fx/starter/rogue/cross-9.ktx2"]
+life = 0.2356
+fade_in = 0.0247
+fade_out = 0.11399999999999999
+offset = [0, 0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 23.684210526315788
+[part.billboard]
+board_count = 1
+width = 1.275
+height = 1.275
+grow = [6.173684210526316, 6.173684210526316]
+grow_acceleration = [-11.372576177285318, -11.372576177285318]
+turn_rate = 1.0
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/starter/rogue/mote-0.ktx2"]
+life = 0.1178
+fade_in = 0.001
+fade_out = 0.11019999999999999
+offset = [0, 0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+[part.particle]
+max_particles = 36
+no_thinning = true
+emit = "spread"
+burst = 16
+emit_interval = 0.038000000000000006
+size_min = 0.105
+size_max = 0.23
+life_min = 0.11171999999999999
+life_max = 0.1596
+box_min = [-0.0825, -0.07, -0.0825]
+box_max = [0.0825, 0.1, 0.0825]
+emit_direction = [0, 1, 0]
+spread = 165
+speed = 4.1
+gravity = 3.3
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#e5f0ceff", "#fffff2ff", "#70ab99e8", "#70ab9975", "#70ab9900"]

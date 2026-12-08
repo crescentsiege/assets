@@ -1,0 +1,24 @@
+[[file]]
+path = "reach.png"
+made_by = "generated-image"
+tools = ["OpenAI ImageGen (image_gen.imagegen)"]
+model = "gpt-image"
+request_id = "exec-a17da98a-8971-43ae-af04-3e381ec87a40"
+generation_id = "020f2008-3ae3-4c91-826c-11a12e6859a4"
+prompt = "Original painted material atlas for a small temperate lunar valley settlement. Perfectly square canvas, a strict 3 by 3 grid of equally sized square flat material studies, no gutters or lettering. Across row one: pale limestone masonry laid in irregular horizontal courses with lavender mortar and moss; weathered vertical warm oak planks and knots; overlapping pointed slate-blue roof shingles with crisp pale worn lips. Across row two: creamy plaster with fine cracks and peach reflected light; flat orthographic arched leaded amber window framed in dark carved oak filling its square; plaited indigo fabric with a fine silver embroidered crescent pattern. Across row three: gnarled dark brown bark with moss; dense canopy of overlapping broad beech leaves in teal-green and gold light, close up without sky; dense dark spruce needle sprays with silvery green wisps, filling every edge. Hand-painted opaque gouache, broad brush shapes, illuminated edges, cool ambient shadows, tactile grain, legible from a distance. Materials only, no buildings, scene, text, labels, margins or watermark."
+texture_script = "src/reach/village.py"
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "masonry.png"
+made_by = "generated-image"
+tools = ["OpenAI ImageGen (image_gen.imagegen)"]
+model = "gpt-image"
+request_id = "exec-3ad4918f-7b25-4e01-b723-0e4b972ecfb3"
+prompt = "A square architectural diffuse material painter's study, divided at exactly half width and half height into four equal edge-to-edge square samples, with no borders or text. Top left: flat front elevation of a broad five-metre expanse of warm ivory limewashed cottage plaster. Restrained chalky trowel strokes, soft mottling in oyster and oatmeal, a few pinholes and quiet repairs. Top right: broad front elevation of a rustic grey-brown fieldstone footing. Irregular elongated boulders interlock among smaller packing stones, sandy grey recessed mortar, roughly five horizontal courses in the square. Bottom left: close surface of dark weathered quarter-sawn oak, vertical silvery grain, deep umber fissures, worn ridges and a few old knots, unvarnished. Bottom right: ancient grey ochre ashlar ruin masonry, an irregular bond of weathered large quarried blocks, corners spalled, long forked fissures and lichens in recessed mortar. Restrained original hand-painted gouache for low-poly fantasy architecture, diffuse daylight, tactile and matte. Each material fills its entire quadrant. Flat orthographic swatches, no buildings or perspective, no pink or violet stone, no marble veining, no frames, no labels."
+texture_script = "src/reach/building_paint.py"
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

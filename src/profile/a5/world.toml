@@ -1,0 +1,7 @@
+[level]
+experience_mode = "cumulative"
+max = 30
+
+[respawn]
+protect_time = 8
+sources = ["saved_bind", "table", "bind", "start"]

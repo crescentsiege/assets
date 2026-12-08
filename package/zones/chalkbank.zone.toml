@@ -1,0 +1,4190 @@
+terrain="terrain/chalkbank.csterrain"
+ray_top=90
+[grid]
+sub_cell_size=2
+sub_cells_per_cell=8
+
+[[objects]]
+shape="obj/blocking/chalkbank/wharf-crane.glb"
+position=[48.0, 4.5453, 37.0]
+rotation=[0, -0.3007058, 0, 0.95371695]
+scale=[1, 1, 1]
+
+[[objects]]
+shape="obj/blocking/chalkbank/weigh-table.glb"
+position=[53.0, 5.2752, 46.0]
+rotation=[0, 0.12186934, 0, 0.99254615]
+scale=[1, 1, 1]
+event_id=502
+
+[[objects]]
+shape="obj/blocking/chalkbank/datum-stone.glb"
+position=[84.0, 13.3555, 103.0]
+rotation=[0, 0.15643447, 0, 0.98768834]
+scale=[1, 1, 1]
+event_id=501
+
+[[objects]]
+shape="obj/blocking/chalkbank/lime-kiln.glb"
+position=[165.0, 14.507, 109.0]
+rotation=[0, -0.11320321, 0, 0.99357186]
+scale=[1, 1, 1]
+
+[[objects]]
+shape="obj/blocking/chalkbank/spoil-sledge.glb"
+position=[108.0, 25.8929, 135.0]
+rotation=[0, 0.21643961, 0, 0.97629601]
+scale=[1, 1, 1]
+
+[[objects]]
+shape="obj/blocking/chalkbank/rake-rack.glb"
+position=[159.0, 15.3279, 112.0]
+rotation=[0, 0.11320321, 0, 0.99357186]
+scale=[1, 1, 1]
+event_id=503
+
+[[objects]]
+shape="obj/blocking/chalkbank/bench-beacon.glb"
+position=[176.0, 27.9023, 184.0]
+rotation=[0, -0.08715574, 0, 0.9961947]
+scale=[1, 1, 1]
+
+[[objects]]
+shape="obj/blocking/chalkbank/datum-stone.glb"
+position=[83.0, 10.9601, 92.0]
+rotation=[0, 0.09584575, 0, 0.9953962]
+scale=[0.6, 0.6, 0.6]
+
+[[objects]]
+shape="obj/blocking/chalkbank/datum-stone.glb"
+position=[92.0, 18.0942, 112.0]
+rotation=[0, 0.09584575, 0, 0.9953962]
+scale=[0.6, 0.6, 0.6]
+
+[[objects]]
+shape="obj/blocking/chalkbank/datum-stone.glb"
+position=[103.0, 23.0424, 125.0]
+rotation=[0, 0.09584575, 0, 0.9953962]
+scale=[0.6, 0.6, 0.6]
+
+[[objects]]
+shape="obj/blocking/chalkbank/datum-stone.glb"
+position=[117.0, 29.0806, 151.0]
+rotation=[0, 0.09584575, 0, 0.9953962]
+scale=[0.6, 0.6, 0.6]
+
+[[objects]]
+shape="obj/blocking/chalkbank/datum-stone.glb"
+position=[151.0, 26.774, 166.0]
+rotation=[0, 0.09584575, 0, 0.9953962]
+scale=[0.6, 0.6, 0.6]
+
+[[objects]]
+shape="obj/blocking/chalkbank/datum-stone.glb"
+position=[183.0, 25.79, 156.0]
+rotation=[0, 0.09584575, 0, 0.9953962]
+scale=[0.6, 0.6, 0.6]
+
+[[objects]]
+shape="obj/blocking/chalkbank/chalk-bench.glb"
+position=[132.0, 16.0, 123.0]
+rotation=[0, 0.0, 0, 1.0]
+scale=[1, 1, 1]
+
+[[objects]]
+shape="obj/blocking/lockyard/net-shed.glb"
+position=[58.0, 5.5764, 48.0]
+rotation=[0, -0.18223553, 0, 0.98325491]
+scale=[0.93, 0.93, 0.93]
+
+[[objects]]
+shape="obj/blocking/sedge/rope-punt.glb"
+position=[43.0, 2.85, 31.0]
+rotation=[0, 0.5591929, 0, 0.82903757]
+scale=[0.95, 0.95, 0.95]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[139.1061, 12.8887, 3.8901]
+rotation=[0, 0.0, 0, 1.0]
+scale=[1.17272, 1.17272, 1.17272]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[32.3762, 12.9296, 1.287]
+rotation=[0, 0.25038, 0, 0.96814764]
+scale=[1.34173, 1.34173, 1.34173]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[65.0255, 4.1421, 6.7115]
+rotation=[0, 0.48480962, 0, 0.87461971]
+scale=[1.35185, 1.35185, 1.35185]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[170.3153, 10.7522, 2.7195]
+rotation=[0, 0.68835458, 0, 0.72537437]
+scale=[1.31378, 1.31378, 1.31378]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[230.5413, 12.088, 3.9096]
+rotation=[0, 0.8480481, 0, 0.52991926]
+scale=[1.02344, 1.02344, 1.02344]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[216.3037, 9.0598, 6.9236]
+rotation=[0, 0.95371695, 0, 0.3007058]
+scale=[1.02748, 1.02748, 1.02748]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[152.6735, 11.2296, 4.086]
+rotation=[0, 0.99862953, 0, 0.05233596]
+scale=[1.38013, 1.38013, 1.38013]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[125.3084, 11.5041, 5.2763]
+rotation=[0, 0.9799247, 0, -0.19936793]
+scale=[1.12744, 1.12744, 1.12744]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[20.4134, 12.3502, 3.0354]
+rotation=[0, 0.89879405, 0, -0.43837115]
+scale=[1.0637, 1.0637, 1.0637]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[126.7384, 14.5773, 2.3651]
+rotation=[0, 0.76040597, 0, -0.64944805]
+scale=[1.13056, 1.13056, 1.13056]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[216.1783, 12.059, 2.9327]
+rotation=[0, 0.57357644, 0, -0.81915204]
+scale=[1.13711, 1.13711, 1.13711]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[84.6663, 7.2182, 3.385]
+rotation=[0, 0.35020738, 0, -0.93667219]
+scale=[1.53447, 1.53447, 1.53447]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[66.5831, 7.811, 1.8247]
+rotation=[0, 0.10452846, 0, -0.9945219]
+scale=[1.08282, 1.08282, 1.08282]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[141.5758, 13.8123, 2.8758]
+rotation=[0, -0.14780941, 0, -0.98901586]
+scale=[1.33997, 1.33997, 1.33997]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[99.4699, 7.4064, 5.8762]
+rotation=[0, -0.39073113, 0, -0.92050485]
+scale=[1.2557, 1.2557, 1.2557]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[176.273, 7.1753, 6.3449]
+rotation=[0, -0.60876143, 0, -0.79335334]
+scale=[1.21901, 1.21901, 1.21901]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[111.1577, 11.6242, 3.3359]
+rotation=[0, -0.78801075, 0, -0.61566148]
+scale=[1.37612, 1.37612, 1.37612]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[167.1379, 10.8041, 2.9172]
+rotation=[0, -0.91706007, 0, -0.39874907]
+scale=[1.32722, 1.32722, 1.32722]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[138.0463, 10.324, 6.3032]
+rotation=[0, -0.98768834, 0, -0.15643447]
+scale=[1.26398, 1.26398, 1.26398]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[119.216, 10.8065, 5.4651]
+rotation=[0, -0.9953962, 0, 0.09584575]
+scale=[1.4431, 1.4431, 1.4431]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[74.71, 8.2921, 1.0712]
+rotation=[0, -0.93969262, 0, 0.34202014]
+scale=[1.26846, 1.26846, 1.26846]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[145.9686, 12.5466, 3.6286]
+rotation=[0, -0.82412619, 0, 0.56640624]
+scale=[1.14564, 1.14564, 1.14564]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[250.1234, 20.068, 4.9373]
+rotation=[0, -0.65605903, 0, 0.75470958]
+scale=[1.40154, 1.40154, 1.40154]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[124.3241, 11.5225, 5.1985]
+rotation=[0, -0.44619781, 0, 0.89493436]
+scale=[1.38077, 1.38077, 1.38077]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[211.3734, 10.7499, 4.2496]
+rotation=[0, -0.20791169, 0, 0.9781476]
+scale=[1.06891, 1.06891, 1.06891]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[56.1973, 7.279, 3.5697]
+rotation=[0, 0.04361939, 0, 0.99904822]
+scale=[1.31445, 1.31445, 1.31445]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[61.2071, 6.7442, 3.64]
+rotation=[0, 0.2923717, 0, 0.95630476]
+scale=[1.56617, 1.56617, 1.56617]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[121.205, 14.613, 1.8111]
+rotation=[0, 0.52249856, 0, 0.85264016]
+scale=[1.34697, 1.34697, 1.34697]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[240.6627, 13.3877, 4.9395]
+rotation=[0, 0.7193398, 0, 0.69465837]
+scale=[1.11756, 1.11756, 1.11756]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[52.1697, 6.2585, 5.4292]
+rotation=[0, 0.8703557, 0, 0.49242356]
+scale=[1.1027, 1.1027, 1.1027]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[16.8086, 10.1272, 6.1449]
+rotation=[0, 0.96592583, 0, 0.25881905]
+scale=[1.14766, 1.14766, 1.14766]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[223.7426, 9.7178, 6.5881]
+rotation=[0, 0.99996192, 0, 0.00872654]
+scale=[1.4052, 1.4052, 1.4052]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[41.6401, 11.5155, 1.1409]
+rotation=[0, 0.97029573, 0, -0.2419219]
+scale=[1.39329, 1.39329, 1.39329]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[223.9154, 13.4945, 1.6796]
+rotation=[0, 0.87881711, 0, -0.47715876]
+scale=[0.98979, 0.98979, 0.98979]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[99.5112, 11.2657, 1.1008]
+rotation=[0, 0.7313537, 0, -0.68199836]
+scale=[1.34801, 1.34801, 1.34801]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[181.4729, 6.7921, 6.8885]
+rotation=[0, 0.53729961, 0, -0.84339145]
+scale=[1.0204, 1.0204, 1.0204]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[98.2982, 10.9028, 1.2597]
+rotation=[0, 0.30901699, 0, -0.95105652]
+scale=[1.3238, 1.3238, 1.3238]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[211.6583, 8.7709, 6.9141]
+rotation=[0, 0.06104854, 0, -0.9981348]
+scale=[1.04047, 1.04047, 1.04047]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[190.3727, 7.6266, 6.4298]
+rotation=[0, -0.190809, 0, -0.98162718]
+scale=[1.01604, 1.01604, 1.01604]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[241.8235, 12.9575, 6.4673]
+rotation=[0, -0.4305111, 0, -0.90258528]
+scale=[1.45092, 1.45092, 1.45092]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[238.8729, 15.2107, 1.1173]
+rotation=[0, -0.64278761, 0, -0.76604444]
+scale=[1.36211, 1.36211, 1.36211]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[192.7316, 7.7892, 6.4197]
+rotation=[0, -0.81411552, 0, -0.58070296]
+scale=[1.20332, 1.20332, 1.20332]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[217.8388, 10.4534, 5.1984]
+rotation=[0, -0.93358043, 0, -0.35836795]
+scale=[1.23126, 1.23126, 1.23126]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[98.4232, 6.962, 6.2156]
+rotation=[0, -0.99357186, 0, -0.11320321]
+scale=[1.4564, 1.4564, 1.4564]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[32.2575, 12.2594, 2.0425]
+rotation=[0, -0.99026807, 0, 0.1391731]
+scale=[1.13254, 1.13254, 1.13254]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[10.0968, 13.6721, 6.9781]
+rotation=[0, -0.92387953, 0, 0.38268343]
+scale=[1.34591, 1.34591, 1.34591]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[139.9569, 14.9647, 1.9409]
+rotation=[0, -0.79863551, 0, 0.60181502]
+scale=[0.9773, 0.9773, 0.9773]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[97.4363, 10.6303, 1.3972]
+rotation=[0, -0.62251464, 0, 0.78260816]
+scale=[1.13514, 1.13514, 1.13514]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[148.6819, 9.4068, 6.208]
+rotation=[0, -0.40673664, 0, 0.91354546]
+scale=[1.22029, 1.22029, 1.22029]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[200.4394, 11.2849, 2.5604]
+rotation=[0, -0.16504761, 0, 0.9862856]
+scale=[1.33195, 1.33195, 1.33195]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[195.7821, 7.7679, 6.7204]
+rotation=[0, 0.08715574, 0, 0.9961947]
+scale=[1.59658, 1.59658, 1.59658]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[35.4451, 12.4345, 1.314]
+rotation=[0, 0.33380686, 0, 0.94264149]
+scale=[1.17314, 1.17314, 1.17314]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[191.7448, 10.0091, 3.552]
+rotation=[0, 0.5591929, 0, 0.82903757]
+scale=[1.39897, 1.39897, 1.39897]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[229.6481, 14.19, 1.1833]
+rotation=[0, 0.74895572, 0, 0.66262005]
+scale=[1.10851, 1.10851, 1.10851]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[15.1971, 15.3241, 2.0742]
+rotation=[0, 0.89100652, 0, 0.4539905]
+scale=[1.29834, 1.29834, 1.29834]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[184.455, 7.9837, 5.6225]
+rotation=[0, 0.97629601, 0, 0.21643961]
+scale=[1.05453, 1.05453, 1.05453]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[45.6417, 10.6376, 1.3249]
+rotation=[0, 0.99939083, 0, -0.0348995]
+scale=[1.17637, 1.17637, 1.17637]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[137.2101, 13.1777, 3.7284]
+rotation=[0, 0.95881973, 0, -0.28401534]
+scale=[1.18385, 1.18385, 1.18385]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[151.1913, 14.1851, 1.5398]
+rotation=[0, 0.8571673, 0, -0.51503807]
+scale=[1.11072, 1.11072, 1.11072]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[169.7591, 10.4205, 3.1039]
+rotation=[0, 0.70090926, 0, -0.71325045]
+scale=[1.21351, 1.21351, 1.21351]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[199.305, 8.4624, 6.1531]
+rotation=[0, 0.5, 0, -0.8660254]
+scale=[1.41162, 1.41162, 1.41162]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[215.3792, 10.257, 5.2567]
+rotation=[0, 0.26723838, 0, -0.96363045]
+scale=[1.59885, 1.59885, 1.59885]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[49.4189, 7.2831, 4.6187]
+rotation=[0, 0.01745241, 0, -0.9998477]
+scale=[1.00911, 1.00911, 1.00911]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[124.9882, 13.6252, 3.1742]
+rotation=[0, -0.23344536, 0, -0.97236992]
+scale=[1.46288, 1.46288, 1.46288]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[187.6808, 10.613, 2.5946]
+rotation=[0, -0.46947156, 0, -0.88294759]
+scale=[1.3508, 1.3508, 1.3508]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[43.2753, 7.8514, 5.087]
+rotation=[0, -0.67559021, 0, -0.73727734]
+scale=[1.42611, 1.42611, 1.42611]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[215.4405, 11.9077, 3.0694]
+rotation=[0, -0.83867057, 0, -0.54463904]
+scale=[1.07299, 1.07299, 1.07299]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[43.9919, 8.7843, 3.8529]
+rotation=[0, -0.94832366, 0, -0.31730466]
+scale=[1.52644, 1.52644, 1.52644]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[192.8731, 9.1606, 4.6992]
+rotation=[0, -0.99756405, 0, -0.06975647]
+scale=[1.05, 1.05, 1.05]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[193.9367, 8.5076, 5.6114]
+rotation=[0, -0.98325491, 0, 0.18223553]
+scale=[1.08041, 1.08041, 1.08041]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[167.5869, 10.9414, 2.7388]
+rotation=[0, -0.90630779, 0, 0.42261826]
+scale=[1.30332, 1.30332, 1.30332]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[155.0503, 10.3681, 4.6104]
+rotation=[0, -0.77162458, 0, 0.63607822]
+scale=[1.31165, 1.31165, 1.31165]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[191.6955, 11.9741, 1.0819]
+rotation=[0, -0.58778525, 0, 0.80901699]
+scale=[0.98015, 0.98015, 0.98015]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[21.8611, 12.0266, 3.3194]
+rotation=[0, -0.36650123, 0, 0.93041757]
+scale=[1.28803, 1.28803, 1.28803]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[11.8428, 14.5038, 5.0954]
+rotation=[0, -0.12186934, 0, 0.99254615]
+scale=[1.46666, 1.46666, 1.46666]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[91.4449, 7.8069, 3.7374]
+rotation=[0, 0.13052619, 0, 0.99144486]
+scale=[1.33375, 1.33375, 1.33375]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[160.8593, 10.4179, 3.9136]
+rotation=[0, 0.37460659, 0, 0.92718385]
+scale=[1.55476, 1.55476, 1.55476]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[50.0361, 7.6912, 4.0201]
+rotation=[0, 0.59482279, 0, 0.80385686]
+scale=[1.34439, 1.34439, 1.34439]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[149.9699, 11.1743, 4.4485]
+rotation=[0, 0.77714596, 0, 0.62932039]
+scale=[0.99892, 0.99892, 0.99892]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[216.4405, 13.1344, 1.5302]
+rotation=[0, 0.90996127, 0, 0.41469324]
+scale=[1.1047, 1.1047, 1.1047]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[105.863, 8.038, 6.3995]
+rotation=[0, 0.98480775, 0, 0.17364818]
+scale=[1.5906, 1.5906, 1.5906]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[198.6949, 8.1095, 6.555]
+rotation=[0, 0.99691733, 0, -0.0784591]
+scale=[1.21299, 1.21299, 1.21299]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[110.1829, 9.0087, 6.0819]
+rotation=[0, 0.94551858, 0, -0.32556815]
+scale=[1.42952, 1.42952, 1.42952]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[157.09, 10.7779, 3.9905]
+rotation=[0, 0.83388582, 0, -0.55193699]
+scale=[1.30267, 1.30267, 1.30267]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[207.4194, 11.1985, 3.2916]
+rotation=[0, 0.66913061, 0, -0.74314483]
+scale=[1.47443, 1.47443, 1.47443]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[128.6859, 14.9248, 2.1329]
+rotation=[0, 0.46174861, 0, -0.88701083]
+scale=[1.05335, 1.05335, 1.05335]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[122.603, 10.6173, 5.9763]
+rotation=[0, 0.22495105, 0, -0.97437006]
+scale=[1.19591, 1.19591, 1.19591]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[119.4422, 12.5202, 3.7266]
+rotation=[0, -0.02617695, 0, -0.99965732]
+scale=[1.55223, 1.55223, 1.55223]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[193.5623, 9.4819, 4.3439]
+rotation=[0, -0.27563736, 0, -0.9612617]
+scale=[1.48247, 1.48247, 1.48247]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[158.9691, 13.0188, 1.6364]
+rotation=[0, -0.50753836, 0, -0.86162916]
+scale=[0.9792, 0.9792, 0.9792]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[32.4716, 12.386, 1.8701]
+rotation=[0, -0.70710678, 0, -0.70710678]
+scale=[1.53629, 1.53629, 1.53629]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[200.4432, 9.3844, 5.053]
+rotation=[0, -0.86162916, 0, -0.50753836]
+scale=[1.40982, 1.40982, 1.40982]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[200.4693, 9.3566, 5.0919]
+rotation=[0, -0.9612617, 0, -0.27563736]
+scale=[0.98578, 0.98578, 0.98578]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[62.3582, 5.5275, 5.0989]
+rotation=[0, -0.99965732, 0, -0.02617695]
+scale=[1.41396, 1.41396, 1.41396]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[134.4367, 10.9191, 5.9226]
+rotation=[0, -0.97437006, 0, 0.22495105]
+scale=[1.03137, 1.03137, 1.03137]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[212.5624, 10.173, 5.1248]
+rotation=[0, -0.88701083, 0, 0.46174861]
+scale=[1.31862, 1.31862, 1.31862]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[192.793, 10.3372, 3.2064]
+rotation=[0, -0.74314483, 0, 0.66913061]
+scale=[1.31858, 1.31858, 1.31858]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[118.3246, 9.6985, 6.5129]
+rotation=[0, -0.55193699, 0, 0.83388582]
+scale=[1.59436, 1.59436, 1.59436]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[47.9827, 10.2695, 1.2704]
+rotation=[0, -0.32556815, 0, 0.94551858]
+scale=[0.98977, 0.98977, 0.98977]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[196.7894, 10.4641, 3.3337]
+rotation=[0, -0.0784591, 0, 0.99691733]
+scale=[1.20689, 1.20689, 1.20689]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[153.0745, 13.8995, 1.5663]
+rotation=[0, 0.17364818, 0, 0.98480775]
+scale=[1.53306, 1.53306, 1.53306]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[148.0251, 12.2909, 3.6439]
+rotation=[0, 0.41469324, 0, 0.90996127]
+scale=[1.25412, 1.25412, 1.25412]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[23.9695, 9.2122, 6.148]
+rotation=[0, 0.62932039, 0, 0.77714596]
+scale=[1.20931, 1.20931, 1.20931]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[181.2907, 10.0386, 3.1342]
+rotation=[0, 0.80385686, 0, 0.59482279]
+scale=[1.17511, 1.17511, 1.17511]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[183.7382, 10.5414, 2.5729]
+rotation=[0, 0.92718385, 0, 0.37460659]
+scale=[1.1884, 1.1884, 1.1884]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[185.2475, 8.0586, 5.5713]
+rotation=[0, 0.99144486, 0, 0.13052619]
+scale=[1.46215, 1.46215, 1.46215]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[189.9227, 8.9163, 4.7975]
+rotation=[0, 0.99254615, 0, -0.12186934]
+scale=[1.01389, 1.01389, 1.01389]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[78.8832, 8.0263, 1.6603]
+rotation=[0, 0.93041757, 0, -0.36650123]
+scale=[1.34051, 1.34051, 1.34051]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[41.1304, 23.6772, 163.8571]
+rotation=[0, 0.4305111, 0, 0.90258528]
+scale=[1.20603, 1.20603, 1.20603]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[193.3234, 21.9868, 123.8139]
+rotation=[0, 0.77714596, 0, 0.62932039]
+scale=[1.4144, 1.4144, 1.4144]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[142.6443, 10.849, 72.1415]
+rotation=[0, 0.9781476, 0, -0.20791169]
+scale=[1.06454, 1.06454, 1.06454]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[46.4846, 28.7539, 209.4851]
+rotation=[0, -0.66262005, 0, 0.74895572]
+scale=[2.15042, 2.15042, 2.15042]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[66.3211, 8.7046, 70.6285]
+rotation=[0, 0.79335334, 0, -0.60876143]
+scale=[1.82626, 1.82626, 1.82626]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[30.7968, 37.4958, 245.1298]
+rotation=[0, -0.99357186, 0, -0.11320321]
+scale=[1.31207, 1.31207, 1.31207]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[50.0595, 30.7123, 230.004]
+rotation=[0, 0.4539905, 0, -0.89100652]
+scale=[1.63309, 1.63309, 1.63309]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[34.5516, 8.3691, 78.5878]
+rotation=[0, 0.02617695, 0, -0.99965732]
+scale=[1.68734, 1.68734, 1.68734]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[112.1928, 11.9137, 86.5999]
+rotation=[0, -0.39874907, 0, -0.91706007]
+scale=[1.07452, 1.07452, 1.07452]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[157.4196, 25.5104, 156.6266]
+rotation=[0, -0.40673664, 0, -0.91354546]
+scale=[1.95606, 1.95606, 1.95606]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[57.2501, 6.5966, 55.7469]
+rotation=[0, -0.76040597, 0, -0.64944805]
+scale=[1.7113, 1.7113, 1.7113]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[9.5642, 32.6531, 200.3517]
+rotation=[0, 0.69465837, 0, -0.7193398]
+scale=[0.87876, 0.87876, 0.87876]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[216.6841, 31.7551, 206.8854]
+rotation=[0, -0.98325491, 0, 0.18223553]
+scale=[1.9186, 1.9186, 1.9186]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[90.6126, 20.2997, 120.8363]
+rotation=[0, -0.80901699, 0, 0.58778525]
+scale=[1.82829, 1.82829, 1.82829]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[105.7562, 45.2404, 252.6486]
+rotation=[0, -0.90258528, 0, -0.4305111]
+scale=[1.24856, 1.24856, 1.24856]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[107.8182, 31.9168, 229.8753]
+rotation=[0, -0.98480775, 0, -0.17364818]
+scale=[0.81981, 0.81981, 0.81981]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[116.851, 9.3004, 67.8207]
+rotation=[0, -0.05233596, 0, 0.99862953]
+scale=[1.83297, 1.83297, 1.83297]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[110.4467, 11.6583, 86.6872]
+rotation=[0, 0.7313537, 0, 0.68199836]
+scale=[1.99786, 1.99786, 1.99786]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[87.5096, 26.0623, 179.5214]
+rotation=[0, 0.74314483, 0, 0.66913061]
+scale=[1.10737, 1.10737, 1.10737]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[222.0695, 10.0788, 59.5739]
+rotation=[0, 0.95881973, 0, 0.28401534]
+scale=[1.78205, 1.78205, 1.78205]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[37.9357, 26.0291, 187.7445]
+rotation=[0, -0.2419219, 0, -0.97029573]
+scale=[1.02051, 1.02051, 1.02051]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[64.5166, 20.9178, 138.7053]
+rotation=[0, 0.98768834, 0, -0.15643447]
+scale=[1.6371, 1.6371, 1.6371]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[159.1075, 41.3695, 247.6288]
+rotation=[0, 0.01745241, 0, -0.9998477]
+scale=[1.06825, 1.06825, 1.06825]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[179.3863, 25.3325, 151.6566]
+rotation=[0, 0.0784591, 0, -0.99691733]
+scale=[1.89682, 1.89682, 1.89682]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[10.087, 33.3188, 209.6234]
+rotation=[0, -0.99939083, 0, 0.0348995]
+scale=[0.99104, 0.99104, 0.99104]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[172.712, 31.9473, 221.0039]
+rotation=[0, 0.46174861, 0, -0.88701083]
+scale=[1.54379, 1.54379, 1.54379]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[185.357, 21.9145, 125.5547]
+rotation=[0, -0.35836795, 0, -0.93358043]
+scale=[1.82768, 1.82768, 1.82768]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[87.9215, 22.338, 139.0694]
+rotation=[0, -0.95105652, 0, -0.30901699]
+scale=[1.20907, 1.20907, 1.20907]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[34.7037, 38.9344, 246.9156]
+rotation=[0, 0.92050485, 0, 0.39073113]
+scale=[0.96784, 0.96784, 0.96784]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[33.0235, 7.4278, 69.5539]
+rotation=[0, -0.52249856, 0, 0.85264016]
+scale=[1.22235, 1.22235, 1.22235]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[142.3141, 27.8387, 166.9986]
+rotation=[0, -0.80385686, 0, -0.59482279]
+scale=[1.90741, 1.90741, 1.90741]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[84.2435, 21.4049, 133.1877]
+rotation=[0, -0.10452846, 0, 0.9945219]
+scale=[1.90263, 1.90263, 1.90263]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[5.2317, 19.6224, 101.3741]
+rotation=[0, -0.99965732, 0, -0.02617695]
+scale=[1.10719, 1.10719, 1.10719]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[81.0676, 7.0594, 55.8515]
+rotation=[0, 0.70710678, 0, 0.70710678]
+scale=[1.01136, 1.01136, 1.01136]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[16.4364, 8.3488, 72.325]
+rotation=[0, 0.94264149, 0, 0.33380686]
+scale=[1.91462, 1.91462, 1.91462]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[247.7172, 35.4307, 173.9628]
+rotation=[0, 0.74314483, 0, 0.66913061]
+scale=[1.16499, 1.16499, 1.16499]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[178.486, 25.4844, 153.6603]
+rotation=[0, 0.85264016, 0, -0.52249856]
+scale=[1.76601, 1.76601, 1.76601]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[200.7248, 27.4267, 172.3772]
+rotation=[0, 0.46947156, 0, 0.88294759]
+scale=[1.62246, 1.62246, 1.62246]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[62.2664, 25.4905, 175.7312]
+rotation=[0, 0.13052619, 0, -0.99144486]
+scale=[1.98592, 1.98592, 1.98592]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[167.4912, 25.4155, 156.5281]
+rotation=[0, -0.68835458, 0, -0.72537437]
+scale=[1.57401, 1.57401, 1.57401]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[96.6955, 11.6822, 95.0221]
+rotation=[0, -0.93358043, 0, -0.35836795]
+scale=[1.44504, 1.44504, 1.44504]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[142.256, 30.1307, 201.6037]
+rotation=[0, -0.23344536, 0, 0.97236992]
+scale=[2.19685, 2.19685, 2.19685]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[235.9584, 8.1951, 42.4857]
+rotation=[0, -0.8660254, 0, 0.5]
+scale=[1.81639, 1.81639, 1.81639]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[4.1445, 15.769, 57.0188]
+rotation=[0, 0.9998477, 0, -0.01745241]
+scale=[0.9193, 0.9193, 0.9193]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[178.183, 31.9263, 220.3928]
+rotation=[0, -0.15643447, 0, 0.98768834]
+scale=[1.95016, 1.95016, 1.95016]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[230.7618, 28.947, 179.1482]
+rotation=[0, 0.28401534, 0, 0.95881973]
+scale=[1.61072, 1.61072, 1.61072]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[107.6877, 26.8526, 180.3986]
+rotation=[0, -0.81915204, 0, 0.57357644]
+scale=[2.20283, 2.20283, 2.20283]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[42.6464, 26.7544, 192.1761]
+rotation=[0, 0.66913061, 0, 0.74314483]
+scale=[1.61909, 1.61909, 1.61909]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[250.7827, 40.4089, 201.7612]
+rotation=[0, -0.78801075, 0, 0.61566148]
+scale=[1.30073, 1.30073, 1.30073]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[91.2109, 26.502, 184.3453]
+rotation=[0, 0.99862953, 0, -0.05233596]
+scale=[1.3018, 1.3018, 1.3018]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[151.5617, 37.2267, 242.9949]
+rotation=[0, 0.87881711, 0, -0.47715876]
+scale=[1.24599, 1.24599, 1.24599]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[41.8731, 29.0061, 214.1846]
+rotation=[0, 0.65605903, 0, 0.75470958]
+scale=[1.06394, 1.06394, 1.06394]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[218.343, 13.3701, 87.4077]
+rotation=[0, -0.99357186, 0, -0.11320321]
+scale=[1.39323, 1.39323, 1.39323]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[17.0434, 28.1003, 207.8264]
+rotation=[0, 0.95105652, 0, 0.30901699]
+scale=[1.42248, 1.42248, 1.42248]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[221.8196, 13.182, 84.7008]
+rotation=[0, 0.18223553, 0, -0.98325491]
+scale=[1.8037, 1.8037, 1.8037]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[134.0929, 28.7295, 168.527]
+rotation=[0, 0.43837115, 0, 0.89879405]
+scale=[2.17764, 2.17764, 2.17764]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[179.5048, 15.9843, 113.706]
+rotation=[0, -0.66913061, 0, -0.74314483]
+scale=[1.24196, 1.24196, 1.24196]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[171.7986, 24.8187, 148.8874]
+rotation=[0, -0.99965732, 0, 0.02617695]
+scale=[1.21549, 1.21549, 1.21549]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[114.5006, 28.7845, 201.5599]
+rotation=[0, -0.15643447, 0, 0.98768834]
+scale=[0.84668, 0.84668, 0.84668]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[155.8174, 41.0824, 247.4919]
+rotation=[0, 0.11320321, 0, 0.99357186]
+scale=[1.05137, 1.05137, 1.05137]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[180.7248, 43.9846, 249.5041]
+rotation=[0, 0.37460659, 0, 0.92718385]
+scale=[1.22345, 1.22345, 1.22345]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[61.8947, 25.3429, 174.6778]
+rotation=[0, -0.60876143, 0, 0.79335334]
+scale=[1.57726, 1.57726, 1.57726]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[193.9399, 19.6353, 116.618]
+rotation=[0, -0.20791169, 0, 0.9781476]
+scale=[1.9001, 1.9001, 1.9001]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[158.3325, 12.8968, 92.7382]
+rotation=[0, -0.00872654, 0, -0.99996192]
+scale=[1.30377, 1.30377, 1.30377]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[203.3393, 9.8, 61.076]
+rotation=[0, 0.23344536, 0, 0.97236992]
+scale=[1.53892, 1.53892, 1.53892]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[14.7502, 23.7783, 142.6147]
+rotation=[0, 0.62932039, 0, 0.77714596]
+scale=[1.99468, 1.99468, 1.99468]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[253.4863, 38.6462, 162.5715]
+rotation=[0, -0.68835458, 0, -0.72537437]
+scale=[0.96482, 0.96482, 0.96482]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[181.8713, 32.2621, 222.506]
+rotation=[0, 1.0, 0, -0.0]
+scale=[1.16545, 1.16545, 1.16545]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[142.2196, 9.7576, 65.5312]
+rotation=[0, 0.65605903, 0, -0.75470958]
+scale=[1.72701, 1.72701, 1.72701]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[236.6878, 32.4559, 211.6274]
+rotation=[0, 0.62932039, 0, -0.77714596]
+scale=[1.75439, 1.75439, 1.75439]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[212.7306, 20.6635, 114.5155]
+rotation=[0, 0.23344536, 0, -0.97236992]
+scale=[1.24683, 1.24683, 1.24683]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[2.3124, 20.6205, 91.6905]
+rotation=[0, 0.9945219, 0, -0.10452846]
+scale=[0.99622, 0.99622, 0.99622]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[189.2929, 26.7673, 167.1978]
+rotation=[0, -0.89100652, 0, -0.4539905]
+scale=[1.5974, 1.5974, 1.5974]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[89.2031, 23.2987, 147.5585]
+rotation=[0, -0.91354546, 0, 0.40673664]
+scale=[1.98895, 1.98895, 1.98895]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[104.5127, 11.752, 91.7005]
+rotation=[0, -0.64944805, 0, 0.76040597]
+scale=[1.63052, 1.63052, 1.63052]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[147.3926, 31.6781, 220.0653]
+rotation=[0, 0.82903757, 0, 0.5591929]
+scale=[0.81955, 0.81955, 0.81955]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[253.5679, 37.1361, 145.773]
+rotation=[0, 0.50753836, 0, 0.86162916]
+scale=[1.16494, 1.16494, 1.16494]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[106.0252, 29.3161, 210.0671]
+rotation=[0, 0.18223553, 0, 0.98325491]
+scale=[1.92203, 1.92203, 1.92203]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[109.3225, 40.4564, 246.892]
+rotation=[0, 0.97437006, 0, 0.22495105]
+scale=[1.42858, 1.42858, 1.42858]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[87.341, 5.8421, 41.5386]
+rotation=[0, 0.58778525, 0, 0.80901699]
+scale=[1.46183, 1.46183, 1.46183]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[10.5173, 35.2946, 228.0148]
+rotation=[0, 0.83388582, 0, -0.55193699]
+scale=[1.27462, 1.27462, 1.27462]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[140.4959, 41.567, 248.6965]
+rotation=[0, 0.4305111, 0, -0.90258528]
+scale=[0.85487, 0.85487, 0.85487]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[109.602, 30.4016, 217.9392]
+rotation=[0, 0.25038, 0, 0.96814764]
+scale=[1.22586, 1.22586, 1.22586]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[242.2997, 46.0632, 251.4418]
+rotation=[0, -0.78801075, 0, -0.61566148]
+scale=[1.02859, 1.02859, 1.02859]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[178.9005, 7.6325, 35.0119]
+rotation=[0, 0.92387953, 0, -0.38268343]
+scale=[1.90118, 1.90118, 1.90118]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[99.7325, 6.7246, 46.6866]
+rotation=[0, 0.66913061, 0, -0.74314483]
+scale=[1.4519, 1.4519, 1.4519]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[29.8703, 7.151, 67.7857]
+rotation=[0, 0.28401534, 0, -0.95881973]
+scale=[1.8771, 1.8771, 1.8771]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[2.0536, 42.899, 243.5575]
+rotation=[0, 0.95881973, 0, 0.28401534]
+scale=[1.42999, 1.42999, 1.42999]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[224.6858, 16.6252, 103.5287]
+rotation=[0, 0.9998477, 0, 0.01745241]
+scale=[1.43788, 1.43788, 1.43788]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[107.163, 29.5847, 211.9894]
+rotation=[0, 0.8660254, 0, -0.5]
+scale=[1.28727, 1.28727, 1.28727]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[132.0192, 30.166, 205.5924]
+rotation=[0, -0.99691733, 0, -0.0784591]
+scale=[1.99814, 1.99814, 1.99814]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[209.7718, 24.4112, 144.0573]
+rotation=[0, -0.93358043, 0, 0.35836795]
+scale=[1.72895, 1.72895, 1.72895]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[185.7546, 7.7984, 33.7346]
+rotation=[0, -0.68835458, 0, 0.72537437]
+scale=[1.65897, 1.65897, 1.65897]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[138.6196, 40.0018, 246.7924]
+rotation=[0, -0.80901699, 0, 0.58778525]
+scale=[1.39348, 1.39348, 1.39348]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[68.4777, 44.5201, 253.7922]
+rotation=[0, 0.1391731, 0, 0.99026807]
+scale=[0.82537, 0.82537, 0.82537]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[190.9729, 12.8397, 95.3458]
+rotation=[0, 0.54463904, 0, 0.83867057]
+scale=[1.30762, 1.30762, 1.30762]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[49.3901, 29.8265, 219.8637]
+rotation=[0, -0.93969262, 0, -0.34202014]
+scale=[2.04858, 2.04858, 2.04858]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[117.6958, 27.9195, 170.7004]
+rotation=[0, -0.99691733, 0, 0.0784591]
+scale=[2.32261, 2.32261, 2.32261]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[160.1453, 43.2218, 249.8101]
+rotation=[0, 0.89493436, 0, -0.44619781]
+scale=[0.92183, 0.92183, 0.92183]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[139.4883, 32.3249, 230.467]
+rotation=[0, 0.9945219, 0, 0.10452846]
+scale=[1.97534, 1.97534, 1.97534]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[211.0804, 8.9031, 51.8085]
+rotation=[0, 0.94264149, 0, -0.33380686]
+scale=[1.48107, 1.48107, 1.48107]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[101.1071, 10.3614, 85.0638]
+rotation=[0, 0.70710678, 0, -0.70710678]
+scale=[1.05209, 1.05209, 1.05209]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[165.8103, 42.4739, 248.5042]
+rotation=[0, -0.97029573, 0, -0.2419219]
+scale=[1.19543, 1.19543, 1.19543]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[225.3072, 32.9606, 218.4859]
+rotation=[0, -0.47715876, 0, -0.87881711]
+scale=[0.8685, 0.8685, 0.8685]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[29.2134, 23.6764, 164.7601]
+rotation=[0, -0.10452846, 0, -0.9945219]
+scale=[1.44513, 1.44513, 1.44513]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[154.3002, 32.4776, 228.6821]
+rotation=[0, -0.83867057, 0, -0.54463904]
+scale=[1.93405, 1.93405, 1.93405]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[46.615, 22.3959, 152.5373]
+rotation=[0, -0.99144486, 0, -0.13052619]
+scale=[1.76147, 1.76147, 1.76147]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[49.5523, 22.1578, 150.7621]
+rotation=[0, 0.22495105, 0, -0.97437006]
+scale=[0.97925, 0.97925, 0.97925]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[22.5249, 37.4238, 245.057]
+rotation=[0, 0.58778525, 0, -0.80901699]
+scale=[0.86645, 0.86645, 0.86645]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[197.0576, 25.8397, 155.7773]
+rotation=[0, -0.72537437, 0, 0.68835458]
+scale=[1.26188, 1.26188, 1.26188]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[204.1012, 33.1362, 225.9663]
+rotation=[0, -0.43837115, 0, -0.89879405]
+scale=[1.34445, 1.34445, 1.34445]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[14.873, 25.4295, 161.4784]
+rotation=[0, -0.35836795, 0, 0.93358043]
+scale=[1.5749, 1.5749, 1.5749]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[179.1268, 34.6995, 238.5135]
+rotation=[0, 0.0784591, 0, 0.99691733]
+scale=[1.41246, 1.41246, 1.41246]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[44.5409, 21.6035, 145.1534]
+rotation=[0, 0.81411552, 0, -0.58070296]
+scale=[1.45587, 1.45587, 1.45587]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[125.0219, 11.5584, 77.1626]
+rotation=[0, 0.5, 0, 0.8660254]
+scale=[1.75223, 1.75223, 1.75223]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[169.5882, 28.8174, 193.0119]
+rotation=[0, 0.82412619, 0, 0.56640624]
+scale=[1.31241, 1.31241, 1.31241]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[105.5857, 32.1031, 231.5278]
+rotation=[0, 0.98768834, 0, 0.15643447]
+scale=[1.12045, 1.12045, 1.12045]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[170.0537, 31.7682, 219.6834]
+rotation=[0, 0.95881973, 0, -0.28401534]
+scale=[1.61496, 1.61496, 1.61496]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[93.4167, 22.1112, 131.7558]
+rotation=[0, 0.9945219, 0, 0.10452846]
+scale=[1.41196, 1.41196, 1.41196]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[244.1998, 45.4411, 250.5508]
+rotation=[0, -0.12186934, 0, -0.99254615]
+scale=[1.06516, 1.06516, 1.06516]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[239.6987, 10.1948, 47.8419]
+rotation=[0, -0.05233596, 0, -0.99862953]
+scale=[1.74193, 1.74193, 1.74193]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[9.5684, 22.4622, 121.6143]
+rotation=[0, -0.90258528, 0, 0.4305111]
+scale=[0.87918, 0.87918, 0.87918]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[27.7618, 16.1843, 123.9632]
+rotation=[0, -0.30901699, 0, 0.95105652]
+scale=[0.85819, 0.85819, 0.85819]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[226.9695, 29.6085, 184.6356]
+rotation=[0, 0.67559021, 0, 0.73727734]
+scale=[1.41061, 1.41061, 1.41061]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[2.2048, 36.1182, 181.195]
+rotation=[0, 0.69465837, 0, 0.7193398]
+scale=[0.98684, 0.98684, 0.98684]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[83.9182, 27.9845, 198.3789]
+rotation=[0, -0.96592583, 0, 0.25881905]
+scale=[1.3407, 1.3407, 1.3407]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[81.7059, 25.4005, 173.1679]
+rotation=[0, -0.76040597, 0, 0.64944805]
+scale=[1.16924, 1.16924, 1.16924]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[209.8129, 19.6249, 111.9706]
+rotation=[0, 0.20791169, 0, -0.9781476]
+scale=[0.87988, 0.87988, 0.87988]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[63.7391, 11.1494, 92.9452]
+rotation=[0, 0.01745241, 0, 0.9998477]
+scale=[0.83613, 0.83613, 0.83613]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[7.2395, 17.3709, 95.1132]
+rotation=[0, -0.56640624, 0, -0.82412619]
+scale=[1.0885, 1.0885, 1.0885]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[48.053, 41.2526, 250.0518]
+rotation=[0, -0.76604444, 0, -0.64278761]
+scale=[0.92084, 0.92084, 0.92084]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[197.7765, 28.1395, 180.919]
+rotation=[0, 0.4539905, 0, 0.89100652]
+scale=[1.24686, 1.24686, 1.24686]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[252.2374, 26.2146, 107.113]
+rotation=[0, -0.10452846, 0, 0.9945219]
+scale=[1.30031, 1.30031, 1.30031]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[3.8765, 26.2436, 119.5282]
+rotation=[0, 0.16504761, 0, 0.9862856]
+scale=[0.82186, 0.82186, 0.82186]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[176.6048, 43.533, 249.1277]
+rotation=[0, 0.64944805, 0, 0.76040597]
+scale=[0.80236, 0.80236, 0.80236]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[26.2725, 9.1541, 89.7252]
+rotation=[0, 0.99862953, 0, 0.05233596]
+scale=[1.35365, 1.35365, 1.35365]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[89.2574, 27.2914, 192.6309]
+rotation=[0, 0.4305111, 0, -0.90258528]
+scale=[1.89153, 1.89153, 1.89153]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[203.2884, 25.8074, 156.0543]
+rotation=[0, -0.4305111, 0, -0.90258528]
+scale=[1.72877, 1.72877, 1.72877]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[252.2917, 24.6346, 97.4938]
+rotation=[0, -0.88294759, 0, -0.46947156]
+scale=[0.80058, 0.80058, 0.80058]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[131.9096, 29.4737, 165.6152]
+rotation=[0, -0.54463904, 0, 0.83867057]
+scale=[2.32094, 2.32094, 2.32094]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[202.0056, 10.7601, 70.993]
+rotation=[0, -0.97236992, 0, -0.23344536]
+scale=[1.58353, 1.58353, 1.58353]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[93.4989, 27.5687, 195.8204]
+rotation=[0, -0.9781476, 0, 0.20791169]
+scale=[1.40569, 1.40569, 1.40569]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[59.6771, 22.3211, 152.0445]
+rotation=[0, -0.79335334, 0, 0.60876143]
+scale=[1.77221, 1.77221, 1.77221]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[95.4268, 24.1466, 150.0956]
+rotation=[0, -0.83388582, 0, -0.55193699]
+scale=[2.12776, 2.12776, 2.12776]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[134.0771, 29.7136, 198.8537]
+rotation=[0, -0.4539905, 0, 0.89100652]
+scale=[1.81238, 1.81238, 1.81238]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[122.328, 28.6552, 167.446]
+rotation=[0, -0.4305111, 0, 0.90258528]
+scale=[2.13916, 2.13916, 2.13916]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[109.664, 14.6966, 99.8586]
+rotation=[0, -0.20791169, 0, -0.9781476]
+scale=[1.09356, 1.09356, 1.09356]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[8.2726, 12.0232, 43.295]
+rotation=[0, -0.68199836, 0, -0.7313537]
+scale=[1.4053, 1.4053, 1.4053]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[133.6814, 28.826, 167.0592]
+rotation=[0, 0.5591929, 0, -0.82903757]
+scale=[0.91728, 0.91728, 0.91728]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[47.0709, 8.6335, 74.6299]
+rotation=[0, 0.98325491, 0, -0.18223553]
+scale=[1.28503, 1.28503, 1.28503]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[178.6984, 24.9415, 147.6661]
+rotation=[0, 0.80901699, 0, -0.58778525]
+scale=[1.00653, 1.00653, 1.00653]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[182.8646, 44.5846, 250.1624]
+rotation=[0, 0.55193699, 0, 0.83388582]
+scale=[0.97114, 0.97114, 0.97114]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[147.6374, 7.279, 48.3658]
+rotation=[0, 0.47715876, 0, -0.87881711]
+scale=[1.446, 1.446, 1.446]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[211.7912, 31.3089, 204.5517]
+rotation=[0, 0.44619781, 0, -0.89493436]
+scale=[1.74601, 1.74601, 1.74601]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[35.4607, 5.9726, 52.8924]
+rotation=[0, -0.38268343, 0, -0.92387953]
+scale=[1.80753, 1.80753, 1.80753]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[127.1837, 32.0401, 228.9256]
+rotation=[0, -0.40673664, 0, -0.91354546]
+scale=[0.90475, 0.90475, 0.90475]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[55.4629, 27.9428, 197.2633]
+rotation=[0, -0.95881973, 0, -0.28401534]
+scale=[1.98131, 1.98131, 1.98131]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[148.0462, 6.5483, 42.7128]
+rotation=[0, -0.98768834, 0, 0.15643447]
+scale=[1.75177, 1.75177, 1.75177]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[234.0666, 10.7786, 63.5554]
+rotation=[0, 0.92718385, 0, -0.37460659]
+scale=[1.66147, 1.66147, 1.66147]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[249.133, 33.1367, 140.3916]
+rotation=[0, -0.01745241, 0, 0.9998477]
+scale=[1.09032, 1.09032, 1.09032]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[231.3987, 42.1174, 247.2919]
+rotation=[0, 0.25038, 0, 0.96814764]
+scale=[1.40811, 1.40811, 1.40811]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[245.1588, 26.5153, 118.6272]
+rotation=[0, 0.5, 0, 0.8660254]
+scale=[0.86152, 0.86152, 0.86152]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[249.6386, 19.3342, 64.854]
+rotation=[0, 0.97236992, 0, 0.23344536]
+scale=[1.15356, 1.15356, 1.15356]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[2.5945, 39.0398, 211.8399]
+rotation=[0, 0.83867057, 0, -0.54463904]
+scale=[1.31776, 1.31776, 1.31776]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[108.4929, 26.6492, 168.6982]
+rotation=[0, 0.94264149, 0, 0.33380686]
+scale=[2.26219, 2.26219, 2.26219]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[9.151, 35.4254, 221.401]
+rotation=[0, -0.08715574, 0, -0.9961947]
+scale=[1.16035, 1.16035, 1.16035]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[51.5039, 19.3576, 129.6364]
+rotation=[0, 0.95105652, 0, 0.30901699]
+scale=[1.35545, 1.35545, 1.35545]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[47.0299, 28.4985, 206.5967]
+rotation=[0, 0.99144486, 0, -0.13052619]
+scale=[1.07535, 1.07535, 1.07535]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[183.7068, 10.1838, 71.9631]
+rotation=[0, 0.52249856, 0, -0.85264016]
+scale=[1.54496, 1.54496, 1.54496]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[158.5818, 10.7656, 75.1369]
+rotation=[0, 0.48480962, 0, 0.87461971]
+scale=[1.75133, 1.75133, 1.75133]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[177.8592, 11.566, 86.7882]
+rotation=[0, 0.10452846, 0, -0.9945219]
+scale=[1.29629, 1.29629, 1.29629]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[238.1647, 26.3108, 155.8299]
+rotation=[0, -0.94264149, 0, -0.33380686]
+scale=[1.14866, 1.14866, 1.14866]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[227.0796, 7.5262, 35.5036]
+rotation=[0, -0.85264016, 0, 0.52249856]
+scale=[1.744, 1.744, 1.744]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[115.2528, 31.2232, 223.3231]
+rotation=[0, -0.93969262, 0, 0.34202014]
+scale=[0.84563, 0.84563, 0.84563]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[86.9221, 27.9381, 198.5608]
+rotation=[0, -0.13052619, 0, 0.99144486]
+scale=[1.46759, 1.46759, 1.46759]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[76.66, 31.4256, 232.1631]
+rotation=[0, -0.80901699, 0, 0.58778525]
+scale=[2.24141, 2.24141, 2.24141]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[190.181, 12.5936, 93.6614]
+rotation=[0, 0.93358043, 0, 0.35836795]
+scale=[1.71803, 1.71803, 1.71803]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[86.5281, 25.4037, 172.4479]
+rotation=[0, 0.99691733, 0, -0.0784591]
+scale=[1.95729, 1.95729, 1.95729]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[179.8007, 8.5937, 52.3911]
+rotation=[0, 0.8660254, 0, -0.5]
+scale=[1.12085, 1.12085, 1.12085]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[219.7357, 41.2433, 246.5146]
+rotation=[0, -0.95881973, 0, 0.28401534]
+scale=[1.29389, 1.29389, 1.29389]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[44.2525, 37.9943, 245.9987]
+rotation=[0, -0.8480481, 0, 0.52991926]
+scale=[1.14942, 1.14942, 1.14942]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[144.683, 32.7487, 234.8487]
+rotation=[0, 0.15643447, 0, -0.98768834]
+scale=[1.72596, 1.72596, 1.72596]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[243.3618, 33.8684, 188.8497]
+rotation=[0, -0.28401534, 0, -0.95881973]
+scale=[1.71788, 1.71788, 1.71788]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[245.3181, 29.8776, 137.7054]
+rotation=[0, 0.57357644, 0, 0.81915204]
+scale=[1.18606, 1.18606, 1.18606]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[27.4087, 21.441, 141.2894]
+rotation=[0, -0.66913061, 0, -0.74314483]
+scale=[1.96385, 1.96385, 1.96385]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[115.5233, 27.6737, 183.8974]
+rotation=[0, -0.68199836, 0, -0.7313537]
+scale=[1.26522, 1.26522, 1.26522]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[240.7309, 31.3007, 182.3714]
+rotation=[0, -0.92387953, 0, -0.38268343]
+scale=[1.72416, 1.72416, 1.72416]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[160.4255, 39.3223, 245.0489]
+rotation=[0, 0.59482279, 0, -0.80385686]
+scale=[1.20979, 1.20979, 1.20979]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[180.0575, 7.4437, 33.5251]
+rotation=[0, -0.99862953, 0, 0.05233596]
+scale=[1.23781, 1.23781, 1.23781]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[38.1648, 6.8572, 61.5734]
+rotation=[0, -0.58778525, 0, 0.80901699]
+scale=[1.18502, 1.18502, 1.18502]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[252.208, 30.0981, 117.0397]
+rotation=[0, -0.87881711, 0, 0.47715876]
+scale=[1.19391, 1.19391, 1.19391]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[195.7241, 32.4121, 221.3507]
+rotation=[0, -0.25881905, 0, 0.96592583]
+scale=[0.83131, 0.83131, 0.83131]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[5.6752, 13.8463, 41.5161]
+rotation=[0, 0.52249856, 0, 0.85264016]
+scale=[1.12808, 1.12808, 1.12808]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[244.8952, 29.7969, 140.0168]
+rotation=[0, 0.99965732, 0, -0.02617695]
+scale=[1.30022, 1.30022, 1.30022]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[137.0016, 8.8722, 60.1518]
+rotation=[0, 0.64278761, 0, -0.76604444]
+scale=[2.17516, 2.17516, 2.17516]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[87.3164, 26.4557, 183.7435]
+rotation=[0, 0.89100652, 0, -0.4539905]
+scale=[1.14504, 1.14504, 1.14504]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[2.5742, 25.4197, 115.5019]
+rotation=[0, -0.11320321, 0, -0.99357186]
+scale=[1.25818, 1.25818, 1.25818]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[114.7166, 27.5144, 170.6145]
+rotation=[0, -0.8480481, 0, -0.52991926]
+scale=[2.30842, 2.30842, 2.30842]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[191.4246, 27.605, 177.2464]
+rotation=[0, 0.60876143, 0, -0.79335334]
+scale=[1.38637, 1.38637, 1.38637]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[212.9078, 14.8934, 99.2354]
+rotation=[0, -0.79863551, 0, -0.60181502]
+scale=[1.41853, 1.41853, 1.41853]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[13.5942, 34.0015, 234.6107]
+rotation=[0, 0.20791169, 0, -0.9781476]
+scale=[1.38562, 1.38562, 1.38562]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[186.7064, 44.3426, 249.8032]
+rotation=[0, -0.05233596, 0, 0.99862953]
+scale=[0.93894, 0.93894, 0.93894]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[211.619, 28.6048, 179.9837]
+rotation=[0, -1.0, 0, -0.0]
+scale=[1.57183, 1.57183, 1.57183]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[17.9922, 30.0445, 227.8884]
+rotation=[0, 0.46947156, 0, -0.88294759]
+scale=[0.95051, 0.95051, 0.95051]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[183.5131, 45.2565, 250.9549]
+rotation=[0, -0.05233596, 0, -0.99862953]
+scale=[1.25455, 1.25455, 1.25455]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[65.2288, 13.2328, 107.7467]
+rotation=[0, -0.23344536, 0, 0.97236992]
+scale=[1.68542, 1.68542, 1.68542]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[189.5496, 27.1487, 172.0688]
+rotation=[0, 0.20791169, 0, 0.9781476]
+scale=[1.44838, 1.44838, 1.44838]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[251.5367, 36.0502, 150.5871]
+rotation=[0, -0.60876143, 0, 0.79335334]
+scale=[0.92716, 0.92716, 0.92716]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[47.8751, 20.2772, 135.0048]
+rotation=[0, 0.26723838, 0, 0.96363045]
+scale=[1.17584, 1.17584, 1.17584]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[246.017, 42.8416, 247.272]
+rotation=[0, 0.82412619, 0, 0.56640624]
+scale=[1.22843, 1.22843, 1.22843]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[4.3008, 31.4158, 148.3484]
+rotation=[0, 0.94551858, 0, 0.32556815]
+scale=[0.83255, 0.83255, 0.83255]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[214.8119, 31.0357, 200.3434]
+rotation=[0, 0.64944805, 0, -0.76040597]
+scale=[1.70467, 1.70467, 1.70467]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[167.7302, 8.1119, 50.4203]
+rotation=[0, 0.25881905, 0, -0.96592583]
+scale=[1.24507, 1.24507, 1.24507]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[131.9724, 9.8819, 66.7409]
+rotation=[0, -0.43837115, 0, 0.89879405]
+scale=[1.02774, 1.02774, 1.02774]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[245.5161, 39.9218, 231.8921]
+rotation=[0, -0.87881711, 0, -0.47715876]
+scale=[0.95345, 0.95345, 0.95345]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[68.0403, 8.7451, 70.8871]
+rotation=[0, -0.58778525, 0, -0.80901699]
+scale=[1.38795, 1.38795, 1.38795]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[179.9807, 45.4127, 251.2471]
+rotation=[0, -0.83388582, 0, 0.55193699]
+scale=[0.8863, 0.8863, 0.8863]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[148.3173, 8.4965, 57.0874]
+rotation=[0, -0.87881711, 0, -0.47715876]
+scale=[1.91206, 1.91206, 1.91206]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[83.9543, 23.8313, 156.9309]
+rotation=[0, -0.99862953, 0, -0.05233596]
+scale=[1.63803, 1.63803, 1.63803]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[2.6742, 18.3967, 73.0189]
+rotation=[0, 0.59482279, 0, 0.80385686]
+scale=[1.02689, 1.02689, 1.02689]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[113.4945, 14.3954, 96.0448]
+rotation=[0, -0.92387953, 0, 0.38268343]
+scale=[1.44086, 1.44086, 1.44086]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[106.5786, 17.1439, 106.6599]
+rotation=[0, 0.91354546, 0, -0.40673664]
+scale=[1.18675, 1.18675, 1.18675]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[31.2556, 21.9208, 145.6846]
+rotation=[0, -0.28401534, 0, 0.95881973]
+scale=[1.06504, 1.06504, 1.06504]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[160.8631, 7.2256, 44.3471]
+rotation=[0, 0.56640624, 0, 0.82412619]
+scale=[1.94849, 1.94849, 1.94849]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[240.4018, 22.0051, 114.6767]
+rotation=[0, 0.8660254, 0, 0.5]
+scale=[1.01603, 1.01603, 1.01603]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[9.4839, 35.4759, 223.6981]
+rotation=[0, -0.70090926, 0, 0.71325045]
+scale=[1.27722, 1.27722, 1.27722]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[42.2433, 19.0846, 130.0565]
+rotation=[0, 0.99691733, 0, 0.0784591]
+scale=[1.37358, 1.37358, 1.37358]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[136.725, 28.4854, 169.4851]
+rotation=[0, 0.99862953, 0, 0.05233596]
+scale=[1.43069, 1.43069, 1.43069]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[220.0793, 14.0242, 92.4087]
+rotation=[0, 0.89879405, 0, 0.43837115]
+scale=[0.92043, 0.92043, 0.92043]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[114.4589, 6.9641, 47.2578]
+rotation=[0, 0.68835458, 0, -0.72537437]
+scale=[1.08675, 1.08675, 1.08675]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[246.9598, 15.936, 50.2475]
+rotation=[0, 0.13052619, 0, -0.99144486]
+scale=[1.25097, 1.25097, 1.25097]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[78.0606, 24.2909, 163.7199]
+rotation=[0, -0.54463904, 0, -0.83867057]
+scale=[1.34153, 1.34153, 1.34153]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[185.0834, 42.1577, 247.2084]
+rotation=[0, -0.93969262, 0, -0.34202014]
+scale=[1.01865, 1.01865, 1.01865]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[180.8921, 9.3737, 62.408]
+rotation=[0, -0.85264016, 0, -0.52249856]
+scale=[1.09867, 1.09867, 1.09867]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[171.2269, 29.3393, 198.3914]
+rotation=[0, -0.94264149, 0, 0.33380686]
+scale=[1.99754, 1.99754, 1.99754]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[110.2367, 28.2788, 198.8049]
+rotation=[0, 0.70710678, 0, 0.70710678]
+scale=[1.18835, 1.18835, 1.18835]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[6.9887, 15.0227, 70.7909]
+rotation=[0, 0.8703557, 0, 0.49242356]
+scale=[1.03527, 1.03527, 1.03527]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[91.0745, 7.1995, 55.1389]
+rotation=[0, -0.33380686, 0, 0.94264149]
+scale=[1.19763, 1.19763, 1.19763]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[35.0808, 33.3755, 240.245]
+rotation=[0, 0.10452846, 0, 0.9945219]
+scale=[1.15539, 1.15539, 1.15539]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[10.4628, 31.68, 197.3819]
+rotation=[0, 0.44619781, 0, -0.89493436]
+scale=[1.08995, 1.08995, 1.08995]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[190.3666, 23.4683, 132.842]
+rotation=[0, 0.52249856, 0, 0.85264016]
+scale=[1.74649, 1.74649, 1.74649]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[229.8368, 34.5088, 237.4486]
+rotation=[0, 0.83867057, 0, 0.54463904]
+scale=[1.41619, 1.41619, 1.41619]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[16.2884, 27.5241, 197.9524]
+rotation=[0, -0.99026807, 0, -0.1391731]
+scale=[1.27289, 1.27289, 1.27289]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[55.5586, 22.0317, 149.9168]
+rotation=[0, 0.99144486, 0, 0.13052619]
+scale=[1.3895, 1.3895, 1.3895]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[196.1668, 39.6328, 244.191]
+rotation=[0, 0.95105652, 0, -0.30901699]
+scale=[1.28835, 1.28835, 1.28835]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[246.2274, 31.9071, 150.2078]
+rotation=[0, -0.35020738, 0, 0.93667219]
+scale=[1.41833, 1.41833, 1.41833]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[158.4357, 32.7043, 230.0914]
+rotation=[0, 0.9961947, 0, 0.08715574]
+scale=[1.3879, 1.3879, 1.3879]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[227.0591, 31.6146, 202.5619]
+rotation=[0, 0.72537437, 0, -0.68835458]
+scale=[1.97019, 1.97019, 1.97019]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[46.3591, 11.923, 106.3624]
+rotation=[0, 0.35836795, 0, -0.93358043]
+scale=[1.09291, 1.09291, 1.09291]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[46.0288, 10.4303, 92.0598]
+rotation=[0, -0.0784591, 0, -0.99691733]
+scale=[1.63407, 1.63407, 1.63407]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[187.0204, 11.6549, 86.4733]
+rotation=[0, -0.5, 0, -0.8660254]
+scale=[1.85639, 1.85639, 1.85639]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[223.9333, 14.1612, 92.7538]
+rotation=[0, -0.01745241, 0, -0.9998477]
+scale=[1.14965, 1.14965, 1.14965]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[138.9466, 31.8259, 223.9323]
+rotation=[0, 0.68835458, 0, 0.72537437]
+scale=[1.07956, 1.07956, 1.07956]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[66.3669, 24.6164, 168.6904]
+rotation=[0, -0.98768834, 0, -0.15643447]
+scale=[1.52367, 1.52367, 1.52367]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[192.4543, 7.7753, 37.6268]
+rotation=[0, -0.95881973, 0, 0.28401534]
+scale=[1.37763, 1.37763, 1.37763]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[136.7556, 38.4546, 244.8944]
+rotation=[0, -0.38268343, 0, 0.92387953]
+scale=[1.0952, 1.0952, 1.0952]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[70.2429, 10.3182, 84.6486]
+rotation=[0, 0.05233596, 0, 0.99862953]
+scale=[1.2329, 1.2329, 1.2329]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[15.779, 25.3435, 168.4879]
+rotation=[0, 0.47715876, 0, 0.87881711]
+scale=[1.60946, 1.60946, 1.60946]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[241.1205, 19.0237, 106.9172]
+rotation=[0, 0.80901699, 0, 0.58778525]
+scale=[1.91805, 1.91805, 1.91805]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[252.8346, 38.3686, 164.9605]
+rotation=[0, 0.04361939, 0, -0.99904822]
+scale=[1.40389, 1.40389, 1.40389]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[12.1608, 9.3544, 40.1236]
+rotation=[0, 0.98325491, 0, 0.18223553]
+scale=[1.08141, 1.08141, 1.08141]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[253.7752, 38.1344, 154.4472]
+rotation=[0, -0.69465837, 0, -0.7193398]
+scale=[1.22323, 1.22323, 1.22323]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[104.9871, 7.3343, 52.9908]
+rotation=[0, -0.63607822, 0, 0.77162458]
+scale=[1.42802, 1.42802, 1.42802]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[106.2063, 28.1643, 199.591]
+rotation=[0, 0.76040597, 0, -0.64944805]
+scale=[1.14909, 1.14909, 1.14909]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[103.5512, 14.5154, 102.2423]
+rotation=[0, -0.68199836, 0, 0.7313537]
+scale=[1.37653, 1.37653, 1.37653]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[165.1108, 12.0182, 88.434]
+rotation=[0, 0.40673664, 0, -0.91354546]
+scale=[1.646, 1.646, 1.646]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[41.2638, 11.3123, 102.7958]
+rotation=[0, 0.32556815, 0, 0.94551858]
+scale=[1.39664, 1.39664, 1.39664]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[16.6753, 17.003, 122.3991]
+rotation=[0, -0.02617695, 0, -0.99965732]
+scale=[1.4433, 1.4433, 1.4433]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[38.1475, 37.3908, 245.1271]
+rotation=[0, 0.76604444, 0, 0.64278761]
+scale=[0.92527, 0.92527, 0.92527]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[7.6302, 41.0153, 249.9478]
+rotation=[0, 0.60181502, 0, -0.79863551]
+scale=[0.85702, 0.85702, 0.85702]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[242.7432, 38.8081, 241.5286]
+rotation=[0, -0.9781476, 0, -0.20791169]
+scale=[1.96703, 1.96703, 1.96703]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[136.2367, 11.3007, 74.1114]
+rotation=[0, -0.77714596, 0, 0.62932039]
+scale=[1.71982, 1.71982, 1.71982]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[139.8616, 28.2397, 173.4714]
+rotation=[0, -0.84339145, 0, -0.53729961]
+scale=[1.40094, 1.40094, 1.40094]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[215.0854, 19.2471, 110.074]
+rotation=[0, -0.4305111, 0, 0.90258528]
+scale=[1.01499, 1.01499, 1.01499]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[220.7232, 18.5843, 108.0408]
+rotation=[0, 0.51503807, 0, 0.8571673]
+scale=[1.24591, 1.24591, 1.24591]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[34.5057, 13.1064, 115.7656]
+rotation=[0, 0.4305111, 0, 0.90258528]
+scale=[1.37916, 1.37916, 1.37916]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[222.5649, 21.7986, 119.1825]
+rotation=[0, 0.88294759, 0, 0.46947156]
+scale=[1.41821, 1.41821, 1.41821]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[152.4061, 28.6833, 187.3784]
+rotation=[0, 0.77714596, 0, 0.62932039]
+scale=[1.16228, 1.16228, 1.16228]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[158.6899, 43.3777, 250.1007]
+rotation=[0, 0.82903757, 0, -0.5591929]
+scale=[0.86077, 0.86077, 0.86077]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[14.4552, 22.585, 132.9376]
+rotation=[0, 0.97236992, 0, 0.23344536]
+scale=[1.38965, 1.38965, 1.38965]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[20.924, 5.7672, 52.7588]
+rotation=[0, 0.9781476, 0, -0.20791169]
+scale=[1.3047, 1.3047, 1.3047]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[2.0835, 42.2179, 237.4584]
+rotation=[0, -0.79335334, 0, -0.60876143]
+scale=[0.93343, 0.93343, 0.93343]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[202.0944, 16.3633, 106.9271]
+rotation=[0, -0.98768834, 0, 0.15643447]
+scale=[1.31104, 1.31104, 1.31104]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[127.3437, 28.8075, 170.0082]
+rotation=[0, 0.4305111, 0, -0.90258528]
+scale=[1.59492, 1.59492, 1.59492]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[102.2865, 26.0801, 172.4243]
+rotation=[0, -0.40673664, 0, -0.91354546]
+scale=[1.91157, 1.91157, 1.91157]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[113.0395, 32.4085, 233.2859]
+rotation=[0, 0.96592583, 0, -0.25881905]
+scale=[1.34308, 1.34308, 1.34308]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[123.2074, 31.2357, 140.6122]
+rotation=[0, 0.63607822, 0, 0.77162458]
+scale=[2.02546, 2.02546, 2.02546]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[119.5919, 14.4774, 88.9945]
+rotation=[0, 0.67559021, 0, -0.73727734]
+scale=[2.22062, 2.22062, 2.22062]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[194.7428, 24.2482, 139.5347]
+rotation=[0, -0.05233596, 0, 0.99862953]
+scale=[1.04952, 1.04952, 1.04952]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[114.983, 13.9171, 93.0668]
+rotation=[0, 0.38268343, 0, 0.92387953]
+scale=[1.30197, 1.30197, 1.30197]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[12.1418, 11.0095, 67.5275]
+rotation=[0, 0.94832366, 0, 0.31730466]
+scale=[1.8916, 1.8916, 1.8916]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[146.5178, 42.1582, 249.2755]
+rotation=[0, 0.81915204, 0, 0.57357644]
+scale=[1.15675, 1.15675, 1.15675]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[212.4867, 28.8654, 181.893]
+rotation=[0, 0.95881973, 0, 0.28401534]
+scale=[1.16886, 1.16886, 1.16886]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[7.1224, 27.2935, 130.4492]
+rotation=[0, 0.99756405, 0, 0.06975647]
+scale=[1.22618, 1.22618, 1.22618]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[111.0325, 15.2723, 100.6613]
+rotation=[0, -0.68835458, 0, 0.72537437]
+scale=[1.00041, 1.00041, 1.00041]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[41.4269, 9.7349, 87.886]
+rotation=[0, 0.0784591, 0, -0.99691733]
+scale=[1.80347, 1.80347, 1.80347]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[150.322, 44.1241, 251.5149]
+rotation=[0, -0.99939083, 0, 0.0348995]
+scale=[1.04184, 1.04184, 1.04184]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[239.0463, 27.4633, 159.9669]
+rotation=[0, -0.35836795, 0, -0.93358043]
+scale=[1.17425, 1.17425, 1.17425]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[213.4227, 42.4808, 247.9981]
+rotation=[0, -0.18223553, 0, 0.98325491]
+scale=[1.24701, 1.24701, 1.24701]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[209.0899, 28.1528, 176.8957]
+rotation=[0, -0.95105652, 0, -0.30901699]
+scale=[1.09228, 1.09228, 1.09228]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[136.1417, 8.4815, 57.6954]
+rotation=[0, -0.19936793, 0, 0.9799247]
+scale=[2.39909, 2.39909, 2.39909]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[94.202, 8.438, 69.0832]
+rotation=[0, -0.99144486, 0, 0.13052619]
+scale=[1.3783, 1.3783, 1.3783]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[83.4916, 31.0612, 226.8522]
+rotation=[0, -0.83867057, 0, 0.54463904]
+scale=[1.12553, 1.12553, 1.12553]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[25.782, 38.5361, 246.3546]
+rotation=[0, 0.58070296, 0, -0.81411552]
+scale=[1.08353, 1.08353, 1.08353]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[3.4209, 18.1559, 76.0732]
+rotation=[0, 0.0784591, 0, -0.99691733]
+scale=[1.18555, 1.18555, 1.18555]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[87.4466, 5.5078, 28.5211]
+rotation=[0, -0.10452846, 0, 0.9945219]
+scale=[1.77479, 1.77479, 1.77479]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[214.8623, 9.0304, 52.5319]
+rotation=[0, -0.79863551, 0, 0.60181502]
+scale=[1.01951, 1.01951, 1.01951]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[150.6734, 30.9152, 210.433]
+rotation=[0, 0.33380686, 0, 0.94264149]
+scale=[1.93482, 1.93482, 1.93482]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[193.4186, 45.7231, 251.4733]
+rotation=[0, -0.8703557, 0, 0.49242356]
+scale=[1.38777, 1.38777, 1.38777]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[8.7627, 34.5076, 211.548]
+rotation=[0, 0.02617695, 0, 0.99965732]
+scale=[0.98283, 0.98283, 0.98283]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[178.935, 46.6302, 252.7557]
+rotation=[0, 0.74314483, 0, 0.66913061]
+scale=[1.2134, 1.2134, 1.2134]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[10.9665, 34.9592, 227.8477]
+rotation=[0, 0.99691733, 0, -0.0784591]
+scale=[1.28887, 1.28887, 1.28887]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[105.5639, 31.166, 224.5269]
+rotation=[0, 0.93969262, 0, -0.34202014]
+scale=[0.86718, 0.86718, 0.86718]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[163.751, 26.1269, 164.5352]
+rotation=[0, 0.54463904, 0, -0.83867057]
+scale=[1.11372, 1.11372, 1.11372]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[129.4629, 12.0965, 78.4132]
+rotation=[0, 0.13052619, 0, -0.99144486]
+scale=[1.64158, 1.64158, 1.64158]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[247.106, 29.2088, 123.4032]
+rotation=[0, -0.39073113, 0, -0.92050485]
+scale=[1.36661, 1.36661, 1.36661]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[48.2599, 12.2391, 108.2642]
+rotation=[0, -0.30901699, 0, -0.95105652]
+scale=[1.88948, 1.88948, 1.88948]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[120.4254, 29.5214, 156.4642]
+rotation=[0, -0.93041757, 0, -0.36650123]
+scale=[2.11415, 2.11415, 2.11415]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[217.8085, 41.0449, 246.2739]
+rotation=[0, -0.54463904, 0, 0.83867057]
+scale=[1.34192, 1.34192, 1.34192]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[175.9897, 11.7504, 88.3881]
+rotation=[0, -0.99691733, 0, 0.0784591]
+scale=[1.75553, 1.75553, 1.75553]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[42.4775, 5.5025, 47.9398]
+rotation=[0, -0.8660254, 0, 0.5]
+scale=[1.72045, 1.72045, 1.72045]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[82.3652, 31.6598, 232.6764]
+rotation=[0, -0.56640624, 0, 0.82412619]
+scale=[1.90534, 1.90534, 1.90534]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[57.1828, 8.6628, 71.5293]
+rotation=[0, -0.15643447, 0, 0.98768834]
+scale=[1.03251, 1.03251, 1.03251]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[161.8317, 40.1455, 245.9564]
+rotation=[0, -0.33380686, 0, -0.94264149]
+scale=[1.42267, 1.42267, 1.42267]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[14.5162, 11.1874, 87.3347]
+rotation=[0, 0.62932039, 0, -0.77714596]
+scale=[0.97864, 0.97864, 0.97864]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[18.4168, 10.4097, 101.3862]
+rotation=[0, 0.17364818, 0, 0.98480775]
+scale=[0.92633, 0.92633, 0.92633]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[201.4838, 28.0592, 178.5794]
+rotation=[0, 0.58778525, 0, -0.80901699]
+scale=[1.08973, 1.08973, 1.08973]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[100.2287, 6.0443, 29.4245]
+rotation=[0, 0.18223553, 0, -0.98325491]
+scale=[1.80649, 1.80649, 1.80649]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[23.1086, 29.6146, 224.0604]
+rotation=[0, 0.9862856, 0, -0.16504761]
+scale=[2.26785, 2.26785, 2.26785]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[11.8807, 26.702, 152.2949]
+rotation=[0, -0.64944805, 0, -0.76040597]
+scale=[1.40589, 1.40589, 1.40589]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[122.9941, 28.8952, 165.2263]
+rotation=[0, -0.66913061, 0, -0.74314483]
+scale=[2.33626, 2.33626, 2.33626]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[192.2234, 39.4099, 243.8901]
+rotation=[0, -0.99965732, 0, 0.02617695]
+scale=[1.02538, 1.02538, 1.02538]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[253.415, 48.2799, 252.9012]
+rotation=[0, 0.37460659, 0, 0.92718385]
+scale=[1.31274, 1.31274, 1.31274]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[235.3737, 34.8344, 238.1222]
+rotation=[0, -0.60876143, 0, 0.79335334]
+scale=[1.5007, 1.5007, 1.5007]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[58.877, 27.6057, 193.2146]
+rotation=[0, 0.62932039, 0, 0.77714596]
+scale=[1.2833, 1.2833, 1.2833]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[56.4119, 34.4696, 241.7797]
+rotation=[0, 1.0, 0, 0.0]
+scale=[1.57875, 1.57875, 1.57875]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[20.7676, 24.0486, 171.3366]
+rotation=[0, 0.62932039, 0, -0.77714596]
+scale=[1.26098, 1.26098, 1.26098]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[200.3338, 41.3647, 246.3486]
+rotation=[0, 0.5591929, 0, 0.82903757]
+scale=[1.10164, 1.10164, 1.10164]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[242.7165, 12.258, 45.8307]
+rotation=[0, -0.42261826, 0, 0.90630779]
+scale=[2.07259, 2.07259, 2.07259]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[102.5565, 46.0063, 253.6185]
+rotation=[0, 0.93041757, 0, -0.36650123]
+scale=[1.37774, 1.37774, 1.37774]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[61.9099, 13.1899, 108.83]
+rotation=[0, -0.89100652, 0, -0.4539905]
+scale=[1.23647, 1.23647, 1.23647]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[33.2629, 9.6915, 91.7691]
+rotation=[0, -0.64278761, 0, -0.76604444]
+scale=[1.03196, 1.03196, 1.03196]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[48.2034, 26.8017, 189.8312]
+rotation=[0, -0.91706007, 0, 0.39874907]
+scale=[1.5306, 1.5306, 1.5306]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[200.7063, 43.7595, 249.2493]
+rotation=[0, -0.9781476, 0, 0.20791169]
+scale=[1.33709, 1.33709, 1.33709]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[32.4787, 23.4181, 161.4589]
+rotation=[0, -0.64944805, 0, 0.76040597]
+scale=[1.47503, 1.47503, 1.47503]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[80.4505, 19.9105, 122.8827]
+rotation=[0, -0.25881905, 0, 0.96592583]
+scale=[1.95757, 1.95757, 1.95757]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[201.3411, 21.7226, 121.1068]
+rotation=[0, 0.7193398, 0, 0.69465837]
+scale=[1.41608, 1.41608, 1.41608]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[193.4255, 9.8246, 64.5916]
+rotation=[0, 0.18223553, 0, 0.98325491]
+scale=[1.02543, 1.02543, 1.02543]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[43.3107, 8.5, 75.191]
+rotation=[0, -0.95105652, 0, -0.30901699]
+scale=[0.9678, 0.9678, 0.9678]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[179.2119, 25.0279, 148.408]
+rotation=[0, 0.87881711, 0, 0.47715876]
+scale=[1.4001, 1.4001, 1.4001]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[108.0247, 14.0006, 98.7181]
+rotation=[0, 0.17364818, 0, -0.98480775]
+scale=[1.23162, 1.23162, 1.23162]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[170.3423, 7.4839, 42.7221]
+rotation=[0, 0.99862953, 0, 0.05233596]
+scale=[1.3739, 1.3739, 1.3739]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[185.3997, 27.1618, 173.3203]
+rotation=[0, 0.66913061, 0, -0.74314483]
+scale=[1.49467, 1.49467, 1.49467]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[42.2501, 27.2893, 197.4597]
+rotation=[0, -0.50753836, 0, -0.86162916]
+scale=[2.1185, 2.1185, 2.1185]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[3.0591, 20.5723, 96.1682]
+rotation=[0, 0.19936793, 0, 0.9799247]
+scale=[1.04314, 1.04314, 1.04314]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[57.1662, 19.3342, 128.1332]
+rotation=[0, -0.15643447, 0, -0.98768834]
+scale=[1.7061, 1.7061, 1.7061]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[63.747, 25.8632, 178.3646]
+rotation=[0, -0.56640624, 0, -0.82412619]
+scale=[1.32521, 1.32521, 1.32521]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[249.5194, 18.2686, 54.5393]
+rotation=[0, 0.8660254, 0, -0.5]
+scale=[1.04961, 1.04961, 1.04961]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[94.3071, 32.5023, 236.4217]
+rotation=[0, 0.190809, 0, -0.98162718]
+scale=[2.12515, 2.12515, 2.12515]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[48.6801, 8.8893, 76.1925]
+rotation=[0, -0.99691733, 0, -0.0784591]
+scale=[1.45099, 1.45099, 1.45099]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[115.2131, 6.2652, 39.7462]
+rotation=[0, -0.93358043, 0, 0.35836795]
+scale=[1.59899, 1.59899, 1.59899]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[12.992, 8.6688, 45.6614]
+rotation=[0, -0.68835458, 0, 0.72537437]
+scale=[1.50479, 1.50479, 1.50479]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[244.7543, 34.2441, 183.1529]
+rotation=[0, -0.30901699, 0, 0.95105652]
+scale=[1.9487, 1.9487, 1.9487]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[143.375, 28.3443, 180.0029]
+rotation=[0, 0.79335334, 0, -0.60876143]
+scale=[0.86817, 0.86817, 0.86817]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[251.8967, 20.185, 56.2313]
+rotation=[0, 0.93969262, 0, 0.34202014]
+scale=[0.86197, 0.86197, 0.86197]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[180.9078, 11.2422, 83.6425]
+rotation=[0, 0.85264016, 0, 0.52249856]
+scale=[1.15744, 1.15744, 1.15744]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[38.0704, 6.0183, 53.0942]
+rotation=[0, 0.9945219, 0, 0.10452846]
+scale=[1.85915, 1.85915, 1.85915]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[103.6628, 28.8556, 206.7424]
+rotation=[0, -0.70710678, 0, -0.70710678]
+scale=[0.90755, 0.90755, 0.90755]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[90.213, 22.6471, 139.9654]
+rotation=[0, 0.33380686, 0, -0.94264149]
+scale=[1.10929, 1.10929, 1.10929]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[106.8761, 26.4379, 168.7733]
+rotation=[0, -0.10452846, 0, -0.9945219]
+scale=[1.40273, 1.40273, 1.40273]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[251.0181, 34.4366, 138.9174]
+rotation=[0, -0.190809, 0, 0.98162718]
+scale=[1.22305, 1.22305, 1.22305]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[231.0123, 24.9886, 148.0618]
+rotation=[0, -0.52249856, 0, -0.85264016]
+scale=[1.79231, 1.79231, 1.79231]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[235.1032, 7.8381, 37.6962]
+rotation=[0, 0.70090926, 0, 0.71325045]
+scale=[2.10017, 2.10017, 2.10017]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[88.1479, 25.0533, 168.0526]
+rotation=[0, -0.83867057, 0, -0.54463904]
+scale=[1.46481, 1.46481, 1.46481]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[184.6775, 41.527, 246.4624]
+rotation=[0, 0.99144486, 0, -0.13052619]
+scale=[1.44909, 1.44909, 1.44909]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[107.5704, 28.2958, 200.3377]
+rotation=[0, 0.92050485, 0, -0.39073113]
+scale=[0.82442, 0.82442, 0.82442]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[117.6651, 16.1444, 96.7686]
+rotation=[0, 0.58778525, 0, -0.80901699]
+scale=[1.01391, 1.01391, 1.01391]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[192.3261, 35.393, 239.1136]
+rotation=[0, -0.72537437, 0, 0.68835458]
+scale=[1.89166, 1.89166, 1.89166]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[16.0115, 30.9373, 224.1829]
+rotation=[0, 0.0784591, 0, 0.99691733]
+scale=[1.6311, 1.6311, 1.6311]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[6.3402, 33.4718, 184.9557]
+rotation=[0, -0.5, 0, 0.8660254]
+scale=[1.17635, 1.17635, 1.17635]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[200.1032, 34.8377, 238.4875]
+rotation=[0, 0.82412619, 0, 0.56640624]
+scale=[1.12348, 1.12348, 1.12348]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[69.0135, 4.8016, 39.0003]
+rotation=[0, 0.98768834, 0, 0.15643447]
+scale=[1.47621, 1.47621, 1.47621]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[201.8758, 14.6371, 101.8497]
+rotation=[0, -0.62251464, 0, 0.78260816]
+scale=[1.43872, 1.43872, 1.43872]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[30.1017, 9.1762, 88.511]
+rotation=[0, -0.93358043, 0, -0.35836795]
+scale=[1.07269, 1.07269, 1.07269]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[178.9849, 32.0407, 221.1811]
+rotation=[0, -0.47715876, 0, -0.87881711]
+scale=[1.81487, 1.81487, 1.81487]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[171.0589, 32.8055, 228.1611]
+rotation=[0, -0.80901699, 0, -0.58778525]
+scale=[1.34666, 1.34666, 1.34666]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[6.8545, 13.2435, 50.1204]
+rotation=[0, -0.04361939, 0, 0.99904822]
+scale=[1.08706, 1.08706, 1.08706]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[206.8813, 7.5641, 38.2051]
+rotation=[0, -0.98325491, 0, -0.18223553]
+scale=[1.49482, 1.49482, 1.49482]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[3.0284, 33.6326, 162.0026]
+rotation=[0, 0.69465837, 0, 0.7193398]
+scale=[1.35696, 1.35696, 1.35696]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[139.1311, 44.755, 252.6039]
+rotation=[0, 0.96592583, 0, 0.25881905]
+scale=[1.35272, 1.35272, 1.35272]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[137.2078, 11.008, 72.6]
+rotation=[0, -0.85264016, 0, -0.52249856]
+scale=[2.27069, 2.27069, 2.27069]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[207.2625, 14.0755, 97.1221]
+rotation=[0, 0.68199836, 0, -0.7313537]
+scale=[1.31329, 1.31329, 1.31329]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[245.6256, 28.6068, 125.7829]
+rotation=[0, -0.32556815, 0, -0.94551858]
+scale=[1.05721, 1.05721, 1.05721]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[79.6956, 21.1942, 134.1333]
+rotation=[0, 0.02617695, 0, 0.99965732]
+scale=[1.00939, 1.00939, 1.00939]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[216.5096, 26.9242, 165.6196]
+rotation=[0, 0.4539905, 0, 0.89100652]
+scale=[1.10828, 1.10828, 1.10828]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[175.9998, 11.9532, 90.1947]
+rotation=[0, 0.79335334, 0, 0.60876143]
+scale=[1.29611, 1.29611, 1.29611]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[197.6072, 28.2478, 182.1519]
+rotation=[0, -0.2923717, 0, -0.95630476]
+scale=[1.61619, 1.61619, 1.61619]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[33.3198, 9.0851, 86.1791]
+rotation=[0, 0.97236992, 0, -0.23344536]
+scale=[1.27744, 1.27744, 1.27744]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[11.1433, 35.1542, 230.3414]
+rotation=[0, 0.77714596, 0, -0.62932039]
+scale=[1.96864, 1.96864, 1.96864]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[114.0355, 13.6775, 92.9054]
+rotation=[0, 0.51503807, 0, -0.8571673]
+scale=[1.09507, 1.09507, 1.09507]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[210.3112, 32.6014, 218.8687]
+rotation=[0, -0.0, 0, -1.0]
+scale=[1.30984, 1.30984, 1.30984]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[96.2839, 40.3044, 246.9599]
+rotation=[0, -0.51503807, 0, -0.8571673]
+scale=[1.09176, 1.09176, 1.09176]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[4.2273, 33.0967, 164.9838]
+rotation=[0, -0.99862953, 0, 0.05233596]
+scale=[0.99958, 0.99958, 0.99958]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[96.924, 40.0728, 246.6572]
+rotation=[0, -0.94832366, 0, 0.31730466]
+scale=[1.22142, 1.22142, 1.22142]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[253.7285, 45.3279, 225.7899]
+rotation=[0, -0.82903757, 0, 0.5591929]
+scale=[1.2561, 1.2561, 1.2561]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[240.3113, 29.8475, 172.3129]
+rotation=[0, -0.97236992, 0, -0.23344536]
+scale=[1.98945, 1.98945, 1.98945]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[226.0538, 34.6668, 238.2562]
+rotation=[0, 0.91354546, 0, -0.40673664]
+scale=[1.24633, 1.24633, 1.24633]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[232.8213, 27.38, 166.8712]
+rotation=[0, -0.4539905, 0, 0.89100652]
+scale=[1.12711, 1.12711, 1.12711]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[150.2902, 41.2765, 248.0367]
+rotation=[0, 0.90996127, 0, -0.41469324]
+scale=[0.8629, 0.8629, 0.8629]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[150.4334, 32.9295, 235.3236]
+rotation=[0, -0.02617695, 0, 0.99965732]
+scale=[1.26543, 1.26543, 1.26543]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[159.9794, 22.5972, 133.3115]
+rotation=[0, 0.95371695, 0, 0.3007058]
+scale=[1.76147, 1.76147, 1.76147]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[151.1124, 30.7695, 208.7799]
+rotation=[0, 0.76040597, 0, 0.64944805]
+scale=[1.02668, 1.02668, 1.02668]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[26.6174, 37.3496, 244.9367]
+rotation=[0, 0.96592583, 0, 0.25881905]
+scale=[1.92292, 1.92292, 1.92292]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[162.6626, 20.586, 127.5814]
+rotation=[0, 0.98325491, 0, -0.18223553]
+scale=[1.61793, 1.61793, 1.61793]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[76.9055, 5.2902, 41.1339]
+rotation=[0, 0.80901699, 0, -0.58778525]
+scale=[1.53739, 1.53739, 1.53739]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[85.047, 34.5442, 240.6497]
+rotation=[0, 0.51503807, 0, 0.8571673]
+scale=[2.0446, 2.0446, 2.0446]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[193.9339, 27.1297, 170.7263]
+rotation=[0, 0.47715876, 0, -0.87881711]
+scale=[1.30163, 1.30163, 1.30163]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[10.9808, 31.8893, 202.8365]
+rotation=[0, 0.9953962, 0, -0.09584575]
+scale=[0.92426, 0.92426, 0.92426]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[91.2687, 30.8213, 223.7364]
+rotation=[0, -0.38268343, 0, -0.92387953]
+scale=[1.78257, 1.78257, 1.78257]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[122.622, 29.3951, 159.5795]
+rotation=[0, -0.9945219, 0, 0.10452846]
+scale=[1.80125, 1.80125, 1.80125]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[240.0716, 41.0685, 245.5172]
+rotation=[0, -0.99756405, 0, -0.06975647]
+scale=[1.3136, 1.3136, 1.3136]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[157.6551, 30.6887, 208.6748]
+rotation=[0, -0.98768834, 0, 0.15643447]
+scale=[1.42735, 1.42735, 1.42735]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[209.4328, 33.5534, 229.3867]
+rotation=[0, -0.01745241, 0, 0.9998477]
+scale=[0.83876, 0.83876, 0.83876]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[58.4937, 27.318, 190.7918]
+rotation=[0, -0.5, 0, 0.8660254]
+scale=[1.11203, 1.11203, 1.11203]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[122.2889, 6.4334, 42.3878]
+rotation=[0, -0.0784591, 0, 0.99691733]
+scale=[1.45914, 1.45914, 1.45914]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[189.4432, 39.7937, 244.3465]
+rotation=[0, 0.35836795, 0, 0.93358043]
+scale=[1.62242, 1.62242, 1.62242]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[82.9671, 28.9703, 207.4955]
+rotation=[0, 0.72537437, 0, 0.68835458]
+scale=[1.82727, 1.82727, 1.82727]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[68.7543, 25.8809, 178.0833]
+rotation=[0, 0.95105652, 0, 0.30901699]
+scale=[1.22196, 1.22196, 1.22196]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[168.856, 32.5045, 226.0117]
+rotation=[0, 0.83867057, 0, -0.54463904]
+scale=[1.10433, 1.10433, 1.10433]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[232.7912, 23.8651, 136.9102]
+rotation=[0, 0.52249856, 0, -0.85264016]
+scale=[1.62479, 1.62479, 1.62479]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[30.4105, 30.1439, 227.0613]
+rotation=[0, 0.66913061, 0, 0.74314483]
+scale=[1.1454, 1.1454, 1.1454]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[241.3324, 16.8198, 96.1395]
+rotation=[0, -0.33380686, 0, -0.94264149]
+scale=[1.51405, 1.51405, 1.51405]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[6.2951, 13.8514, 52.5546]
+rotation=[0, 0.49242356, 0, -0.8703557]
+scale=[0.94053, 0.94053, 0.94053]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[12.9879, 18.8081, 119.9832]
+rotation=[0, 0.2419219, 0, -0.97029573]
+scale=[1.09609, 1.09609, 1.09609]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[39.6808, 26.353, 189.9718]
+rotation=[0, -0.94264149, 0, -0.33380686]
+scale=[1.56546, 1.56546, 1.56546]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[253.9103, 39.8306, 172.6288]
+rotation=[0, -0.53729961, 0, -0.84339145]
+scale=[0.87049, 0.87049, 0.87049]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[225.6978, 21.1728, 115.5671]
+rotation=[0, -0.74314483, 0, -0.66913061]
+scale=[1.40436, 1.40436, 1.40436]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[15.4286, 29.7004, 211.4944]
+rotation=[0, -0.85264016, 0, 0.52249856]
+scale=[1.84065, 1.84065, 1.84065]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[174.494, 32.4476, 224.7905]
+rotation=[0, -0.54463904, 0, 0.83867057]
+scale=[1.24744, 1.24744, 1.24744]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[166.0882, 30.8251, 211.2575]
+rotation=[0, -0.06104854, 0, -0.9981348]
+scale=[1.54269, 1.54269, 1.54269]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[220.6568, 32.5594, 214.6439]
+rotation=[0, 0.80901699, 0, 0.58778525]
+scale=[0.87463, 0.87463, 0.87463]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[112.289, 27.2249, 167.163]
+rotation=[0, -0.08715574, 0, 0.9961947]
+scale=[1.74323, 1.74323, 1.74323]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[161.1798, 32.7506, 229.8229]
+rotation=[0, 0.68835458, 0, 0.72537437]
+scale=[1.5333, 1.5333, 1.5333]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[226.1568, 7.7077, 41.0897]
+rotation=[0, 0.61566148, 0, -0.78801075]
+scale=[1.52532, 1.52532, 1.52532]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[86.3906, 24.8733, 166.7037]
+rotation=[0, 0.99691733, 0, -0.0784591]
+scale=[1.52229, 1.52229, 1.52229]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[2.4752, 32.1556, 143.8243]
+rotation=[0, -0.48480962, 0, -0.87461971]
+scale=[1.24705, 1.24705, 1.24705]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[97.9941, 25.6366, 169.8012]
+rotation=[0, 0.8660254, 0, -0.5]
+scale=[1.93099, 1.93099, 1.93099]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[9.8214, 14.4887, 86.3033]
+rotation=[0, -0.8480481, 0, 0.52991926]
+scale=[0.81715, 0.81715, 0.81715]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[116.0884, 43.8343, 251.0449]
+rotation=[0, 0.33380686, 0, 0.94264149]
+scale=[1.13513, 1.13513, 1.13513]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[27.7691, 26.557, 197.9579]
+rotation=[0, 0.99254615, 0, -0.12186934]
+scale=[1.41903, 1.41903, 1.41903]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[169.4424, 25.6025, 158.0467]
+rotation=[0, -0.92387953, 0, -0.38268343]
+scale=[1.80908, 1.80908, 1.80908]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[189.1391, 13.0418, 97.3904]
+rotation=[0, -0.99862953, 0, 0.05233596]
+scale=[1.78269, 1.78269, 1.78269]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[237.9228, 22.6397, 123.7036]
+rotation=[0, -0.87881711, 0, 0.47715876]
+scale=[1.05442, 1.05442, 1.05442]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[172.2375, 26.3526, 165.8706]
+rotation=[0, -0.58778525, 0, 0.80901699]
+scale=[1.3045, 1.3045, 1.3045]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[25.5986, 20.5962, 135.8168]
+rotation=[0, -0.18223553, 0, 0.98325491]
+scale=[1.56864, 1.56864, 1.56864]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[225.5472, 33.0687, 219.8395]
+rotation=[0, -0.7193398, 0, 0.69465837]
+scale=[0.86763, 0.86763, 0.86763]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[13.5531, 28.7546, 190.5601]
+rotation=[0, 0.25881905, 0, 0.96592583]
+scale=[1.48438, 1.48438, 1.48438]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[45.3977, 41.0058, 249.6908]
+rotation=[0, 0.00872654, 0, 0.99996192]
+scale=[1.38948, 1.38948, 1.38948]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[111.947, 31.5889, 226.8443]
+rotation=[0, 0.27563736, 0, 0.9612617]
+scale=[1.12979, 1.12979, 1.12979]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[178.7412, 32.8906, 227.5964]
+rotation=[0, 0.64944805, 0, 0.76040597]
+scale=[1.1459, 1.1459, 1.1459]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[35.4792, 28.2126, 209.6502]
+rotation=[0, 0.7313537, 0, 0.68199836]
+scale=[1.00187, 1.00187, 1.00187]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[69.1414, 25.4477, 174.6845]
+rotation=[0, 0.91354546, 0, 0.40673664]
+scale=[1.08003, 1.08003, 1.08003]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[26.8653, 30.4061, 229.5056]
+rotation=[0, 0.99965732, 0, -0.02617695]
+scale=[1.14118, 1.14118, 1.14118]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[251.3099, 24.6258, 102.2756]
+rotation=[0, 0.64278761, 0, -0.76604444]
+scale=[1.29135, 1.29135, 1.29135]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[222.9705, 47.1286, 253.6777]
+rotation=[0, 0.15643447, 0, -0.98768834]
+scale=[0.89465, 0.89465, 0.89465]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[115.4627, 7.47, 52.3584]
+rotation=[0, 0.60876143, 0, -0.79335334]
+scale=[1.4701, 1.4701, 1.4701]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[211.331, 30.2592, 194.6412]
+rotation=[0, -0.79863551, 0, -0.60181502]
+scale=[0.89161, 0.89161, 0.89161]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[233.9565, 32.7967, 215.3843]
+rotation=[0, -0.40673664, 0, 0.91354546]
+scale=[1.12738, 1.12738, 1.12738]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[140.7607, 32.1876, 228.3637]
+rotation=[0, -0.23344536, 0, -0.97236992]
+scale=[1.18487, 1.18487, 1.18487]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[185.6592, 11.8858, 88.883]
+rotation=[0, -0.62932039, 0, -0.77714596]
+scale=[1.09946, 1.09946, 1.09946]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[95.5785, 28.6677, 206.0542]
+rotation=[0, -0.90258528, 0, -0.4305111]
+scale=[1.38101, 1.38101, 1.38101]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[242.1581, 31.7094, 176.8888]
+rotation=[0, -1.0, 0, -0.0]
+scale=[1.68516, 1.68516, 1.68516]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[234.4762, 33.6456, 225.453]
+rotation=[0, -0.90258528, 0, 0.4305111]
+scale=[1.77725, 1.77725, 1.77725]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[100.1177, 30.2405, 218.3567]
+rotation=[0, -0.05233596, 0, -0.99862953]
+scale=[1.36236, 1.36236, 1.36236]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[251.0017, 33.4071, 130.7655]
+rotation=[0, -0.76040597, 0, -0.64944805]
+scale=[0.95382, 0.95382, 0.95382]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[157.6459, 39.57, 245.5299]
+rotation=[0, -0.90630779, 0, -0.42261826]
+scale=[1.39129, 1.39129, 1.39129]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[252.4225, 43.7849, 221.0021]
+rotation=[0, -0.93041757, 0, 0.36650123]
+scale=[1.17469, 1.17469, 1.17469]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[103.6382, 11.821, 92.626]
+rotation=[0, -0.95630476, 0, -0.2923717]
+scale=[1.1212, 1.1212, 1.1212]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[54.0738, 28.5487, 203.7698]
+rotation=[0, 0.60876143, 0, 0.79335334]
+scale=[1.37629, 1.37629, 1.37629]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[214.5171, 29.5208, 186.7148]
+rotation=[0, 0.89100652, 0, 0.4539905]
+scale=[1.90055, 1.90055, 1.90055]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[95.4981, 6.0892, 36.3604]
+rotation=[0, 0.99965732, 0, 0.02617695]
+scale=[1.90361, 1.90361, 1.90361]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[173.4606, 29.0831, 196.2534]
+rotation=[0, 0.91354546, 0, -0.40673664]
+scale=[1.91856, 1.91856, 1.91856]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[253.5013, 42.923, 207.1719]
+rotation=[0, 0.88701083, 0, -0.46174861]
+scale=[1.38495, 1.38495, 1.38495]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[2.0297, 19.8128, 82.1441]
+rotation=[0, 0.52249856, 0, -0.85264016]
+scale=[0.85912, 0.85912, 0.85912]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[86.4002, 27.1015, 190.2834]
+rotation=[0, -0.18223553, 0, -0.98325491]
+scale=[1.05366, 1.05366, 1.05366]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[18.971, 10.1042, 99.0281]
+rotation=[0, -0.87881711, 0, -0.47715876]
+scale=[1.13435, 1.13435, 1.13435]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[151.002, 26.1081, 156.3223]
+rotation=[0, 0.17364818, 0, -0.98480775]
+scale=[0.94503, 0.94503, 0.94503]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[10.7331, 24.4125, 129.1847]
+rotation=[0, 0.35836795, 0, 0.93358043]
+scale=[1.21608, 1.21608, 1.21608]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[126.3234, 10.3909, 70.7882]
+rotation=[0, -0.66913061, 0, 0.74314483]
+scale=[1.79308, 1.79308, 1.79308]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[44.0685, 43.5121, 252.6999]
+rotation=[0, -0.4539905, 0, -0.89100652]
+scale=[0.98558, 0.98558, 0.98558]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[241.6339, 36.7357, 229.1129]
+rotation=[0, 0.56640624, 0, 0.82412619]
+scale=[1.86663, 1.86663, 1.86663]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[5.0268, 14.2972, 41.1635]
+rotation=[0, -0.96814764, 0, 0.25038]
+scale=[0.9269, 0.9269, 0.9269]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[182.7972, 9.9053, 68.7955]
+rotation=[0, 0.8660254, 0, 0.5]
+scale=[1.08913, 1.08913, 1.08913]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[63.6715, 22.631, 153.9359]
+rotation=[0, 0.99862953, 0, 0.05233596]
+scale=[0.99417, 0.99417, 0.99417]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[37.8356, 29.1677, 217.2456]
+rotation=[0, 0.89879405, 0, 0.43837115]
+scale=[1.19061, 1.19061, 1.19061]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[147.49, 30.3594, 203.9719]
+rotation=[0, 0.68835458, 0, -0.72537437]
+scale=[1.393, 1.393, 1.393]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[13.6294, 12.7748, 95.547]
+rotation=[0, -0.13052619, 0, -0.99144486]
+scale=[1.71717, 1.71717, 1.71717]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[83.2017, 25.7985, 176.9309]
+rotation=[0, -0.54463904, 0, -0.83867057]
+scale=[1.16977, 1.16977, 1.16977]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[171.7891, 24.2282, 143.1767]
+rotation=[0, 0.71325045, 0, 0.70090926]
+scale=[2.26389, 2.26389, 2.26389]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[228.9082, 11.8079, 71.9752]
+rotation=[0, -0.85264016, 0, -0.52249856]
+scale=[1.65378, 1.65378, 1.65378]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[248.5054, 20.0148, 79.8098]
+rotation=[0, -0.98162718, 0, 0.190809]
+scale=[1.22226, 1.22226, 1.22226]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[13.1519, 28.1064, 179.9604]
+rotation=[0, -0.9945219, 0, -0.10452846]
+scale=[1.79494, 1.79494, 1.79494]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[167.0045, 12.0394, 89.2704]
+rotation=[0, -0.94264149, 0, 0.33380686]
+scale=[1.13055, 1.13055, 1.13055]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[136.267, 31.1244, 215.5548]
+rotation=[0, 0.2419219, 0, 0.97029573]
+scale=[1.01851, 1.01851, 1.01851]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[103.4448, 39.7191, 246.0518]
+rotation=[0, 0.70710678, 0, 0.70710678]
+scale=[1.18752, 1.18752, 1.18752]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[37.6734, 37.4968, 245.245]
+rotation=[0, 0.97029573, 0, 0.2419219]
+scale=[1.17149, 1.17149, 1.17149]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[232.4586, 22.2494, 121.5814]
+rotation=[0, 0.10452846, 0, 0.9945219]
+scale=[1.5977, 1.5977, 1.5977]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[248.3934, 20.3425, 83.7085]
+rotation=[0, -0.34202014, 0, -0.93969262]
+scale=[0.83119, 0.83119, 0.83119]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[7.9669, 30.67, 166.8344]
+rotation=[0, -0.77714596, 0, -0.62932039]
+scale=[1.20511, 1.20511, 1.20511]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[7.4976, 25.0654, 123.6372]
+rotation=[0, -0.99026807, 0, -0.1391731]
+scale=[0.88486, 0.88486, 0.88486]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[152.5838, 25.5707, 151.5924]
+rotation=[0, -0.60876143, 0, 0.79335334]
+scale=[1.95125, 1.95125, 1.95125]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[4.1183, 42.3746, 251.4355]
+rotation=[0, -0.92050485, 0, 0.39073113]
+scale=[0.9529, 0.9529, 0.9529]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[87.1717, 19.4825, 117.9799]
+rotation=[0, 0.95105652, 0, -0.30901699]
+scale=[1.42285, 1.42285, 1.42285]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[201.9747, 8.5242, 48.6949]
+rotation=[0, 0.35836795, 0, -0.93358043]
+scale=[1.35705, 1.35705, 1.35705]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[105.6094, 7.3248, 52.7153]
+rotation=[0, -0.0784591, 0, -0.99691733]
+scale=[1.74255, 1.74255, 1.74255]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[4.994, 41.1775, 245.7602]
+rotation=[0, 0.87461971, 0, -0.48480962]
+scale=[1.24743, 1.24743, 1.24743]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[205.6899, 16.3243, 105.6787]
+rotation=[0, 0.5, 0, -0.8660254]
+scale=[0.9058, 0.9058, 0.9058]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[233.3971, 43.3845, 248.7458]
+rotation=[0, -0.01745241, 0, -0.9998477]
+scale=[1.22485, 1.22485, 1.22485]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[55.9814, 22.3886, 152.8735]
+rotation=[0, -0.82412619, 0, -0.56640624]
+scale=[1.01787, 1.01787, 1.01787]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[213.7322, 25.8192, 156.9078]
+rotation=[0, -0.98768834, 0, -0.15643447]
+scale=[1.8076, 1.8076, 1.8076]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[137.6298, 39.5134, 246.1964]
+rotation=[0, -0.9799247, 0, -0.19936793]
+scale=[1.41425, 1.41425, 1.41425]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[159.2876, 19.5521, 125.1095]
+rotation=[0, -0.95881973, 0, 0.28401534]
+scale=[1.74761, 1.74761, 1.74761]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[236.6799, 45.7681, 251.4634]
+rotation=[0, -0.40673664, 0, 0.91354546]
+scale=[0.99686, 0.99686, 0.99686]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[227.917, 33.1915, 220.9539]
+rotation=[0, 0.12186934, 0, 0.99254615]
+scale=[1.44954, 1.44954, 1.44954]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[220.3841, 31.3651, 201.4393]
+rotation=[0, -0.38268343, 0, 0.92387953]
+scale=[1.36826, 1.36826, 1.36826]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[57.6684, 28.7763, 204.8778]
+rotation=[0, 0.05233596, 0, 0.99862953]
+scale=[1.65327, 1.65327, 1.65327]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[96.8655, 7.2773, 54.5301]
+rotation=[0, -0.30901699, 0, -0.95105652]
+scale=[1.10002, 1.10002, 1.10002]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[187.9392, 41.5322, 246.4272]
+rotation=[0, -0.69465837, 0, -0.7193398]
+scale=[1.0767, 1.0767, 1.0767]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[209.9809, 29.1216, 185.0246]
+rotation=[0, 0.96592583, 0, -0.25881905]
+scale=[1.70987, 1.70987, 1.70987]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[101.0354, 6.26, 40.7439]
+rotation=[0, 0.76040597, 0, -0.64944805]
+scale=[1.4854, 1.4854, 1.4854]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[219.5837, 20.1604, 112.0519]
+rotation=[0, -0.68199836, 0, 0.7313537]
+scale=[0.8619, 0.8619, 0.8619]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[119.7004, 28.4332, 166.1171]
+rotation=[0, 0.39874907, 0, -0.91706007]
+scale=[1.48156, 1.48156, 1.48156]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[142.2456, 28.3513, 179.2875]
+rotation=[0, -0.02617695, 0, -0.99965732]
+scale=[1.75999, 1.75999, 1.75999]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[110.5418, 26.9754, 164.8792]
+rotation=[0, -0.96363045, 0, -0.26723838]
+scale=[1.18013, 1.18013, 1.18013]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[235.0084, 27.7231, 169.2035]
+rotation=[0, -0.4539905, 0, -0.89100652]
+scale=[1.30195, 1.30195, 1.30195]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[67.2541, 39.4975, 247.7204]
+rotation=[0, 0.92718385, 0, -0.37460659]
+scale=[1.38943, 1.38943, 1.38943]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[249.7411, 20.4362, 75.4236]
+rotation=[0, 0.60181502, 0, -0.79863551]
+scale=[1.01944, 1.01944, 1.01944]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[83.3542, 31.7469, 233.1792]
+rotation=[0, -0.9781476, 0, -0.20791169]
+scale=[1.24207, 1.24207, 1.24207]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[153.1709, 29.1516, 192.1772]
+rotation=[0, 0.90630779, 0, -0.42261826]
+scale=[1.20874, 1.20874, 1.20874]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[97.3235, 26.2235, 179.6096]
+rotation=[0, -0.97236992, 0, 0.23344536]
+scale=[1.82025, 1.82025, 1.82025]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[115.8451, 30.9626, 220.9916]
+rotation=[0, -0.4305111, 0, 0.90258528]
+scale=[1.75691, 1.75691, 1.75691]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[198.4529, 19.6896, 115.2557]
+rotation=[0, -0.51503807, 0, 0.8571673]
+scale=[0.94787, 0.94787, 0.94787]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[183.9997, 47.6892, 253.8806]
+rotation=[0, -0.0, 0, 1.0]
+scale=[1.39102, 1.39102, 1.39102]
+
+[[objects]]
+shape="obj/blocking/forest/low-coppice.glb"
+position=[9.5185, 17.5119, 107.9177]
+rotation=[0, 0.51503807, 0, 0.8571673]
+scale=[1.31065, 1.31065, 1.31065]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[160.8249, 9.2379, 62.3516]
+rotation=[0, 0.77714596, 0, 0.62932039]
+scale=[1.85021, 1.85021, 1.85021]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[67.7683, 13.8072, 108.7302]
+rotation=[0, 0.97236992, 0, 0.23344536]
+scale=[1.65447, 1.65447, 1.65447]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[229.2646, 10.1574, 59.2223]
+rotation=[0, 0.9781476, 0, -0.20791169]
+scale=[1.04175, 1.04175, 1.04175]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[133.7015, 10.1633, 68.1379]
+rotation=[0, 0.79335334, 0, -0.60876143]
+scale=[1.46942, 1.46942, 1.46942]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[29.6158, 6.612, 61.4878]
+rotation=[0, 0.4539905, 0, -0.89100652]
+scale=[1.25243, 1.25243, 1.25243]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[251.6612, 38.5147, 176.2789]
+rotation=[0, -0.90996127, 0, 0.41469324]
+scale=[1.2188, 1.2188, 1.2188]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[33.1218, 25.3961, 183.6137]
+rotation=[0, 0.02617695, 0, -0.99965732]
+scale=[1.8702, 1.8702, 1.8702]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[134.4533, 30.2889, 205.8847]
+rotation=[0, -0.32556815, 0, 0.94551858]
+scale=[0.84073, 0.84073, 0.84073]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[39.0792, 44.1485, 253.3272]
+rotation=[0, 0.85264016, 0, 0.52249856]
+scale=[0.85337, 0.85337, 0.85337]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[216.5459, 8.7786, 50.4197]
+rotation=[0, -0.16504761, 0, 0.9862856]
+scale=[2.32133, 2.32133, 2.32133]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[243.7658, 12.3514, 36.2735]
+rotation=[0, -0.96592583, 0, -0.25881905]
+scale=[1.27233, 1.27233, 1.27233]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[79.765, 7.2108, 57.4684]
+rotation=[0, -0.47715876, 0, 0.87881711]
+scale=[1.88847, 1.88847, 1.88847]
+
+[[objects]]
+shape="obj/blocking/forest/silver-fir.glb"
+position=[206.3547, 29.9676, 194.5544]
+rotation=[0, -0.98480775, 0, -0.17364818]
+scale=[0.86138, 0.86138, 0.86138]
+
+[[objects]]
+shape="obj/blocking/forest/forked-beech.glb"
+position=[251.3133, 40.1919, 196.1964]
+rotation=[0, -0.93358043, 0, 0.35836795]
+scale=[1.43315, 1.43315, 1.43315]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[82.9674, 19.889, 121.7235]
+rotation=[0, 0.38268343, 0, 0.92387953]
+scale=[1.10855, 1.10855, 1.10855]
+
+[[objects]]
+shape="obj/decor/meadow/white-clover.glb"
+position=[90.176, 5.8602, 36.4398]
+rotation=[0, 0.74314483, 0, 0.66913061]
+scale=[1.29775, 1.29775, 1.29775]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[189.3278, 7.85, 41.2345]
+rotation=[0, 0.95881973, 0, 0.28401534]
+scale=[1.14329, 1.14329, 1.14329]
+
+[[objects]]
+shape="obj/blocking/tower/fallen-ashlar.glb"
+position=[183.8792, 7.6888, 39.694]
+rotation=[0, -0.99904822, 0, -0.04361939]
+scale=[2.23059, 2.23059, 2.23059]
+
+[[objects]]
+shape="obj/decor/meadow/oxeye-drift.glb"
+position=[108.1252, 5.9864, 30.3035]
+rotation=[0, 0.82412619, 0, -0.56640624]
+scale=[1.66657, 1.66657, 1.66657]
+[[sound_sets]]
+loops=[{sound="sound/ambience/chalkbank/loose-chalk.opus"},{},{},{}]
+points=[{sound="sound/chalkbank/bench-wire.opus",interval=31},{},{},{}]
+music="music/chalkbank/white-cut.opus"
+[[sound_sets]]
+loops=[{sound="sound/ambience/chalkbank/kiln-draught.opus"},{},{},{}]
+points=[{sound="sound/chalkbank/kiln-tick.opus",interval=17},{},{},{}]
+music="music/chalkbank/white-cut.opus"
+[[sound_sets]]
+loops=[{sound="sound/ambience/chalkbank/loose-chalk.opus"},{},{},{}]
+points=[{sound="sound/chalkbank/chain-fall.opus",interval=27},{sound="sound/chalkbank/weigh-pan.opus",interval=39},{},{}]
+music="music/chalkbank/white-cut.opus"
+[[sound_areas]]
+min=[0,0]
+max=[256,64]
+set=2
+[[sound_areas]]
+min=[0,64]
+max=[138,256]
+set=0
+[[sound_areas]]
+min=[138,64]
+max=[256,142]
+set=1
+[[sound_areas]]
+min=[138,142]
+max=[256,256]
+set=0
+
+[[objects]]
+shape = "obj/blocking/waygates/sedge.glb"
+position = [59, 6.52744, 55]
+rotation = [0, 0.92387953, 0, 0.38268343]
+
+[[object_effects]]
+object = 687
+effect = "fx/travel/threshold.cseffect"
+offset = [0, 1.65, 0]
+
+[[lights]]
+position = [59, 8.87744, 55]
+diffuse = [0.25, 0.85, 0.80, 1]
+range = 4.0
+attenuation = [1, 0.4, 0.30]
+
+[[objects]]
+shape = "obj/blocking/waygates/fen.glb"
+position = [211, 31.8916, 211]
+rotation = [0, -0.70710678, 0, 0.70710678]
+
+[[object_effects]]
+object = 688
+effect = "fx/travel/threshold.cseffect"
+offset = [0, 1.65, 0]
+
+[[lights]]
+position = [211, 34.24160, 211]
+diffuse = [0.25, 0.85, 0.80, 1]
+range = 4.0
+attenuation = [1, 0.4, 0.30]

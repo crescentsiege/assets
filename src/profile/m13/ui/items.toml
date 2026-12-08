@@ -1,0 +1,75 @@
+[iwn]
+area_kinds = [
+  { kind = "bag", role = "inv", area = "bag", window = "trade" },
+  { kind = "trade_own", role = "trade_own", area = "bag", window = "trade", count_offset = 32 },
+  { kind = "trade_partner", role = "trade_partner", area = "bag", window = "trade", count_offset = 44 },
+  { kind = "loot", role = "loot", area = "bag", window = "loot" },
+  { kind = "worn", role = "inv", area = "worn", window = "inventory", count_offset = 32 },
+  { kind = "bag", role = "inv", area = "bag", window = "inventory" },
+  { kind = "bag", role = "inv", area = "bag", window = "shop", count_offset = 24 },
+  { kind = "shop", role = "shop", area = "worn", window = "shop" },
+  { kind = "bag", role = "inv", area = "bag", window = "storage", count_offset = 32 },
+  { kind = "storage", role = "storage", area = "storage", window = "storage" },
+  { kind = "bag", role = "copy", area = "bag", window = "item_service" },
+  { kind = "service", role = "service", area = "worn", window = "item_service" },
+  {kind="mall",role="mall",area="worn",window="mall"},
+  {kind="stall",role="stall",area="worn"},
+  {kind="bag",role="copy",area="bag",window="familiar_service"},
+  {kind="service",role="service",area="worn",window="familiar_service"},
+]
+
+[iwn.count_dialog]
+above = 80
+
+[iwn.shop]
+buy_count_start = 1
+
+[iwn.services.temper]
+cells = [{ role = 0, controls = ["target_0"] }, { role = 1, controls = ["ferrule_0"] }]
+
+[iwn.services.hatch]
+cells=[{ role=0, controls=["egg"] }]
+
+[iwn.services.outlet_proof]
+cells = [{ role = 0, controls = ["target_0"] }, { role = 1, controls = ["ferrule_0"] }]
+
+[iwn.status]
+tabs = [{ control = "btn_page", window = "status_page" }, { control = "btn_clan", window = "clan" }, { control = "btn_friends", window = "friends" }]
+lines = [
+  { control = "value_name", text = "guide.status.name" },
+  { control = "value_calling", text = "guide.status.calling" },
+  { control = "value_level", text = "guide.status.level" },
+  { control = "value_health", text = "guide.status.health" },
+  { control = "value_mana", text = "guide.status.mana" },
+  { control = "value_burden", text = "guide.status.burden" },
+  { control = "value_purse", text = "guide.status.purse" },
+  { control = "value_points", text = "guide.status.points" },
+  { control = "value_strength", text = "guide.status.strength" },
+  { control = "value_agility", text = "guide.status.agility" },
+  { control = "value_intellect", text = "guide.status.intellect" },
+  { control = "value_spirit", text = "guide.status.spirit" },
+]
+raise = [
+  { control = "raise_strength", stat = "strength" },
+  { control = "raise_agility", stat = "agility" },
+  { control = "raise_intellect", stat = "intellect" },
+  { control = "raise_spirit", stat = "spirit" },
+]
+
+[tooltip]
+lines = [
+  { text = "{name}", style = "title" },
+  { when = "attack > 0", text = "Attack   {attack}", align = "left" },
+  { when = "defence > 0", text = "Defence   {defence}", align = "left" },
+  { when = "weight > 0", text = "Weight   {weight}", align = "left" },
+  { when = "description != null", text = "{description}", split = true, tail = true },
+  { when = "ctx = shop_buy", text = "Unit price   {buy_price}", align = "left", tail = true },
+]
+
+[tooltip.styles.title]
+size = 16
+bold = true
+
+[tooltip.styles.body]
+size = 14
+bold = false

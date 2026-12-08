@@ -1,0 +1,117 @@
+[[file]]
+path = "reach.csenv"
+made_by = "script"
+script = "src/reach/world.py"
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "clear.png"
+made_by = "script"
+script = "src/reach/world.py"
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+
+[[file]]
+path = "fen.csenv"
+made_by = "script"
+script = "src/fen/lamp_road.py"
+command = ["python3", "src/fen/lamp_road.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "copper.csenv"
+made_by = "script"
+script = "src/copper/haul.py"
+command = ["python3", "src/copper/haul.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "terrace.csenv"
+made_by = "script"
+script = "src/terrace/route.py"
+command = ["python3", "src/terrace/route.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "stillmere.csenv"
+made_by = "script"
+script = "src/homelands/towns.py"
+command = ["python3", "src/homelands/towns.py", "stillmere"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "embercut.csenv"
+made_by = "script"
+script = "src/homelands/towns.py"
+command = ["python3", "src/homelands/towns.py", "embercut"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "weir.csenv"
+made_by = "script"
+script = "src/front/light.py"
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "bellwater.csenv"
+made_by = "script"
+script = "src/obj/riverwork/daylight.py"
+command = ["python3", "src/obj/riverwork/daylight.py", "bellwater"]
+tools = ["Python 3.14.8", "NumPy 2.5.4"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "sedge.csenv"
+made_by = "script"
+script = "src/obj/riverwork/daylight.py"
+command = ["python3", "src/obj/riverwork/daylight.py", "sedge"]
+tools = ["Python 3.14.8", "NumPy 2.5.4"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

@@ -1,0 +1,4 @@
+part_slots = ["upper", "lower", "head", "hair", "hands", "feet"]
+plug_slots = ["right", "left", "back"]
+face_slot = "head"
+hair_slot = "hair"

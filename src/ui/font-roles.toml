@@ -1,0 +1,54 @@
+[roles.ui]
+regular = "fonts/notosans/regular.ttf"
+size = 11
+size_basis = "em"
+shaping = "full"
+mode = "smooth"
+fallback = ["cjk"]
+
+[roles.ui_bold]
+regular = "fonts/notosans/regular.ttf"
+size = 11
+size_basis = "em"
+shaping = "full"
+mode = "smooth"
+fallback = ["cjk"]
+
+[roles.chat]
+regular = "fonts/notosans/regular.ttf"
+size = 11
+size_basis = "em"
+shaping = "full"
+mode = "smooth"
+fallback = ["cjk"]
+
+[roles.name_plate]
+regular = "fonts/notosans/regular.ttf"
+size = 11
+size_basis = "em"
+shaping = "full"
+mode = "smooth"
+fallback = ["cjk"]
+
+[roles.damage]
+regular = "fonts/notosans/regular.ttf"
+size = 11
+size_basis = "em"
+shaping = "full"
+mode = "smooth"
+fallback = ["cjk"]
+
+[roles.title]
+regular = "fonts/notoserif/regular.ttf"
+size = 18
+size_basis = "em"
+shaping = "full"
+mode = "smooth"
+fallback = ["cjk"]
+
+[roles.cjk]
+regular = "fonts/sourcehansanskr/regular.otf"
+size = 11
+size_basis = "em"
+shaping = "full"
+mode = "smooth"

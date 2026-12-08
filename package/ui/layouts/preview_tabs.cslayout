@@ -1,0 +1,113 @@
+format = 1
+design_size = [1024, 768]
+
+[root]
+kind = "window"
+id = "preview_tabs"
+rect = [0, 0, 720, 56]
+
+[[root.children]]
+kind = "button"
+id = "btn_tab_0"
+rect = [34, 18, 211, 51]
+mode = "toggle"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 177, 33]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 42, 93, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 177, 33]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [97, 42, 188, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 177, 33]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [192, 42, 283, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 177, 33]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [287, 42, 378, 70]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 176, 33]
+font = { role = "ui", size = 11 }
+text = { literal = "Ferry wardrobe" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "image"
+id = "tab_end"
+rect = [219, 19, 225, 49]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [703, 292, 855, 299]
+
+[[root.children]]
+kind = "button"
+id = "btn_close"
+rect = [619, 17, 691, 49]
+mode = "push"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 72, 32]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 72, 32]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 72, 32]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 72, 32]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 71, 32]
+font = { role = "ui", size = 11 }
+text = { literal = "Close" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true

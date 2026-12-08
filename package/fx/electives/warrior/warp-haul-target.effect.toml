@@ -1,0 +1,70 @@
+life = 0.83
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/electives/warrior/spark.ktx2"]
+frame_rate = 0
+life = 0.581
+fade_in = 0.03
+fade_out = 0.24899999999999997
+offset = [0, 1.16, -0.36]
+velocity = [0.0, -0.26506024096385544, -0.4457831325301205]
+[part.billboard]
+board_count = 1
+width = 0.75
+height = 1.3
+grow = [0.85, 1.24]
+turn_axis = [0, 0, 1]
+turn_rate = -0.8313253012048193
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/electives/warrior/band.ktx2"]
+frame_rate = 0
+life = 0.83
+fade_in = 0.035
+fade_out = 0.17
+offset = [0, 1.16, -0.36]
+velocity = [0.0, -0.26506024096385544, -0.4457831325301205]
+[part.billboard]
+board_count = 1
+width = 2.46
+height = 1.6
+grow = [-1.5180722891566265, -0.7228915662650602]
+turn_rate = -0.8313253012048193
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/electives/warrior/spark.ktx2"]
+frame_rate = 0
+life = 0.3984
+fade_in = 0.005
+fade_out = 0.12
+offset = [0, 1.16, -0.36]
+velocity = [0.0, -0.26506024096385544, -0.4457831325301205]
+[part.particle]
+max_particles = 32
+no_thinning = true
+emit = "spread"
+burst = 8
+emit_interval = 0.062
+size_min = 0.07
+size_max = 0.18
+life_min = 0.15
+life_max = 0.31
+box_min = [-0.12, -0.08, -0.09]
+box_max = [0.12, 0.1, 0.09]
+emit_direction = [0, 1, 0]
+spread = 158
+speed = 2.9
+gravity = 2.3
+grow = [-0.13, -0.13]
+keys = ["#fff5bfff", "#ffc272ed", "#ce6d3299", "#a6522200"]

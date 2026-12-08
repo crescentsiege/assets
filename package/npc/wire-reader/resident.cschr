@@ -1,0 +1,7 @@
+skeleton="npc/quest-giver/resident.skel.glb"
+timeline="npc/quest-giver/base.timeline.glb"
+clips="npc/quest-giver/base.csclips"
+[lod]
+thresholds=[[9.02443, 16.9208, 33.8416, 67.6832]]
+[parts]
+upper="npc/wire-reader/body.part.glb"

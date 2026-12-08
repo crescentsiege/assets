@@ -1,0 +1,243 @@
+format=1
+walk_grid="zones/weir.cswalk"
+[start]
+position = [64, 5.49764, 256]
+heading=1.4
+
+[[warp]]
+id = 4
+trigger = { circle = [53, 265, 1.15] }
+to_zone = 2
+to_position = [105, 3.92295, 47]
+to_heading = 1.45
+spread = 0
+
+[[warp]]
+id = 5
+trigger = { circle = [459, 265, 1.15] }
+to_zone = 4
+to_position = [24,4.73872,44]
+to_heading = 1.45
+spread = 0
+
+[[spawn]]
+template = 211
+position = [256, 9.00014, 260]
+objective = 10
+war = 1
+count = 1
+move = "stand"
+respawn = 30
+
+[[spawn]]
+template = 211
+position = [256, 9.00014, 260]
+objective = 20
+war = 2
+count = 1
+move = "stand"
+respawn = 30
+
+[[spawn]]
+template = 212
+position = [64, 5.73056, 238]
+count = 1
+move = "stand"
+heading = 0
+respawn = 30
+
+[[warp]]
+id = 14
+trigger = { circle = [51, 276, 1.0] }
+to_zone = 8
+to_position = [163, 19.24614, 150]
+to_heading = 1.4
+spread = 0
+
+[[warp]]
+id = 31
+nations = [1]
+trigger = { circle = [53, 249, 1.0] }
+to_zone = 9
+to_position = [142, 8.60023, 119]
+to_heading = 1.4
+spread = 0
+
+[[bind]]
+id = 35
+nation = 1
+position = [64, 5.49764, 256]
+radius = 0.45
+heading = 1.4
+
+[[warp]]
+id = 32
+nations = [2]
+trigger = { circle = [459, 249, 1.0] }
+to_zone = 10
+to_position = [144, 22.48789, 123]
+to_heading = 1.4
+spread = 0
+
+[[bind]]
+id = 36
+nation = 2
+position = [448, 5.49764, 256]
+radius = 0.45
+heading = 1.4
+
+[[switch]]
+object = 311
+gate = 312
+kind = "lever"
+nation = 0
+block = [215.5, 250.96, 216.5, 261.04]
+
+[[switch]]
+object = 313
+gate = 314
+kind = "lever"
+nation = 0
+block = [295.5, 250.96, 296.5, 261.04]
+
+[[switch]]
+object = 315
+gate = 316
+kind = "lever"
+nation = 0
+block = [224.5, 126.96, 225.5, 137.04]
+
+[[switch]]
+object = 317
+gate = 318
+kind = "lever"
+nation = 0
+block = [286.5, 374.96, 287.5, 385.04]
+
+[[spawn]]
+template = 257
+position = [256, 12.99995, 132]
+objective = 15
+war = 1
+move = "stand"
+respawn = 30
+
+[[spawn]]
+template = 258
+position = [256, 9.99991, 380]
+objective = 16
+war = 1
+move = "stand"
+respawn = 30
+
+[[spawn]]
+template = 259
+zone_object = 311
+position = [212.8, 8.89071, 261.3]
+war = 1
+move = "stand"
+
+[[spawn]]
+template = 259
+zone_object = 311
+position = [212.8, 8.89071, 261.3]
+war = 2
+move = "stand"
+
+[[spawn]]
+template = 260
+zone_object = 312
+position = [214.9, 8.97597, 258.8]
+war = 1
+move = "stand"
+
+[[spawn]]
+template = 260
+zone_object = 312
+position = [214.9, 8.97597, 258.8]
+war = 2
+move = "stand"
+
+[[spawn]]
+template = 259
+zone_object = 313
+position = [299.2, 8.88181, 250.7]
+war = 1
+move = "stand"
+
+[[spawn]]
+template = 259
+zone_object = 313
+position = [299.2, 8.88181, 250.7]
+war = 2
+move = "stand"
+
+[[spawn]]
+template = 260
+zone_object = 314
+position = [297.1, 8.97516, 253.2]
+war = 1
+move = "stand"
+
+[[spawn]]
+template = 260
+zone_object = 314
+position = [297.1, 8.97516, 253.2]
+war = 2
+move = "stand"
+
+[[spawn]]
+template = 259
+zone_object = 315
+position = [221.8, 12.72185, 137.3]
+war = 1
+move = "stand"
+
+[[spawn]]
+template = 259
+zone_object = 315
+position = [221.8, 12.72185, 137.3]
+war = 2
+move = "stand"
+
+[[spawn]]
+template = 260
+zone_object = 316
+position = [223.9, 12.96220, 134.8]
+war = 1
+move = "stand"
+
+[[spawn]]
+template = 260
+zone_object = 316
+position = [223.9, 12.96220, 134.8]
+war = 2
+move = "stand"
+
+[[spawn]]
+template = 259
+zone_object = 317
+position = [290.2, 9.93282, 374.7]
+war = 1
+move = "stand"
+
+[[spawn]]
+template = 259
+zone_object = 317
+position = [290.2, 9.93282, 374.7]
+war = 2
+move = "stand"
+
+[[spawn]]
+template = 260
+zone_object = 318
+position = [288.1, 9.99130, 377.2]
+war = 1
+move = "stand"
+
+[[spawn]]
+template = 260
+zone_object = 318
+position = [288.1, 9.99130, 377.2]
+war = 2
+move = "stand"

@@ -1,0 +1,6 @@
+"board.sale.confirm_register.buy" = "Post a wanted notice for {fee} copper?"
+"board.sale.confirm_register.sell" = "Post a sale notice for {fee} copper?"
+"board.sale.confirm_trade" = "Pay {fee} copper to trade with {name}?"
+"board.sale.no_reply" = "The quay noticeboard did not reply."
+"board.sale.price" = "{price}"
+"board.sale.trade_sent" = "Trade request sent to {name}."

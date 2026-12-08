@@ -1,0 +1,6 @@
+[stall]
+enabled = true
+places = 8
+
+[mall]
+enabled = true

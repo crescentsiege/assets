@@ -1,0 +1,12 @@
+gate-step|held|#aa762d|#e7ce80|1.65|1.10|0.12|0.12|2c 27 44 74 b4 d7 dc/47 74 a7/58 5c ab ac
+rim-strike|release|#9e5939|#f3b178|1.82|0.83|0.22|-0.65|2c 49 75 a3 d2/b3 94 77 5a/4b 7a 98
+rope-brace|release|#9c7736|#dfc991|1.40|1.24|0.15|0.38|44 73 95 97 79 57 54/79 a8 cb ab 89/53 35 37 59
+holdfast|release|#75603b|#dcac62|2.12|1.20|0.32|-0.12|33 3b 5c 5a/63 6c 9c 93/a3 ab bc db d3
+sill-blow|target|#a14e29|#e49b60|1.82|1.12|-0.35|-0.42|2b 77 b4 d3/59 87 a9 c8/75 94 84
+split-pin|target|#9b6246|#dca396|1.18|1.62|-0.38|0.29|33 66 76 86 b3/76 79 5d/86 89 ad
+bracepost|target|#7d8050|#cbd392|1.16|1.76|0.40|0.04|52 5c 7d 72 52/36 a4/39 a7/8b bb ca
+warp-haul|release|#92714b|#ffcf93|1.95|0.81|0.12|-0.56|1a 3a 57 77 97 b4 c4 c7 97/36 67 8a bb
+lockwall|release|#9a7028|#e2d593|2.65|1.32|0.38|0.05|2c 25 45 48 68 64 94 98 b8 b5 d5 dc/3a ca
+wedge-tap|target|#844c47|#db968a|1.04|1.46|-0.29|0.72|54 b3 7c 54/4c 64/9d b9
+flange-break|target|#954931|#efa06a|1.83|1.14|0.36|-0.54|22 64 69 4c/94 bb d8/d3 a4 87 9a
+last-rivet|target|#8d5d25|#eec260|1.35|1.73|-0.46|0.11|54 64 a4 b5 a6 56 45 54/77 7b 8d 9b 97/38 5a/ba d8

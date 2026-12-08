@@ -1,0 +1,11 @@
+[[file]]
+path = "common-warning.png"
+made_by = "generated-image"
+tools = ["OpenAI ImageGen (image_gen.imagegen)"]
+model = "gpt-image"
+request_id = "exec-ff751f64-6a63-4b83-a851-e30706219687"
+texture_script = "src/terrace/record.py"
+prompt = "Square painted journal illustration for an original river-valley fantasy. At dusk the old outlet stands above two pale ash terraces and reed-fringed slate-blue settling pools. The hero subject in the upper middle of the picture is a broad bronze warning bell with a dark clapper hanging from a heavy timber crossbeam on twin timber posts, each set into a short bevelled grey masonry footing. A small round stone gauge tower and a timber sluice gate silhouette stand beyond it. An iron survey wire carries two pale datum flags. A folded, blank flood ledger and a worn survey float rest on a slate ledge at the near left. A single warm sun shaft crosses the silver-green water at the moment the valley hears the common warning. Intimate hand-painted naturalistic brushwork, earthy glazing, legible constructed shapes, atmospheric distance. Wide, quiet dark foreground for two successive game captions. Keep the bell and both pools in the middle two-thirds of the square so a wide crop remains readable. No lettering, numerals, people, faces, readable marks or border."
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

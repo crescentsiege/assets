@@ -1,0 +1,53 @@
+[[clip]]
+name = "idle"
+start = 0
+end = 30
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = []
+
+[[clip]]
+name = "walk"
+start = 31
+end = 61
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = []
+
+[[clip]]
+name = "run"
+start = 62
+end = 80
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = []
+
+[[clip]]
+name = "attack"
+start = 81
+end = 105
+rate = 30
+blend_time = 0.12
+loop = "pause_blend"
+events = []
+
+[[clip]]
+name = "hit"
+start = 106
+end = 118
+rate = 30
+blend_time = 0.12
+loop = "pause_blend"
+events = []
+
+[[clip]]
+name = "die"
+start = 119
+end = 143
+rate = 30
+blend_time = 0.12
+loop = "pause_blend"
+events = []

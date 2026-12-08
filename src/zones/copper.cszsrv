@@ -1,0 +1,171 @@
+format=1
+events="events/copper.csevt"
+walk_grid="zones/copper.cswalk"
+[start]
+position=[33, 6.21909, 45]
+heading=0.9
+
+[[bind]]
+id = 9
+nation = 1
+position = [33, 6.21909, 45]
+heading = 0.9
+radius = 0.6
+
+[[bind]]
+id = 10
+nation = 2
+position = [35, 6.24033, 45]
+heading = 0.9
+radius = 0.6
+
+[[warp]]
+id = 11
+trigger = { circle = [25, 51, 1.0] }
+to_zone = 6
+to_position = [206, 8.04114, 185]
+to_heading = 2.8
+spread = 0
+
+[[spawn]]
+template = 360
+position = [60, 8.58705, 66]
+heading = 0.7
+move = "wander"
+count = 1
+respawn = 52
+confine = [58, 64, 62, 68]
+
+[[spawn]]
+template = 360
+position = [76, 8.29407, 70]
+heading = 0.7
+move = "wander"
+count = 1
+respawn = 52
+confine = [74, 68, 78, 72]
+
+[[spawn]]
+template = 360
+position = [90, 8.70716, 76]
+heading = 0.7
+move = "wander"
+count = 1
+respawn = 52
+confine = [88, 74, 92, 78]
+
+[[spawn]]
+template = 361
+position = [88, 8.93129, 80]
+heading = 0.7
+move = "stand"
+count = 1
+respawn = 52
+
+[[spawn]]
+template = 361
+position = [114, 11.06926, 102]
+heading = 0.7
+move = "wander"
+count = 1
+respawn = 52
+confine = [112, 100, 116, 104]
+
+[[spawn]]
+template = 361
+position = [134, 11.40984, 124]
+heading = 0.7
+move = "stand"
+count = 1
+respawn = 52
+
+[[spawn]]
+template = 361
+position = [145, 14.37656, 135]
+heading = 0.7
+move = "wander"
+count = 1
+respawn = 52
+confine = [143, 133, 147, 137]
+
+[[spawn]]
+template = 362
+position = [161, 18.12003, 137]
+heading = 0.7
+move = "wander"
+count = 1
+respawn = 52
+confine = [159, 135, 163, 139]
+
+[[spawn]]
+template = 362
+position = [162, 22.78087, 178]
+heading = 0.7
+move = "stand"
+count = 1
+respawn = 52
+
+[[spawn]]
+template = 362
+position = [187, 17.24843, 156]
+heading = 0.7
+move = "wander"
+count = 1
+respawn = 52
+confine = [185, 154, 189, 158]
+
+[[spawn]]
+template = 231
+position = [35, 6.02463, 43]
+heading = 0.7
+move = "stand"
+count = 1
+respawn = 52
+
+[[spawn]]
+template = 232
+position = [132, 11.29265, 100]
+heading = 0.7
+move = "stand"
+count = 1
+respawn = 52
+
+[[spawn]]
+template = 233
+position = [208, 25.7637, 181]
+heading = 0.7
+move = "stand"
+count = 1
+respawn = 52
+
+[[object]]
+event_id = 701
+event = 7100
+position = [67, 8.39149, 68]
+service = "event"
+range = 5
+nation = 0
+
+[[object]]
+event_id = 702
+event = 7110
+position = [143, 11.54791, 101]
+service = "event"
+range = 5
+nation = 0
+
+[[object]]
+event_id = 703
+event = 7120
+position = [202, 23.6726, 173]
+service = "event"
+range = 5
+nation = 0
+
+[[warp]]
+id = 12
+trigger = { circle = [203, 190, 1.0] }
+to_zone = 8
+to_position = [23, 10.60636, 34]
+to_heading = 1.4
+spread = 0

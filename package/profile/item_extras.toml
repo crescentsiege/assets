@@ -1,0 +1,9 @@
+[fortune]
+enabled=true
+cards=3
+
+[char_seal]
+enabled=true
+seal_items=[705]
+sealed_items=[706]
+result=706

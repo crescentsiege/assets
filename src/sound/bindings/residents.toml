@@ -1,0 +1,71 @@
+[[cue]]
+id = 521
+event = "resident.merchant-greet"
+kind = "positional"
+asset = "sound/starter/residents/merchant-greet.opus"
+
+[[cue]]
+id = 522
+event = "resident.merchant-service"
+kind = "positional"
+asset = "sound/starter/residents/merchant-service.opus"
+
+[[cue]]
+id = 523
+event = "resident.guard-greet"
+kind = "positional"
+asset = "sound/starter/residents/guard-greet.opus"
+
+[[cue]]
+id = 524
+event = "resident.guard-service"
+kind = "positional"
+asset = "sound/starter/residents/guard-service.opus"
+
+[[cue]]
+id = 525
+event = "resident.smith-greet"
+kind = "positional"
+asset = "sound/starter/residents/smith-greet.opus"
+
+[[cue]]
+id = 526
+event = "resident.smith-service"
+kind = "positional"
+asset = "sound/starter/residents/smith-service.opus"
+
+[[cue]]
+id = 527
+event = "resident.healer-greet"
+kind = "positional"
+asset = "sound/starter/residents/healer-greet.opus"
+
+[[cue]]
+id = 528
+event = "resident.healer-service"
+kind = "positional"
+asset = "sound/starter/residents/healer-service.opus"
+
+[[cue]]
+id = 529
+event = "resident.quest-giver-greet"
+kind = "positional"
+asset = "sound/starter/residents/quest-giver-greet.opus"
+
+[[cue]]
+id = 530
+event = "resident.quest-giver-service"
+kind = "positional"
+asset = "sound/starter/residents/quest-giver-service.opus"
+
+[[cue]]
+id = 531
+event = "resident.banker-greet"
+kind = "positional"
+asset = "sound/starter/residents/banker-greet.opus"
+
+[[cue]]
+id = 532
+event = "resident.banker-service"
+kind = "positional"
+asset = "sound/starter/residents/banker-service.opus"

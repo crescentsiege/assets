@@ -1,0 +1,21 @@
+skeleton = "chr/human_f/human.skel.glb"
+timeline = "chr/lunar_human_m/base.timeline.glb"
+clips = "chr/lunar_human_m/base.csclips"
+
+[layers]
+lower = { first = 1, last = 7 }
+upper = { first = 8, last = 17 }
+
+[lod]
+thresholds = [[10.22599, 19.17374, 38.34747, 76.69495]]
+
+[parts]
+upper = "chr/human_f/starter/silver-vigil/upper.part.glb"
+lower = "chr/human_f/starter/silver-vigil/lower.part.glb"
+head = "chr/human_f/starter/head.part.glb"
+hair = "chr/human_f/starter/hair.part.glb"
+hands = "chr/human_f/starter/hands.part.glb"
+feet = "chr/human_f/starter/feet.part.glb"
+
+[plugs]
+right = "item/melee/gatewarden/gate-mallet.csplug"

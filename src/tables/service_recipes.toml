@@ -1,0 +1,209 @@
+[[row]]
+service = 1
+id = 1
+match = [{ role = 0, condition = "number = 501 & player.level >= 3" }, { role = 1, condition = "number = 530" }]
+materials = [{ item = 530, count = 1 }]
+cost = 4
+chance = 1000000
+success = { outcome = 1, target = "change", change_to = 511, full_durability = true, consume = [1] }
+failure = { outcome = 2, target = "keep", consume = [], full_durability = false }
+
+[[row]]
+service = 1
+id = 2
+match = [{ role = 0, condition = "number = 502 & player.level >= 3" }, { role = 1, condition = "number = 530" }]
+materials = [{ item = 530, count = 1 }]
+cost = 4
+chance = 1000000
+success = { outcome = 1, target = "change", change_to = 512, full_durability = true, consume = [1] }
+failure = { outcome = 2, target = "keep", consume = [], full_durability = false }
+
+[[row]]
+service = 1
+id = 3
+match = [{ role = 0, condition = "number = 503 & player.level >= 3" }, { role = 1, condition = "number = 530" }]
+materials = [{ item = 530, count = 1 }]
+cost = 4
+chance = 1000000
+success = { outcome = 1, target = "change", change_to = 513, full_durability = true, consume = [1] }
+failure = { outcome = 2, target = "keep", consume = [], full_durability = false }
+
+[[row]]
+service = 1
+id = 4
+match = [{ role = 0, condition = "number = 504 & player.level >= 3" }, { role = 1, condition = "number = 530" }]
+materials = [{ item = 530, count = 1 }]
+cost = 4
+chance = 1000000
+success = { outcome = 1, target = "change", change_to = 514, full_durability = true, consume = [1] }
+failure = { outcome = 2, target = "keep", consume = [], full_durability = false }
+
+[[row]]
+service = 2
+id = 1
+match = [{ role = 0, condition = "number = 700" }]
+materials = []
+cost = 2
+chance = 1000000
+success = { outcome = 1, target = "keep", familiar = "hatch", consume = [] }
+failure = { outcome = 1, target = "keep", consume = [] }
+
+[[row]]
+service = 3
+id = 1
+match = [{ role = 0, condition = "number = 1600 & player.level >= 30" }, { role = 1, condition = "number = 1133" }]
+materials = [{ item = 1133, count = 1 }]
+cost = 96
+chance = 1000000
+success = { outcome = 1, target = "change", change_to = 1640, full_durability = true, consume = [1] }
+failure = { outcome = 2, target = "keep", consume = [], full_durability = false }
+
+[[row]]
+service = 3
+id = 2
+match = [{ role = 0, condition = "number = 1601 & player.level >= 30" }, { role = 1, condition = "number = 1133" }]
+materials = [{ item = 1133, count = 1 }]
+cost = 96
+chance = 1000000
+success = { outcome = 1, target = "change", change_to = 1641, full_durability = true, consume = [1] }
+failure = { outcome = 2, target = "keep", consume = [], full_durability = false }
+
+[[row]]
+service = 3
+id = 3
+match = [{ role = 0, condition = "number = 1602 & player.level >= 30" }, { role = 1, condition = "number = 1133" }]
+materials = [{ item = 1133, count = 1 }]
+cost = 96
+chance = 1000000
+success = { outcome = 1, target = "change", change_to = 1642, full_durability = true, consume = [1] }
+failure = { outcome = 2, target = "keep", consume = [], full_durability = false }
+
+[[row]]
+service = 3
+id = 4
+match = [{ role = 0, condition = "number = 1603 & player.level >= 30" }, { role = 1, condition = "number = 1133" }]
+materials = [{ item = 1133, count = 1 }]
+cost = 96
+chance = 1000000
+success = { outcome = 1, target = "change", change_to = 1643, full_durability = true, consume = [1] }
+failure = { outcome = 2, target = "keep", consume = [], full_durability = false }
+
+[[row]]
+service = 3
+id = 5
+match = [{ role = 0, condition = "number = 1604 & player.level >= 30" }, { role = 1, condition = "number = 1133" }]
+materials = [{ item = 1133, count = 1 }]
+cost = 96
+chance = 1000000
+success = { outcome = 1, target = "change", change_to = 1644, full_durability = true, consume = [1] }
+failure = { outcome = 2, target = "keep", consume = [], full_durability = false }
+
+[[row]]
+service = 3
+id = 6
+match = [{ role = 0, condition = "number = 1605 & player.level >= 30" }, { role = 1, condition = "number = 1133" }]
+materials = [{ item = 1133, count = 1 }]
+cost = 96
+chance = 1000000
+success = { outcome = 1, target = "change", change_to = 1645, full_durability = true, consume = [1] }
+failure = { outcome = 2, target = "keep", consume = [], full_durability = false }
+
+[[row]]
+service = 3
+id = 7
+match = [{ role = 0, condition = "number = 1606 & player.level >= 30" }, { role = 1, condition = "number = 1133" }]
+materials = [{ item = 1133, count = 1 }]
+cost = 96
+chance = 1000000
+success = { outcome = 1, target = "change", change_to = 1646, full_durability = true, consume = [1] }
+failure = { outcome = 2, target = "keep", consume = [], full_durability = false }
+
+[[row]]
+service = 3
+id = 8
+match = [{ role = 0, condition = "number = 1607 & player.level >= 30" }, { role = 1, condition = "number = 1133" }]
+materials = [{ item = 1133, count = 1 }]
+cost = 96
+chance = 1000000
+success = { outcome = 1, target = "change", change_to = 1647, full_durability = true, consume = [1] }
+failure = { outcome = 2, target = "keep", consume = [], full_durability = false }
+
+[[row]]
+service = 3
+id = 9
+match = [{ role = 0, condition = "number = 1608 & player.level >= 30" }, { role = 1, condition = "number = 1133" }]
+materials = [{ item = 1133, count = 1 }]
+cost = 96
+chance = 1000000
+success = { outcome = 1, target = "change", change_to = 1648, full_durability = true, consume = [1] }
+failure = { outcome = 2, target = "keep", consume = [], full_durability = false }
+
+[[row]]
+service = 3
+id = 10
+match = [{ role = 0, condition = "number = 1609 & player.level >= 30" }, { role = 1, condition = "number = 1133" }]
+materials = [{ item = 1133, count = 1 }]
+cost = 96
+chance = 1000000
+success = { outcome = 1, target = "change", change_to = 1649, full_durability = true, consume = [1] }
+failure = { outcome = 2, target = "keep", consume = [], full_durability = false }
+
+[[row]]
+service = 3
+id = 11
+match = [{ role = 0, condition = "number = 1610 & player.level >= 30" }, { role = 1, condition = "number = 1133" }]
+materials = [{ item = 1133, count = 1 }]
+cost = 96
+chance = 1000000
+success = { outcome = 1, target = "change", change_to = 1650, full_durability = true, consume = [1] }
+failure = { outcome = 2, target = "keep", consume = [], full_durability = false }
+
+[[row]]
+service = 3
+id = 12
+match = [{ role = 0, condition = "number = 1611 & player.level >= 30" }, { role = 1, condition = "number = 1133" }]
+materials = [{ item = 1133, count = 1 }]
+cost = 96
+chance = 1000000
+success = { outcome = 1, target = "change", change_to = 1651, full_durability = true, consume = [1] }
+failure = { outcome = 2, target = "keep", consume = [], full_durability = false }
+
+[[row]]
+service = 3
+id = 13
+match = [{ role = 0, condition = "number = 1612 & player.level >= 30" }, { role = 1, condition = "number = 1133" }]
+materials = [{ item = 1133, count = 1 }]
+cost = 96
+chance = 1000000
+success = { outcome = 1, target = "change", change_to = 1652, full_durability = true, consume = [1] }
+failure = { outcome = 2, target = "keep", consume = [], full_durability = false }
+
+[[row]]
+service = 3
+id = 14
+match = [{ role = 0, condition = "number = 1613 & player.level >= 30" }, { role = 1, condition = "number = 1133" }]
+materials = [{ item = 1133, count = 1 }]
+cost = 96
+chance = 1000000
+success = { outcome = 1, target = "change", change_to = 1653, full_durability = true, consume = [1] }
+failure = { outcome = 2, target = "keep", consume = [], full_durability = false }
+
+[[row]]
+service = 3
+id = 15
+match = [{ role = 0, condition = "number = 1614 & player.level >= 30" }, { role = 1, condition = "number = 1133" }]
+materials = [{ item = 1133, count = 1 }]
+cost = 96
+chance = 1000000
+success = { outcome = 1, target = "change", change_to = 1654, full_durability = true, consume = [1] }
+failure = { outcome = 2, target = "keep", consume = [], full_durability = false }
+
+[[row]]
+service = 3
+id = 16
+match = [{ role = 0, condition = "number = 1615 & player.level >= 30" }, { role = 1, condition = "number = 1133" }]
+materials = [{ item = 1133, count = 1 }]
+cost = 96
+chance = 1000000
+success = { outcome = 1, target = "change", change_to = 1655, full_durability = true, consume = [1] }
+failure = { outcome = 2, target = "keep", consume = [], full_durability = false }

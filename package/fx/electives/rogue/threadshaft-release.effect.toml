@@ -1,0 +1,68 @@
+life = 0.55
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/electives/rogue/hitch.ktx2"]
+frame_rate = 0
+life = 0.55
+fade_in = 0.035
+fade_out = 0.14
+offset = [0, 0, 0]
+velocity = [0.0, 0.23636363636363636, 0.5454545454545454]
+[part.billboard]
+board_count = 1
+width = 0.92
+height = 0.92
+grow = [-0.6909090909090908, -0.6909090909090908]
+turn_axis = [0, 0, 1]
+turn_rate = -1.2727272727272725
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/electives/rogue/hitch.ktx2"]
+frame_rate = 0
+life = 0.275
+fade_in = 0.009
+fade_out = 0.1
+offset = [0, 0, 0]
+velocity = [0.0, 0.23636363636363636, 0.5454545454545454]
+[part.particle]
+max_particles = 30
+no_thinning = true
+emit = "spread"
+burst = 9
+emit_interval = 0.068
+size_min = 0.13
+size_max = 0.32
+life_min = 0.14
+life_max = 0.29
+box_min = [-0.16, -0.05, -0.12]
+box_max = [0.16, 0.15, 0.12]
+emit_direction = [0, 1, 0]
+spread = 134
+speed = 2.5
+gravity = 1.6
+grow = [-0.18, -0.18]
+keys = ["#94c9a6ff", "#388e88f0", "#388e8882", "#388e8800"]
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/road/rogue/threadshaft.ktx2"]
+life = 0.55
+fade_in = 0.05500000000000001
+fade_out = 0.1375
+offset = [0, 0.16, 0]
+velocity = [0, 0.21818181818181814, 0]
+[part.billboard]
+board_count = 1
+width = 1.48
+height = 0.64
+grow = [0.37672727272727274, 0.16290909090909092]
+turn_axis = [0, 0, 1]
+turn_rate = -0.3454545454545454

@@ -1,0 +1,47 @@
+[[file]]
+path = "clear-splinter.wav"
+made_by = "script"
+script = "src/toll/build.py"
+command = ["python3", "src/toll/build.py", "mage"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 1445
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "cold-pane.wav"
+made_by = "script"
+script = "src/toll/build.py"
+command = ["python3", "src/toll/build.py", "mage"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 883
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "vent-flare.wav"
+made_by = "script"
+script = "src/toll/build.py"
+command = ["python3", "src/toll/build.py", "mage"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 1012
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "wickfire.wav"
+made_by = "script"
+script = "src/toll/build.py"
+command = ["python3", "src/toll/build.py", "mage"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 852
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

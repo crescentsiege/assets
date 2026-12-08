@@ -1,0 +1,88 @@
+life = 0.54
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/warrior/sill-blow-bloom.ktx2"]
+life = 0.2538
+fade_in = 0.035100000000000006
+fade_out = 0.19440000000000002
+offset = [0, 0.0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+frame_rate = 0
+[part.billboard]
+board_count = 1
+width = 1.56825
+height = 1.56825
+grow = [4.344444444444444, 4.344444444444444]
+grow_acceleration = [-5.631687242798352, -5.631687242798352]
+turn_rate = 0.7037037037037037
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+depth_test = false
+frames = ["fx/toll/warrior/sill-blow-target-0.ktx2", "fx/toll/warrior/sill-blow-target-1.ktx2", "fx/toll/warrior/sill-blow-target-2.ktx2", "fx/toll/warrior/sill-blow-target-3.ktx2", "fx/toll/warrior/sill-blow-target-4.ktx2", "fx/toll/warrior/sill-blow-target-5.ktx2", "fx/toll/warrior/sill-blow-target-6.ktx2", "fx/toll/warrior/sill-blow-target-7.ktx2", "fx/toll/warrior/sill-blow-target-8.ktx2", "fx/toll/warrior/sill-blow-target-9.ktx2"]
+life = 0.54
+fade_in = 0.026
+fade_out = 0.075
+offset = [0, 0.2, -0.42]
+velocity = [0, 0.25926, 0]
+frame_rate = 16.66667
+[part.billboard]
+board_count = 1
+width = 1.7
+height = 1.93
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/warrior/sill-blow-mote-0.ktx2"]
+life = 0.16740000000000002
+fade_in = 0.001
+fade_out = 0.1566
+offset = [0, 0.0, 0]
+velocity = [0, 0, 0]
+acceleration = [0, 0, 0]
+[part.particle]
+max_particles = 36
+no_thinning = true
+emit = "spread"
+burst = 16
+emit_interval = 0.054000000000000006
+size_min = 0.105
+size_max = 0.23
+life_min = 0.15875999999999998
+life_max = 0.2268
+box_min = [-0.0825, -0.07, -0.0825]
+box_max = [0.0825, 0.1, 0.0825]
+emit_direction = [0, 1, 0]
+spread = 165
+speed = 4.1
+gravity = 3.3
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#fff0aeff", "#fffff2ff", "#e8a12de8", "#e8a12d75", "#e8a12d00"]
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/road/warrior/sill-blow.ktx2"]
+life = 0.54
+fade_in = 0.054000000000000006
+fade_out = 0.135
+offset = [0, 0.16, 0]
+velocity = [0, -0.648148148148148, 0]
+[part.billboard]
+board_count = 1
+width = 1.82
+height = 1.12
+grow = [0.47185185185185186, 0.2903703703703704]
+turn_axis = [0, 0, 1]
+turn_rate = -0.7777777777777777

@@ -1,0 +1,47 @@
+[[row]]
+id = 201
+title = "ferry.tip.title"
+lines = ["ferry.tip.line", "ferry.tip.satchel"]
+levels = [4, 30]
+experience = [0, 4294967295]
+quest = { quest = 3, status = "active" }
+
+[[row]]
+id = 202
+title = "exit.tip"
+lines = ["exit.tip_line"]
+levels = [6, 30]
+experience = [0, 4294967295]
+quest = { quest = 16, status = "done" }
+
+[[row]]
+id = 205
+title = "chalk.tip"
+lines = ["chalk.tip.line"]
+levels = [9, 15]
+experience = [0, 4294967295]
+quest = { quest = 19, status = "active" }
+
+[[row]]
+id = 206
+title = "fen.tip"
+lines = ["fen.tip.line"]
+levels = [14, 20]
+experience = [0, 4294967295]
+quest = { quest = 29, status = "active" }
+
+[[row]]
+id = 207
+title = "copper.tip"
+lines = ["copper.tip.line"]
+levels = [19, 25]
+experience = [0, 4294967295]
+quest = { quest = 41, status = "active" }
+
+[[row]]
+id = 208
+title = "terrace.tip"
+lines = ["terrace.tip.line"]
+levels = [24, 30]
+experience = [0, 4294967295]
+quest = { quest = 53, status = "active" }

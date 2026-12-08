@@ -1,0 +1,76 @@
+life = 0.42
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/warrior/split-pin-bloom.ktx2"]
+life = 0.1974
+fade_in = 0.0273
+fade_out = 0.1512
+offset = [-0.4, 0.0, -0.22]
+velocity = [3.6904761904761907, 1.523809523809524, 1.4761904761904763]
+acceleration = [0, -6.519274376417234, 0]
+frame_rate = 0
+[part.billboard]
+board_count = 1
+width = 1.2915
+height = 1.2915
+grow = [3.3000000000000003, 3.3000000000000003]
+grow_acceleration = [-5.5, -5.5]
+turn_rate = -4.166666666666667
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/warrior/split-pin-release-0.ktx2", "fx/toll/warrior/split-pin-release-1.ktx2", "fx/toll/warrior/split-pin-release-2.ktx2", "fx/toll/warrior/split-pin-release-3.ktx2", "fx/toll/warrior/split-pin-release-4.ktx2", "fx/toll/warrior/split-pin-release-5.ktx2", "fx/toll/warrior/split-pin-release-6.ktx2", "fx/toll/warrior/split-pin-release-7.ktx2", "fx/toll/warrior/split-pin-release-8.ktx2", "fx/toll/warrior/split-pin-release-9.ktx2"]
+life = 0.26039999999999996
+fade_in = 0.0273
+fade_out = 0.126
+offset = [-0.4, 0.0, -0.22]
+velocity = [3.6904761904761907, 1.523809523809524, 1.4761904761904763]
+acceleration = [0, -6.519274376417234, 0]
+frame_rate = 21.42857142857143
+[part.billboard]
+board_count = 1
+width = 1.05
+height = 1.05
+grow = [3.3000000000000003, 3.3000000000000003]
+grow_acceleration = [-5.5, -5.5]
+turn_rate = -4.166666666666667
+turn_axis = [0, 0, 1]
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/toll/warrior/split-pin-mote-0.ktx2"]
+life = 0.2688
+fade_in = 0.001
+fade_out = 0.12179999999999999
+offset = [-0.4, 0.0, -0.22]
+velocity = [3.6904761904761907, 1.523809523809524, 1.4761904761904763]
+acceleration = [0, -6.519274376417234, 0]
+[part.particle]
+max_particles = 36
+no_thinning = true
+emit = "spread"
+burst = 7
+emit_interval = 0.0315
+size_min = 0.105
+size_max = 0.19
+life_min = 0.0882
+life_max = 0.126
+box_min = [-0.231, -0.07, -0.231]
+box_max = [0.231, 0.1, 0.231]
+emit_direction = [0, 1, 0]
+spread = 82
+speed = 1.9
+gravity = 0.65
+texture_spin = 2.2
+particle_spin = 0.75
+grow = [-0.17, -0.17]
+keys = ["#fff0aeff", "#fffff2ff", "#e8a12de8", "#e8a12d75", "#e8a12d00"]

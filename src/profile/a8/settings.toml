@@ -1,0 +1,15 @@
+[defaults]
+"ui.scale" = "auto"
+
+[[window]]
+name = "settings"
+open_on = ["options", "exit_menu"]
+on_close = "discard"
+controls = [
+  { kind = "stepper", setting = "ui.scale", prev = "scale_down", next = "scale_up", label = "scale_value" },
+  { kind = "slider", setting = "audio.master_volume", control = "slider_1", positions = [0, 100], scale = 0.01 },
+  { kind = "slider", setting = "audio.music_volume", control = "slider_2", positions = [0, 100], scale = 0.01 },
+  { kind = "toggle", setting = "video.window_mode", control = "fullscreen", on = "fullscreen", off = "windowed" },
+  { kind = "toggle", setting = "interface.names", control = "show_names" },
+]
+commands = [{ control = "btn_ok", command = "apply" }, { control = "btn_close", command = "cancel" }]

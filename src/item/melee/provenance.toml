@@ -1,0 +1,13 @@
+[[file]]
+path = "study.png"
+made_by = "generated-image"
+tools = ["OpenAI ImageGen (image_gen.imagegen)"]
+model = "gpt-image"
+request_id = "exec-855ee7ba-f7d3-4efd-8afb-94b3270ac6ce"
+generation_id = "fd19cccf-418c-4870-9785-85576af8c7b9"
+texture_script = "src/item/melee/build_weapons.py"
+additional_texture_scripts = ["src/item/starter/build.py"]
+prompt = "Square hand-painted fantasy game diffuse atlas of four equally sized square panels in a precise 2 by 2 grid, each filling all edges. Top left: close-up dark indigo leather wrapped grip, diagonal layered binding, frayed edges, braided silver thread. Top right: aged engraved moon-silver with bronze recesses, curling lunar scrollwork, bright worn edge, small silver rivets. Bottom left: straight-on flat polished blue-silver blade surface, a crisp vertical bevel, fine etched moon phases running vertically up the centre, nicks and warm reflected light. Bottom right: intricate pierced silver censer grille with tiny crescent apertures, glowing deep turquoise enamel beneath, radiating engraved filigree in midnight blue, silver highlights and subtle soot. Entire frame consists of flat material paintings, without labels, borders, characters, hands or background. Gouache, broad readable shapes, deliberately painted wear, high contrast, cool indigo shadows, timeless low-poly fantasy aesthetic."
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

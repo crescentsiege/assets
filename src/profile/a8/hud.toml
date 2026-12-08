@@ -1,0 +1,148 @@
+[[cmd.categories]]
+text = "guide.cat0"
+
+[[cmd.list]]
+word = "guide.word.position"
+action = "location"
+category = 0
+tooltip = "guide.cmd.position"
+
+[[cmd.list]]
+word = "guide.word.atlas"
+action = "window"
+category = 0
+tooltip = "guide.cmd.atlas"
+arg = "world_map"
+
+[[cmd.list]]
+word = "guide.word.town"
+action = "server"
+category = 0
+tooltip = "guide.cmd.town"
+arg = "town"
+
+[[cmd.categories]]
+text = "guide.cat1"
+
+[[cmd.list]]
+word = "guide.word.invite"
+action = "server"
+category = 1
+tooltip = "guide.cmd.invite"
+arg = "party_invite"
+prompt = "unless_player_target"
+
+[[cmd.list]]
+word = "guide.word.board"
+action = "server"
+category = 1
+tooltip = "guide.cmd.board"
+arg = "board"
+
+[[cmd.list]]
+word = "guide.word.friend"
+action = "social"
+category = 1
+tooltip = "guide.cmd.friend"
+arg = "friend_add"
+prompt = "unless_player_target"
+
+[[cmd.categories]]
+text = "guide.cat2"
+
+[[cmd.list]]
+word = "guide.word.stall"
+action = "server"
+category = 2
+tooltip = "guide.cmd.stall"
+arg = "stall"
+
+[[cmd.list]]
+word = "guide.word.market"
+action = "server"
+category = 2
+tooltip = "guide.cmd.market"
+arg = "mall"
+
+[[cmd.list]]
+word = "guide.word.wanted"
+action = "server"
+category = 2
+tooltip = "guide.cmd.wanted"
+arg = "sale_board_buy"
+
+[[cmd.list]]
+word = "guide.word.follow"
+action = "companion"
+category = 2
+tooltip = "guide.cmd.follow"
+arg = "stance:protect"
+
+[notice]
+tips = ["guide.tip.ferry", "guide.tip.nursery"]
+
+[[taskbar.buttons]]
+control = "btn_menu"
+action = "window"
+arg = "task_bar_sub"
+
+[[taskbar.buttons]]
+control = "btn_helper_0"
+action = "window"
+arg = "helper"
+
+[[taskbar.buttons]]
+control = "btn_question_0"
+action = "window"
+arg = "command_list"
+
+[[chat.channels]]
+name = "say"
+route = "chat"
+filter_toggle = "filter_say"
+colour = 0xffffffff
+send = "say"
+receive = ["say"]
+prefix = ""
+
+[[chat.channels]]
+name = "shout"
+route = "chat"
+filter_toggle = "filter_shout"
+colour = 0xffff9638
+send = "shout"
+receive = ["shout"]
+prefix = "!"
+
+[[chat.channels]]
+name = "whisper"
+route = "whisper"
+filter_toggle = "filter_whisper"
+colour = 0xffe4c176
+send = "whisper"
+receive = ["whisper"]
+prefix = "@"
+
+[[chat.channels]]
+name = "nation"
+route = "chat"
+filter_toggle = "filter_nation"
+colour = 0xffc3e4ed
+send = "nation"
+receive = ["nation"]
+prefix = ""
+
+[[chat.channels]]
+name = "gm"
+route = "chat"
+filter_toggle = "filter_gm"
+colour = 0xffffffff
+send = "gm"
+receive = ["gm"]
+prefix = ""
+
+[[chat.channels]]
+name = "system"
+route = "info"
+filter_toggle = "filter_system"
+colour = 0xffceddd1

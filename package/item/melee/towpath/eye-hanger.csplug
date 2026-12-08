@@ -1,0 +1,14 @@
+mesh = "item/melee/towpath/eye-hanger.glb"
+joint = "hand_r"
+offset = [-0.012, -0.081, 0.016]
+rotation = [0.70710678, 0, 0, 0.70710678]
+
+[material]
+texture = "item/melee/towpath/eye-hanger.ktx2"
+colour_op = "texture"
+
+[trail]
+steps = 9
+point_a = 0.0900
+point_b = 0.8300
+colour = [246, 178, 92, 196]

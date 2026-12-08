@@ -1,0 +1,47 @@
+[[file]]
+path = "reed-veil.wav"
+made_by = "script"
+script = "src/toll/build.py"
+command = ["python3", "src/toll/build.py", "rogue"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 893
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "skimming-shaft.wav"
+made_by = "script"
+script = "src/toll/build.py"
+command = ["python3", "src/toll/build.py", "rogue"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 1442
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "slack-line.wav"
+made_by = "script"
+script = "src/toll/build.py"
+command = ["python3", "src/toll/build.py", "rogue"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 995
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "twin-ripple.wav"
+made_by = "script"
+script = "src/toll/build.py"
+command = ["python3", "src/toll/build.py", "rogue"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 1147
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

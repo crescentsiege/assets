@@ -1,0 +1,9 @@
+skeleton = "npc/scale-back/creature.skel.glb"
+timeline = "npc/scale-back/base.timeline.glb"
+clips = "npc/scale-back/base.csclips"
+
+[lod]
+thresholds = [[7.52494, 14.10926, 28.21852, 56.43705]]
+
+[parts]
+upper = "npc/scale-back/body.part.glb"

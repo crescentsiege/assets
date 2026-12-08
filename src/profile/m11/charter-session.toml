@@ -1,0 +1,16 @@
+# Disposable acceptance input, applied to each nation in a fresh session.
+level = 5
+chief_money = 24
+# The M11 GM gives the joining signatory points before the donation.
+donor = "Fen"
+gm_seed = "points Fen 144"
+national_points = 144
+national_points_month = 144
+donation = 120
+attachment = 410
+attachment_count = 1
+quartermaster_postage = 2
+expected_balance = 24
+expected_month_after_donation = 144
+expected_points = 120
+expected_tier = 2

@@ -1,0 +1,34 @@
+format = 1
+design_size = [1024, 768]
+
+[root]
+kind = "window"
+id = "top_notice"
+rect = [0, 0, 480, 38]
+
+[[root.children]]
+kind = "image"
+id = "img_left"
+rect = [0, 32, 236, 36]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [703, 292, 855, 299]
+
+[[root.children]]
+kind = "image"
+id = "img_right"
+rect = [236, 32, 480, 36]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [703, 292, 855, 299]
+
+[[root.children]]
+kind = "text"
+id = "text_notice"
+rect = [15, 2, 465, 31]
+font = { role = "title", size = 16 }
+text = { literal = "" }
+colour = 4292920466
+align = "centre"
+valign = "middle"
+single_line = true

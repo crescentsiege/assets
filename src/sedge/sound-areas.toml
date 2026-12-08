@@ -1,0 +1,57 @@
+[[sound_sets]]
+loops = [{sound="sound/ambience/sedge/hollow-piles.opus"},{},{},{}]
+points = [{sound="sound/sedge/rope-bite.opus",interval=19},{sound="sound/sedge/gunwale-knock.opus",interval=31},{},{}]
+music = "music/sedge/three-notches.opus"
+[[sound_sets]]
+loops = [{sound="sound/ambience/sedge/sedge-wind.opus"},{},{},{}]
+music = "music/sedge/three-notches.opus"
+[[sound_sets]]
+loops = [{sound="sound/ambience/market/quayside-barter.opus"},{},{},{}]
+music = "music/sedge/three-notches.opus"
+[[sound_sets]]
+loops = [{sound="sound/ambience/lower-banks/south-bank-rushes.opus"},{},{},{}]
+music = "music/sedge/three-notches.opus"
+[[sound_sets]]
+loops = [{sound="sound/ambience/sedge/hollow-piles.opus"},{sound="sound/ambience/riverwork/punt-at-line.opus"},{},{}]
+points = [{sound="sound/sedge/rope-bite.opus",interval=19},{sound="sound/sedge/gunwale-knock.opus",interval=31},{},{}]
+music = "music/sedge/three-notches.opus"
+[[sound_areas]]
+min = [0,0]
+max = [128,18]
+set = 3
+[[sound_areas]]
+min = [0,18]
+max = [45,38]
+set = 0
+[[sound_areas]]
+min = [0,38]
+max = [12,49]
+set = 0
+[[sound_areas]]
+min = [12,38]
+max = [38,49]
+set = 4
+[[sound_areas]]
+min = [38,38]
+max = [45,49]
+set = 0
+[[sound_areas]]
+min = [0,49]
+max = [23,61]
+set = 0
+[[sound_areas]]
+min = [23,49]
+max = [43,61]
+set = 2
+[[sound_areas]]
+min = [43,49]
+max = [45,61]
+set = 0
+[[sound_areas]]
+min = [0,61]
+max = [45,128]
+set = 0
+[[sound_areas]]
+min = [45,18]
+max = [128,128]
+set = 1

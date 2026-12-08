@@ -1,0 +1,8 @@
+skeleton="chr/lunar_elf_m/starter.skel.glb"
+timeline="npc/guard/base.timeline.glb"
+clips="npc/guard/base.csclips"
+collision="npc/moon-herald/body.part.glb"
+[lod]
+thresholds=[[9.28323, 17.40605, 34.81211, 69.62422]]
+[parts]
+upper="npc/moon-herald/body.part.glb"

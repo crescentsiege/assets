@@ -1,0 +1,44 @@
+life = 0.66
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/road/mage/glasswake.ktx2"]
+life = 0.66
+fade_in = 0.06
+fade_out = 0.165
+offset = [0, 0, 0]
+velocity = [0, 0.25757575757575757, 0]
+[part.billboard]
+board_count = 1
+width = 1.48
+height = 1.12
+grow = [0.31393939393939396, 0.2375757575757576]
+turn_axis = [0, 0, 1]
+turn_rate = 1.0151515151515151
+
+[[part]]
+kind = "particle"
+frames = ["fx/starter/mage/mote-0.ktx2"]
+address = "clamp"
+blend = ["src_alpha", "one"]
+life = 0.5016
+fade_out = 0.132
+offset = [0, 0, 0]
+[part.particle]
+max_particles = 24
+emit = "spread"
+burst = 4
+emit_interval = 0.0825
+size_min = 0.025
+size_max = 0.085
+life_min = 0.14
+life_max = 0.28
+box_min = [-0.22, -0.09, -0.12]
+box_max = [0.22, 0.09, 0.12]
+emit_direction = [0, 1, 0]
+spread = 80
+speed = 0.82
+gravity = 0.38
+keys = ["#a7e1e5b0", "#36839e90", "#36839e00"]

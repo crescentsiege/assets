@@ -1,0 +1,36 @@
+# Acceptance timeline measured from opening the cooperative spillway event.
+[[sample]]
+at = 30
+defeated = 0
+alive = 4
+cleared = false
+
+[[sample]]
+at = 54
+defeated = 4
+alive = 0
+cleared = false
+
+[[sample]]
+at = 60
+defeated = 4
+alive = 3
+cleared = false
+
+[[sample]]
+at = 91
+defeated = 7
+alive = 0
+cleared = false
+
+[[sample]]
+at = 95
+defeated = 7
+alive = 1
+cleared = false
+
+[[sample]]
+at = 114
+defeated = 8
+alive = 0
+cleared = true

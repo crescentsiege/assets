@@ -1,0 +1,9 @@
+skeleton = "npc/outlet-drake/creature.skel.glb"
+timeline = "npc/outlet-drake/base.timeline.glb"
+clips = "npc/outlet-drake/base.csclips"
+
+[lod]
+thresholds = [[7.9514, 14.90887, 29.81774, 59.63548]]
+
+[parts]
+upper = "npc/outlet-drake/body.part.glb"

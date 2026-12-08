@@ -1,0 +1,90 @@
+
+[[cue]]
+id = 1600
+event = "chalkbank.chain-fall"
+kind = "positional"
+asset = "sound/chalkbank/chain-fall.opus"
+
+[[cue]]
+id = 1601
+event = "chalkbank.weigh-pan"
+kind = "positional"
+asset = "sound/chalkbank/weigh-pan.opus"
+
+[[cue]]
+id = 1602
+event = "chalkbank.kiln-tick"
+kind = "positional"
+asset = "sound/chalkbank/kiln-tick.opus"
+
+[[cue]]
+id = 1603
+event = "chalkbank.bench-wire"
+kind = "positional"
+asset = "sound/chalkbank/bench-wire.opus"
+
+[[cue]]
+id = 1604
+event = "chalkbank.burrow-snuffle"
+kind = "positional"
+asset = "sound/chalkbank/burrow-snuffle.opus"
+
+[[cue]]
+id = 1605
+event = "chalkbank.forefoot-scrape"
+kind = "positional"
+asset = "sound/chalkbank/forefoot-scrape.opus"
+
+[[cue]]
+id = 1606
+event = "chalkbank.burrow-squeak"
+kind = "positional"
+asset = "sound/chalkbank/burrow-squeak.opus"
+
+[[cue]]
+id = 1607
+event = "chalkbank.burrow-sigh"
+kind = "positional"
+asset = "sound/chalkbank/burrow-sigh.opus"
+
+[[cue]]
+id = 1608
+event = "chalkbank.hart-breath"
+kind = "positional"
+asset = "sound/chalkbank/hart-breath.opus"
+
+[[cue]]
+id = 1609
+event = "chalkbank.rack-clash"
+kind = "positional"
+asset = "sound/chalkbank/rack-clash.opus"
+
+[[cue]]
+id = 1610
+event = "chalkbank.hart-call"
+kind = "positional"
+asset = "sound/chalkbank/hart-call.opus"
+
+[[cue]]
+id = 1611
+event = "chalkbank.hart-fall"
+kind = "positional"
+asset = "sound/chalkbank/hart-fall.opus"
+
+[[cue]]
+id = 1612
+event = "chalkbank.white-cut"
+kind = "music"
+asset = "music/chalkbank/white-cut.opus"
+
+[[cue]]
+id = 1613
+event = "chalkbank.loose-chalk"
+kind = "positional"
+asset = "sound/ambience/chalkbank/loose-chalk.opus"
+
+[[cue]]
+id = 1614
+event = "chalkbank.kiln-draught"
+kind = "positional"
+asset = "sound/ambience/chalkbank/kiln-draught.opus"

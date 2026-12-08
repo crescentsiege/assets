@@ -1,0 +1,73 @@
+[[skill]]
+label = "gate-step"
+release_effect = 701
+release_joint = -1
+target_effect = 702
+target_joint = 9
+target_ground = false
+
+[[skill]]
+label = "rim-strike"
+release_effect = 703
+release_joint = 17
+target_effect = 704
+target_joint = 1
+target_ground = false
+
+[[skill]]
+label = "slipthorn"
+release_effect = 705
+release_joint = 17
+target_effect = 706
+target_joint = 1
+target_ground = false
+
+[[skill]]
+label = "reedshot"
+cast_effect = 707
+cast_joints = [14]
+projectile_effect = 708
+projectile_joint = 14
+projectile_motion = "arc"
+projectile_speed = 13
+target_effect = 709
+target_joint = 1
+target_ground = false
+
+[[skill]]
+label = "glasswake"
+cast_effect = 710
+cast_joints = [17]
+projectile_effect = 711
+projectile_joint = 17
+projectile_motion = "point"
+projectile_speed = 9
+target_effect = 712
+target_joint = 1
+target_ground = false
+
+[[skill]]
+label = "cinder-ring"
+cast_effect = 713
+cast_joints = [17]
+target_effect = 714
+target_joint = -1
+target_ground = true
+
+[[skill]]
+label = "hearth-mend"
+cast_effect = 715
+cast_joints = [17]
+target_effect = 716
+target_joint = -1
+target_ground = false
+
+[[skill]]
+label = "quiet-ward"
+cast_effect = 717
+cast_joints = [17]
+target_effect = 718
+target_joint = -1
+target_ground = true
+release_effect = 719
+release_joint = -1

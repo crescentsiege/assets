@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+
+python3 tools/check_budgets.py "$@"
+python3 tools/check_clips.py
+python3 tools/check_starter_uv.py
+python3 tools/check_transitions.py
+python3 tools/check_crescent_profile.py
+python3 tools/check_bellwater_stock.py
+python3 tools/check_road_trade.py
+python3 tools/review_road_skills.py --check-only
+python3 tools/check_skill_readiness.py
+python3 tools/check_exit_scenarios.py
+python3 tools/check_hosted_zones.py
+python3 tools/check_waygates.py
+python3 tools/check_sedge.py
+python3 tools/check_charter.py
+python3 tools/check_social_route.py
+python3 tools/check_weir.py
+python3 tools/check_market.py
+python3 tools/check_guide.py
+python3 tools/check_world_hud.py
+python3 tools/check_readiness.py
+python3 tools/check_staged_settings.py
+python3 tools/check_lower_banks.py
+python3 tools/check_chalkbank.py
+python3 tools/check_fen.py
+python3 tools/check_copper.py
+python3 tools/check_terrace.py
+python3 tools/check_homelands.py
+python3 tools/check_front.py
+python3 tools/check_contest.py
+lua tools/check_war_rewards.lua
+python3 tools/check_watch_honours.py
+python3 tools/check_front_audio.py
+python3 tools/check_launch.py
+python3 tools/check_provenance.py
+packer=$(command -v cs-pack || true)
+if [[ -z "$packer" ]]; then
+    packer="${XDG_CACHE_HOME:-$HOME/.cache}/crescent-engine-target/release/cs-pack"
+fi
+"$packer" build package/ --out out/
+"$packer" release --out out/ --realm crescent-dev --channel asset-check \
+    --number 1 --created "$(date -u +%FT%TZ)" --package crescent.base@0.1.0

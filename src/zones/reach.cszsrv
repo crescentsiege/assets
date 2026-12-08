@@ -1,0 +1,126 @@
+format = 1
+walk_grid = "zones/reach.cswalk"
+
+[start]
+position = [30, 4.48225, 37]
+heading = 1.30
+
+[[bind]]
+id = 1
+nation = 1
+position = [29, 4.26512, 35]
+heading = 0.8
+radius = 0.6
+
+[[bind]]
+id = 2
+nation = 2
+position = [32, 4.62495, 37]
+heading = 0.8
+radius = 0.6
+
+[[spawn]]
+template = 201
+position = [33, 4.49403, 34]
+count = 1
+heading = 2.4
+respawn = 30
+
+[[spawn]]
+template = 202
+position = [76, 9.11274, 77]
+count = 1
+heading = 1.5
+respawn = 30
+
+[[spawn]]
+template = 203
+position = [40, 5.04238, 38]
+count = 1
+heading = 2.4
+respawn = 30
+
+[[spawn]]
+template = 204
+position = [24, 3.97881, 35]
+count = 1
+heading = 2.4
+respawn = 30
+
+[[spawn]]
+template = 205
+position = [31, 4.69728, 39]
+count = 1
+heading = 2.4
+respawn = 30
+
+[[spawn]]
+template = 206
+position = [34, 4.932, 40]
+count = 1
+heading = 2.4
+respawn = 30
+
+[[spawn]]
+template = 301
+position = [48, 4.40851, 23]
+count = 1
+heading = "random"
+respawn = 24
+
+[[spawn]]
+template = 302
+position = [50, 4.78398, 33]
+count = 1
+heading = "random"
+respawn = 24
+
+[[spawn]]
+template = 303
+position = [55, 5.2757, 60]
+count = 1
+heading = "random"
+respawn = 32
+
+[[spawn]]
+template = 304
+position = [63, 5.17135, 55]
+count = 1
+heading = "random"
+respawn = 36
+
+[[spawn]]
+template = 305
+position = [75, 5.89069, 63]
+count = 1
+heading = "random"
+respawn = 36
+
+[[spawn]]
+template = 306
+position = [85, 9.66014, 78]
+count = 1
+heading = "random"
+respawn = 42
+
+[[spawn]]
+template = 307
+position = [87, 11.75807, 89]
+count = 1
+heading = "random"
+respawn = 55
+
+[[spawn]]
+template = 308
+position = [100, 14.2546, 88]
+count = 1
+heading = "random"
+respawn = 52
+
+[[warp]]
+id = 1
+trigger = {circle = [62, 74, 1.1]}
+to_zone = 2
+to_position = [25,3.90744,49]
+to_heading = 1.3
+spread = 0

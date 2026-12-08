@@ -1,0 +1,84 @@
+life = 1.09
+speed = 0
+
+[[part]]
+kind = "ground"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/electives/priest/bell.ktx2"]
+frame_rate = 0
+life = 1.09
+fade_in = 0.035
+fade_out = 0.14
+offset = [0, 0.06, 0]
+velocity = [0.0, 0.0, 0.0]
+[part.ground]
+size = [1.19, 1.19]
+grow = [5.091743119266055, 5.091743119266055]
+lift = 0.06
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/electives/priest/bell.ktx2"]
+frame_rate = 0
+life = 0.7412000000000001
+fade_in = 0.055
+fade_out = 0.22
+offset = [0, 0.72, -0.36]
+velocity = [0, 0.5229357798165136, -0.2201834862385321]
+[part.billboard]
+board_count = 1
+width = 1.55
+height = 1.18
+grow = [0.4862385321100917, 0.5871559633027522]
+turn_axis = [0, 0, 1]
+turn_rate = 0.17431192660550457
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/electives/priest/bell.ktx2"]
+frame_rate = 0
+life = 0.545
+fade_in = 0.009
+fade_out = 0.1
+offset = [0, 0.06, 0]
+velocity = [0.0, 0.0, 0.0]
+[part.particle]
+max_particles = 30
+no_thinning = true
+emit = "spread"
+burst = 9
+emit_interval = 0.068
+size_min = 0.13
+size_max = 0.32
+life_min = 0.14
+life_max = 0.29
+box_min = [-0.16, -0.05, -0.12]
+box_max = [0.16, 0.15, 0.12]
+emit_direction = [0, 1, 0]
+spread = 134
+speed = 2.5
+gravity = 1.6
+grow = [-0.18, -0.18]
+keys = ["#e1bd7eff", "#aa783ef0", "#aa783e82", "#aa783e00"]
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/road/priest/flood-bell.ktx2"]
+life = 1.09
+fade_in = 0.06
+fade_out = 0.18
+offset = [0, 0.16, 0]
+velocity = [0, 0.38532110091743116, 0]
+[part.billboard]
+board_count = 1
+width = 2.28
+height = 1.46
+grow = [0.2928440366972477, 0.18752293577981652]
+turn_axis = [0, 0, 1]
+turn_rate = 0.2110091743119266

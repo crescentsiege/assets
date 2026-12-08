@@ -1,0 +1,10 @@
+# built packages and tool output are never committed (ART-033)
+/out/
+/build/
+*.cspack
+target/
+# editor and tool backups
+*.blend1
+*.blend2
+__pycache__/
+.DS_Store

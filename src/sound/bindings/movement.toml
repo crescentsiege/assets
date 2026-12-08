@@ -1,0 +1,95 @@
+[[cue]]
+id = 301
+event = "move.grass-step"
+kind = "positional"
+asset = "sound/starter/movement/grass-step-a.opus"
+
+[[cue]]
+id = 302
+event = "move.grass-step"
+kind = "positional"
+asset = "sound/starter/movement/grass-step-b.opus"
+
+[[cue]]
+id = 303
+event = "move.road-step"
+kind = "positional"
+asset = "sound/starter/movement/road-step-a.opus"
+
+[[cue]]
+id = 304
+event = "move.road-step"
+kind = "positional"
+asset = "sound/starter/movement/road-step-b.opus"
+
+[[cue]]
+id = 305
+event = "move.mud-step"
+kind = "positional"
+asset = "sound/starter/movement/mud-step-a.opus"
+
+[[cue]]
+id = 306
+event = "move.mud-step"
+kind = "positional"
+asset = "sound/starter/movement/mud-step-b.opus"
+
+[[cue]]
+id = 307
+event = "move.stone-step"
+kind = "positional"
+asset = "sound/starter/movement/stone-step-a.opus"
+
+[[cue]]
+id = 308
+event = "move.stone-step"
+kind = "positional"
+asset = "sound/starter/movement/stone-step-b.opus"
+
+[[cue]]
+id = 309
+event = "move.boot-contact"
+kind = "positional"
+asset = "sound/starter/movement/boot-contact-a.opus"
+
+[[cue]]
+id = 310
+event = "move.boot-contact"
+kind = "positional"
+asset = "sound/starter/movement/boot-contact-b.opus"
+
+[[cue]]
+id = 311
+event = "move.cloth"
+kind = "positional"
+asset = "sound/starter/movement/cloth-a.opus"
+
+[[cue]]
+id = 312
+event = "move.cloth"
+kind = "positional"
+asset = "sound/starter/movement/cloth-b.opus"
+
+[[cue]]
+id = 313
+event = "move.leather"
+kind = "positional"
+asset = "sound/starter/movement/leather-a.opus"
+
+[[cue]]
+id = 314
+event = "move.leather"
+kind = "positional"
+asset = "sound/starter/movement/leather-b.opus"
+
+[[cue]]
+id = 315
+event = "move.mail"
+kind = "positional"
+asset = "sound/starter/movement/mail-a.opus"
+
+[[cue]]
+id = 316
+event = "move.mail"
+kind = "positional"
+asset = "sound/starter/movement/mail-b.opus"

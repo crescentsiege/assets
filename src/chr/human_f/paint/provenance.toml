@@ -1,0 +1,42 @@
+# Model label from each raw PNG’s C2PA softwareAgent. IDs from ImageGen.
+
+[[file]]
+path = "face.png"
+made_by = "generated-image"
+tools = ["OpenAI ImageGen (image_gen.imagegen)"]
+model = "gpt-image"
+request_id = "exec-9cab2acb-9dc3-4c0f-afcd-449ce0e54e5c"
+generation_id = "739c1c42-863e-4d49-a339-4ee1e1437998"
+texture_script = "src/chr/human_f/diffuse.py"
+prompt = "Original hand-painted diffuse texture source, square format. A perfectly frontal orthographic head study for a low-poly fantasy RPG character texture, face directly symmetrical and straight-on, looking directly ahead, no perspective. A resolute adult woman around 32 with warm tawny olive-brown skin, high cheekbones, hazel grey eyes with dark upper lids, distinctive angled dark eyebrows, slightly crooked strong narrow nose, natural dusty rose closed lips with a slightly lifted corner, subtle little healed scar through her left brow, soft natural freckles. Hair completely swept back, high forehead, visible ears, no loose hair or jewellery. Face fills almost the entire square horizontally and vertically, from crown to under chin, no shoulders, neutral warm brown backdrop. Painterly opaque gouache, crisp controlled shapes across brow, under eyes, warm and cool half-tones modelling nose and philtrum. Diffuse ambient overhead light, balanced cheeks, restrained highlights. Real anatomy, readable far away. No title, lettering, border or watermark."
+sources = []
+subject = "Fictional adult character designed from text alone."
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "garments.png"
+made_by = "generated-image"
+tools = ["OpenAI ImageGen (image_gen.imagegen)"]
+model = "gpt-image"
+request_id = "exec-ac45148b-d659-4ef1-bcaf-227715c08b47"
+generation_id = "ae64c58b-23f1-4433-9da8-c827b125a4e5"
+texture_script = "src/chr/human_f/diffuse.py"
+prompt = "Original hand-painted diffuse texture source atlas for a low-poly fantasy RPG. Precisely 2 by 2 grid filling a square image, four equal square edge-to-edge panels, no gutters or frame. Each tile is an ORTHOGRAPHIC, flattened rectangular FRONT TORSO clothing texture, viewed straight on, no people no mannequins, heads, limbs, no backdrop whatsoever. Garment fabric fills every pixel to the sides. In each tile a neckline at upper centre of tile, ribcage in middle, stout weathered waist belt in bottom quarter, hem at very bottom. TOP LEFT: indigo mercenary tunic, pale linen V-neck, richly painted soft blue cloth folds, diagonal weathered brown baldric with silver clasp, little crescent embroidery above heart, double belt with dull silver buckle. TOP RIGHT: silver-blue sentinel breastplate with ridged sculpted steel pectoral plates, silver crescent chased into centre, midnight indigo padded lining, worn bright ridge lines and rivets, articulated lower plates. BOTTOM LEFT: hardy forest scout, asymmetrical moss teal leather and slate olive hood cowl pulled back, waxed cross-chest leather belts, tarnished bronze buckles, soft folded wool and fine stitching. BOTTOM RIGHT: violet lunar ceremonial robes with ivory long narrow central stole, silver geometric crescent embroidery and moon phases, aged precious silver throat clasp, folded indigo-violet fabric beautifully modelled with warm reflected light. Hand-painted classic low polygon fantasy MMO aesthetic, chunky brushstrokes and strong value hierarchy, worn and tactile, blue-violet shadows, warm edges, crisp broad designs legible small. No writing, logos, dividers or text."
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "materials.png"
+made_by = "generated-image"
+tools = ["OpenAI ImageGen (image_gen.imagegen)"]
+model = "gpt-image"
+request_id = "exec-8a2b2bf6-b8e0-49cd-ae1d-610a173b7222"
+generation_id = "159d21bc-da56-4643-89f2-18ddc8b7525c"
+texture_script = "src/chr/human_f/diffuse.py"
+additional_texture_scripts = ["src/chr/starter/pigments.py", "src/chr/equipment/finish.py"]
+prompt = "Original game art material studies to bake into fantasy costume diffuse maps. Square texture atlas divided into an EXACT 3 by 3 GRID of equally sized square materials. Each of the nine tiles is orthographic flat close up, fills the entire tile to all edges, no gaps, frame, words, letters or labels. All hand painted with restrained gouache marks and rich occlusion in the folds, cool shadows and warm top-left edge lighting, worn but cared for. Tile row 1 left: gathered indigo-blue gambeson cloth vertical cloth folds and diagonal quilted stitching. Row 1 centre: warm chestnut leather vambrace with two horizontal dark belts, saddle stitching and a small tarnished silver buckle. Row 1 right: layered blue-silver medieval plate steel lamellae, wide curved overlapping bands, tarnished dark recesses, little polished nicks, silver rivets and etched arc borders. Row 2 left: forest green waxed leather with angular worn creases and a diagonal seam. Row 2 centre: aged pearl-ivory brocade, woven narrow arch and diamond shapes on very subtle fabric folds. Row 2 right: deep amethyst violet velvet silk in sweeping dramatic long top to bottom folds. Row 3 left: worn dark umber boot leather, vertical creases and burnished amber scuffed ridges, plain with no buckle. Row 3 centre: delicate dark gunmetal chainmail rings with a blue shadow gradient. Row 3 right: thick vertical brushed flowing chestnut-black hair strands, shadowed overlaps, auburn reflected highlights, continuous narrow locks from top edge to bottom edge. Nine distinct texture swatches in strict row-major order. NO photographic realism or rendered spheres; paint directly on the canvas."
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

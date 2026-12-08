@@ -1,0 +1,11 @@
+[[file]]
+path = "*"
+made_by = "script"
+script = "src/ui/plate_marks.py"
+command = ["python3", "src/ui/plate_marks.py"]
+tools = ["Python 3.14.8", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

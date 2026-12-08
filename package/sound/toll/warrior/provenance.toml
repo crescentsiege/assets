@@ -1,0 +1,47 @@
+[[file]]
+path = "holdfast.wav"
+made_by = "script"
+script = "src/toll/build.py"
+command = ["python3", "src/toll/build.py", "warrior"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 853
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "rope-brace.wav"
+made_by = "script"
+script = "src/toll/build.py"
+command = ["python3", "src/toll/build.py", "warrior"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 992
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "sill-blow.wav"
+made_by = "script"
+script = "src/toll/build.py"
+command = ["python3", "src/toll/build.py", "warrior"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 917
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "split-pin.wav"
+made_by = "script"
+script = "src/toll/build.py"
+command = ["python3", "src/toll/build.py", "warrior"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 928
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

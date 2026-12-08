@@ -1,0 +1,51 @@
+life = 0.46
+speed = 0
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/electives/priest/wick.ktx2"]
+frame_rate = 0
+life = 0.46
+fade_in = 0.035
+fade_out = 0.14
+offset = [0, 0.05, 0]
+velocity = [0.0, 1.3043478260869563, 0.17391304347826086]
+[part.billboard]
+board_count = 1
+width = 0.72
+height = 0.96
+grow = [1.0869565217391304, 1.1956521739130435]
+turn_axis = [0, 0, 1]
+turn_rate = -0.47826086956521735
+
+[[part]]
+kind = "particle"
+address = "clamp"
+blend = ["src_alpha", "one"]
+frames = ["fx/electives/priest/wick.ktx2"]
+frame_rate = 0
+life = 0.23
+fade_in = 0.009
+fade_out = 0.1
+offset = [0, 0.05, 0]
+velocity = [0.0, 1.3043478260869563, 0.17391304347826086]
+[part.particle]
+max_particles = 30
+no_thinning = true
+emit = "spread"
+burst = 9
+emit_interval = 0.068
+size_min = 0.13
+size_max = 0.32
+life_min = 0.14
+life_max = 0.29
+box_min = [-0.16, -0.05, -0.12]
+box_max = [0.16, 0.15, 0.12]
+emit_direction = [0, 1, 0]
+spread = 134
+speed = 2.5
+gravity = 1.6
+grow = [-0.18, -0.18]
+keys = ["#dec59bff", "#9866baf0", "#9866ba82", "#9866ba00"]
