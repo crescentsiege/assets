@@ -1,6 +1,31 @@
-# Crescent Siege content
+![Crescent Siege — a crescent and water gauge beside the gates of Siltglass Weir. Title banner with concept art.](media/crescent-siege.webp)
 
-This repository contains `crescent.base`, the playable world and rules for Crescent Siege. Players can join the Lunar Accord or Solar Dominion, follow the river settlements from Bellwater to the Weir, advance four classes to level 30, and take part in clan and nation warfare. The package includes the zones, characters, equipment, quests, sounds, interface and server gameplay data.
+# Crescent Siege
+
+Crescent Siege is an open-source online RPG about a river at war. The Lunar Accord and the Solar Dominion share one waterway, and whoever holds its weirs, gates and crossings holds the valley. Take contracts from the towns that work the river, grow your character from Bellwater Reach to Siltglass Weir, and fight with your clan for the crossings.
+
+## In-game gallery
+
+| **Bellwater Reach** | **Stillmere Quay** |
+| --- | --- |
+| ![In-game view of travellers and market stalls around the well on Bellwater Green](media/bellwater-green.webp) | ![In-game view along the Stillmere waterfront, with a Lunar traveller, moored boats and the limestone weigh house](media/stillmere-quay.webp) |
+| Meeting by the well on Bellwater Green, where Pella Reed keeps her stall. | A Lunar traveller on the quay, with the weigh house and boat landing behind her. |
+| **Embercut Court** | **Equipment** |
+| ![In-game view of a Solar warrior using Gate Step beside the court smith](media/gate-step.webp) | ![In-game inventory showing a traveller with a drawn blade and a filled pack](media/travel-pack.webp) |
+| A Solar warrior uses Gate Step at the Cistern Stair. | Equipped armour and a blade on the left, the contents of the travel pack on the right. |
+
+## Concept art
+
+| The crossing at Siltglass Weir | The Third Light |
+| --- | --- |
+| ![Concept art of the two nations facing each other across a chain-operated river gate](media/crossing.webp) | ![Concept art of a copper lantern glowing above the plank causeway in Lantern Fen](media/third-light.webp) |
+| **Concept art.** Lunar standards and Dominion banners meet above the open spillway. | **Concept art.** The lamp house comes back to life in this painting from the Lantern Fen journal. |
+
+## People of the river
+
+![Four character model renders, from left to right: Moon Herald, Bridge Smith, Sun Herald and Court Banker](media/people-of-the-river.webp)
+
+From left, Sela Oren and Harl Tern of Stillmere, then Korr Issan and Orra Dask of Embercut. These are model renders of the heralds, smith and banker players meet in the two home towns. [Image credits and provenance](CREDITS.md#readme-gallery)
 
 ## Requirements
 

@@ -1,0 +1,95 @@
+[[file]]
+path = "crescent-siege.webp"
+made_by = "script"
+script = "src/readme-art/compose.py"
+tools = ["Pillow 13.0.0"]
+seed = 0
+prompt = ""
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+notes = "Original wordmark and gauge emblem over a crop of the crossing painting. The source painting has its own generation record."
+sources = [{ path = "src/readme-art/crossing.png", attribution = "Crescent Siege", licence = "CC-BY-4.0" }, { path = "package/fonts/notoserif/regular.ttf", attribution = "Noto Project", licence = "OFL-1.1" }]
+
+[[file]]
+path = "crossing.webp"
+made_by = "script"
+script = "src/readme-art/compose.py"
+tools = ["Pillow 13.0.0"]
+seed = 0
+prompt = ""
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+notes = "Full concept painting, encoded as WebP. See the adjacent generation record in the source directory."
+sources = [{ path = "src/readme-art/crossing.png", attribution = "Crescent Siege", licence = "CC-BY-4.0" }]
+
+[[file]]
+path = "third-light.webp"
+made_by = "script"
+script = "src/readme-art/compose.py"
+tools = ["Pillow 13.0.0"]
+seed = 0
+prompt = ""
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+notes = "Wide crop of the original square journal painting. Its generation record is beside the source."
+sources = [{ path = "src/fen/paint/third-light.png", attribution = "Crescent Siege", licence = "CC-BY-4.0" }]
+
+[[file]]
+path = "bellwater-green.webp"
+made_by = "tool"
+tools = ["cs-client 46edf796ccd0399d4f41b8b02b96f24193b9664c", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+notes = "Bellwater Green, zone 1 at (30, 36). The traveller stands by the well with one local chat line. Full native 1600 by 900 window captured after the arrival title faded. WebP quality 88."
+sources = [{ path = "package/zones/reach.zone.toml", attribution = "Crescent Siege", licence = "CC-BY-4.0" }]
+capture_sha256 = ["89c3431392867ac9cba4f02279b2fba6bf4aeb7b29844aefc26b26c178b0c1ee"]
+
+[[file]]
+path = "stillmere-quay.webp"
+made_by = "tool"
+tools = ["cs-client 46edf796ccd0399d4f41b8b02b96f24193b9664c", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+notes = "Stillmere Quay, zone 9 at (88, 99). The orbit camera looks along the waterfront toward the weigh house, with one local chat line. Full native 1600 by 900 window captured after the arrival title faded. WebP quality 91."
+sources = [{ path = "package/zones/stillmere.zone.toml", attribution = "Crescent Siege", licence = "CC-BY-4.0" }]
+capture_sha256 = ["960f1fd66087843af357aa9da3a55a6576c85280304a355e78d2c2ee0868b623"]
+
+[[file]]
+path = "gate-step.webp"
+made_by = "tool"
+tools = ["cs-client 46edf796ccd0399d4f41b8b02b96f24193b9664c", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+notes = "Embercut Court, zone 10 at (105, 92). Gate Step at the Cistern Stair, showing the expanding ring and the two cast and MP messages in Activity. Full native 1600 by 900 window captured after the arrival title faded. WebP quality 91."
+sources = [{ path = "package/zones/embercut.zone.toml", attribution = "Crescent Siege", licence = "CC-BY-4.0" }]
+capture_sha256 = ["c7ca49c4e430a93aca4e502abd755262b210bd940f16374a6a6fef48991ad60c"]
+
+[[file]]
+path = "travel-pack.webp"
+made_by = "tool"
+tools = ["cs-client", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+notes = "Equipped traveller and travel pack in the inventory window. Full playtest frame encoded as WebP."
+sources = [{ path = "package/ui/layouts/inventory.cslayout", attribution = "Crescent Siege", licence = "CC-BY-4.0" }]
+capture_sha256 = ["5ae1ab0f5ffaded43c01ce70ff646c52e8bcc7136ec831739ce8ee553911146b"]
+
+[[file]]
+path = "people-of-the-river.webp"
+made_by = "tool"
+tools = ["cs-viewer", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+notes = "Four 340 by 400 three-quarter views. Idle frame 4, 29 degree vertical field of view. Assembled from left to right in source order."
+sources = [{ path = "package/npc/moon-herald/resident.cschr", attribution = "Crescent Siege", licence = "CC-BY-4.0" }, { path = "package/npc/bridge-smith/resident.cschr", attribution = "Crescent Siege", licence = "CC-BY-4.0" }, { path = "package/npc/sun-herald/resident.cschr", attribution = "Crescent Siege", licence = "CC-BY-4.0" }, { path = "package/npc/tally-warden/resident.cschr", attribution = "Crescent Siege", licence = "CC-BY-4.0" }]
+capture_sha256 = ["1795ce2397ae201fc41640f8d763491c5af202939c33366f330c096762aa8047", "38ec051de1e5f3000f92bdf12f8828cd25cd1c9be78794cb5e29e5aed5131d87", "87591233e3c1777a004fb7093fe11306f5c0064abdf0ac6e3a0f58c424fb3cd9", "25efbb1e669c68a8226b0f7e22082738093366fde268086f3ed4a8e768e113c7"]

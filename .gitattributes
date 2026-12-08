@@ -16,3 +16,6 @@
 # Keep upstream font notices byte-for-byte, including original line endings and spaces.
 **/fonts/*/ofl.txt -text whitespace=-trailing-space
 *.cswalk filter=lfs diff=lfs merge=lfs -text
+# The README and its original title illustration use ordinary Git blobs.
+media/*.webp -filter -diff -merge -text
+src/readme-art/crossing.png -filter -diff -merge -text

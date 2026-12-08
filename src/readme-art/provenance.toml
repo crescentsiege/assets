@@ -1,0 +1,11 @@
+[[file]]
+path = "crossing.png"
+made_by = "generated-image"
+tools = ["OpenAI ImageGen (image_gen.imagegen)"]
+model = "gpt-image"
+request_id = "exec-e4f61b3b-657b-4058-b0bc-b20a1c1fe36c"
+texture_script = "src/readme-art/compose.py"
+prompt = "Paint an original panoramic fantasy concept illustration, landscape 3:2. The focal subject is a working river fortress in the Crescent valley, seen at the last light from the low silver-blue water of the upstream pool. A long timber stop-gate, three massive stone piers, a water-level staff with pale graduated crossbars, exposed winch wheels and a taut chain span the violently foaming spillway. Across the top of the crossing two small companies meet: the Lunar Accord with indigo cloth, pale limestone and silver crescent standards on the left bank; the Solar Dominion with ochre sandstone, bronze and deep crimson sun-disc standards on the right. Keep the soldiers small in relation to the civil engineering, simple practical kettle helms and spears. Stage the gate and one hanging crimson standard in crisp warm afternoon light at right of centre, with a shadowed cluster of indigo-cloaked figures in the lower left and pale atmospheric terraces receding through the center. Make the structure intelligible, with the water above the dam higher than the outflow. Strong diagonal from the foreground water to the far bridge. Painted on textured paper, decisive planar brush strokes, restrained ink contour accents, verdigris-grey shadow, rust red, silver reflections and warm honey light; richly observed surfaces, beautifully composed silhouettes. Edge-to-edge single scene. No typography, border, lettering, interface, signature or watermark."
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
