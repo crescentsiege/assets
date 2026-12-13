@@ -375,3 +375,75 @@ id = 1155
 asset = "sound/electives/priest/flood-bell.opus"
 kind = "positional"
 max_instances = 4
+
+[[row]]
+id = 2400
+asset = "sound/hushsalt/webbed-breath.opus"
+kind = "positional"
+max_instances = 3
+
+[[row]]
+id = 2401
+asset = "sound/hushsalt/heel-rasp.opus"
+kind = "positional"
+max_instances = 5
+
+[[row]]
+id = 2402
+asset = "sound/hushsalt/comb-click.opus"
+kind = "positional"
+max_instances = 5
+
+[[row]]
+id = 2403
+asset = "sound/hushsalt/pads-fold.opus"
+kind = "positional"
+max_instances = 5
+
+[[row]]
+id = 2404
+asset = "sound/hushsalt/pad-slide.opus"
+kind = "positional"
+max_instances = 5
+
+[[row]]
+id = 2405
+asset = "sound/hushsalt/bell-breath.opus"
+kind = "positional"
+max_instances = 3
+
+[[row]]
+id = 2406
+asset = "sound/hushsalt/petal-stroke.opus"
+kind = "positional"
+max_instances = 5
+
+[[row]]
+id = 2407
+asset = "sound/hushsalt/chime-tap.opus"
+kind = "positional"
+max_instances = 5
+
+[[row]]
+id = 2408
+asset = "sound/hushsalt/choir-fall.opus"
+kind = "positional"
+max_instances = 5
+
+[[row]]
+id = 2409
+asset = "sound/hushsalt/choir-ebbs.opus"
+kind = "positional"
+max_instances = 5
+
+[[row]]
+id = 2410
+asset = "sound/reedspoon/reedy-pair.opus"
+kind = "positional"
+max_instances = 3
+
+[[row]]
+id = 2411
+asset = "sound/reedspoon/bill-call.opus"
+kind = "positional"
+max_instances = 3

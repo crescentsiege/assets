@@ -9,3 +9,5 @@
 "quests.journal.count" = "Contracts: {count}"
 "quests.npc_default" = "Which contract brings you here?"
 "quests.other_business" = "Other business"
+"quests.suffix_active" = "· Active"
+"quests.suffix_ready" = "· Ready"

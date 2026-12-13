@@ -829,3 +829,18 @@ clips = ["crest_spray"]
 kind = ["monster"]
 action = "fold_jab"
 clips = ["fold_jab"]
+
+[[binding]]
+kind = ["monster"]
+action = "heel_sweep"
+clips = ["heel_sweep"]
+
+[[binding]]
+kind = ["monster"]
+action = "chorus_fold"
+clips = ["chorus_fold"]
+
+[[binding]]
+kind = ["npc"]
+action = "sift_reeds"
+clips = ["sift_reeds"]

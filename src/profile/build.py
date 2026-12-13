@@ -132,7 +132,7 @@ def equipment(c):
     for nation, kits in enumerate(KITS):
         for job, kit in enumerate(kits, 1):
             _, arms = SETS[kit]
-            restrict = dict(classes=[job], races=list(range(nation * 4 + 1, nation * 4 + 5)))
+            restrict = dict(classes=[job, job + 4], races=list(range(nation * 4 + 1, nation * 4 + 5)))
             for arm in arms:
                 idx += 1
                 binds = c.events["equipment"][arm.name]
@@ -212,6 +212,8 @@ def equipment(c):
         stack_max=16,
         price=7,
     )
+    # Presentation rows let the contract viewer draw non-item rewards.
+    c.item(402, "experience", category="other")
     c.item(401, "copper", category="currency", stack_max=100000)
     for i, n in enumerate(LOOT, 410):
         c.item(i, n, category="other", stack_max=25, price=4)
@@ -223,8 +225,10 @@ def residents_and_creatures(c):
     for i, role in enumerate(ROLES, 201):
         c.row("looks", id=i, label=role, character=f"npc/{role}/resident.cschr")
     c.row("looks", id=207, label="lockkeeper", character="npc/lockkeeper/resident.cschr")
-    for npc_id, slug, sound in [(321,"wick-otter",680),(322,"sillback",681)]:
+    for npc_id, slug, sound in [(321,"wick-otter",680),(322,"sillback",681),(323,"tidecrest-otter",680)]:
         c.row("looks",id=npc_id,label=slug,character=f"npc/{slug}/creature.cschr",sound_breathe=sound,sound_attack=sound)
+    c.row("looks", id=324, label="reedspoon", character="npc/reedspoon/creature.cschr",
+          sound_breathe=2410, sound_attack=2411)
     for number, slug, rig in [(218,"cut-reader","resident"),(219,"kiln-hand","resident"),
                               (341,"chalk-burrower","creature"),(342,"ledge-hart","creature"),
                               (221,"reedwright","resident"),(222,"lamp-nurse","resident"),
@@ -235,6 +239,14 @@ def residents_and_creatures(c):
             calls=dict(sound_breathe=first,sound_attack=first+1,sound_struck=first+2,
                        sound_death_a=first+3,sound_death_b=first+3)
         c.row("looks", id=number, label=slug, character=f"npc/{slug}/{rig}.cschr", **calls)
+    c.row("looks", id=394, label="brine-lantern", character="npc/brine-lantern/creature.cschr",
+          sound_breathe=2405, sound_attack=2406, sound_struck=2407, sound_death_a=2408, sound_death_b=2409)
+    c.row("looks", id=393, label="fanfoot-skater", character="npc/fanfoot-skater/creature.cschr",
+          sound_breathe=2400, sound_attack=2401, sound_struck=2402, sound_death_a=2403, sound_death_b=2404)
+    c.row("looks", id=391, label="copperthroat-kite", character="npc/copperthroat-kite/creature.cschr",
+          sound_breathe=1904, sound_attack=1905, sound_struck=1906, sound_death_a=1907, sound_death_b=1907)
+    c.row("looks", id=390, label="chimeback", character="npc/chimeback/creature.cschr",
+          sound_breathe=471, sound_attack=472, sound_struck=473, sound_death_a=474, sound_death_b=474)
     for resident in read(ROOT/"src/homelands/people.toml")["resident"]:
         slug = resident["slug"]
         c.row("looks", id=resident["id"], label=slug, character=f"npc/{slug}/resident.cschr")
@@ -249,7 +261,13 @@ def residents_and_creatures(c):
 
 def people(c):
     for i, name in enumerate(NATIONS, 1):
-        summary = (
+        history = (
+            "When the kingdom split, the lake towns joined the Lunar Accord. From Stillmere Quay, "
+            "their watch keeps the road to the Crescent fortresses open.",
+            "When the kingdom split, the highland courts raised the sun disc. Their caravans carry "
+            "bronze and grain through Embercut to the contested valley.",
+        )[i - 1]
+        calling = (
             "Keep the watch along the lakes and the pale-stone roads.",
             "Carry the highland banners through the dry passes.",
         )[i - 1]
@@ -257,15 +275,36 @@ def people(c):
             "nations",
             id=i,
             name=c.text(f"nation.n{i}.name", name),
-            history=c.text(f"nation.n{i}.history", summary),
+            history=c.text(f"nation.n{i}.history", history),
             select_scene=f"profile/front/scenes/{('stillmere', 'embercut')[i-1]}.toml",
             king_label=c.text(f"nation.n{i}.ruler", f"{name} ruler"),
-            create_text=c.text(f"nation.n{i}.calling", summary),
+            create_text=c.text(f"nation.n{i}.calling", calling),
         )
+    class_help = {
+        "Warrior": "Fight up close with a blade and shield. Gate Step braces you against a blow, "
+                   "and Rim Strike hits an enemy in reach. Strength raises your attack.",
+        "Rogue": "Start with paired knives or buy a bow for ranged shots. Slipthorn strikes up close "
+                 "and Reedshot needs a bow. Agility raises your attack.",
+        "Mage": "Carry a staff to cast Glasswake at a distant target or Cinder Ring at a patch of ground. "
+                "Intellect raises your attack.",
+        "Priest": "Carry a mace and shield. Hearth Mend restores health and Quiet Ward protects an ally. "
+                  "Spirit raises your attack and maximum mana.",
+    }
     for i, name in enumerate(CLASSES, 1):
-        c.row("classes", id=i, name=c.text(f"class.c{i}.name", name), create_slot=i, favoured=[i])
+        c.row("classes", id=i, name=c.text(f"class.c{i}.name", name),
+              help=c.text(f"class.c{i}.help", class_help[name]), create_slot=i, favoured=[i])
+    for base, name in enumerate(("Breakwater Warden", "Reed Courier", "Kiln Seer", "Tide Cantor"), 1):
+        c.row("classes", id=base + 4, line=base, favoured=[base],
+              name=c.text(f"class.c{base+4}.name", name))
+    stat_help = {
+        "strength": "Strength raises maximum health. Warriors also gain attack from it.",
+        "agility": "Agility raises a Rogue’s attack.",
+        "intellect": "Intellect raises a Mage’s attack.",
+        "spirit": "Spirit raises maximum mana. Priests also gain attack from it.",
+    }
     for i, key in enumerate(CREATION_BASE, 1):
-        c.row("creation_stats", id=i, order=i, ui_key=key, name=c.text("stat." + key, key.title()))
+        c.row("creation_stats", id=i, order=i, ui_key=key, name=c.text("stat." + key, key.title()),
+              help=c.text(f"stat.{key}.help", stat_help[key]))
         c.row("stats", id=i, key=key)
     c.row("stats", id=101, key="free_stat_points")
     c.row("stats", id=102, key="free_skill_points")
@@ -273,6 +312,16 @@ def people(c):
     c.row("stats", id=104, key="national_points_month")
     c.row("stats", id=105, key="move_speed")
     c.row("stats", id=106, key="attack_speed")
+    ancestry = {
+        (1, "Human"): "The Accord’s lake towns send boat crews and road wardens to Bellwater. "
+                      "Choose any of the four classes.",
+        (1, "Elf"): "Accord elves keep the paths between the old forests and the lake crossings. "
+                    "Choose any of the four classes.",
+        (2, "Human"): "Dominion humans carry news and supplies between the canyon courts. "
+                      "Choose any of the four classes.",
+        (2, "Beastfolk"): "Horned beastfolk make their homes along the sunlit ridges above Embercut. "
+                          "Choose any of the four classes.",
+    }
     for race, body in enumerate(BODIES, 1):
         nation = (race - 1) // 4 + 1
         race_name = ("Human", "Human", "Elf", "Elf", "Human", "Human", "Beastfolk", "Beastfolk")[race - 1]
@@ -283,6 +332,7 @@ def people(c):
             id=race,
             nation=nation,
             name=c.text(f"race.r{race}.name", f"{race_name} {gender}"),
+            help=c.text(f"race.n{nation}.{race_name.lower()}.help", ancestry[nation, race_name]),
             default_class=1,
             looks=100 + race,
             select_character=char,
@@ -325,7 +375,7 @@ def select_scenes():
         tracks = [f"profile/front/camera/{town}-{i}.toml" for i in range(len(marks))]
         scene = [props(dict(zone=f"zones/{town}.cszone", time_of_day=14.0,
                             camera=dict(fov=0.88, near=0.1, far=250.0), opening=tracks[0],
-                            clips=dict(waiting="idle", in_view="idle", chosen="idle"),
+                            clips=dict(waiting="idle", in_view="stance_idle", chosen="emote"),
                             plug_joints=dict(right=17, left=14, shield=14),
                             slot_order=[0,1,2], create_order=[0,1,2], first_slot=0))]
         for i,(x,y) in enumerate(marks):
@@ -400,7 +450,7 @@ def presentation(c):
     # GST-052 adds half the 360 px introduction width before applying this offset.
     # The 396 px world list and dispatches share a 16 px gutter.
     select_scenes()
-    write("profile/front.toml", "[world_list]\noffset_x = -8\n\n[introduction]\noffset = [232, 30]")
+    write("profile/front.toml", "[world_list]\nmax_groups = 1\noffset_x = -8\n\n[introduction]\noffset = [232, 30]")
     bindings = []
     for clip in read(P / "chr/lunar_human_m/base.csclips")["clip"]:
         name = clip["name"]
@@ -428,7 +478,7 @@ def adopt_economy(c, tables, catalogue):
     for name in ("inventory_areas", "item_services", "npc_menus", "form_choices", "service_recipes", "companion_kinds",
                  "mall_offers", "preview_items", "fortunes", "fortune_cards", "fortune_weights",
                  "shops", "shop_items", "drop_tables", "drop_entries", "production",
-                 "skills", "skill_effects", "statuses", "skill_trees", "skill_pages", "forms"):
+                 "skills", "skill_effects", "class_changes", "statuses", "skill_trees", "skill_pages", "forms"):
         c.tables[name] = read(tables / f"{name}.toml")["row"]
 
     # Native C6 declarations share their authoring rows with the zone rehearsals.
@@ -486,6 +536,7 @@ def adopt_economy(c, tables, catalogue):
         ("m12/rules/war_rewards.luau", "rules/war_rewards.luau"),
         ("m13/boards.toml", "boards.toml"),
         ("a8/boards.toml", "ui/boards.toml"),
+        ("a8/ui.toml", "ui.toml"),
         ("m13/ui/companions.toml", "ui/companions.toml"),
         ("m13/companions.toml", "companions.toml"),
         ("m13/world/companions.toml", "world/companions.toml"),
@@ -625,8 +676,18 @@ def build():
                         key = action[field]
                         c.strings[key] = catalogue[key]
         write(Path("events") / path.name, path.read_text())
+    species = {row["id"]: row for row in c.tables["looks"]}
+    for animal in read(ROOT / "src/homelands/wildlife.toml")["animal"]:
+        variant = dict(species[animal["base"]])
+        slug = animal["slug"]
+        variant.update(id=animal["id"], label=slug, character=f"npc/{slug}/creature.cschr")
+        c.row("looks", **variant)
     for row in read(tables / "npc_templates.toml")["row"]:
         c.strings[row["name"]] = catalogue[row["name"]]
+    for row in read(tables / "npc_combat.toml")["row"]:
+        if "quest_text" in row:
+            key = row["quest_text"]
+            c.strings[key] = catalogue[key]
     # HLP-015 is registered independently of the service-page reader.
     c.tables["hostility"] = read(tables / "hostility.toml")["row"]
     for zone in c.tables["zones"]:
@@ -634,16 +695,18 @@ def build():
             if key in staged_zones[zone["id"]]:
                 zone[key] = staged_zones[zone["id"]][key]
     c.tables["help_topics"] = read(tables / "help_topics.toml")["row"]
-    guide_strings = read(ROOT / "src/profile/a8/strings/en/guide.toml")
-    c.strings.update(guide_strings)
+    for strings in sorted((ROOT / "src/profile/a8/strings/en").glob("*.toml")):
+        c.strings.update(read(strings))
     for strings in sorted((ROOT / "src/profile/m13/strings/en").glob("*.toml")):
         c.strings.update(read(strings))
     adopt_economy(c, tables, catalogue)
     write("profile/ui/quests_party.toml", (ROOT / "src/profile/m10/ui/quests_party.toml").read_text())
     hud = read(ROOT / "src/profile/a8/hud.toml")
     sections = ["[notice]\n" + props(hud["notice"])]
+    sections.append("[banner]\n" + props(hud["banner"]))
     for group in ("categories", "list"):
         sections.extend(f"[[cmd.{group}]]\n" + props(row) for row in hud["cmd"][group])
+    sections.extend(f"[windows.{name}.ids]\n" + props(window["ids"]) for name, window in hud["windows"].items())
     sections.extend("[[taskbar.buttons]]\n" + props(row) for row in hud["taskbar"]["buttons"])
     sections.append("[minimap]\nattached = false\nzoom = 2.5")
     sections.extend("[[chat.channels]]\n" + props(row) for row in hud["chat"]["channels"])
@@ -652,7 +715,7 @@ def build():
     write("profile/ui/screens.toml", (ROOT / "src/profile/a8/screens.toml").read_text())
     for table in ("npc_templates", "npc_combat", "levels", "respawn_points"):
         write(f"tables/{table}.toml", (tables / f"{table}.toml").read_text())
-    write("profile/characters.toml", "[[start]]\nnation = 1\nzone = 1\n\n[[start]]\nnation = 2\nzone = 10")
+    write("profile/characters.toml", "[[start]]\nnation = 1\nzone = 9\n\n[[start]]\nnation = 2\nzone = 10")
     world = read(ROOT / "src/profile/a5/world.toml")
     write("profile/level.toml", props(world["level"]))
     write("profile/respawn.toml", props(world["respawn"]))
@@ -662,8 +725,8 @@ def build():
         'name="crescent"\nversion="0.1.0"\nprofile_api="1.20"\n[parts]\n'
         + props(
             dict(
-                values=["anim", "audio", "boards", "boards_ui", "characters", "companions", "companions_ui", "companions_world", "effects", "entities", "front", "helper_ui", "helper_world", "hud", "item_extras", "item_extras_ui", "item_extras_world", "items", "level", "looks", "quests_party", "quests_party_ui", "respawn", "skills", "social", "stalls", "stalls_ui", "stalls_world", "strings", "war", "wkc"],
-                rules=["clan_donation", "clan_tier", "derive_stats", "hit_chance", "damage", "item_gained", "level_rewards", "kill_points", "stall_style", "war_reward", "sell_price", "wear_amount"],
+                values=["anim", "audio", "boards", "boards_ui", "characters", "companions", "companions_ui", "companions_world", "effects", "entities", "front", "helper_ui", "helper_world", "hud", "item_extras", "item_extras_ui", "item_extras_world", "items", "level", "looks", "quests_party", "quests_party_ui", "respawn", "skills", "social", "stalls", "stalls_ui", "stalls_world", "strings", "ui", "war", "wkc"],
+                rules=["class_change_offer", "class_change_allowed", "clan_donation", "clan_tier", "derive_stats", "hit_chance", "damage", "item_gained", "level_rewards", "kill_points", "stall_style", "war_reward", "sell_price", "wear_amount"],
             )
         ),
     )

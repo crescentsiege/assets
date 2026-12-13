@@ -1,5 +1,6 @@
 """Check the joins from a Bellwater creation choice through dressing, skills and encounters."""
 
+from spawn_geometry import centre
 import sys
 import tomllib
 from pathlib import Path
@@ -28,6 +29,7 @@ def check():
     shipping_count = sum(map(len, tables.values()))
     key_fields = {
         "levels": ("level",),
+        "class_changes": ("from", "to"),
         "object_motions": ("kind","open"),
         "clan_cloak_prices": ("cloak",),
         "fortune_cards": ("card",),
@@ -74,7 +76,7 @@ def check():
     creation = tables["creation"]
     pairs = {(r["race"], r["class"]) for r in creation}
     require(
-        pairs == {(r, c) for r in keyed["races"] for c in keyed["classes"]} and len(creation) == 32,
+        pairs == {(r, c) for r in keyed["races"] for c, job in keyed["classes"].items() if "create_slot" in job} and len(creation) == 32,
         "creation matrix",
     )
     visuals = {(r["model"], r["body"]): r for r in tables["item_looks"]}
@@ -121,7 +123,7 @@ def check():
     require(all(keyed["effects"][r["id"]] == r for r in starter_fx), "effect event assignments")
     require(len(starter_fx) == 19 and len(stages) == 8, "starter stage coverage")
     for role in keyed["classes"]:
-        require(sum(s["classes"] == [role] and not s.get("page") for s in skills.values()) == 2, f"starter skills for class {role}")
+        require(sum(role in s["classes"] and not s.get("page") and s["required"] == 1 for s in skills.values()) == 2, f"starter skills for class {role}")
     for skill in tables["skills"]:
         require(
             any(e["skill"] == skill["id"] for e in tables["skill_effects"]),
@@ -135,18 +137,20 @@ def check():
 
     server = read(ROOT / "src/zones/reach.cszsrv")
     spawns = [spawn for file in (ROOT / "src/zones").glob("*.cszsrv") for spawn in read(file).get("spawn", [])]
+    summons = {kind["template"] for kind in tables["companion_kinds"]}
     require(
-        set(keyed["npc_templates"]) == set(keyed["npc_combat"]) == {s["template"] for s in spawns},
+        set(keyed["npc_templates"]) == set(keyed["npc_combat"]) == ({s["template"] for s in spawns} | summons),
         "NPC spawn coverage",
     )
     require(
-        len(server["spawn"]) == 14 and {b["nation"] for b in server["bind"]} == set(keyed["nations"]),
+        len(server["spawn"]) == 15 and {b["nation"] for b in server["bind"]} == set(keyed["nations"]),
         "spawn and bind count",
     )
+    from check_chalkbank import floor
     for point in [server["start"], *server["spawn"], *server["bind"]]:
-        x, y, z = point["position"]
+        x, y, z = centre(point, lambda x,z: floor("reach",x,z))
         require(
-            0 <= x < 128 and 0 <= z < 128 and abs(y - ground(x, z)) < 0.001, f"off-terrain position {point}"
+            0 <= x < 1024 and 0 <= z < 1024 and abs(y - floor("reach",x,z)) < 0.001, f"off-terrain position {point}"
         )
     for mob in (r for r in tables["npc_templates"] if r["kind"] == "monster"):
         drop = keyed["npc_combat"][mob["id"]]["drop_table"]

@@ -580,3 +580,206 @@ kind = "spell"
 stat = "hp"
 amount = 12
 beneficial = true
+
+[[row]]
+skill = 1101
+order = 0
+kind = "status"
+duration = 5
+beneficial = true
+mods = [{ value = "defence", add = 12, percent = 100 }]
+status = 901
+
+[[row]]
+skill = 1102
+order = 0
+kind = "taunt"
+radius = 5
+center = "caster"
+
+[[row]]
+skill = 1103
+order = 0
+kind = "status"
+duration = 4
+beneficial = true
+mods = [{ value = "move_speed", add = 0, percent = 140 }]
+status = 905
+
+[[row]]
+skill = 1104
+order = 0
+kind = "status"
+duration = 4
+beneficial = false
+mods = [{ value = "move_speed", add = 0, percent = 50 }]
+status = 906
+
+[[row]]
+skill = 1105
+order = 0
+kind = "spell"
+amount = -30
+
+[[row]]
+skill = 1106
+order = 0
+kind = "status"
+duration = 4
+beneficial = false
+mods = [{ value = "move_speed", add = 0, percent = 50 }]
+radius = 3
+status = 910
+
+[[row]]
+skill = 1107
+order = 0
+kind = "over_time"
+amount = 8
+total = 27
+duration = 6
+interval = 2
+beneficial = true
+status = 913
+
+[[row]]
+skill = 1108
+order = 0
+kind = "cure"
+cure_side = "harmful"
+cure_max = 2
+
+[[row]]
+skill = 952
+order = 0
+kind = "spell"
+amount = -34
+
+[[row]]
+skill = 1310
+order = 0
+kind = "status"
+duration = 6
+status = 310
+beneficial = true
+mods = [{ value = "defence", add = 18, percent = 100 }]
+
+[[row]]
+skill = 1311
+order = 0
+kind = "strike"
+amount = 38
+
+[[row]]
+skill = 1311
+order = 1
+kind = "status"
+status = 311
+duration = 4
+after_hit = true
+mods = [{ value = "move_speed", add = 0, percent = 75 }]
+
+[[row]]
+skill = 1312
+order = 0
+kind = "spell"
+amount = -108
+radius = 3
+
+[[row]]
+skill = 1313
+order = 0
+kind = "spell"
+stat = "hp"
+amount = 96
+beneficial = true
+
+[[row]]
+skill = 1313
+order = 1
+kind = "spell"
+stat = "mp"
+amount = 18
+beneficial = true
+
+[[row]]
+skill = 953
+order = 0
+kind = "spell"
+amount = -40
+
+[[row]]
+skill = 954
+order = 0
+kind = "spell"
+amount = -54
+
+[[row]]
+skill = 1320
+order = 0
+kind = "strike"
+amount = 52
+
+[[row]]
+skill = 1320
+order = 1
+kind = "status"
+status = 320
+duration = 6
+after_hit = true
+mods = [{ value = "defence", add = -14, percent = 100 }]
+
+[[row]]
+skill = 1321
+order = 0
+kind = "strike"
+amount = 43
+
+[[row]]
+skill = 1321
+order = 1
+kind = "status"
+status = 321
+duration = 6
+after_hit = true
+mods = [{ value = "move_speed", add = 0, percent = 70 }]
+
+[[row]]
+skill = 1322
+order = 0
+kind = "spell"
+amount = -84
+
+[[row]]
+skill = 1322
+order = 1
+kind = "over_time"
+stat = "hp"
+amount = 0
+total = -54
+duration = 6
+interval = 2
+status = 322
+
+[[row]]
+skill = 1323
+order = 0
+kind = "spell"
+stat = "hp"
+amount = 88
+beneficial = true
+
+[[row]]
+skill = 1323
+order = 1
+kind = "cure"
+cure_side = "harmful"
+cure_max = 1
+
+[[row]]
+skill = 1340
+order = 0
+kind = "spell"
+amount = 6
+stat = "mp"
+beneficial = true

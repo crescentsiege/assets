@@ -31,7 +31,8 @@ class Masonry(Surface):
         self.simple_face(points,mat,coords)
 
 
-def atlas(town,out):
+def base_atlas(town):
+    """The Weir arrivals and home towns start from the same stonework."""
     lunar=town=='stillmere'
     bases=([(202,204,184),(73,97,111),(173,191,192),(91,76,59),(56,65,109),(58,64,69),(222,186,117),(168,173,155)] if lunar else
            [(197,148,105),(155,74,49),(175,121,59),(94,66,49),(142,51,47),(64,52,48),(238,149,62),(148,96,70)])
@@ -80,6 +81,14 @@ def atlas(town,out):
                     rib = .91+.14*np.cos(a*.103)+.22*np.exp(-((a-64)/5)**2)
                     im.putpixel((a,b),tuple(np.uint8(np.array((104,141,111))*rib)))
         atlas.paste(im,(k%4*128,k//4*256))
+    return atlas
+
+
+def atlas(town,out):
+    atlas=base_atlas(town)
+    if town=="stillmere":
+        from arcade import decorate
+        decorate(atlas)
     atlas.save(out)
 
 
@@ -138,6 +147,14 @@ def agave_leaves(m,x,z,scale,base):
 
 
 def shapes(m,town,k):
+    yield from shell(m,town,k)
+    if town=="stillmere" and k!="bind-stone":
+        from arcade import arcade
+        arcade(m,k)
+        yield
+
+
+def shell(m,town,k):
     lunar=town=='stillmere';w,d=SIZES[k]
     if k in ('bank','forge'):
         h=5.3 if k=='bank' else 4.0

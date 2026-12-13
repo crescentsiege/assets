@@ -321,3 +321,48 @@ value = 414
 count_min = 1
 count_max = 1
 chance = 850000
+
+[[row]]
+table = 390
+index = 0
+kind = "item"
+value = 1140
+count_min = 1
+count_max = 2
+chance = 800000
+
+[[row]]
+table = 391
+index = 0
+kind = "item"
+value = 1141
+count_min = 1
+count_max = 2
+chance = 850000
+
+[[row]]
+table = 393
+index = 0
+kind = "item"
+value = 1150
+count_min = 1
+count_max = 2
+chance = 810000
+
+[[row]]
+table = 394
+index = 0
+kind = "item"
+value = 1151
+count_min = 1
+count_max = 2
+chance = 740000
+
+[[row]]
+table = 395
+index = 0
+kind = "item"
+value = 1151
+count_min = 1
+count_max = 2
+chance = 1000000

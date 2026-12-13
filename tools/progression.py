@@ -1,4 +1,5 @@
 """Time the six-band launch rehearsal using the shipped encounters, rewards and shop receipts."""
+from spawn_geometry import centre
 import argparse
 from collections import defaultdict
 import csv
@@ -14,7 +15,7 @@ from check_launch import ROUTES, index, level, server, strike_drills, travel
 def anchors(zone):
     result = defaultdict(list)
     for spawn in server(zone).get("spawn", []):
-        x, _, z = spawn["position"]
+        x, _, z = centre(spawn)
         for i in range(spawn.get("count", 1)):
             result[spawn["template"]].append(((x, z), spawn["respawn"], i))
     return result

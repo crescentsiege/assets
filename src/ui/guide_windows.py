@@ -102,11 +102,11 @@ def windows():
 
 def taskbars():
     menu = group("base_menu", 0, 0, 274, 47, panel("", 0, 0, 274, 47),
-                 control("btn_menu", 8, 8, 66, 30, "Travel"),
-                 control("btn_helper_0", 80, 8, 78, 30, "Journal"),
-                 control("btn_question_0", 164, 8, 102, 30, "Commands"))
+                 control("btn_menu", 8, 2, 66, 27, "Travel"),
+                 control("btn_helper_0", 80, 2, 78, 27, "Journal"),
+                 control("btn_question_0", 164, 2, 102, 27, "Commands"),
+                 label("str_usernotice", 8, 29, 258, 17, "", 10))
     secondary = group("base_head", 0, 0, 427, 94,
-                      img("header_band", 8, 8, 411, 27, id="img_head_strip"),
                       label("", 21, 7, 245, 29, "Travel desk", 13, "title", GOLD),
                       control("btn_atlas", 9, 46, 96, 34, "Weir atlas"),
                       control("btn_pack", 111, 46, 105, 34, "Travel pack"),
@@ -123,4 +123,5 @@ def taskbars():
     menu["rect"] = [0, 25, 274, 72]
     return {"task_bar":group("task_bar", 18, 520, 274, 72, *variants, menu),
             "task_bar_sub":group("task_bar_sub", 18, 430, 427, 94,
-                                 panel("", 0, 0, 427, 94), secondary, styles=["hide_on_move"])}
+                                 panel("", 0, 0, 427, 94), img("header_band", 8, 8, 411, 27, id="img_head_strip"),
+                                 secondary, styles=["hide_on_move"])}

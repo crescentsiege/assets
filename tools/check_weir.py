@@ -6,6 +6,41 @@ from PIL import Image
 import numpy as np
 from check_chalkbank import floor as terrain_height
 from functools import cache
+
+def check_spillway(area):
+    """Only the two bridge decks may carry walking cells above water."""
+    from check_reach import collision_mesh
+    pond,=read("package/terrain/spillway.terrain.toml")["water"]
+    rows,cols=pond["rows"],pond["columns"]
+    p=np.array([v["position"] for v in pond["vertices"]]).reshape(rows,cols,3)
+    a,b,c,d=p[1:,:-1],p[:-1,:-1],p[:-1,1:],p[1:,1:]
+    assert (np.cross(b-a,c-a)[...,1]>0).all()
+    assert (np.cross(c-a,d-a)[...,1]>0).all()
+    assert np.linalg.norm(p-pond["centre"],axis=-1).max()<=pond["radius"]
+    assert (p[...,1]==2.7).all() and pond["ceiling"]>=2.7
+    for edge in (p[0],p[-1],p[:,0],p[:,-1]):
+        for x,_,z in np.linspace(edge[:-1],edge[1:],9).reshape(-1,3):
+            assert terrain_height("spillway",x,z)>pond["ceiling"],("edge",x,z)
+    scene=read('package/zones/spillway.zone.toml')
+    bridges=[]
+    for obj in scene["objects"]:
+        if obj['shape'].split('/')[-1] in ('lamplight-span.glb','timber-hall.glb'):
+            points=collision_mesh(ROOT/'package'/obj["shape"]).reshape(-1,3)+obj["position"]
+            assert points[:,1].min()>pond["ceiling"]
+            bridges.append((points.min(axis=0),points.max(axis=0)))
+    assert len(bridges)==2
+    counts=[0,0]
+    for u,v in area:
+        x,z=u+.5,v+.5
+        if terrain_height("spillway",x,z)>pond["ceiling"]:
+            continue
+        found=[j for j,(lo,hi) in enumerate(bridges) if lo[0]<x<hi[0] and lo[2]<z<hi[2]]
+        assert len(found)==1,("flooded approach",u,v)
+        counts[found[0]]+=1
+    assert min(counts)>0
+    print(f"Spillway: {len(area)} connected cells, {counts} over water, {2*(rows-1)*(cols-1)} upward triangles.")
+
+
 def check():
     war=read('src/profile/m12/war.toml');nation,siege,event=war['war']
     assert nation['zones']==siege['zones']==[3] and event['zones']==[4] and event['victory']==['cleared']
@@ -32,6 +67,8 @@ def check():
         start=read(f'src/zones/{name}.cszsrv')['start']['position']
         return reachable(a,(int(start[0]),int(start[2])))
     area=connected('spillway')
+    assert len(area)==np.count_nonzero(np.asarray(Image.open(ROOT/"src/zones/spillway-walk.png")))
+    check_spillway(area)
     for w in waves:
         assert w['war']==event['id'] and w['template'] in rows('npc_templates')
         assert all((x,z) in area for x in range(w['x']-3,w['x']+4) for z in range(w['z']-3,w['z']+4))

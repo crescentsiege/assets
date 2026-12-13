@@ -109,7 +109,7 @@ kind = "text"
 id = "string_info"
 rect = [29, 114, 412, 157]
 font = { role = "ui", size = 14 }
-text = { literal = "" }
+text = "reset.bill"
 colour = 4294110427
 align = "left"
 valign = "top"

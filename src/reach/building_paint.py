@@ -32,26 +32,42 @@ def cottage_atlas(original):
     plaster, stone, timber = swatch(0,0), swatch(1,0), swatch(0,1)
     # Each plaster panel represents 6.4 metres square in building space.
     x,y=(U-.5)*6.4,(1-V)*6.4-.5
+    rng=np.random.default_rng(7828)
+    def grain(w,h):
+        samples=Image.fromarray(rng.integers(0,256,(h,w),dtype=np.uint8))
+        return np.asarray(samples.resize((SIZE,SIZE),Image.Resampling.BICUBIC))/127.5-1
     for variant in range(3):
         u=U if variant%2==0 else 1-U
         noise=np.sin(14*U+variant+2*np.cos(9*V))*.045+.027*np.sin(43*U+2*V)
         base=sample(plaster,u*1.12+.39*variant,V+.31*variant)
-        base=base*.47+np.array([238,231,207])*.53
+        wash=((217,203,170),(194,185,153),(212,177,136))[variant]
+        base=base*.57+np.array(wash)*.43
+        mottling=grain(11,12)*16+grain(29,34)*8+grain(174,163)*7
+        plaster_wear=grain(66,10)+.51*grain(124,21)+.18*grain(60,49)
+        damage=grain(13,11)+.42*grain(69,58)+.22*grain(181,133)
         for gable in (True,False):
             eave=5.24-.70*np.abs(x) if gable else 3.24
             eave_shadow=np.exp(-np.abs(y-eave+noise)/.32)
             splash=np.exp(-np.maximum(y-.72+noise,0)/.32)
-            value=1-.17*eave_shadow-.28*splash
-            painted=base*value[...,None]
+            runoff=np.exp(-np.abs(y-eave+.16+noise)/1.18)*np.clip(plaster_wear+.27,0,1)
+            drip=np.zeros_like(x)
+            for lip in (-2.33,-1.72,-.94,.97,1.6,2.3):
+                stripe=np.exp(-((x-lip+.2*noise)/.079)**2)
+                drip+=stripe*np.exp(-np.abs(y-1.28)/.63)*(y<1.41)
+            value=1-.46*eave_shadow-.38*splash-.39*runoff-.37*drip
+            painted=(base+mottling[...,None])*value[...,None]
+            chip=np.clip((damage+.76*splash+.24*eave_shadow-.94)*6,0,1)
+            bare=sample(stone,u*2.6,V*2.4)*[.92,.82,.69]
+            painted+=chip[...,None]*(bare-painted)
             col,row=variant,(0 if gable else 1)
             atlas.paste(image(painted),(col*SIZE,row*SIZE))
         # A 5.6 m strip of fieldstone, with an irregular damp line at its foot.
         wall=sample(stone,u*1.85+.63*variant,V*.99+.37*variant)
         grey=wall.mean(axis=2,keepdims=True)
         wall=.60*wall+.40*grey
-        damp=np.clip((V-.62+noise*1.8)*2.6,0,1)
+        damp=np.clip((V-.55+noise*1.6+.09*damage)*3.2,0,1)
         moss=damp*np.clip((122-grey[...,0])/65+.25+.25*np.sin(19*U+variant),0,1)
-        wall=wall*(1-.27*damp[...,None])*(1-.58*moss[...,None])+np.array([72,77,43])*.58*moss[...,None]
+        wall=wall*(1-.42*damp[...,None])*(1-.84*moss[...,None])+np.array([61,77,30])*.84*moss[...,None]
         atlas.paste(image(wall),(variant*SIZE,2*SIZE))
         wood=sample(timber,u*.78+.52*variant,V+.19*variant)
         atlas.paste(image(wood*np.array([.76,.77,.78])),(variant*SIZE,3*SIZE))
@@ -69,5 +85,11 @@ def cottage_atlas(original):
                     panel.paste(shingles,(strip*176+course%2*88,course*174))
         else:
             panel=cell.resize((SIZE,SIZE),Image.Resampling.LANCZOS)
+        if row in (0,2):
+            fade=grain(17,12)*.11+grain(91,23)*.07
+            streak=np.clip((V-.68+grain(42,8)*.21)*2.3,0,1)
+            tint=[52,76,38] if row==0 else [128,81,63]
+            paint=np.asarray(panel)*(1+fade[...,None])
+            panel=image(paint+(tint-paint)*(.52*streak[...,None]))
         atlas.paste(panel,(3*SIZE,row*SIZE))
     return atlas

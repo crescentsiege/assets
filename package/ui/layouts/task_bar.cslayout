@@ -272,13 +272,13 @@ uv = [695, 275, 708, 288]
 [[root.children.children]]
 kind = "button"
 id = "btn_menu"
-rect = [8, 8, 74, 38]
+rect = [8, 2, 74, 29]
 mode = "push"
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 66, 30]
+rect = [0, 0, 66, 27]
 role = 0
 texture = "ui/skin/enamel.ktx2"
 uv = [2, 2, 140, 38]
@@ -286,7 +286,7 @@ uv = [2, 2, 140, 38]
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 66, 30]
+rect = [0, 0, 66, 27]
 role = 1
 texture = "ui/skin/enamel.ktx2"
 uv = [144, 2, 282, 38]
@@ -294,7 +294,7 @@ uv = [144, 2, 282, 38]
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 66, 30]
+rect = [0, 0, 66, 27]
 role = 2
 texture = "ui/skin/enamel.ktx2"
 uv = [286, 2, 424, 38]
@@ -302,7 +302,7 @@ uv = [286, 2, 424, 38]
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 66, 30]
+rect = [0, 0, 66, 27]
 role = 3
 texture = "ui/skin/enamel.ktx2"
 uv = [428, 2, 566, 38]
@@ -310,7 +310,7 @@ uv = [428, 2, 566, 38]
 [[root.children.children.children]]
 kind = "text"
 id = "label"
-rect = [1, 0, 65, 30]
+rect = [1, 0, 65, 27]
 font = { role = "ui", size = 14 }
 text = { literal = "Travel" }
 colour = 4294110427
@@ -321,13 +321,13 @@ single_line = true
 [[root.children.children]]
 kind = "button"
 id = "btn_helper_0"
-rect = [80, 8, 158, 38]
+rect = [80, 2, 158, 29]
 mode = "push"
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 78, 30]
+rect = [0, 0, 78, 27]
 role = 0
 texture = "ui/skin/enamel.ktx2"
 uv = [2, 2, 140, 38]
@@ -335,7 +335,7 @@ uv = [2, 2, 140, 38]
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 78, 30]
+rect = [0, 0, 78, 27]
 role = 1
 texture = "ui/skin/enamel.ktx2"
 uv = [144, 2, 282, 38]
@@ -343,7 +343,7 @@ uv = [144, 2, 282, 38]
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 78, 30]
+rect = [0, 0, 78, 27]
 role = 2
 texture = "ui/skin/enamel.ktx2"
 uv = [286, 2, 424, 38]
@@ -351,7 +351,7 @@ uv = [286, 2, 424, 38]
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 78, 30]
+rect = [0, 0, 78, 27]
 role = 3
 texture = "ui/skin/enamel.ktx2"
 uv = [428, 2, 566, 38]
@@ -359,7 +359,7 @@ uv = [428, 2, 566, 38]
 [[root.children.children.children]]
 kind = "text"
 id = "label"
-rect = [1, 0, 77, 30]
+rect = [1, 0, 77, 27]
 font = { role = "ui", size = 14 }
 text = { literal = "Journal" }
 colour = 4294110427
@@ -370,13 +370,13 @@ single_line = true
 [[root.children.children]]
 kind = "button"
 id = "btn_question_0"
-rect = [164, 8, 266, 38]
+rect = [164, 2, 266, 29]
 mode = "push"
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 102, 30]
+rect = [0, 0, 102, 27]
 role = 0
 texture = "ui/skin/enamel.ktx2"
 uv = [2, 2, 140, 38]
@@ -384,7 +384,7 @@ uv = [2, 2, 140, 38]
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 102, 30]
+rect = [0, 0, 102, 27]
 role = 1
 texture = "ui/skin/enamel.ktx2"
 uv = [144, 2, 282, 38]
@@ -392,7 +392,7 @@ uv = [144, 2, 282, 38]
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 102, 30]
+rect = [0, 0, 102, 27]
 role = 2
 texture = "ui/skin/enamel.ktx2"
 uv = [286, 2, 424, 38]
@@ -400,7 +400,7 @@ uv = [286, 2, 424, 38]
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 102, 30]
+rect = [0, 0, 102, 27]
 role = 3
 texture = "ui/skin/enamel.ktx2"
 uv = [428, 2, 566, 38]
@@ -408,10 +408,21 @@ uv = [428, 2, 566, 38]
 [[root.children.children.children]]
 kind = "text"
 id = "label"
-rect = [1, 0, 101, 30]
+rect = [1, 0, 101, 27]
 font = { role = "ui", size = 14 }
 text = { literal = "Commands" }
 colour = 4294110427
 align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "str_usernotice"
+rect = [8, 29, 266, 46]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294110427
+align = "left"
 valign = "middle"
 single_line = true

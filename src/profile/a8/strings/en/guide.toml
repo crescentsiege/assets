@@ -13,8 +13,8 @@
 "guide.cmd.wanted" = "Read the wanted notices."
 "guide.page1.body" = "At the forge, place a ferry weapon in Tool and one ferrule in the next slot. Tempering opens at level 3.|Preview the work before paying four copper. The proofed weapon returns at full durability."
 "guide.page1.title" = "Temper a ferry tool"
-"guide.page2.body" = "Place a wick egg in the nursery and enter a name if you wish. Hatching costs two copper.|Equip the hatched familiar in its familiar slot. A feed pouch restores 17.5 percentage points of satiety."
-"guide.page2.title" = "Hatch a wick otter"
+"guide.page2.body" = "Place a Wick Otter Egg or a Speckled Reedspoon Egg in Nim’s nursery. You can enter a name. Hatching costs two copper.|Equip the hatched familiar in its familiar slot. A feed pouch restores 17.5 percentage points of satiety. Buy a copper name tag from Nim, then bring the harness and tag to the nursery to change a familiar’s name. With a blue tide stone, a level-four Wick Otter can take its Tidecrest form."
+"guide.page2.title" = "Hatch a ferry familiar"
 "guide.page3.body" = "At the terrace forge, place an outlet weapon and one outlet proof in the two input slots. Preview the result and read the quote before you confirm."
 "guide.page3.title" = "Proof an outlet tool"
 "guide.page4.body" = "Speak to the person named in your journal. The contract map marks the place to visit. Return to the named keeper when the objectives are complete."
@@ -26,9 +26,9 @@
 "guide.section1" = "At the counters"
 "guide.section2" = "On the road"
 "guide.tip.ferry" = "A ferrule and four copper will temper a ferry tool once you reach level three."
-"guide.tip.nursery" = "A feed pouch restores a hungry wick otter’s satiety."
+"guide.tip.nursery" = "Nim stocks food for both the Wick Otter and the Reedspoon."
 "guide.topic1.body" = "At the forge, place a ferry weapon in Tool and one ferrule in the next slot. Tempering opens at level 3.<br>Preview the work before paying four copper. The proofed weapon returns at full durability."
-"guide.topic2.body" = "Place a wick egg in the nursery and enter a name if you wish. Hatching costs two copper.<br>Equip the hatched familiar in its familiar slot. A feed pouch restores 17.5 percentage points of satiety."
+"guide.topic2.body" = "Place a Wick Otter Egg or a Speckled Reedspoon Egg in Nim’s nursery. You can enter a name. Hatching costs two copper.<br>Equip the hatched familiar in its familiar slot. A feed pouch restores 17.5 percentage points of satiety. Buy a copper name tag from Nim, then bring the harness and tag to the nursery to change a familiar’s name. With a blue tide stone, a level-four Wick Otter can take its Tidecrest form."
 "guide.topic3.body" = "At the terrace forge, place an outlet weapon and one outlet proof in the two input slots. Preview the result and read the quote before you confirm."
 "guide.topic4.body" = "Speak to the person named in your journal. The contract map marks the place to visit. Return to the named keeper when the objectives are complete."
 "guide.topic5.body" = "Open a stall, give it a title and place goods from your pack onto the counter. Enter a quantity and a price for each item before opening for trade."
@@ -144,6 +144,8 @@
 "guide.band3" = "Lv 16–20"
 "guide.band4" = "Lv 21–25"
 "guide.band5" = "Lv 26–30"
+"guide.band6" = "Lv 31–35"
+"guide.band7" = "Lv 36–40"
 
 # INP-162 activity feed
 "controls.attack_start" = "Attacking {name}."
@@ -166,3 +168,14 @@
 "guide.exit.logout" = "Log out"
 "guide.exit.options" = "Options"
 "guide.exit.cancel" = "Cancel"
+
+"guide.signal.title" = "Bind a signal weapon"
+"guide.signal.body" = "At level 38, take a signal weapon and one ringing scute to Ilven Marr under the Bellglass masts. Place the weapon first, then the scute. Preview the binding. Ilven charges 112 copper and returns the bound weapon at full durability."
+
+"guide.band8" = "Lv 41–45"
+"guide.band9" = "Lv 46–50"
+
+"hushsalt.issue.guide" = "Inlay a spring weapon"
+"hushsalt.issue.instructions" = "At level 48 bring a spring weapon, one hollow choir bead and 156 copper to Aven Reed at the last Hushsalt shelter. Put the weapon in the first cell and the bead in the second. Preview the inlay. Aven returns the inlaid weapon at full durability."
+"quests.suffix_active" = "· Active"
+"quests.suffix_ready" = "· Ready"

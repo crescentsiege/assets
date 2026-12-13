@@ -1,4 +1,5 @@
 """Trace neutral access, both banks, final contracts and level-30 Gatewarden proofs."""
+from spawn_geometry import centre
 from collections import Counter
 from random import Random
 from functools import cache
@@ -12,6 +13,89 @@ from check_copper import walk,rehearsal as copper_rehearsal
 from check_sedge import reachable
 sys.path.insert(0,str(ROOT/'src/terrace'))
 from banks import CAMP,OUTLET,WEST,EAST,distance
+from zones.hunting import FIELDS
+
+
+def check_bellglass_track(reachable_cells):
+    scene = read('package/zones/terrace.zone.toml')
+    route = np.asarray(FIELDS['terrace']['spur'], dtype=float)
+    for start, end in zip(route, route[1:]):
+        dx, dz = end - start
+        length = math.hypot(dx, dz)
+        normal = np.array([-dz, dx]) / length
+        for centreline in np.linspace(start, end, math.ceil(length) + 1):
+            for offset in (-2, -1, 0, 1, 2):
+                x, z = centreline + offset * normal
+                assert (int(x), int(z)) in reachable_cells, ('Bellglass trail blocked', x, z)
+                assert any(area['min'][0] <= x <= area['max'][0] and
+                           area['min'][1] <= z <= area['max'][1] for area in scene['sound_areas']), (x, z)
+
+def check_bellglass_charter():
+    quests, mobs = rows('quests'), rows('npc_combat')
+    steps = tables('quest_steps')
+    curve = {r['level']: r['experience'] for r in tables('levels')}
+    # Take the poorest eligible traveller and give no XP for collecting scutes
+    # or pinions. A player may already hold enough of both when a step opens.
+    xp = curve[29]
+    prior = 57
+    copper = 0
+    for q in range(150, 158):
+        contract = quests[q]
+        assert contract['requires'] == [prior] and contract['repeat'] == 'once' and contract['notice']
+        assert not contract.get('nations') and not contract.get('classes')
+        assert xp >= curve[contract['level_min'] - 1], (q, xp)
+        route = sorted((s for s in steps if s['quest'] == q), key=lambda s: s['step'])
+        assert route and all(s['variant'] == 0 for s in route)
+        for step in route:
+            for kill in step.get('kills', []):
+                xp += kill['count'] * min(mobs[n]['experience'] for n in kill['templates'])
+            for reward in step['rewards']:
+                if reward['kind'] == 'experience':
+                    xp += reward['count']
+                elif reward['kind'] == 'money':
+                    copper += reward['count']
+        prior = q
+    assert xp >= curve[39] and copper > 0
+    print(f'Bellglass charter: eight contracts, ten hand-ins, at least {xp:,} XP at the witness mark.')
+
+
+def check_signal_issue():
+    items = rows('items')
+    stock = {r['item']: r['price'] for r in tables('shop_items') if r['shop'] in (14, 15)}
+    assert set(stock) == set(range(1700, 1732))
+    fits = gear_counts(1716)
+    assert len(fits) == 64
+    for slot, price in stock.items():
+        piece = items[slot]
+        assert price == piece['price'] and piece['level_min'] == 33
+        if slot < 1716:
+            look, = [r for r in tables('item_looks') if r['model'] == slot]
+            plug = read('package/' + look['plug'])
+            assert plug['joint'] == ('hand_l' if piece['slots'] == [1] else 'hand_r')
+            assert 50 <= triangles(plug['mesh']) <= 400
+    recipes = {r['id']: r for r in tables('service_recipes') if r['service'] == 4}
+    assert set(recipes) == set(range(1, 17))
+    for order, recipe in recipes.items():
+        item = 1699 + order
+        finished = items[recipe['success']['change_to']]
+        assert finished['model'] == item and finished['level_min'] == 38
+        assert recipe['match'][0]['condition'] == f'number = {item} & player.level >= 38'
+        assert recipe['cost'] == 112 and recipe['chance'] == 1000000
+        assert recipe['materials'] == [{'item': 1140, 'count': 1}]
+        assert recipe['success']['consume'] == [1] and recipe['success']['full_durability']
+        stat = 'attack' if 'attack' in items[item] else 'defence'
+        assert finished[stat] > items[item][stat]
+    earnings = sum(r['count'] for s in tables('quest_steps') if 150 <= s['quest'] <= 157
+                   for r in s['rewards'] if r['kind'] == 'money')
+    for nation in (1, 2):
+        for calling, offsets in enumerate(((0, 1), (3, 4), (6,), (7,)), 1):
+            hand_ids = [1700 + (nation - 1) * 8 + offset for offset in offsets]
+            upper = 1716 + 4 * (calling - 1) + 2 * (nation - 1)
+            loadout = [*hand_ids, upper, upper + 1]
+            assert all(calling in items[item]['classes'] for item in loadout)
+            assert sum(stock[item] for item in loadout) + 112 <= earnings
+    print('Signal crew issue: 64 fitted halves, 32 priced offers and 16 funded weapon bindings.')
+
 
 @cache
 def rehearsal(nation,calling):
@@ -72,13 +156,58 @@ def rehearsal(nation,calling):
     assert items[recipe['success']['change_to']]['model']==key
     return nation,calling,start_xp,xp,level(),purchase,price+recipe['cost'],cash-start_cash+price+recipe['cost'],cash
 
+def check_pools(mask):
+    """Check both triangles, the exposed shoreline and the shallow planting."""
+    ponds = read("package/terrain/terrace.terrain.toml")["water"]
+    assert len(ponds)==2
+    objects = read("package/zones/terrace.zone.toml")["objects"]
+    triangles = 0
+    for pond in ponds:
+        rows,cols = pond["rows"],pond["columns"]
+        p = np.array([v["position"] for v in pond["vertices"]]).reshape(rows,cols,3)
+        a,b,c,d = p[1:,:-1],p[:-1,:-1],p[:-1,1:],p[1:,1:]
+        assert (np.cross(b-a,c-a)[...,1]>0).all()
+        assert (np.cross(c-a,d-a)[...,1]>0).all()
+        triangles += 2*(rows-1)*(cols-1)
+        u,level,v = pond["centre"]
+        assert (p[...,1]==level).all() and level<=pond["ceiling"]
+        assert np.linalg.norm(p-pond["centre"],axis=-1).max()<=pond["radius"]
+        for edge in (p[0],p[-1],p[:,0],p[:,-1]):
+            for x,_,z in np.linspace(edge[:-1],edge[1:],7).reshape(-1,3):
+                assert floor("terrace",x,z)>pond["ceiling"],("exposed edge",x,z)
+        w,h = np.ptp(p[...,0])/2,np.ptp(p[...,2])/2
+        def inside(x,z):
+            return ((x-u)/w)**2+((z-v)/h)**2<=1
+        for j in range(int(v-h),int(v+h)+1):
+            for i in range(int(u-w),int(u+w)+1):
+                if inside(i+.5,j+.5) and mask[j,i]:
+                    assert floor("terrace",i+.5,j+.5)>pond["ceiling"],("flooded cell",i,j)
+        counts = [0,0]
+        for obj in objects:
+            x,y,z = obj["position"]
+            stone = "/shallows/" in obj["shape"]
+            if not inside(x,z) or not (stone or "/banks/" in obj["shape"]):
+                continue
+            if not stone and (y>=level or abs(y-floor("terrace",x,z))>.0001):
+                continue
+            assert 0<level-y<.5 and abs(y-floor("terrace",x,z))<.0001,obj
+            counts[int(not stone)] += 1
+        assert min(counts)>0
+        print(f"Pool at {u}, {v} has {counts[0]} shoals and {counts[1]} submerged plantings.")
+    print(f"Siltglass ponds have {triangles:,} upward triangles.")
+
+
 def check():
     mask=np.asarray(Image.open(ROOT/'src/zones/terrace-walk.png'))>0;z,x=np.mgrid[.5:192,.5:192]
-    for path in (WEST,EAST):assert OUTLET in reachable(mask&(distance(x,z,path)<5),CAMP)
+    for path in (WEST,EAST):assert OUTLET in reachable(mask[:192,:192]&(distance(x,z,path)<5),CAMP)
     seen=walk('terrace');server=read('src/zones/terrace.cszsrv')
+    assert len(seen)==np.count_nonzero(mask), "Isolated walk cells in the sounding district"
+    check_bellglass_track(seen)
+    check_bellglass_charter()
+    check_signal_issue()
     assert {r['nation'] for r in server['bind']}=={1,2}
     for r in [server['start'],*server['spawn'],*server['bind']]:
-        a,h,b=r['position'];assert (int(a),int(b)) in seen and abs(h-floor('terrace',a,b))<.001,r
+        a,h,b=centre(r, lambda x,z: floor('terrace',x,z));assert (int(a),int(b)) in seen and abs(h-floor('terrace',a,b))<.001,r
     wars=read('src/profile/m12/war.toml')['war']
     assert all(8 not in w['zones'] for w in wars)
     for zone,number in (('copper',7),('sedge',2),('weir',3),('spillway',4)):
@@ -89,12 +218,7 @@ def check():
                 warp,=[r for r in routes if nation in r.get('nations',[1,2])]
                 a,z,_=warp['trigger']['circle'];x,h,b=warp['to_position']
                 assert (int(a),int(z)) in here and (int(x),int(b)) in there and abs(floor(target,x,b)-h)<.001,(world,warp)
-    ponds=read('package/terrain/terrace.terrain.toml')['water']
-    assert len(ponds)==2
-    for pond in ponds:
-        points=np.array([v['position'] for v in pond['vertices']]).reshape(pond['rows'],pond['columns'],3)
-        down,left,right=points[1:,:-1],points[:-1,:-1],points[:-1,1:]
-        assert (np.cross(left-down,right-down)[:,:,1]>0).all()
+    check_pools(mask)
     ids={r['event_id'] for r in read('package/zones/terrace.zone.toml')['objects'] if 'event_id' in r}
     assert ids=={r['event_id'] for r in server['object']}
     for r in server['object']:

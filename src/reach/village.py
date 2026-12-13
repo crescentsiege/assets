@@ -63,7 +63,10 @@ def roof(m,w,d,eave,ridge,mat=ROOF,gable_depth=None):
         m.face(pts if side==1 else pts[::-1],PLASTER)
 
 def cottage(m):
-    m.box(0,-.28,0,5.3,1.03,4.3,STONE)
+    # A projecting plinth follows the corner posts down into the slope.
+    m.box(0,-.53,0,5.61,.75,4.61,STONE)
+    m.box(0,.22,0,5.43,.24,4.43,STONE)
+    m.box(0,.46,0,5.29,.29,4.27,STONE)
     m.box(0,.75,0,5.05,2.55,4.02,PLASTER)
     roof(m,3.05,2.4,3.12,5.25,gable_depth=2.035)
     m.box(1.65,3,-.81,.70,2.55,.76,STONE)
@@ -97,6 +100,26 @@ def cottage(m):
         m.box(0,y,2.235,.93,.09,.065,WOOD)
     m.box(.34,1.08,2.27,.065,.20,.085,WOOD)
     m.box(1.65,5.5,-.81,.86,.19,.90,STONE)
+    for side in (-1,1):
+        # Exposed rafter tails, drip rails, sill brackets and shutter boards.
+        m.box(side*2.96,3.02,0,.16,.19,4.76,WOOD)
+        for j in range(7):
+            m.box(side*2.75,2.93,-1.95+.65*j,.57,.18,.14,WOOD)
+        for j in (-1,1):
+            z=1.07*j
+            m.box(side*2.64,1.26,z,.31,.15,1.28,WOOD)
+            m.box(side*2.59,2.64,z,.17,.13,1.28,WOOD)
+            m.box(side*2.61,1.39,z+j*.78,.12,1.21,.39,WOOD)
+            m.box(side*1.34,2.68,j*2.12,1.32,.14,.21,WOOD)
+            for k in (-1,1):
+                m.box(side*1.34+.43*k,1.06,j*2.14,.12,.27,.18,WOOD)
+                m.box(side*1.34+.69*k,1.38,j*2.09,.18,1.27,.14,WOOD)
+        for q in (-1,1):
+            for j in range(3):
+                m.box(side*(2.52-.05*j),.011+.22*j,q*2.08,.56,.2,.46,STONE)
+    # A short stair below the threshold. The bottom course can settle in grass.
+    m.box(0,-.34,2.55,1.86,.43,.65,STONE)
+    m.box(0,.09,2.52,1.61,.09,.47,STONE)
     yield
 
 def market(m):
@@ -110,6 +133,11 @@ def market(m):
             hem=[(a,2.67,sign*1.84),(a+.536,2.32,sign*1.84),(b,2.67,sign*1.84)]
             m.face(hem if sign==1 else hem[::-1],CLOTH)
     yield
+    for x in (-2.3,2.3):
+        for z in (-1.45,1.45):
+            m.box(x,-.3,z,.39,.49,.39,STONE)
+            m.box(x,.19,z,.29,.15,.29,STONE)
+            m.box(x,2.51,z,.25,.14,.25,WOOD)
     m.box(0,.82,.58,3.94,.19,1.07,WOOD)
     for x in (-1.6,1.6):
         for z in (.15,.98):m.box(x,0,z,.18,.83,.18,WOOD)

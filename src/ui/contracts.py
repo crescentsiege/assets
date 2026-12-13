@@ -43,7 +43,7 @@ def interactions():
                         multiline("txt_message",28,99,403,40),entry("edit_value",28,146,402),
                         *buttons((("ok","Reply"),("cancel","Cancel")),144,203,292)]))
     result.append(sheet("reset_bill","Reset quote",445,234,[label("string_gold",29,73,383,34,"",16,"title",GOLD),
-                        multiline("string_info",29,114,383,43),*buttons((("ok","Accept"),("cancel","Cancel")),114,179,305)]))
+                        dict(multiline("string_info",29,114,383,43), text="reset.bill"),*buttons((("ok","Accept"),("cancel","Cancel")),114,179,305)]))
     result.append(sheet("warp_list","Departures",533,375,[inset(25,68,482,162),listing("list_warps",36,79,461,138),
                         multiline("txt_notice",31,245,470,64),*buttons((("ok","Travel"),("cancel","Cancel")),213,319,292)]))
     return result
@@ -100,7 +100,8 @@ def crews():
     for i in range(8):
         y=58+i*47
         party.extend([node("area",f"area_{i}",12,y,283,44,area_kind=0),
-                      node("static",f"static_name_{i}",48,y,175,22,[label("name",0,0,173,22,"")]),
+                      node("static",f"static_name_{i}",48,y,119,22,[label("name",0,0,117,22,"")]),
+                      label(f"txt_level_{i}",169,y,31,22,"",12,align="right"),
                       node("area",f"class_{i}",15,y+3,25,25,area_kind=0),
                       bar(f"progress_hp_{i}",48,y+22,152,7,"health"),bar(f"progress_mp_{i}",48,y+33,152,5,"mana"),
                       button(f"btn_up_{i}",207,y,36,"↑"),button(f"btn_down_{i}",248,y,36,"↓")])

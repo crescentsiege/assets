@@ -34,7 +34,7 @@ def class_records(role):
     class_id = list(ACTORS).index(role)+1
     records = []
     for skill in skills.values():
-        if skill["classes"] != [class_id]:
+        if class_id not in skill["classes"]:
             continue
         name = Path(skill["icon"]).stem
         mark = marks(role)[name]
@@ -57,9 +57,10 @@ def class_records(role):
             if beat == "held":
                 assert statuses[skill["id"]]["visible"] and fx["life"] == SIGNATURES[name][2]
         records.append((skill, name, beat, asset, fx))
-    assert len(records) == 12 and len({s[0]["icon"] for s in records}) == 12
+    assert {r[1] for r in records} == set(marks(role))
+    assert len({s[0]["icon"] for s in records}) == len(records)
     assert len({hashlib.sha256((PACKAGE/f"fx/road/{role}/{name}.png").read_bytes()).digest()
-                for _,name,*_ in records}) == 12
+                for _,name,*_ in records}) == len(records)
     return records
 
 
@@ -106,7 +107,7 @@ def skill_book(store, channel, role, records, dest):
         groups.setdefault(skill["tree"], []).append(skill)
     image = Image.new("RGB",(810,318),"#1d2b31")
     pen = ImageDraw.Draw(image)
-    pen.text((14,9),role.title()+" · level 30",font=font(21),fill="#ecdab4")
+    pen.text((14,9),role.title()+" · level 50",font=font(21),fill="#ecdab4")
     for col,(tree,skills) in enumerate(sorted(groups.items())):
         x=14+col*265
         pen.text((x,51),strings[trees[tree]["label"]],font=font(17),fill="#d4c7ac")
@@ -144,7 +145,7 @@ def render(role, store, channel, records):
                            "--report",reports],capture_output=True,text=True)
     (work/"viewer.log").write_text(result.stdout+result.stderr)
     report=read_report(reports)
-    sheet=Image.new("RGB",(3*498,4*290),"#1d2b31")
+    sheet=Image.new("RGB",(3*498, math.ceil(len(records)/3)*290),"#1d2b31")
     draw=ImageDraw.Draw(sheet)
     measurements=[]
     for n,(s,name,beat,asset,fx) in enumerate(records):
@@ -182,7 +183,7 @@ def render(role, store, channel, records):
     (dest/"REVIEW.md").write_text(f"# {role.title()} road skills\n\nStock viewer, channel `{channel}`. "
         "The contact sheet shows each skill’s marked beat. Six-frame strips show its onset, movement and expiry. "
         "The caster and far figure stand eight metres apart. A nearby creature demonstrates an area contact. "
-        "Visibility counts compare the same actors at each time with the effect trigger delayed. Twelve original 128² marks, two new stages and twelve existing 32² icons.\n")
+        "Visibility counts compare the same actors at each time with the effect trigger delayed. Each skill has its own 128² mark and 32² journal icon.\n")
 
 
 def read_report(reports):
@@ -199,4 +200,4 @@ if __name__=="__main__":
         records=class_records(role)
         if not args.check_only:
             render(role,args.store,args.channel,records)
-        print(f"{role.title()} · 12 painted skill beats and two signature stages",flush=True)
+        print(f"{role.title()} · {len(records)} painted skill beats",flush=True)

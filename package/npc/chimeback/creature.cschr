@@ -1,0 +1,9 @@
+skeleton = "npc/chimeback/creature.skel.glb"
+timeline = "npc/chimeback/base.timeline.glb"
+clips = "npc/chimeback/base.csclips"
+
+[lod]
+thresholds = [[9.25161, 17.34676, 34.69352, 69.38704]]
+
+[parts]
+upper = "npc/chimeback/body.part.glb"

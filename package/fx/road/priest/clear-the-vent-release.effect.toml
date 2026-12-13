@@ -1,0 +1,44 @@
+life = 0.87
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/road/priest/clear-the-vent.ktx2"]
+life = 0.87
+fade_in = 0.06
+fade_out = 0.18
+offset = [0, 0.24, 0]
+velocity = [0, 0.26436781609195403, 0]
+[part.billboard]
+board_count = 1
+width = 1.38
+height = 1.12
+grow = [0.2220689655172414, 0.18022988505747128]
+turn_axis = [0, 0, 1]
+turn_rate = 0.13793103448275862
+
+[[part]]
+kind = "particle"
+frames = ["fx/starter/priest/mote-0.ktx2"]
+address = "clamp"
+blend = ["src_alpha", "one"]
+life = 0.6612
+fade_out = 0.17400000000000002
+offset = [0, 0.24, 0]
+[part.particle]
+max_particles = 24
+emit = "spread"
+burst = 4
+emit_interval = 0.10875
+size_min = 0.025
+size_max = 0.085
+life_min = 0.14
+life_max = 0.28
+box_min = [-0.22, -0.09, -0.12]
+box_max = [0.22, 0.09, 0.12]
+emit_direction = [0, 1, 0]
+spread = 80
+speed = 0.82
+gravity = 0.38
+keys = ["#f0d49cb0", "#a48b9990", "#a48b9900"]

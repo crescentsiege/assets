@@ -83,6 +83,24 @@ def wick_egg():
     return image.resize((32, 32), Image.Resampling.LANCZOS)
 
 
+def tidecrest_harness():
+    image = emblem(None, (35, 65, 72), (178, 170, 126), 128)
+    pen = ImageDraw.Draw(image)
+    # Stitched leather collar with a wave-cut bronze clasp and two pale crests.
+    pen.polygon([(24, 32), (44, 39), (60, 77), (47, 91), (34, 66)], fill=(142, 99, 61))
+    pen.polygon([(104, 32), (86, 40), (68, 77), (81, 92), (94, 66)], fill=(178, 127, 75))
+    for x, sign in ((31, 1), (98, -1)):
+        for y in range(41, 66, 7):
+            offset = (y-41)//2
+            pen.line((x+sign*offset, y, x+sign*(offset+2), y+3), fill=(237, 211, 153), width=2)
+    pen.polygon([(43, 76), (58, 62), (65, 66), (77, 61), (86, 80),
+                 (77, 99), (62, 105), (47, 94)], fill=(207, 167, 95), outline=(69, 55, 46), width=3)
+    pen.polygon([(51, 79), (58, 71), (62, 77), (73, 69), (79, 78),
+                 (71, 92), (61, 96), (53, 89)], fill=(56, 115, 123))
+    pen.line([(54, 87), (62, 83), (69, 85), (75, 80)], fill=(198, 222, 199), width=3)
+    return image.resize((32, 32), Image.Resampling.LANCZOS)
+
+
 def build():
     dest=folder('obj/blocking/market');ui=folder('ui/market');icons=folder('ui/icons/market')
     for name,symbol,base in SIGNS:
@@ -93,9 +111,10 @@ def build():
         export('market',name,fn,lambda m:m.box(0,-.1,0,w,h,d,WOOD),tex,BuildingSurface(),always_lods=True)
     for name,sym,base in [('reed','reed',(56,93,78)),('lantern','lamp',(123,69,52)),('floodgate','gate',(57,74,104))]:
         card(name,sym,base).save(ui/(name+'.png'))
-    for i,(name,sym) in enumerate([('wick-egg','seal'),('wick-otter','reed'),('feed-pouch','parcel'),('reed-pannier','bridge'),('quay-pennant','rank'),('sillback','gate'),('release','key'),('lantern-blessing','lamp')]):
+    for i,(name,sym) in enumerate([('wick-egg','seal'),('wick-otter','reed'),('feed-pouch','parcel'),('reed-pannier','bridge'),('quay-pennant','rank'),('sillback','gate'),('release','key'),('lantern-blessing','lamp'),('name-tag','quill'),('tide-stone','wheel')]):
         icon = wick_egg() if name == 'wick-egg' else emblem(sym,[(48,73,69),(76,58,68),(104,70,48)][i%3],(237,203,139),32)
         icon.save(icons/(name+'.png'))
+    tidecrest_harness().save(icons/'tidecrest-harness.png')
     for n,notes,dur,grain,dec in [('wick-chirp',[(0,947,.8),(.14,1273,1)],.49,.15,14),('sillback-call',[(0,84,1),(.22,125,.7)],.96,.88,6),('reed-hatch',[(0,352,.82),(.09,829,.35),(.19,520,.77)],.71,1.08,12),('counter-trade',[(0,746,1),(.13,1121,.64)],.89,.10,8),('turn-a-card',[(0,622,.56),(.13,199,.9)],.44,1.32,16),('pannier-rustle',[(0,313,.52),(.13,280,.63),(.24,262,.51)],.67,1.7,14)]:
         cue(GROUP,n,notes,dur,grain,dec)
     n=20*RATE;t=np.arange(n)/RATE;bus=np.zeros((n,2))

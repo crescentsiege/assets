@@ -43,11 +43,14 @@ def numbers(value):
 
 
 def spawn(zone, template, position=None):
+    from spawn_geometry import bounds, clearance
     server = document(keyed("zones")[zone]["server"])
     matches = [r for r in server["spawn"] if r["template"] == int(template)]
     assert matches, (zone, template)
     if position:
-        assert list(map(float, position.split(","))) in [r["position"] for r in matches]
+        point = list(map(float, position.split(",")))
+        assert any(r["position"] == point if "position" in r else
+                   clearance(point[0], point[2], bounds(r)) == 0 for r in matches), (zone, template, point)
 
 
 def menu(template):

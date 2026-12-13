@@ -19,9 +19,13 @@ class Animal:
     trim:tuple
     special:str
 
+# Bind the moth at its ordinary flight height so the folded wings and
+# antennae fit below the name plate even between wingbeats.
+HOVER = .41
+
 ANIMALS={
     "reed-skipper":Animal(560,.48,.85,(91,123,69),(200,174,84),"bank_leap"),
-    "waxwing-moth":Animal(460,.65,1.13,(116,85,73),(215,180,106),"dust_veil"),
+    "waxwing-moth":Animal(768,.65,1.13,(55,44,61),(236,218,158),"dust_veil"),
     "bramble-vixen":Animal(1180,.92,1.51,(160,77,45),(224,179,121),"feint"),
     "slateback-boar":Animal(1620,1.06,1.63,(90,78,69),(140,139,131),"shoulder_rush"),
     "bellcap-crawler":Animal(1440,.74,1.53,(81,88,68),(179,122,78),"shell_brace"),
@@ -90,10 +94,13 @@ class Creature:
         boar=key=="slateback-boar";ram=key=="scree-ram";fox=key=="bramble-vixen"
         # Half-axes, shoulder level and muzzle projection establish each species in profile.
         width,depth,y,neck,headz={
-            "reed-skipper":(.16,.21,.20,.26,.22),"waxwing-moth":(.08,.21,.31,.34,.20),
+            "reed-skipper":(.16,.21,.20,.26,.22),"waxwing-moth":(.117,.271,.31,.36,.247),
             "bramble-vixen":(.17,.33,.52,.64,.43),"slateback-boar":(.29,.48,.60,.50,.51),
             "bellcap-crawler":(.35,.45,.32,.27,.41),"scree-ram":(.26,.41,.79,.98,.43),
             "hollow-warden":(.39,.22,1.49,1.99,.03),"pool-drake":(.33,.63,.51,.73,.85)}[key]
+        if moth:
+            y+=HOVER
+            neck+=HOVER
         self.joint("trunk","root",(0,y,0))
         self.lobe("trunk","stone" if warden else "hide",(0,y,0),(width,.47 if warden else width*.97,depth),1.8,8 if warden else 24)
         self.joint("neck","trunk",(0,neck,headz*.59))
@@ -116,10 +123,16 @@ class Creature:
                           [(.090*(1-i/12),.084*(1-i/12)) for i in range(12)],1.8)
         if moth:
             for sign in (-1,1):
-                self.point("skull","horn",(sign*.035,neck+.045,headz),(sign*.13,neck+.24,headz+.09),.014)
+                self.tube("skull","horn",[(sign*.042,neck+.061,headz),
+                          (sign*.101,neck+.184,headz+.075),
+                          (sign*.189,neck+.272,headz+.095),
+                          (sign*.232,neck+.289,headz+.13)],
+                          [(.019,.018),(.012,.013),(.028,.026),(.009,.008)],2.6,8)
                 for j,(spread,reach) in enumerate(((.48,.24),(.33,-.17))):
                     joint=f"wing_{sign}_{j}"
                     self.joint(joint,"trunk",(sign*.048,y,.09-j*.15))
+                    if j==0:
+                        self.joint(f"tip_{sign}",joint,(sign*.55,HOVER+.935,.414))
                     points=[(sign*.045,y,.08-j*.14),(sign*.18,y+.045,.09-j*.19),
                             (sign*spread*.78,y+.09,reach*.81),(sign*spread,y+.13,reach)]
                     self.tube(joint,"wing",points,[(.022,.016),(.133,.017),(.156 if j==0 else .114,.010),(.018,.004)],2.1)
@@ -224,6 +237,10 @@ class Creature:
             if name.startswith("wing_"):
                 sign=-1 if "_-1_" in name else 1
                 joints[index]=(.34*wave,sign*(.36+.35*wave)*(1.72 if action=="dust_veil" else 1))
+            if name.startswith("tip_"):
+                # The leading edge bends a quarter beat behind the thorax.
+                sign=-1 if name.endswith("-1") else 1
+                joints[index]=(.18*cos(2*pi*t),sign*.25*cos(2*pi*t))
         if action in {"attack","attack2"}:
             side=1 if action=="attack" else -1
             joints[self.index["neck"]]=(-.53*pulse+.34*sin(2*pi*t)*pulse,side*.56*pulse)
@@ -236,12 +253,28 @@ class Creature:
             joints[0]=(-.97*fall,.36*fall)
             dy=-self.animal.height*.16*fall
         elif action==self.animal.special:
-            tilt,lift,twist={"bank_leap":(-.43,.67,.04),"dust_veil":(-.20,.22,.52),
+            tilt,lift,twist={"bank_leap":(-.43,.67,.04),"dust_veil":(-.08,.045,.52),
                 "feint":(-.25,.11,-.74),"shoulder_rush":(.37,.03,.30),"shell_brace":(.14,-.17,.02),
                 "ridge_charge":(.41,.11,.10),"slab_fall":(.69,-.22,.42),"ripple_breath":(-.39,.12,.47)}[action]
             joints[self.index["trunk"]]=(tilt*pulse,twist*pulse)
             joints[self.index["neck"]]=(-tilt*pulse*.84,-twist*pulse*.55)
             dy+=self.animal.height*lift*pulse
+        if self.key=="waxwing-moth":
+            if action=="die":
+                # Fold the trailing edges before settling belly down. Rolling
+                # about the ground pivot would drive the hindwings below it.
+                joints[0]=(.032*fall,.35*fall)
+                fold=sin(min(1,t*1.52)*pi/2)**2
+                for name,index in self.index.items():
+                    if name.startswith(("wing_","tip_")):
+                        pitch,yaw=joints[index]
+                        side=-1 if "_-1_" in name else 1
+                        wing=name.startswith("wing_")
+                        joints[index]=(pitch*(1-fold)+(.82 if wing else 0)*fold,
+                                       yaw*(1-fold)+(side*.56 if wing else 0)*fold)
+                dy=-(HOVER+.187)*fall
+            else:
+                dy+=.057*wave
         return joints,dy
 
 def paint(animal,p,s,t,rest,xyz,n):

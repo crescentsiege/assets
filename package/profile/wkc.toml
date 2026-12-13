@@ -4,6 +4,7 @@ objective_other = "weir.theirs"
 objective_colour = 4293776542
 objective_route = "info"
 objective_sound = [{ war = 1, owner = 1, sound = 1301 }, { war = 1, owner = 2, sound = 1302 }, { war = 2, owner = 1, sound = 1303 }, { war = 2, owner = 2, sound = 1303 }]
+strip = { styles = ["quest", "notice"], foldable = ["notice", "quest"], fold_carriers = ["quest"], fold_min = 3 }
 timer = { anchor = "hp_bar/war_clock_anchor" }
 objective_flags = [{ war = 1, index = 0, slot = 41, textures = [{ owner = 0, texture = "environment/standards/neutral.ktx2" }, { owner = 1, texture = "environment/standards/accord.ktx2" }, { owner = 2, texture = "environment/standards/dominion.ktx2" }] }, { war = 1, index = 5, slot = 42, textures = [{ owner = 0, texture = "environment/standards/neutral.ktx2" }, { owner = 1, texture = "environment/standards/accord.ktx2" }, { owner = 2, texture = "environment/standards/dominion.ktx2" }] }, { war = 1, index = 6, slot = 43, textures = [{ owner = 0, texture = "environment/standards/neutral.ktx2" }, { owner = 1, texture = "environment/standards/accord.ktx2" }, { owner = 2, texture = "environment/standards/dominion.ktx2" }] }, { war = 2, index = 0, slot = 41, textures = [{ owner = 0, texture = "environment/standards/neutral.ktx2" }, { owner = 1, texture = "environment/standards/accord.ktx2" }, { owner = 2, texture = "environment/standards/dominion.ktx2" }] }]
 board = { empty = "weir.board_empty" }

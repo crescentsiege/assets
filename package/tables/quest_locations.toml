@@ -31,7 +31,7 @@ description = "ferry.loc23.desc"
 caption = "ferry.loc23.cap"
 portrait = 0
 zone = 2
-points = [{ nation = 0, x = 62, z = 70 }]
+points = [{ nation = 0, x = 493, z = 343 }]
 show_point = true
 
 [[row]]
@@ -43,7 +43,7 @@ description = "ferry.loc24.desc"
 caption = "ferry.loc24.cap"
 portrait = 0
 zone = 2
-points = [{ nation = 0, x = 32, z = 45 }]
+points = [{ nation = 0, x = 38, z = 45 }]
 show_point = true
 
 [[row]]
@@ -79,7 +79,7 @@ description = "banks.pin102"
 caption = "banks.loc102"
 portrait = 0
 zone = 1
-points = [{ nation = 0, x = 76, z = 77 }]
+points = [{ nation = 0, x = 686, z = 459 }]
 show_point = true
 
 [[row]]
@@ -175,7 +175,7 @@ description = "banks.pin114"
 caption = "banks.loc114"
 portrait = 0
 zone = 1
-points = [{ nation = 0, x = 75, z = 63 }]
+points = [{ nation = 0, x = 171, z = 181 }]
 show_point = true
 
 [[row]]
@@ -187,7 +187,7 @@ description = "banks.pin115"
 caption = "banks.loc115"
 portrait = 0
 zone = 1
-points = [{ nation = 0, x = 87, z = 89 }]
+points = [{ nation = 0, x = 660, z = 506 }]
 show_point = true
 
 [[row]]
@@ -235,7 +235,7 @@ description = "banks.pin124"
 caption = "banks.loc124"
 portrait = 0
 zone = 2
-points = [{ nation = 0, x = 41, z = 55 }]
+points = [{ nation = 0, x = 668, z = 362 }]
 show_point = true
 
 [[row]]
@@ -259,7 +259,7 @@ description = "banks.pin131"
 caption = "banks.loc131"
 portrait = 0
 zone = 2
-points = [{ nation = 0, x = 82, z = 12 }]
+points = [{ nation = 0, x = 871, z = 649 }]
 show_point = true
 
 [[row]]
@@ -271,7 +271,7 @@ description = "banks.pin132"
 caption = "banks.loc132"
 portrait = 0
 zone = 2
-points = [{ nation = 0, x = 46, z = 13 }]
+points = [{ nation = 0, x = 337, z = 221 }]
 show_point = true
 
 [[row]]
@@ -283,7 +283,7 @@ description = "banks.pin133"
 caption = "banks.loc133"
 portrait = 0
 zone = 2
-points = [{ nation = 0, x = 70, z = 87 }]
+points = [{ nation = 0, x = 540, z = 363 }]
 show_point = true
 
 [[row]]
@@ -318,7 +318,7 @@ description = "chalk.pin152"
 caption = "chalk.pin152"
 portrait = 0
 zone = 5
-points = [{ nation = 0, x = 172, z = 183 }]
+points = [{ nation = 0, x = 685, z = 618 }]
 show_point = true
 template = 220
 
@@ -330,7 +330,7 @@ description = "chalk.pin153"
 caption = "chalk.pin153"
 portrait = 0
 zone = 5
-points = [{ nation = 0, x = 90, z = 93 }]
+points = [{ nation = 0, x = 385, z = 323 }]
 show_point = true
 template = 340
 
@@ -342,7 +342,7 @@ description = "chalk.pin154"
 caption = "chalk.pin154"
 portrait = 0
 zone = 5
-points = [{ nation = 0, x = 114, z = 134 }]
+points = [{ nation = 0, x = 706, z = 640 }]
 show_point = true
 template = 341
 
@@ -354,7 +354,7 @@ description = "chalk.pin155"
 caption = "chalk.pin155"
 portrait = 0
 zone = 5
-points = [{ nation = 0, x = 148, z = 164 }]
+points = [{ nation = 0, x = 946, z = 857 }]
 show_point = true
 template = 342
 
@@ -401,7 +401,7 @@ description = "fen.pin173"
 caption = "fen.pin173"
 portrait = 0
 zone = 6
-points = [{ nation = 0, x = 205, z = 183 }]
+points = [{ nation = 0, x = 682, z = 562 }]
 show_point = true
 template = 223
 
@@ -413,7 +413,7 @@ description = "fen.pin174"
 caption = "fen.pin174"
 portrait = 0
 zone = 6
-points = [{ nation = 0, x = 61, z = 63 }]
+points = [{ nation = 0, x = 319, z = 381 }]
 show_point = true
 template = 350
 
@@ -425,7 +425,7 @@ description = "fen.pin175"
 caption = "fen.pin175"
 portrait = 0
 zone = 6
-points = [{ nation = 0, x = 119, z = 107 }]
+points = [{ nation = 0, x = 703, z = 584 }]
 show_point = true
 template = 351
 
@@ -437,7 +437,7 @@ description = "fen.pin176"
 caption = "fen.pin176"
 portrait = 0
 zone = 6
-points = [{ nation = 0, x = 182, z = 152 }]
+points = [{ nation = 0, x = 761, z = 734 }]
 show_point = true
 template = 352
 
@@ -506,7 +506,7 @@ description = "copper.pin183"
 caption = "copper.pin183"
 portrait = 0
 zone = 7
-points = [{ nation = 0, x = 208, z = 181 }]
+points = [{ nation = 0, x = 711, z = 612 }]
 show_point = true
 template = 233
 
@@ -518,7 +518,7 @@ description = "copper.pin184"
 caption = "copper.pin184"
 portrait = 0
 zone = 7
-points = [{ nation = 0, x = 60, z = 66 }]
+points = [{ nation = 0, x = 408, z = 335 }]
 show_point = true
 template = 360
 
@@ -530,7 +530,7 @@ description = "copper.pin185"
 caption = "copper.pin185"
 portrait = 0
 zone = 7
-points = [{ nation = 0, x = 114, z = 102 }]
+points = [{ nation = 0, x = 732, z = 634 }]
 show_point = true
 template = 361
 
@@ -542,7 +542,7 @@ description = "copper.pin186"
 caption = "copper.pin186"
 portrait = 0
 zone = 7
-points = [{ nation = 0, x = 162, z = 178 }]
+points = [{ nation = 0, x = 793, z = 700 }]
 show_point = true
 template = 362
 
@@ -611,7 +611,7 @@ description = "terrace.pin193"
 caption = "terrace.pin193"
 portrait = 0
 zone = 8
-points = [{ nation = 0, x = 158, z = 145 }]
+points = [{ nation = 0, x = 722, z = 606 }]
 show_point = true
 template = 243
 
@@ -623,7 +623,7 @@ description = "terrace.pin194"
 caption = "terrace.pin194"
 portrait = 0
 zone = 8
-points = [{ nation = 0, x = 61, z = 75 }]
+points = [{ nation = 0, x = 375, z = 313 }]
 show_point = true
 template = 370
 
@@ -635,7 +635,7 @@ description = "terrace.pin195"
 caption = "terrace.pin195"
 portrait = 0
 zone = 8
-points = [{ nation = 0, x = 102, z = 117 }]
+points = [{ nation = 0, x = 575, z = 538 }]
 show_point = true
 template = 371
 
@@ -647,7 +647,7 @@ description = "terrace.pin196"
 caption = "terrace.pin196"
 portrait = 0
 zone = 8
-points = [{ nation = 0, x = 143, z = 124 }]
+points = [{ nation = 0, x = 809, z = 761 }]
 show_point = true
 template = 372
 
@@ -759,4 +759,351 @@ caption = "zone.spillway.label"
 description = "zone.spillway.name"
 zone = 4
 points = [{ nation = 0, x = 26, z = 43 }]
+show_point = true
+
+[[row]]
+id = 1700
+template = 270
+kind = "npc"
+name = "canyon.resident0"
+description = "canyon.resident0"
+caption = "canyon.resident0"
+portrait = 0
+zone = 10
+points = [{ nation = 0, x = 45, z = 60 }]
+show_point = true
+
+[[row]]
+id = 1701
+template = 271
+kind = "npc"
+name = "canyon.resident1"
+description = "canyon.resident1"
+caption = "canyon.resident1"
+portrait = 0
+zone = 10
+points = [{ nation = 0, x = 321, z = 188 }]
+show_point = true
+
+[[row]]
+id = 1702
+template = 272
+kind = "npc"
+name = "canyon.resident2"
+description = "canyon.resident2"
+caption = "canyon.resident2"
+portrait = 0
+zone = 10
+points = [{ nation = 0, x = 565, z = 428 }]
+show_point = true
+
+[[row]]
+id = 1703
+template = 273
+kind = "npc"
+name = "canyon.resident3"
+description = "canyon.resident3"
+caption = "canyon.resident3"
+portrait = 0
+zone = 10
+points = [{ nation = 0, x = 896, z = 823 }]
+show_point = true
+
+[[row]]
+id = 1710
+template = 380
+kind = "monster"
+name = "canyon.beast0"
+description = "canyon.beast0"
+caption = "canyon.beast0"
+portrait = 0
+zone = 10
+points = [{ nation = 0, x = 70, z = 39 }]
+show_point = true
+
+[[row]]
+id = 1711
+template = 381
+kind = "monster"
+name = "canyon.beast1"
+description = "canyon.beast1"
+caption = "canyon.beast1"
+portrait = 0
+zone = 10
+points = [{ nation = 0, x = 258, z = 158 }]
+show_point = true
+
+[[row]]
+id = 1712
+template = 382
+kind = "monster"
+name = "canyon.beast2"
+description = "canyon.beast2"
+caption = "canyon.beast2"
+portrait = 0
+zone = 10
+points = [{ nation = 0, x = 473, z = 289 }]
+show_point = true
+
+[[row]]
+id = 1713
+template = 383
+kind = "monster"
+name = "canyon.beast3"
+description = "canyon.beast3"
+caption = "canyon.beast3"
+portrait = 0
+zone = 10
+points = [{ nation = 0, x = 682, z = 503 }]
+show_point = true
+
+[[row]]
+id = 1714
+template = 384
+kind = "monster"
+name = "canyon.beast4"
+description = "canyon.beast4"
+caption = "canyon.beast4"
+portrait = 0
+zone = 10
+points = [{ nation = 0, x = 849, z = 671 }]
+show_point = true
+
+[[row]]
+id = 1750
+template = 275
+kind = "npc"
+name = "mere.resident0"
+description = "mere.resident0"
+caption = "mere.resident0"
+portrait = 0
+zone = 9
+points = [{ nation = 0, x = 39, z = 89 }]
+show_point = true
+
+[[row]]
+id = 1751
+template = 276
+kind = "npc"
+name = "mere.resident1"
+description = "mere.resident1"
+caption = "mere.resident1"
+portrait = 0
+zone = 9
+points = [{ nation = 0, x = 318, z = 219 }]
+show_point = true
+
+[[row]]
+id = 1752
+template = 277
+kind = "npc"
+name = "mere.resident2"
+description = "mere.resident2"
+caption = "mere.resident2"
+portrait = 0
+zone = 9
+points = [{ nation = 0, x = 518, z = 492 }]
+show_point = true
+
+[[row]]
+id = 1753
+template = 278
+kind = "npc"
+name = "mere.resident3"
+description = "mere.resident3"
+caption = "mere.resident3"
+portrait = 0
+zone = 9
+points = [{ nation = 0, x = 864, z = 814 }]
+show_point = true
+
+[[row]]
+id = 1760
+template = 385
+kind = "monster"
+name = "mere.beast0"
+description = "mere.beast0"
+caption = "mere.beast0"
+portrait = 0
+zone = 9
+points = [{ nation = 0, x = 67, z = 55 }]
+show_point = true
+
+[[row]]
+id = 1761
+template = 386
+kind = "monster"
+name = "mere.beast1"
+description = "mere.beast1"
+caption = "mere.beast1"
+portrait = 0
+zone = 9
+points = [{ nation = 0, x = 266, z = 200 }]
+show_point = true
+
+[[row]]
+id = 1762
+template = 387
+kind = "monster"
+name = "mere.beast2"
+description = "mere.beast2"
+caption = "mere.beast2"
+portrait = 0
+zone = 9
+points = [{ nation = 0, x = 476, z = 338 }]
+show_point = true
+
+[[row]]
+id = 1763
+template = 388
+kind = "monster"
+name = "mere.beast3"
+description = "mere.beast3"
+caption = "mere.beast3"
+portrait = 0
+zone = 9
+points = [{ nation = 0, x = 605, z = 578 }]
+show_point = true
+
+[[row]]
+id = 1764
+template = 389
+kind = "monster"
+name = "mere.beast4"
+description = "mere.beast4"
+caption = "mere.beast4"
+portrait = 0
+zone = 9
+points = [{ nation = 0, x = 822, z = 677 }]
+show_point = true
+
+[[row]]
+id = 1800
+kind = "npc"
+name = "terrace.pin1800"
+description = "terrace.pin1800.help"
+caption = "terrace.pin1800"
+portrait = 0
+zone = 8
+points = [{ nation = 0, x = 605, z = 975 }]
+show_point = true
+template = 244
+
+[[row]]
+id = 1801
+kind = "npc"
+name = "terrace.pin1801"
+description = "terrace.pin1801.help"
+caption = "terrace.pin1801"
+portrait = 0
+zone = 8
+points = [{ nation = 0, x = 706, z = 903 }]
+show_point = true
+template = 245
+
+[[row]]
+id = 1802
+kind = "monster"
+name = "terrace.pin1802"
+description = "terrace.pin1802.help"
+caption = "terrace.pin1802"
+portrait = 0
+zone = 8
+points = [{ nation = 0, x = 875, z = 810 }, { nation = 0, x = 773, z = 822 }, { nation = 0, x = 741, z = 901 }]
+show_point = true
+template = 390
+
+[[row]]
+id = 1803
+kind = "monster"
+name = "terrace.pin1803"
+description = "terrace.pin1803.help"
+caption = "terrace.pin1803"
+portrait = 0
+zone = 8
+points = [{ nation = 0, x = 744, z = 831 }, { nation = 0, x = 713, z = 945 }]
+show_point = true
+template = 391
+
+[[row]]
+id = 1804
+kind = "monster"
+name = "terrace.pin1804"
+description = "terrace.pin1804.help"
+caption = "terrace.pin1804"
+portrait = 0
+zone = 8
+points = [{ nation = 0, x = 666, z = 899 }, { nation = 0, x = 645, z = 974 }]
+show_point = true
+template = 392
+
+[[row]]
+id = 1810
+kind = "npc"
+name = "hushsalt.pin1810"
+description = "hushsalt.pin1810.help"
+caption = "hushsalt.pin1810"
+portrait = 0
+zone = 7
+points = [{ nation = 0, x = 755, z = 931 }]
+show_point = true
+template = 246
+
+[[row]]
+id = 1811
+kind = "npc"
+name = "hushsalt.pin1811"
+description = "hushsalt.pin1811.help"
+caption = "hushsalt.pin1811"
+portrait = 0
+zone = 7
+points = [{ nation = 0, x = 535, z = 935 }]
+show_point = true
+template = 247
+
+[[row]]
+id = 1812
+kind = "monster"
+name = "hushsalt.pin1812"
+description = "hushsalt.pin1812.help"
+caption = "hushsalt.pin1812"
+portrait = 0
+zone = 7
+points = [{ nation = 0, x = 897, z = 932 }, { nation = 0, x = 854, z = 849 }, { nation = 0, x = 802, z = 926 }]
+show_point = true
+template = 393
+
+[[row]]
+id = 1813
+kind = "monster"
+name = "hushsalt.pin1813"
+description = "hushsalt.pin1813.help"
+caption = "hushsalt.pin1813"
+portrait = 0
+zone = 7
+points = [{ nation = 0, x = 743, z = 906 }, { nation = 0, x = 683, z = 973 }]
+show_point = true
+template = 394
+
+[[row]]
+id = 1814
+kind = "monster"
+name = "hushsalt.pin1814"
+description = "hushsalt.pin1814.help"
+caption = "hushsalt.pin1814"
+portrait = 0
+zone = 7
+points = [{ nation = 0, x = 563, z = 917 }, { nation = 0, x = 559, z = 973 }]
+show_point = true
+template = 395
+
+[[row]]
+id = 1815
+kind = "place"
+name = "hushsalt.pin1815"
+description = "hushsalt.pin1815.help"
+caption = "hushsalt.pin1815"
+portrait = 0
+zone = 7
+points = [{ nation = 0, x = 614, z = 928 }]
 show_point = true

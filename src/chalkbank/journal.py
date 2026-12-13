@@ -8,31 +8,9 @@ sys.path.insert(0,str(ROOT/'src/sedge'))
 from lettering import ink
 
 def chart():
-    z,x=np.mgrid[:512,:512]/2
-    h=ground(x,z);w=cover(x,z)
-    hues=np.array([(206,198,163),(189,166,122),(236,223,188),(141,169,166),(164,151,135),(186,183,148)])
-    # Water and its bank form one continuous wash. Survey contours begin inland.
-    bank=z-coast(x)
-    rgb=(w@hues)/w.sum(axis=-1,keepdims=True)
-    river=np.stack((124+.25*bank,160+.18*bank,163+.12*bank),axis=-1)
-    dry=np.clip((bank+1)/2,0,1)[...,None]
-    rgb=river*(1-dry)+rgb*dry
-    contour=((h%2.5)<.10) & (bank>37) & (z>64)
-    rgb-=contour[...,None]*np.array([25,23,19])
-    rgb+=np.random.default_rng(598).normal(0,.9,h.shape)[...,None]
-    im=Image.fromarray(rgb.clip(0,255).astype('uint8'));d=ImageDraw.Draw(im)
-    for i,route in enumerate(ROUTES):
-        pts=[(2*a,2*b) for a,b in route]
-        d.line(pts,fill='#6a5949',width=7,joint='curve');d.line(pts,fill='#f4dfad' if i!=1 else '#c69463',width=3)
-    for xx,zz,tx,ty,label in [(52,43,14,116,'Chalk Wharf'),(84,103,18,201,'Old Datum'),(108,135,91,278,'Spoil Sledge'),(165,109,359,195,'Lime Kiln'),(172,183,355,358,'High Bench'),(184,156,373,305,'Hart Ledge')]:
-        a,b=2*xx,2*zz;d.line((a,b,tx+8,ty+7),fill='#584a36',width=2)
-        d.ellipse((a-4,b-4,a+4,b+4),fill='#845941',outline='#f6e5bb')
-        ink(d,(tx,ty),label,8,'#503f31','#dfd4b6')
-    d.rounded_rectangle((15,417,286,442),radius=3,fill='#e5dbbe')
-    ink(d,(22,420),'Chalkbank Reach',18,'#443c32')
-    ink(d,(24,444),'Two ways to the high bench',10,'#594b3e')
-    d.line((25,478,89,478),fill='#584c3b',width=3);d.text((94,471),'32 m',fill='#584c3b')
-    d.rectangle((6,6,505,505),outline='#71644d',width=2);return im
+    from zones.hunting import field_chart
+    return field_chart("chalkbank", (55,45), "Chalkbank Reach")
+
 def build():
     d=P/'ui/chalkbank';d.mkdir(parents=True,exist_ok=True);chart().save(d/'survey.png')
     for k,name in enumerate(('datum-squeeze','chalk-weight','kiln-tally','step-sling')):

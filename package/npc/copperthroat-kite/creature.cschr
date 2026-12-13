@@ -1,0 +1,9 @@
+skeleton = "npc/copperthroat-kite/creature.skel.glb"
+timeline = "npc/copperthroat-kite/base.timeline.glb"
+clips = "npc/copperthroat-kite/base.csclips"
+
+[lod]
+thresholds = [[9.06012, 16.98772, 33.97544, 67.95087]]
+
+[parts]
+upper = "npc/copperthroat-kite/body.part.glb"

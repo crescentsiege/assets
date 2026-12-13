@@ -1,4 +1,8 @@
 [clans]
+notice_style = 1
+notice_show = "strip"
+notice_title = "clans.notice_title"
+title_symbols = [{ title = 1, texture = "ui/plates/first-seal.ktx2" }]
 cloak_replaces = true
 cloak_palette = [0x576954, 0x343852, 0x995b42, 0xcbbf9f]
 duty_symbols = [{ duty = 1, nation = 1, texture = "ui/charter/keys.ktx2" }, { duty = 1, nation = 2, texture = "ui/charter/keys.ktx2" }, { duty = 2, nation = 1, texture = "ui/charter/reed.ktx2" }, { duty = 2, nation = 2, texture = "ui/charter/reed.ktx2" }, { duty = 3, nation = 1, texture = "ui/charter/key.ktx2" }, { duty = 3, nation = 2, texture = "ui/charter/key.ktx2" }]
@@ -92,3 +96,15 @@ states = [
   { kind = "battle", state = "declined", text = "clans.battle.declined", show = "line" },
   { kind = "battle", state = "withdrawn", text = "clans.battle.withdrawn", show = "line" },
 ]
+
+# All three post tabs share the header. The compose pane keeps its own Post letter button.
+[social.windows.mail.ids]
+"group_mailsend/btn_close" = "btn_close"
+"group_mailsend/btn_receive_item" = "btn_receive_item"
+"group_mailsend/btn_remove_item" = "btn_remove_item"
+"group_receive_item/btn_close" = "btn_close"
+"group_receive_item/btn_mailsend" = "btn_mailsend"
+"group_receive_item/btn_remove_item" = "btn_remove_item"
+"group_remove_item/btn_mailsend" = "btn_mailsend"
+"group_remove_item/btn_receive_item" = "btn_receive_item"
+"group_remove_item/btn_remove_close" = "btn_close"

@@ -113,7 +113,7 @@ def main():
     pages = {r["id"]: r for r in read("package/tables/help_pages.toml")["row"]}
     topics = read("package/tables/help_topics.toml")["row"]
     sections = {r["id"] for r in topics if r["kind"] == "menu"}
-    assert len(topics) == 17 and len(pages) == 15
+    assert len(topics) == 19 and len(pages) == 17
     assert all(r["parent"] in sections for r in topics if r["kind"] == "page")
     strings = read("src/profile/a8/strings/en/guide.toml")
     for row in [*topics, *pages.values()]:
@@ -148,7 +148,7 @@ def main():
         for name, texture in images.items():
             assert child(layout("end_screen"), name, "image")["texture"] == texture
             assert (ROOT/"package"/Path(texture).with_suffix(".png")).is_file()
-    print(f"Field guide: {len(topics)} journal topics, {len(pages)} pages, 3 service links, "
+    print(f"Field guide: {len(topics)} journal topics, {len(pages)} pages, {len(read('package/tables/item_services.toml')['row'])} service links, "
           f"{len(commands['list'])} commands in 3 categories, entry notice and quit art.")
 
 

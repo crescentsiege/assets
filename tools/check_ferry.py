@@ -32,7 +32,7 @@ def check_ferry(root, keyed, visuals):
 
     for i in range(4):
         issue, proof = (keyed['items'][n+i] for n in (501,511))
-        need(issue['model'] == proof['model'] and issue['classes'] == proof['classes'] == [i+1], 'weapon fit')
+        need(issue['model'] == proof['model'] and issue['classes'] == proof['classes'] == [i+1, i+5], 'weapon fit')
         plug = tomllib.loads((package/visuals[issue['model'],0]['plug']).read_text())
         need(plug['joint'] == ('hand_l' if i == 1 else 'hand_r') and ('trail' in plug) == (i != 1),
              f'plug for {issue["id"]}')

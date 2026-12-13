@@ -1,0 +1,84 @@
+
+[[file]]
+path = "rake-comb.png"
+made_by = "script"
+script = "src/hushsalt/fanfoot.py"
+command = ["python3", "src/hushsalt/fanfoot.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "choir-bead.png"
+made_by = "script"
+script = "src/hushsalt/choir_lantern.py"
+command = ["python3", "src/hushsalt/choir_lantern.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "gauge-strip.png"
+made_by = "script"
+script = "src/hushsalt/register.py"
+command = ["python3", "src/hushsalt/register.py"]
+tools = ["Python 3.14.8", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "gauge-break.png"
+made_by = "script"
+script = "src/hushsalt/training.py"
+command = ["python3", "src/hushsalt/training.py"]
+tools = ["Python 3.14.8", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "wake-thread.png"
+made_by = "script"
+script = "src/hushsalt/training.py"
+command = ["python3", "src/hushsalt/training.py"]
+tools = ["Python 3.14.8", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "deep-upwelling.png"
+made_by = "script"
+script = "src/hushsalt/training.py"
+command = ["python3", "src/hushsalt/training.py"]
+tools = ["Python 3.14.8", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "clear-the-vent.png"
+made_by = "script"
+script = "src/hushsalt/training.py"
+command = ["python3", "src/hushsalt/training.py"]
+tools = ["Python 3.14.8", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

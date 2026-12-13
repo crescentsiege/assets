@@ -8,7 +8,7 @@ heading=1.4
 id = 4
 trigger = { circle = [53, 265, 1.15] }
 to_zone = 2
-to_position = [105, 3.92295, 47]
+to_position = [105, 3.92291, 47]
 to_heading = 1.45
 spread = 0
 
@@ -50,7 +50,7 @@ respawn = 30
 id = 14
 trigger = { circle = [51, 276, 1.0] }
 to_zone = 8
-to_position = [163, 19.24614, 150]
+to_position = [163, 18.69975, 150]
 to_heading = 1.4
 spread = 0
 

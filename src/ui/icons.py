@@ -11,6 +11,16 @@ P=ROOT/"package"
 DEST=P/"ui/icons"
 SKILLS={"gate-step":("crescent",0),"rim-strike":("burst",0),"slipthorn":("slash",1),"reedshot":("arrow",1),
         "glasswake":("shard",2),"cinder-ring":("ring",2),"hearth-mend":("sprout",3),"quiet-ward":("shield",3)}
+SKILLS.update({
+    "pier-brace": ("shell", 0),
+    "harbour-call": ("ring", 0),
+    "relay-step": ("wing", 1),
+    "haul-line": ("crescent", 1),
+    "chalk-lance": ("arrow", 2),
+    "glaze-bed": ("shield", 2),
+    "return-song": ("burst", 3),
+    "clear-peal": ("pearl", 3),
+})
 DROPS={"reed-spur":"reed","waxwing-scale":"wing","bramble-pelt":"pelt","slate-tusk":"tusk","bellcap-shell":"shell",
        "scree-horn":"horn","warden-shard":"shard","pool-pearl":"pearl","field-dressing":"roll","copper":"coin"}
 COLORS=[("#c99c62","#ffe4a3"),("#729d83","#dbdf91"),("#7698bc","#cbf0fa"),("#b79070","#e9ce9b")]
@@ -89,6 +99,31 @@ def glyph(shape,index):
         d.arc((36,76,57,95),20,330,fill=dark,width=4)
     return im.resize((32,32),Image.Resampling.LANCZOS)
 
+def experience():
+    """Open field journal with a gilt bookmark and the first star above the fold."""
+    im=ground("#4399a1")
+    d=ImageDraw.Draw(im)
+    shadow="#16252b"
+    d.ellipse((26,89,107,111),fill=shadow)
+    for side in (-1,1):
+        def mark(points,colour):
+            d.polygon([(64+side*x,y) for x,y in points],fill=colour)
+        mark([(0,66),(24,52),(52,48),(56,98),(31,97),(0,113)],shadow)
+        mark([(0,71),(51,56),(52,95),(26,95),(0,109)],"#cea460")
+        mark([(0,70),(47,52),(49,89),(23,91),(0,102)],"#437779")
+        mark([(2,64),(20,55),(44,51),(45,85),(24,86),(3,97)],"#94c1bb")
+        mark([(2,64),(21,55),(44,51),(44,77),(23,78),(4,91)],"#ecd9ae" if side<0 else "#fff0bd")
+        mark([(2,63),(22,52),(43,50),(24,58),(2,70)],"#fff9d8")
+        for y in (66,75):
+            mark([(12,y),(33,y-7),(33,y-4),(12,y+4)],"#977957")
+    d.polygon([(76,79),(85,75),(86,108),(81,103),(76,111)],fill="#ba493c")
+    d.polygon([(64,9),(72,30),(93,36),(72,43),(64,66),(56,43),(35,36),(56,30)],fill="#86522c")
+    d.polygon([(64,7),(71,28),(92,34),(71,40),(64,61),(57,40),(36,34),(57,28)],fill="#ffce62")
+    d.polygon([(64,16),(69,34),(64,49),(59,34)],fill="#fffbe1")
+    for x,y in ((32,25),(97,18),(87,44)):
+        d.ellipse((x-3,y-3,x+3,y+3),fill="#fff4b7")
+    return im.resize((32,32),Image.Resampling.LANCZOS)
+
 def build():
     DEST.mkdir(parents=True,exist_ok=True)
     for i,(kit,(body,arms)) in enumerate(SETS.items()):
@@ -98,6 +133,7 @@ def build():
         for slot in ("upper","lower"):
             mesh_icon(P/"chr"/body/kit/(slot+".part.glb"),base,-5).save(DEST/(kit+"-"+slot+".png"))
     for name,(motif,i) in SKILLS.items():glyph(motif,i).save(DEST/(name+".png"))
+    experience().save(DEST/"experience.png")
     for i,(name,motif) in enumerate(DROPS.items()):glyph(motif,i%4).save(DEST/(name+".png"))
     for i,(name,motif) in enumerate(zip(("warrior","rogue","mage","priest"),("shield","slash","shard","sprout"))):
         glyph(motif,i).save(DEST/(name+".png"))

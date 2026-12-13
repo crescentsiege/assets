@@ -132,16 +132,27 @@ area_kind = 0
 [[root.children]]
 kind = "static"
 id = "static_name_0"
-rect = [48, 58, 223, 80]
+rect = [48, 58, 167, 80]
 
 [[root.children.children]]
 kind = "text"
 id = "name"
-rect = [0, 0, 173, 22]
+rect = [0, 0, 117, 22]
 font = { role = "ui", size = 12 }
 text = { literal = "" }
 colour = 4294110427
 align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = "txt_level_0"
+rect = [169, 58, 200, 80]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
 valign = "middle"
 single_line = true
 
@@ -302,16 +313,27 @@ area_kind = 0
 [[root.children]]
 kind = "static"
 id = "static_name_1"
-rect = [48, 105, 223, 127]
+rect = [48, 105, 167, 127]
 
 [[root.children.children]]
 kind = "text"
 id = "name"
-rect = [0, 0, 173, 22]
+rect = [0, 0, 117, 22]
 font = { role = "ui", size = 12 }
 text = { literal = "" }
 colour = 4294110427
 align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = "txt_level_1"
+rect = [169, 105, 200, 127]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
 valign = "middle"
 single_line = true
 
@@ -472,16 +494,27 @@ area_kind = 0
 [[root.children]]
 kind = "static"
 id = "static_name_2"
-rect = [48, 152, 223, 174]
+rect = [48, 152, 167, 174]
 
 [[root.children.children]]
 kind = "text"
 id = "name"
-rect = [0, 0, 173, 22]
+rect = [0, 0, 117, 22]
 font = { role = "ui", size = 12 }
 text = { literal = "" }
 colour = 4294110427
 align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = "txt_level_2"
+rect = [169, 152, 200, 174]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
 valign = "middle"
 single_line = true
 
@@ -642,16 +675,27 @@ area_kind = 0
 [[root.children]]
 kind = "static"
 id = "static_name_3"
-rect = [48, 199, 223, 221]
+rect = [48, 199, 167, 221]
 
 [[root.children.children]]
 kind = "text"
 id = "name"
-rect = [0, 0, 173, 22]
+rect = [0, 0, 117, 22]
 font = { role = "ui", size = 12 }
 text = { literal = "" }
 colour = 4294110427
 align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = "txt_level_3"
+rect = [169, 199, 200, 221]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
 valign = "middle"
 single_line = true
 
@@ -812,16 +856,27 @@ area_kind = 0
 [[root.children]]
 kind = "static"
 id = "static_name_4"
-rect = [48, 246, 223, 268]
+rect = [48, 246, 167, 268]
 
 [[root.children.children]]
 kind = "text"
 id = "name"
-rect = [0, 0, 173, 22]
+rect = [0, 0, 117, 22]
 font = { role = "ui", size = 12 }
 text = { literal = "" }
 colour = 4294110427
 align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = "txt_level_4"
+rect = [169, 246, 200, 268]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
 valign = "middle"
 single_line = true
 
@@ -982,16 +1037,27 @@ area_kind = 0
 [[root.children]]
 kind = "static"
 id = "static_name_5"
-rect = [48, 293, 223, 315]
+rect = [48, 293, 167, 315]
 
 [[root.children.children]]
 kind = "text"
 id = "name"
-rect = [0, 0, 173, 22]
+rect = [0, 0, 117, 22]
 font = { role = "ui", size = 12 }
 text = { literal = "" }
 colour = 4294110427
 align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = "txt_level_5"
+rect = [169, 293, 200, 315]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
 valign = "middle"
 single_line = true
 
@@ -1152,16 +1218,27 @@ area_kind = 0
 [[root.children]]
 kind = "static"
 id = "static_name_6"
-rect = [48, 340, 223, 362]
+rect = [48, 340, 167, 362]
 
 [[root.children.children]]
 kind = "text"
 id = "name"
-rect = [0, 0, 173, 22]
+rect = [0, 0, 117, 22]
 font = { role = "ui", size = 12 }
 text = { literal = "" }
 colour = 4294110427
 align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = "txt_level_6"
+rect = [169, 340, 200, 362]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
 valign = "middle"
 single_line = true
 
@@ -1322,16 +1399,27 @@ area_kind = 0
 [[root.children]]
 kind = "static"
 id = "static_name_7"
-rect = [48, 387, 223, 409]
+rect = [48, 387, 167, 409]
 
 [[root.children.children]]
 kind = "text"
 id = "name"
-rect = [0, 0, 173, 22]
+rect = [0, 0, 117, 22]
 font = { role = "ui", size = 12 }
 text = { literal = "" }
 colour = 4294110427
 align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = "txt_level_7"
+rect = [169, 387, 200, 409]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294110427
+align = "right"
 valign = "middle"
 single_line = true
 

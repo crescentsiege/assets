@@ -448,17 +448,6 @@ valign = "middle"
 single_line = true
 
 [[root.children]]
-kind = "text"
-id = "text_btn_secret"
-rect = [282, 392, 403, 419]
-font = { role = "ui", size = 12 }
-text = { literal = "" }
-colour = 4294110427
-align = "left"
-valign = "middle"
-single_line = true
-
-[[root.children]]
 kind = "image"
 id = "img_size_change"
 rect = [609, 479, 634, 484]
@@ -506,7 +495,7 @@ uv = [428, 2, 566, 38]
 
 [[root.children.children]]
 kind = "text"
-id = "label"
+id = "text_btn_secret"
 rect = [1, 0, 187, 31]
 font = { role = "ui", size = 11 }
 text = { literal = "Change code" }

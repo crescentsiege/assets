@@ -5,13 +5,21 @@ import numpy as np
 from PIL import Image
 from basin import ROOT,P,WHARF,FORK,BENCH,ROUTES,ground,coast,distance,quarry
 from works import SIZES
+from talus import dress
 import sys
 sys.path.insert(0,str(ROOT/'tools'))
 from check_reach import collision_mesh
 sys.path.insert(0, str(ROOT/'src'))
+from zones import hunting
+import heath
+import scarp
+import cartways
+import thorn
+import inlet
+from zones.boundaries import close_band, wall
 from zones.waygates import with_waygates
 
-LANDMARKS=[('wharf-crane',48,37,-35),('weigh-table',53,46,14),('datum-stone',84,103,18),
+LANDMARKS=[('wharf-crane',48,37,70),('weigh-table',53,46,14),('datum-stone',84,103,18),
            ('lime-kiln',165,109,-13),('spoil-sledge',108,135,25),('rake-rack',159,112,13),
            ('bench-beacon',176,184,-10)]
 def placements():
@@ -20,7 +28,7 @@ def placements():
     for x,z in [(83,92),(92,112),(103,125),(117,151),(151,166),(183,156)]:
         yield local+'datum-stone',x,z,11,.60
     yield local+'chalk-bench',132,123,0,1
-    yield 'obj/blocking/lockyard/net-shed',58,48,-21,.93
+    yield 'obj/blocking/weighhouse/counting-house',58,48,-21,.93
     yield 'obj/blocking/sedge/rope-punt',43,31,68,.95
     rng=np.random.default_rng(9603)
     for j in range(108):
@@ -60,6 +68,15 @@ def build():
             walk &= ~((u>=lo[0]*scale-.3)&(u<=hi[0]*scale+.3)&(v>=lo[2]*scale-.3)&(v<=hi[2]*scale+.3))
     audio=Path(__file__).with_name('areas.toml')
     if audio.exists():lines.append(audio.read_text().rstrip())
+    walk = hunting.district("chalkbank", walk, ground, lines)
+    dress(lines)
+    heath.dress(lines,walk)
+    scarp.dress(lines)
+    cartways.dress(lines)
+    thorn.vary(lines)
+    inlet.dress(lines)
+    close_band(walk, 24)
+    lines.append(wall(1024, 24))
     (P/'zones/chalkbank.zone.toml').write_text(with_waygates('chalkbank', '\n'.join(lines)))
     Image.fromarray(np.uint8(walk)*255).save(ROOT/'src/zones/chalkbank-walk.png')
 if __name__=='__main__':build()

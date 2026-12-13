@@ -1,0 +1,9 @@
+skeleton = "npc/reedspoon/creature.skel.glb"
+timeline = "npc/reedspoon/base.timeline.glb"
+clips = "npc/reedspoon/base.csclips"
+
+[lod]
+thresholds = [[13.85705, 25.98197, 51.96393, 103.92787]]
+
+[parts]
+upper = "npc/reedspoon/body.part.glb"

@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import tomllib
 from quest_givers import giver_templates
+from PIL import ImageFont
 
 P = Path(__file__).resolve().parents[1] / "package"
 
@@ -27,6 +28,26 @@ def contracts(strings):
     quests, pins = index("quests"), index("quest_locations")
     templates, items = index("npc_templates"), index("items")
     headings = index("quest_headings")
+    icons = read("profile/ui/quests_party.toml")["nqp"]["viewer"]["reward_icons"]
+    for kind, name in (("experience", "Experience"), ("money", "Copper")):
+        display = items[icons[kind]]
+        assert strings[display["name"]] == name
+        assert (P / display["icon"]).with_suffix(".png").is_file()
+    # Experience uses a display row only. Quest payouts remain numeric.
+    assert all(r.get("item") != icons["experience"] for step in rows("quest_steps") for r in step.get("rewards", []))
+    # The native contract list appends a localized state to the title.
+    menu = read("ui/layouts/npc_dialogue_menu.cslayout")["root"]
+    groups = [g for g in menu["children"] if g["id"].startswith("group_menu_")]
+    assert len(groups) == 14
+    for group in groups:
+        caption, = (c for c in group["children"][0]["children"] if c["id"] == "label")
+        scale = round(caption["font"]["size"] * 4 / 3)
+        font = ImageFont.truetype(P / "fonts/notosans/regular.ttf", scale)
+        width = caption["rect"][2] - caption["rect"][0] - 8
+        for quest in quests.values():
+            for status in ("quests.suffix_active", "quests.suffix_ready"):
+                text = strings[quest["title"]] + " " + strings[status]
+                assert font.getlength(text) <= width, (text, width)
     sites = defaultdict(set)
     events = {}
     for z, zone in zones.items():
@@ -60,10 +81,12 @@ def contracts(strings):
     for n, q in quests.items():
         assert q["heading"] in headings and all(q[k] in strings for k in ("title","summary","description"))
         assert 1 <= len(q["giver"]) <= 8 and all(pins[q["location"]]["zone"] in sites[g] for g in giver_templates(q)), q
-        nations = {65: [1], 66: [2]}.get(n, [])
-        assert q.get("nations", []) == nations and not q.get("classes"), q
+        national = {65: 1, 66: 2, **dict.fromkeys(range(100,115), 2), **dict.fromkeys(range(120,135), 1)}
+        nations = [national[n]] if n in national else []
+        classes = [n-140] if 141 <= n <= 144 else []
+        assert q.get("nations", []) == nations and q.get("classes", []) == classes, q
         for giver in q["giver"]:
-            assert giver.get("nations", []) == nations and not giver.get("classes"), (n, giver)
+            assert giver.get("nations", []) == nations and giver.get("classes", []) == classes, (n, giver)
         ordered = sorted({s["step"] for s in steps[n]})
         assert ordered and ordered == list(range(1, ordered[-1] + 1))
     for script in rows("quest_scripts"):
@@ -79,10 +102,23 @@ def contracts(strings):
     assert bands <= helpers and {r["zone"] for r in config["zone_names"]} == bands
     assert len(config["level_texts"]) == 1 + len(shared["level_bands"])
     assert config["rows"] == shared["page_size"] == 12 and all(key in strings for key in config["level_texts"])
+    party = read("profile/ui/quests_party.toml")["nqp"]["party"]
+    icons = party["class_icons"]
+    class_ids = set(index("classes"))
+    assert class_ids == {cls for row in icons for cls in row["classes"]}
+    for cls in class_ids:
+        image, = [r["image"] for r in icons if cls in r["classes"]]
+        assert (P/image).with_suffix(".png").is_file(), image
+    roster = read("ui/layouts/party.cslayout")["root"]
+    nodes = {n["id"]: n for n in roster["children"]}
+    for i in range(8):
+        name, level, button = (nodes[f"{role}_{i}"] for role in ("static_name", "txt_level", "btn_up"))
+        assert level["kind"] == "text" and nodes[f"class_{i}"]["kind"] == "area"
+        assert name["rect"][2] <= level["rect"][0] < level["rect"][2] <= button["rect"][0]
     notices = rows("schedules")
     assert len({r["at"] for r in notices}) == len(bands)
     assert all(r["to"] == "world" and 0 <= r["at"] < 86400 and r["text"] in strings for r in notices)
-    counts = Counter(q["heading"] for q in quests.values())
+    counts = Counter(pins[q["location"]]["zone"] for q in quests.values())
     matches = read("profile/war.toml")
     reserved = set(matches["duel"]["arenas"] + matches["arena"]["stadium_zones"])
     assert counts.keys() == zones.keys() - reserved

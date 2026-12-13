@@ -1,6 +1,14 @@
 [nqp.dialogue]
 fit = false
 
+[nqp.notice]
+style = 0
+order = 1
+
+[nqp.viewer.reward_icons]
+money = 401
+experience = 402
+
 [nqp.quests]
 more = "quests.other_business"
 
@@ -25,7 +33,13 @@ columns = [{ content = "kind", first = 0 }, { content = "name", first = 12 }, { 
 kinds = ["guide.board.all", "guide.board.seekers", "guide.board.parties"]
 zones = [{ text = "guide.board.all" }, { zone = 1, text = "guide.route1" }, { zone = 2, text = "guide.route2" }, { zone = 5, text = "guide.route5" }, { zone = 6, text = "guide.route6" }, { zone = 7, text = "guide.route7" }, { zone = 8, text = "guide.route8" }]
 zone_names = [{ zone = 1, text = "guide.route1" }, { zone = 2, text = "guide.route2" }, { zone = 5, text = "guide.route5" }, { zone = 6, text = "guide.route6" }, { zone = 7, text = "guide.route7" }, { zone = 8, text = "guide.route8" }]
-level_texts = ["guide.board.all", "guide.band0", "guide.band1", "guide.band2", "guide.band3", "guide.band4", "guide.band5"]
+level_texts = ["guide.board.all", "guide.band0", "guide.band1", "guide.band2", "guide.band3", "guide.band4", "guide.band5", "guide.band6", "guide.band7", "guide.band8", "guide.band9"]
 
 [nqp.party]
 leader_symbol = "ui/plates/party-pennant.ktx2"
+class_icons = [
+    { classes = [1, 5], image = "ui/icons/warrior.ktx2" },
+    { classes = [2, 6], image = "ui/icons/rogue.ktx2" },
+    { classes = [3, 7], image = "ui/icons/mage.ktx2" },
+    { classes = [4, 8], image = "ui/icons/priest.ktx2" },
+]

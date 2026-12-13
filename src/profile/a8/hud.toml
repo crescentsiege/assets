@@ -146,3 +146,11 @@ name = "system"
 route = "info"
 filter_toggle = "filter_system"
 colour = 0xffceddd1
+
+# Keep the experience strip within the travel panel beside the centred hotkeys.
+[windows.task_bar.ids]
+base_right = ""
+btn_00 = "base_menu/btn_menu"
+
+[banner]
+y = 150

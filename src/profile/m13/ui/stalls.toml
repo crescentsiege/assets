@@ -36,3 +36,8 @@ board = ["good_0", "good_1", "good_2", "good_3"]
 [mch.cells.mall]
 mall = ["wares_0", "wares_1", "wares_2", "wares_3", "wares_4", "wares_5", "wares_6", "wares_7"]
 mall_counts = ["n_0", "n_1", "n_2", "n_3", "n_4", "n_5", "n_6", "n_7"]
+
+[mch.windows.mall.ids]
+string_item_name = "text_money"
+btn_gold = ""
+text_weight = ""

@@ -112,9 +112,10 @@ def windows():
     add('stall_confirm','Confirm sale',[txt('text_message',56,112,605)]+buttons([('ok','Confirm'),('cancel','Cancel')]))
     stock=[cell(f'a_slot_{i}',344+(i%8)*40,136+i//8*40,size=37) for i in range(32)]
     stock+=[txt(f's_count_{i}',346+(i%8)*40,153+i//8*40,31) for i in range(32)]
-    add('familiar_service','Reed nursery',stock+[cell('egg',62,133,'service'),entry('edit_name',48,238,255),txt('text_gold',50,88,230),txt('str_label',50,204,230,'Name'),txt('txt_final_name',50,287,242),
+    add('familiar_service','Reed nursery',stock+[txt('',45,103,120,'Egg or harness'),cell('egg',62,133,'service'),
+        txt('',149,103,108,'Supply'),cell('nursery_supply',169,133,'service'),entry('edit_name',48,238,255),txt('text_gold',50,88,230),txt('str_label',50,204,230,'Name'),txt('txt_final_name',50,287,242),
         *[dict(node('image',f'img_final_{i}',262,279,38,38,texture='ui/icons/market/'+asset+'.ktx2',uv=[0,0,32,32]),hidden=True)
-          for i,asset in enumerate(('wick-egg','wick-otter'))],txt('text_prompt',50,320,580),txt('text_prompt_sub',50,351,580)]+buttons([('ok','Hatch'),('cancel','Cancel'),('review','Inspect'),('conversation','Talk'),('close','Close')],caption_size=14))
+          for i,asset in enumerate(('wick-egg','wick-otter'))],txt('text_prompt',50,320,580),txt('text_prompt_sub',50,351,580)]+buttons([('ok','Apply'),('cancel','Cancel'),('review','Inspect'),('conversation','Talk'),('close','Close')],caption_size=14))
     add('item_service','Temper a ferry tool',stock+[
         txt('text_gold',50,88,230),txt('',50,131,103,'Tool'),cell('target_0',52,165,'service'),
         txt('',163,131,130,'Ferrule'),cell('ferrule_0',165,165,'service'),

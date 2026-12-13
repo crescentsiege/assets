@@ -165,6 +165,20 @@ sound_breathe = 681
 sound_attack = 681
 
 [[row]]
+id = 323
+label = "tidecrest-otter"
+character = "npc/tidecrest-otter/creature.cschr"
+sound_breathe = 680
+sound_attack = 680
+
+[[row]]
+id = 324
+label = "reedspoon"
+character = "npc/reedspoon/creature.cschr"
+sound_breathe = 2410
+sound_attack = 2411
+
+[[row]]
 id = 218
 label = "cut-reader"
 character = "npc/cut-reader/resident.cschr"
@@ -285,6 +299,46 @@ sound_death_a = 1911
 sound_death_b = 1911
 
 [[row]]
+id = 394
+label = "brine-lantern"
+character = "npc/brine-lantern/creature.cschr"
+sound_breathe = 2405
+sound_attack = 2406
+sound_struck = 2407
+sound_death_a = 2408
+sound_death_b = 2409
+
+[[row]]
+id = 393
+label = "fanfoot-skater"
+character = "npc/fanfoot-skater/creature.cschr"
+sound_breathe = 2400
+sound_attack = 2401
+sound_struck = 2402
+sound_death_a = 2403
+sound_death_b = 2404
+
+[[row]]
+id = 391
+label = "copperthroat-kite"
+character = "npc/copperthroat-kite/creature.cschr"
+sound_breathe = 1904
+sound_attack = 1905
+sound_struck = 1906
+sound_death_a = 1907
+sound_death_b = 1907
+
+[[row]]
+id = 390
+label = "chimeback"
+character = "npc/chimeback/creature.cschr"
+sound_breathe = 471
+sound_attack = 472
+sound_struck = 473
+sound_death_a = 474
+sound_death_b = 474
+
+[[row]]
 id = 251
 label = "quay-ledger"
 character = "npc/quay-ledger/resident.cschr"
@@ -388,6 +442,106 @@ sound_death_b = 484
 id = 308
 label = "pool-drake"
 character = "npc/pool-drake/creature.cschr"
+sound_breathe = 486
+sound_attack = 487
+sound_struck = 488
+sound_death_a = 489
+sound_death_b = 489
+
+[[row]]
+id = 380
+label = "ochre-skipper"
+character = "npc/ochre-skipper/creature.cschr"
+sound_breathe = 451
+sound_attack = 452
+sound_struck = 453
+sound_death_a = 454
+sound_death_b = 454
+
+[[row]]
+id = 381
+label = "ashglass-moth"
+character = "npc/ashglass-moth/creature.cschr"
+sound_breathe = 456
+sound_attack = 457
+sound_struck = 458
+sound_death_a = 459
+sound_death_b = 459
+
+[[row]]
+id = 382
+label = "screeback-ram"
+character = "npc/screeback-ram/creature.cschr"
+sound_breathe = 476
+sound_attack = 477
+sound_struck = 478
+sound_death_a = 479
+sound_death_b = 479
+
+[[row]]
+id = 383
+label = "kiln-boar"
+character = "npc/kiln-boar/creature.cschr"
+sound_breathe = 466
+sound_attack = 467
+sound_struck = 468
+sound_death_a = 469
+sound_death_b = 469
+
+[[row]]
+id = 384
+label = "basalt-warden"
+character = "npc/basalt-warden/creature.cschr"
+sound_breathe = 481
+sound_attack = 482
+sound_struck = 483
+sound_death_a = 484
+sound_death_b = 484
+
+[[row]]
+id = 385
+label = "mosswing"
+character = "npc/mosswing/creature.cschr"
+sound_breathe = 456
+sound_attack = 457
+sound_struck = 458
+sound_death_a = 459
+sound_death_b = 459
+
+[[row]]
+id = 386
+label = "willow-vixen"
+character = "npc/willow-vixen/creature.cschr"
+sound_breathe = 461
+sound_attack = 462
+sound_struck = 463
+sound_death_a = 464
+sound_death_b = 464
+
+[[row]]
+id = 387
+label = "shellcap-grazer"
+character = "npc/shellcap-grazer/creature.cschr"
+sound_breathe = 471
+sound_attack = 472
+sound_struck = 473
+sound_death_a = 474
+sound_death_b = 474
+
+[[row]]
+id = 388
+label = "reedbank-boar"
+character = "npc/reedbank-boar/creature.cschr"
+sound_breathe = 466
+sound_attack = 467
+sound_struck = 468
+sound_death_a = 469
+sound_death_b = 469
+
+[[row]]
+id = 389
+label = "silver-pool-drake"
+character = "npc/silver-pool-drake/creature.cschr"
 sound_breathe = 486
 sound_attack = 487
 sound_struck = 488

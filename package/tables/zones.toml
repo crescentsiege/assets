@@ -15,6 +15,7 @@ label = "zone.sedge.label"
 zone = "zones/sedge.cszone"
 environment = "environment/sedge.csenv"
 server = "zones/sedge.cszsrv"
+minimap = "ui/sedge/soundings.ktx2"
 tax_nation = 2
 
 [[row]]
@@ -36,6 +37,7 @@ label = "zone.spillway.label"
 zone = "zones/spillway.cszone"
 environment = "environment/reach.csenv"
 server = "zones/spillway.cszsrv"
+minimap = "ui/reach/spillway-map.ktx2"
 hostility = 1
 
 [[row]]
@@ -45,6 +47,7 @@ label = "zone.chalkbank.label"
 zone = "zones/chalkbank.cszone"
 environment = "environment/reach.csenv"
 server = "zones/chalkbank.cszsrv"
+minimap = "ui/chalkbank/survey.ktx2"
 
 [[row]]
 id = 6
@@ -53,6 +56,7 @@ label = "zone.fen.label"
 zone = "zones/fen.cszone"
 environment = "environment/fen.csenv"
 server = "zones/fen.cszsrv"
+minimap = "ui/fen/pool-chart.ktx2"
 
 [[row]]
 id = 7
@@ -61,6 +65,7 @@ label = "zone.copper.label"
 zone = "zones/copper.cszone"
 environment = "environment/copper.csenv"
 server = "zones/copper.cszsrv"
+minimap = "ui/copper/pan-survey.ktx2"
 
 [[row]]
 id = 8
@@ -69,6 +74,7 @@ label = "zone.terrace.label"
 zone = "zones/terrace.cszone"
 environment = "environment/terrace.csenv"
 server = "zones/terrace.cszsrv"
+minimap = "ui/terrace/datum-chart.ktx2"
 
 [[row]]
 id = 9
@@ -77,6 +83,7 @@ label = "zone.stillmere.label"
 zone = "zones/stillmere.cszone"
 environment = "environment/stillmere.csenv"
 server = "zones/stillmere.cszsrv"
+minimap = "ui/reach/stillmere-map.ktx2"
 hostility = 1
 home_nation = 1
 
@@ -96,6 +103,7 @@ home_nation = 2
 id = 11
 name = "weir.measure"
 label = "weir.measure"
+minimap = "ui/terrace/match-court.ktx2"
 zone = "zones/match-court.cszone"
 environment = "environment/terrace.csenv"
 server = "zones/measure.cszsrv"
@@ -105,6 +113,7 @@ hostility = 4
 id = 12
 name = "weir.court"
 label = "weir.court"
+minimap = "ui/terrace/match-court.ktx2"
 zone = "zones/match-court.cszone"
 environment = "environment/terrace.csenv"
 server = "zones/court.cszsrv"

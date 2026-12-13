@@ -5,7 +5,9 @@ from PIL import Image, ImageDraw
 from groundcover import smooth
 
 COLONIES=((55,35,3.2,2.4),(32,24,4.5,2.7),(81,56,4.1,2.3),
-          (103,49,3.5,3.4),(49,59,4,2.3),(19,14,3.6,1.8),(73,30,2.1,2.3))
+          (103,49,3.5,3.4),(49,59,4,2.3),(19,14,3.6,1.8),(73,30,2.1,2.3),
+          (63,25,5.4,3.6),(51,36,5.2,3.7),(42,36,2.7,1.9),
+          (68,75,3.7,2.9),(23,23,4,3.8),(20,32,5.3,2.7))
 
 
 def colonies(x,z):
@@ -34,19 +36,75 @@ def pigment(x,z,grass):
     return rgb,(.5*np.minimum(.68,opacity)*grass*brush)
 
 
+def wear(x,z,weights):
+    """Shared close and distant wash. Vary patches in metres, across tile joins."""
+    from groundcover import ribbon
+    from landscape import ROAD, TRAIL
+    grass=weights[:,:,:3].sum(2)
+    track=weights[:,:,3:7].sum(2)
+    woodland=weights[:,:,9]+weights[:,:,4]
+    pigment_sum=np.zeros((*x.shape,3))
+    cover=np.zeros_like(x,dtype=float)
+
+    def layer(colour,density):
+        alpha=np.clip(density,0,1)
+        pigment_sum[:]=pigment_sum*(1-alpha[...,None])+np.asarray(colour)*alpha[...,None]
+        cover[:]=cover*(1-alpha)+alpha
+
+    base,alpha=pigment(x,z,grass)
+    layer(base,alpha)
+    loam=(.48*np.sin(.91*x+.64*z+.67*np.sin(1.05*z))+
+          .37*np.sin(.56*z-1.34*x)+.23*np.cos(2.3*x+.45*z)+
+          .17*np.sin(z*3.1-x*2.3)+.16*np.cos(.33*x+.37*z))
+    dapple=.5+.27*np.sin(2.11*x+1.04*z)+.23*np.cos(3.73*z-.89*x)
+    damp=smooth((loam-.16)*1.91)
+    dry=smooth((-.19-loam)*1.74)
+    layer([31,57,30],.58*damp*grass)
+    layer([166,142,69],dry*grass*.5)
+    layer([102,71,53],grass*smooth((loam-.61)*3.3)*.85)
+    layer([46,36,20],woodland*damp*.72)
+    layer([155,94,42],woodland*dry*(.27+.38*dapple))
+    layer([73,54,34],track*damp*(.46+.26*dapple))
+    layer([186,154,102],track*dry*.41)
+
+    # Inset wheel ruts and a gravel crown. Fade through the market and
+    # let water collect along sections of the cart track and the forest path.
+    road=ribbon(x,z,ROAD)
+    path=ribbon(x,z,TRAIL)
+    plaza=np.hypot(.82*(x-32),z-36)
+    edge=np.minimum(road-2.15,plaza-6.7)+.23*loam
+    wheel=road-.84+.09*np.sin(1.32*x+1.05*z)
+    strength=(.41+.39*dapple)*(.48+.52*smooth((plaza-3)/5))
+    layer([52,36,23],np.exp(-(wheel/.29)**2)*strength)
+    layer([202,167,95],np.exp(-(road/.44)**2)*.4*dapple)
+    layer([43,32,25],np.exp(-((path-.62)/.32)**2)*.51*(1-dapple*.64))
+    layer([49,38,29],np.exp(-((edge+.11)/.51)**2)*(.25+.45*dapple))
+    layer([95,105,49],np.exp(-((edge-1.06)/.73)**2)*(.27+.43*dry))
+    layer([32,54,27],np.exp(-((path-1.43)/.54)**2)*(.24+.46*damp))
+    # The bank follows terrain levels. Wash the first dry shelf dark and
+    # cool then let mud, sand and grass show through further up the bank.
+    from landscape import ground
+    depth=ground(x,z)-1.34
+    basin=smooth((24-np.hypot(x-88,z-24))/4)
+    band=basin*np.exp(-((depth-.095+.031*loam)/.212)**2)
+    layer([35,39,30],band*(.63+.23*dapple))
+    layer([72,108,89],basin*smooth(-depth/.22)*.72)
+    return pigment_sum/np.maximum(cover[...,None],.00001),cover
+
+
 def light_map():
     from groundcover import fields
-    texels=np.arange(1024)
-    # TER-021 colour-map records have separate guards. This near pass instead
-    # uses the centred six of each light-map cell's eight texels.
-    pos=texels//8+(texels%8-.5)/6
-    out=np.zeros((1024,1024,4),dtype=np.uint8)
-    for start in range(0,1024,32):
-        x,z=np.meshgrid(pos,pos[start:start+32])
-        weights,_=fields(x,z)
-        rgb,alpha=pigment(x,z,weights[:,:,:3].sum(2))
-        out[start:start+32,:,:3]=np.uint8(np.rint(rgb))
-        out[start:start+32,:,3]=np.uint8(np.rint(255*alpha))
+    # The two interior texels and the one-texel guards of each block sample
+    # the same continuous field. Guard samples coincide with adjacent cells.
+    texels=np.arange(512)
+    pos=texels//4+(texels%4-.5)/2
+    x,z=np.meshgrid(pos,pos)
+    weights,_=fields(x,z)
+    rgb,alpha=wear(x,z,weights)
+    fade=smooth((126-np.maximum(x,z))/18)
+    out=np.zeros((512,512,4),dtype=np.uint8)
+    out[:,:,:3]=np.uint8(np.rint(np.clip(rgb,0,255)))
+    out[:,:,3]=np.uint8(np.rint(255*alpha*fade))
     return Image.fromarray(out)
 
 
@@ -55,9 +113,9 @@ def clover_tile(material,seed):
     rng=np.random.default_rng(seed)
     img=Image.fromarray(material.copy())
     draw=ImageDraw.Draw(img)
-    for _ in range(25):
+    for _ in range(65):
         x,y=rng.uniform(20,235,2)
-        blade=float(rng.uniform(3,6)); turn=float(rng.uniform(0,2*pi))
+        blade=float(rng.uniform(4,9)); turn=float(rng.uniform(0,2*pi))
         for i in range(3):
             a=turn+2*pi*i/3
             dx,dy=cos(a)*blade,sin(a)*blade

@@ -1,5 +1,6 @@
 [[row]]
 id = 1
+notice = true
 title = "quest.ridge.title"
 summary = "quest.ridge.summary"
 description = "quest.ridge.description"
@@ -222,7 +223,7 @@ heading = 5
 giver = [{ template = 218 }]
 location = 150
 level_min = 9
-requires = [13]
+requires = []
 repeat = "once"
 
 [[row]]
@@ -810,3 +811,653 @@ giver = [{ template = 213 }]
 location = 1213
 level_min = 6
 repeat = "once"
+
+[[row]]
+id = 100
+notice = true
+title = "canyon.q0_title"
+summary = "canyon.q0_offer"
+description = "canyon.q0_offer"
+heading = 10
+giver = [{ template = 270, nations = [2] }]
+location = 1700
+level_min = 1
+requires = []
+repeat = "once"
+nations = [2]
+
+[[row]]
+id = 101
+title = "canyon.q1_title"
+summary = "canyon.q1_offer"
+description = "canyon.q1_offer"
+heading = 10
+giver = [{ template = 255, nations = [2] }]
+location = 1255
+level_min = 2
+requires = [100]
+repeat = "once"
+nations = [2]
+
+[[row]]
+id = 102
+title = "canyon.q2_title"
+summary = "canyon.q2_offer"
+description = "canyon.q2_offer"
+heading = 10
+giver = [{ template = 270, nations = [2] }]
+location = 1700
+level_min = 2
+requires = [101]
+repeat = "once"
+nations = [2]
+
+[[row]]
+id = 103
+title = "canyon.q3_title"
+summary = "canyon.q3_offer"
+description = "canyon.q3_offer"
+heading = 10
+giver = [{ template = 271, nations = [2] }]
+location = 1701
+level_min = 3
+requires = [102]
+repeat = "once"
+nations = [2]
+
+[[row]]
+id = 104
+title = "canyon.q4_title"
+summary = "canyon.q4_offer"
+description = "canyon.q4_offer"
+heading = 10
+giver = [{ template = 272, nations = [2] }]
+location = 1702
+level_min = 4
+requires = [103]
+repeat = "once"
+nations = [2]
+
+[[row]]
+id = 105
+title = "canyon.q5_title"
+summary = "canyon.q5_offer"
+description = "canyon.q5_offer"
+heading = 10
+giver = [{ template = 272, nations = [2] }]
+location = 1702
+level_min = 5
+requires = [104]
+repeat = "once"
+nations = [2]
+
+[[row]]
+id = 106
+title = "canyon.q6_title"
+summary = "canyon.q6_offer"
+description = "canyon.q6_offer"
+heading = 10
+giver = [{ template = 271, nations = [2] }]
+location = 1701
+level_min = 5
+requires = [105]
+repeat = "once"
+nations = [2]
+
+[[row]]
+id = 107
+title = "canyon.q7_title"
+summary = "canyon.q7_offer"
+description = "canyon.q7_offer"
+heading = 10
+giver = [{ template = 273, nations = [2] }]
+location = 1703
+level_min = 6
+requires = [106]
+repeat = "once"
+nations = [2]
+
+[[row]]
+id = 108
+title = "canyon.q8_title"
+summary = "canyon.q8_offer"
+description = "canyon.q8_offer"
+heading = 10
+giver = [{ template = 272, nations = [2] }]
+location = 1702
+level_min = 7
+requires = [107]
+repeat = "once"
+nations = [2]
+
+[[row]]
+id = 109
+title = "canyon.q9_title"
+summary = "canyon.q9_offer"
+description = "canyon.q9_offer"
+heading = 10
+giver = [{ template = 273, nations = [2] }]
+location = 1703
+level_min = 7
+requires = [108]
+repeat = "once"
+nations = [2]
+
+[[row]]
+id = 110
+title = "canyon.q10_title"
+summary = "canyon.q10_offer"
+description = "canyon.q10_offer"
+heading = 10
+giver = [{ template = 273, nations = [2] }]
+location = 1703
+level_min = 8
+requires = [109]
+repeat = "once"
+nations = [2]
+
+[[row]]
+id = 111
+notice = true
+title = "canyon.q11_title"
+summary = "canyon.q11_offer"
+description = "canyon.q11_offer"
+heading = 10
+giver = [{ template = 256, nations = [2] }]
+location = 1256
+level_min = 9
+requires = [110]
+repeat = "once"
+nations = [2]
+
+[[row]]
+id = 112
+title = "canyon.q12_title"
+summary = "canyon.q12_offer"
+description = "canyon.q12_offer"
+heading = 10
+giver = [{ template = 270, nations = [2] }]
+location = 1700
+level_min = 1
+requires = []
+repeat = "once"
+nations = [2]
+
+[[row]]
+id = 113
+title = "canyon.q13_title"
+summary = "canyon.q13_offer"
+description = "canyon.q13_offer"
+heading = 10
+giver = [{ template = 271, nations = [2] }]
+location = 1701
+level_min = 3
+requires = [102]
+repeat = "once"
+nations = [2]
+
+[[row]]
+id = 114
+title = "canyon.q14_title"
+summary = "canyon.q14_offer"
+description = "canyon.q14_offer"
+heading = 10
+giver = [{ template = 272, nations = [2] }]
+location = 1702
+level_min = 6
+requires = [107]
+repeat = "once"
+nations = [2]
+
+[[row]]
+id = 120
+notice = true
+title = "mere.q0_title"
+summary = "mere.q0_offer"
+description = "mere.q0_offer"
+heading = 9
+giver = [{ template = 275, nations = [1] }]
+location = 1750
+level_min = 1
+requires = []
+repeat = "once"
+nations = [1]
+
+[[row]]
+id = 121
+title = "mere.q1_title"
+summary = "mere.q1_offer"
+description = "mere.q1_offer"
+heading = 9
+giver = [{ template = 252, nations = [1] }]
+location = 1252
+level_min = 2
+requires = [120]
+repeat = "once"
+nations = [1]
+
+[[row]]
+id = 122
+title = "mere.q2_title"
+summary = "mere.q2_offer"
+description = "mere.q2_offer"
+heading = 9
+giver = [{ template = 275, nations = [1] }]
+location = 1750
+level_min = 2
+requires = [121]
+repeat = "once"
+nations = [1]
+
+[[row]]
+id = 123
+title = "mere.q3_title"
+summary = "mere.q3_offer"
+description = "mere.q3_offer"
+heading = 9
+giver = [{ template = 276, nations = [1] }]
+location = 1751
+level_min = 3
+requires = [122]
+repeat = "once"
+nations = [1]
+
+[[row]]
+id = 124
+title = "mere.q4_title"
+summary = "mere.q4_offer"
+description = "mere.q4_offer"
+heading = 9
+giver = [{ template = 277, nations = [1] }]
+location = 1752
+level_min = 4
+requires = [123]
+repeat = "once"
+nations = [1]
+
+[[row]]
+id = 125
+title = "mere.q5_title"
+summary = "mere.q5_offer"
+description = "mere.q5_offer"
+heading = 9
+giver = [{ template = 277, nations = [1] }]
+location = 1752
+level_min = 5
+requires = [124]
+repeat = "once"
+nations = [1]
+
+[[row]]
+id = 126
+title = "mere.q6_title"
+summary = "mere.q6_offer"
+description = "mere.q6_offer"
+heading = 9
+giver = [{ template = 276, nations = [1] }]
+location = 1751
+level_min = 5
+requires = [125]
+repeat = "once"
+nations = [1]
+
+[[row]]
+id = 127
+title = "mere.q7_title"
+summary = "mere.q7_offer"
+description = "mere.q7_offer"
+heading = 9
+giver = [{ template = 278, nations = [1] }]
+location = 1753
+level_min = 6
+requires = [126]
+repeat = "once"
+nations = [1]
+
+[[row]]
+id = 128
+title = "mere.q8_title"
+summary = "mere.q8_offer"
+description = "mere.q8_offer"
+heading = 9
+giver = [{ template = 277, nations = [1] }]
+location = 1752
+level_min = 7
+requires = [127]
+repeat = "once"
+nations = [1]
+
+[[row]]
+id = 129
+title = "mere.q9_title"
+summary = "mere.q9_offer"
+description = "mere.q9_offer"
+heading = 9
+giver = [{ template = 278, nations = [1] }]
+location = 1753
+level_min = 7
+requires = [128]
+repeat = "once"
+nations = [1]
+
+[[row]]
+id = 130
+title = "mere.q10_title"
+summary = "mere.q10_offer"
+description = "mere.q10_offer"
+heading = 9
+giver = [{ template = 278, nations = [1] }]
+location = 1753
+level_min = 8
+requires = [129]
+repeat = "once"
+nations = [1]
+
+[[row]]
+id = 131
+notice = true
+title = "mere.q11_title"
+summary = "mere.q11_offer"
+description = "mere.q11_offer"
+heading = 9
+giver = [{ template = 253, nations = [1] }]
+location = 1253
+level_min = 9
+requires = [130]
+repeat = "once"
+nations = [1]
+
+[[row]]
+id = 132
+title = "mere.q12_title"
+summary = "mere.q12_offer"
+description = "mere.q12_offer"
+heading = 9
+giver = [{ template = 275, nations = [1] }]
+location = 1750
+level_min = 1
+requires = []
+repeat = "once"
+nations = [1]
+
+[[row]]
+id = 133
+title = "mere.q13_title"
+summary = "mere.q13_offer"
+description = "mere.q13_offer"
+heading = 9
+giver = [{ template = 276, nations = [1] }]
+location = 1751
+level_min = 3
+requires = [122]
+repeat = "once"
+nations = [1]
+
+[[row]]
+id = 134
+title = "mere.q14_title"
+summary = "mere.q14_offer"
+description = "mere.q14_offer"
+heading = 9
+giver = [{ template = 277, nations = [1] }]
+location = 1752
+level_min = 6
+requires = [127]
+repeat = "once"
+nations = [1]
+
+[[row]]
+id = 141
+title = "commission.q141.title"
+summary = "commission.q141.offer"
+description = "commission.q141.offer"
+heading = 5
+giver = [{ template = 218, classes = [1] }]
+classes = [1]
+location = 150
+level_min = 12
+repeat = "once"
+
+[[row]]
+id = 142
+title = "commission.q142.title"
+summary = "commission.q142.offer"
+description = "commission.q142.offer"
+heading = 5
+giver = [{ template = 218, classes = [2] }]
+classes = [2]
+location = 150
+level_min = 12
+repeat = "once"
+
+[[row]]
+id = 143
+title = "commission.q143.title"
+summary = "commission.q143.offer"
+description = "commission.q143.offer"
+heading = 5
+giver = [{ template = 218, classes = [3] }]
+classes = [3]
+location = 150
+level_min = 12
+repeat = "once"
+
+[[row]]
+id = 144
+title = "commission.q144.title"
+summary = "commission.q144.offer"
+description = "commission.q144.offer"
+heading = 5
+giver = [{ template = 218, classes = [4] }]
+classes = [4]
+location = 150
+level_min = 12
+repeat = "once"
+
+[[row]]
+id = 150
+title = "terrace.bellglass.q150.title"
+summary = "terrace.bellglass.q150.summary"
+description = "terrace.bellglass.q150.description"
+heading = 15
+giver = [{ template = 243 }]
+location = 193
+level_min = 30
+requires = [57]
+repeat = "once"
+notice = true
+
+[[row]]
+id = 151
+title = "terrace.bellglass.q151.title"
+summary = "terrace.bellglass.q151.summary"
+description = "terrace.bellglass.q151.description"
+heading = 15
+giver = [{ template = 244 }]
+location = 1800
+level_min = 31
+requires = [150]
+repeat = "once"
+notice = true
+
+[[row]]
+id = 152
+title = "terrace.bellglass.q152.title"
+summary = "terrace.bellglass.q152.summary"
+description = "terrace.bellglass.q152.description"
+heading = 15
+giver = [{ template = 245 }]
+location = 1801
+level_min = 32
+requires = [151]
+repeat = "once"
+notice = true
+
+[[row]]
+id = 153
+title = "terrace.bellglass.q153.title"
+summary = "terrace.bellglass.q153.summary"
+description = "terrace.bellglass.q153.description"
+heading = 15
+giver = [{ template = 244 }]
+location = 1800
+level_min = 33
+requires = [152]
+repeat = "once"
+notice = true
+
+[[row]]
+id = 154
+title = "terrace.bellglass.q154.title"
+summary = "terrace.bellglass.q154.summary"
+description = "terrace.bellglass.q154.description"
+heading = 15
+giver = [{ template = 244 }]
+location = 1800
+level_min = 35
+requires = [153]
+repeat = "once"
+notice = true
+
+[[row]]
+id = 155
+title = "terrace.bellglass.q155.title"
+summary = "terrace.bellglass.q155.summary"
+description = "terrace.bellglass.q155.description"
+heading = 15
+giver = [{ template = 245 }]
+location = 1801
+level_min = 36
+requires = [154]
+repeat = "once"
+notice = true
+
+[[row]]
+id = 156
+title = "terrace.bellglass.q156.title"
+summary = "terrace.bellglass.q156.summary"
+description = "terrace.bellglass.q156.description"
+heading = 15
+giver = [{ template = 244 }]
+location = 1800
+level_min = 38
+requires = [155]
+repeat = "once"
+notice = true
+
+[[row]]
+id = 157
+title = "terrace.bellglass.q157.title"
+summary = "terrace.bellglass.q157.summary"
+description = "terrace.bellglass.q157.description"
+heading = 15
+giver = [{ template = 245 }]
+location = 1801
+level_min = 39
+requires = [156]
+repeat = "once"
+notice = true
+
+[[row]]
+id = 160
+title = "hushsalt.q160.title"
+summary = "hushsalt.q160.summary"
+description = "hushsalt.q160.description"
+heading = 16
+giver = [{ template = 243 }]
+location = 193
+level_min = 40
+requires = [157]
+repeat = "once"
+notice = true
+
+[[row]]
+id = 161
+title = "hushsalt.q161.title"
+summary = "hushsalt.q161.summary"
+description = "hushsalt.q161.description"
+heading = 16
+giver = [{ template = 246 }]
+location = 1810
+level_min = 41
+requires = [160]
+repeat = "once"
+notice = true
+
+[[row]]
+id = 162
+title = "hushsalt.q162.title"
+summary = "hushsalt.q162.summary"
+description = "hushsalt.q162.description"
+heading = 16
+giver = [{ template = 247 }]
+location = 1811
+level_min = 42
+requires = [161]
+repeat = "once"
+notice = true
+
+[[row]]
+id = 163
+title = "hushsalt.q163.title"
+summary = "hushsalt.q163.summary"
+description = "hushsalt.q163.description"
+heading = 16
+giver = [{ template = 246 }]
+location = 1810
+level_min = 43
+requires = [162]
+repeat = "once"
+notice = true
+
+[[row]]
+id = 164
+title = "hushsalt.q164.title"
+summary = "hushsalt.q164.summary"
+description = "hushsalt.q164.description"
+heading = 16
+giver = [{ template = 246 }]
+location = 1810
+level_min = 45
+requires = [163]
+repeat = "once"
+notice = true
+
+[[row]]
+id = 165
+title = "hushsalt.q165.title"
+summary = "hushsalt.q165.summary"
+description = "hushsalt.q165.description"
+heading = 16
+giver = [{ template = 247 }]
+location = 1811
+level_min = 46
+requires = [164]
+repeat = "once"
+notice = true
+
+[[row]]
+id = 166
+title = "hushsalt.q166.title"
+summary = "hushsalt.q166.summary"
+description = "hushsalt.q166.description"
+heading = 16
+giver = [{ template = 246 }]
+location = 1810
+level_min = 48
+requires = [165]
+repeat = "once"
+notice = true
+
+[[row]]
+id = 167
+title = "hushsalt.q167.title"
+summary = "hushsalt.q167.summary"
+description = "hushsalt.q167.description"
+heading = 16
+giver = [{ template = 247 }]
+location = 1811
+level_min = 49
+requires = [166]
+repeat = "once"
+notice = true

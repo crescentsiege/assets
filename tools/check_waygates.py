@@ -1,4 +1,5 @@
 """Audit all travel circles against the shipped scenes, collision masks and arrival regions."""
+from spawn_geometry import bounds, clearance
 from functools import cache
 from math import hypot
 from pathlib import Path
@@ -13,11 +14,8 @@ from check_transitions import cell_image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/"src/zones"))
 from waygates import P, gate_model, ground, read
-
-
-def rectangle_gap(x, z, rect):
-    left, top, right, bottom = rect
-    return hypot(max(left-x, 0, x-right), max(top-z, 0, z-bottom))
+sys.path.insert(0, str(ROOT/'src'))
+from zones.hunting import FIELDS
 
 
 @cache
@@ -32,7 +30,7 @@ def check():
     zones = read(P/"tables/zones.toml")["row"]
     servers = {r["id"]: read(P/r["server"]) for r in zones}
     returns = read(P/"tables/respawn_points.toml")["row"]
-    clearance = []
+    arrival_clearances = []
     count = 0
     for row in zones:
         server = servers[row["id"]]
@@ -43,6 +41,15 @@ def check():
         assert len(arches)==len(warps), zone
         if not warps:
             continue
+        if zone in FIELDS:
+            onward = {"reach": 2, "sedge": 5, "chalkbank": 6, "fen": 7, "copper": 8, "terrace": 2}[zone]
+            end_x,end_z = FIELDS[zone]["road"][-1]
+            gate, = [w for w in warps if w["to_zone"] == onward]
+            gx,gz,_ = gate["trigger"]["circle"]
+            assert hypot(gx-end_x,gz-end_z) <= 20, (zone, "outbound pass", gx, gz)
+            landing, = [w for w in servers[onward]["warp"] if w["to_zone"] == row["id"]]
+            ax,_,az = landing["to_position"]
+            assert hypot(ax-gx,az-gz) <= 25, (zone, "return landing", ax, az)
         start = server["start"]["position"]
         seen = reachable(navigation(server["walk_grid"]), (int(start[0]),int(start[2])))
         terrain = read(P/f"terrain/{zone}.terrain.toml")
@@ -65,27 +72,26 @@ def check():
             road_gap = np.hypot(road_centres[:,0]-x,road_centres[:,1]-z).min()-cell*2**-.5-r
             assert road_gap>0,(label,"through road",road_gap)
             for spawn in server.get("spawn",[]):
-                point=spawn["position"]
-                assert hypot(x-point[0],z-point[2])>=10,label
+                assert clearance(x, z, bounds(spawn)) >= 10, label
                 if "confine" in spawn:
-                    assert rectangle_gap(x,z,spawn["confine"])>r,label
+                    assert clearance(x,z,spawn["confine"])>r,label
             for bind in [server['start'],*server.get("bind",[])]:
                 p=bind['position']
                 assert hypot(x-p[0],z-p[2])>r+bind.get("radius",0),label
             for respawn in returns:
                 if respawn["zone"]==row["id"]:
-                    assert rectangle_gap(x,z,respawn["area"])>r,label
+                    assert clearance(x,z,respawn["area"])>r,label
             for source in servers.values():
                 for arrival in source.get("warp",[]):
                     if arrival["to_zone"]!=row["id"]:
                         continue
                     a,_,b = arrival["to_position"]
                     spread = arrival.get("spread",0)
-                    gap = rectangle_gap(x,z,(a-spread,b-spread,a+spread,b+spread))-r
+                    gap = clearance(x,z,(a-spread,b-spread,a+spread,b+spread))-r
                     assert gap>0,(label,arrival)
-                    clearance.append(gap)
+                    arrival_clearances.append(gap)
             count+=1
-    print(f"{count} marked warps across {len(zones)} hosted zones. Minimum arrival-to-trigger edge clearance {min(clearance):.2f} m.")
+    print(f"{count} marked warps across {len(zones)} hosted zones. Minimum arrival-to-trigger edge clearance {min(arrival_clearances):.2f} m.")
 
 
 if __name__ == "__main__":

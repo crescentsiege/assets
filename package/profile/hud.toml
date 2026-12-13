@@ -1,6 +1,9 @@
 [notice]
 tips = ["guide.tip.ferry", "guide.tip.nursery"]
 
+[banner]
+y = 150
+
 [[cmd.categories]]
 text = "guide.cat0"
 
@@ -80,6 +83,10 @@ action = "companion"
 category = 2
 tooltip = "guide.cmd.follow"
 arg = "stance:protect"
+
+[windows.task_bar.ids]
+base_right = ""
+btn_00 = "base_menu/btn_menu"
 
 [[taskbar.buttons]]
 control = "btn_menu"

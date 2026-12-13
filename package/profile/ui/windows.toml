@@ -540,6 +540,23 @@ styles = ["never_focus", "keep_on_hide_all"]
 layout = "ui/layouts/hp_bar.cslayout"
 place = { anchor = { edge = "top-left", offset = [12, 12] } }
 
+[event_content]
+layout = "ui/layouts/event_content.cslayout"
+place = "file"
+styles = ["never_focus", "keep_on_hide_all"]
+
+[event_strip_quest]
+layout = "ui/layouts/event_strip_quest.cslayout"
+place = "file"
+styles = ["never_focus", "keep_on_hide_all"]
+template = true
+
+[event_strip_notice]
+layout = "ui/layouts/event_strip_notice.cslayout"
+place = "file"
+styles = ["never_focus", "keep_on_hide_all"]
+template = true
+
 [target_bar]
 styles = ["never_focus", "keep_on_hide_all"]
 layout = "ui/layouts/target_bar.cslayout"
@@ -655,4 +672,8 @@ place = "centre"
 
 [exit_menu]
 layout = "ui/layouts/exit_menu.cslayout"
+place = "centre"
+
+[class_change]
+layout = "ui/layouts/class_change.cslayout"
 place = "centre"

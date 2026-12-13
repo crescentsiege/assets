@@ -11,6 +11,12 @@ objective_sound = [
     { war = 2, owner = 2, sound = 1303 },
 ]
 
+[wkc.strip]
+styles = ["quest", "notice"]
+foldable = ["notice", "quest"]
+fold_carriers = ["quest"]
+fold_min = 3
+
 [wkc.timer]
 anchor = "hp_bar/war_clock_anchor"
 

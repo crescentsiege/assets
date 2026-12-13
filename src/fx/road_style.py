@@ -93,6 +93,14 @@ def finish(role, name, beat, text):
 
 # IDs sit outside the original art tables. Held stages follow the applied status.
 SIGNATURES = {
+    "clear-the-vent": (2244, "release", 0.87, .24),
+    "deep-upwelling": (2243, "release", 0.89, .24),
+    "wake-thread": (2242, "release", 0.52, .24),
+    "gauge-break": (2241, "release", 0.61, .24),
+    "keepers-measure": (2234, "release", 0.83, .16),
+    "ridge-echo": (2233, "release", 0.77, .16),
+    "skimming-cut": (2232, "release", 0.53, .16),
+    "line-anchor": (2231, "release", 0.82, .16),
     "gate-step": (2201, "held", 1.2, .65), "flange-break": (2202, "target", .68, .58),
     "reedshot": (2203, "release", .52, 0), "rain-on-tin": (2204, "release", .58, 0),
     "glasswake": (2205, "release", .66, 0), "cinder-ring": (2206, "release", .72, 0),

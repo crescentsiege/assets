@@ -6,7 +6,8 @@ import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"reach"))
 from meadow_plants import Plants, TEXTURE
 from shapes import Glb, PACKAGE, ROOF, STONE, export, material, progressive
-from village import BUILDING_ATLAS, VillageSurface, cottage
+from village import VillageSurface
+from sheds import WEATHER, loft, paint
 
 
 class ShakeRoof(VillageSurface):
@@ -62,7 +63,8 @@ def build():
     decor=PACKAGE/"obj/decor/sedge";decor.mkdir(exist_ok=True,parents=True)
     houses=PACKAGE/"obj/blocking/lockyard";houses.mkdir(exist_ok=True,parents=True)
     rushes(decor)
-    export("lockyard","net-shed",cottage,lambda m:m.box(0,-.28,0,5.11,3.7,4.13,STONE),
-           BUILDING_ATLAS,ShakeRoof(0))
+    paint()
+    export("lockyard","net-shed",loft,lambda m:m.box(0,-.28,0,5.11,3.7,4.13,STONE),
+           WEATHER,ShakeRoof(2))
 
 if __name__=="__main__":build()

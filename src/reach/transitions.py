@@ -163,7 +163,7 @@ def make(package, data, axis):
             textures.append(path.relative_to(package).with_suffix(".ktx2").as_posix())
     # Retire obsolete generated masks when a path changes which materials touch.
     current = {(package / texture).with_suffix(".png") for texture in textures}
-    for painted in tiles.glob("*.png"):
+    for painted in (*tiles.glob("*.png"), *base.glob("*--clover-*.png")):
         if painted not in current:
             painted.unlink()
     png16(data / "cells.png", cells)

@@ -10,3 +10,6 @@ bank-runner|release|#407883|#95ced1|1.98|0.86|0.24|-0.30|2b 55 74 66 9a/6c 94 b3
 threadshaft|release|#548b77|#c8e3bf|1.48|0.64|0.12|-0.19|2a 58 87 b5 e3/69 5a 4a 48 67/98 ba c9 c7
 mudpin|target|#696145|#bcba78|1.05|1.55|-0.42|0.13|42 94 86 5c/86 a7 ad/3c 7d cc
 rain-on-tin|release|#417b82|#b8d8bd|1.65|1.15|0.20|0.05|2c 55 54/3c 94 93/4c c6 d5
+skimming-cut|release|#6a9479|#d3dda3|1.32|1.12|0.20|0.15|2c 58 73 a4 d2/d2 c5 98 7a/38 77 94
+
+wake-thread|release|#829a84|#e5cba0|1.55|0.86|0.23|0.12|2b 48 75 b3/85 b3 b6/38 56 78 96

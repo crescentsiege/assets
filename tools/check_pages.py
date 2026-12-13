@@ -14,9 +14,10 @@ def check_pages(root, tables):
         skills=sorted((r for r in tables['skills'].values() if r['icon'].startswith(f'ui/icons/electives/{role}/')),
                       key=lambda r:(r['tree'],r['order']))
         assert len(skills)==6 and [r['required'] for r in skills]==[3,5,7]*2
-        class_id,=skills[0]['classes']
-        assert all(tables['skill_pages'][r['page']]['max']==7 and r['classes']==[class_id] for r in skills)
-        assert len([r for r in tables['skills'].values() if r.get('classes')==[class_id]])==12
+        class_id = skills[0]['classes'][0]
+        assert all(tables['skill_pages'][r['page']]['max']==7 and r['classes']==[class_id, class_id+4] for r in skills)
+        assert len([r for r in tables['skills'].values() if class_id in r.get('classes',[])
+                    and (r.get('page') or r['required'] <= 30)])==12
         paths=set()
         cues=set()
         charts=set()

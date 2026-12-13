@@ -3,15 +3,15 @@ from sluices import ROOT,P
 import math,sys
 sys.path.insert(0,str(ROOT/'src/sedge'))
 from fittings import Shipyard,export,atlas,spar,OAK,IRON,ROPE,BRONZE,PAINT,SLATE
+import patina
 from PIL import Image
-import numpy as np
 SIZES={'ore-platform':(5,.65,3.2),'ore-hopper':(2.2,3.1,2.2),'launder':(1.75,2.25,5.6),'pan-wall':(5.2,.91,.59),
        'pump-shed':(5.4,4.5,4.4),'pump-wheel':(3.1,3.7,1.1),'delivery-pipe':(.95,1.55,5.0),
        'splitter-gate':(6.5,5.6,2.2),'sample-bench':(2.2,1.42,.9),'haul-beacon':(1.5,4.45,1.5)}
 def pieces(m,key):
     if key=='pump-shed':
         m.box(0,0,0,5.3,2.75,4.2,OAK)
-        m.loft([(2.68,0,0,3.9,3.4),(4.02,0,0,2.9,.3)],4,SLATE);yield
+        yield from patina.shed(m)
         m.box(-.8,0,2.14,1.3,2.25,.15,IRON);m.box(1,.95,2.16,1.22,1.05,.19,PAINT)
         m.loft([(1.95,-1.95,-1.1,.39,.39),(4.8,-1.95,-1.1,.32,.32)],10,BRONZE);yield
     elif key=='splitter-gate':
@@ -64,14 +64,17 @@ def pieces(m,key):
         m.loft([(-.28,0,0,.68,.68),(.64,0,0,.60,.60),(3.6,0,0,.27,.27)],6,SLATE)
         m.loft([(3.5,0,0,.68,.68),(4.13,0,0,.39,.39),(4.45,0,0,.12,.12)],8,BRONZE);yield
         m.box(0,2.38,0,1.4,.35,.28,PAINT);yield
+def fitted(m,key):
+    from headgear import fit
+    yield from pieces(m,key)
+    yield from fit(m,key)
+    yield from patina.support(m,key)
+
+
 def build():
     folder=P/'obj/blocking/copper';folder.mkdir(exist_ok=True,parents=True);tex=folder/'oreworks.png';atlas(tex)
-    im=Image.open(tex);y,x=np.mgrid[:256,:171]
-    for k,col in ((BRONZE,[169,99,61]),(PAINT,[102,143,133]),(SLATE,[115,102,86])):
-        shade=.98+.063*np.cos(x/14+y/28)+.045*np.cos(x/36-y/13)-.18*((y%63)<3)
-        if k==BRONZE:shade+=.12*((y%63)==4)-.19*(((x%38-7)**2+(y%63-9)**2)<10)
-        im.paste(Image.fromarray(np.uint8(shade[...,None]*col)),(k%3*171,k//3*256))
-    im.save(tex)
+    with Image.open(tex) as image:
+        patina.age(image).save(tex)
     for k,(w,h,d) in SIZES.items():
-        export('copper',k,lambda m:pieces(m,k),lambda m:m.box(0,-.2,0,w,h+.2,d,0),'obj/blocking/copper/oreworks.ktx2',Shipyard(),always_lods=True)
+        export('copper',k,lambda m:fitted(m,k),lambda m:m.box(0,-.2,0,w,h+.2,d,0),'obj/blocking/copper/oreworks.ktx2',Shipyard(),always_lods=True)
 if __name__=='__main__':build()

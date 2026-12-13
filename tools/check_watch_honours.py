@@ -98,7 +98,7 @@ def check():
     for n in (1,2):
         item=rows('items')[1800+n]
         assert item['slots']==[9] and rows('equipment_slots')[9]['role']=='back'
-        assert item['classes']==[1,2,3,4] and item['flags']==['no_trade','no_sell']
+        assert item['classes']==list(range(1,9)) and item['flags']==['no_trade','no_sell']
         fits={r['body'] for r in rows('item_looks').values() if r['model']==item['model']}
         assert fits==set(item['races'])==set(range(4*n-3,4*n+1))
     print('Watch honours: both grants 20/5 → 32/17 once after offline replay; worn, bag, storage, letter and delivery suppress duplicates. A full bag queues one letter.')

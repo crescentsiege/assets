@@ -1,0 +1,9 @@
+skeleton = "npc/brine-lantern/creature.skel.glb"
+timeline = "npc/brine-lantern/base.timeline.glb"
+clips = "npc/brine-lantern/base.csclips"
+
+[lod]
+thresholds = [[12.01959, 22.53672, 45.07345, 90.14689]]
+
+[parts]
+upper = "npc/brine-lantern/body.part.glb"

@@ -29,6 +29,10 @@ def paint(animal,p,s,t,rest,xyz,n):
     nx,ny,nz=np.moveaxis(n,-1,0)
     if mat in {"nostril","socket","ember","fang","claw"}:
         return rgb
+    if kind=="dust_veil" and mat=="hide":
+        stripe=.5+.5*np.cos(68*z+2*ny)
+        bands=smooth(.21,.74,stripe)*smooth(.025,.19,-z)
+        return mix(rgb,(230,190,103),bands*.91)
     if mat=="horn":
         groove=(t*8+.35*np.sin(2*np.pi*s))%1
         shade=.23*line(groove-.36,.14)-.24*line(groove-.15,.09)

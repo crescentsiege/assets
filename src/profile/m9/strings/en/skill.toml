@@ -43,3 +43,50 @@
 "skills.tip.instant" = "Instant cast"
 "skills.tip.cooldown" = "Cooldown {seconds} s"
 "skills.tip.range" = "Range {metres} m"
+
+"skills.class.too_low" = "The wharf commissions open at level 12."
+"skills.class.none" = "The wharf has no further commission for your calling."
+"skills.class.not_allowed" = "Finish your calling’s wharf trial, then speak to Sen Orrel again."
+"skills.class.warning" = "Taking a commission is permanent. You keep your equipment and trained pages."
+"skills.class.refused" = "The wharf reader could not issue that commission."
+"commission.ask" = "Ask about a field commission"
+
+"commission.q141.title" = "The Last Bollard"
+"commission.q141.offer" = "Whitecut rams have been forcing carts off the towroad. Turn back three before another load reaches the scales."
+"commission.q141.done" = "The teamsters made their crossing. Take the Warden commission when you are ready."
+
+"skill.pier_brace.name" = "Pier Brace"
+"skill.pier_brace.description" = "Brace for five seconds and gain 12 defence."
+
+"skill.harbour_call.name" = "Harbour Call"
+"skill.harbour_call.description" = "Draw enemies within five metres onto you."
+
+"commission.q142.title" = "The Burrow Post"
+"commission.q142.offer" = "Three chalk burrowers have opened holes beside our courier posts. Clear them before the night letter goes up the cut."
+"commission.q142.done" = "The night letter arrived dry. The Courier commission is yours to claim."
+
+"skill.relay_step.name" = "Relay Step"
+"skill.relay_step.description" = "Cover the next four seconds at 140% movement speed."
+
+"skill.haul_line.name" = "Haul Line"
+"skill.haul_line.description" = "Catch an enemy in the line. Its movement falls to half speed for four seconds."
+
+"commission.q143.title" = "The Broken Gauge"
+"commission.q143.offer" = "Two ledge harts have knocked over the heat gauges. Drive them off so the kiln crews can take a reading."
+"commission.q143.done" = "The new gauges hold steady. The Kiln Seer commission is ready at the scales."
+
+"skill.chalk_lance.name" = "Chalk Lance"
+"skill.chalk_lance.description" = "Cast a chalk splinter for 30 spell damage."
+
+"skill.glaze_bed.name" = "Glaze Bed"
+"skill.glaze_bed.description" = "Lay down a glaze that cuts enemy speed in half within three metres for four seconds."
+
+"commission.q144.title" = "A Bell for the Ferry"
+"commission.q144.offer" = "Burrowers have reached the ferry bell. Turn back three before the crew misses the next call for aid."
+"commission.q144.done" = "The watch heard the bell from the far bank. You can now take the Cantor commission."
+
+"skill.return_song.name" = "Return Song"
+"skill.return_song.description" = "Restore 8 health at once, then 9 every two seconds for six seconds."
+
+"skill.clear_peal.name" = "Clear Peal"
+"skill.clear_peal.description" = "Ring out two harmful conditions on an ally."

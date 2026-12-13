@@ -307,6 +307,8 @@ def main():
     parser.add_argument("--build", action="store_true", help="also run cs-pack build in a temporary directory")
     parser.add_argument("--milestone", choices=("A1", "A2", "A3", "A4"),
                         help="also enforce the milestone terrain tile count")
+    parser.add_argument("--strict-quality", action="store_true",
+                        help="show all remaining shortfalls against production floors")
     args = parser.parse_args()
     errors = []
     covered = set()
@@ -327,9 +329,12 @@ def main():
 
     check("ART-008", audio_settings, package.get("audio", {}))
     npc_sizes = budgets.get("npc", {})
-    if set(budgets) - {"npc"} or not isinstance(npc_sizes, dict):
-        print("tools/budgets.toml: expected only an [npc] table", file=sys.stderr)
+    if set(budgets) != {"npc", "quality"} or not isinstance(npc_sizes, dict):
+        print("tools/budgets.toml: expected [npc] and [quality] tables", file=sys.stderr)
         return 1
+
+    from quality_floors import check_quality
+    check("Quality", check_quality, PACKAGE, budgets["quality"], args.strict_quality)
 
     files = {file.relative_to(PACKAGE).as_posix() for file in PACKAGE.rglob("*") if file.is_file()}
     characters = {path for path in files if path.endswith(".cschr")

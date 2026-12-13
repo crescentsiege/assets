@@ -23,5 +23,7 @@
 "items.repair.cannot" = "This item cannot be repaired."
 "items.repair.refused" = "The smith cannot mend that item."
 "items.repair.no_money" = "You need more copper for this repair."
+"items.bag_confirm" = "Equip this bag?"
+"items.cannot_destroy" = "This item cannot be discarded."
 "items.cannot_equip" = "You do not meet this item's requirements."
 "items.destroy_confirm" = "Destroy this item?"

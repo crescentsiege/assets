@@ -129,3 +129,19 @@ body = "guide.charter15_body"
 parent = 1
 kind = "page"
 order = 15
+
+[[row]]
+id = 46
+title = "guide.signal.title"
+body = "guide.signal.body"
+parent = 1
+kind = "page"
+order = 9
+
+[[row]]
+id = 47
+parent = 1
+kind = "page"
+order = 10
+title = "hushsalt.issue.guide"
+body = "hushsalt.issue.instructions"

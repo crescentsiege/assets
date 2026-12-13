@@ -9,3 +9,15 @@ prompt = ""
 sources = []
 author = "Crescent Siege"
 licence = "CC-BY-4.0"
+
+[[file]]
+path = "salt-wash.png"
+made_by = "script"
+script = "src/sedge/bank_dressing.py"
+command = ["python3", "src/sedge/bank_dressing.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 34173
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

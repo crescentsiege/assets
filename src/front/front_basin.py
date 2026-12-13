@@ -54,6 +54,10 @@ def channel(z):
     return 256+11*np.sin(z/30)+5*np.cos(z/16)
 
 
+sys.path.insert(0,str(ROOT/"src"))
+from zones.boundaries import outer_bank
+
+
 def heights(x,z):
     mx=np.minimum(x,512-x)
     edge=np.minimum(mx,np.minimum(z,512-z))
@@ -74,7 +78,8 @@ def heights(x,z):
     # Banks step down to still water. Each fort stands on a causeway.
     bed=smooth((16-abs(x-channel(z)))/9)
     for key in COURTS:bed*=smooth((court_edge(x,z,key)-1)/11)
-    return h*(1-bed)+2.9*bed
+    base = h*(1-bed)+2.9*bed
+    return outer_bank(x, z, base, 512, 32, 44, (24, 252))
 
 
 def weights(x,z):
@@ -143,22 +148,19 @@ def terrain():
     Image.fromarray(np.uint16(np.rint(heights(x,z)/48*65535))).save(data/'height.png')
     cells=overlay_cells(P,edges,KINDS,mats,weights(x,z).argmax(axis=2),refs)
     png16(data/'cells.png',cells)
-    axis=(np.arange(1010)-.5)*64/126;x,z=np.meshgrid(axis,axis)
-    tint=weights(x,z)@np.array([m.mean(axis=(0,1)) for m in mats])
-    tint*=1+.036*(np.cos(x/21)*np.sin(z/14))[...,None]
-    gutter=np.arange(1024)//128*126+np.arange(1024)%128
-    Image.fromarray(np.uint8(tint[np.ix_(gutter,gutter)])).save(data/'far.png')
+    from front.paving import bake, colour
+    from zones.overlays import distance_paint
+    bake(data/"wear.png")
+    far=distance_paint(mats,weights,colour,span=128,extent=2042)
+    Image.fromarray(far).save(data/"far.png")
     recipe=['samples_per_side=257','cell_size=2','origin=[0,0]','layer_blend="over"',
             'tile_image="terrain/data/weir/cells.png"','tile_textures='+json.dumps(refs),
             '[height]','image="terrain/data/weir/height.png"','range=[0,48]','[colour_map]',
-            'image="terrain/data/weir/far.png"','patches_per_record=4']
-    for start,end in [(4,110),(153,226),(286,360),(401,508)]:
-        coords=np.linspace(end,start,33)
-        verts=[f'{{position=[{xx:.3f},5,{zz:.3f}],colour=4294967295,uv=[{xx/8:.3f},{zz/8:.3f}]}}'
-               for zz in coords for xx in channel(zz)+np.linspace(-13,13,5)]
-        recipe+=['[[water]]','kind="pond"','rows=33','columns=5','texture="environment/water/lake.ktx2"',
-                 f'centre=[256,5,{(start+end)/2}]',f'radius={(end-start)/2+32}','ceiling=5.01','ripple_limit=0.0005',
-                 'vertices=['+','.join(verts)+']']
+            'image="terrain/data/weir/far.png"','patches_per_record=8',
+            '[light_map]','image="terrain/data/weir/wear.png"','texels_per_cell=8',
+            'used_texels=6','darkness=1.0']
+    from pools import pools
+    recipe.extend(pools())
     (root/'weir.terrain.toml').write_text('\n'.join(recipe)+'\n')
 
 

@@ -72,3 +72,13 @@ body = "guide.charter14_body"
 id = 15
 title = "guide.charter15"
 body = "guide.charter15_body"
+
+[[row]]
+id = 16
+title = "guide.signal.title"
+body = "guide.signal.body"
+
+[[row]]
+id = 17
+title = "hushsalt.issue.guide"
+body = "hushsalt.issue.instructions"

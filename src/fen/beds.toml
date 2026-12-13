@@ -26,3 +26,13 @@ set=0
 min=[68,171]
 max=[256,256]
 set=0
+
+[[sound_sets]]
+loops = [{ sound = "sound/ambience/fen/under-the-boards.opus" }, {}, {}, {}]
+points = [{ sound = "sound/fen/float-knock.opus", interval = 39 }, { sound = "sound/fen/wick-click.opus", interval = 71 }, {}, {}]
+music = "music/fen/lights-across-peat.opus"
+
+[[sound_areas]]
+min = [488, 847]
+max = [974, 985]
+set = 2

@@ -41,7 +41,7 @@
 "ixc.seal.text.info_failed" = "The seal record could not be read."
 "ixc.fortune.greeting_text" = "The water is quiet, {name}. Turn your card."
 "fam.commands.dismiss" = "Dismiss companion"
-"familiars.none_worn" = "Wear your Wick Otter harness first."
+"familiars.none_worn" = "Equip your familiar’s harness first."
 "familiars.not_food" = "Your otter eats marsh feed."
 "familiars.full" = "Your otter has eaten its fill."
 "guards.limit" = "One Sillback can stand guard for you at a time."

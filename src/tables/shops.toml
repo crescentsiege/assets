@@ -90,3 +90,31 @@ currency = 0
 buys = true
 pages = 1
 page_size = 16
+
+[[row]]
+id = 14
+currency = 0
+buys = true
+pages = 1
+page_size = 16
+
+[[row]]
+id = 15
+currency = 0
+buys = true
+pages = 1
+page_size = 16
+
+[[row]]
+id = 16
+currency = 0
+buys = true
+pages = 1
+page_size = 16
+
+[[row]]
+id = 17
+currency = 0
+buys = true
+pages = 1
+page_size = 16

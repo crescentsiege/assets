@@ -4,7 +4,7 @@ from math import pi
 import numpy as np
 import fauna
 from surfaces import Patch
-from sculpt import fixed
+from sculpt import fixed,hinge
 
 def orbit(direction,kind):
     x,y,z=np.moveaxis(direction,-1,0)
@@ -55,18 +55,22 @@ def sculpt(c):
         for side in (-1,1):
             for j in (0,1):
                 # Leading edge, scalloped margin and swept hindwing are actual mesh contours.
-                stations=((.043,.16,.025),(.19,.275,-.033),(.39,.335,-.108),(.57,.357,-.036),(.655,.300,.073),(.681,.228,.204)) if j==0 else (
-                          (.045,-.02,-.112),(.15,-.031,-.253),(.31,-.072,-.325),(.42,-.094,-.34),(.48,-.111,-.243),(.49,-.147,-.170))
+                stations=((.043,.16,.025),(.19,.265,-.041),(.39,.387,-.103),(.55,.417,-.057),(.644,.361,.063),(.731,.419,.281)) if j==0 else (
+                          (.045,-.02,-.112),(.15,-.008,-.247),(.31,-.037,-.342),(.42,-.072,-.434),(.48,-.098,-.301),(.51,-.116,-.221))
                 sections=[]; rest=[]
                 for x,front,back in stations:
                     a=np.linspace(-pi,pi,13)
                     z=(front+back)*.5+(front-back)*.5*np.cos(a)
-                    y=.315+.45*x+1.12*(z-(.08 if j==0 else -.08))-.095*x*x+.010*np.sin(a)
+                    lift = .56*x if j==0 else .16*x
+                    y=fauna.HOVER+.329+lift+1.03*(z-(.08 if j==0 else -.08))-.14*x*x+.024*np.sin(a)
                     sections.append(np.stack((np.full_like(a,side*x),y,z),-1))
-                    rest.append(np.stack((np.full_like(a,x),np.sin(a),z),-1))
+                    # The paint uses X and Z. The Y channel controls spanwise flex.
+                    rest.append(np.stack((np.full_like(a,x),np.full_like(a,x),z),-1))
                 xyz=np.array(sections);refs=np.array(rest)
                 if side>0:xyz=xyz[:,::-1].copy();refs=refs[:,::-1].copy()
-                c.patches.append(Patch("forewing" if j==0 else "hindwing",xyz,refs,fixed(c.index[f"wing_{side}_{j}"]),True,(True,True),3.2,3))
+                base=c.index[f"wing_{side}_{j}"]
+                skin=hinge(base,c.index[f"tip_{side}"],.55,.112) if j==0 else fixed(base)
+                c.patches.append(Patch("forewing" if j==0 else "hindwing",xyz,refs,skin,True,(True,True),3.2,3))
 
 def mix(a,b,weight):
     return np.asarray(a)+(np.asarray(b)-np.asarray(a))*np.clip(weight,0,1)[...,None]
@@ -112,18 +116,24 @@ def paint(animal,p,s,t,rest,xyz,n):
         u,_,v=np.moveaxis(rest,-1,0)
         leading=.23+.22*u if m=="forewing" else -.014-.22*u
         margin=smooth(.15,.56,u)
-        rgb=mix((117,72,53),(210,153,73),.12+.79*margin)
+        # Dark velvet margins, pale traverse and paired blue-green eyes.
+        rgb=mix((48,32,61),(175,83,47) if m=="forewing" else (114,56,65),.19+.79*margin)
+        scale=u+(.13 if m=="hindwing" else 0)
+        edge=smooth(.533,.575,scale+.021*np.cos(37*v))
+        rgb=mix(rgb,(38,29,52),edge)
+        dots=np.exp(-((scale-.618)/.024)**2)*smooth(.06,.75,np.sin(59*v+6*u))
+        rgb=mix(rgb,(238,213,155),dots)
         band=v+.19*np.cos(3.9*u)+.14*u
-        rgb=mix(rgb,(73,53,56),.88*np.exp(-((band-.174)/.042)**2))
-        rgb=mix(rgb,(236,209,146),.94*np.exp(-((band-.201)/.012)**2))
+        rgb=mix(rgb,(42,29,49),.94*np.exp(-((band-.174)/.042)**2))
+        rgb=mix(rgb,(252,220,139),.98*np.exp(-((band-.223)/.032)**2))
         for i in range(4):
             line=leading-(.20+.25*i)*u
             rgb=mix(rgb,(89,61,48),.42*np.exp(-((v-line)/.0046)**2))
         ux,vy=(.47,.176) if m=="forewing" else (.34,-.21)
-        r=np.sqrt(((u-ux)/.080)**2+((v-vy)/.062)**2)
+        r=np.sqrt(((u-ux)/.112)**2+((v-vy)/.09)**2)
         rgb=mix(rgb,(239,210,135),1-smooth(.93,1.03,r))
         rgb=mix(rgb,(66,55,62),1-smooth(.70,.82,r))
-        rgb=mix(rgb,(121,160,152),1-smooth(.31,.48,r))
+        rgb=mix(rgb,(87,211,198),1-smooth(.41,.56,r))
         return rgb*(.98+hairs(u*148,v*123,.12))[...,None]
     if m in {"horn","claw","fang"}:
         rgb=mix((97,68,41),(223,206,151),t*.64+.2+.15*np.maximum(ny,0))

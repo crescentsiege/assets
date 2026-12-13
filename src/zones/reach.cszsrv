@@ -28,7 +28,7 @@ respawn = 30
 
 [[spawn]]
 template = 202
-position = [76, 9.11274, 77]
+position = [686, 10.01285, 459]
 count = 1
 heading = 1.5
 respawn = 30
@@ -63,64 +63,98 @@ respawn = 30
 
 [[spawn]]
 template = 301
-position = [48, 4.40851, 23]
-count = 1
+area = { rect = [44, 19, 52, 27] }
+count = 5
+placement = "random"
 heading = "random"
-respawn = 24
+move = "wander"
+confine = [43, 15, 58, 27]
+respawn = 35
+
+[[spawn]]
+template = 301
+area = { rect = [62, 42, 68, 48] }
+count = 3
+placement = "random"
+heading = "random"
+move = "wander"
+confine = [53, 37, 79, 56]
+respawn = 35
 
 [[spawn]]
 template = 302
-position = [50, 4.78398, 33]
-count = 1
+area = { rect = [46, 29, 54, 37] }
+count = 4
+placement = "random"
 heading = "random"
-respawn = 24
+move = "wander"
+confine = [46, 23, 59, 37]
+respawn = 35
 
 [[spawn]]
 template = 303
-position = [55, 5.2757, 60]
-count = 1
+area = { rect = [51, 56, 59, 64] }
+count = 4
+placement = "random"
 heading = "random"
-respawn = 32
+move = "wander"
+confine = [49, 50, 65, 66]
+respawn = 35
 
 [[spawn]]
 template = 304
-position = [63, 5.17135, 55]
-count = 1
+area = { rect = [65, 19, 73, 27] }
+count = 5
+placement = "random"
 heading = "random"
+move = "wander"
+confine = [59, 16, 79, 33]
 respawn = 36
 
 [[spawn]]
 template = 305
-position = [75, 5.89069, 63]
-count = 1
+area = { rect = [165, 175, 177, 187] }
+count = 4
+placement = "random"
 heading = "random"
+move = "wander"
+confine = [159, 169, 183, 193]
 respawn = 36
 
 [[spawn]]
 template = 306
-position = [85, 9.66014, 78]
-count = 1
+area = { rect = [410, 300, 422, 312] }
+count = 4
+placement = "random"
 heading = "random"
+move = "wander"
+confine = [404, 294, 428, 318]
 respawn = 42
 
 [[spawn]]
 template = 307
-position = [87, 11.75807, 89]
-count = 1
+area = { rect = [654, 500, 666, 512] }
+count = 3
+placement = "random"
 heading = "random"
-respawn = 55
+move = "wander"
+confine = [648, 494, 672, 518]
+respawn = 75
 
 [[spawn]]
 template = 308
-position = [100, 14.2546, 88]
-count = 1
+area = { rect = [814, 766, 826, 778] }
+count = 3
+placement = "random"
 heading = "random"
-respawn = 52
+move = "wander"
+confine = [808, 760, 832, 784]
+respawn = 75
 
 [[warp]]
 id = 1
-trigger = {circle = [62, 74, 1.1]}
+trigger = {circle = [968, 819, 1.1]}
 to_zone = 2
-to_position = [25,3.90744,49]
+to_position = [25, 3.90753, 49]
 to_heading = 1.3
 spread = 0

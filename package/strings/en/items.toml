@@ -1,3 +1,5 @@
+"items.bag_confirm" = "Equip this bag?"
+"items.cannot_destroy" = "This item cannot be discarded."
 "items.cannot_equip" = "You do not meet this item's requirements."
 "items.count.amount" = "Amount of copper"
 "items.count.quantity" = "Number of items"
@@ -17,6 +19,7 @@
 "items.repair.price" = "Cost: {repair_price} copper"
 "items.repair.refused" = "The smith cannot mend that item."
 "items.repair.title" = "Repair estimate"
+"items.service.text_missing" = "Enter a name for the familiar."
 "items.shop.page" = "{page} / {pages}"
 "items.stall.advert_location" = "Find my counter at {x}, {z}."
 "items.stall.bought" = "Bought {count} × {item} for {total} copper."

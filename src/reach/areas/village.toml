@@ -1,15 +1,27 @@
 [[place]]
 shape = "obj/blocking/village/slate-cottage.glb"
-instances = [[20,31,52,1.0],[44,48,169,0.94]]
+instances = [[20,31,52,1.0]]
 [[place]]
-shape = "obj/blocking/village/ridge-cottage.glb"
-instances = [[22,42,105,0.89],[42,30,-38,1.06]]
+shape = "obj/blocking/roadwork/clock-house.glb"
+instances = [[44,48,169,0.94]]
 [[place]]
-shape = "obj/blocking/village/green-cottage.glb"
-instances = [[32,47,165,1.04],[14,23,36,0.85]]
+shape = "obj/blocking/roadwork/loft-house.glb"
+instances = [[22,42,105,0.89]]
+[[place]]
+shape = "obj/blocking/roadwork/smokehouse.glb"
+instances = [[42,30,-38,1.06]]
+[[place]]
+shape = "obj/blocking/roadwork/herb-house.glb"
+instances = [[32,47,165,1.04]]
+[[place]]
+shape = "obj/blocking/roadwork/glass-house.glb"
+instances = [[14,23,36,0.85]]
 [[place]]
 shape = "obj/blocking/village/dyers-stall.glb"
-instances = [[35,31,-28,0.94],[37,43,161,0.83]]
+instances = [[35,31,-28,0.94]]
+[[place]]
+shape = "obj/blocking/roadwork/cloth-hall.glb"
+instances = [[37,43,161,0.83]]
 [[place]]
 shape = "obj/blocking/village/covered-well.glb"
 instances = [[28,38,20,1.0]]

@@ -65,7 +65,9 @@ def login(width=1024):
             label("",30,100,330,40,"Enter Bellwater",20,"title"),
             label("",31,165,335,24,"Account",11,color=MUTED),entry("account",29,195,338),
             label("",31,247,335,24,"Password",11,color=MUTED),entry("password",29,277,338,True),
-            control("submit",29,351,338,46,"Sign in"),control("options",29,428,162,35,"Settings"),control("quit",204,428,163,35,"Quit")]
+            control("submit",29,337,338,46,"Sign in"),
+            control("register",29,397,162,35,"Create account"),control("homepage",204,397,163,35,"Website"),
+            control("options",29,446,162,35,"Settings"),control("quit",204,446,163,35,"Quit")]
     for f in fields:
         if f["id"]=="account":f["max_bytes"]=20
     hidden=[group("world_list",580,121,396,510,panel("",0,0,396,510,69),label("group_1",TITLE_INSET,24,300,42,"Bellwater",19,"title"),
@@ -114,7 +116,8 @@ def creation(solar=False):
             button = control(f"race_{i+1+4*nation}",17,111+i*41,267,34,name,"tab",True)
             button["hidden"] = nation != int(solar)
             race.append(button)
-    race += [label("description",17,293,268,37,"Solar Dominion" if solar else "Lunar Accord",16,"title",GOLD),
+    race += [dict(label("description",17,293,268,164,"Solar Dominion" if solar else "Lunar Accord",14,color=GOLD),
+                  single_line=False,valign="top"),
               control("create",17,485,267,44,"Create character"),control("cancel",17,544,267,34,"Back")]
     cls=[label("heading",TITLE_INSET-17,0,246,39,"Calling",18,"title",GOLD)]
     for i,name in enumerate(("Warrior","Rogue","Mage","Priest")):
@@ -127,7 +130,9 @@ def creation(solar=False):
             label("",130,217,47,21,"Total",10,color=MUTED,align="centre")]
     for i,(key,base) in enumerate(CREATION_BASE.items()):
         y=243+i*41
-        cls += [label("",0,y,90,28,key.title(),11),
+        cls += [node("area",f"stat_{key}_area",0,y,175,28,area_kind=0),
+                label(f"stat_{key}_plain",0,y,88,28,key.title(),11),
+                dict(label(f"stat_{key}_favoured",0,y,88,28,key.title(),11,"title",GOLD),hidden=True),
                 label("base_"+key,88,y,41,28,str(base),11,color=MUTED,align="centre"),
                 label("stat_"+key,133,y,40,28,"",12,align="centre"),
                 control("stat_"+key+"_down",181,y,29,27,"−"),control("stat_"+key+"_up",219,y,29,27,"+")]
@@ -184,15 +189,44 @@ def counted_cell(id, x, y, kind, size, count):
     return [cell(id, x, y, kind, size),
             label(f"s_count_{count}", x+2, y+size-19, size-5, 17, "", 11, align="right")]
 
+def inventory_discard():
+    width, height = 329, 106
+    parts = [inset(0, 0, width, height),
+             window_label("", 12, 30, width-24, 45, "Drop an item here to discard", align="centre", color=MUTED)]
+    left, top, right, bottom = R["dialog"]
+    for name, y, h, v1, v2 in (("top", 0, 13, top, top+13),
+                               ("middle", 13, height-26, top+13, bottom-13),
+                               ("bottom", height-13, 13, bottom-13, bottom)):
+        parts.append(node("image", "img_Destroy_"+name, 0, y, width, h, hidden=True,
+                          texture="ui/skin/enamel.ktx2", uv=[left, v1, right, v2]))
+    parts.extend([dict(window_label("string_Destroy", 12, 10, width-24, 35, align="centre"), hidden=True),
+                  dict(window_button("btn_Destroy_cancel", 15, 53, 145, 38, "Keep item"), hidden=True),
+                  dict(window_button("btn_Destroy_ok", 169, 53, 145, 38, "Destroy"), hidden=True)])
+    return node("area", "area_samma", 119, 582, width, height, parts, area_kind="trash")
+
 def inventory():
     out=framed("Inventory")
     out += [inset(119,215,329,354),inset(477,223,369,301),
             label("",128,166,284,33,"Equipped",16,"title"),label("",491,166,368,33,"Travel pack",16,"title"),
-            node("area","area_char",195,215,207,357,area_kind="portrait"),img("separator",485,211,373,5),
+            node("area","area_char",183,215,204,357,area_kind="portrait"),img("separator",485,211,373,5),
             label("text_weight",491,545,356,28,"Pack weight",12,color=MUTED),label("text_gold",491,582,350,28,"Copper",12,color=GOLD),
             control("btn_close",735,633,127,36,"Close"),control("btn_gold",491,633,168,36,"Coin pouch")]
     for i in range(10):out.extend(counted_cell(f"worn_{i}",131+262*(i//5),229+(i%5)*65,"worn",46,32+i))
     for i in range(32):out.extend(counted_cell(f"a_slot_{i}",487+i%8*45,245+i//8*68,"bag",40,i))
+    # Crescent's additional storage is at a banker or in the familiar harness.
+    out.extend([
+        group("base_cos", 395, 65, 308, 69, inset(0, 0, 308, 69),
+              dict(img("inset", 0, 0, 308, 69, id="img_hide"), hidden=True),
+              label("", 12, 6, 284, 27, "Visit a banker to store spare gear."),
+              label("", 12, 34, 284, 27, "Open the harness for the pannier."), hidden=True),
+        window_button("btn_open_cos", 721, 79, 146, 39, "Storage guide"),
+        dict(window_button("btn_close_cos", 721, 79, 146, 39, "Hide guide"), hidden=True),
+        inventory_discard(),
+        group("base_bag", 119, 582, 329, 106, panel("", 0, 0, 329, 106),
+              window_label("string_Bag", 12, 10, 305, 35, align="centre"),
+              window_button("btn_bag_cancel", 15, 53, 145, 38, "Cancel"),
+              window_button("btn_bag_ok", 169, 53, 145, 38, "Equip bag"), hidden=True),
+    ])
     return group("inventory",0,0,1024,768,*out)
 def bar(id,x,y,w,h,kind):
     return node("progress",id,x,y,w,h,[img("bar.empty",0,0,w,h),img("bar."+kind,0,0,w,h,1)],direction="right")
@@ -235,17 +269,16 @@ def skill_book():
     names = read("src/profile/encounter-strings.toml") | read("src/profile/m9/strings/en/tree.toml")
     for tree in read("src/tables/skill_trees.toml")["row"]:
         page = tree.get("page", 0)
-        shared = len(tree["classes"]) > 1
-        column = 3 if shared else (1 + (page - 1) % 2 if page else 0)
+        column = 4 if tree["id"] == 13 else 3 if page > 8 else (1 + (page - 1) % 2 if page else 0)
         name = names[tree["label"]]
         hidden = 1 not in tree["classes"]
-        controls.append(dict(window_button(f"tab_{tree['button']}", 22 + column*177, 73, 172, 35,
+        controls.append(dict(window_button(f"tab_{tree['button']}", 22 + column*141, 73, 138, 35,
                                            name, "tab", toggle=True), hidden=hidden))
         if page:
-            x = 198 + (column - 1)*264
+            x = 185 + (column - 1)*181
             controls.extend([
-                dict(window_button(f"spend_{page}", x, 416, 183, 34, "Train " + name), hidden=hidden),
-                dict(window_label(f"page_points_{page}", x+191, 416, 51, 34, align="centre"), hidden=hidden),
+                dict(window_button(f"spend_{page}", x, 416, 133, 34, "Train " + name), hidden=hidden),
+                dict(window_label(f"page_points_{page}", x+136, 416, 39, 34, align="centre"), hidden=hidden),
             ])
     for slot in range(6):
         y = 130 + slot*36
@@ -256,6 +289,18 @@ def skill_book():
     for line in range(1, 6):
         controls.append(window_label(f"tip_{line}", 390, 218+(line-1)*31, 313, 28))
     return group("skills", 0, 0, width, height, *controls)
+
+
+def class_change():
+    width, height = 520, 270
+    return group("class_change", 0, 0, width, height,
+                 panel("frame", 0, 0, width, height, 54), window_heading("Wharf commission", width),
+                 dict(window_label("message", 30, 65, 460, 52), single_line=False),
+                 window_label("info", 30, 119, 460, 33, color=GOLD),
+                 dict(window_label("warning", 30, 154, 460, 49), single_line=False),
+                 window_button("ok", 354, 212, 130, 36, "Close"),
+                 window_button("cancel", 197, 212, 140, 36, "Later"),
+                 window_button("accept", 354, 212, 130, 36, "Accept"), drag=[16, 8, 504, 54])
 
 
 def other(key):
@@ -370,7 +415,7 @@ def layouts():
     from town_services import storage, repair_tip, exchange_windows
     from front_maps import minimap, world_map
     from market_windows import windows as market_windows
-    return {**exchange_windows(),**charter_windows(),**contract_windows(),**quay_windows(),**guide_windows(),"minimap":minimap(),"world_map":world_map(),"storage":storage(),"repair_tip":repair_tip(),"hotkeys":hotkeys(),"count_dialog":count_dialog(),"vote_board":standings(),**register_windows(),**council_windows(),**match_windows(),**market_windows(),**ferry_story(),"login":login(),**{f"login-{w}": login(w) for w in (1280, 1920, 2560, 3840, 7680, 16384)},"skills":skill_book(),"character_create":creation(),"character_create_solar":creation(True),"inventory":inventory(),"hud":hud(),**hud_windows(),"nation_select":nation_screen(1024),**{f"nation-select-{w}":nation_screen(w) for w in (1280,1920,2560,3840,7680,16384)},"character_select":traveller_select(),"cursor":cursor(),"tooltip":tooltip(),"message_box":message_box(),**{k:other(k) for k in ("npc_menu","bank","quest","settings","map")}}
+    return {**exchange_windows(),**charter_windows(),**contract_windows(),**quay_windows(),**guide_windows(),"minimap":minimap(),"world_map":world_map(),"storage":storage(),"repair_tip":repair_tip(),"hotkeys":hotkeys(),"count_dialog":count_dialog(),"vote_board":standings(),**register_windows(),**council_windows(),**match_windows(),**market_windows(),**ferry_story(),"login":login(),**{f"login-{w}": login(w) for w in (1280, 1920, 2560, 3840, 7680, 16384)},"skills":skill_book(),"class_change":class_change(),"character_create":creation(),"character_create_solar":creation(True),"inventory":inventory(),"hud":hud(),**hud_windows(),"nation_select":nation_screen(1024),**{f"nation-select-{w}":nation_screen(w) for w in (1280,1920,2560,3840,7680,16384)},"character_select":traveller_select(),"cursor":cursor(),"tooltip":tooltip(),"message_box":message_box(),**{k:other(k) for k in ("npc_menu","bank","quest","settings","map")}}
 def literal(v):
     if isinstance(v,dict):return "{ "+", ".join(k+" = "+literal(val) for k,val in v.items())+" }"
     if isinstance(v,list):return "["+", ".join(map(literal,v))+"]"

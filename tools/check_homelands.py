@@ -177,7 +177,30 @@ def check_services():
     assert all(v in dates for v in values.values()), dates
 
 
+def check_upper_stations():
+    scene = read("package/zones/stillmere.zone.toml")
+    surface = terrain_sampler("stillmere")
+    shelters = []
+    docks = []
+    for obj in scene["objects"]:
+        x, y, z = obj["position"]
+        if max(x, z) < 200:
+            continue
+        if obj["shape"].endswith(("/awning.glb", "/supply-chest.glb")):
+            # The water plane of both upper lakes is at 4.15 m.
+            low = min(surface(x+dx,z+dz) for dx,dz in product((-3,3), repeat=2))
+            assert min(low, y) > 4.4, (obj["shape"], x, z, low)
+            shelters.append(obj)
+        elif obj["shape"].endswith("/pile-landing.glb"):
+            # The upper deck is a metre above the piles' origin and spans the shore.
+            assert y < 4.15 < y+1 and abs(surface(x,z) - 4.15) < 1
+            docks.append(obj)
+    assert len(shelters) == 6 and len(docks) == 2
+    print("Stillmere: all three survey shelters and stores are dry, and both pile landings meet the water.")
+
+
 def main():
+    check_upper_stations()
     check_services()
     homes = read("src/tables/nation_homes.toml")["row"]
     respawns = read("src/tables/respawn_points.toml")["row"]

@@ -7,6 +7,7 @@ from transitions import MOTIFS,orientations,png16
 from functools import lru_cache
 from audio import write,note,put
 sys.path.insert(0, str(ROOT/'src'))
+from zones.boundaries import close_band, outer_bank, wall
 from zones.waygates import with_waygates
 def course(x,lower):
     return 64+(6*np.sin(x/18)+2*np.cos(x/11) if lower else 2*np.sin((x-64)/20))
@@ -27,7 +28,10 @@ def ground(x,z,lower):
     ripple=(.40*np.sin(x/12+.4*np.cos(z/17))+.27*np.cos(z/7+x/28))
     upland=np.clip((dz-9)/16,0,1)
     ridge=2.3*np.exp(-((z-(95+6*np.sin(x/14)))/9)**2)+1.7*np.exp(-((z-(25+5*np.cos(x/18)))/8)**2)
-    return (0 if lower else muster_berms(x,z))+(ripple+ridge)*upland+1.12+3*slope+np.maximum(0,12-edge)*.64+(.22*np.sin(x/13)*np.sin(z/15))*slope
+    base = (0 if lower else muster_berms(x,z))+(ripple+ridge)*upland+1.12+3*slope+np.maximum(0,12-edge)*.64+(.22*np.sin(x/13)*np.sin(z/15))*slope
+    # The distance mesh interpolates coarse triangles across the foot.
+    # Tuck its slope behind the stone, retaining the full 10 m closed rim.
+    return outer_bank(x, z, base, 128, 7.38, 33, (8, 45)) if lower else base
 def layout(lower):
     if lower:
         return [('catwalk',28,course(28,True),0,0),('catwalk',96,course(96,True),0,0),('central-gauge',22,43,0,0),('sluice-gate',74,82,25,0),('gauge-tower',94,84,-18,0),('ruler-board',33,47,-24,0),('wheelhouse',27,86,18,0)]
@@ -95,15 +99,27 @@ def build_zone(name,lower):
             pix=np.asarray(im);strokes=pix[np.floor(zz*93+xx*17).astype(int)%256,np.floor(xx*89-zz*23).astype(int)%256]
             colour=colour+[1,2,1]+.15*(strokes-pix.mean(axis=(0,1)))
         far+=weight[...,None]*colour
+    if lower:
+        from weir import haul
+        haul.bake(data)
+        pigment,opacity=haul.patina(xx,zz)
+        far=far*(1-opacity[...,None])+pigment*opacity[...,None]
     gutter=np.arange(512)//128*126+np.arange(512)%128
     Image.fromarray(np.uint8(far)[np.ix_(gutter,gutter)]).save(data/'far.png')
-    water=[]
-    for side in (1,.5,0,-.5,-1):
-        for x0 in range(0,129,4):
-            z0=course(x0,lower)+side*4.5
-            water.append(f'{{position=[{x0},2.7,{z0:.3f}],colour=4294967295,uv=[{x0*.18:.3f},{1-side:.3f}]}}')
     terrain=f'samples_per_side=129\ncell_size=1.0\norigin=[0,0]\nlayer_blend="over"\ntile_image="terrain/data/{name}/cells.png"\ntile_textures={json.dumps(textures)}\n[height]\nimage="terrain/data/{name}/height.png"\nrange=[0,48]\n[colour_map]\nimage="terrain/data/{name}/far.png"\npatches_per_record=4\n'
-    (PACKAGE/f'terrain/{name}.terrain.toml').write_text(terrain+'[[water]]\nkind="pond"\nrows=5\ncolumns=33\ntexture="environment/water/lake.ktx2"\ncentre=[64,2.7,64]\nradius=69\nceiling=2.71\nripple_limit=0.0005\nvertices=[\n'+',\n'.join(water)+'\n]\n')
+    if lower:
+        terrain+='[light_map]\nimage="terrain/data/spillway/ruts.png"\ntexels_per_cell=8\nused_texels=6\ndarkness=1.0\n'
+    if lower:
+        from weir import drawdown
+        pool=drawdown.channel()
+    else:
+        water=[]
+        for side in (1,.5,0,-.5,-1):
+            for x0 in range(0,129,4):
+                z0=course(x0,lower)+side*4.5
+                water.append(f'{{position=[{x0},2.7,{z0:.3f}],colour=4294967295,uv=[{x0*.18:.3f},{1-side:.3f}]}}')
+        pool='[[water]]\nkind="pond"\nrows=5\ncolumns=33\ntexture="environment/water/lake.ktx2"\ncentre=[64,2.7,64]\nradius=69\nceiling=2.71\nripple_limit=0.0005\nvertices=[\n'+',\n'.join(water)+'\n]\n'
+    (PACKAGE/f'terrain/{name}.terrain.toml').write_text(terrain+pool)
     zone=[f'terrain="terrain/{name}.csterrain"','ray_top=64','[grid]','sub_cell_size=2','sub_cells_per_cell=8']
     zz,xx=np.mgrid[.5:128,.5:128];walk=(ground(xx,zz,lower)>3.45)&(xx>6)&(zz>6)&(xx<122)&(zz<122)
     if not lower:
@@ -181,6 +197,19 @@ def build_zone(name,lower):
                 place('obj/decor/sedge/reed-bed',px,pz,ground(px,pz,True)-.09,17*px,1.03)
     zone+=['','[[sound_sets]]','loops=[{sound="sound/ambience/weir/underflow.opus"},{},{},{}]',
            'music="music/weir/weight-of-the-gates.opus"','[[sound_areas]]','min=[0,0]','max=[128,128]','set=0']
+    if lower:
+        import landings
+        landings.dress(zone,lambda x,z:ground(x,z,True))
+        close_band(walk, 10)
+        from weir import lower_yards
+        from weir import windward
+        windward.dress(zone,walk,lambda x,z:ground(x,z,True))
+        lower_yards.dress(zone,walk,lambda x,z:ground(x,z,True),road,course)
+        from weir import sillstone
+        sillstone.dress(zone)
+        haul.dress(zone)
+        drawdown.edge(zone)
+        zone.append(wall(128, 10))
     (PACKAGE/f'zones/{name}.zone.toml').write_text(with_waygates(name, '\n'.join(zone)))
     dest=ROOT/'src/zones';Image.fromarray(walk.astype('uint8')*255).save(dest/(name+'-walk.png'))
     (dest/(name+'.walk.toml')).write_text(f'origin=[0,0]\ncell=1.0\nz_high_closed=false\nimage="zones/{name}-walk.png"\n')

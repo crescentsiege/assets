@@ -19,10 +19,8 @@ def child(group, name, kind):
 
 def check():
     registry = read("profile/ui/windows.toml")
-    # UIS-023: validate the authored restore list even on engines that cannot load it yet.
-    audit = PACKAGE.parent / "src/profile/audit"
-    ui_values = PACKAGE / "profile/ui.toml"
-    restore = read(ui_values if ui_values.exists() else audit / "ui.toml")["hide_all"]["restore"]
+    assert "ui" in read("profile/profile.toml")["parts"]["values"]
+    restore = read("profile/ui.toml")["hide_all"]["restore"]
     conditions = {row["window"]: row.get("when", []) for row in restore}
     assert len(conditions) == len(restore) <= 64
     for name in ("hp_bar", "minimap", "chat", "info_box", "hotkeys", "buff_bar", "task_bar"):
@@ -34,9 +32,7 @@ def check():
 
     party = read("profile/ui/quests_party.toml")["nqp"]["party"]
     clans = read("profile/social.toml")["clans"]
-    titles = clans.get("title_symbols")
-    if titles is None:
-        titles = read(audit / "social.toml")["clans"]["title_symbols"]
+    titles = clans["title_symbols"]
     king = read("profile/war.toml")["ruler"]["title"]
     king_symbol, = [row["texture"] for row in titles if row["title"] == king]
     assert king_symbol != party["leader_symbol"]
@@ -72,14 +68,36 @@ def check():
     picture = child(minimap, "Group_MiniMap", "window")
     child(picture, "Img_MiniMap", "image")
     child(picture, "Img_MiniMapBackground", "image")
-    zone = next(row for row in read("tables/zones.toml")["row"] if row["id"] == 1)
-    with Image.open((PACKAGE / zone["minimap"]).with_suffix(".png")) as chart:
-        assert chart.size == (512, 512)
+    for zone in read("tables/zones.toml")["row"]:
+        with Image.open((PACKAGE / zone["minimap"]).with_suffix(".png")) as chart:
+            assert chart.width == chart.height and chart.width >= 512, zone["name"]
+
+    strip = read("profile/wkc.toml")["wkc"]["strip"]
+    quests = read("profile/ui/quests_party.toml")["nqp"]["notice"]
+    assert strip["styles"][quests["style"]] == "quest"
+    assert strip["styles"][clans["notice_style"]] == "notice"
+    for style in strip["styles"]:
+        name = "event_strip_" + style
+        assert registry[name]["template"] and name in conditions
+        box = window(name)
+        button = child(box, "btn_item", "button")
+        for index, caption in enumerate(("text_normal", "text_down", "text_on", "text_disable")):
+            face, = [n for n in button["children"] if n["kind"] == "image" and n["role"] == index]
+            title = child(face, caption, "text")
+            if style == "quest":
+                assert not title["single_line"] and title["rect"][3] - title["rect"][1] >= 36
+                assert title["rect"][2] - title["rect"][0] >= 288
+        child(box, "btn_fold", "button")
+        child(box, "btn_unfold", "button")
+    assert {1, 100, 111, 120, 131} <= {q["id"] for q in read("tables/quests.toml")["row"] if q.get("notice")}
+    assert not child(window("event_content"), "text_content", "text")["single_line"]
+    child(window("event_content"), "scroll", "scrollbar")
 
     chat = window("chat")
     child(child(chat, "edit0", "entry"), "str_Ch", "text")
     child(chat, "text0", "text")
     child(chat, "scroll", "scrollbar")
+    assert read("profile/hud.toml")["banner"]["y"] == 150
     for channel in read("profile/hud.toml")["chat"]["channels"]:
         child(child(chat, "base_filter", "window"), channel["filter_toggle"], "button")
     child(window("info_box"), "text_message", "text")

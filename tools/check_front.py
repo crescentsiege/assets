@@ -31,12 +31,44 @@ def route_lengths(mask,start,targets):
     return result
 
 
+def check_pools(info,zone,mask):
+    ponds=info["water"]
+    assert len(ponds)==4
+    for pond in ponds:
+        rows,cols=pond["rows"],pond["columns"]
+        p=np.array([v["position"] for v in pond["vertices"]]).reshape(rows,cols,3)
+        a,b,c,d=p[1:,:-1],p[:-1,:-1],p[:-1,1:],p[1:,1:]
+        assert (np.cross(b-a,c-a)[...,1]>0).all()
+        assert (np.cross(c-a,d-a)[...,1]>0).all()
+        assert (p[...,1]==5).all() and pond["ceiling"]>=5
+        assert np.linalg.norm(p-pond["centre"],axis=-1).max()<=pond["radius"]
+        for edge in (p[0],p[-1],p[:,0],p[:,-1]):
+            for x,_,z in np.linspace(edge[:-1],edge[1:],7).reshape(-1,3):
+                assert floor("weir",x,z)>pond["ceiling"],("exposed edge",x,z)
+        for z in range(int(p[...,2].min()),math.ceil(p[...,2].max())):
+            for x in range(int(p[...,0].min()),math.ceil(p[...,0].max())):
+                if mask[z,x]:
+                    assert floor("weir",x+.5,z+.5)>pond["ceiling"],("flooded cell",x,z)
+    counts=[0,0]
+    for obj in zone["objects"]:
+        x,y,z=obj["position"]
+        if not 225<x<287 or y>=5:
+            continue
+        assert "/blocking/" not in obj["shape"],("submerged prop",obj)
+        if "/shallows/" in obj["shape"] or "/banks/" in obj["shape"]:
+            assert abs(floor("weir",x,z)-y)<.001 and .07<5-y<.44,(obj["shape"],x,y,z)
+            counts[int("/banks/" in obj["shape"])]+=1
+    assert counts[0]>=60 and counts[1]>=180,counts
+    print(f"Weir pools: {counts[0]} shoals and {counts[1]} rush beds.")
+
+
 def check():
     server=read('src/zones/weir.cszsrv');zone=read('package/zones/weir.zone.toml')
     info=read('package/terrain/weir.terrain.toml')
     assert (info['samples_per_side'],info['cell_size'])==(257,2)
     mask=np.asarray(Image.open(ROOT/'src/zones/weir-walk.png'))>0
     assert mask.shape==(512,512)
+    check_pools(info,zone,mask)
     pads={r['nation']:(int(r['position'][0]),int(r['position'][2])) for r in server['bind']}
     assert 350<=math.dist(pads[1],pads[2])<=400
     # The darkest stripe followed the old needle-shaped grade. Read the
@@ -48,7 +80,10 @@ def check():
         assert np.abs(np.diff(strip)).max()/info['cell_size']<3
     for o in zone['objects']:
         x,_,z=o['position']
-        if abs(x-256)<22 and abs(z-256)<22 and o['shape'].endswith(('levee-wall.glb','supply-chest.glb','spoil-sledge.glb')):
+        if abs(x-256)<22 and abs(z-256)<22 and (
+            o['shape'].startswith('obj/blocking/galleries/') or
+            o['shape'].endswith(('levee-wall.glb','supply-chest.glb','spoil-sledge.glb'))
+        ):
             assert not mask[int(z),int(x)],('walkable through cover',o['shape'],x,z)
     boards={o['event_id']:o for o in zone['objects'] if 'event_id' in o}
     assert {f['emblem_slot'] for f in zone['flags']}=={41,42,43,44}

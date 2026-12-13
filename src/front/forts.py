@@ -3,7 +3,7 @@ import math
 import sys
 from front_basin import ROOT, P, np, Image, ImageDraw
 sys.path.insert(0,str(ROOT/'src/homelands'))
-from masonry import Masonry, col, canopy
+from masonry import Masonry, col, canopy, arch
 sys.path.insert(0,str(ROOT/'src/sedge'))
 from fittings import spar
 from shapes import export
@@ -95,16 +95,30 @@ def build_shape(m,k):
         m.loft([(-.20,0,0,.39,.34),(.02,0,0,.46,.34),(.25,0,0,.28,.26)],10,IRON)
     elif k=='skiff-cradle':
         for x in (-2.75,2.75):
+            m.box(x,-.58,0,1.49,.84,1.47,STONE)
+            m.box(x,.26,0,1.24,.22,1.21,CAP)
+        for x in (-2.75,2.75):
             m.loft([(-.7,x,0,.5,.52),(1.5,x,0,.36,.38),(12,x,0,.20,.20)],8,OAK)
             m.box(x,11.9,0,.67,.29,.67,BRONZE)
         for a,b in [((-2.7,5.4,0),(2.7,7.6,0)),((2.7,5.4,0),(-2.7,7.6,0))]:spar(m,a,b,.2,OAK)
         m.box(0,10.9,0,6.35,.3,.43,OAK)
         yield
+        # A punt hangs between the crossed trestles. The gunwales and
+        # runners curl up towards both ends, clear of the objective cloth.
+        for side in (-1,1):
+            for x1,x2,y1,y2 in [(-3.4,-2,3.76,3.24),(-2,2,3.24,3.24),(2,3.4,3.24,3.76)]:
+                spar(m,(x1,y1,side*1.03),(x2,y2,side*1.03),.14,BRONZE)
+                spar(m,(x1,y1-.29,side*.83),(x2,y2-.29,side*.83),.23,OAK)
+            spar(m,(2*side,2.91,-.85),(2*side,10.97,0),.068,REED)
+            spar(m,(2*side,2.91,.85),(2*side,10.97,0),.068,REED)
+        m.box(0,2.51,0,5.93,.36,1.51,OAK)
         for x in (-2,0,2):
             spar(m,(x,1,-1.9),(x,3.7,1.7),.24,OAK)
             spar(m,(x,1,1.9),(x,3.7,-1.7),.24,OAK)
         for z in (-2,2):m.box(0,.55,z,7,1.10,.8,REED)
     elif k=='gauge-head':
+        for y,r in ((-.67,3.91),(.17,3.72),(.51,3.61)):
+            m.loft([(y,0,0,r,r),(y+(.88 if y<0 else .37),0,0,r,r)],8,CAP)
         m.loft([(-1,0,0,3.7,3.7),(1.1,0,0,3.4,3.4),(1.5,0,0,2.7,2.7),(7,0,0,2.4,2.4)],8,STONE)
         m.loft([(6.96,0,0,3.17,3.17),(7.52,0,0,3.17,3.17)],8,CAP)
         for x in (-2.0,2.0):
@@ -116,14 +130,34 @@ def build_shape(m,k):
         for z in (-2.51,2.51):
             m.box(0,1.45,z,.98,5.30,.33,IRON)
             for j in range(10):m.box(0,1.8+j*.48,z*1.09,.81 if j%2==0 else .43,.09,.16,LIME)
+        for side in (-1,1):
+            # The east and west dials can be read from the cross street.
+            x=2.72*side
+            spar(m,(side*2,4.2,0),(x,4.2,0),1.43,BRONZE,16)
+            spar(m,(x,4.2,0),(x*1.03,4.2,0),1.17,LIME,16)
+            for i in range(12):
+                a=i*math.pi/6
+                m.box(x*1.04,4.12+.98*math.cos(a),.98*math.sin(a),.13,.16,.13,IRON)
+            spar(m,(x*1.06,4.24,0),(x*1.06,4.85,.55),.081,OAK)
         for x in (-1.9,1.9):spar(m,(x,7.7,1.95),(-x,10.65,1.95),.115,OAK)
     elif k=='brick-stack':
+        m.box(0,-.7,0,7.92,.88,6.47,STONE)
+        m.box(0,.17,0,7.55,.15,6.28,IRON)
         m.box(0,-.8,0,7.3,3.0,5.8,BRICK)
         for x,z,h,r in [(-1.9,0,12.6,1.43),(1.25,.6,8.1,1.68),(1,-1.58,5.7,.85)]:
             m.loft([(1.9,x,z,r*1.23,r*1.23),(3.15,x,z,r,r),(h-.5,x,z,r*.83,r*.83),
                     (h,x,z,r*.92,r*.92)],8,BRICK)
         col(m,0,0,1.9,12.45,.22,IRON)
         yield
+        for side in (-1,1):
+            for x in (-1.79,1.79):
+                m.box(x,.13,side*2.94,1.71,1.54,.13,IRON)
+                arch(m,x,1.03,side*3.04-.13,1,.26,.22,CAP)
+                for dx in (-1.11,1.11):
+                    m.box(x+dx,-.19,side*3.04,.23,1.23,.26,CAP)
+                for dx in (-.63,-.21,.21,.63):
+                    m.box(x+dx,.14,side*3.06,.11,1.51,.14,BRONZE)
+            m.box(0,2.22,side*2.81,7.36,.19,.62,CAP)
         for x,z,h,r in [(-1.9,0,12.6,1.43),(1.25,.6,8.1,1.68)]:
             for j in (0,2,3,5):m.box(x+math.sin(j)*r*.72,h-.02,z+math.cos(j)*r*.72,.52,.51,.52,BRICK)
             for y in (3.8,h-1):m.loft([(y,x,z,r,r),(y+.16,x,z,r,r)],8,IRON)
@@ -166,7 +200,8 @@ def build():
     for k,(w,h,d) in SIZES.items():
         def hull(m):
             m.box(5 if k=='gate-leaf' else 0,-.2,0,w,h+.2,d,CAP)
-        export('front',k,lambda m:build_shape(m,k),hull,TEXTURE,Works(),always_lods=True)
+        texture="obj/blocking/bays/works.ktx2" if k in ("brick-stack","skiff-cradle","gauge-head") else TEXTURE
+        export('front',k,lambda m:build_shape(m,k),hull,texture,Works(),always_lods=True)
 
 
 if __name__=='__main__':build()

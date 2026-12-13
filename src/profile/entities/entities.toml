@@ -112,3 +112,18 @@ action = "crest_spray"
 id = 1109
 kinds = ["monster"]
 action = "fold_jab"
+
+[[actions]]
+id = 1110
+kinds = ["monster"]
+action = "heel_sweep"
+
+[[actions]]
+id = 1111
+kinds = ["monster"]
+action = "chorus_fold"
+
+[[actions]]
+id = 1112
+kinds = ["npc"]
+action = "sift_reeds"

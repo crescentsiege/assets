@@ -2661,3 +2661,963 @@ id = 18018
 model = 1802
 body = 8
 plug = "item/pennons/solar_beast_m.csplug"
+
+[[row]]
+id = 40200
+model = 1700
+body = 0
+plug = "item/melee/signal-crew/bellhook.csplug"
+
+[[row]]
+id = 40201
+model = 1701
+body = 0
+plug = "item/shields/signal-crew/ring-board.csplug"
+
+[[row]]
+id = 40202
+model = 1702
+body = 0
+plug = "item/melee/signal-crew/ridge-falchion.csplug"
+
+[[row]]
+id = 40203
+model = 1703
+body = 0
+plug = "item/melee/signal-crew/rain-knife.csplug"
+
+[[row]]
+id = 40204
+model = 1704
+body = 0
+plug = "item/melee/signal-crew/rain-knife-left.csplug"
+
+[[row]]
+id = 40205
+model = 1705
+body = 0
+plug = "item/bows/signal-crew/line-bow.csplug"
+
+[[row]]
+id = 40206
+model = 1706
+body = 0
+plug = "item/melee/signal-crew/moss-rod.csplug"
+
+[[row]]
+id = 40207
+model = 1707
+body = 0
+plug = "item/melee/signal-crew/signal-maul.csplug"
+
+[[row]]
+id = 40208
+model = 1708
+body = 0
+plug = "item/melee/signal-crew/cairn-sabre.csplug"
+
+[[row]]
+id = 40209
+model = 1709
+body = 0
+plug = "item/shields/signal-crew/sun-dial.csplug"
+
+[[row]]
+id = 40210
+model = 1710
+body = 0
+plug = "item/melee/signal-crew/tower-bill.csplug"
+
+[[row]]
+id = 40211
+model = 1711
+body = 0
+plug = "item/melee/signal-crew/mantle-spike.csplug"
+
+[[row]]
+id = 40212
+model = 1712
+body = 0
+plug = "item/melee/signal-crew/mantle-spike-left.csplug"
+
+[[row]]
+id = 40213
+model = 1713
+body = 0
+plug = "item/bows/signal-crew/cairn-reflex.csplug"
+
+[[row]]
+id = 40214
+model = 1714
+body = 0
+plug = "item/melee/signal-crew/amber-switch.csplug"
+
+[[row]]
+id = 40215
+model = 1715
+body = 0
+plug = "item/melee/signal-crew/bell-hammer.csplug"
+
+[[row]]
+id = 49001
+model = 1716
+body = 1
+part = "chr/human_f/starter/bell-watch/upper.part.glb"
+
+[[row]]
+id = 49002
+model = 1716
+body = 2
+part = "chr/lunar_human_m/bell-watch/upper.part.glb"
+
+[[row]]
+id = 49003
+model = 1716
+body = 3
+part = "chr/lunar_elf_f/bell-watch/upper.part.glb"
+
+[[row]]
+id = 49004
+model = 1716
+body = 4
+part = "chr/lunar_elf_m/bell-watch/upper.part.glb"
+
+[[row]]
+id = 49011
+model = 1717
+body = 1
+part = "chr/human_f/starter/bell-watch/lower.part.glb"
+
+[[row]]
+id = 49012
+model = 1717
+body = 2
+part = "chr/lunar_human_m/bell-watch/lower.part.glb"
+
+[[row]]
+id = 49013
+model = 1717
+body = 3
+part = "chr/lunar_elf_f/bell-watch/lower.part.glb"
+
+[[row]]
+id = 49014
+model = 1717
+body = 4
+part = "chr/lunar_elf_m/bell-watch/lower.part.glb"
+
+[[row]]
+id = 49025
+model = 1718
+body = 5
+part = "chr/solar_human_f/sunward-brace/upper.part.glb"
+
+[[row]]
+id = 49026
+model = 1718
+body = 6
+part = "chr/solar_human_m/sunward-brace/upper.part.glb"
+
+[[row]]
+id = 49027
+model = 1718
+body = 7
+part = "chr/solar_beast_f/sunward-brace/upper.part.glb"
+
+[[row]]
+id = 49028
+model = 1718
+body = 8
+part = "chr/solar_beast_m/sunward-brace/upper.part.glb"
+
+[[row]]
+id = 49035
+model = 1719
+body = 5
+part = "chr/solar_human_f/sunward-brace/lower.part.glb"
+
+[[row]]
+id = 49036
+model = 1719
+body = 6
+part = "chr/solar_human_m/sunward-brace/lower.part.glb"
+
+[[row]]
+id = 49037
+model = 1719
+body = 7
+part = "chr/solar_beast_f/sunward-brace/lower.part.glb"
+
+[[row]]
+id = 49038
+model = 1719
+body = 8
+part = "chr/solar_beast_m/sunward-brace/lower.part.glb"
+
+[[row]]
+id = 49041
+model = 1720
+body = 1
+part = "chr/human_f/starter/reed-signal/upper.part.glb"
+
+[[row]]
+id = 49042
+model = 1720
+body = 2
+part = "chr/lunar_human_m/reed-signal/upper.part.glb"
+
+[[row]]
+id = 49043
+model = 1720
+body = 3
+part = "chr/lunar_elf_f/reed-signal/upper.part.glb"
+
+[[row]]
+id = 49044
+model = 1720
+body = 4
+part = "chr/lunar_elf_m/reed-signal/upper.part.glb"
+
+[[row]]
+id = 49051
+model = 1721
+body = 1
+part = "chr/human_f/starter/reed-signal/lower.part.glb"
+
+[[row]]
+id = 49052
+model = 1721
+body = 2
+part = "chr/lunar_human_m/reed-signal/lower.part.glb"
+
+[[row]]
+id = 49053
+model = 1721
+body = 3
+part = "chr/lunar_elf_f/reed-signal/lower.part.glb"
+
+[[row]]
+id = 49054
+model = 1721
+body = 4
+part = "chr/lunar_elf_m/reed-signal/lower.part.glb"
+
+[[row]]
+id = 49065
+model = 1722
+body = 5
+part = "chr/solar_human_f/rust-swift/upper.part.glb"
+
+[[row]]
+id = 49066
+model = 1722
+body = 6
+part = "chr/solar_human_m/rust-swift/upper.part.glb"
+
+[[row]]
+id = 49067
+model = 1722
+body = 7
+part = "chr/solar_beast_f/rust-swift/upper.part.glb"
+
+[[row]]
+id = 49068
+model = 1722
+body = 8
+part = "chr/solar_beast_m/rust-swift/upper.part.glb"
+
+[[row]]
+id = 49075
+model = 1723
+body = 5
+part = "chr/solar_human_f/rust-swift/lower.part.glb"
+
+[[row]]
+id = 49076
+model = 1723
+body = 6
+part = "chr/solar_human_m/rust-swift/lower.part.glb"
+
+[[row]]
+id = 49077
+model = 1723
+body = 7
+part = "chr/solar_beast_f/rust-swift/lower.part.glb"
+
+[[row]]
+id = 49078
+model = 1723
+body = 8
+part = "chr/solar_beast_m/rust-swift/lower.part.glb"
+
+[[row]]
+id = 49081
+model = 1724
+body = 1
+part = "chr/human_f/starter/mist-listener/upper.part.glb"
+
+[[row]]
+id = 49082
+model = 1724
+body = 2
+part = "chr/lunar_human_m/mist-listener/upper.part.glb"
+
+[[row]]
+id = 49083
+model = 1724
+body = 3
+part = "chr/lunar_elf_f/mist-listener/upper.part.glb"
+
+[[row]]
+id = 49084
+model = 1724
+body = 4
+part = "chr/lunar_elf_m/mist-listener/upper.part.glb"
+
+[[row]]
+id = 49091
+model = 1725
+body = 1
+part = "chr/human_f/starter/mist-listener/lower.part.glb"
+
+[[row]]
+id = 49092
+model = 1725
+body = 2
+part = "chr/lunar_human_m/mist-listener/lower.part.glb"
+
+[[row]]
+id = 49093
+model = 1725
+body = 3
+part = "chr/lunar_elf_f/mist-listener/lower.part.glb"
+
+[[row]]
+id = 49094
+model = 1725
+body = 4
+part = "chr/lunar_elf_m/mist-listener/lower.part.glb"
+
+[[row]]
+id = 49105
+model = 1726
+body = 5
+part = "chr/solar_human_f/cairn-reader/upper.part.glb"
+
+[[row]]
+id = 49106
+model = 1726
+body = 6
+part = "chr/solar_human_m/cairn-reader/upper.part.glb"
+
+[[row]]
+id = 49107
+model = 1726
+body = 7
+part = "chr/solar_beast_f/cairn-reader/upper.part.glb"
+
+[[row]]
+id = 49108
+model = 1726
+body = 8
+part = "chr/solar_beast_m/cairn-reader/upper.part.glb"
+
+[[row]]
+id = 49115
+model = 1727
+body = 5
+part = "chr/solar_human_f/cairn-reader/lower.part.glb"
+
+[[row]]
+id = 49116
+model = 1727
+body = 6
+part = "chr/solar_human_m/cairn-reader/lower.part.glb"
+
+[[row]]
+id = 49117
+model = 1727
+body = 7
+part = "chr/solar_beast_f/cairn-reader/lower.part.glb"
+
+[[row]]
+id = 49118
+model = 1727
+body = 8
+part = "chr/solar_beast_m/cairn-reader/lower.part.glb"
+
+[[row]]
+id = 49121
+model = 1728
+body = 1
+part = "chr/human_f/starter/peat-cantor/upper.part.glb"
+
+[[row]]
+id = 49122
+model = 1728
+body = 2
+part = "chr/lunar_human_m/peat-cantor/upper.part.glb"
+
+[[row]]
+id = 49123
+model = 1728
+body = 3
+part = "chr/lunar_elf_f/peat-cantor/upper.part.glb"
+
+[[row]]
+id = 49124
+model = 1728
+body = 4
+part = "chr/lunar_elf_m/peat-cantor/upper.part.glb"
+
+[[row]]
+id = 49131
+model = 1729
+body = 1
+part = "chr/human_f/starter/peat-cantor/lower.part.glb"
+
+[[row]]
+id = 49132
+model = 1729
+body = 2
+part = "chr/lunar_human_m/peat-cantor/lower.part.glb"
+
+[[row]]
+id = 49133
+model = 1729
+body = 3
+part = "chr/lunar_elf_f/peat-cantor/lower.part.glb"
+
+[[row]]
+id = 49134
+model = 1729
+body = 4
+part = "chr/lunar_elf_m/peat-cantor/lower.part.glb"
+
+[[row]]
+id = 49145
+model = 1730
+body = 5
+part = "chr/solar_human_f/golden-chime/upper.part.glb"
+
+[[row]]
+id = 49146
+model = 1730
+body = 6
+part = "chr/solar_human_m/golden-chime/upper.part.glb"
+
+[[row]]
+id = 49147
+model = 1730
+body = 7
+part = "chr/solar_beast_f/golden-chime/upper.part.glb"
+
+[[row]]
+id = 49148
+model = 1730
+body = 8
+part = "chr/solar_beast_m/golden-chime/upper.part.glb"
+
+[[row]]
+id = 49155
+model = 1731
+body = 5
+part = "chr/solar_human_f/golden-chime/lower.part.glb"
+
+[[row]]
+id = 49156
+model = 1731
+body = 6
+part = "chr/solar_human_m/golden-chime/lower.part.glb"
+
+[[row]]
+id = 49157
+model = 1731
+body = 7
+part = "chr/solar_beast_f/golden-chime/lower.part.glb"
+
+[[row]]
+id = 49158
+model = 1731
+body = 8
+part = "chr/solar_beast_m/golden-chime/lower.part.glb"
+
+[[row]]
+id = 50200
+model = 2100
+body = 0
+plug = "item/melee/spring-crew/fin-sabre.csplug"
+
+[[row]]
+id = 50201
+model = 2101
+body = 0
+plug = "item/shields/spring-crew/pale-basin.csplug"
+
+[[row]]
+id = 50202
+model = 2102
+body = 0
+plug = "item/melee/spring-crew/spring-fork.csplug"
+
+[[row]]
+id = 50203
+model = 2103
+body = 0
+plug = "item/melee/spring-crew/brine-awl.csplug"
+
+[[row]]
+id = 50204
+model = 2104
+body = 0
+plug = "item/melee/spring-crew/brine-awl-left.csplug"
+
+[[row]]
+id = 50205
+model = 2105
+body = 0
+plug = "item/bows/spring-crew/comb-bow.csplug"
+
+[[row]]
+id = 50206
+model = 2106
+body = 0
+plug = "item/melee/spring-crew/well-crook.csplug"
+
+[[row]]
+id = 50207
+model = 2107
+body = 0
+plug = "item/melee/spring-crew/float-mallet.csplug"
+
+[[row]]
+id = 50208
+model = 2108
+body = 0
+plug = "item/melee/spring-crew/shelf-cutter.csplug"
+
+[[row]]
+id = 50209
+model = 2109
+body = 0
+plug = "item/shields/spring-crew/rose-basin.csplug"
+
+[[row]]
+id = 50210
+model = 2110
+body = 0
+plug = "item/melee/spring-crew/channel-bill.csplug"
+
+[[row]]
+id = 50211
+model = 2111
+body = 0
+plug = "item/melee/spring-crew/vent-spur.csplug"
+
+[[row]]
+id = 50212
+model = 2112
+body = 0
+plug = "item/melee/spring-crew/vent-spur-left.csplug"
+
+[[row]]
+id = 50213
+model = 2113
+body = 0
+plug = "item/bows/spring-crew/gauge-reflex.csplug"
+
+[[row]]
+id = 50214
+model = 2114
+body = 0
+plug = "item/melee/spring-crew/bead-staff.csplug"
+
+[[row]]
+id = 50215
+model = 2115
+body = 0
+plug = "item/melee/spring-crew/vent-hammer.csplug"
+
+[[row]]
+id = 59001
+model = 2116
+body = 1
+part = "chr/human_f/starter/salt-hinge/upper.part.glb"
+
+[[row]]
+id = 59002
+model = 2116
+body = 2
+part = "chr/lunar_human_m/salt-hinge/upper.part.glb"
+
+[[row]]
+id = 59003
+model = 2116
+body = 3
+part = "chr/lunar_elf_f/salt-hinge/upper.part.glb"
+
+[[row]]
+id = 59004
+model = 2116
+body = 4
+part = "chr/lunar_elf_m/salt-hinge/upper.part.glb"
+
+[[row]]
+id = 59011
+model = 2117
+body = 1
+part = "chr/human_f/starter/salt-hinge/lower.part.glb"
+
+[[row]]
+id = 59012
+model = 2117
+body = 2
+part = "chr/lunar_human_m/salt-hinge/lower.part.glb"
+
+[[row]]
+id = 59013
+model = 2117
+body = 3
+part = "chr/lunar_elf_f/salt-hinge/lower.part.glb"
+
+[[row]]
+id = 59014
+model = 2117
+body = 4
+part = "chr/lunar_elf_m/salt-hinge/lower.part.glb"
+
+[[row]]
+id = 59025
+model = 2118
+body = 5
+part = "chr/solar_human_f/rose-keel/upper.part.glb"
+
+[[row]]
+id = 59026
+model = 2118
+body = 6
+part = "chr/solar_human_m/rose-keel/upper.part.glb"
+
+[[row]]
+id = 59027
+model = 2118
+body = 7
+part = "chr/solar_beast_f/rose-keel/upper.part.glb"
+
+[[row]]
+id = 59028
+model = 2118
+body = 8
+part = "chr/solar_beast_m/rose-keel/upper.part.glb"
+
+[[row]]
+id = 59035
+model = 2119
+body = 5
+part = "chr/solar_human_f/rose-keel/lower.part.glb"
+
+[[row]]
+id = 59036
+model = 2119
+body = 6
+part = "chr/solar_human_m/rose-keel/lower.part.glb"
+
+[[row]]
+id = 59037
+model = 2119
+body = 7
+part = "chr/solar_beast_f/rose-keel/lower.part.glb"
+
+[[row]]
+id = 59038
+model = 2119
+body = 8
+part = "chr/solar_beast_m/rose-keel/lower.part.glb"
+
+[[row]]
+id = 59041
+model = 2120
+body = 1
+part = "chr/human_f/starter/tide-runner/upper.part.glb"
+
+[[row]]
+id = 59042
+model = 2120
+body = 2
+part = "chr/lunar_human_m/tide-runner/upper.part.glb"
+
+[[row]]
+id = 59043
+model = 2120
+body = 3
+part = "chr/lunar_elf_f/tide-runner/upper.part.glb"
+
+[[row]]
+id = 59044
+model = 2120
+body = 4
+part = "chr/lunar_elf_m/tide-runner/upper.part.glb"
+
+[[row]]
+id = 59051
+model = 2121
+body = 1
+part = "chr/human_f/starter/tide-runner/lower.part.glb"
+
+[[row]]
+id = 59052
+model = 2121
+body = 2
+part = "chr/lunar_human_m/tide-runner/lower.part.glb"
+
+[[row]]
+id = 59053
+model = 2121
+body = 3
+part = "chr/lunar_elf_f/tide-runner/lower.part.glb"
+
+[[row]]
+id = 59054
+model = 2121
+body = 4
+part = "chr/lunar_elf_m/tide-runner/lower.part.glb"
+
+[[row]]
+id = 59065
+model = 2122
+body = 5
+part = "chr/solar_human_f/ochre-track/upper.part.glb"
+
+[[row]]
+id = 59066
+model = 2122
+body = 6
+part = "chr/solar_human_m/ochre-track/upper.part.glb"
+
+[[row]]
+id = 59067
+model = 2122
+body = 7
+part = "chr/solar_beast_f/ochre-track/upper.part.glb"
+
+[[row]]
+id = 59068
+model = 2122
+body = 8
+part = "chr/solar_beast_m/ochre-track/upper.part.glb"
+
+[[row]]
+id = 59075
+model = 2123
+body = 5
+part = "chr/solar_human_f/ochre-track/lower.part.glb"
+
+[[row]]
+id = 59076
+model = 2123
+body = 6
+part = "chr/solar_human_m/ochre-track/lower.part.glb"
+
+[[row]]
+id = 59077
+model = 2123
+body = 7
+part = "chr/solar_beast_f/ochre-track/lower.part.glb"
+
+[[row]]
+id = 59078
+model = 2123
+body = 8
+part = "chr/solar_beast_m/ochre-track/lower.part.glb"
+
+[[row]]
+id = 59081
+model = 2124
+body = 1
+part = "chr/human_f/starter/pale-vent/upper.part.glb"
+
+[[row]]
+id = 59082
+model = 2124
+body = 2
+part = "chr/lunar_human_m/pale-vent/upper.part.glb"
+
+[[row]]
+id = 59083
+model = 2124
+body = 3
+part = "chr/lunar_elf_f/pale-vent/upper.part.glb"
+
+[[row]]
+id = 59084
+model = 2124
+body = 4
+part = "chr/lunar_elf_m/pale-vent/upper.part.glb"
+
+[[row]]
+id = 59091
+model = 2125
+body = 1
+part = "chr/human_f/starter/pale-vent/lower.part.glb"
+
+[[row]]
+id = 59092
+model = 2125
+body = 2
+part = "chr/lunar_human_m/pale-vent/lower.part.glb"
+
+[[row]]
+id = 59093
+model = 2125
+body = 3
+part = "chr/lunar_elf_f/pale-vent/lower.part.glb"
+
+[[row]]
+id = 59094
+model = 2125
+body = 4
+part = "chr/lunar_elf_m/pale-vent/lower.part.glb"
+
+[[row]]
+id = 59105
+model = 2126
+body = 5
+part = "chr/solar_human_f/ochre-well/upper.part.glb"
+
+[[row]]
+id = 59106
+model = 2126
+body = 6
+part = "chr/solar_human_m/ochre-well/upper.part.glb"
+
+[[row]]
+id = 59107
+model = 2126
+body = 7
+part = "chr/solar_beast_f/ochre-well/upper.part.glb"
+
+[[row]]
+id = 59108
+model = 2126
+body = 8
+part = "chr/solar_beast_m/ochre-well/upper.part.glb"
+
+[[row]]
+id = 59115
+model = 2127
+body = 5
+part = "chr/solar_human_f/ochre-well/lower.part.glb"
+
+[[row]]
+id = 59116
+model = 2127
+body = 6
+part = "chr/solar_human_m/ochre-well/lower.part.glb"
+
+[[row]]
+id = 59117
+model = 2127
+body = 7
+part = "chr/solar_beast_f/ochre-well/lower.part.glb"
+
+[[row]]
+id = 59118
+model = 2127
+body = 8
+part = "chr/solar_beast_m/ochre-well/lower.part.glb"
+
+[[row]]
+id = 59121
+model = 2128
+body = 1
+part = "chr/human_f/starter/pearl-vigil/upper.part.glb"
+
+[[row]]
+id = 59122
+model = 2128
+body = 2
+part = "chr/lunar_human_m/pearl-vigil/upper.part.glb"
+
+[[row]]
+id = 59123
+model = 2128
+body = 3
+part = "chr/lunar_elf_f/pearl-vigil/upper.part.glb"
+
+[[row]]
+id = 59124
+model = 2128
+body = 4
+part = "chr/lunar_elf_m/pearl-vigil/upper.part.glb"
+
+[[row]]
+id = 59131
+model = 2129
+body = 1
+part = "chr/human_f/starter/pearl-vigil/lower.part.glb"
+
+[[row]]
+id = 59132
+model = 2129
+body = 2
+part = "chr/lunar_human_m/pearl-vigil/lower.part.glb"
+
+[[row]]
+id = 59133
+model = 2129
+body = 3
+part = "chr/lunar_elf_f/pearl-vigil/lower.part.glb"
+
+[[row]]
+id = 59134
+model = 2129
+body = 4
+part = "chr/lunar_elf_m/pearl-vigil/lower.part.glb"
+
+[[row]]
+id = 59145
+model = 2130
+body = 5
+part = "chr/solar_human_f/rose-register/upper.part.glb"
+
+[[row]]
+id = 59146
+model = 2130
+body = 6
+part = "chr/solar_human_m/rose-register/upper.part.glb"
+
+[[row]]
+id = 59147
+model = 2130
+body = 7
+part = "chr/solar_beast_f/rose-register/upper.part.glb"
+
+[[row]]
+id = 59148
+model = 2130
+body = 8
+part = "chr/solar_beast_m/rose-register/upper.part.glb"
+
+[[row]]
+id = 59155
+model = 2131
+body = 5
+part = "chr/solar_human_f/rose-register/lower.part.glb"
+
+[[row]]
+id = 59156
+model = 2131
+body = 6
+part = "chr/solar_human_m/rose-register/lower.part.glb"
+
+[[row]]
+id = 59157
+model = 2131
+body = 7
+part = "chr/solar_beast_f/rose-register/lower.part.glb"
+
+[[row]]
+id = 59158
+model = 2131
+body = 8
+part = "chr/solar_beast_m/rose-register/lower.part.glb"

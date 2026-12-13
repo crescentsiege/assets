@@ -1,5 +1,5 @@
 """Live HUD windows bound by spec 29. Values are supplied by the world session."""
-from layouts import GOLD, MUTED, bar, control, entry, group, img, inset, label, panel, scroll
+from layouts import GOLD, MUTED, bar, control, entry, group, img, inset, label, node, panel, scroll
 
 
 def health_layers(x, y, width, height):
@@ -52,6 +52,33 @@ def messages(chat):
     return group("chat" if chat else "info_box", 0, 0, w, h, *controls)
 
 
+def field_notice(style, mark):
+    name = "event_strip_" + style
+    width = 340 if style == "quest" else 258
+    button = control("btn_item", 0, 0, width, 38, "")
+    for face, caption in zip(button["children"], ("text_normal", "text_down", "text_on", "text_disable")):
+        if style == "quest":
+            text = label(caption, 43, 1, width-52, 36, "", 12)
+            text["single_line"] = False
+        else:
+            text = label(caption, 43, 3, 206, 32, "", 14)
+        face["children"] = [
+            node("image", "", 10, 7, 24, 24, texture=f"ui/charter/{mark}.ktx2", uv=[0, 0, 32, 32]),
+            text,
+        ]
+    fold = control("btn_fold", width, 0, 38, 38, "−", caption_size=16)
+    unfold = control("btn_unfold", width, 0, 38, 38, "+", caption_size=16)
+    return group(name, 0, 0, width+38, 38, button, dict(fold, hidden=True), dict(unfold, hidden=True))
+
+
+def event_content():
+    return group("event_content", 0, 0, 296, 164,
+                 panel("frame", 0, 0, 296, 164), inset(12, 12, 250, 140),
+                 dict(label("text_content", 23, 20, 228, 122, "", 14),
+                      single_line=False, valign="top"),
+                 scroll("scroll", 265, 14, 18, 136, True))
+
+
 def windows():
     target = group("target_bar", 0, 0, 344, 66, panel("frame", 0, 0, 344, 66, 24),
                    label("text_target", 22, 7, 268, 25, "", 14, "title", GOLD),
@@ -61,5 +88,7 @@ def windows():
                    img("separator", 236, 32, 244, 4, id="img_right"),
                    label("text_notice", 15, 2, 450, 29, "", 16, "title", GOLD, "centre"))
     buffs = group("buff_bar", 0, 0, 32, 32, img("slot.normal", 0, 0, 32, 32, id="img_bar"))
-    return {"hp_bar": vitals(), "target_bar": target, "buff_bar": buffs, "top_notice": notice,
+    return {"event_strip_quest": field_notice("quest", "parcel"),
+            "event_strip_notice": field_notice("notice", "seal"), "event_content": event_content(),
+            "hp_bar": vitals(), "target_bar": target, "buff_bar": buffs, "top_notice": notice,
             "chat": messages(True), "info_box": messages(False)}

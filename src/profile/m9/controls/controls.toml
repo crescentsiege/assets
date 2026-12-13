@@ -2,3 +2,7 @@
 layouts = 1
 slots = 8
 pages = 8
+
+[move]
+# Reed skippers and waxwing moths give way underfoot.
+npc_never_collide = [301, 302, 380, 381, 385]

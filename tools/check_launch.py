@@ -1,4 +1,5 @@
 """Rehearse launch progression from an empty journal with one purse and bag across six bands."""
+from spawn_geometry import centre
 import argparse
 from bisect import bisect_right
 import csv
@@ -7,6 +8,7 @@ import json
 import subprocess
 import tempfile
 from collections import Counter
+import sys
 from functools import cache
 from graphlib import TopologicalSorter
 from pathlib import Path
@@ -42,14 +44,16 @@ def events(slug):
     return read('src/'+server(slug)['events'])['event'] if 'events' in server(slug) else []
 
 def bellwater_grid():
+    sys.path.insert(0, str(ROOT / "src"))
+    from zones.boundaries import close_band
     # Conservative source rehearsal of the generated walk grid. Exclude entire
     # projected collision bounds, even where a doorway would allow passage.
     _,h=surface('reach')
     dx=np.maximum(abs(np.diff(h,axis=1)[:-1]),abs(np.diff(h,axis=1)[1:]))
     dz=np.maximum(abs(np.diff(h,axis=0)[:,:-1]),abs(np.diff(h,axis=0)[:,1:]))
     mask=np.hypot(dx,dz)<.83
-    mask[[0,-1],:]=False;mask[:,[0,-1]]=False
-    z,x=np.mgrid[.5:128,.5:128];bounds={}
+    close_band(mask, 15)
+    bounds={}
     for obj in read('package/zones/reach.zone.toml')['objects']:
         shape=obj['shape']
         # The zone publisher rasterises arch piers individually to keep the doorway open.
@@ -60,9 +64,14 @@ def bellwater_grid():
             bounds[shape]=None if not len(mesh) else (mesh.min(axis=(0,1)),mesh.max(axis=(0,1)))
         if bounds[shape] is None:continue
         lo,hi=bounds[shape];cx,_,cz=obj['position'];_,y,_,w=obj['rotation']
+        sx,_,sz=obj.get('scale',(1,1,1))
+        radius=math.ceil(math.hypot(max(abs(lo[0]),abs(hi[0]))*sx,max(abs(lo[2]),abs(hi[2]))*sz)+2)
+        left,right=max(0,int(cx)-radius),min(mask.shape[1],int(cx)+radius+1)
+        top,bottom=max(0,int(cz)-radius),min(mask.shape[0],int(cz)+radius+1)
+        z,x=np.mgrid[top:bottom,left:right]+.5
         xx=(x-cx)*(1-2*y*y)-(z-cz)*2*y*w;zz=(x-cx)*2*y*w+(z-cz)*(1-2*y*y)
-        sx,_,sz=obj['scale']
-        mask &= ~((xx>lo[0]*sx-.5)&(xx<hi[0]*sx+.5)&(zz>lo[2]*sz-.5)&(zz<hi[2]*sz+.5))
+        sx,_,sz=obj.get('scale',(1,1,1))
+        mask[top:bottom,left:right] &= ~((xx>lo[0]*sx-.5)&(xx<hi[0]*sx+.5)&(zz>lo[2]*sz-.5)&(zz<hi[2]*sz+.5))
     return mask
 
 @cache
@@ -89,7 +98,7 @@ def access():
         seen=accessible(slug);world=server(slug)
         assert {b['nation'] for b in world['bind']}=={1,2}
         assert all(in_range(seen,b['position'],1) for b in world['bind'])
-        templates={s['template'] for s in world['spawn'] if in_range(seen,s['position'],2)}
+        templates={s['template'] for s in world['spawn'] if in_range(seen,centre(s),2)}
         if i:
             prev_id,prev,_=ROUTES[i-1]
             for start,end,dest in [(prev,slug,zone),(slug,prev,prev_id)]:
@@ -100,7 +109,7 @@ def access():
         for q in qs:
             definition=quests[q];assert set(graph[q])<=done
             origin='reach' if q==2 else slug
-            givers={s['template'] for s in server(origin)['spawn'] if in_range(accessible(origin),s['position'],2)}
+            givers={s['template'] for s in server(origin)['spawn'] if in_range(accessible(origin),centre(s),2)}
             assert set(giver_templates(definition))<=givers,(q,'giver')
             for step in (s for s in data('quest_steps') if s['quest']==q):
                 assert step['npc'] in templates,(q,'hand-in')
@@ -218,7 +227,7 @@ def travel(n,c,seed_offset=0,repairs=None,observe=None,curve=None):
             while level(xp,curve)<30:
                 fight(372);cap_hunts+=1
             recipe=next(r for r in data('service_recipes') if r['service']==3 and r['id']==hands[0]-1599)
-            assert level(xp,curve)==30 and bag[1133] and cash>=recipe['cost']
+            assert level(xp,curve)>=items[recipe['success']['change_to']]['level_min'] and bag[1133] and cash>=recipe['cost']
             cash-=recipe['cost'];spent+=recipe['cost'];bag[1133]-=1;bag[hands[0]]-=1;bag[recipe['success']['change_to']]+=1
         repair = repairs[slug] if repairs else 0
         assert cash >= repair, (slug, n, c, cash, repair)
@@ -228,8 +237,7 @@ def travel(n,c,seed_offset=0,repairs=None,observe=None,curve=None):
         ledger.append((n,c,slug,before,xp,level(xp,curve),cash-start_cash+spent,spent,cash,len(done),journal_xp,gate_hunts,cap_hunts))
     ceiling=data('levels')[-1]['experience']-1
     assert done=={q for _,_,qs in ROUTES for q in qs} and xp<=ceiling
-    while xp<ceiling:xp=gained(xp,mobs[372]['experience'])
-    assert xp==ceiling and level(xp,curve)==30 and gained(xp,1000000)==ceiling
+    assert level(ceiling, curve) == level_cap() and gained(ceiling, 1) == ceiling
     return ledger
 
 def party():
@@ -266,15 +274,25 @@ def party():
     return results
 
 def skill_spending():
-    lua = 'local r=dofile(arg[1]).level_rewards; for l=1,30 do print(r({},l).skill_points) end'
-    grants = list(map(int, subprocess.check_output(
-        ['lua','-',str(ROOT/'package/profile/rules/level_rewards.luau')],input=lua,text=True).splitlines()))
+    cap = level_cap()
+    lua = '''
+local rewards = dofile(arg[1]).level_rewards
+for level = 1, tonumber(arg[2]) do
+    local grant = rewards({}, level)
+    print(grant.stat_points, grant.skill_points)
+end
+'''
+    lines = subprocess.check_output(['lua', '-', str(ROOT/'package/profile/rules/level_rewards.luau'), str(cap)],
+                                    input=lua, text=True).splitlines()
+    pools = [tuple(map(int, line.split())) for line in lines]
+    assert pools == [(2, int(lvl % 2 == 0)) for lvl in range(1, cap + 1)]
+    grants = [skill_points for _, skill_points in pools]
     pages, skills = index('skill_pages'), data('skills')
     ledger = []
     for job in range(1,5):
         eligible = sorted(page for page,row in pages.items() if job in row['classes'])
-        kit = [row for row in skills if row['classes']==[job]]
-        assert len(eligible)==2 and len(kit)==12
+        kit = [row for row in skills if job in row['classes']]
+        assert len(eligible)==2 and len(kit)==14
         for page in eligible:
             assert pages[page]['max']==7 and pages[page]['cap_level']
             assert sorted(s['required'] for s in kit if s.get('page')==page)==[1,2,3,5,7]
@@ -303,13 +321,13 @@ def skill_spending():
                        (allocations[s['page']] if s.get('page') else level)]
                 if level==1:assert len(known)==2
                 if level==14 and scheme!='split':assert max(allocations.values())==7 and len(known)==7
-                if level>=28:assert len(known)==12
+                if level>=28:assert len(known)==12 + int(level >= 34) + int(level >= 44)
                 ledger.append((job,scheme,level,balance,*[allocations[p] for p in eligible],len(known)))
-            assert balance==1 and min(allocations[p] for p in eligible)==7
+            assert balance==sum(grants)-14 and min(allocations[p] for p in eligible)==7
             wrong=next(p for p in pages if p not in eligible)
             previous=(dict(allocations),balance)
             for page,count in ((wrong,1),(15,1),(eligible[0],1),(eligible[1],2),(eligible[0],0)):
-                assert not spend(page,count,30)
+                assert not spend(page,count,cap)
             assert previous==(dict(allocations),balance)
     return ledger
 
@@ -468,7 +486,7 @@ def main(destination=None):
         write_report(destination,'combat',DRILL_HEADER,combat)
         write_report(destination,'party','quest,monster,kill counter,credited,excluded,personal needs',party_rows)
         write_report(destination,'gear','tier first id,fits,hand meshes,minimum worn,maximum worn,compatible halves tested',gear)
-    print('Launch depth: six reachable bands, 64 one-time contracts, 48 player skills, 320 fitted garments, 70 hand meshes, 176 equipment icons, eight continuous runs and seven party cases.')
+    print('Launch depth: six reachable bands, 64 one-time contracts, 56 base-class skills, 320 fitted garments, 70 hand meshes, 176 equipment icons, eight continuous runs and seven party cases.')
     print('Combat: 256 paired trials per outfit, 48 band targets and tier gaps passed, eight continuous routes paid repairs and the level-30 proof.')
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__);cli.add_argument('--report',type=Path)

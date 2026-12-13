@@ -14,3 +14,13 @@ set=0
 min=[115,0]
 max=[256,256]
 set=1
+
+[[sound_sets]]
+loops = [{ sound = "sound/ambience/copper/settling-trickle.opus" }, {}, {}, {}]
+points = [{ sound = "sound/copper/pan-drip.opus", interval = 21 }, { sound = "sound/copper/splitter-chime.opus", interval = 68 }, {}, {}]
+music = "music/copper/water-on-copper.opus"
+
+[[sound_areas]]
+min = [503, 850]
+max = [969, 978]
+set = 2

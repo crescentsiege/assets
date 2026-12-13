@@ -8,7 +8,7 @@
 "quay.slot" = "Familiar harness"
 "quay.hatch.done" = "Something warm stirs in the reeds."
 "quay.keeper" = "Nim Tallow, Reed Keeper"
-"quay.hatch" = "Hatch a reed egg"
+"quay.hatch" = "Visit the reed nursery"
 "quay.supplies" = "Buy nursery supplies"
 "quay.broker" = "Fenn, Quay Factor"
 "quay.sale" = "Read sale notices"
@@ -26,7 +26,7 @@
 "quay.card.floodgate.text" = "Count to three before\nyou lift the iron.\nRecover 12 HP."
 "quay.fit1" = "Ferry Sounder"
 "quay.fit2" = "Kilnwright"
-"quay.skill970" = "Call the Wick Otter"
+"quay.skill970" = "Call Your Familiar"
 "quay.skill970.text" = "Call the companion in your worn harness."
 "quay.skill971" = "Send to the Reeds"
 "quay.skill971.text" = "Send your active companion back to its harness."
@@ -56,3 +56,31 @@
 
 "quay.fit1.text" = "Indigo ferry clothes of the Accord."
 "quay.fit2.text" = "Oat linen and Dominion bronze."
+
+"quay.name_tag" = "Copper Name Tag"
+"quay.name_tag_help" = "At the reed nursery, place a familiar harness in the first slot and this tag in the second. Enter the new name."
+"quay.stage_familiar" = "Place a familiar harness in the first slot."
+"quay.rename.confirm" = "Use the copper tag to give this familiar its new name?"
+"quay.rename.done" = "Nim fastens the new name to the harness."
+"quay.hatch.confirm" = "Hatch this egg for two copper?"
+"items.service.text_missing" = "Enter a name for the familiar."
+"familiars.name_invalid" = "Use 1 to 16 letters or digits for the familiar’s name."
+"familiars.name_taken" = "That familiar name is already in use."
+
+"quay.tidecrest" = "Tidecrest Otter"
+"quay.tidecrest_harness" = "Tidecrest Harness"
+"quay.tide_stone" = "Blue Tide Stone"
+"quay.tide_stone_help" = "Bring a stowed Wick Otter of level four or higher to Nim. Stage its harness and this stone to raise a Tidecrest."
+"quay.transform.confirm" = "Use the stone to transform your Wick Otter into a Tidecrest? Its name and growth carry over."
+"quay.transform.level" = "This stone needs a Wick Otter of level four or higher."
+"quay.transform.done" = "A pale crest rises along your companion’s crown."
+
+"quay.reedspoon" = "Reedspoon"
+
+"quay.reedspoon_egg" = "Speckled Reedspoon Egg"
+
+"quay.reedspoon_harness" = "Reedspoon Harness"
+
+"quay.sift" = "Sift the Reeds"
+
+"quay.sift_help" = "The reedspoon dips its bill and settles beside its keeper, restoring 6 mana."

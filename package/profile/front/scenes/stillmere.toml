@@ -2,7 +2,7 @@ zone = "zones/stillmere.cszone"
 time_of_day = 14.0
 camera = { fov = 0.88, near = 0.1, far = 250.0 }
 opening = "profile/front/camera/stillmere-0.toml"
-clips = { waiting = "idle", in_view = "idle", chosen = "idle" }
+clips = { waiting = "idle", in_view = "stance_idle", chosen = "emote" }
 plug_joints = { right = 17, left = 14, shield = 14 }
 slot_order = [0, 1, 2]
 create_order = [0, 1, 2]

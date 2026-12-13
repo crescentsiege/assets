@@ -76,17 +76,17 @@ texture = "ui/skin/enamel.ktx2"
 uv = [695, 275, 708, 288]
 
 [[root.children]]
-kind = "window"
-id = "base_head"
-rect = [0, 0, 427, 94]
-
-[[root.children.children]]
 kind = "image"
 id = "img_head_strip"
 rect = [8, 8, 419, 35]
 role = 0
 texture = "ui/skin/enamel.ktx2"
 uv = [859, 292, 1019, 340]
+
+[[root.children]]
+kind = "window"
+id = "base_head"
+rect = [0, 0, 427, 94]
 
 [[root.children.children]]
 kind = "text"

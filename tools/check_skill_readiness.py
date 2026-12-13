@@ -16,7 +16,8 @@ from check_provenance import require
 from entity_clips import clip_choices
 
 PACKAGE = Path(__file__).resolve().parents[1] / "package"
-CLASSES = {1: "Warrior", 2: "Rogue", 3: "Mage", 4: "Priest"}
+CLASSES = {1: "Warrior", 2: "Rogue", 3: "Mage", 4: "Priest",
+           5: "Breakwater Warden", 6: "Reed Courier", 7: "Kiln Seer", 8: "Tide Cantor"}
 STANCES = {1: "one_handed", 2: "shield", 3: "two_handed", 4: "dagger",
            5: "bow", 6: "staff", 7: "mace"}
 
@@ -69,6 +70,29 @@ def journal(strings, trees):
                     control(name, kind)
                     expected.add(name)
         require(visible == expected, f"class {cls}: training controls")
+    changes = rows("class_changes")
+    require(len(changes) == 4, "one commission per base class")
+    for row in changes:
+        base, promoted = row["from"], row["to"]
+        require(1 <= base <= 4 and promoted == base + 4 and row["level"] == 12 and row["offered"]
+                and not row["pages_reset"] and not row["money"], f"class {base}: commission")
+        inherited = {p for p, page in pages.items() if base in page["classes"]}
+        extended = {p for p, page in pages.items() if promoted in page["classes"]}
+        require(len(inherited) == 2 and extended == inherited | {base + 8}, f"class {base}: elective pages")
+        skill_book = rows("skills")
+        require(all(promoted in s["classes"] for s in skill_book if base in s["classes"]), "inherited skills")
+        require(all(promoted in item["classes"] for item in rows("items") if base in item.get("classes", [])),
+                "commission equipment")
+        require(indexed("classes")[promoted]["line"] == base, "promoted class line")
+        trial = indexed("quests")[140 + base]
+        require(trial["level_min"] == row["level"] and trial["classes"] == [base] and trial["repeat"] == "once",
+                "commission trial")
+        require({c["action"] for c in indexed("npc_menus")[trial["giver"][0]["template"]]["choices"]}
+                >= {"class_change", "quests"}, "trainer services")
+    dialog = read("ui/layouts/class_change.cslayout")["root"]
+    buttons = {n["id"] for n in dialog["children"] if n["kind"] == "button"}
+    labels = {n["id"] for n in dialog["children"] if n["kind"] == "text"}
+    require({"accept", "cancel", "ok"} <= buttons and {"info", "message", "warning"} <= labels, "commission dialog")
     for skill_id in (970, 971, 972):
         skill = indexed("skills")[skill_id]
         require(not skill["classes"], f"companion skill {skill_id} must allow every class")
@@ -135,7 +159,7 @@ def audit():
             continue
         if skill["id"] in (970, 971, 972):
             continue  # Shared journal commands, exercised by the nursery and guard checks.
-        (cls,) = skill["classes"]
+        cls = skill["classes"][0]
         sid = skill["id"]
         name = strings[skill["name"]]
         require(name and strings[skill["description"]].strip() and cls in trees[skill["tree"]]["classes"], str(sid))
@@ -190,7 +214,7 @@ def audit():
                             travel_8m_s=round(8 / flight, 3) if flight else "",
                             clips=" ".join(sorted(clips_used)), fx=" ".join(f"{k}={v}" for k,v in stages.items()),
                             sounds=" ".join(map(str, sorted(sounds))), icon=skill["icon"]))
-    require(Counter(r["role"] for r in records) == {role: 12 for role in CLASSES.values()}, "class coverage")
+    require(Counter(r["role"] for r in records) == {role: 14 if cls <= 4 else 2 for cls, role in CLASSES.items()}, "class coverage")
     require(len({r["icon"] for r in records}) == len(records), "skill icon reused")
     return records
 
@@ -209,4 +233,4 @@ if __name__ == "__main__":
         batch = [r for r in records if r["role"] == role]
         positive = [r["cast_s"] for r in batch if r["cast_s"]]
         print(f"{role}: {len(batch)} skills, {len(batch)-len(positive)} instant, "
-              f"{len(positive)} timed ({min(positive)}–{max(positive)} s).")
+              f"{len(positive)} timed.")

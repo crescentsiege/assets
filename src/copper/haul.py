@@ -4,8 +4,11 @@ import numpy as np
 from PIL import Image
 from sluices import P,ROOT,QUAY,GATE,LOW,HAUL,PANS,ground,distance,pan_edge
 sys.path.insert(0, str(ROOT/'src'))
+from zones import hunting
+from zones.boundaries import close_band, wall
 from zones.waygates import with_waygates
 from plant import SIZES
+from channels import dress
 STATIONS=(('ore-platform',39,39,16),('ore-hopper',47,49,32),('sample-bench',67,68,16),
           ('pump-shed',136,94,-24),('pump-wheel',130,97,0),('sample-bench',143,101,20),
           ('splitter-gate',202,173,42),('haul-beacon',199,189,-25))
@@ -57,6 +60,24 @@ def build():
             walk &= ~((u>=lo[0]*scale-.25)&(u<=hi[0]*scale+.25)&(v>=lo[2]*scale-.25)&(v<=hi[2]*scale+.25))
     beds=ROOT/'src/copper/beds.toml'
     if beds.exists():out.append(beds.read_text().rstrip())
+    walk = hunting.district("copper", walk, ground, out)
+    dress(out)
+    from stockyards import dress as yards
+    yards(out,walk)
+    from oxides import dress as cliffs
+    cliffs(out)
+    from cartmarks import dress as roadside
+    roadside(out)
+    from pinon import dress as trees
+    trees(out,walk)
+    from liners import dress as retaining_walls
+    retaining_walls(out)
+    from spoil import dress as ore
+    ore(out)
+    close_band(walk, 18)
+    # Do not leave isolated spawnable cells between successive trough hulls.
+    walk[1:-1,1:-1] &= walk[:-2,1:-1] | walk[2:,1:-1] | walk[1:-1,:-2] | walk[1:-1,2:]
+    out.append(wall(1024, 18))
     (P/'zones/copper.zone.toml').write_text(with_waygates('copper', '\n'.join(out)));Image.fromarray(np.uint8(walk)*255).save(ROOT/'src/zones/copper-walk.png')
     env=(P/'environment/reach.csenv').read_text()
     for old,new in {'#CCD4C8FF':'#E1CCAAFF','#82ABC9FF':'#96AFB9FF','#F4DEB8FF':'#F1C89DFF'}.items():env=env.replace(old,new)

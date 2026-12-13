@@ -1,0 +1,44 @@
+life = 0.53
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/road/rogue/skimming-cut.ktx2"]
+life = 0.53
+fade_in = 0.053000000000000005
+fade_out = 0.1325
+offset = [0, 0.16, 0]
+velocity = [0, 0.37735849056603776, 0]
+[part.billboard]
+board_count = 1
+width = 1.32
+height = 1.12
+grow = [0.3486792452830189, 0.2958490566037736]
+turn_axis = [0, 0, 1]
+turn_rate = 0.2830188679245283
+
+[[part]]
+kind = "particle"
+frames = ["fx/starter/rogue/mote-0.ktx2"]
+address = "clamp"
+blend = ["src_alpha", "one"]
+life = 0.40280000000000005
+fade_out = 0.10600000000000001
+offset = [0, 0.16, 0]
+[part.particle]
+max_particles = 24
+emit = "spread"
+burst = 4
+emit_interval = 0.06625
+size_min = 0.025
+size_max = 0.085
+life_min = 0.14
+life_max = 0.28
+box_min = [-0.22, -0.09, -0.12]
+box_max = [0.22, 0.09, 0.12]
+emit_direction = [0, 1, 0]
+spread = 80
+speed = 0.82
+gravity = 0.38
+keys = ["#d3dda3b0", "#6a947990", "#6a947900"]

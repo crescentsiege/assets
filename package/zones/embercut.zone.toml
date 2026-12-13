@@ -6,7 +6,7 @@ sub_cells_per_cell=8
 
 [[objects]]
 shape="obj/blocking/embercut/parapet.glb"
-position=[12.1208, 6.3443, 35.5191]
+position=[12.1208, 37.1588, 35.5191]
 rotation=[0, 0.9917812, 0, 0.1279456]
 scale=[1.6079, 1.227, 1.227]
 
@@ -114,13 +114,13 @@ scale=[1.6386, 0.909, 0.909]
 
 [[objects]]
 shape="obj/blocking/embercut/parapet.glb"
-position=[159.1493, 9.2802, 55.3737]
+position=[159.1493, 9.3454, 55.3737]
 rotation=[0, 0.9983044, 0, 0.0582092]
 scale=[1.4075, 1.0009, 1.0009]
 
 [[objects]]
 shape="obj/blocking/embercut/parapet.glb"
-position=[13.8701, 12.8368, 26.4032]
+position=[13.8701, 31.0197, 26.4032]
 rotation=[0, 0.9970786, 0, 0.0763818]
 scale=[1.0518, 1.1562, 1.1562]
 
@@ -228,7 +228,7 @@ scale=[1.0256, 0.9269, 0.9269]
 
 [[objects]]
 shape="obj/blocking/embercut/parapet.glb"
-position=[159.0962, 15.1513, 45.8671]
+position=[159.0962, 15.1944, 45.8671]
 rotation=[0, 0.9982518, 0, 0.0591048]
 scale=[1.5664, 1.0438, 1.0438]
 
@@ -300,37 +300,37 @@ scale=[1.5727, 0.9794, 0.9794]
 
 [[objects]]
 shape="obj/blocking/embercut/parapet.glb"
-position=[126.4353, 24.9626, 158.1678]
+position=[126.4353, 24.9613, 158.1678]
 rotation=[0, -0.1183167, 0, 0.9929759]
 scale=[1.3743, 1.1992, 1.1992]
 
 [[objects]]
 shape="obj/blocking/embercut/parapet.glb"
-position=[132.3517, 24.3046, 159.7848]
+position=[132.3517, 24.1667, 159.7848]
 rotation=[0, -0.1611044, 0, 0.9869374]
 scale=[1.2052, 1.2351, 1.2351]
 
 [[objects]]
 shape="obj/blocking/embercut/parapet.glb"
-position=[138.7323, 24.7758, 162.5206]
+position=[138.7323, 23.9289, 162.5206]
 rotation=[0, -0.2455977, 0, 0.9693718]
 scale=[1.3025, 1.2386, 1.2386]
 
 [[objects]]
 shape="obj/blocking/embercut/parapet.glb"
-position=[144.0234, 25.5282, 165.767]
+position=[144.0234, 23.1828, 165.767]
 rotation=[0, -0.2949682, 0, 0.9555071]
 scale=[1.9045, 0.8962, 0.8962]
 
 [[objects]]
 shape="obj/blocking/embercut/parapet.glb"
-position=[152.9378, 23.516, 171.92]
+position=[152.9378, 16.2688, 171.92]
 rotation=[0, -0.2732601, 0, 0.9619402]
 scale=[1.5692, 1.2062, 1.2062]
 
 [[objects]]
 shape="obj/blocking/embercut/parapet.glb"
-position=[159.5915, 22.5837, 175.0999]
+position=[159.5915, 14.1324, 175.0999]
 rotation=[0, -0.138678, 0, 0.9903375]
 scale=[1.8236, 0.8841, 0.8841]
 
@@ -384,55 +384,55 @@ scale=[1.7882, 0.8926, 0.8926]
 
 [[objects]]
 shape="obj/blocking/embercut/parapet.glb"
-position=[108.054, 31.6201, 159.5999]
+position=[108.054, 31.4622, 159.5999]
 rotation=[0, -0.3079914, 0, 0.9513891]
 scale=[1.5606, 1.0122, 1.0122]
 
 [[objects]]
 shape="obj/blocking/embercut/parapet.glb"
-position=[115.4755, 31.64, 164.1341]
+position=[115.4755, 29.4682, 164.1341]
 rotation=[0, -0.2179391, 0, 0.9759624]
 scale=[1.6875, 0.921, 0.921]
 
 [[objects]]
 shape="obj/blocking/embercut/parapet.glb"
-position=[123.0424, 31.6179, 166.8274]
+position=[123.0424, 27.1431, 166.8274]
 rotation=[0, -0.1271212, 0, 0.9918872]
 scale=[1.0992, 0.8824, 0.8824]
 
 [[objects]]
 shape="obj/blocking/embercut/parapet.glb"
-position=[128.7273, 30.8907, 168.2349]
+position=[128.7273, 24.7826, 168.2349]
 rotation=[0, -0.1270205, 0, 0.9919001]
 scale=[1.0804, 0.8699, 0.8699]
 
 [[objects]]
 shape="obj/blocking/embercut/parapet.glb"
-position=[133.8735, 31.4502, 169.8194]
+position=[133.8735, 23.209, 169.8194]
 rotation=[0, -0.1804356, 0, 0.9835868]
 scale=[1.9586, 1.1559, 1.1559]
 
 [[objects]]
 shape="obj/blocking/embercut/parapet.glb"
-position=[143.6863, 32.4353, 175.0392]
+position=[143.6863, 16.2395, 175.0392]
 rotation=[0, -0.2929757, 0, 0.9561199]
 scale=[1.4266, 1.1911, 1.1911]
 
 [[objects]]
 shape="obj/blocking/embercut/parapet.glb"
-position=[149.8714, 30.7899, 179.3803]
+position=[149.8714, 11.6206, 179.3803]
 rotation=[0, -0.2984653, 0, 0.9544205]
 scale=[1.8145, 1.122, 1.122]
 
 [[objects]]
 shape="obj/blocking/embercut/parapet.glb"
-position=[158.7187, 29.5435, 184.3164]
+position=[158.7187, 9.1167, 184.3164]
 rotation=[0, -0.1627727, 0, 0.9866636]
 scale=[1.1211, 0.9853, 0.9853]
 
 [[objects]]
 shape="obj/blocking/embercut/parapet.glb"
-position=[163.496, 29.1097, 185.2737]
+position=[163.496, 8.5544, 185.2737]
 rotation=[0, -0.0155115, 0, 0.9998797]
 scale=[1.9306, 1.1671, 1.1671]
 
@@ -1044,7 +1044,7 @@ scale=[0.63, 0.63, 0.63]
 
 [[objects]]
 shape="obj/blocking/embercut/wash-stones.glb"
-position=[162.0, 7.8264, 77.0]
+position=[162.0, 8.4372, 77.0]
 rotation=[0, 0.9981348, 0, 0.0610485]
 scale=[0.96, 0.96, 0.96]
 
@@ -1674,6 +1674,192 @@ rotation=[0, 0.1305262, 0, 0.9914449]
 scale=[0.78, 0.78, 0.78]
 event_id=902
 
+[[objects]]
+shape="obj/blocking/embercut/awning.glb"
+position=[219.0, 12.2059, 169.0]
+rotation=[0, 0.258819, 0, 0.9659258]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/terrace/wire-mast.glb"
+position=[240.0, 12.6974, 149.0]
+rotation=[0, 0.0, 0, 1.0]
+scale=[0.9, 0.9, 0.9]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[224.0, 12.4353, 170.0]
+rotation=[0, 0.1305262, 0, 0.9914449]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[244.0, 15.2262, 141.0]
+rotation=[0, 0.258819, 0, 0.9659258]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/awning.glb"
+position=[309.0, 15.3551, 199.0]
+rotation=[0, 0.3338069, 0, 0.9426415]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/terrace/wire-mast.glb"
+position=[330.0, 14.4287, 179.0]
+rotation=[0, 0.1478094, 0, 0.9890159]
+scale=[0.9, 0.9, 0.9]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[314.0, 15.2687, 200.0]
+rotation=[0, 0.2249511, 0, 0.9743701]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/forge.glb"
+position=[303.0, 15.941, 209.0]
+rotation=[0, 0.3007058, 0, 0.953717]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/ferry/quench-trough.glb"
+position=[312.0, 16.1447, 208.0]
+rotation=[0, 0.4617486, 0, 0.8870108]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/awning.glb"
+position=[493.0, 12.8795, 333.0]
+rotation=[0, 0.4067366, 0, 0.9135455]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/terrace/wire-mast.glb"
+position=[514.0, 13.0567, 313.0]
+rotation=[0, 0.2923717, 0, 0.9563048]
+scale=[0.9, 0.9, 0.9]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[498.0, 12.7379, 334.0]
+rotation=[0, 0.3173047, 0, 0.9483237]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[518.0, 18.2304, 305.0]
+rotation=[0, 0.258819, 0, 0.9659258]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/awning.glb"
+position=[553.0, 16.3173, 439.0]
+rotation=[0, 0.4771588, 0, 0.8788171]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/terrace/wire-mast.glb"
+position=[574.0, 15.8255, 419.0]
+rotation=[0, 0.4305111, 0, 0.9025853]
+scale=[0.9, 0.9, 0.9]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[558.0, 16.2728, 440.0]
+rotation=[0, 0.4067366, 0, 0.9135455]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/forge.glb"
+position=[547.0, 16.4622, 449.0]
+rotation=[0, 0.3007058, 0, 0.953717]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/ferry/quench-trough.glb"
+position=[556.0, 16.3772, 448.0]
+rotation=[0, 0.4617486, 0, 0.8870108]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/awning.glb"
+position=[733.0, 16.2007, 619.0]
+rotation=[0, 0.544639, 0, 0.8386706]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/terrace/wire-mast.glb"
+position=[754.0, 15.7602, 599.0]
+rotation=[0, 0.5591929, 0, 0.8290376]
+scale=[0.9, 0.9, 0.9]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[738.0, 16.2661, 620.0]
+rotation=[0, 0.4924236, 0, 0.8703557]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[758.0, 16.1259, 591.0]
+rotation=[0, 0.258819, 0, 0.9659258]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/awning.glb"
+position=[884.0, 18.6816, 834.0]
+rotation=[0, 0.6087614, 0, 0.7933533]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/terrace/wire-mast.glb"
+position=[905.0, 16.0263, 814.0]
+rotation=[0, 0.6755902, 0, 0.7372773]
+scale=[0.9, 0.9, 0.9]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[889.0, 17.3038, 835.0]
+rotation=[0, 0.5735764, 0, 0.819152]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/forge.glb"
+position=[878.0, 25.1084, 844.0]
+rotation=[0, 0.3007058, 0, 0.953717]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/ferry/quench-trough.glb"
+position=[887.0, 21.5333, 843.0]
+rotation=[0, 0.4617486, 0, 0.8870108]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/awning.glb"
+position=[992.0, 21.0436, 933.0]
+rotation=[0, 0.6691306, 0, 0.7431448]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/terrace/wire-mast.glb"
+position=[1013.0, 18.5021, 913.0]
+rotation=[0, 0.777146, 0, 0.6293204]
+scale=[0.9, 0.9, 0.9]
+
+[[objects]]
+shape="obj/blocking/supply-chest.glb"
+position=[997.0, 19.41, 934.0]
+rotation=[0, 0.649448, 0, 0.760406]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/blocking/embercut/wash-stones.glb"
+position=[1017.0, 23.203, 905.0]
+rotation=[0, 0.258819, 0, 0.9659258]
+scale=[1.0, 1.0, 1.0]
+
 [[sound_sets]]
 loops=[{sound="sound/ambience/sedge/sedge-wind.opus"},{},{},{}]
 
@@ -1682,12 +1868,12 @@ loops=[{sound="sound/ambience/sedge/sedge-wind.opus"},{sound="sound/ambience/cha
 
 [[sound_areas]]
 min=[0,0]
-max=[192,86]
+max=[1152,86]
 set=0
 
 [[sound_areas]]
 min=[0,102]
-max=[192,192]
+max=[1152,1152]
 set=0
 
 [[sound_areas]]
@@ -1697,7 +1883,7 @@ set=0
 
 [[sound_areas]]
 min=[116,86]
-max=[192,102]
+max=[1152,102]
 set=0
 
 [[sound_areas]]
@@ -1705,13 +1891,19 @@ min=[98,86]
 max=[116,102]
 set=1
 
+[[walls]]
+points = [[18, 18], [1134, 18], [1134, 1134], [18, 1134], [18, 18]]
+facing = "right"
+arrival = true
+
+
 [[objects]]
 shape = "obj/blocking/waygates/sedge-dominion.glb"
 position = [31, 5.08699, 56]
 rotation = [0, 0.99424483, 0, 0.10713175]
 
 [[object_effects]]
-object = 278
+object = 309
 effect = "fx/travel/threshold.cseffect"
 offset = [0, 1.65, 0]
 
@@ -1727,7 +1919,7 @@ position = [142, 22.13217, 103]
 rotation = [0, -0.32061299, 0, 0.94721028]
 
 [[object_effects]]
-object = 279
+object = 310
 effect = "fx/travel/threshold.cseffect"
 offset = [0, 1.65, 0]
 

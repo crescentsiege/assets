@@ -98,7 +98,7 @@ def correspondence():
             lines.append(group(("group_remove_mail" if delete else "group_mail")+f"{i:02}",7,12+i*35,632,34,*controls))
         if delete:
             lines+=actions((("btn_remove_check_all","Select all"),("btn_remove_pre","Previous"),("btn_remove_next","Next"),
-                            ("btn_remove_delete","Remove"),("btn_remove_close","Close")),8,338,636)
+                            ("btn_remove_delete","Remove")),8,338,636)
             lines.append(label("str_remove_page",16,298,210,31,""))
         else:
             lines+=actions((("btn_pre","Previous"),("btn_next","Next")),350,325,289)
@@ -128,14 +128,15 @@ def rooms():
     for key,title,choices in (("name_change_ok","Registry reply",(("btn_ok","Close"),)),
                               ("name_change_confirm","Confirm new name",(("btn_ok","Confirm"),("btn_cancel","Cancel")))):
         nickname.append(sheet(key,title,414,202,[multiline("text_01",29,66,355,58),*actions(choices,87,140,296)]))
+    room_actions = actions((("btn_secret_change","Change code"),("btn_small","Fold"),("btn_cancel","Leave room")),26,447,581)
+    room_actions[0]["children"][-1]["id"] = "text_btn_secret"
     room=[img("header_band",24,65,625,33,id="img_room_name_bg"),label("text_room_name",35,66,363,29,""),
           label("text_user_now_count",419,67,201,27,""),img("separator",23,105,622,5,id="img_move"),
           multiline("text_chat",30,129,392,173),scroll("scr_main",431,127,18,177,True),
           multiline("exit_user_name",465,129,132,173),scroll("scr_id",615,127,18,177,True),
           entry("edit_chat",28,325,413),label("text_name",465,328,158,30,""),img("inset",27,381,386,51,id="img_seret_bg"),
           label("text_secret",37,388,79,29,"Code"),entry("exit_room_secret",118,387,155,True),
-          label("text_btn_secret",282,392,121,27,""),img("separator",609,479,25,5,id="img_size_change"),
-          *actions((("btn_secret_change","Change code"),("btn_small","Fold"),("btn_cancel","Leave room")),26,447,581)]
+          img("separator",609,479,25,5,id="img_size_change"),*room_actions]
     return nickname+[sheet("room","Crew room",675,501,room),
             sheet("room_create","Open a crew room",463,301,[label("",26,72,121,29,"Room name"),entry("edit_room_name",152,65,279),
                   label("",26,126,121,29,"Capacity"),entry("edit_limit",152,122,91),label("",26,177,121,29,"Passcode"),

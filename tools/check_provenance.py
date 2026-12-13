@@ -2,8 +2,10 @@
 """Check package provenance and replay trusted repository generators."""
 import argparse
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 import glob
 import hashlib
+import os
 from pathlib import Path
 import re
 import shutil
@@ -177,10 +179,23 @@ def replay(command, outputs):
                     f"{output.relative_to(ROOT)}: generator did not reproduce the file")
 
 
+def replay_result(invocation):
+    command, outputs = invocation
+    try:
+        replay(command, outputs)
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
+        return f"{' '.join(command)}: {error}"
+    return None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--metadata-only", action="store_true", help="skip generator replay")
+    parser.add_argument("--jobs", type=int, default=os.environ.get("CS_ASSET_REPLAY_JOBS", "1"),
+                        help="simultaneous isolated generator copies (default 1 or CS_ASSET_REPLAY_JOBS)")
     args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error("--jobs requires a positive integer")
     package = ROOT / "package"
     assets = {
         path for path in package.rglob("*") if path.is_file()
@@ -226,11 +241,9 @@ def main():
     for asset in sorted(all_files - covered):
         errors.append(f"{asset.relative_to(ROOT)}: missing provenance")
     if not errors and not args.metadata_only:
-        for command, outputs in generators.items():
-            try:
-                replay(command, outputs)
-            except (OSError, ValueError, subprocess.SubprocessError) as error:
-                errors.append(f"{command[0]}: {error}")
+        # Every invocation owns its temporary tree, including its output paths.
+        with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+            errors.extend(message for message in pool.map(replay_result, generators.items()) if message)
     for error in errors:
         print(error, file=sys.stderr)
     if not errors:

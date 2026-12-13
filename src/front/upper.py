@@ -6,9 +6,16 @@ import json
 import sys
 from front_basin import ROOT,P,PADS,COURTS,HALF,heights,sample,road,court_edge,channel,np,Image
 from forts import SIZES
+from bays import dress
+import stores
+import basalt
+from front import paving
+import carr
+import pools
 sys.path.insert(0,str(ROOT/'tools'))
 from check_reach import collision_mesh
 sys.path.insert(0, str(ROOT/'src'))
+from zones.boundaries import close_band, wall
 from zones.waygates import with_waygates
 
 @dataclass
@@ -108,9 +115,9 @@ def buildings():
         yield Prop('lift-arm',lx,lz,yaw,event=gate-1,kind=62,lift=.93)
     for nation,(x,z) in PADS.items():
         town='stillmere' if nation==1 else 'embercut'
-        yield Prop('obj/blocking/'+town+'/gate',x-6 if nation==1 else x+6,z,90)
-        yield Prop('obj/blocking/'+town+'/awning',x,z-12,174)
-    for key,x,z in [('weir/ruler-board',56,237),('weir/cloak-counter',70,236),('lockyard/net-shed',62,230)]:
+        yield Prop('obj/blocking/bays/'+town+'-gate',x-6 if nation==1 else x+6,z,90)
+        yield Prop('obj/blocking/bays/'+town+'-awning',x,z-12,174)
+    for key,x,z in [('weir/ruler-board',56,237),('weir/cloak-counter',64,236),('lockyard/net-shed',62,230)]:
         yield Prop('obj/blocking/'+key,x,z)
 
 
@@ -184,7 +191,10 @@ def build():
     h=heights(x,z);dz,dx=np.gradient(h)
     walk=(np.hypot(dx,dz)<.75)&(h>5.15)&(x>4)&(x<508)&(z>4)&(z<508)
     lines=['terrain="terrain/weir.csterrain"','ray_top=88','[grid]','sub_cell_size=2','sub_cells_per_cell=8']
-    for o in [*buildings(),*landscape_props()]:
+    for o in [*buildings(),*carr.skyline(landscape_props())]:
+        if (o.asset.startswith(("obj/blocking/forest/","obj/blocking/woodlot/","obj/blocking/aspen/"))
+                and abs(o.x-channel(o.z))<16 and sample(o.x,o.z)<5.02):
+            continue
         asset=o.asset if '/' in o.asset else 'obj/blocking/front/'+o.asset
         a=math.radians(o.yaw);sn,cs=math.sin(a),math.cos(a)
         loc=[round(float(o.x),4),round(sample(o.x,o.z)+o.lift,4),round(float(o.z),4)]
@@ -200,6 +210,15 @@ def build():
         rx,rz=x[window]-o.x,z[window]-o.z
         u,v=rx*cs-rz*sn,rx*sn+rz*cs
         walk[window]&=~((u>=lo[0]-.23)&(u<=hi[0]+.23)&(v>=lo[2]-.23)&(v<=hi[2]+.23))
+    def same_hull(original,variant):
+        if not np.array_equal(collision_mesh(P/original),collision_mesh(P/variant)):
+            raise ValueError(f"Walk obstacle changed: {original} to {variant}")
+    dress(lines,same_hull)
+    stores.dress(lines,walk)
+    basalt.dress(lines)
+    paving.dress(lines)
+    carr.groves(lines,walk)
+    pools.dress(lines)
     for slot,x,z,elev,w,h,yaw in FLAGS:
         a=math.radians(yaw)/2
         lines+=['','[[flags]]',f'position=[{x},{sample(x,z)+elev:.4f},{z}]',
@@ -215,6 +234,8 @@ def build():
     # Disjoint rectangles also switch correctly under AUD-061's current-area fast path.
     for index,(near,far) in enumerate(((0,218),(218,318),(318,512))):
         lines+=['','[[sound_areas]]',f'min=[0,{near}]',f'max=[512,{far}]',f'set={index}']
+    close_band(walk, 32)
+    lines.append(wall(512, 32))
     (P/'zones/weir.zone.toml').write_text(with_waygates('weir', '\n'.join(lines)))
     Image.fromarray(np.uint8(walk)*255).save(ROOT/'src/zones/weir-walk.png')
 

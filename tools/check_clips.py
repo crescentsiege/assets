@@ -64,6 +64,7 @@ def check(timeline, clip_file, legacy=False):
         needed.update(f"{action}_{stance}" for action in contexts for stance in STANCES)
         needed.update({"shoot_bow","cast_start_staff","cast_release_staff","cast_start_mace","cast_release_mace"})
     require(needed <= names and len(names)==len(clips), "missing or duplicate clips")
+    by_name = {clip["name"]: clip for clip in clips}
     contacts = trails = 0
     drift = dict.fromkeys(("walk", "run", "walk_back", "attack_moving"), 0.0)
     for clip in clips:
@@ -71,6 +72,16 @@ def check(timeline, clip_file, legacy=False):
         stance = next((s for s in STANCES if name.endswith("_"+s)), None)
         action = name.removesuffix("_"+stance) if stance else name
         require(clip["rate"]==30 and 0 <= first <= last < len(times), name)
+        if stance and action in {"idle", "stance_idle", "walk", "walk_back", "run"}:
+            plain = by_name[action]
+            for joint in ("root", "hips", "spine", "chest", "neck", "head"):
+                rotations = channels.get((joint, "rotation"))
+                if rotations is not None:
+                    # These joints inherit the base action while the arms hold the weapon.
+                    reference = rotations[plain["start"]:plain["end"]+1]
+                    posed = rotations[first:last+1]
+                    require(posed.shape == reference.shape and np.allclose(posed, reference, atol=1e-6),
+                            f"{timeline.parent.name} {name}: {joint} differs from {action}")
         events = {e["kind"]:e["frame"] for e in clip["events"]}
         require(all(first<=f<=last for f in events.values()), name+" event range")
         if action in {"walk","run","walk_back","attack_moving"}:

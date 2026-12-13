@@ -5,7 +5,10 @@ import numpy as np
 from PIL import Image
 from mire import P,ROOT,BIND,HOUSE,LAMP,DRY,POOLS,ground,pool_edge,distance
 sys.path.insert(0, str(ROOT/'src'))
+from zones import hunting
+from zones.boundaries import close_band, wall
 from zones.waygates import with_waygates
+from poolside import dress
 STATIONS=[('reedwright-house',30,52,138),('leaning-lamphouse',212,180,-15),('wick-frame',40,50,20),
           ('medicine-rack',46,146,-25),('shade-cradle',201,178,45)]
 LAMPS=[(57,65),(84,76),(110,96),(137,116),(164,136),(188,157)]
@@ -50,6 +53,23 @@ def build():
             walk &= ~((u>=lo[0]*scale-.28)&(u<=hi[0]*scale+.28)&(v>=lo[2]*scale-.28)&(v<=hi[2]*scale+.28))
     areas=Path(__file__).with_name('beds.toml')
     if areas.exists():out.append(areas.read_text().rstrip())
+    walk = hunting.district("fen", walk, ground, out)
+    dress(out)
+    from hollows import dress as plant
+    plant(out,walk)
+    from cutbank import dress as banks
+    banks(out)
+    from footpath import dress as roadside
+    roadside(out)
+    from birch import dress as trees
+    trees(out,walk)
+    from reflections import dress as margins
+    margins(out)
+    from narrows import radius, FORD
+    z, x = np.mgrid[.5:1024,.5:1024]
+    walk &= (radius(x,z) >= .84) | (np.abs(x-FORD) <= 2.5)
+    close_band(walk, 18)
+    out.append(wall(1024, 18))
     (P/'zones/fen.zone.toml').write_text(with_waygates('fen', '\n'.join(out)))
     Image.fromarray(np.uint8(walk)*255).save(ROOT/'src/zones/fen-walk.png')
     env=(P/'environment/reach.csenv').read_text()

@@ -141,6 +141,39 @@ def check():
     assert any(e.get('companion')==guard['id'] for e in effects)
     assert rows('skills')[973]['required']<=otter['level_max'] and rows('skills')[973]['affects']=='owner'
     assert any(r['service']==2 and r['success']['familiar']=='hatch' for r in read('src/tables/service_recipes.toml')['row'])
+    nursery = next(r for r in read('src/tables/item_services.toml')['row'] if r['id'] == 2)
+    recipes = {r['success'].get('familiar'): r for r in read('src/tables/service_recipes.toml')['row'] if r['service'] == 2}
+    rename = recipes['rename']
+    assert nursery['text'] == 'optional' and rename['text'] == 'required'
+    assert rename['success']['target'] == 'keep' and rename['success']['consume'] == [1]
+    tag, = rename['materials']
+    assert tag['count'] == 1 and any(r['shop'] == 3 and r['item'] == tag['item'] for r in read('src/tables/shop_items.toml')['row'])
+    morph = recipes['transform']
+    new_item = items[morph['success']['change_to']]
+    tidecrest = kinds[new_item['familiar_kind']]
+    assert morph['success']['target'] == 'change' and morph['success']['consume'] == [1]
+    assert tidecrest['id'] != otter['id'] and tidecrest['template'] != otter['template']
+    assert tidecrest['item'] == new_item['id'] and new_item['slots'] == harness['slots']
+    assert new_item['stack_max'] == 1 and new_item['familiar'] == 'familiar'
+    stone, = morph['materials']
+    assert stone['count'] == 1 and items[stone['item']]['level_min'] == 4 and items[tag['item']]['level_min'] == 1
+    assert any(r['shop'] == 3 and r['item'] == stone['item'] for r in read('src/tables/shop_items.toml')['row'])
+    assert morph['match'][0]['condition'] == "familiar.kind = 1 & familiar.level >= 4"
+    assert set(rows('skills')[973]['familiar_kinds']) == {otter['id'], tidecrest['id']}
+    bird = kinds[4]
+    egg = items[710]
+    assert (egg['familiar'], egg['familiar_kind']) == ('egg', bird['id'])
+    assert items[bird['item']]['familiar_kind'] == 4 and items[bird['item']]['slots'] == [shared['slot']]
+    assert bird['stance'] == 'loot' and set(bird['stances']) == set(otter['stances'])
+    assert any(r['shop'] == 3 and r['item'] == 710 and r['price'] == egg['price'] for r in read('src/tables/shop_items.toml')['row'])
+    hatch, = (r for r in read('src/tables/service_recipes.toml')['row']
+              if r['service'] == 2 and r['match'][0]['condition'] == 'number = 710')
+    assert hatch['success']['familiar'] == 'hatch' and hatch['cost'] == 2 and hatch['chance'] == 1000000
+    assert rename['match'][0]['condition'] == 'familiar.kind in [1, 3, 4]'
+    assert nursery['inputs'][0]['accept'] == 'number in [700, 701, 709, 710, 711]'
+    ability = rows('skills')[1340]
+    assert ability['familiar_kinds'] == [4] and ability['required'] <= bird['level_max'] and ability['familiar_auto']
+    assert any(r['skill'] == 1340 and r.get('stat') == 'mp' and r['amount'] == 6 for r in effects)
     cards={r['card']:r for r in read('src/tables/fortune_cards.toml')['row']}
     weights=read('src/tables/fortune_weights.toml')['row'];assert [r['weight'] for r in weights]==[5,3,2]
     for w in weights:
@@ -173,5 +206,5 @@ def check():
         for c in node.get('children',[]):yield from controls(c)
     menu=set(controls(read('package/ui/layouts/npc_menu.cslayout')['root']))
     assert all(c['control'] in menu for r in rows('npc_menus').values() for c in r['choices'])
-    print('Market: two four-LOD companions, sixteen clips, hatch and loot conditions, eight wearable pennant fits, daily draw and four outfit parts checked.')
+    print('Market: four four-LOD companions, thirty-two clips, nursery and loot conditions, eight wearable pennant fits, daily draw and four outfit parts checked.')
 if __name__=='__main__':check()

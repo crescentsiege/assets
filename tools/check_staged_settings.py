@@ -49,7 +49,7 @@ def check():
     for service in rows("item_services").values():
         window = service["window"]
         roles = market["services"][service["key"]]["cells"]
-        assert {r["role"] for r in roles} == {i["role"] for i in service["inputs"]}
+        assert {r["role"] for r in roles if r["role"] != "result"} == {i["role"] for i in service["inputs"]}
         assert all(set(r["controls"]) <= ids(window, "area") for r in roles)
     areas = rows("inventory_areas")
     for window, kind, count in [("inventory","worn",areas[0]["size"]), ("inventory","bag",areas[1]["size"]),

@@ -1,0 +1,9 @@
+skeleton = "npc/fanfoot-skater/creature.skel.glb"
+timeline = "npc/fanfoot-skater/base.timeline.glb"
+clips = "npc/fanfoot-skater/base.csclips"
+
+[lod]
+thresholds = [[10.76099, 20.17686, 40.35372, 80.70743]]
+
+[parts]
+upper = "npc/fanfoot-skater/body.part.glb"

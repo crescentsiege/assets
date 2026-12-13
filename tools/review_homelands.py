@@ -5,7 +5,7 @@ import review_a1 as viewer
 from review_chalkbank import render_scene
 sys.path.insert(0,str(viewer.ROOT/'src/homelands'))
 from land import terrain_sampler, TOWNS
-from check_homelands import accessible
+from check_homelands import accessible, read
 
 DEST=Path('/tmp/cs-review/a6-towns')
 SHOTS={
@@ -29,7 +29,7 @@ def capture(town):
     def shot(name,eye,focus,over=False):
         return render_scene(name,eye,focus,over,False,zone=town,row=9+TOWNS.index(town),
             work=work,dest=dest,height=ground,hour=49700)
-    start=(33,85) if town=='stillmere' else (41,52)
+    start=tuple(read(f'src/zones/{town}.cszsrv')['start']['position'][::2])
     accessible(town,[start,*[eye for _,eye,_ in SHOTS[town]]])
     shot('overhead',(96,96,231),(96,96,0),True)
     if town=='stillmere':

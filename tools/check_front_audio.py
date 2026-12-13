@@ -23,7 +23,9 @@ def field_audio():
         assert sounds[i]['asset']==name+'.opus' and sounds[i]['kind']==('music' if name==SCORE else 'ui')
     zone=next(z for z in read('package/tables/zones.toml')['row'] if z['id']==3)
     assert zone['music_battle']==rows('zones')[3]['music_battle']==[1304]
-    for town,side in [('stillmere',192),('embercut',192),('weir',512)]:
+    for town in ('stillmere', 'embercut', 'weir'):
+        terrain = read(f'package/terrain/{town}.terrain.toml')
+        side = (terrain['samples_per_side'] - 1) * terrain['cell_size']
         data=read('package/zones/'+town+'.zone.toml')
         areas=data['sound_areas']
         for a in areas:

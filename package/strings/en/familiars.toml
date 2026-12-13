@@ -1,3 +1,5 @@
 "familiars.full" = "Your otter has eaten its fill."
-"familiars.none_worn" = "Wear your Wick Otter harness first."
+"familiars.name_invalid" = "Use 1 to 16 letters or digits for the familiar’s name."
+"familiars.name_taken" = "That familiar name is already in use."
+"familiars.none_worn" = "Equip your familiar’s harness first."
 "familiars.not_food" = "Your otter eats marsh feed."

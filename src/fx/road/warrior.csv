@@ -10,3 +10,6 @@ lockwall|release|#9a7028|#e2d593|2.65|1.32|0.38|0.05|2c 25 45 48 68 64 94 98 b8 
 wedge-tap|target|#844c47|#db968a|1.04|1.46|-0.29|0.72|54 b3 7c 54/4c 64/9d b9
 flange-break|target|#954931|#efa06a|1.83|1.14|0.36|-0.54|22 64 69 4c/94 bb d8/d3 a4 87 9a
 last-rivet|target|#8d5d25|#eec260|1.35|1.73|-0.46|0.11|54 64 a4 b5 a6 56 45 54/77 7b 8d 9b 97/38 5a/ba d8
+line-anchor|release|#ac7942|#edcc88|1.32|1.12|0.20|0.15|3b 5c 89 bb dd/88 84 62 42/84 a2 c2/55 97 c5
+
+gauge-break|release|#9ba3a1|#f0dbbc|1.02|1.38|0.23|0.12|24 45 54 75 84 95/a2 84 88 6a 6d/4a 69 8a ac

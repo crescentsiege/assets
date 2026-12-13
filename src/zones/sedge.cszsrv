@@ -22,39 +22,49 @@ radius = 0.6
 
 [[spawn]]
 template = 304
-position = [54,7.01714,67]
-count = 1
+area = { rect = [50, 64, 58, 72] }
+count = 5
+placement = "random"
+heading = "random"
 move = "wander"
-confine = [51,64,57,70]
+confine = [49, 62, 58, 75]
 respawn = 40
 
 [[spawn]]
 template = 304
-position = [62,7.52951,70]
-count = 1
+area = { rect = [450, 225, 462, 237] }
+count = 5
+placement = "random"
+heading = "random"
 move = "wander"
-confine = [59,67,65,73]
+confine = [444, 219, 468, 243]
 respawn = 40
 
 [[spawn]]
 template = 304
-position = [71,7.10139,65]
-count = 1
+area = { rect = [487, 337, 499, 349] }
+count = 5
+placement = "random"
+heading = "random"
 move = "wander"
-confine = [68,62,74,68]
+confine = [481, 331, 504, 355]
 respawn = 40
 
 [[spawn]]
 template = 301
-position = [32,3.79020,45]
-count = 1
-respawn = 24
+area = { rect = [34, 41, 42, 49] }
+count = 5
+placement = "random"
+heading = "random"
+move = "wander"
+confine = [34, 41, 48, 51]
+respawn = 35
 
 [[warp]]
 id = 2
 trigger = {circle = [15, 56, 1.1]}
 to_zone = 1
-to_position = [80,10.24939,81]
+to_position = [959, 9.85464, 812]
 to_heading = 3.1
 spread = 0
 
@@ -68,14 +78,17 @@ respawn = 30
 
 [[spawn]]
 template = 307
-position = [99,4.18885,50]
-count = 1
-move = "stand"
-respawn = 60
+area = { rect = [92, 46, 100, 54] }
+count = 3
+placement = "random"
+heading = "random"
+move = "wander"
+confine = [88, 43, 102, 54]
+respawn = 75
 
 [[spawn]]
 template = 210
-position = [81.5,5.95401,63.5]
+position = [81.5, 5.95138, 63.5]
 count = 1
 move = "stand"
 heading = 0
@@ -99,7 +112,7 @@ respawn = 45
 
 [[spawn]]
 template = 322
-position = [28.1, 3.97938, 51.6]
+position = [28.1, 3.97792, 51.6]
 count = 1
 move = "stand"
 respawn = 45
@@ -122,7 +135,7 @@ respawn = 30
 
 [[spawn]]
 template = 216
-position = [40.7, 4.21263, 55]
+position = [668, 9.5729, 362]
 count = 1
 move = "stand"
 heading = 0
@@ -130,55 +143,67 @@ respawn = 30
 
 [[spawn]]
 template = 331
-position = [82, 5.99716, 12]
-count = 1
-heading = 0.8
-move = "stand"
+area = { rect = [103, 9, 109, 15] }
+count = 5
+placement = "random"
+heading = "random"
+move = "wander"
+confine = [103, 9, 109, 18]
 respawn = 36
 
 [[spawn]]
 template = 331
-position = [54, 6.21909, 13]
-count = 1
-heading = 0.8
-move = "stand"
+area = { rect = [865, 643, 877, 655] }
+count = 5
+placement = "random"
+heading = "random"
+move = "wander"
+confine = [859, 637, 883, 661]
 respawn = 36
 
 [[spawn]]
 template = 332
-position = [46, 6.17954, 13]
-count = 1
-heading = 0.8
-move = "stand"
+area = { rect = [43, 8, 49, 14] }
+count = 4
+placement = "random"
+heading = "random"
+move = "wander"
+confine = [43, 7, 52, 14]
 respawn = 36
 
 [[spawn]]
 template = 332
-position = [68, 4.5843, 13]
-count = 1
-heading = 0.8
-move = "stand"
+area = { rect = [331, 215, 343, 227] }
+count = 4
+placement = "random"
+heading = "random"
+move = "wander"
+confine = [325, 209, 349, 233]
 respawn = 36
 
 [[spawn]]
 template = 333
-position = [70, 8.787, 87]
-count = 1
-heading = 0.8
-move = "stand"
-respawn = 36
+area = { rect = [63, 83, 71, 91] }
+count = 3
+placement = "random"
+heading = "random"
+move = "wander"
+confine = [57, 82, 71, 95]
+respawn = 75
 
 [[spawn]]
 template = 333
-position = [51, 8.6222, 86]
-count = 1
-heading = 0.8
-move = "stand"
-respawn = 36
+area = { rect = [534, 357, 546, 369] }
+count = 3
+placement = "random"
+heading = "random"
+move = "wander"
+confine = [528, 351, 552, 375]
+respawn = 75
 
 [[spawn]]
 template = 217
-position = [112, 5.16219, 16]
+position = [112, 7.82605, 16]
 count = 1
 heading = 0.8
 move = "stand"
@@ -186,9 +211,9 @@ respawn = 30
 
 [[warp]]
 id=6
-trigger={circle=[111, 43, 1.0]}
+trigger = { circle = [951, 735, 1.0] }
 to_zone=5
-to_position=[52, 4.90291, 43]
+to_position = [52, 4.90291, 43]
 to_heading=0.8
 spread=0
 
@@ -196,12 +221,15 @@ spread=0
 id = 18
 trigger = { circle = [99, 65, 1.0] }
 to_zone = 8
-to_position = [167, 16.74611, 156]
+to_position = [1071, 19.13359, 967]
 to_heading = 1.4
 spread = 0
 
 [[warp]]
 id = 21
+group = 1
+name = "zone.stillmere.name"
+notice = "travel.home.stillmere"
 nations = [1]
 trigger = { circle = [61, 54, 1.0] }
 to_zone = 9
@@ -211,6 +239,9 @@ spread = 0
 
 [[warp]]
 id = 23
+group = 1
+name = "zone.embercut.name"
+notice = "travel.home.embercut"
 nations = [2]
 trigger = { circle = [70, 49, 1.0] }
 to_zone = 10

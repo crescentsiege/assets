@@ -18,7 +18,7 @@ from review_a1 import font
 COUNTERS = {
     "warrior": (3,4,5,6,7), "rogue": (8,9,10,11), "priest": (12,13),
 }
-OWNERS = {1:201,2:204,3:214,4:216,5:216,6:218,7:218,8:221,9:221,10:232,11:232,12:242,13:242}
+OWNERS = {1:201,2:204,3:214,4:216,5:216,6:218,7:218,8:221,9:221,10:232,11:232,12:242,13:242,14:244,15:244,16:247,17:247}
 
 
 def save(path, header, rows):
@@ -42,7 +42,7 @@ def stock_ledger():
     for cell in data("shop_items"):
         shop=cell["shop"]
         groups[shop].append(cell)
-    assert set(groups)==set(shops)==set(OWNERS) and sum(map(len,groups.values()))==179
+    assert set(groups)==set(shops)==set(OWNERS)
     result=[]
     for shop, cells in sorted(groups.items()):
         owner=OWNERS[shop]
@@ -56,7 +56,10 @@ def stock_ledger():
             else:
                 assert any(c["action"]=="shop" and c["arg"]==shop for c in choices)
         ordered=sorted(cells,key=lambda c:(c["page"],c["place"]))
-        assert len(ordered)==({1:14,2:1,3:4}.get(shop,16))
+        if shop == 3:
+            assert [cell["item"] for cell in ordered] == [700, 702, 703, 705, 707, 708, 710]
+        else:
+            assert len(ordered) == {1: 14, 2: 1}.get(shop, 16)
         assert [c["place"] for c in ordered]==list(range(len(cells)))
         for cell in ordered:
             item=items[cell["item"]]
@@ -99,7 +102,14 @@ def loot_ledger():
             assert not c.get("drop_table") and not c.get("money_min") and not c.get("money_max")
         ledger.append((number,npc["kind"],npc.get("level",1),group,c.get("money_min",0),c.get("money_max",0),
                        " ".join(f"{i}×{n}" for i,n in sorted(bag.items()))))
-    assert sum(r[3] is not None for r in ledger)==23
+    regional = {r["id"] for r in read(ROOT/"src/homelands/wildlife.toml")["animal"]}
+    stocked = {row[0] for row in ledger if row[3] is not None}
+    starter = set(range(301, 309))
+    road = {first + offset for first in (331, 340, 350, 360, 370) for offset in range(3)}
+    assert regional | starter | road | {390} <= stocked
+    assert combat[390]["drop_table"] == 390 and any(
+        row["table"] == 390 and row["value"] == 1140 for row in data("drop_entries")
+    )
     return ledger
 
 

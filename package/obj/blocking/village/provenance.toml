@@ -28,7 +28,7 @@ made_by = "script"
 script = "src/reach/village.py"
 texture_script = "src/reach/building_paint.py"
 tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
-seed = 0
+seed = 7828
 prompt = ""
 sources = [{ path = "src/reach/paint/reach.png", licence = "CC-BY-4.0", attribution = "Crescent Siege" }, { path = "src/reach/paint/masonry.png", licence = "CC-BY-4.0", attribution = "Crescent Siege" }]
 author = "Crescent Siege"

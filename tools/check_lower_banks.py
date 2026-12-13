@@ -58,8 +58,10 @@ def gear_counts(first_upper=1216):
 def rehearse(nation, calling):
     random = Random(807)
     levels = {r["level"]:r["experience"] for r in tables("levels")}
-    assert sorted(levels)==list(range(1,31)) and list(levels.values())==sorted(set(levels.values()))
-    assert read("src/profile/a5/world.toml")["level"] == {"max":30, "experience_mode":"cumulative"}
+    settings = read("package/profile/level.toml")
+    assert settings["experience_mode"] == "cumulative" and settings["max"] >= 30
+    assert sorted(levels) == list(range(1, settings["max"] + 1))
+    assert list(levels.values()) == sorted(set(levels.values()))
     quests = rows("quests")
     steps = sorted(tables("quest_steps"), key=lambda row:(row["quest"],row["step"]))
     loc = rows("quest_locations")
@@ -76,7 +78,7 @@ def rehearse(nation, calling):
     stocks = {r["item"]:r for r in tables("shop_items") if r["shop"] in (4,5)}
     earned=xp=purse=0
     pack={};done=set();bought=[];at_purchase=[]
-    def level():return min(30,1+sum(threshold<=xp for threshold in levels.values()))
+    def level():return min(settings["max"],1+sum(threshold<=xp for threshold in levels.values()))
     def weighted(choices,weight):
         pick=random.randint(1,sum(row[weight] for row in choices))
         for row in choices:
@@ -164,7 +166,9 @@ def check():
         assert {r["place"] for r in stock if r["shop"]==shop}==set(range(shops[shop]["page_size"]))
     for zone,name in [(1,"reach"),(2,"sedge")]:
         chart=rows("quest_maps")[zone]
-        assert chart["zones"]==[zone] and chart["area"]==[0,0,128,128]
+        terrain = read(f"package/terrain/{name}.terrain.toml")
+        side = (terrain["samples_per_side"]-1)*terrain["cell_size"]
+        assert chart["zones"]==[zone] and chart["area"]==[0,0,side,side]
         with Image.open((ROOT/"package"/chart["image"]).with_suffix(".png")) as image:assert image.size==(512,512)
     strings=read("src/profile/a5/strings/en/lower-banks.toml")
     for quest in (q for q in tables("quests") if 5<=q["id"]<=18):

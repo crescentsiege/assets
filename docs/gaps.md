@@ -1,0 +1,240 @@
+# Content gaps
+
+## Quality review
+
+- [x] Measure the current folder package with `tools/measure_quality.py`. The JSON contains per-asset records and the Markdown report explains the distributions. Repeat from a separate output folder after each pass. In a temporary copy, all 19,798 embedded views round-tripped through the engine encoder and the Python decoder. Both reports matched the originals byte for byte.
+- [x] The native client confirmed both shops and the last field rewards in 15 repeatable frames. Assets #3, comment 6212 includes the replay jobs and receipts. In a separate server session one player completed all 16 contracts from level 30 through 50 and received 1,946 copper across 20 hand-ins. An administrator set the starting level and prerequisite, moved the player between stops, equipped gear and healed. The player earned the hunt credits, collected the drops and used the depth comb.
+- [x] Compare the measurements with the maintainer’s minimums on assets #3, comment 6229. The outdoor targets are at least 120 distinct shapes, at most 12 placements per shape on average and at least 650 placements per km² in the wild. Creatures need 24 bones, four parts and 14 clips including a run, a walk, a stun, two attacks and two idles. Run `python3 tools/check_budgets.py --strict-quality` to list outstanding work.
+- [x] Compare shape variety, wild coverage, cliff faces, ground, trees, buildings and water at eight repeatable locations each in Bellwater Reach, Sedge Ferry, Chalkbank Reach, Lantern Fen, Copper Sluices, Siltglass Outer Terrace, the Weir and Lower Spillway.
+- [x] Check the shared Measure and Court gallery layout against the original collision hulls, fourteen section positions, wall and binds.
+- [ ] Continue with Stillmere and Embercut. Use the same native camera positions within each zone after every pass. Hold new level bands during the review.
+- [ ] Bring each creature to the articulation, material and motion floors in `tools/budgets.toml`.
+
+### Bellwater camera positions
+
+Use Wren, level 15, nation 1, race 2, class 1, strength 20 and spirit 15, with no equipment. Start zone 1 at time 38700. Use yaw 0, pitch 10, distance 5.5 and a 1024 × 768 viewport. Record the unmasked frame at 6.4 seconds. Check the eight settings against the jobs attached to assets #3, comment 6254. Moving actors and combat values may differ.
+
+| View | X | Y | Z | Heading |
+|---|---:|---:|---:|---:|
+| Bank | 65 | 2.58939 | 26 | -93.814 |
+| Dyers | 32 | 4.69538 | 38 | -150.255 |
+| Flowers | 51 | 4.75935 | 36 | -99.462 |
+| Green | 35 | 4.87068 | 38 | -14.036 |
+| Lane | 21 | 4.03229 | 26 | -37.875 |
+| Pine | 39 | 6.96300 | 72 | -34.992 |
+| Ring | 76 | 9.42593 | 79 | -23.199 |
+| Timber | 31 | 6.36484 | 62 | -12.529 |
+
+### Sedge Ferry camera positions
+
+Start in zone 2 with the same Wren, lighting, camera and frame settings as Bellwater. Leave the character still. The Hollow Wardens sometimes walk through the foreground at Drying.
+
+| View | X | Y | Z | Heading |
+|---|---:|---:|---:|---:|
+| Bell | 91 | 3.89581 | 45 | -172.875 |
+| Bitts | 24 | 3.87604 | 47 | 167.471 |
+| Cover | 50 | 5.49105 | 61 | -41.987 |
+| Drying | 91 | 4.80769 | 52 | 23.199 |
+| Ford | 110 | 5.06331 | 37 | -180.000 |
+| Reedbed | 40 | 3.75372 | 45 | 178.152 |
+| Ridge | 56 | 11.69915 | 90 | 26.565 |
+| Towpath | 65 | 4.10089 | 42 | 72.897 |
+
+### Chalkbank Reach camera positions
+
+Use the Bellwater camera and frame settings in zone 5. Set Wren to level 15 with strength 20 and spirit 15.
+
+| View | X | Y | Z | Heading |
+|---|---:|---:|---:|---:|
+| Beacon | 171 | 27.38567 | 178 | -40.601 |
+| Datum | 86 | 11.9826 | 98 | 18.435 |
+| Fork | 88 | 9.20082 | 77 | -54.462 |
+| Kiln | 160 | 16.91774 | 119 | -153.435 |
+| Quay | 56 | 4.66511 | 41 | 116.565 |
+| Scales | 51 | 4.54694 | 40 | -45.000 |
+| Shelf | 130 | 30.28855 | 154 | -26.565 |
+| Sled | 110 | 26.00626 | 129 | 12.529 |
+
+### Lantern Fen camera positions
+
+Use the Bellwater camera and frame settings in zone 6. Set Wren to level 34 with strength 102 and spirit 68.
+
+| View | X | Y | Z | Heading |
+|---|---:|---:|---:|---:|
+| Bridge | 78 | 3.72 | 76 | -53.130 |
+| House | 205 | 8.15467 | 183 | -113.962 |
+| Island | 43 | 7.0753 | 142 | -45.000 |
+| Lamp | 54 | 3.88238 | 58 | -54.462 |
+| Midway | 105 | 3.72 | 97 | -56.310 |
+| Reedwright | 34 | 3.98248 | 46 | 33.690 |
+| Third | 159 | 3.72 | 138 | -52.125 |
+| Wick | 38 | 4.02472 | 45 | -26.565 |
+
+### Copper Sluices camera positions
+
+Use the Bellwater camera and frame settings in zone 7. Set Wren to level 32 with strength 96 and spirit 64.
+
+| View | X | Y | Z | Heading |
+|---|---:|---:|---:|---:|
+| Gate | 208 | 25.7637 | 181 | 143.130 |
+| Hopper | 42 | 7.40343 | 51 | -111.801 |
+| Launder | 92 | 8.63465 | 74 | -71.565 |
+| Pan | 80 | 8.76722 | 78 | -26.565 |
+| Pipes | 150 | 12.56196 | 111 | -177.000 |
+| Quay | 35 | 6.24033 | 45 | -108.435 |
+| Samples | 64 | 8.16297 | 63 | -39.806 |
+| Wheel | 133 | 11.45086 | 104 | 173.660 |
+
+### Siltglass Outer Terrace camera positions
+
+Use the Bellwater camera and frame settings in zone 8. Set Wren to level 32 with strength 96 and spirit 64.
+
+| View | X | Y | Z | Heading |
+|---|---:|---:|---:|---:|
+| Bellglass | 850 | 17.65383 | 802 | 119.745 |
+| Camp | 24 | 10.62687 | 35 | 45.000 |
+| Float | 59 | 11.14934 | 84 | -135.000 |
+| Gauge | 46 | 8.64002 | 45 | -18.435 |
+| Mast | 108 | 11.11321 | 123 | -141.340 |
+| Outlet | 157 | 20.41999 | 146 | -171.870 |
+| Pool | 67 | 8.1864 | 62 | -48.814 |
+| Track | 704 | 22.17978 | 911 | -149.036 |
+
+### Weir camera positions
+
+Start war 1 in zone 3 at time 38700. Use Wren at level 32 with nation 1, race 2, class 1, strength 96, spirit 64 and no equipment. Capture the full 1024 × 768 frame at 6.4 seconds with yaw 0, pitch 10 and distance 5.5. The war timer and live actors can vary.
+
+| View | X | Y | Z | Heading |
+|---|---:|---:|---:|---:|
+| Bend | 166 | 7.04088 | 171 | -136.123 |
+| Crown | 266 | 9.00014 | 251 | 121.759 |
+| Gate | 204 | 8.07874 | 256 | -90.000 |
+| Kiln | 262 | 9.99991 | 374 | 33.690 |
+| Market | 60 | 5.78549 | 243 | -163.301 |
+| Muster | 63 | 5.55514 | 267 | 171.870 |
+| Reedcut | 261 | 12.99995 | 126 | 41.987 |
+| Shore | 238 | 7.14269 | 194 | -73.072 |
+
+### Lower Spillway camera positions
+
+Start war 3 in zone 4. Use the Weir character, time, viewport, camera and frame timing. Capture before the gathering phase. Both crossings are visible from the same bank.
+
+| View | X | Y | Z | Heading |
+|---|---:|---:|---:|---:|
+| Bitts | 55 | 3.84234 | 48 | 6.340 |
+| Board | 28 | 4.25763 | 50 | -120.964 |
+| East | 96 | 4.08258 | 50 | 0.000 |
+| Gather | 65 | 3.99176 | 50 | -96.340 |
+| Lock | 66 | 4.51984 | 79 | -69.444 |
+| Timber | 28 | 4.00714 | 58 | 0.000 |
+| Watch | 90 | 4.21588 | 75 | -23.962 |
+| Wheel | 34 | 4.11627 | 80 | 53.130 |
+
+## Level 51–60 · Inkfen Narrows (on hold)
+
+- [x] Follow the north-bank towpath from the Copper causeway to the netters’ house. Willow creels and drying fans mark the peat backwater. A shallow gravel ford crosses to the nesting bank. The field chart, sound field, return arch and enclosed fen rim cover the survey.
+- [ ] Populate the nesting bank and backwater with wildlife, drops and a deep encounter.
+- [ ] Extend the level table, field contracts and all four class schools. Outfit both national crews.
+- [ ] Play the towpath, ford and netters’ house in the native client.
+
+## Field journal
+
+- [x] The contract and reward windows show the copper coin and an open journal for experience. The display binding uses a separate experience row. Rewards remain numeric. Native hand-ins at Ilven, Aven and Nera show the amounts beside the new icons.
+- [x] The conversation list shows “· Active” and “· Ready” after each title. Native captures of Ilven’s first contract now show both labels in full at 1024 × 768. The social route check measures all titles against the fourteen choice buttons.
+- [x] Widen the quest strip caption to 288 px and allow two lines for long contract titles. The first native Bellglass hand-in showed the end of the title clipped after “slack li”.
+
+## Sedge Ferry nursery
+
+- [x] Nim sells a speckled Reedspoon egg for 26 copper and hatches it for two. Its harness supports naming and all three familiar stances. At familiar level three the bird sifts the reeds to restore six mana to its keeper.
+
+## Level 41–50 · Hushsalt Steps
+
+- [x] Follow the marked brine track from the Terrace transfer at the Copper Sluices. Eroded salt fins stand above the dry spring. Wooden measuring combs mark each bench and the last pump shelter. The field chart, walk grid, environmental sounds and closed copper rim cover the same route.
+- [x] Three groups of level-41 fanfoot skaters forage beside the first benches. Their webbed feet turn into a raking heel strike. The 16 skaters drop serrated salt combs.
+- [x] Ten brine lanterns hover beside the spent spring. Eight larger level-49 choristers gather in two groups beyond the middle gauges. Both close their six petals in a chorus fold and shed hollow choir beads.
+- [x] The ten advances from 41 through 50 grant twenty attribute points and five page points. Level 41 starts at 55,078 XP and level 50 at 109,798 XP. Two new five-level filters appear in crew registration.
+- [x] Eight public contracts follow Nera’s spring register from the terrace ferry to the low choir and back. Ten hand-ins combine three hunts, two collections and a marked strip lifted from the third depth comb. The native client placed the salt strip in the bag and opened the contract-progress window.
+- [x] Four level-44 field skills extend the base and commissioned journals. Gauge Break opens an opponent’s guard, Wake Thread slows a target, Deep Upwelling leaves a timed wound, and Clear the Vent lifts a harmful effect. Each has a journal icon and an animated field mark.
+- [x] Aven carries sixteen spring arms and sixteen gauge-coat pieces. At level 43 the two nations can fit every body. At level 48 a hollow choir bead and 156 copper inlay any of the sixteen arms. The spring register pays for all eight class and nation loadouts.
+- [x] The first native walk showed the choristers hovering over dry, unbroken ground. Three shallow seeps now follow the remaining vents, with green wet beds and narrow pale rims. The shelter and the foot route stay dry.
+- [x] The skaters rasp their heel pads and the brine lanterns answer with beating chimes. Each species has five positional cues for breathing, attacking, taking a hit and two falls.
+- [x] The native client showed 6,400 XP and 169 copper from Aven for *The low choir*, then 2,800 XP and 88 copper from Nera for *A page that can get wet*. The same contract continued to Evin in the server run for 3,250 XP and 160 copper. A separate visit to Aven through **Other business** bought a Fin Sabre for 162 copper, leaving 1,038.
+
+## Level 31–40 · Bellglass Cut
+
+The level-30 survey party follows a disused line of signal masts across the outer terrace. The last bell rings after its wire has gone slack. Both nations can follow the marked track from the Sedge road.
+
+- [x] Place the arrival banner at y=150. At 1024 × 768 the full terrace name clears the upper-left map panel. Engine #92 records the original overlap.
+- [x] Lay out the approach and survey camp. The terrain and field chart show the same 359 m fork. Wire masts lead between gravel banks to a bell frame, shelter and float cradle. The walk grid has a clear four-metre corridor from the fork to the camp. The approach carries the terrace wind and the camp has its own bell cue.
+- [x] Stock the first three clearings with 16 level-31 chimeback grazers. Their articulated sounding plates rise during the brace, and they drop ringing scutes.
+- [x] Two flocks of level-35 copperthroat kites and two level-39 keeper flocks occupy the gravel banks. The keepers dive at close range. Both drop banded pinions.
+- [x] Extend the cumulative level table through 40. Level 31 begins at 21,078 XP and level 40 at 50,598 XP. The ten advances grant twenty attribute points and five page points. The Sedge crew register includes levels 31–35 and 36–40. All eight national and class rehearsals finish the old route eligible for the level-30 proof.
+- [x] Evin Vale hands the finished level-30 survey to Bell Keeper Ilven Marr and line runner Ren Sill. Their eight contracts and ten hand-ins follow the loose wire to the roosts and back to Evin. Each has a charter entry, field notice and surveyed journal points. A traveller who starts at exactly level 30 reaches level 40, even with every collection item already in the bag.
+- [x] At level 34 the Warrior learns Line Anchor, the Rogue learns Skimming Cut, the Mage learns Ridge Echo and the Priest learns Keeper’s Measure. Each appears in the base journal of both its original and commissioned class, with a distinct field effect and inventory-size icon.
+- [x] Ilven Marr stocks sixteen signal arms and sixteen storm-mantle pieces at level 33. All eight bodies have fitted garments. From level 38, one ringing scute and 112 copper bind any of the sixteen arms.
+- [x] At the last mast, the hollow crosswind carries grit and two whistle pitches. The 90-second field song *After the Last Wire* answers in five-beat phrases. The old terrace keeps its own score.
+- [x] The native client walked into the grazer meadow at level 33 and the keeper roost at level 39. The first meadow capture showed a bare field of scree. Low oat tussocks and pockets of soil now distinguish the feeding grounds. In two embedded fights the activity log awarded 460 XP for the grazer and 690 XP for the keeper.
+- [x] The player finished all ten Bellglass hand-ins for 752 copper. Ilven paid 1,250 XP and 40 copper for the first step of *One clear note* in the native client. In the server run Evin paid the remaining 1,500 XP and 110 copper at level 40.
+- [x] After the fix in engine #91, Ilven’s active contract menu opened **Other business** and all four choices at the bell post. In the native client a Bellhook appeared in the bag, weight rose from 34 to 45 and the balance fell from 1,200 to 1,069 copper.
+
+Issues #7, #8 and #9 closed on release 3 (`a606772e`). Their issue threads identify the fixes and the paired TST-041 and TST-042 receipts.
+
+The maintainer's December 11 playtest takes priority over the A3 and A4 audit. At assets revision `2e6117b`, the twelve hosted zones had 115 spawn rows. All 60 ordinary monster rows placed one creature. Stillmere and Embercut offered one quest each. The Accord creation profile also pointed to Bellwater despite its Stillmere national home.
+
+| Order | Work | Completion evidence |
+| --- | --- | --- |
+| 1 | #8 Populate the six shared hunting grounds and the existing Embercut encounter. Keep residents single. | 60 reachable camps now hold 243 monsters. Bellwater has 32, Sedge 47, Chalkbank 43, Fen 40, Copper 40, Terrace 36 and Embercut 5. The hosted-zone check resolves every kill marker and verifies that a pack can satisfy its objective in one visit. |
+| 2 | #9 Close exposed edges on every zone at its current scale. | Bellwater now has a 15 m outer band, inward-facing player and arrival walls, a wooded ridge and a saddle above the west approach. A second three-skipper camp beside the fork raises the Bellwater count to 35 and gives new arrivals melee practice before the ranged moths. Fighting space extends past each camp’s placement area. The opening 30 m has 2 m of clearance from every solid roaming camp. The low reed skippers and flying waxwing moths remain targetable while travellers can pass through them. A roadside skipper’s fighting space includes the verge. Its resurveyed charts and 396 edge sight lines are checked. The nine other outdoor scenes have their own closed bands and terrain crests. Measure and Court share one geographical scene and walk grid. Fourteen stone retaining sections enclose their 48 × 33 m field. |
+| 3 | #8/#9 Enlarge Embercut and give the Dominion a level 1–10 canyon campaign. | Embercut now covers 1,152 × 1,152 m. Twelve linked contracts follow the water convoy to Chalkbank, with three side contracts, four named givers and five regional wildlife looks. The campaign rehearsal reaches level 10 with 1,285 XP even when every collection drop succeeds immediately. |
+| 4 | #8/#9 Enlarge Stillmere and give the Accord a distinct level 1–10 lake campaign. | Accord creation now enters Stillmere. Its 1,152 × 1,152 m lake district has two upper pools, ferry stations, five regional wildlife looks, 12 linked survey contracts and three side quests. The last hand-in is on the shared Chalkbank wharf. Stock-viewer review caught two flooded outstations. Both upper lakes now have a pile landing at the water, a canvas shelter and stores on the dry side of the road, and mixed shoreline woods between the fishing clearings. |
+| 5 | #9 Enlarge the shared hunting zones individually. | Bellwater, Sedge, Chalkbank, Lantern Fen and Copper Sluices each cover 1,024 × 1,024 m. Siltglass Terrace covers 1,152 × 1,152 m. Each district has a surveyed onward road and return landing, camps and field hand-ins along the route, and a local chart in the expanded coordinates. |
+| 6 | Audit the shipped package against the A1–A4 brief and roadmap. | The audit below records the remaining A3 and A4 work. |
+
+Each content commit requires a package build and both TST-041 and TST-042 on the same release and engine revision.
+
+## Brief and roadmap audit
+
+Audit of the shipping package after the six shared-zone surveys against §4 of `specs/1C-content-brief.md` and the asset milestones in `specs/01-roadmap.md`, spec revision `d363344`, with the promotion, nursery and battlefield decisions from `97acd787`. The checkboxes follow the player through character selection, the field HUD and the later services.
+
+## Conditional controls in the native playtest
+
+The log for Embercut release `feb4b2f3` reported six unresolved window roles. The live class commission and event notices appear in the work list. Q-1763, spec revision `fcf585a`, settles the four conditional roles below.
+
+| Window | Launch profile key | Player experience |
+| --- | --- | --- |
+| `resurrection` | Items have no `use_dead` flag. | HUD-173’s ordinary prompt returns the player to town or the bind point. |
+| `map_vote` | `ruler.map_vote` is unset. | The Weir and Lower Spillway open on their authored schedules with their own objectives. |
+| `catapult` | `wkc.catapult.forms` is empty. | Players keep their own combat form during the siege. |
+| `cloak_palette` | `clans.cloak_palette` lists four colours. | The four dye swatches are available directly in the cloak shop. |
+
+## Work list
+
+- [x] A3 · Each nation has its own history on the selection screen and a separate creation prompt in `strings/en/nation`.
+- [x] A3 · All eight creation choices resolve ancestry help in `tables/races` and `strings/en/race`. Both genders share the description of their people and homeland.
+- [x] A3 · The four class buttons explain their starter equipment, signature skills and favoured attribute through `tables/classes` and `strings/en/class`.
+- [x] A3 · Both selection scenes bind waiting, in-view and chosen to separate clips. All eight characters resolve the two loops and the one-shot salute.
+- [x] A3 · The client `ui` profile part publishes the 14 HUD restore entries, including target, party and familiar conditions. The HUD check reads the shipping file.
+- [x] A4 · All 12 hosted zones resolve HUD-151 charts. The two match courts share a terrain-aligned chart showing their playable shelf and national starts. See `tables/zones` and `ui/terrace/match-court.png`.
+- [x] A4 / M9 · Sen Orrel at the Chalkbank scales issues four voluntary level-12 commissions after class-specific trials. Each retains its two inherited pages and gains a two-skill discipline (Q-1754).
+- [x] A4 / M10 · Anet Moss offers attribute retraining alongside skill retraining. Menu 204, the shared quote and its nine attribute-reset outcomes have English text.
+- [x] A4 / M10 · The Sedge crew clerk offers both homeward passages with destination names and eligibility notices. The routes reuse the national arch destinations and restrictions in `zones/sedge.cszsrv`.
+- [x] A4 / M10 · All eight crew rows display a member’s level beside their name and their class emblem beside their health. Each commission keeps the emblem of its base class. See `profile/ui/quests_party.toml` and `ui/layouts/party.cslayout` (NQP-060).
+- [x] A4 / M12 · The shipping clan profile binds the First Seal artwork to ruler title 1. The HUD check resolves the title from the war profile and verifies its transparent nameplate texture.
+- [x] A4 / M13 · Nim Tallow sells copper name tags and accepts a stowed harness, one tag and the new name at the reed nursery. The confirmed rename keeps the existing familiar record.
+- [x] A4 / M13 · Nim’s blue tide stone transforms a stowed level-four Wick Otter into a Tidecrest. Its new harness summons the crested familiar, retains its record and still accepts a name tag.
+
+- [x] A4 / M10–M11 · Bellwater’s opening quest and both nations’ first and final charter contracts appear on the field strip. Clan notices use the company seal. Both styles open the scrollable `event_content` panel and restore active notices with the HUD (WKC-050–052).
+
+- [x] T-ART-02 can verify independent generators concurrently. Each runs in its own temporary tree and must reproduce every declared output byte for byte.
+
+## Package coverage at audit
+
+| Milestone | Shipping evidence |
+| --- | --- |
+| A1 / M1 | The Lunar human woman has six parts, three armour sets and the base clips. The two weapon plugs, five roadside props and 13 base terrain kinds meet the A1 counts. See `package/chr/human_f`, `item`, `obj` and `terrain`. |
+| A2 / M2–M3 | Bellwater Reach joins the village, road, wood edge, ruined watchtower and cave. Its 13 ground kinds use transition tiles. Weather, four ambient beds and two original scores ship with the scene. See `package/zones/reach.zone.toml`, `terrain`, `environment`, `sound` and `music`. |
+| A3 / M4–M7 | Two nations, eight bodies, four classes and 32 equipped starts. Six resident roles and eight starter creature species have skinned looks and action bindings. Eight starter skills have 19 effect stages. All 263 items and 60 skills have icon bindings. The registry has 156 windows and the sound table has 266 rows. See `package/tables`, `profile/ui/windows.toml` and `profile/entities`. |
+| A4 / M8–M10 | The six levelling bands reach level 30. There are 48 learnable class skills, 98 contracts with 139 steps, 13 shops, 179 offers and 21 service recipes. The party board and town return have shipping profile files. See `package/tables`, `profile/quests_party.toml` and `profile/world/helper.toml`. |
+| A4 / M11–M13 | Five clan tiers, eight duties, six priced cloaks, three wars, 20 objectives and three waves ship. The ferry has a familiar, a guard, two stall styles, four mall offers, three fortune cards and sealed-character services. See `package/profile`, `package/tables` and `exit/README.md`. |
+
+Run `tools/check` for budgets, generator replay and package joins. The server's TST-041 and the client's six-step TST-042 use the same release and engine revision. Per-candidate digests and logs are posted on crescentsiege/assets#3. The M8–M13 multiplayer exit scenarios listed in `exit/README.md` have separate acceptance criteria.

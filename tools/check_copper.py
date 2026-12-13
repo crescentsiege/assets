@@ -1,4 +1,5 @@
 """Trace the two Copper routes, splitter contracts and all eight Sluice Guard purchases."""
+from spawn_geometry import centre
 from collections import Counter
 from random import Random
 from functools import cache
@@ -70,23 +71,160 @@ def rehearsal(nation,calling):
     assert purchase==21 and 24<=level()<=25,(level(),xp)
     return nation,calling,start_xp,xp,level(),purchase,price,cash-start_cash+price,cash
 
+def check_hushsalt_register():
+    quests = rows('quests')
+    combat = rows('npc_combat')
+    locations = rows('quest_locations')
+    drops = tables('drop_entries')
+    curve = {r['level']: r['experience'] for r in tables('levels')}
+    xp, coin, handins = curve[39], 0, 0
+    giver, previous = 243, 157
+    for q in range(160, 168):
+        contract = quests[q]
+        assert contract['requires'] == [previous] and contract['heading'] == 16
+        assert contract['notice'] and contract['repeat'] == 'once'
+        assert giver_templates(contract) == [giver] and locations[contract['location']]['template'] == giver
+        assert not contract.get('nations') and not contract.get('classes')
+        assert xp >= curve[contract['level_min'] - 1], (q, xp)
+        route = sorted((s for s in tables('quest_steps') if s['quest'] == q), key=lambda s: s['step'])
+        for number, step in enumerate(route, 1):
+            assert step['step'] == number and step['variant'] == 0
+            giver = step['npc']
+            assert locations[step['location']]['template'] == giver
+            for need in step.get('needs', []):
+                assert need['consume']
+                source = locations[need['source']]
+                if source['kind'] == 'monster':
+                    drop = combat[source['template']]['drop_table']
+                    assert any(r['table'] == drop and r['value'] == need['item'] and r['chance'] > 0 for r in drops)
+                else:
+                    assert q == 162 and need['item'] == 1152 and source['id'] == 1815
+            for kill in step.get('kills', []):
+                xp += kill['count'] * min(combat[t]['experience'] for t in kill['templates'])
+            for reward in step['rewards']:
+                if reward['kind'] == 'experience':
+                    xp += reward['count']
+                elif reward['kind'] == 'money':
+                    coin += reward['count']
+            handins += 1
+        previous = q
+    assert handins == 10 and giver == 243 and xp >= curve[49]
+    rack, = (r for r in read('src/zones/copper.cszsrv')['object'] if r['event_id'] == 704)
+    event, = (r for r in read('src/events/copper.csevt')['event'] if r['id'] == rack['event'])
+    assert event['when'] == [dict(op='quest', quest=162, status=['active'], step_min=1, step_max=1),
+                             dict(op='item', item=1152, **{'not': True})]
+    assert event['do'] == [dict(op='give_item', item=1152, count=1)]
+    pin, = locations[1815]['points']
+    assert math.hypot(pin['x'] - rack['position'][0], pin['z'] - rack['position'][2]) <= rack['range']
+    print(f'Hushsalt register: eight contracts, {handins} hand-ins, at least {xp:,} XP and {coin:,} copper.')
+
+
+def check_spring_issue():
+    items = rows('items')
+    offers = {r['item']: r['price'] for r in tables('shop_items') if r['shop'] in (16, 17)}
+    assert set(offers) == set(range(2100, 2132)) and len(gear_counts(2116)) == 64
+    assert all(items[i]['price'] == price and items[i]['level_min'] == 43 for i, price in offers.items())
+    recipes = {r['id']: r for r in tables('service_recipes') if r['service'] == 5}
+    assert set(recipes) == set(range(1, 17))
+    assert rows('npc_combat')[247]['menu'] == 247 and rows('item_services')[5]['help'] == 17
+    for i in range(16):
+        item = items[2100 + i]
+        recipe = recipes[1 + i]
+        finished = items[recipe['success']['change_to']]
+        stat = 'attack' if 'attack' in item else 'defence'
+        assert finished['model'] == item['model'] and finished['level_min'] == 48 and finished[stat] > item[stat]
+        assert recipe['match'][0]['condition'] == f'number = {2100+i} & player.level >= 48'
+        assert recipe['cost'] == 156 and recipe['chance'] == 1000000
+        assert recipe['materials'] == [dict(item=1151, count=1)] and recipe['success']['consume'] == [1]
+        look, = (r for r in tables('item_looks') if r['model'] == item['model'])
+        plug = read('package/' + look['plug'])
+        assert plug['joint'] == ('hand_l' if item['slots'] == [1] else 'hand_r')
+        assert 50 <= triangles(plug['mesh']) <= 400
+    cash = sum(r['count'] for step in tables('quest_steps') if 160 <= step['quest'] <= 167
+               for r in step['rewards'] if r['kind'] == 'money')
+    for nation in (1,2):
+        for cls, offsets in enumerate(((0,1),(3,4),(6,),(7,)), 1):
+            upper = 2116 + (cls-1)*4 + (nation-1)*2
+            kit = [upper, upper+1, *(2100 + (nation-1)*8 + i for i in offsets)]
+            assert all(cls in items[i]['classes'] and cls+4 in items[i]['classes'] for i in kit)
+            assert sum(offers[i] for i in kit) + 156 <= cash
+    print('Spring stock: 64 fitted halves, 32 prices and 16 choir-bead inlays funded from the register.')
+
+
+def check_liners(ponds,scene):
+    """Trace short segments through the exported wall at every water edge sample."""
+    from check_reach import crossings
+    from measure_quality import GLB
+    from liners import PITS
+    samples = 0
+    for name,pond in zip(PITS,ponds,strict=True):
+        path = f"obj/decor/liners/{name}.glb"
+        liner, = [o for o in scene["objects"] if o["shape"]==path]
+        assert liner["rotation"]==[0,0,0,1] and liner["scale"]==[1,1,1]
+        assert np.allclose(liner["position"],pond["centre"])
+        mesh = GLB(ROOT/"package"/path)
+        primitive, = mesh.doc["meshes"][0]["primitives"]
+        vertices = np.asarray(mesh.array(primitive["attributes"]["POSITION"]))
+        faces = np.asarray(mesh.array(primitive["indices"])).reshape(-1,3)
+        triangles = vertices[faces]+liner["position"]
+        points = np.array([v["position"] for v in pond["vertices"]]).reshape(pond["rows"],pond["columns"],3)
+        assert np.linalg.norm(points-pond["centre"],axis=-1).max()<=pond["radius"]
+        for rim,axis in ((points[0],2),(points[-1],2),(points[:,0],0),(points[:,-1],0)):
+            delta = np.eye(3)[axis]*1.56
+            for pos in rim:
+                for dy in (-.43,0,.074):
+                    assert crossings(pos-delta/2+[0,dy,0],delta,triangles),(name,pos,dy)
+                    samples += 1
+    print(f"Settling pans: {samples:,} liner intersections across the three waterlines.")
+
+
 def check():
+    check_spring_issue()
+    check_hushsalt_register()
     mask=np.asarray(Image.open(ROOT/'src/zones/copper-walk.png'))>0;z,x=np.mgrid[.5:256,.5:256]
-    for path in (LOW,HAUL):assert GATE in reachable(mask&(distance(x,z,path)<5),QUAY)
+    for path in (LOW,HAUL):assert GATE in reachable(mask[:256,:256]&(distance(x,z,path)<5),QUAY)
     seen=walk('copper');fen=walk('fen');server=read('src/zones/copper.cszsrv')
+    from zones.hunting import FIELDS
+    spring = np.array(FIELDS['copper']['spur'], dtype=float)
+    scene = read('package/zones/copper.zone.toml')
+    for start, end in zip(spring, spring[1:]):
+        diff = end - start
+        length = np.linalg.norm(diff)
+        bank = np.array((-diff[1], diff[0])) / length
+        for trail_point in np.linspace(start, end, int(np.ceil(length))+1):
+            for offset in (-2, 0, 2):
+                x, z = trail_point + offset * bank
+                assert (int(x), int(z)) in seen, ('Hushsalt Steps', x, z)
+                assert any(a['min'][0] <= x <= a['max'][0] and a['min'][1] <= z <= a['max'][1]
+                           for a in scene['sound_areas'])
+    for x in (526, 529, 532, 536, 538):
+        for z in (936, 938, 940):
+            assert abs(floor('copper', x, z) - 18.1) < .05, ('pump foundation', x, z)
+    for prop in ('brine-fin', 'depth-comb'):
+        assert any(o.get('shape') == f'obj/blocking/hushsalt/{prop}.glb' for o in scene['objects'])
+
     assert {r['nation'] for r in server['bind']}=={1,2}
     for r in [server['start'],*server['spawn'],*server['bind']]:
-        a,h,b=r['position'];assert (int(a),int(b)) in seen and abs(h-floor('copper',a,b))<.001,r
+        a,h,b=centre(r, lambda x,z: floor('copper',x,z));assert (int(a),int(b)) in seen and abs(h-floor('copper',a,b))<.001,r
     for world,number,other,here,there in [('copper',6,'fen',seen,fen),('fen',7,'copper',fen,seen)]:
         warp,=[r for r in read(f'src/zones/{world}.cszsrv')['warp'] if r['to_zone']==number]
         x,z,_=warp['trigger']['circle'];a,h,b=warp['to_position']
         assert (int(x),int(z)) in here and (int(a),int(b)) in there and abs(floor(other,a,b)-h)<.001
     ponds=read('package/terrain/copper.terrain.toml')['water']
-    assert len(ponds)==3
+    assert len(ponds)==6
+    check_liners(ponds[:3],scene)
+    for pond in ponds[3:]:
+        cx, level, cz = pond['centre']
+        depth = level - floor('copper', cx, cz)
+        assert .15 < depth < .30, ('seep water depth', cx, cz, depth)
+        vertices = np.array([v['position'] for v in pond['vertices']]).reshape(pond['rows'],pond['columns'],3)
+        rim = [*vertices[:,0,:], *vertices[:,-1,:]]
+        assert all(floor('copper', x, z) >= level-.04 for x,_,z in rim), ('seep edge', cx, cz)
     for pond in ponds:
         points=np.array([v['position'] for v in pond['vertices']]).reshape(pond['rows'],pond['columns'],3)
         down,left,right=points[1:,:-1],points[:-1,:-1],points[:-1,1:]
         assert (np.cross(left-down,right-down)[:,:,1]>0).all()
+        assert (np.cross(right-down,points[1:,1:]-down)[:,:,1]>0).all()
     ids={r['event_id'] for r in read('package/zones/copper.zone.toml')['objects'] if 'event_id' in r}
     assert ids=={r['event_id'] for r in server['object']}
     for r in server['object']:

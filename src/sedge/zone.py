@@ -9,14 +9,24 @@ ROOT=HERE.parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
 from check_reach import collision_mesh
 sys.path.insert(0, str(ROOT/'src'))
+from zones import hunting
+from zones.boundaries import close_band, wall
 from zones.waygates import with_waygates
+from strand import dress
 
 def placements():
+    from rigging import moorings
+    yield from moorings()
     rng=np.random.default_rng(718)
     def place(shape,x,z,scale=1,angle=None,sink=0):
         return ('obj/'+shape+'.glb',x,z,ground(x,z)-sink,
                 rng.uniform(-180,180) if angle is None else angle,scale)
     def grove(x,z,s,sink=.05):
+        # The distant terrain drops its intermediate crest samples. Sink
+        # trees on the two outer banks far enough to meet the coarse slope.
+        if min(x,z)<9:
+            foot=ground(max(8,x),max(8,z))
+            sink=max(sink,ground(x,z)-foot-1.4)
         tree=rng.choice(('forked-beech','silver-fir','low-coppice'),p=(.45,.31,.24))
         return place('blocking/forest/'+tree,x,z,s,sink=sink)
     # The skyline follows the crest instead of tracing a straight row of trunks.
@@ -111,6 +121,18 @@ def build():
         lo=vertices.min(axis=0)-.5;hi=vertices.max(axis=0)+.5
         walk &= ~((lo[0]<=u)&(u<=hi[0])&(lo[2]<=v)&(v<=hi[2]))
     if (HERE/'sound-areas.toml').exists():zone.append((HERE/'sound-areas.toml').read_text().rstrip())
+    walk = hunting.district("sedge", walk, ground, zone)
+    dress(zone)
+    import backwaters
+    backwaters.dress(zone,walk)
+    import marl
+    marl.dress(zone)
+    import towpath
+    towpath.dress(zone)
+    import soundings
+    soundings.dress(zone)
+    close_band(walk, 7)
+    zone.append(wall(1024, 7))
     (ROOT/'package/zones/sedge.zone.toml').write_text(with_waygates('sedge', '\n'.join(zone)))
     Image.fromarray(walk.astype('uint8')*255).save(ROOT/'src/zones/sedge-walk.png')
 if __name__=='__main__':build()

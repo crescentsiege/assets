@@ -41,7 +41,7 @@ def motion(action, t, stance, stride_scale=1.0):
     joints,height = pose(action, t, stance, travel)
     if not stance or stance=="one_handed":
         return joints,height
-    ls,le,rs,re,twist = STANCES[stance]
+    ls,le,rs,re = STANCES[stance]
     wave,arc = sin(2*pi*t),sin(pi*t)
     if action in {"walk","walk_back","run","attack_moving"}:
         joints[12]=(ls+.10*wave,-.13)
@@ -72,12 +72,12 @@ def motion(action, t, stance, stride_scale=1.0):
         for shoulder,elbow,(pitch,yaw,bend) in ((12,13,left),(15,16,right)):
             joints[shoulder]=(pitch,yaw)
             joints[elbow]=(bend,0)
-        joints[9]=(.11*drive,twist-.38*wind+.42*drive)
+        joints[9]=(.11*drive,-.38*wind+.42*drive)
     elif action=="guard" and stance=="shield":
         joints[12]=(ls-.52*arc,-.22-.57*arc)
         joints[13]=(le-.35*arc,0)
     elif action.startswith("cast_"):
-        joints[9]=(.10*arc,twist+.24*arc)
+        joints[9]=(.10*arc,.24*arc)
         joints[17]=(-.20*arc,.30*arc)
     return joints,height
 

@@ -7,39 +7,8 @@ ROOT=Path(__file__).resolve().parents[2]
 PACKAGE=ROOT/'package'
 from lettering import ink
 def chart():
-    yy,xx=np.mgrid[:512,:512];x=(xx+.5)/4;z=(yy+.5)/4;h=ground(x,z)
-    water=h<2.55;d=z-bank(x)
-    dy,dx=np.gradient(h,.25)
-    contours=np.exp(-(np.minimum(h%1.6,1.6-h%1.6)/.057)**2)
-    shade=1-.16*dx-.12*dy-.19*contours+.035*np.sin(.085*x+.17*z)
-    land=np.array([197,179,134])*shade[...,None]
-    stripes=.09*np.cos(d*2)+.035*np.sin(x*1.18+d)
-    sea=np.array([75,124,128])*(1+stripes[...,None])
-    im=Image.fromarray(np.uint8(np.clip(np.where(water[...,None],sea,land),0,255)))
-    draw=ImageDraw.Draw(im)
-    path=[(i,round(4*tow(i/4))) for i in range(15,495)]
-    draw.line(path,fill='#796547',width=5);draw.line(path,fill='#f4d9a1',width=2)
-    def tag(x,z,name,align='lm'):
-        px,py=round(4*x),round(4*z)
-        draw.ellipse((px-4,py-4,px+4,py+4),fill='#744435',outline='#fbe8b6',width=1)
-        ink(draw,(px+7,py-12),name,8,'#392f28','#e2cca3')
-    for a,b,_,_ in SHEDS:draw.polygon([(4*a-5,4*b),(4*a,4*b-6),(4*a+6,4*b),(4*a+5,4*b+4),(4*a-4,4*b+4)],fill='#755544')
-    tag(25,49,'Rope Landing');tag(62,70,'Boar grounds');tag(89,40,'Last Gauge')
-    tag(99,50,'Shard Rise')
-    # Sounding notes sit clear of the ferry scale and the existing towpath.
-    for x,z,tx,ty,title in [(112,16,331,27,'Chalk freight'),(46,13,127,85,'Far rushes'),(70,87,307,378,'Deep wallows')]:
-        px,py=4*x,4*z
-        draw.line([(px,py),(tx+5,ty+9)],fill='#71523a',width=2)
-        draw.ellipse((px-4,py-4,px+4,py+4),fill='#82503c',outline='#f4ddb0')
-        ink(draw,(tx,ty),title,8,'#49372d','#f0deb2')
-    ink(draw,(20,22),'Sedge Ferry',24,'#332f29','#dfc99c')
-    ink(draw,(22,436),'Soundings of the north bank',10,'#4d4938')
-    ink(draw,(60,118),'S E D G E   W A T E R',9,'#eff0d9','#446a68')
-    draw.line((27,468,107,468),fill='#393c33',width=3)
-    for px in (27,67,107):draw.line((px,464,px,472),fill='#393c33',width=2)
-    ink(draw,(27,475),'0              20 M',8,'#393c33')
-    draw.rectangle((6,6,505,505),outline='#74664b',width=2);draw.rectangle((10,10,501,501),outline='#978260')
-    return im
+    from zones.hunting import field_chart
+    return field_chart("sedge", (25,49), "Sedge Ferry")
 
 def marker(name):
     im=Image.new('RGBA',(128,128));d=ImageDraw.Draw(im)

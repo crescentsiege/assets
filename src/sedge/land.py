@@ -31,7 +31,13 @@ def ford(x,z):
     outside=np.maximum(0,np.maximum(z-bank(x)-2,south(x)-2-z))
     return np.clip(1-abs(x-centre)/4.9,0,1)*np.exp(-(outside/5)**2)
 
-def ground(x,z):
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from zones.boundaries import outer_bank
+from zones import hunting
+
+def town_ground(x,z):
     dry=bank_distance(x,z)
     shelf=np.clip(dry/5,-1,1)
     back=np.clip((dry-11)/40,0,1)
@@ -44,7 +50,8 @@ def ground(x,z):
     # Carry the gravel apron from the ford crest into the rim over the shallow pocket.
     back_of_ford=np.clip((x-ford_crest(z))/1.5,0,1)
     apron=3.25+.06*(x-ford_crest(z))
-    return height+back_of_ford*np.maximum(apron-height,0)
+    base = height+back_of_ford*np.maximum(apron-height,0)
+    return outer_bank(x, z, base, 128, 7, 33, (3, 56))
 
 def path_segment(x,z,start,end,width):
     ax,az=start;bx,bz=end
@@ -52,7 +59,7 @@ def path_segment(x,z,start,end,width):
     t=np.clip(((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz),0,1)
     return np.clip((width-np.hypot(x-ax-t*dx,z-az-t*dz))/.9,0,1)
 
-def weights(x,z):
+def town_cover(x,z):
     """Independent continuous material cover for near-cell corners and far-map samples."""
     d=z-bank(x)
     dist=bank_distance(x,z)
@@ -78,3 +85,10 @@ def weights(x,z):
     result*=1-rooting[...,None]
     result[...,2]+=rooting
     return result
+
+def ground(x,z):
+    return hunting.height("sedge", x, z, town_ground)
+
+
+def weights(x,z):
+    return hunting.weights("sedge", x, z, town_cover)

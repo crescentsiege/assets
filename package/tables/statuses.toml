@@ -215,3 +215,38 @@ icon = "ui/icons/electives/priest/flood-bell.ktx2"
 visible = true
 effect = 1727
 effect_joint = -1
+
+[[row]]
+id = 310
+key = "line_anchor"
+name = "terrace.line_anchor.name"
+icon = "ui/terrace/line-anchor.ktx2"
+visible = true
+
+[[row]]
+id = 311
+key = "skimming_cut"
+name = "terrace.skimming_cut.name"
+icon = "ui/terrace/skimming-cut.ktx2"
+visible = true
+
+[[row]]
+id = 320
+key = "gauge_break"
+name = "hushsalt.gauge_break.name"
+icon = "ui/hushsalt/gauge-break.ktx2"
+visible = true
+
+[[row]]
+id = 321
+key = "wake_thread"
+name = "hushsalt.wake_thread.name"
+icon = "ui/hushsalt/wake-thread.ktx2"
+visible = true
+
+[[row]]
+id = 322
+key = "deep_upwelling"
+name = "hushsalt.deep_upwelling.name"
+icon = "ui/hushsalt/deep-upwelling.ktx2"
+visible = true

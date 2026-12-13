@@ -1,12 +1,40 @@
 """The public sounding camp and old outlet, with independent side roads to the war sites."""
-import sys,math,json
+import math,json
 import numpy as np
 from PIL import Image
-from banks import ROOT,P,CAMP,OUTLET,WEST,EAST,POOLS,shore,distance,ground
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from terrace.banks import ROOT,P,CAMP,OUTLET,WEST,EAST,POOLS,shore,distance,ground
 sys.path.insert(0, str(ROOT/'src'))
+from zones import hunting
+from zones.boundaries import close_band, wall
 from zones.waygates import with_waygates
+from soundings import dress, outposts
 STATIONS=[('sounding-tent',19,39,135),('proof-anvil',31,39,10),('datum-pair',48,50,22),
           ('float-cradle',63,80,-20),('wire-mast',111,119,18),('warning-frame',158,139,5)]
+def court_walls():
+    # The duel and stadium instances share the terrace shelf. Face the collision
+    # loop inward and place the retaining stone immediately outside the walk grid.
+    left, top, right, bottom = (78, 23, 126, 56)
+    ring = [[left, top], [right, top], [right, bottom], [left, bottom], [left, top]]
+    rows = ["[[walls]]", f"points={ring}", 'facing="right"', "arrival=true"]
+    for sz in (top - 1, bottom + 1):
+        for sx in (84, 96, 108, 120):
+            rows += court_section(sx, sz, 0, 1.015)
+    for sx in (left - 1, right + 1):
+        for sz in (28.5, 39.5, 50.5):
+            rows += court_section(sx, sz, math.pi / 2, .935)
+    return rows
+
+
+def court_section(x, z, angle, length):
+    return ["[[objects]]", 'shape="obj/blocking/front/levee-wall.glb"',
+            f"position={[x, round(float(ground(x,z)) - .45, 4), z]}",
+            f"rotation={[0, math.sin(angle/2), 0, math.cos(angle/2)]}",
+            f"scale={[length, 1.45, 1]}"]
+
+
 def places():
     for k,x,z,angle in STATIONS:yield k,x,z,angle,1
     for k,x,z,yaw,scale in [('gauge-tower',147,150,44,.85),('sluice-gate',164,135,42,1.35),('central-gauge',98,94,23,1),('wheelhouse',128,80,90,.85)]:
@@ -43,7 +71,25 @@ def build():
                 f'geometry={{ shape="circle", center={center}, radius=2 }}']
     beds=ROOT/'src/terrace/beds.toml'
     if beds.exists():out.append(beds.read_text().rstrip())
-    (P/'zones/match-court.zone.toml').write_text('\n'.join(out)+'\n')
+    court = [*out, *court_walls()]
+    dress(court)
+    (P/'zones/match-court.zone.toml').write_text('\n'.join(court)+'\n')
+    out.append((ROOT/'src/terrace/bellglass.toml').read_text().rstrip())
+    walk = hunting.district("terrace", walk, ground, out)
+    dress(out)
+    outposts(out,walk)
+    from fells import dress as fells
+    fells(out,walk)
+    from tuff import dress as cliffs
+    cliffs(out)
+    from wheelways import dress as roadsides
+    roadsides(out)
+    from aspen import dress as trees
+    trees(out,walk)
+    from ripples import dress as fringe
+    fringe(out)
+    close_band(walk, 15)
+    out.append(wall(1152, 15))
     (P/'zones/terrace.zone.toml').write_text(with_waygates('terrace', '\n'.join(out)));Image.fromarray(np.uint8(walk)*255).save(ROOT/'src/zones/terrace-walk.png')
     env=(P/'environment/reach.csenv').read_text().replace('#CCD4C8FF','#C8D1C8FF').replace('#82ABC9FF','#96B6BCFF')
     (P/'environment/terrace.csenv').write_text(env)

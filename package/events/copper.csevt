@@ -38,3 +38,8 @@ do = [{ op = "give_item", item = 1122, count = 1 }]
 id = 7120
 when = [{ op = "quest", quest = 44, status = ["active"], step_min = 1, step_max = 1 }, { op = "item", item = 1120, not = true }]
 do = [{ op = "give_item", item = 1120, count = 1 }]
+
+[[event]]
+id = 7130
+when = [{ op = "quest", quest = 162, status = ["active"], step_min = 1, step_max = 1 }, { op = "item", item = 1152, not = true }]
+do = [{ op = "give_item", item = 1152, count = 1 }]

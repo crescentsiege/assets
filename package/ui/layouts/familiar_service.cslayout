@@ -895,9 +895,45 @@ valign = "middle"
 single_line = true
 
 [[root.children]]
+kind = "text"
+id = ""
+rect = [45, 103, 165, 129]
+font = { role = "ui", size = 14 }
+text = { literal = "Egg or harness" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
 kind = "area"
 id = "egg"
 rect = [62, 133, 106, 177]
+area_kind = "service"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 44, 44]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [175, 110, 217, 152]
+
+[[root.children]]
+kind = "text"
+id = ""
+rect = [149, 103, 257, 129]
+font = { role = "ui", size = 14 }
+text = { literal = "Supply" }
+colour = 4294110427
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "area"
+id = "nursery_supply"
+rect = [169, 133, 213, 177]
 area_kind = "service"
 
 [[root.children.children]]
@@ -1049,7 +1085,7 @@ kind = "text"
 id = "label"
 rect = [1, 0, 122, 37]
 font = { role = "ui", size = 14 }
-text = { literal = "Hatch" }
+text = { literal = "Apply" }
 colour = 4294110427
 align = "centre"
 valign = "middle"

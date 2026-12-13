@@ -34,9 +34,9 @@ def ribbon(x, z, line):
     return result
 
 
-def fields(x, z):
+def village_fields(x, z):
     """Paint in metres. Banks, footing, verges and rock follow the same contours at any resolution."""
-    heights = np.vectorize(elevation, otypes=[float])(x, z)
+    heights = elevation(x,z)
     weights = np.zeros((*x.shape, len(KINDS)), dtype=np.float32)
     weights[..., 0] = 1
 
@@ -88,27 +88,46 @@ def fields(x, z):
     return weights, heights
 
 
+def fields(x, z):
+    from zones import hunting
+    from landscape import ground
+    return hunting.weights("reach", x, z, lambda a,b: village_fields(a,b)[0]), ground(x,z)
+
+
 def far_colour(materials):
-    # Each of the sixteen colour-map records has a one-texel guard (TER-021).
-    spacing = 32 / 126
-    coord = (np.arange(506) - 0.5) * spacing
-    x, z = np.meshgrid(coord, coord)
-    weights, heights = fields(x, z)
-    rgb = np.zeros((*x.shape, 3), dtype=np.float32)
-    for kind, pixels in enumerate(materials):
-        yy = (64 * z + 8 * np.sin(x * 0.16)).astype(int) % 256
-        xx = (64 * x + 7 * np.sin(z * 0.20)).astype(int) % 256
-        closest = pixels[yy, xx].astype(float)
-        broad = pixels[(21 * z + 39).astype(int) % 256, (21 * x + 61).astype(int) % 256]
-        rgb += weights[..., kind, None] * (
-            0.59 * closest + 0.18 * broad + 0.23 * pixels.mean(axis=(0, 1))
-        )
-    from meadow import pigment
-    tint,alpha=pigment(x,z,weights[:,:,:3].sum(2))
-    rgb=rgb*(1-alpha[...,None])+tint*alpha[...,None]
-    dz, dx = np.gradient(heights, spacing)
-    light = np.clip(1 - 0.34 * dx - 0.25 * dz, 0.69, 1.20)
-    painting = np.uint8(np.rint(np.clip(rgb * light[..., None], 0, 255)))
-    texels = np.arange(512)
-    world_indices = texels // 128 * 126 + texels % 128
-    return painting[np.ix_(world_indices, world_indices)]
+    """Paint sixteen 256 m squares with a shared one-texel guard at each edge."""
+    from meadow import wear
+    from PIL import Image
+    # The distant image is sampled a few metres beyond the full-detail
+    # ring. Keep two samples per metre and paint in strips to bound memory.
+    pitch = 256/510
+    coord = (np.arange(2042)-.5)*pitch
+    canvas = np.empty((len(coord),len(coord),3),dtype=np.uint8)
+    colours = []
+    for pixels in materials:
+        # Preserve a little of each tile's brushwork at a coarser scale.
+        mean = np.mean((pixels/255.)**2.2,axis=(0,1))
+        swatch = np.asarray(Image.fromarray(pixels).resize((64,64),Image.Resampling.BOX))
+        colours.append((mean,(swatch/255.)**2.2))
+    for start in range(0,len(coord),128):
+        x,z = np.meshgrid(coord,coord[start:start+128])
+        weights,_ = fields(x,z)
+        tint,alpha = wear(x,z,weights)
+        alpha = (alpha*smooth((126-np.maximum(x,z))/18))[...,None]
+        # Blend the continuous fields in linear light. The renderer already
+        # applies slope lighting to this surface and to the detailed tiles.
+        mix = np.maximum(0,weights)**3
+        mix /= mix.sum(axis=2,keepdims=True)
+        ix = np.floor(13*x+4*np.sin(1.25*z)).astype(int)%64
+        iz = np.floor(13*z+5*np.cos(x*.84)).astype(int)%64
+        rgb = np.zeros((*x.shape,3))
+        for k,(mean,swatch) in enumerate(colours):
+            if not mix[...,k].any():
+                continue
+            rgb += mix[...,k,None]*(.36*mean+.64*swatch[iz,ix])
+        grain = 1+.086*np.sin(5.91*x+7.23*z)*np.cos(13.51*x-3.72*z)
+        light = rgb*grain[...,None]*(1-alpha)+np.clip(tint/255.,0,1)**2.2*alpha
+        canvas[start:start+len(x)] = np.uint8(np.rint(255*np.clip(light,0,1)**(1/2.2)))
+    texels = np.arange(2048)
+    indices = texels//512*510+texels%512
+    return canvas[np.ix_(indices,indices)]

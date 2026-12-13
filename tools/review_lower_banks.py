@@ -1,4 +1,5 @@
 """Rebuild the lower-bank reviewer packet from a stock, unsigned viewer release."""
+from spawn_geometry import centre
 import argparse
 import csv
 from pathlib import Path
@@ -13,6 +14,7 @@ import wave
 import numpy as np
 from PIL import Image, ImageDraw
 import review_a1 as viewer
+from check_chalkbank import floor
 from check_budgets import glb, sampler_loop, triangle_count
 from check_lower_banks import ROOT, read, rows, rehearse, gear_counts, tables
 sys.path.insert(0,str(ROOT/"src/lower_banks"))
@@ -27,7 +29,7 @@ def staged_actors(slug, eye):
     templates = rows('npc_templates')
     actors = []
     for spawn in read(f'src/zones/{slug}.cszsrv')['spawn']:
-        position = spawn['position']
+        position = centre(spawn, lambda x,z: floor(slug,x,z))
         if math.dist(position, eye) > 32:
             continue
         asset = looks[templates[spawn['template']]['look']]

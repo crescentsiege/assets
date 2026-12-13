@@ -20,3 +20,6 @@ strings = [{ control = "text_name", text = "guide.seal.name" }, { control = "tex
 
 [ixc.cells.char_seal_info]
 places = [{ control = "worn_0", pos = { area = 0, index = 0 } }, { control = "worn_1", pos = { area = 0, index = 1 } }, { control = "worn_2", pos = { area = 0, index = 2 } }, { control = "worn_3", pos = { area = 0, index = 3 } }, { control = "worn_4", pos = { area = 0, index = 4 } }, { control = "worn_5", pos = { area = 0, index = 5 } }, { control = "worn_6", pos = { area = 0, index = 6 } }, { control = "worn_7", pos = { area = 0, index = 7 } }, { control = "worn_8", pos = { area = 0, index = 8 } }, { control = "worn_9", pos = { area = 0, index = 9 } }]
+
+[ixc.showcase]
+name_controls = ["str_name"]

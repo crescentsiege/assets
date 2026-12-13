@@ -5,6 +5,7 @@ import sys
 import numpy as np
 from PIL import Image,ImageDraw
 from basin import ROOT,P
+import scarp
 sys.path.insert(0,str(ROOT/'src/sedge'))
 from fittings import Shipyard,export,spar,atlas,OAK,IRON,ROPE,BRONZE,PAINT,SLATE
 
@@ -66,23 +67,59 @@ def stages(m,name):
         yield
         m.box(0,h*.37,0,2.36,.12,.16,PAINT);yield
 def bench(mesh):
-    # Each extraction floor has a flat lip and a recessed wall behind it.
-    outline=[(-15,-11),(-12,-17),(-1,-19),(11,-16),(16,-8),(15,9),(7,17),(-3,19),(-13,14),(-17,4)]
-    def ring(scale,h):
-        return [(x*scale,h+.40*sin(i*1.6)+x*.045,z*scale) for i,(x,z) in enumerate(outline)]
-    prev=ring(1,-4)
-    for scale,h in ((.97,13),(.76,13.15),(.75,24),(.52,24.2),(.50,34)):
-        curr=ring(scale,h)
-        for i in range(len(curr)):
-            j=(i+1)%len(curr)
-            mesh.simple_face([prev[j],prev[i],curr[i],curr[j]],0)
-        prev=curr
-    mesh.simple_face(list(reversed(prev)),0,[(.5+x/38,.5+z/42) for x,_,z in reversed(prev)])
+    # Three working floors, each cut back far enough to show the top
+    # of the shelf. The radial splits carry up through successive lifts.
+    rng = np.random.default_rng(5381)
+    outline = [(-15,-11),(-12,-17),(-1,-19),(11,-16),(16,-8),
+               (15,9),(7,17),(-3,19),(-13,14),(-17,4)]
+    rim = np.array(outline)
+    points = []
+    for i,a in enumerate(rim):
+        b = rim[(i+1)%len(rim)]
+        for t in (0,.31,.67):
+            x,z = a+(b-a)*t
+            points.append((x,z,rng.uniform(-.22,.38)))
+
+    def ring(scale,h,offset):
+        return [(scale*x+offset*x/17,h+.46*sin(i*.53)+x*.045+dent,scale*z+offset*z/19)
+                for i,(x,z,dent) in enumerate(points)]
+
+    previous = ring(1,-4,0)
+    for level,(scale,h) in enumerate(((.97,13),(.76,13.15),(.75,24),(.52,24.2),(.50,34))):
+        current = ring(scale,h,0)
+        for k in range(len(points)):
+            j = (k+1)%len(points)
+            a,b,c,d = np.array([previous[j],previous[k],current[k],current[j]])
+            if level%2:
+                mesh.facet([a,b,c,d],scarp.MARL,rng.random(2))
+                continue
+            outward = ((a+b)*.5)*[1,0,1]
+            outward /= np.linalg.norm(outward)
+            shift = rng.uniform(-.13,.14)
+            # A saw-cut joint between adjacent blocks, with the lower
+            # edge of the stone projecting over a dark line of flint.
+            for i in range(3):
+                f,g = i/3,(i+1)/3
+                start,end = a+f*(d-a),b+f*(c-b)
+                top,far = a+g*(d-a),b+g*(c-b)
+                step = (.27+shift)*outward
+                left = start+.12*(end-start)+step
+                right = end-.12*(end-start)+step
+                lip = top+.08*(far-top)+step*1.8
+                tip = far-.08*(far-top)+step*1.8
+                uv = rng.random(2)
+                mesh.facet([start,left,lip,top],scarp.MARL,uv)
+                mesh.facet([left,right,tip,lip],scarp.CHALK,uv)
+                mesh.facet([right,end,far,tip],scarp.MARL,uv)
+                mesh.facet([lip,tip,far,top],scarp.MARL,uv)
+                mesh.facet([start,end,right,left],scarp.SHADE,uv)
+        previous = current
+    mesh.facet(previous[::-1],scarp.MARL,rng.random(2))
     yield
-    # Detached cones of spalled chalk at the foot of the cut.
     for x,z,r,h in ((-10,-18,6,8),(5,-20,5,6),(14,12,6,9)):
-        mesh.loft([(-3,x,z,r*1.3,r),(1,x,z,r,r*.83),(h,x+.5,z-.8,r*.10,r*.15)],9,0)
+        mesh.loft([(-3,x,z,r*1.3,r),(1,x,z,r,r*.83),(h,x+.5,z-.8,r*.10,r*.15)],7,scarp.MARL)
     yield
+
 
 class Bedding(Shipyard):
     map_uv=staticmethod(lambda material,u,v:(u,v))
@@ -90,15 +127,21 @@ class Bedding(Shipyard):
 def chalk_texture(path):
     y,x=np.mgrid[:256,:256];rng=np.random.default_rng(631);u=x/255;v=y/255
     shift=.014*np.sin(6*u)+.009*np.sin(16*u)
-    shade=.99+.024*np.cos(13*v)+rng.normal(0,.016,x.shape)
+    shade=.95+.046*np.cos(13*v)+rng.normal(0,.035,x.shape)
     for at,width,strength in ((.22,.010,.15),(.51,.005,.26),(.56,.021,.08),(.79,.008,.20)):
         shade-=strength*np.exp(-((v-at-shift)/width)**2)
-    im=Image.fromarray(np.uint8(np.clip(shade[...,None]*[230,226,206],0,255)))
+    im=Image.fromarray(np.uint8(np.clip(shade[...,None]*[192,185,169],0,255)))
     d=ImageDraw.Draw(im)
     for i in range(47):
         xx=int(rng.integers(0,256));yy=int(rng.integers(8,238));length=int(rng.integers(3,12))
-        d.line((xx,yy,xx-2,yy+length,xx-1,yy+length+2),fill=(181,180,164))
+        d.line((xx,yy,xx-2,yy+length,xx-1,yy+length+2),fill=(121,118,109))
     im.save(path)
+
+def dressed(m,name):
+    from stations import gear
+    yield from stages(m,name)
+    yield from gear(m,name)
+
 
 def build():
     folder=P/'obj/blocking/chalkbank';folder.mkdir(parents=True,exist_ok=True)
@@ -112,13 +155,25 @@ def build():
             k=int(rng.integers(-14,14));c=tuple(v+k for v in (177,171,148))
             draw.rounded_rectangle((max(342,x+1),y+1,max(343,x+44),y+23),radius=4,fill=c)
             draw.line((max(342,x+4),y+3,max(343,x+38),y+2),fill=tuple(v+15 for v in c),width=2)
+    # Iron stains wash down from the upper band. The lower courses
+    # darken where water rebounds from the ash and gravel at the door.
+    v,u=np.mgrid[0:1:256j,0:1:170j]
+    rates=Image.fromarray(rng.integers(0,256,(13,71),dtype=np.uint8))
+    rain=np.asarray(rates.resize((170,256),Image.Resampling.BICUBIC))/255
+    pool=np.clip(3*(v+.16*rain-.77),0,1)
+    soot=np.clip(5*(.31-v+.18*rain),0,1)
+    stone=np.asarray(im.crop((342,256,512,512)),dtype=float)
+    stone*=1-(.29*pool+.14*rain+.28*soot)[...,None]
+    stone+=np.clip(3*(pool+rain-1.51),0,1)[...,None]*[-27,-8,-29]
+    stone+=np.clip(2*(rain-.59),0,1)[...,None]*[8,-7,-19]
+    im.paste(Image.fromarray(np.uint8(stone.clip(0,255))),(342,256))
     im.save(tex)
     for name,(w,h,d) in SIZES.items():
         if name=='chalk-bench':
             chalk_texture(folder/'bedding.png')
             export('chalkbank',name,bench,lambda m:m.box(0,-2,0,28,36,32,0),
-                   'obj/blocking/chalkbank/bedding.ktx2',Bedding(),always_lods=True)
+                   scarp.ATLAS,scarp.Bedding(),always_lods=True)
             continue
-        export('chalkbank',name,lambda m:stages(m,name),lambda m:m.box(0,-.3,0,w,h+.3,d,SLATE),
+        export('chalkbank',name,lambda m:dressed(m,name),lambda m:m.box(0,-.3,0,w,h+.3,d,SLATE),
                'obj/blocking/chalkbank/cut-yard.ktx2',Shipyard(),always_lods=True)
 if __name__=='__main__':build()

@@ -7,21 +7,9 @@ from mire import P,ROOT,BIND,HOUSE,LAMP,DRY,POOLS,pool_edge,ground
 sys.path.insert(0,str(ROOT/'src/sedge'))
 from lettering import ink
 def chart():
-    z,x=np.mgrid[:512,:512]/2;edge=pool_edge(x,z);h=ground(x,z)
-    cover=np.clip(.5+edge/4,0,1)
-    rgb=np.array([114,151,145])+(np.array([214,205,168])-np.array([114,151,145]))*cover[...,None]
-    lines=((h%1.6)<.07)&(edge>5)&(h>5.4);rgb-=lines[...,None]*np.array([34,29,22])
-    rgb+=np.random.default_rng(930).normal(0,1.7,x.shape)[...,None]
-    im=Image.fromarray(rgb.clip(0,255).astype('uint8'));d=ImageDraw.Draw(im)
-    for course,col in ((LAMP,'#f2ce83'),(DRY,'#a4bb8a')):
-        pts=[(a*2,b*2) for a,b in course];d.line(pts,fill='#664e3e',width=7,joint='curve');d.line(pts,fill=col,width=3)
-    for x,z,tx,ty,label in [(34,46,18,63,'Reed House'),(57,65,125,97,'First Lamp'),(128,115,280,180,'Wick Pool'),
-                            (48,148,17,321,'Medicine Isle'),(175,152,325,279,'Shade Pool'),(205,183,367,397,'Lamp House')]:
-        a,b=2*x,2*z;d.line((a,b,tx+6,ty+5),fill='#614f3c',width=2);d.ellipse((a-4,b-4,a+4,b+4),fill='#795a39',outline='#f0dcab')
-        ink(d,(tx,ty),label,8,'#453d31','#e4d9b6')
-    d.rounded_rectangle((16,15,254,49),radius=3,fill='#e7dcbc');ink(d,(25,21),'Lantern Fen',20,'#493f32')
-    d.line((22,472,86,472),fill='#574938',width=3);d.text((92,465),'32 m',fill='#574938')
-    d.rectangle((6,6,505,505),outline='#74694f',width=2);return im
+    from zones.hunting import field_chart
+    return field_chart("fen", (55,45), "Lantern Fen")
+
 def build():
     folder=P/'ui/fen';folder.mkdir(exist_ok=True,parents=True);chart().save(folder/'pool-chart.png')
     with Image.open(Path(__file__).parent/'paint/third-light.png') as source:

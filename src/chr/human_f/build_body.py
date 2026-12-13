@@ -93,14 +93,14 @@ ACTIONS = {
     "stance_idle": 48, "emote": 45, "talk": 36, "skill": 38,
 }
 STANCES = {
-    # Left shoulder, left elbow, right shoulder, right elbow and torso turn.
-    "one_handed": (-.34, -.63, -.58, -.91, -.13),
-    "two_handed": (-.91, -.84, -.88, -.83, -.28),
-    "dagger": (-.39, -1.04, -.36, -1.31, -.38),
-    "bow": (-1.48, -.15, -.88, -1.46, .37),
-    "staff": (-1.02, -.57, -.41, -.69, .19),
-    "mace": (-.46, -.69, -.74, -1.25, -.24),
-    "shield": (-.85, -1.40, -.59, -.95, .32),
+    # Stances set the arm angles. The chest follows the underlying action.
+    "one_handed": (-.34, -.63, -.58, -.91),
+    "two_handed": (-.91, -.84, -.88, -.83),
+    "dagger": (-.39, -1.04, -.36, -1.31),
+    "bow": (-1.48, -.15, -.88, -1.46),
+    "staff": (-1.02, -.57, -.41, -.69),
+    "mace": (-.46, -.69, -.74, -1.25),
+    "shield": (-.85, -1.40, -.59, -.95),
 }
 GAITS = {"walk", "run", "walk_back", "attack_moving"}
 
@@ -145,8 +145,8 @@ def pose(action, phase, stance, travel=None):
     joints = {9:(.022*wave, .025*wave), 11:(-.018*wave, .035*wave)}
     height = 0
     if stance:
-        ls, le, rs, re, twist = STANCES[stance]
-        joints.update({9:(.026*wave,twist), 12:(ls+.022*wave,-.12), 13:(le,0),
+        ls, le, rs, re = STANCES[stance]
+        joints.update({12:(ls+.022*wave,-.12), 13:(le,0),
                        15:(rs-.025*wave,.16), 16:(re,0)})
     if action in GAITS:
         height = gait(joints, action, phase, travel)

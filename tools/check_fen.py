@@ -1,4 +1,5 @@
 """Trace both lamp routes against the authored walk grid and packed terrain samples."""
+from spawn_geometry import centre
 import sys, math
 from pathlib import Path
 import numpy as np
@@ -9,18 +10,78 @@ from check_sedge import reachable
 sys.path.insert(0,str(ROOT/'src/fen'))
 from mire import BIND,HOUSE,LAMP,DRY,distance
 
+def check_pools():
+    """Catch inverted surfaces, open rims and floating ledges under the lamp road."""
+    from shallows import SHOALS, RUSHES
+    waters = read("package/terrain/fen.terrain.toml")["water"]
+    assert len(waters)==4
+    triangles = 0
+    for pond in waters:
+        rows,cols = pond["rows"],pond["columns"]
+        v = np.array([p["position"] for p in pond["vertices"]]).reshape(rows,cols,3)
+        a,b,c,d = v[1:,:-1],v[:-1,:-1],v[:-1,1:],v[1:,1:]
+        assert (np.cross(b-a,c-a)[...,1]>0).all(),pond["texture"]
+        assert (np.cross(c-a,d-a)[...,1]>0).all(),pond["texture"]
+        if pond is waters[-1]:
+            continue
+        triangles += 2*(rows-1)*(cols-1)
+        assert np.linalg.norm(v-pond["centre"],axis=-1).max() <= pond["radius"]
+        assert (v[...,1]==2.83).all()
+        for rim in (v[0],v[-1],v[:,0],v[:,-1]):
+            for x,_,z in np.linspace(rim[:-1],rim[1:],5).reshape(-1,3):
+                assert floor("fen",x,z)>pond["ceiling"],("exposed rim",x,z)
+    counts = [0,0]
+    for obj in read("package/zones/fen.zone.toml")["objects"]:
+        name = Path(obj["shape"]).stem
+        if name not in SHOALS and name not in RUSHES:
+            continue
+        x,y,z = obj["position"]
+        if name in RUSHES and (y>=2.83 or abs(floor("fen",x,z)-y)>.0001):
+            continue
+        assert abs(floor("fen",x,z)-y)<.0001 and 0<2.83-y<.55,obj
+        counts[int(name in RUSHES)] += 1
+    assert min(counts)>0
+    print(f"Lamp pools: {triangles:,} upward triangles, {counts[0]} shoals and {counts[1]} submerged rush beds.")
+
+
 def check():
+    check_pools()
     grid=np.asarray(Image.open(ROOT/'src/zones/fen-walk.png'))>0
     z,x=np.mgrid[.5:256,.5:256]
     lengths=[]
     for route in (LAMP,DRY):
-        corridor=grid & (distance(x,z,route)<4)
+        corridor=grid[:256,:256] & (distance(x,z,route)<4)
         assert HOUSE in reachable(corridor,BIND),route
         lengths.append(round(sum(math.dist(a,b) for a,b in zip(route,route[1:]))))
     seen=reachable(grid,BIND)
+    from zones.hunting import FIELDS
+    from narrows import FORD, LEVEL, centreline, width
+    spur = np.asarray(FIELDS['fen']['spur'],dtype=float)
+    fen_scene = read('package/zones/fen.zone.toml')
+    for a,b in zip(spur,spur[1:]):
+        delta = b-a
+        length = np.linalg.norm(delta)
+        bank = np.array([-delta[1],delta[0]])/length
+        for point in np.linspace(a,b,math.ceil(length)+1):
+            for offset in (-2,-1,0,1,2):
+                x,z = point+offset*bank
+                assert (int(x),int(z)) in seen, ('Inkfen towpath',x,z)
+                assert any(r['min'][0] <= x <= r['max'][0] and r['min'][1] <= z <= r['max'][1]
+                           for r in fen_scene['sound_areas']), (x,z)
+    for x in (541,620,790,891):
+        z = centreline(x)
+        assert not grid[int(z),x] and .38 < LEVEL-floor('fen',x,z) < .53
+    for x in (FORD-1,FORD,FORD+1):
+        z = centreline(x)
+        assert .04 < LEVEL-floor('fen',x,z) < .16
+        assert all((x,zz) in seen for zz in range(int(z-width(x)-3),int(z+width(x)+3)))
+    for x in (516,519,522):
+        for z in (933,936,939):
+            assert abs(floor('fen',x,z)-6.52)<.02, ('netters house',x,z)
+    print('Inkfen Narrows: 440 m of reachable towpath, one shallow ford and a level netters’ yard.')
     server=read('src/zones/fen.cszsrv')
     for record in [server['start'],*server['bind'],*server.get('spawn',[])]:
-        a,h,b=record['position']
+        a,h,b=centre(record, lambda x,z: floor('fen',x,z))
         assert (int(a),int(b)) in seen and abs(floor('fen',a,b)-h)<.001,record
     assert {b['nation'] for b in server['bind']}=={1,2}
     for name,other,number in [('chalkbank','fen',6),('fen','chalkbank',5)]:

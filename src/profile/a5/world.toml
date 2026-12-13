@@ -1,6 +1,6 @@
 [level]
 experience_mode = "cumulative"
-max = 30
+max = 50
 
 [respawn]
 protect_time = 8

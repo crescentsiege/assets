@@ -1,55 +1,83 @@
 [[row]]
 id = 1
 key = "mooring"
-classes = [1]
+classes = [1, 5]
 cap_level = true
 max = 7
 
 [[row]]
 id = 2
 key = "breaker"
-classes = [1]
+classes = [1, 5]
 cap_level = true
 max = 7
 
 [[row]]
 id = 3
 key = "towpath"
-classes = [2]
+classes = [2, 6]
 cap_level = true
 max = 7
 
 [[row]]
 id = 4
 key = "far_bank"
-classes = [2]
+classes = [2, 6]
 cap_level = true
 max = 7
 
 [[row]]
 id = 5
 key = "siltglass"
-classes = [3]
+classes = [3, 7]
 cap_level = true
 max = 7
 
 [[row]]
 id = 6
 key = "kiln"
-classes = [3]
+classes = [3, 7]
 cap_level = true
 max = 7
 
 [[row]]
 id = 7
 key = "lantern"
-classes = [4]
+classes = [4, 8]
 cap_level = true
 max = 7
 
 [[row]]
 id = 8
 key = "bell"
-classes = [4]
+classes = [4, 8]
 cap_level = true
 max = 7
+
+[[row]]
+id = 9
+key = "bulwark"
+classes = [5]
+cap_level = true
+max = 2
+
+[[row]]
+id = 10
+key = "waymark"
+classes = [6]
+cap_level = true
+max = 2
+
+[[row]]
+id = 11
+key = "annealing"
+classes = [7]
+cap_level = true
+max = 2
+
+[[row]]
+id = 12
+key = "sounding"
+classes = [8]
+cap_level = true
+max = 2

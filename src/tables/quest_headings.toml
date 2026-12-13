@@ -47,3 +47,13 @@ order = 13
 id = 4
 title = "zone.spillway.name"
 order = 14
+
+[[row]]
+id = 15
+title = "terrace.bellglass.charter"
+order = 21
+
+[[row]]
+id = 16
+title = "hushsalt.charter"
+order = 22

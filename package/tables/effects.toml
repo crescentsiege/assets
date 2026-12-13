@@ -645,3 +645,43 @@ effect = "fx/road/priest/hearth-mend-release.cseffect"
 id = 2208
 label = "quiet-ward-held"
 effect = "fx/road/priest/quiet-ward-held.cseffect"
+
+[[row]]
+id = 2231
+label = "line-anchor-release"
+effect = "fx/road/warrior/line-anchor-release.cseffect"
+
+[[row]]
+id = 2232
+label = "skimming-cut-release"
+effect = "fx/road/rogue/skimming-cut-release.cseffect"
+
+[[row]]
+id = 2233
+label = "ridge-echo-release"
+effect = "fx/road/mage/ridge-echo-release.cseffect"
+
+[[row]]
+id = 2234
+label = "keepers-measure-release"
+effect = "fx/road/priest/keepers-measure-release.cseffect"
+
+[[row]]
+id = 2241
+label = "gauge-break-release"
+effect = "fx/road/warrior/gauge-break-release.cseffect"
+
+[[row]]
+id = 2242
+label = "wake-thread-release"
+effect = "fx/road/rogue/wake-thread-release.cseffect"
+
+[[row]]
+id = 2243
+label = "deep-upwelling-release"
+effect = "fx/road/mage/deep-upwelling-release.cseffect"
+
+[[row]]
+id = 2244
+label = "clear-the-vent-release"
+effect = "fx/road/priest/clear-the-vent-release.cseffect"

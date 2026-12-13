@@ -1,0 +1,70 @@
+# Regional pelts share their species' skeleton, motion and sounds.
+[[animal]]
+id = 380
+slug = "ochre-skipper"
+base = 301
+shadows = [51, 36, 26]
+lights = [214, 176, 111]
+
+[[animal]]
+id = 381
+slug = "ashglass-moth"
+base = 302
+shadows = [61, 44, 68]
+lights = [223, 188, 153]
+
+[[animal]]
+id = 382
+slug = "screeback-ram"
+base = 306
+shadows = [57, 44, 39]
+lights = [204, 164, 132]
+
+[[animal]]
+id = 383
+slug = "kiln-boar"
+base = 304
+shadows = [61, 37, 33]
+lights = [185, 123, 90]
+
+[[animal]]
+id = 384
+slug = "basalt-warden"
+base = 307
+shadows = [44, 40, 47]
+lights = [175, 140, 113]
+
+[[animal]]
+id = 385
+slug = "mosswing"
+base = 302
+shadows = [39, 54, 48]
+lights = [179, 211, 163]
+
+[[animal]]
+id = 386
+slug = "willow-vixen"
+base = 303
+shadows = [49, 52, 47]
+lights = [188, 187, 154]
+
+[[animal]]
+id = 387
+slug = "shellcap-grazer"
+base = 305
+shadows = [43, 56, 49]
+lights = [180, 196, 139]
+
+[[animal]]
+id = 388
+slug = "reedbank-boar"
+base = 304
+shadows = [40, 50, 49]
+lights = [154, 177, 151]
+
+[[animal]]
+id = 389
+slug = "silver-pool-drake"
+base = 308
+shadows = [37, 51, 65]
+lights = [186, 212, 211]

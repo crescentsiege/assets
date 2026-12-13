@@ -8,19 +8,8 @@ sys.path.insert(0,str(ROOT/'src/sedge'));from lettering import ink
 TOKENS=('flood-ledger','west-float','silt-pennon','outlet-proof')
 def build():
     folder=P/'ui/terrace';folder.mkdir(parents=True,exist_ok=True)
-    z,x=np.mgrid[:512,:512]*(192/512);bank=shore(x,z);height=ground(x,z)
-    land=np.array([205,204,180])*(.99+.016*np.cos(x/23))[...,None]
-    land-=(((height%2.1)<.064)&(bank>6))[...,None]*np.array([29,26,21])
-    t=np.clip(bank+.5,0,1)[...,None];rgb=land*t+np.array([103,148,150])*(1-t)
-    im=Image.fromarray(np.uint8(rgb+np.random.default_rng(991).normal(0,.9,z.shape)[...,None]));d=ImageDraw.Draw(im)
-    scale=512/192
-    for road,col in ((WEST,'#eacb93'),(EAST,'#a5c697')):
-        pts=[(round(a*scale),round(b*scale)) for a,b in road];d.line(pts,fill='#655746',width=7,joint='curve');d.line(pts,fill=col,width=3)
-    for a,b,tx,ty,title in [(23,34,19,59,'Camp'),(48,50,111,107,'Twin Datums'),(63,80,79,218,'West Float'),
-                            (111,119,269,284,'East Wire'),(158,145,341,410,'Old Outlet')]:
-        cx=a*scale;cz=b*scale;d.line((cx,cz,tx+4,ty+4),fill='#69533b',width=2)
-        d.ellipse((cx-4,cz-4,cx+4,cz+4),fill='#73593e');ink(d,(tx,ty),title,8,'#4c4135','#e6ddc3')
-    ink(d,(23,455),'Siltglass Terrace',18,'#49463a');d.rectangle((6,6,505,505),outline='#7b7160',width=2);im.save(folder/'datum-chart.png')
+    from zones.hunting import field_chart
+    field_chart("terrace", (35,43), "Siltglass Terrace").save(folder/"datum-chart.png")
     with Image.open(Path(__file__).parent/'paint/common-warning.png') as raw:ImageOps.fit(raw.convert('RGB'),(1024,1024),method=Image.Resampling.LANCZOS).save(folder/'common-warning.png')
     for i,k in enumerate(TOKENS):
         icon=Image.new('RGBA',(128,128));d=ImageDraw.Draw(icon);d.rounded_rectangle((3,3,124,124),14,fill='#293b3d',outline='#c6ac79',width=5)

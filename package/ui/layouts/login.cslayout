@@ -218,7 +218,7 @@ single_line = true
 [[root.children.children]]
 kind = "button"
 id = "submit"
-rect = [247, 472, 585, 518]
+rect = [247, 458, 585, 504]
 mode = "push"
 
 [[root.children.children.children]]
@@ -266,8 +266,106 @@ single_line = true
 
 [[root.children.children]]
 kind = "button"
+id = "register"
+rect = [247, 518, 409, 553]
+mode = "push"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 162, 35]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 162, 35]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 162, 35]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 162, 35]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 161, 35]
+font = { role = "ui", size = 11 }
+text = { literal = "Create account" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "button"
+id = "homepage"
+rect = [422, 518, 585, 553]
+mode = "push"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 163, 35]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 163, 35]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 163, 35]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 163, 35]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 162, 35]
+font = { role = "ui", size = 11 }
+text = { literal = "Website" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "button"
 id = "options"
-rect = [247, 549, 409, 584]
+rect = [247, 567, 409, 602]
 mode = "push"
 
 [[root.children.children.children]]
@@ -316,7 +414,7 @@ single_line = true
 [[root.children.children]]
 kind = "button"
 id = "quit"
-rect = [422, 549, 585, 584]
+rect = [422, 567, 585, 602]
 mode = "push"
 
 [[root.children.children.children]]

@@ -8,11 +8,14 @@ sys.path.insert(0,str(S/'npc'))
 from fauna import Animal,Creature,Glb,PACKAGE,hierarchy,skin,layout,resolutions,write_part,assemble,bake,write_motion
 from assetlib import lod_thresholds
 class FerryAnimal(Creature):
-    def __init__(self,guard):
+    def __init__(self,guard,crest=False):
         self.key='sillback' if guard else 'wick-otter';self.guard=guard
         self.animal=Animal(1670 if guard else 752,1.13 if guard else .47,1.9 if guard else 1.28,
                           (84,104,91) if guard else (104,74,53),(206,166,92) if guard else (204,175,132),
                           'brace_gate' if guard else 'salvage_dive')
+        if crest:
+            self.key = 'tidecrest-otter'
+            self.animal = Animal(752, .52, 1.34, (48, 93, 103), (218, 208, 164), 'tide_dive')
         self.rig=[];self.patches=[];self.index={};self.legs=[];self.joint('root',None,(0,0,0))
         w,h,l=(.33,.55,.52) if guard else (.145,.23,.30);head=.58 if guard else .38
         self.joint('trunk','root',(0,h,0));self.joint('neck','trunk',(0,h*1.12,l*.70));self.joint('skull','neck',(0,h*1.19,head))
@@ -30,6 +33,11 @@ class FerryAnimal(Creature):
         self.joint('tail','trunk',(0,h*.85,-l*.74));self.joint('tail_tip','tail',(0,h*.58,-l*1.61))
         for joint,ys,zs,rads in [('tail',[.85,.71,.58],[-.74,-1.18,-1.61],[.52,.41,.29]),('tail_tip',[.58,.43,.40],[-1.61,-2,-2.31],[.29,.16,.025])]:
             self.tube(joint,'hide',[(0,h*y,l*z) for y,z in zip(ys,zs)],[(r*w,r*w*.83) for r in rads],1.5)
+        if crest:
+            for side in (-1, 1):
+                self.lobe('tail_tip', 'bib', (side*.067,.10,-.565), (.100,.030,.142), 1.4, limit=2)
+                self.point('skull', 'bib', (side*.055,.311,.349), (side*.104,.428,.240), .044)
+                self.patches[-1].limit = 2
         if guard:
             for i in range(4):
                 z=-.36+i*.22;r=w*(.86+.20*sin(i*pi/3))
@@ -82,6 +90,11 @@ def paint(a,p,s,t,rest,xyz,n):
         sep=np.minimum(abs(np.sin(75*x+26*z+np.sin(30*y))),abs(np.cos(68*y-32*z)))
         light-=.19*(sep<.12);light+=.07*(sep>.8)
     else:
+        if a.special == 'tide_dive' and p.material == 'hide':
+            # Paired tide lines follow the shoulder and tail; the belly stays pale.
+            shoulder = np.exp(-((np.abs(x) - .11) / .026)**2)
+            ripple = np.maximum(0, np.cos(40*z - 8*y))**3
+            base = base + (np.array(a.trim) - base) * (shoulder * ripple * .85)[...,None]
         if p.material=='bib':base=np.array(a.trim)
         # Short guard hairs follow the shoulder-to-tail axis, with a soft countershaded belly.
         belly=np.clip((.24-y)*6,0,1)[...,None]
@@ -91,8 +104,8 @@ def paint(a,p,s,t,rest,xyz,n):
         light+=.12*(np.maximum(fibre,0)**5)*(.52+.48*np.cos(109*z+13*x))-.05*np.maximum(-fibre,0)**3
     return base*light[...,None]
 
-def build(guard):
-    c=FerryAnimal(guard);a=c.animal;prefix='npc/'+c.key;dest=PACKAGE/prefix;dest.mkdir(exist_ok=True,parents=True)
+def build(guard,crest=False):
+    c=FerryAnimal(guard,crest);a=c.animal;prefix='npc/'+c.key;dest=PACKAGE/prefix;dest.mkdir(exist_ok=True,parents=True)
     g=Glb();g.doc.update(nodes=hierarchy(c.rig),scenes=[{'nodes':[0]}],scene=0);skin(g,c.rig);g.write(dest/'creature.skel.glb')
     chart=layout(c.patches)
     # A two-pole lobe collapses to a needle with a single longitudinal span.
@@ -111,3 +124,4 @@ def build(guard):
     (dest/'creature.cschr').write_text(f'skeleton="{prefix}/creature.skel.glb"\ntimeline="{prefix}/base.timeline.glb"\nclips="{prefix}/base.csclips"\n[lod]\nthresholds={lod_thresholds(prefix + "/creature.skel.glb")}\n[parts]\nupper="{prefix}/body.part.glb"\n')
 if __name__=='__main__':
     for guard in (False,True):build(guard)
+    build(False,crest=True)

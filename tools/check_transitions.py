@@ -162,10 +162,11 @@ def main(zone="reach"):
             edges += 1
     with Image.open(package / recipe["colour_map"]["image"]) as image:
         distant = np.asarray(image)
-    side = 1024 if zone == "weir" else 512
+    side = {"reach": 2048, "chalkbank": 2048, "fen": 2048, "copper": 2048, "terrace": 2048, "weir": 2048}.get(zone, 512)
+    record = 512 if zone in ("reach","chalkbank","fen","copper","terrace","weir") else 128
     assert distant.shape == (side, side, 3)
     for axis in (distant, distant.swapaxes(0, 1)):
-        for seam in range(128,side,128):
+        for seam in range(record, side, record):
             assert np.array_equal(axis[seam - 2 : seam], axis[seam : seam + 2]), (
                 "far-colour record seam"
             )

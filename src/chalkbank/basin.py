@@ -18,7 +18,7 @@ ROUTES=([WHARF,(69,54),FORK,(85,100),(103,117),(113,145),(140,157),BENCH],
         [FORK,(114,79),(140,91),(161,116),(184,134),(189,154),BENCH],
         [BENCH,(184,200),(204,212)])
 KINDS=('down-grass','cart-chalk','white-cut','flint-shore','kiln-cinder','thyme')
-COLOURS=np.array([(119,129,87),(172,153,118),(234,231,210),(123,129,124),(113,102,89),(135,138,95)])
+COLOURS=np.array([(110,121,73),(169,148,109),(195,189,164),(123,129,124),(113,102,89),(135,138,95)])
 def distance(x,z,route):
     field=np.full(np.broadcast(x,z).shape,np.inf)
     for (a,b),(c,d) in zip(route,route[1:]):
@@ -41,15 +41,31 @@ def quarry(x,z):
     for cx,cz in ((114,134),(121,143),(155,104),(150,109)):
         clear=np.minimum(clear,np.hypot(x-cx,z-cz)+2)
     return (.30*escarpment+spoil)*np.clip((clear-5.5)/4.5,0,1)
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from zones.boundaries import outer_bank
+from zones import hunting
+
 def ground(x,z):
+    return hunting.height("chalkbank", x, z, town_ground)
+
+
+def cover(x,z):
+    return hunting.weights("chalkbank", x, z, town_cover)
+
+
+def town_ground(x,z):
     bank=z-coast(x)
     rise=.105*np.maximum(z-40,0)+.018*(x-48)
     step=6/(1+np.exp(-np.clip((z-116-9*np.sin(x/20))/4,-40,40)))
     rim=np.maximum(0,18-np.minimum(np.minimum(x,256-x),256-z))*.72
     cut=10*np.exp(-((x-128)/20)**2-((z-129)/37)**2)
     far_bank=np.maximum(0,12+2*np.sin(x/16)-z)*(.9+.17*np.cos(x/23))
-    return quarry(x,z)+far_bank+1.3+np.clip((bank+4)/9,0,1)*3.5+np.maximum(0,rise)+step+rim+cut+.55*np.sin(x/13)*np.sin(z/18)
-def cover(x,z):
+    base = quarry(x,z)+far_bank+1.3+np.clip((bank+4)/9,0,1)*3.5+np.maximum(0,rise)+step+rim+cut+.55*np.sin(x/13)*np.sin(z/18)
+    return outer_bank(x, z, base, 256, 24, 60, (40, 32))
+
+def town_cover(x,z):
     road=np.minimum.reduce([distance(x,z,r) for r in ROUTES])
     def smooth(v):
         t=np.clip(.5+v/3.6,0,1)
@@ -65,11 +81,15 @@ def tiles():
     rng=np.random.default_rng(38861)
     yy,xx=np.mgrid[:256,:256];u,v=xx*np.pi/128,yy*np.pi/128
     for k,base in enumerate(COLOURS):
-        shade=1+.035*np.cos(2*u+v)+.033*np.sin(3*v-u)+rng.normal(0,.018,u.shape)
+        shade=1+.073*np.cos(2*u+v)+.059*np.sin(3*v-u)+rng.normal(0,.034,u.shape)
+        shade+=.041*np.cos(13*v+8*u+2*np.cos(5*u))
+        if k==2:
+            # A darker iron seam through a thin layer of crushed chalk.
+            shade-=.18*np.exp(-((np.sin(3*v+.24*np.cos(6*u)))/.18)**2)
         im=Image.fromarray(np.uint8(np.clip(base*shade[...,None],0,255)));pen=ImageDraw.Draw(im)
         for i in range((1700,1100,650,1450,1100,2000)[k]):
             x,y=map(int,rng.integers(0,256,2));s=int(rng.integers(2,9))
-            tint=base*rng.uniform(.77,1.14)
+            tint=base*rng.uniform(.63,1.27)
             def colour(f):return tuple(np.clip(tint*f,0,255).astype(int))
             if k in (0,5):
                 pen.line((x,y,x+s//2-2,y-s),fill=colour(.87),width=2)
@@ -85,20 +105,23 @@ def terrain():
     mats=list(tiles());refs=[]
     for name,mat in zip(KINDS,mats):
         Image.fromarray(mat).save(base/(name+'.png'));refs.append('terrain/chalkbank-ground/'+name+'.ktx2')
-    z,x=np.mgrid[:129,:129]*2
-    Image.fromarray(np.uint16(np.round(ground(x,z)/64*65535))).save(data/'height.png')
+    z,x=np.mgrid[:513,:513]*2
+    h=ground(x,z)
+    # Recess the terrain behind the chalk face. Even the coarser distant
+    # triangles meet the toe below the scree. Neither the crest nor any
+    # sample between the four arrival walls moves.
+    depth=np.minimum.reduce((x,z,1024-x,1024-z))
+    foot=h[np.clip(z,12,500),np.clip(x,12,500)]
+    rise=np.clip((22-depth)/12,0,1)**2
+    h=np.where((depth<24)&(depth>10),np.minimum(h,foot+rise*(60-foot)),h)
+    Image.fromarray(np.uint16(np.round(h/64*65535))).save(data/'height.png')
     cells=overlay_cells(P,edges,KINDS,mats,cover(x,z).argmax(axis=-1),refs)
     assert len(refs)<=42,len(refs)
     png16(data/'cells.png',cells)
-    t=(np.arange(506)-.5)*64/126;x,z=np.meshgrid(t,t)
-    far=cover(x,z)@np.array([m.mean(axis=(0,1)) for m in mats])
-    far*= (1+.016*np.sin(x/13+z/31)*np.cos(z/15))[...,None]
-    gutter=np.arange(512)//128*126+np.arange(512)%128
-    Image.fromarray(far.clip(0,255).astype('uint8')[np.ix_(gutter,gutter)]).save(data/'far.png')
-    water=[]
-    for row in (0,1):
-        for xx in range(0,257,4):
-            zz=float(11+2*np.sin(xx/16)) if row==0 else max(0,float(coast(xx)-3))
-            water.append(f'{{position=[{xx},2.9,{zz:.3f}],colour=4294967295,uv=[{xx/5},{zz/5:.3f}]}}')
-    (root/'chalkbank.terrain.toml').write_text(f'samples_per_side=129\ncell_size=2.0\norigin=[0,0]\nlayer_blend="over"\ntile_image="terrain/data/chalkbank/cells.png"\ntile_textures={json.dumps(refs)}\n[height]\nimage="terrain/data/chalkbank/height.png"\nrange=[0,64]\n[colour_map]\nimage="terrain/data/chalkbank/far.png"\npatches_per_record=4\n[[water]]\nkind="pond"\nrows=2\ncolumns=65\ntexture="environment/water/lake.ktx2"\ncentre=[128,2.9,16]\nradius=147\nceiling=2.91\nripple_limit=0.0005\nvertices=[\n'+',\n'.join(water)+'\n]\n')
+    from cartways import distance_paint, bake
+    bake(data)
+    Image.fromarray(distance_paint(mats)).save(data/'far.png')
+    from inlet import pond, ROWS, WIDTH
+    water=list(pond(P/'environment/water'))
+    (root/'chalkbank.terrain.toml').write_text(f'samples_per_side=513\ncell_size=2.0\norigin=[0,0]\nlayer_blend="over"\ntile_image="terrain/data/chalkbank/cells.png"\ntile_textures={json.dumps(refs)}\n[height]\nimage="terrain/data/chalkbank/height.png"\nrange=[0,64]\n[colour_map]\nimage="terrain/data/chalkbank/far.png"\npatches_per_record=16\n[light_map]\nimage="terrain/data/chalkbank/cartways.png"\ntexels_per_cell=8\nused_texels=6\ndarkness=1.0\n[[water]]\nkind="pond"\nrows={ROWS}\ncolumns={WIDTH}\ntexture="environment/water/chalkbank.ktx2"\ncentre=[108,2.9,28]\nradius=98\nceiling=2.91\nripple_limit=0.0005\nvertices=[\n'+',\n'.join(water)+'\n]\n')
 if __name__=='__main__':terrain()

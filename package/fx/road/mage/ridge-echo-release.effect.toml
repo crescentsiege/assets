@@ -1,0 +1,44 @@
+life = 0.77
+
+[[part]]
+kind = "billboard"
+address = "clamp"
+blend = ["src_alpha", "inv_src_alpha"]
+frames = ["fx/road/mage/ridge-echo.ktx2"]
+life = 0.77
+fade_in = 0.06
+fade_out = 0.18
+offset = [0, 0.16, 0]
+velocity = [0, 0.25974025974025977, 0]
+[part.billboard]
+board_count = 1
+width = 1.32
+height = 1.12
+grow = [0.24000000000000002, 0.20363636363636367]
+turn_axis = [0, 0, 1]
+turn_rate = 0.1948051948051948
+
+[[part]]
+kind = "particle"
+frames = ["fx/starter/mage/mote-0.ktx2"]
+address = "clamp"
+blend = ["src_alpha", "one"]
+life = 0.5852
+fade_out = 0.15400000000000003
+offset = [0, 0.16, 0]
+[part.particle]
+max_particles = 24
+emit = "spread"
+burst = 4
+emit_interval = 0.09625
+size_min = 0.025
+size_max = 0.085
+life_min = 0.14
+life_max = 0.28
+box_min = [-0.22, -0.09, -0.12]
+box_max = [0.22, 0.09, 0.12]
+emit_direction = [0, 1, 0]
+spread = 80
+speed = 0.82
+gravity = 0.38
+keys = ["#d1e5cfb0", "#598eae90", "#598eae00"]

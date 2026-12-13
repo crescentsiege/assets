@@ -412,14 +412,14 @@ single_line = true
 [[root.children]]
 kind = "button"
 id = "tab_0"
-rect = [22, 73, 194, 108]
+rect = [22, 73, 160, 108]
 mode = "toggle"
 hidden = false
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 0
 texture = "ui/skin/enamel.ktx2"
 uv = [2, 42, 93, 70]
@@ -427,7 +427,7 @@ uv = [2, 42, 93, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 1
 texture = "ui/skin/enamel.ktx2"
 uv = [97, 42, 188, 70]
@@ -435,7 +435,7 @@ uv = [97, 42, 188, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 2
 texture = "ui/skin/enamel.ktx2"
 uv = [192, 42, 283, 70]
@@ -443,7 +443,7 @@ uv = [192, 42, 283, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 3
 texture = "ui/skin/enamel.ktx2"
 uv = [287, 42, 378, 70]
@@ -451,7 +451,7 @@ uv = [287, 42, 378, 70]
 [[root.children.children]]
 kind = "text"
 id = "label"
-rect = [1, 0, 171, 35]
+rect = [1, 0, 137, 35]
 font = { role = "ui", size = 14 }
 text = { literal = "Shieldcraft" }
 colour = 4294110427
@@ -462,14 +462,14 @@ single_line = true
 [[root.children]]
 kind = "button"
 id = "tab_1"
-rect = [22, 73, 194, 108]
+rect = [22, 73, 160, 108]
 mode = "toggle"
 hidden = true
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 0
 texture = "ui/skin/enamel.ktx2"
 uv = [2, 42, 93, 70]
@@ -477,7 +477,7 @@ uv = [2, 42, 93, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 1
 texture = "ui/skin/enamel.ktx2"
 uv = [97, 42, 188, 70]
@@ -485,7 +485,7 @@ uv = [97, 42, 188, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 2
 texture = "ui/skin/enamel.ktx2"
 uv = [192, 42, 283, 70]
@@ -493,7 +493,7 @@ uv = [192, 42, 283, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 3
 texture = "ui/skin/enamel.ktx2"
 uv = [287, 42, 378, 70]
@@ -501,7 +501,7 @@ uv = [287, 42, 378, 70]
 [[root.children.children]]
 kind = "text"
 id = "label"
-rect = [1, 0, 171, 35]
+rect = [1, 0, 137, 35]
 font = { role = "ui", size = 14 }
 text = { literal = "Briar Paths" }
 colour = 4294110427
@@ -512,14 +512,14 @@ single_line = true
 [[root.children]]
 kind = "button"
 id = "tab_2"
-rect = [22, 73, 194, 108]
+rect = [22, 73, 160, 108]
 mode = "toggle"
 hidden = true
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 0
 texture = "ui/skin/enamel.ktx2"
 uv = [2, 42, 93, 70]
@@ -527,7 +527,7 @@ uv = [2, 42, 93, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 1
 texture = "ui/skin/enamel.ktx2"
 uv = [97, 42, 188, 70]
@@ -535,7 +535,7 @@ uv = [97, 42, 188, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 2
 texture = "ui/skin/enamel.ktx2"
 uv = [192, 42, 283, 70]
@@ -543,7 +543,7 @@ uv = [192, 42, 283, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 3
 texture = "ui/skin/enamel.ktx2"
 uv = [287, 42, 378, 70]
@@ -551,7 +551,7 @@ uv = [287, 42, 378, 70]
 [[root.children.children]]
 kind = "text"
 id = "label"
-rect = [1, 0, 171, 35]
+rect = [1, 0, 137, 35]
 font = { role = "ui", size = 14 }
 text = { literal = "Lakefire" }
 colour = 4294110427
@@ -562,14 +562,14 @@ single_line = true
 [[root.children]]
 kind = "button"
 id = "tab_3"
-rect = [22, 73, 194, 108]
+rect = [22, 73, 160, 108]
 mode = "toggle"
 hidden = true
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 0
 texture = "ui/skin/enamel.ktx2"
 uv = [2, 42, 93, 70]
@@ -577,7 +577,7 @@ uv = [2, 42, 93, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 1
 texture = "ui/skin/enamel.ktx2"
 uv = [97, 42, 188, 70]
@@ -585,7 +585,7 @@ uv = [97, 42, 188, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 2
 texture = "ui/skin/enamel.ktx2"
 uv = [192, 42, 283, 70]
@@ -593,7 +593,7 @@ uv = [192, 42, 283, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 3
 texture = "ui/skin/enamel.ktx2"
 uv = [287, 42, 378, 70]
@@ -601,7 +601,7 @@ uv = [287, 42, 378, 70]
 [[root.children.children]]
 kind = "text"
 id = "label"
-rect = [1, 0, 171, 35]
+rect = [1, 0, 137, 35]
 font = { role = "ui", size = 14 }
 text = { literal = "Wardcraft" }
 colour = 4294110427
@@ -612,14 +612,14 @@ single_line = true
 [[root.children]]
 kind = "button"
 id = "tab_4"
-rect = [199, 73, 371, 108]
+rect = [163, 73, 301, 108]
 mode = "toggle"
 hidden = false
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 0
 texture = "ui/skin/enamel.ktx2"
 uv = [2, 42, 93, 70]
@@ -627,7 +627,7 @@ uv = [2, 42, 93, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 1
 texture = "ui/skin/enamel.ktx2"
 uv = [97, 42, 188, 70]
@@ -635,7 +635,7 @@ uv = [97, 42, 188, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 2
 texture = "ui/skin/enamel.ktx2"
 uv = [192, 42, 283, 70]
@@ -643,7 +643,7 @@ uv = [192, 42, 283, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 3
 texture = "ui/skin/enamel.ktx2"
 uv = [287, 42, 378, 70]
@@ -651,7 +651,7 @@ uv = [287, 42, 378, 70]
 [[root.children.children]]
 kind = "text"
 id = "label"
-rect = [1, 0, 171, 35]
+rect = [1, 0, 137, 35]
 font = { role = "ui", size = 14 }
 text = { literal = "Mooring" }
 colour = 4294110427
@@ -662,14 +662,14 @@ single_line = true
 [[root.children]]
 kind = "button"
 id = "spend_1"
-rect = [198, 416, 381, 450]
+rect = [185, 416, 318, 450]
 mode = "push"
 hidden = false
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 0
 texture = "ui/skin/enamel.ktx2"
 uv = [2, 2, 140, 38]
@@ -677,7 +677,7 @@ uv = [2, 2, 140, 38]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 1
 texture = "ui/skin/enamel.ktx2"
 uv = [144, 2, 282, 38]
@@ -685,7 +685,7 @@ uv = [144, 2, 282, 38]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 2
 texture = "ui/skin/enamel.ktx2"
 uv = [286, 2, 424, 38]
@@ -693,7 +693,7 @@ uv = [286, 2, 424, 38]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 3
 texture = "ui/skin/enamel.ktx2"
 uv = [428, 2, 566, 38]
@@ -701,7 +701,7 @@ uv = [428, 2, 566, 38]
 [[root.children.children]]
 kind = "text"
 id = "label"
-rect = [1, 0, 182, 34]
+rect = [1, 0, 132, 34]
 font = { role = "ui", size = 14 }
 text = { literal = "Train Mooring" }
 colour = 4294110427
@@ -712,7 +712,7 @@ single_line = true
 [[root.children]]
 kind = "text"
 id = "page_points_1"
-rect = [389, 416, 440, 450]
+rect = [321, 416, 360, 450]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
 colour = 4294110427
@@ -724,14 +724,14 @@ hidden = false
 [[root.children]]
 kind = "button"
 id = "tab_5"
-rect = [376, 73, 548, 108]
+rect = [304, 73, 442, 108]
 mode = "toggle"
 hidden = false
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 0
 texture = "ui/skin/enamel.ktx2"
 uv = [2, 42, 93, 70]
@@ -739,7 +739,7 @@ uv = [2, 42, 93, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 1
 texture = "ui/skin/enamel.ktx2"
 uv = [97, 42, 188, 70]
@@ -747,7 +747,7 @@ uv = [97, 42, 188, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 2
 texture = "ui/skin/enamel.ktx2"
 uv = [192, 42, 283, 70]
@@ -755,7 +755,7 @@ uv = [192, 42, 283, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 3
 texture = "ui/skin/enamel.ktx2"
 uv = [287, 42, 378, 70]
@@ -763,7 +763,7 @@ uv = [287, 42, 378, 70]
 [[root.children.children]]
 kind = "text"
 id = "label"
-rect = [1, 0, 171, 35]
+rect = [1, 0, 137, 35]
 font = { role = "ui", size = 14 }
 text = { literal = "Breaker" }
 colour = 4294110427
@@ -774,14 +774,14 @@ single_line = true
 [[root.children]]
 kind = "button"
 id = "spend_2"
-rect = [462, 416, 645, 450]
+rect = [366, 416, 499, 450]
 mode = "push"
 hidden = false
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 0
 texture = "ui/skin/enamel.ktx2"
 uv = [2, 2, 140, 38]
@@ -789,7 +789,7 @@ uv = [2, 2, 140, 38]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 1
 texture = "ui/skin/enamel.ktx2"
 uv = [144, 2, 282, 38]
@@ -797,7 +797,7 @@ uv = [144, 2, 282, 38]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 2
 texture = "ui/skin/enamel.ktx2"
 uv = [286, 2, 424, 38]
@@ -805,7 +805,7 @@ uv = [286, 2, 424, 38]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 3
 texture = "ui/skin/enamel.ktx2"
 uv = [428, 2, 566, 38]
@@ -813,7 +813,7 @@ uv = [428, 2, 566, 38]
 [[root.children.children]]
 kind = "text"
 id = "label"
-rect = [1, 0, 182, 34]
+rect = [1, 0, 132, 34]
 font = { role = "ui", size = 14 }
 text = { literal = "Train Breaker" }
 colour = 4294110427
@@ -824,7 +824,7 @@ single_line = true
 [[root.children]]
 kind = "text"
 id = "page_points_2"
-rect = [653, 416, 704, 450]
+rect = [502, 416, 541, 450]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
 colour = 4294110427
@@ -836,14 +836,14 @@ hidden = false
 [[root.children]]
 kind = "button"
 id = "tab_6"
-rect = [199, 73, 371, 108]
+rect = [163, 73, 301, 108]
 mode = "toggle"
 hidden = true
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 0
 texture = "ui/skin/enamel.ktx2"
 uv = [2, 42, 93, 70]
@@ -851,7 +851,7 @@ uv = [2, 42, 93, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 1
 texture = "ui/skin/enamel.ktx2"
 uv = [97, 42, 188, 70]
@@ -859,7 +859,7 @@ uv = [97, 42, 188, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 2
 texture = "ui/skin/enamel.ktx2"
 uv = [192, 42, 283, 70]
@@ -867,7 +867,7 @@ uv = [192, 42, 283, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 3
 texture = "ui/skin/enamel.ktx2"
 uv = [287, 42, 378, 70]
@@ -875,7 +875,7 @@ uv = [287, 42, 378, 70]
 [[root.children.children]]
 kind = "text"
 id = "label"
-rect = [1, 0, 171, 35]
+rect = [1, 0, 137, 35]
 font = { role = "ui", size = 14 }
 text = { literal = "Towpath" }
 colour = 4294110427
@@ -886,14 +886,14 @@ single_line = true
 [[root.children]]
 kind = "button"
 id = "spend_3"
-rect = [198, 416, 381, 450]
+rect = [185, 416, 318, 450]
 mode = "push"
 hidden = true
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 0
 texture = "ui/skin/enamel.ktx2"
 uv = [2, 2, 140, 38]
@@ -901,7 +901,7 @@ uv = [2, 2, 140, 38]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 1
 texture = "ui/skin/enamel.ktx2"
 uv = [144, 2, 282, 38]
@@ -909,7 +909,7 @@ uv = [144, 2, 282, 38]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 2
 texture = "ui/skin/enamel.ktx2"
 uv = [286, 2, 424, 38]
@@ -917,7 +917,7 @@ uv = [286, 2, 424, 38]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 3
 texture = "ui/skin/enamel.ktx2"
 uv = [428, 2, 566, 38]
@@ -925,7 +925,7 @@ uv = [428, 2, 566, 38]
 [[root.children.children]]
 kind = "text"
 id = "label"
-rect = [1, 0, 182, 34]
+rect = [1, 0, 132, 34]
 font = { role = "ui", size = 14 }
 text = { literal = "Train Towpath" }
 colour = 4294110427
@@ -936,7 +936,7 @@ single_line = true
 [[root.children]]
 kind = "text"
 id = "page_points_3"
-rect = [389, 416, 440, 450]
+rect = [321, 416, 360, 450]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
 colour = 4294110427
@@ -948,14 +948,14 @@ hidden = true
 [[root.children]]
 kind = "button"
 id = "tab_7"
-rect = [376, 73, 548, 108]
+rect = [304, 73, 442, 108]
 mode = "toggle"
 hidden = true
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 0
 texture = "ui/skin/enamel.ktx2"
 uv = [2, 42, 93, 70]
@@ -963,7 +963,7 @@ uv = [2, 42, 93, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 1
 texture = "ui/skin/enamel.ktx2"
 uv = [97, 42, 188, 70]
@@ -971,7 +971,7 @@ uv = [97, 42, 188, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 2
 texture = "ui/skin/enamel.ktx2"
 uv = [192, 42, 283, 70]
@@ -979,7 +979,7 @@ uv = [192, 42, 283, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 3
 texture = "ui/skin/enamel.ktx2"
 uv = [287, 42, 378, 70]
@@ -987,7 +987,7 @@ uv = [287, 42, 378, 70]
 [[root.children.children]]
 kind = "text"
 id = "label"
-rect = [1, 0, 171, 35]
+rect = [1, 0, 137, 35]
 font = { role = "ui", size = 14 }
 text = { literal = "Far Bank" }
 colour = 4294110427
@@ -998,14 +998,14 @@ single_line = true
 [[root.children]]
 kind = "button"
 id = "spend_4"
-rect = [462, 416, 645, 450]
+rect = [366, 416, 499, 450]
 mode = "push"
 hidden = true
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 0
 texture = "ui/skin/enamel.ktx2"
 uv = [2, 2, 140, 38]
@@ -1013,7 +1013,7 @@ uv = [2, 2, 140, 38]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 1
 texture = "ui/skin/enamel.ktx2"
 uv = [144, 2, 282, 38]
@@ -1021,7 +1021,7 @@ uv = [144, 2, 282, 38]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 2
 texture = "ui/skin/enamel.ktx2"
 uv = [286, 2, 424, 38]
@@ -1029,7 +1029,7 @@ uv = [286, 2, 424, 38]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 3
 texture = "ui/skin/enamel.ktx2"
 uv = [428, 2, 566, 38]
@@ -1037,7 +1037,7 @@ uv = [428, 2, 566, 38]
 [[root.children.children]]
 kind = "text"
 id = "label"
-rect = [1, 0, 182, 34]
+rect = [1, 0, 132, 34]
 font = { role = "ui", size = 14 }
 text = { literal = "Train Far Bank" }
 colour = 4294110427
@@ -1048,7 +1048,7 @@ single_line = true
 [[root.children]]
 kind = "text"
 id = "page_points_4"
-rect = [653, 416, 704, 450]
+rect = [502, 416, 541, 450]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
 colour = 4294110427
@@ -1060,14 +1060,14 @@ hidden = true
 [[root.children]]
 kind = "button"
 id = "tab_8"
-rect = [199, 73, 371, 108]
+rect = [163, 73, 301, 108]
 mode = "toggle"
 hidden = true
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 0
 texture = "ui/skin/enamel.ktx2"
 uv = [2, 42, 93, 70]
@@ -1075,7 +1075,7 @@ uv = [2, 42, 93, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 1
 texture = "ui/skin/enamel.ktx2"
 uv = [97, 42, 188, 70]
@@ -1083,7 +1083,7 @@ uv = [97, 42, 188, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 2
 texture = "ui/skin/enamel.ktx2"
 uv = [192, 42, 283, 70]
@@ -1091,7 +1091,7 @@ uv = [192, 42, 283, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 3
 texture = "ui/skin/enamel.ktx2"
 uv = [287, 42, 378, 70]
@@ -1099,7 +1099,7 @@ uv = [287, 42, 378, 70]
 [[root.children.children]]
 kind = "text"
 id = "label"
-rect = [1, 0, 171, 35]
+rect = [1, 0, 137, 35]
 font = { role = "ui", size = 14 }
 text = { literal = "Siltglass" }
 colour = 4294110427
@@ -1110,14 +1110,14 @@ single_line = true
 [[root.children]]
 kind = "button"
 id = "spend_5"
-rect = [198, 416, 381, 450]
+rect = [185, 416, 318, 450]
 mode = "push"
 hidden = true
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 0
 texture = "ui/skin/enamel.ktx2"
 uv = [2, 2, 140, 38]
@@ -1125,7 +1125,7 @@ uv = [2, 2, 140, 38]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 1
 texture = "ui/skin/enamel.ktx2"
 uv = [144, 2, 282, 38]
@@ -1133,7 +1133,7 @@ uv = [144, 2, 282, 38]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 2
 texture = "ui/skin/enamel.ktx2"
 uv = [286, 2, 424, 38]
@@ -1141,7 +1141,7 @@ uv = [286, 2, 424, 38]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 3
 texture = "ui/skin/enamel.ktx2"
 uv = [428, 2, 566, 38]
@@ -1149,7 +1149,7 @@ uv = [428, 2, 566, 38]
 [[root.children.children]]
 kind = "text"
 id = "label"
-rect = [1, 0, 182, 34]
+rect = [1, 0, 132, 34]
 font = { role = "ui", size = 14 }
 text = { literal = "Train Siltglass" }
 colour = 4294110427
@@ -1160,7 +1160,7 @@ single_line = true
 [[root.children]]
 kind = "text"
 id = "page_points_5"
-rect = [389, 416, 440, 450]
+rect = [321, 416, 360, 450]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
 colour = 4294110427
@@ -1172,14 +1172,14 @@ hidden = true
 [[root.children]]
 kind = "button"
 id = "tab_9"
-rect = [376, 73, 548, 108]
+rect = [304, 73, 442, 108]
 mode = "toggle"
 hidden = true
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 0
 texture = "ui/skin/enamel.ktx2"
 uv = [2, 42, 93, 70]
@@ -1187,7 +1187,7 @@ uv = [2, 42, 93, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 1
 texture = "ui/skin/enamel.ktx2"
 uv = [97, 42, 188, 70]
@@ -1195,7 +1195,7 @@ uv = [97, 42, 188, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 2
 texture = "ui/skin/enamel.ktx2"
 uv = [192, 42, 283, 70]
@@ -1203,7 +1203,7 @@ uv = [192, 42, 283, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 3
 texture = "ui/skin/enamel.ktx2"
 uv = [287, 42, 378, 70]
@@ -1211,7 +1211,7 @@ uv = [287, 42, 378, 70]
 [[root.children.children]]
 kind = "text"
 id = "label"
-rect = [1, 0, 171, 35]
+rect = [1, 0, 137, 35]
 font = { role = "ui", size = 14 }
 text = { literal = "Kiln" }
 colour = 4294110427
@@ -1222,14 +1222,14 @@ single_line = true
 [[root.children]]
 kind = "button"
 id = "spend_6"
-rect = [462, 416, 645, 450]
+rect = [366, 416, 499, 450]
 mode = "push"
 hidden = true
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 0
 texture = "ui/skin/enamel.ktx2"
 uv = [2, 2, 140, 38]
@@ -1237,7 +1237,7 @@ uv = [2, 2, 140, 38]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 1
 texture = "ui/skin/enamel.ktx2"
 uv = [144, 2, 282, 38]
@@ -1245,7 +1245,7 @@ uv = [144, 2, 282, 38]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 2
 texture = "ui/skin/enamel.ktx2"
 uv = [286, 2, 424, 38]
@@ -1253,7 +1253,7 @@ uv = [286, 2, 424, 38]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 3
 texture = "ui/skin/enamel.ktx2"
 uv = [428, 2, 566, 38]
@@ -1261,7 +1261,7 @@ uv = [428, 2, 566, 38]
 [[root.children.children]]
 kind = "text"
 id = "label"
-rect = [1, 0, 182, 34]
+rect = [1, 0, 132, 34]
 font = { role = "ui", size = 14 }
 text = { literal = "Train Kiln" }
 colour = 4294110427
@@ -1272,7 +1272,7 @@ single_line = true
 [[root.children]]
 kind = "text"
 id = "page_points_6"
-rect = [653, 416, 704, 450]
+rect = [502, 416, 541, 450]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
 colour = 4294110427
@@ -1284,14 +1284,14 @@ hidden = true
 [[root.children]]
 kind = "button"
 id = "tab_10"
-rect = [199, 73, 371, 108]
+rect = [163, 73, 301, 108]
 mode = "toggle"
 hidden = true
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 0
 texture = "ui/skin/enamel.ktx2"
 uv = [2, 42, 93, 70]
@@ -1299,7 +1299,7 @@ uv = [2, 42, 93, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 1
 texture = "ui/skin/enamel.ktx2"
 uv = [97, 42, 188, 70]
@@ -1307,7 +1307,7 @@ uv = [97, 42, 188, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 2
 texture = "ui/skin/enamel.ktx2"
 uv = [192, 42, 283, 70]
@@ -1315,7 +1315,7 @@ uv = [192, 42, 283, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 3
 texture = "ui/skin/enamel.ktx2"
 uv = [287, 42, 378, 70]
@@ -1323,7 +1323,7 @@ uv = [287, 42, 378, 70]
 [[root.children.children]]
 kind = "text"
 id = "label"
-rect = [1, 0, 171, 35]
+rect = [1, 0, 137, 35]
 font = { role = "ui", size = 14 }
 text = { literal = "Lantern" }
 colour = 4294110427
@@ -1334,14 +1334,14 @@ single_line = true
 [[root.children]]
 kind = "button"
 id = "spend_7"
-rect = [198, 416, 381, 450]
+rect = [185, 416, 318, 450]
 mode = "push"
 hidden = true
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 0
 texture = "ui/skin/enamel.ktx2"
 uv = [2, 2, 140, 38]
@@ -1349,7 +1349,7 @@ uv = [2, 2, 140, 38]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 1
 texture = "ui/skin/enamel.ktx2"
 uv = [144, 2, 282, 38]
@@ -1357,7 +1357,7 @@ uv = [144, 2, 282, 38]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 2
 texture = "ui/skin/enamel.ktx2"
 uv = [286, 2, 424, 38]
@@ -1365,7 +1365,7 @@ uv = [286, 2, 424, 38]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 3
 texture = "ui/skin/enamel.ktx2"
 uv = [428, 2, 566, 38]
@@ -1373,7 +1373,7 @@ uv = [428, 2, 566, 38]
 [[root.children.children]]
 kind = "text"
 id = "label"
-rect = [1, 0, 182, 34]
+rect = [1, 0, 132, 34]
 font = { role = "ui", size = 14 }
 text = { literal = "Train Lantern" }
 colour = 4294110427
@@ -1384,7 +1384,7 @@ single_line = true
 [[root.children]]
 kind = "text"
 id = "page_points_7"
-rect = [389, 416, 440, 450]
+rect = [321, 416, 360, 450]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
 colour = 4294110427
@@ -1396,14 +1396,14 @@ hidden = true
 [[root.children]]
 kind = "button"
 id = "tab_11"
-rect = [376, 73, 548, 108]
+rect = [304, 73, 442, 108]
 mode = "toggle"
 hidden = true
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 0
 texture = "ui/skin/enamel.ktx2"
 uv = [2, 42, 93, 70]
@@ -1411,7 +1411,7 @@ uv = [2, 42, 93, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 1
 texture = "ui/skin/enamel.ktx2"
 uv = [97, 42, 188, 70]
@@ -1419,7 +1419,7 @@ uv = [97, 42, 188, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 2
 texture = "ui/skin/enamel.ktx2"
 uv = [192, 42, 283, 70]
@@ -1427,7 +1427,7 @@ uv = [192, 42, 283, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 3
 texture = "ui/skin/enamel.ktx2"
 uv = [287, 42, 378, 70]
@@ -1435,7 +1435,7 @@ uv = [287, 42, 378, 70]
 [[root.children.children]]
 kind = "text"
 id = "label"
-rect = [1, 0, 171, 35]
+rect = [1, 0, 137, 35]
 font = { role = "ui", size = 14 }
 text = { literal = "Bell" }
 colour = 4294110427
@@ -1446,14 +1446,14 @@ single_line = true
 [[root.children]]
 kind = "button"
 id = "spend_8"
-rect = [462, 416, 645, 450]
+rect = [366, 416, 499, 450]
 mode = "push"
 hidden = true
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 0
 texture = "ui/skin/enamel.ktx2"
 uv = [2, 2, 140, 38]
@@ -1461,7 +1461,7 @@ uv = [2, 2, 140, 38]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 1
 texture = "ui/skin/enamel.ktx2"
 uv = [144, 2, 282, 38]
@@ -1469,7 +1469,7 @@ uv = [144, 2, 282, 38]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 2
 texture = "ui/skin/enamel.ktx2"
 uv = [286, 2, 424, 38]
@@ -1477,7 +1477,7 @@ uv = [286, 2, 424, 38]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 183, 34]
+rect = [0, 0, 133, 34]
 role = 3
 texture = "ui/skin/enamel.ktx2"
 uv = [428, 2, 566, 38]
@@ -1485,7 +1485,7 @@ uv = [428, 2, 566, 38]
 [[root.children.children]]
 kind = "text"
 id = "label"
-rect = [1, 0, 182, 34]
+rect = [1, 0, 132, 34]
 font = { role = "ui", size = 14 }
 text = { literal = "Train Bell" }
 colour = 4294110427
@@ -1496,7 +1496,7 @@ single_line = true
 [[root.children]]
 kind = "text"
 id = "page_points_8"
-rect = [653, 416, 704, 450]
+rect = [502, 416, 541, 450]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
 colour = 4294110427
@@ -1508,14 +1508,14 @@ hidden = true
 [[root.children]]
 kind = "button"
 id = "tab_12"
-rect = [553, 73, 725, 108]
+rect = [586, 73, 724, 108]
 mode = "toggle"
 hidden = false
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 0
 texture = "ui/skin/enamel.ktx2"
 uv = [2, 42, 93, 70]
@@ -1523,7 +1523,7 @@ uv = [2, 42, 93, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 1
 texture = "ui/skin/enamel.ktx2"
 uv = [97, 42, 188, 70]
@@ -1531,7 +1531,7 @@ uv = [97, 42, 188, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 2
 texture = "ui/skin/enamel.ktx2"
 uv = [192, 42, 283, 70]
@@ -1539,7 +1539,7 @@ uv = [192, 42, 283, 70]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 172, 35]
+rect = [0, 0, 138, 35]
 role = 3
 texture = "ui/skin/enamel.ktx2"
 uv = [287, 42, 378, 70]
@@ -1547,13 +1547,461 @@ uv = [287, 42, 378, 70]
 [[root.children.children]]
 kind = "text"
 id = "label"
-rect = [1, 0, 171, 35]
+rect = [1, 0, 137, 35]
 font = { role = "ui", size = 14 }
 text = { literal = "Companions" }
 colour = 4294110427
 align = "centre"
 valign = "middle"
 single_line = true
+
+[[root.children]]
+kind = "button"
+id = "tab_13"
+rect = [445, 73, 583, 108]
+mode = "toggle"
+hidden = true
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 138, 35]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 42, 93, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 138, 35]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [97, 42, 188, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 138, 35]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [192, 42, 283, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 138, 35]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [287, 42, 378, 70]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 137, 35]
+font = { role = "ui", size = 14 }
+text = { literal = "Bulwark" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "button"
+id = "spend_9"
+rect = [547, 416, 680, 450]
+mode = "push"
+hidden = true
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 133, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 133, 34]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 133, 34]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 133, 34]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 132, 34]
+font = { role = "ui", size = 14 }
+text = { literal = "Train Bulwark" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = "page_points_9"
+rect = [683, 416, 722, 450]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "button"
+id = "tab_14"
+rect = [445, 73, 583, 108]
+mode = "toggle"
+hidden = true
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 138, 35]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 42, 93, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 138, 35]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [97, 42, 188, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 138, 35]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [192, 42, 283, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 138, 35]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [287, 42, 378, 70]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 137, 35]
+font = { role = "ui", size = 14 }
+text = { literal = "Waymark" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "button"
+id = "spend_10"
+rect = [547, 416, 680, 450]
+mode = "push"
+hidden = true
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 133, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 133, 34]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 133, 34]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 133, 34]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 132, 34]
+font = { role = "ui", size = 14 }
+text = { literal = "Train Waymark" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = "page_points_10"
+rect = [683, 416, 722, 450]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "button"
+id = "tab_15"
+rect = [445, 73, 583, 108]
+mode = "toggle"
+hidden = true
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 138, 35]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 42, 93, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 138, 35]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [97, 42, 188, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 138, 35]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [192, 42, 283, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 138, 35]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [287, 42, 378, 70]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 137, 35]
+font = { role = "ui", size = 14 }
+text = { literal = "Annealing" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "button"
+id = "spend_11"
+rect = [547, 416, 680, 450]
+mode = "push"
+hidden = true
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 133, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 133, 34]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 133, 34]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 133, 34]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 132, 34]
+font = { role = "ui", size = 14 }
+text = { literal = "Train Annealing" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = "page_points_11"
+rect = [683, 416, 722, 450]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+hidden = true
+
+[[root.children]]
+kind = "button"
+id = "tab_16"
+rect = [445, 73, 583, 108]
+mode = "toggle"
+hidden = true
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 138, 35]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 42, 93, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 138, 35]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [97, 42, 188, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 138, 35]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [192, 42, 283, 70]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 138, 35]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [287, 42, 378, 70]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 137, 35]
+font = { role = "ui", size = 14 }
+text = { literal = "Sounding" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "button"
+id = "spend_12"
+rect = [547, 416, 680, 450]
+mode = "push"
+hidden = true
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 133, 34]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [2, 2, 140, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 133, 34]
+role = 1
+texture = "ui/skin/enamel.ktx2"
+uv = [144, 2, 282, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 133, 34]
+role = 2
+texture = "ui/skin/enamel.ktx2"
+uv = [286, 2, 424, 38]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 133, 34]
+role = 3
+texture = "ui/skin/enamel.ktx2"
+uv = [428, 2, 566, 38]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 132, 34]
+font = { role = "ui", size = 14 }
+text = { literal = "Train Sounding" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = "page_points_12"
+rect = [683, 416, 722, 450]
+font = { role = "ui", size = 14 }
+text = { literal = "" }
+colour = 4294110427
+align = "centre"
+valign = "middle"
+single_line = true
+hidden = true
 
 [[root.children]]
 kind = "area"

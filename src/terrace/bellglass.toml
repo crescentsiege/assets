@@ -1,0 +1,14 @@
+[[sound_areas]]
+min = [641, 735]
+max = [888, 950]
+set = 0
+
+[[sound_sets]]
+loops = [{sound = "sound/ambience/bellglass/hollow-mast.opus"}, {}, {}, {}]
+points = [{sound = "sound/terrace/outlet-bell.opus", interval = 57}, {sound = "sound/terrace/wire-pluck.opus", interval = 31}, {}, {}]
+music = "music/bellglass/after-the-last-wire.opus"
+
+[[sound_areas]]
+min = [574, 912]
+max = [641, 999]
+set = 2

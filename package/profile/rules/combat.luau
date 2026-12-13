@@ -7,6 +7,8 @@ local styles = {
     { stat = "spirit", force = 1.03 },
 }
 
+for base = 1, 4 do styles[base + 4] = styles[base] end
+
 local function derive_stats(character)
     local level = character.level
     local stats = character.stats or {}

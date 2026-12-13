@@ -16,8 +16,19 @@
 "npc/scree-ram/creature.cschr" = "large"
 "npc/hollow-warden/creature.cschr" = "large"
 "npc/pool-drake/creature.cschr" = "large"
+"npc/ochre-skipper/creature.cschr" = "small"
+"npc/ashglass-moth/creature.cschr" = "small"
+"npc/screeback-ram/creature.cschr" = "large"
+"npc/kiln-boar/creature.cschr" = "medium"
+"npc/basalt-warden/creature.cschr" = "large"
+"npc/mosswing/creature.cschr" = "small"
+"npc/willow-vixen/creature.cschr" = "medium"
+"npc/shellcap-grazer/creature.cschr" = "medium"
+"npc/reedbank-boar/creature.cschr" = "medium"
+"npc/silver-pool-drake/creature.cschr" = "large"
 "npc/lockkeeper/resident.cschr" = "medium"
 "npc/wick-otter/creature.cschr" = "small"
+"npc/tidecrest-otter/creature.cschr" = "small"
 "npc/sillback/creature.cschr" = "medium"
 "npc/chalk-burrower/creature.cschr" = "small"
 "npc/ledge-hart/creature.cschr" = "large"
@@ -41,3 +52,68 @@
 "npc/tally-warden/resident.cschr" = "medium"
 "npc/tilewright/resident.cschr" = "medium"
 "npc/sun-herald/resident.cschr" = "medium"
+
+"npc/chimeback/creature.cschr" = "medium"
+
+"npc/copperthroat-kite/creature.cschr" = "medium"
+
+"npc/fanfoot-skater/creature.cschr" = "medium"
+
+"npc/brine-lantern/creature.cschr" = "medium"
+
+"npc/reedspoon/creature.cschr" = "small"
+
+# Every hosted scene is measured for variety. The two crossings and the
+# instanced court are not hunting fields and have no wild density target.
+[quality]
+min_shapes = 120
+max_reuse = 12
+min_wild_per_km2 = 650
+non_fields = ["zones/weir.cszone", "zones/spillway.cszone", "zones/match-court.cszone"]
+creature = {bones = 24, parts = 4, clips = 14}
+roles = {attack = 2, run = 1, walk = 1, idle = 2, hit = 1, stun = 1, die = 1}
+
+# Existing shortfalls only. Remove each entry on conversion.
+# [minimum distinct shapes, maximum uses per shape]
+[quality.pending_shapes]
+"zones/embercut.cszone" = [22, 14.136363636363637]
+
+[quality.pending_wild]
+"zones/embercut.cszone" = 55.812829763988184
+
+# Minimum bones for the original single-part, eight-clip rigs.
+[quality.pending_rigs]
+"npc/ashglass-moth/creature.cschr" = 8
+"npc/basalt-warden/creature.cschr" = 12
+"npc/bellcap-crawler/creature.cschr" = 16
+"npc/bramble-vixen/creature.cschr" = 14
+"npc/brine-lantern/creature.cschr" = 14
+"npc/chalk-burrower/creature.cschr" = 12
+"npc/chimeback/creature.cschr" = 19
+"npc/copperthroat-kite/creature.cschr" = 8
+"npc/fanfoot-skater/creature.cschr" = 16
+"npc/fenback/creature.cschr" = 12
+"npc/hollow-warden/creature.cschr" = 12
+"npc/kiln-boar/creature.cschr" = 14
+"npc/lamp-gnat/creature.cschr" = 18
+"npc/ledge-hart/creature.cschr" = 12
+"npc/mosswing/creature.cschr" = 8
+"npc/ochre-skipper/creature.cschr" = 12
+"npc/outlet-drake/creature.cschr" = 13
+"npc/pool-drake/creature.cschr" = 14
+"npc/reed-skipper/creature.cschr" = 12
+"npc/reedbank-boar/creature.cschr" = 14
+"npc/reedspoon/creature.cschr" = 10
+"npc/scale-back/creature.cschr" = 12
+"npc/scree-ram/creature.cschr" = 12
+"npc/screeback-ram/creature.cschr" = 12
+"npc/shellcap-grazer/creature.cschr" = 16
+"npc/sillback/creature.cschr" = 14
+"npc/silt-heron/creature.cschr" = 8
+"npc/silver-pool-drake/creature.cschr" = 14
+"npc/slateback-boar/creature.cschr" = 14
+"npc/sluice-crab/creature.cschr" = 18
+"npc/tidecrest-otter/creature.cschr" = 14
+"npc/waxwing-moth/creature.cschr" = 8
+"npc/wick-otter/creature.cschr" = 14
+"npc/willow-vixen/creature.cschr" = 14

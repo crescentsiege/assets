@@ -28,7 +28,12 @@ buy_count_start = 1
 cells = [{ role = 0, controls = ["target_0"] }, { role = 1, controls = ["ferrule_0"] }]
 
 [iwn.services.hatch]
-cells=[{ role=0, controls=["egg"] }]
+cells = [{ role = 0, controls = ["egg"] }, { role = 1, controls = ["nursery_supply"] }, { role = "result", controls = ["a_result"] }]
+text_when = [{ role = 0, condition = "number = 700" }, { role = 1, condition = "number = 707" }]
+needs_target = [{ role = 1, text = "quay.stage_familiar" }]
+level_from = { role = 1, column = "level_min", text = "quay.transform.level" }
+confirms = [{ when = "number = 708", text = "quay.transform.confirm" }, { when = "number = 707", text = "quay.rename.confirm" }, { when = "number = 700", text = "quay.hatch.confirm" }]
+final_name = true
 
 [iwn.services.outlet_proof]
 cells = [{ role = 0, controls = ["target_0"] }, { role = 1, controls = ["ferrule_0"] }]
@@ -73,3 +78,9 @@ bold = true
 [tooltip.styles.body]
 size = 14
 bold = false
+
+[iwn.services.scute_binding]
+cells = [{ role = 0, controls = ["target_0"] }, { role = 1, controls = ["ferrule_0"] }]
+
+[iwn.services.choir_inlay]
+cells = [{ role = 0, controls = ["target_0"] }, { role = 1, controls = ["ferrule_0"] }]

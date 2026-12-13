@@ -512,13 +512,13 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = "description"
-rect = [17, 293, 285, 330]
-font = { role = "title", size = 16 }
+rect = [17, 293, 285, 457]
+font = { role = "ui", size = 14 }
 text = { literal = "Lunar Accord" }
 colour = 4292920466
 align = "left"
-valign = "middle"
-single_line = true
+valign = "top"
+single_line = false
 
 [[root.children.children]]
 kind = "button"
@@ -1066,15 +1066,33 @@ valign = "middle"
 single_line = true
 
 [[root.children.children]]
+kind = "area"
+id = "stat_strength_area"
+rect = [17, 259, 192, 287]
+area_kind = 0
+
+[[root.children.children]]
 kind = "text"
-id = ""
-rect = [17, 259, 107, 287]
+id = "stat_strength_plain"
+rect = [17, 259, 105, 287]
 font = { role = "ui", size = 11 }
 text = { literal = "Strength" }
 colour = 4294110427
 align = "left"
 valign = "middle"
 single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "stat_strength_favoured"
+rect = [17, 259, 105, 287]
+font = { role = "title", size = 11 }
+text = { literal = "Strength" }
+colour = 4292920466
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
 
 [[root.children.children]]
 kind = "text"
@@ -1197,15 +1215,33 @@ valign = "middle"
 single_line = true
 
 [[root.children.children]]
+kind = "area"
+id = "stat_agility_area"
+rect = [17, 300, 192, 328]
+area_kind = 0
+
+[[root.children.children]]
 kind = "text"
-id = ""
-rect = [17, 300, 107, 328]
+id = "stat_agility_plain"
+rect = [17, 300, 105, 328]
 font = { role = "ui", size = 11 }
 text = { literal = "Agility" }
 colour = 4294110427
 align = "left"
 valign = "middle"
 single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "stat_agility_favoured"
+rect = [17, 300, 105, 328]
+font = { role = "title", size = 11 }
+text = { literal = "Agility" }
+colour = 4292920466
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
 
 [[root.children.children]]
 kind = "text"
@@ -1328,15 +1364,33 @@ valign = "middle"
 single_line = true
 
 [[root.children.children]]
+kind = "area"
+id = "stat_intellect_area"
+rect = [17, 341, 192, 369]
+area_kind = 0
+
+[[root.children.children]]
 kind = "text"
-id = ""
-rect = [17, 341, 107, 369]
+id = "stat_intellect_plain"
+rect = [17, 341, 105, 369]
 font = { role = "ui", size = 11 }
 text = { literal = "Intellect" }
 colour = 4294110427
 align = "left"
 valign = "middle"
 single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "stat_intellect_favoured"
+rect = [17, 341, 105, 369]
+font = { role = "title", size = 11 }
+text = { literal = "Intellect" }
+colour = 4292920466
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
 
 [[root.children.children]]
 kind = "text"
@@ -1459,15 +1513,33 @@ valign = "middle"
 single_line = true
 
 [[root.children.children]]
+kind = "area"
+id = "stat_spirit_area"
+rect = [17, 382, 192, 410]
+area_kind = 0
+
+[[root.children.children]]
 kind = "text"
-id = ""
-rect = [17, 382, 107, 410]
+id = "stat_spirit_plain"
+rect = [17, 382, 105, 410]
 font = { role = "ui", size = 11 }
 text = { literal = "Spirit" }
 colour = 4294110427
 align = "left"
 valign = "middle"
 single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "stat_spirit_favoured"
+rect = [17, 382, 105, 410]
+font = { role = "title", size = 11 }
+text = { literal = "Spirit" }
+colour = 4292920466
+align = "left"
+valign = "middle"
+single_line = true
+hidden = true
 
 [[root.children.children]]
 kind = "text"

@@ -1,4 +1,5 @@
 """Check both climbs using the walk grid shipped with the Chalkbank server zone."""
+from spawn_geometry import bounds, centre, clearance
 from functools import cache
 import sys,tomllib
 from pathlib import Path
@@ -25,15 +26,48 @@ def floor(zone,x,z):
         y=a+(b-a)*u+(c-a)*v if u+v<=1 else d+(c-d)*(1-u)+(b-d)*(1-v)
     return round(float(y),5)
 
+def check_inlet():
+    """Check the upper surface and its margins against the shipped height samples."""
+    from shallows import RUSHES, SHOALS
+    pond, = read("package/terrain/chalkbank.terrain.toml")["water"]
+    rows,cols = pond["rows"],pond["columns"]
+    vertices = np.array([v["position"] for v in pond["vertices"]]).reshape(rows,cols,3)
+    # TER-041 fixes the diagonal and winding for every water cell.
+    a,b = vertices[1:,:-1],vertices[:-1,:-1]
+    c,d = vertices[:-1,1:],vertices[1:,1:]
+    assert (np.cross(b-a,c-a)[...,1]>0).all(), "inlet faces downwards"
+    assert (np.cross(c-a,d-a)[...,1]>0).all(), "fold in inlet"
+    assert np.linalg.norm(vertices-pond["centre"],axis=-1).max() <= pond["radius"]
+    for rim in (vertices[[0,-1]],vertices[:,[0,-1]]):
+        for x,y,z in rim.reshape(-1,3):
+            assert floor("chalkbank",x,z)>pond["ceiling"],(x,z,"exposed water edge")
+    # This inlet is level and rectangular. A plant rooted above the water
+    # or beyond the charted shallows would appear to grow out of dry dirt.
+    low,high = vertices.min(axis=(0,1)),vertices.max(axis=(0,1))
+    assert low[1]==high[1]
+    depths = []
+    for item in read("package/zones/chalkbank.zone.toml")["objects"]:
+        if Path(item["shape"]).stem not in (*RUSHES,*SHOALS):
+            continue
+        x,y,z = item["position"]
+        assert low[0]<x<high[0] and low[2]<z<high[2],item
+        assert abs(floor("chalkbank",x,z)-y)<.0001 and y<low[1],item
+        depths.append(low[1]-y)
+    assert depths
+    print(f"Inlet: {2*(cols-1)*(rows-1):,} upward triangles, {len(depths)} shoals and reed beds "
+          f"{min(depths):.2f} to {max(depths):.2f} m below the surface.")
+
+
 def check():
+    check_inlet()
     mask=np.array(Image.open(ROOT/'src/zones/chalkbank-walk.png'))>0
     z,x=np.mgrid[.5:256,.5:256]
     for route in ROUTES:
-        assert route[-1] in reachable(mask & (distance(x,z,route)<5),route[0]),route
+        assert route[-1] in reachable(mask[:256,:256] & (distance(x,z,route)<5),route[0]),route
     server=read('src/zones/chalkbank.cszsrv')
     seen=reachable(mask,WHARF)
     for p in [server['start'],*server['bind'],*server['spawn']]:
-        x,y,z=p['position']
+        x,y,z=centre(p, lambda a,b: floor('chalkbank',a,b))
         assert (int(x),int(z)) in seen and abs(y-floor('chalkbank',x,z))<.001,p
     for which,other in [('sedge','chalkbank'),('chalkbank','sedge')]:
         zone=read(f'src/zones/{which}.cszsrv');dest=read(f'src/zones/{other}.cszsrv')
@@ -45,7 +79,7 @@ def check():
         x,z,r=edge['trigger']['circle'];assert (int(x),int(z)) in component(here,zone)
         x,y,z=edge['to_position']
         assert (int(x),int(z)) in component(there,dest) and abs(y-floor(other,x,z))<.001
-        assert all((x-s['position'][0])**2+(z-s['position'][2])**2>1 for s in dest['spawn'])
+        assert all(clearance(x, z, bounds(s)) > 1 for s in dest['spawn'])
     from check_lower_banks import gear_counts, rows, tables, triangles
     markers = rows('quest_locations')
     for pin in (p for p in markers.values() if p.get('zone')==5):

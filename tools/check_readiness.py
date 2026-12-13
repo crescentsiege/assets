@@ -36,7 +36,7 @@ GROUPS = {
     "2H / 4B": ("src/profile/m12/helper.toml","src/profile/a8/*toml","src/profile/a8/realm/*","package/profile/hud.toml",
                 "package/profile/ui/quests_party.toml","package/profile/ui/helper.toml","package/profile/ui/screens.toml","package/ui/front/*.png"),
     "2I / 4C": ("package/profile/companions.toml","package/profile/world/companions.toml","package/profile/ui/companions.toml","package/npc/wick-otter/*",
-                "package/npc/sillback/*","package/ui/icons/market/*","package/sound/market/*"),
+                "package/npc/tidecrest-otter/*","package/npc/sillback/*","package/ui/icons/market/*","package/sound/market/*"),
     "2J / 4D": ("package/profile/stalls.toml","package/profile/world/stalls.toml","package/profile/ui/stalls.toml","package/profile/rules/stall_style.luau","package/obj/blocking/market/*",
                 "package/sound/ambience/market/*"),
     "2K / 4E": ("package/profile/item_extras.toml","package/profile/world/item_extras.toml","package/profile/ui/item_extras.toml","package/profile/rules/item_gained.luau","package/ui/market/*"),

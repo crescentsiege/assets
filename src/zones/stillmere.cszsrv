@@ -2,8 +2,8 @@ format = 1
 walk_grid = "zones/stillmere.cswalk"
 
 [start]
-position = [33, 11.34978, 85]
-heading = 1.2
+position = [38, 11.34978, 83]
+heading = 2.617994
 
 [[bind]]
 id = 13
@@ -76,3 +76,135 @@ heading = -1.55
 count = 1
 move = "stand"
 respawn = 30
+
+[[spawn]]
+template = 275
+position = [39, 8.54969, 89]
+count = 1
+heading = 1.5
+move = "stand"
+respawn = 60
+
+[[spawn]]
+template = 276
+position = [318, 13.99973, 219]
+count = 1
+heading = 1.5
+move = "stand"
+respawn = 60
+
+[[spawn]]
+template = 277
+position = [518, 6.05527, 492]
+count = 1
+heading = 1.5
+move = "stand"
+respawn = 60
+
+[[spawn]]
+template = 278
+position = [864, 13.99973, 814]
+count = 1
+heading = 1.5
+move = "stand"
+respawn = 60
+
+[[spawn]]
+template = 385
+area = { rect = [63, 51, 71, 59] }
+count = 5
+placement = "random"
+heading = "random"
+move = "wander"
+confine = [50, 46, 78, 64]
+respawn = 40
+
+[[spawn]]
+template = 385
+area = { rect = [205, 159, 215, 169] }
+count = 5
+placement = "random"
+heading = "random"
+move = "wander"
+confine = [199, 153, 221, 175]
+respawn = 40
+
+[[spawn]]
+template = 386
+area = { rect = [261, 195, 271, 205] }
+count = 5
+placement = "random"
+heading = "random"
+move = "wander"
+confine = [255, 189, 277, 211]
+respawn = 50
+
+[[spawn]]
+template = 386
+area = { rect = [347, 276, 357, 286] }
+count = 5
+placement = "random"
+heading = "random"
+move = "wander"
+confine = [341, 270, 363, 292]
+respawn = 50
+
+[[spawn]]
+template = 387
+area = { rect = [471, 333, 481, 343] }
+count = 5
+placement = "random"
+heading = "random"
+move = "wander"
+confine = [465, 327, 487, 349]
+respawn = 60
+
+[[spawn]]
+template = 387
+area = { rect = [542, 471, 552, 481] }
+count = 5
+placement = "random"
+heading = "random"
+move = "wander"
+confine = [536, 465, 558, 487]
+respawn = 60
+
+[[spawn]]
+template = 388
+area = { rect = [600, 573, 610, 583] }
+count = 5
+placement = "random"
+heading = "random"
+move = "wander"
+confine = [594, 569, 616, 589]
+respawn = 70
+
+[[spawn]]
+template = 388
+area = { rect = [732, 555, 742, 565] }
+count = 5
+placement = "random"
+heading = "random"
+move = "wander"
+confine = [726, 549, 748, 571]
+respawn = 70
+
+[[spawn]]
+template = 389
+area = { rect = [817, 672, 827, 682] }
+count = 3
+placement = "random"
+heading = "random"
+move = "wander"
+confine = [811, 666, 833, 688]
+respawn = 80
+
+[[spawn]]
+template = 389
+area = { rect = [927, 812, 937, 822] }
+count = 3
+placement = "random"
+heading = "random"
+move = "wander"
+confine = [921, 806, 943, 828]
+respawn = 80

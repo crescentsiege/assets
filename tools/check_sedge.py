@@ -1,4 +1,5 @@
 """Check final-shape M10 rows, travel geometry and party hand-ins before integration."""
+from spawn_geometry import centre
 from collections import deque
 from math import dist, floor
 from pathlib import Path
@@ -42,7 +43,30 @@ def horizontal(row):
     return x, z
 
 
+def check_channel():
+    channel, = read(ROOT / "package/terrain/sedge.terrain.toml")["water"]
+    assert channel["texture"] == "environment/water/sedge.ktx2"
+    assert channel["rows"] >= 25 and channel["columns"] >= 129
+    points = np.array([v["position"] for v in channel["vertices"]])
+    x,y,z = points.reshape(channel["rows"],channel["columns"],3).transpose(2,0,1)
+    assert np.all(np.diff(x,axis=1)>0) and np.all(np.diff(z,axis=0)<0)
+    assert np.all(y==2.55) and np.all(np.linalg.norm(points-channel["centre"],axis=1)<channel["radius"])
+    alpha = [v["colour"]>>24 for v in channel["vertices"]]
+    assert min(alpha)<175 and max(alpha)==255
+    objects = read(ROOT / "package/zones/sedge.zone.toml")["objects"]
+    shoals = [o for o in objects if "/shallows/" in o["shape"]]
+    assert len(shoals)>=30
+    for o in shoals:
+        a,b,c = o["position"]
+        assert .1<2.55-b<.5 and 0<a<108
+        assert b+.53*o["scale"][1]>2.65
+    reeds = {"velvet-rush","fan-sedge","water-flags","sickle-reed","round-rush","ochre-panicle"}
+    submerged = [o for o in objects if Path(o["shape"]).stem in reeds and 2.2<o["position"][1]<2.45]
+    assert len(submerged)>=70
+
+
 def check():
+    check_channel()
     server = {s["id"]: read(SRC / s["server"]) for s in rows("zones")}
     zone = server[2]
     paths = [zone["start"]["position"]]
@@ -58,7 +82,7 @@ def check():
     assert recipe["cell"] == 1 and recipe["origin"] == [0,0]
     assert read(SRC / "zones/reach.walk.toml")["cell"] == 1
     mask = np.asarray(Image.open(SRC / recipe["image"]))
-    assert mask.shape == (128,128) and set(np.unique(mask)) == {0,255}
+    assert mask.shape == (1024,1024) and set(np.unique(mask)) == {0,255}
     start = tuple(map(floor,horizontal(paths[0])))
     assert mask[start[1],start[0]]
     seen = reachable(mask,start)
@@ -72,7 +96,7 @@ def check():
                    for z in range(floor(z0),floor(z1)+1))
         paths.append(bind["position"])
     for spawn in zone["spawn"]:
-        paths.append(spawn["position"])
+        paths.append(centre(spawn))
         if "confine" in spawn:
             x0,z0,x1,z1 = spawn["confine"]
             assert all((x,z) in seen for x in range(x0,x1+1) for z in range(z0,z1+1))

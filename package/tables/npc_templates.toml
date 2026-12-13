@@ -572,3 +572,295 @@ nation = 2
 level = 1
 attackable = false
 body_radius = 0.38
+
+[[row]]
+id = 270
+name = "canyon.resident0"
+kind = "npc"
+look = 255
+nation = 2
+level = 6
+attackable = false
+body_radius = 0.42
+
+[[row]]
+id = 271
+name = "canyon.resident1"
+kind = "npc"
+look = 256
+nation = 2
+level = 6
+attackable = false
+body_radius = 0.42
+
+[[row]]
+id = 272
+name = "canyon.resident2"
+kind = "npc"
+look = 255
+nation = 2
+level = 6
+attackable = false
+body_radius = 0.42
+
+[[row]]
+id = 273
+name = "canyon.resident3"
+kind = "npc"
+look = 256
+nation = 2
+level = 6
+attackable = false
+body_radius = 0.42
+
+[[row]]
+id = 380
+name = "canyon.beast0"
+kind = "monster"
+look = 380
+level = 1
+attackable = true
+body_radius = 0.38
+
+[[row]]
+id = 381
+name = "canyon.beast1"
+kind = "monster"
+look = 381
+level = 3
+attackable = true
+body_radius = 0.28
+
+[[row]]
+id = 382
+name = "canyon.beast2"
+kind = "monster"
+look = 382
+level = 5
+attackable = true
+body_radius = 0.55
+
+[[row]]
+id = 383
+name = "canyon.beast3"
+kind = "monster"
+look = 383
+level = 7
+attackable = true
+body_radius = 0.62
+
+[[row]]
+id = 384
+name = "canyon.beast4"
+kind = "monster"
+look = 384
+level = 9
+attackable = true
+body_radius = 0.72
+
+[[row]]
+id = 275
+name = "mere.resident0"
+kind = "npc"
+look = 253
+nation = 1
+level = 6
+attackable = false
+body_radius = 0.42
+
+[[row]]
+id = 276
+name = "mere.resident1"
+kind = "npc"
+look = 252
+nation = 1
+level = 6
+attackable = false
+body_radius = 0.42
+
+[[row]]
+id = 277
+name = "mere.resident2"
+kind = "npc"
+look = 253
+nation = 1
+level = 6
+attackable = false
+body_radius = 0.42
+
+[[row]]
+id = 278
+name = "mere.resident3"
+kind = "npc"
+look = 251
+nation = 1
+level = 6
+attackable = false
+body_radius = 0.42
+
+[[row]]
+id = 385
+name = "mere.beast0"
+kind = "monster"
+look = 385
+level = 1
+attackable = true
+body_radius = 0.28
+
+[[row]]
+id = 386
+name = "mere.beast1"
+kind = "monster"
+look = 386
+level = 3
+attackable = true
+body_radius = 0.45
+
+[[row]]
+id = 387
+name = "mere.beast2"
+kind = "monster"
+look = 387
+level = 5
+attackable = true
+body_radius = 0.5
+
+[[row]]
+id = 388
+name = "mere.beast3"
+kind = "monster"
+look = 388
+level = 7
+attackable = true
+body_radius = 0.62
+
+[[row]]
+id = 389
+name = "mere.beast4"
+kind = "monster"
+look = 389
+level = 9
+attackable = true
+body_radius = 0.65
+
+[[row]]
+id = 323
+name = "quay.tidecrest"
+kind = "npc"
+look = 323
+level = 1
+attackable = true
+body_radius = 0.26
+
+[[row]]
+id = 390
+name = "terrace.390"
+kind = "monster"
+look = 390
+level = 31
+attackable = true
+body_radius = 0.50
+
+[[row]]
+id = 391
+name = "terrace.391"
+kind = "monster"
+look = 391
+scale = 1
+level = 35
+attackable = true
+walk_speed = 2.4
+run_speed = 5.5
+body_radius = 0.48
+
+[[row]]
+id = 392
+name = "terrace.392"
+kind = "monster"
+look = 391
+scale = 1.24
+level = 39
+attackable = true
+walk_speed = 2.4
+run_speed = 5.5
+body_radius = 0.6
+
+[[row]]
+id = 244
+name = "terrace.244"
+kind = "npc"
+look = 232
+level = 35
+attackable = false
+body_radius = 0.38
+
+[[row]]
+id = 245
+name = "terrace.245"
+kind = "npc"
+look = 241
+level = 35
+attackable = false
+body_radius = 0.38
+
+[[row]]
+id = 393
+name = "hushsalt.skater"
+kind = "monster"
+look = 393
+level = 41
+attackable = true
+body_radius = 0.47
+walk_speed = 2.5
+run_speed = 5.1
+
+[[row]]
+id = 394
+name = "hushsalt.lantern"
+kind = "monster"
+look = 394
+scale = 1.0
+level = 45
+attackable = true
+body_radius = 0.52
+walk_speed = 2.1
+run_speed = 4.7
+
+[[row]]
+id = 395
+name = "hushsalt.singer"
+kind = "monster"
+look = 394
+scale = 1.31
+level = 49
+attackable = true
+body_radius = 0.67
+walk_speed = 2.1
+run_speed = 4.7
+
+[[row]]
+id = 246
+name = "hushsalt.246"
+kind = "npc"
+look = 231
+level = 44
+attackable = false
+body_radius = 0.37
+
+[[row]]
+id = 247
+name = "hushsalt.247"
+kind = "npc"
+look = 232
+level = 44
+attackable = false
+body_radius = 0.37
+
+[[row]]
+id = 324
+name = "quay.reedspoon"
+kind = "npc"
+look = 324
+level = 1
+attackable = true
+body_radius = 0.21

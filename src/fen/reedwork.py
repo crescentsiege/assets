@@ -4,6 +4,7 @@ from mire import P,ROOT
 sys.path.insert(0,str(ROOT/'src/sedge'))
 from fittings import Shipyard,export,atlas,spar,OAK,IRON,ROPE,BRONZE,PAINT,SLATE
 from PIL import Image, ImageDraw
+import boarding, footings
 import numpy as np
 SIZES={'reedwright-house':(6,5,5),'leaning-lamphouse':(4.6,9,4.4),'lamp-post':(1.4,4,1.2),
        'boardwalk':(3.2,.93,5),'wick-frame':(2,1.8,.8),'medicine-rack':(2.3,1.6,1.2),
@@ -64,11 +65,12 @@ def house_atlas(base,path):
     diamond=np.minimum(abs((u*2.6+v*2.1)%1-.5),abs((u*2.6-v*2.1)%1-.5))
     lead=(diamond<.065)|(u<.065)|(u>.935)|(v<.045)|(v>.96)
     tile(PAINT,np.where(lead[...,None],np.array([105,64,33])*(.8+.2*np.cos(x/5))[...,None],glass))
-    canvas.save(path)
+    footings.age(canvas,house=True).save(path)
 
 def pieces(m,k):
     if k=='reedwright-house':
-        m.box(0,0,0,5.6,2.5,4.5,ROPE);m.loft([(2.45,0,0,4.5,3.65),(4.3,0,0,2.3,.45)],4,SLATE);yield
+        m.box(0,0,0,5.6,2.5,4.5,ROPE)
+        yield from footings.cottage(m)
         for x in (-2.8,0,2.8):m.box(x,0,2.27,.18,2.6,.17,OAK)
         m.box(-.75,0,2.32,1.15,2.08,.14,OAK);m.box(1.53,1.1,2.34,.87,.78,.12,PAINT)
         m.box(-.75,2.09,2.75,1.62,.12,1.12,SLATE);yield
@@ -76,7 +78,7 @@ def pieces(m,k):
         yield from lamp_house(m)
     elif k=='boardwalk':
         for x in (-1.18,1.18):m.box(x,-.67,0,.19,.58,5,OAK)
-        for z in np.linspace(-2.29,2.29,12):m.box(0,-.10,z,3.12,.13,.398,OAK)
+        boarding.boards(m,OAK,SLATE)
         yield
         for z in (-2.1,2.1):m.box(-1.49,-1.2,z,.17,2.12,.18,OAK)
         spar(m,(-1.49,.75,-2.2),(-1.49,.75,2.2),.042,ROPE);yield
@@ -100,6 +102,14 @@ def pieces(m,k):
         else:
             for x in (-.66,0,.68):m.loft([(.85,x,0,.20,.19),(1.22,x,0,.17,.18),(1.39,x,0,.10,.08)],8,SLATE)
         yield
+def fitted(m,k):
+    from wickwork import station
+    yield from pieces(m,k)
+    yield from station(m,k,lantern)
+    if k=="leaning-lamphouse":
+        yield from footings.keeper(m)
+
+
 def build():
     folder=P/'obj/blocking/fen';folder.mkdir(exist_ok=True,parents=True);tex=folder/'reedwork.png';atlas(tex)
     im=Image.open(tex);pen=ImageDraw.Draw(im);rng=np.random.default_rng(990)
@@ -119,7 +129,9 @@ def build():
             strokes.line((cx,cy,cx+1,cy+length),fill=tuple(np.uint8(np.array(base)*rng.uniform(.82,1.15))))
         im.paste(patch,(k%3*171,k//3*256))
     im.save(tex)
+    footings.age(im).save(folder/'thatch.png')
+    boarding.paint(im,folder/'deck.png')
     house_atlas(im,folder/'lamp-house.png')
     for k,(w,h,d) in SIZES.items():
-        export('fen',k,lambda m:pieces(m,k),lambda m:m.box(0,-.17 if k!='boardwalk' else -.10,0,w,h+.17 if k!='boardwalk' else .13,d,0),'obj/blocking/fen/'+('lamp-house' if k=='leaning-lamphouse' else 'reedwork')+'.ktx2',Shipyard(),always_lods=True)
+        export('fen',k,lambda m:fitted(m,k),lambda m:m.box(0,-.17 if k!='boardwalk' else -.10,0,w,h+.17 if k!='boardwalk' else .13,d,0),'obj/blocking/fen/'+{'boardwalk':'deck','leaning-lamphouse':'lamp-house','reedwright-house':'thatch'}.get(k,'reedwork')+'.ktx2',Shipyard(),always_lods=True)
 if __name__=='__main__':build()

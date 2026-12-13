@@ -185,6 +185,18 @@ def shoreline_woods(street):
             scale*=1.48 if z<82 else 1.30
         elif i%6==0:key='obj/decor/meadow/oxeye-drift'
         else:continue
+        # The first mosswings feed in a meadow above the listening quay.
+        # Keep the mature trees at its edge and let the flowers grow through.
+        if key.startswith("obj/blocking/forest/") and ((x-66)/26)**2 + ((z-55)/17)**2 < 1:
+            continue
+        # Keep the root fans in front of the rock foot. Thin the
+        # understory along the view from the quay to the white bluffs.
+        if min(x,z)<20:
+            continue
+        if z>133 and i%5==0 and "/forest/" in key:
+            continue
+        if "/forest/" in key:
+            scale*= (.72,1.04,.84,1.13,.93)[i%5]
         yield Placed(key,x,z,i*47%360,scale)
 
 
@@ -200,3 +212,91 @@ def street_scene(town,binds):
     for x,z in binds:scene.append(Placed(marker,x-2,z,15,.78 if town=="embercut" else 1))
     yield from scene
     if town=='stillmere':yield from shoreline_woods(scene)
+
+
+def survey_stations():
+    import country
+    for i, (x, z) in enumerate(country.ROADS["stillmere"][2:-1]):
+        yield Placed("obj/blocking/fen/lamp-post", x+8, z-7, 15*i)
+        if i in (4, 7):
+            a, b, rx, rz = country.LAKES[0 if i == 4 else 1]
+            angle = math.atan2((z-b)/rz, (x-a)/rx)
+            cx, cz = a + rx*math.cos(angle), b + rz*math.sin(angle)
+            yaw = math.degrees(math.atan2(math.cos(angle)/rx, math.sin(angle)/rz))
+            # The deck is one metre above its origin. Put the piles across the
+            # waterline and keep both the canvas shelter and its stores ashore.
+            yield Placed("obj/blocking/sedge/pile-landing", cx, cz, yaw, level=3.65)
+            shelter, stores = ((525, 472), (522, 466)) if i == 4 else ((827, 704), (830, 710))
+            yield Placed("awning", *shelter, yaw+90)
+            yield Placed("obj/blocking/supply-chest", *stores, yaw)
+        else:
+            yield Placed("obj/blocking/ferry/sample-rack", x-12, z+8, 18+8*i, .85)
+            if i == 1:
+                yield Placed("awning", x-15, z+15, 41)
+                yield Placed("obj/blocking/supply-chest", x-8, z+14)
+
+
+def upper_shore_woods(stations):
+    import country
+    from land import ROOT
+    import tomllib
+
+    server = tomllib.loads((ROOT / "src/zones/stillmere.cszsrv").read_text())
+    clearings = []
+    for row in server["spawn"]:
+        if "area" in row:
+            clearings.append(row["confine"] if "confine" in row else row["area"]["rect"])
+        else:
+            x, _, z = row["position"]
+            clearings.append((x-2, z-2, x+2, z+2))
+
+    rng = np.random.default_rng(11524)
+    planted = []
+    for a, b, rx, rz in country.LAKES:
+        for sector in range(12):
+            angle = (sector + rng.uniform(-.32, .32)) * math.tau / 12
+            u, v = math.cos(angle), math.sin(angle)
+            setback = rng.uniform(5, 47)
+            cx, cz = a + (rx+setback)*u, b + (rz+setback)*v
+            for _ in range(20):
+                across, along = rng.normal(0, 12), rng.normal(0, 19)
+                x, z = round(cx+across*u-along*v), round(cz+across*v+along*u)
+                wet = country.lake_distance(x, z)
+                if wet < -2 or country.trail_distance("stillmere", x, z) < 11:
+                    continue
+                if any(l-5 < x < r+5 and t-5 < z < d+5 for l,t,r,d in clearings):
+                    continue
+                if any(math.hypot(x-p.x, z-p.z) < 12 for p in stations):
+                    continue
+                if any((x-px)**2 + (z-pz)**2 < 20 for px,pz in planted):
+                    continue
+                planted.append((x, z))
+                if wet < 5:
+                    key = "obj/decor/sedge/reed-bed"
+                elif wet < 17:
+                    key = "obj/blocking/forest/low-coppice"
+                else:
+                    key = "obj/blocking/forest/" + rng.choice(("forked-beech", "silver-fir", "low-coppice"))
+                yield Placed(key, x, z, rng.uniform(0, 360), rng.uniform(.82, 1.38))
+
+
+def outstations(town):
+    """Kiln shelters and survey masts lead the caravan through the upper wash."""
+    import country
+    if town not in country.ROADS:
+        return
+    if town == "stillmere":
+        stations = list(survey_stations())
+        yield from stations
+        yield from upper_shore_woods(stations)
+        return
+    sites = [(231,158), (321,188), (505,322), (565,428), (745,608), (896,823), (1004,922)]
+    for i, (x, z) in enumerate(sites):
+        yield Placed("awning", x-12, z+11, 30+i*9)
+        yield Placed("obj/blocking/terrace/wire-mast", x+9, z-9, i*17, .9)
+        yield Placed("obj/blocking/supply-chest", x-7, z+12, 15+i*11)
+        if i in (1, 3, 5):
+            yield Placed("forge", x-18, z+21, 35)
+            yield Placed("obj/blocking/ferry/quench-trough", x-9, z+20, 55)
+        else:
+            yield Placed("wash-stones", x+13, z-17, 30)

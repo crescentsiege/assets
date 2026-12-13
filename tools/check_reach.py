@@ -58,8 +58,41 @@ def crossings(origin, delta, tris):
     return np.any((inv != 0) & (u >= 0) & (v >= 0) & (u + v <= 1) & (t >= 0) & (t <= 1))
 
 
+def check_shore(scene):
+    from PIL import Image
+    from shallows import RUSHES, SHOALS
+
+    terrain = tomllib.loads((PACKAGE / "terrain/reach.terrain.toml").read_text())
+    pond, = terrain["water"]
+    level = pond["centre"][1]
+    vertices = pond["vertices"]
+    xyz = np.asarray([v["position"] for v in vertices])
+    assert len(xyz) == pond["columns"] * pond["rows"]
+    assert np.all(xyz[:,1] == level)
+    assert np.all(np.linalg.norm(xyz - pond["centre"], axis=1) <= pond["radius"])
+    alpha = np.asarray([v["colour"] >> 24 for v in vertices])
+    low,high = terrain["height"]["range"]
+    with Image.open(PACKAGE / terrain["height"]["image"]) as image:
+        heights = low + np.asarray(image,dtype=float)*(high-low)/65535
+    # The reach grid is in whole metres and the pond samples lie on its nodes.
+    indices = xyz[:,[2,0]].astype(int)
+    assert np.array_equal(indices,xyz[:,[2,0]])
+    depth = level - heights[indices[:,0],indices[:,1]]
+    shallows = (depth>0) & (depth<.1)
+    assert np.any(shallows) and np.any(depth>.5)
+    assert alpha[shallows].max() < alpha[depth>.5].min(), "missing shallow-water fade"
+
+    wet = {Path(o["shape"]).stem for o in scene["objects"]
+           if o["position"][1] < level and
+           np.linalg.norm(np.asarray(o["position"])-pond["centre"]) < pond["radius"]}
+    assert set(RUSHES) <= wet, "missing emergent rush beds"
+    assert set(SHOALS) <= wet, "missing submerged ledges"
+    print(f"Bellwater pond: {len(xyz)} vertices, {len(RUSHES)} rush and {len(SHOALS)} rock designs below water.")
+
+
 def main():
     scene = tomllib.loads((PACKAGE / "zones/reach.zone.toml").read_text())
+    check_shore(scene)
     cached = {}
     instances = []
     for obj in scene["objects"]:
@@ -75,21 +108,31 @@ def main():
         tris = p @ transform + obj["position"]
         instances.append((name, tris, tris.min(axis=(0, 1)), tris.max(axis=(0, 1))))
     problems = set()
+    # The painted west road starts on the far side of the perimeter bank.
+    # Sample from the actual wall crossing, including both corridor edges.
+    west = min(x for x, _ in scene["walls"][0]["points"])
     for label, path in (("road", ROAD), ("forest trail", TRAIL)):
         peak = distance = 0.0
         for start, end in zip(path, path[1:]):
             a, b = np.array(start), np.array(end)
             length = np.linalg.norm(b - a)
-            distance += length
+
             normal = np.array([a[1] - b[1], b[0] - a[0]]) / length
             for lateral in (-0.35, 0, 0.35):
-                xz = np.linspace(a, b, math.ceil(length / 0.50) + 1) + lateral * normal
+                left, right = a + lateral * normal, b + lateral * normal
+                if left[0] < west:
+                    assert right[0] > west and start == ROAD[0]
+                    left += (right-left) * ((west-left[0]) / (right[0]-left[0]))
+                span = np.linalg.norm(right-left)
+                if lateral == 0:
+                    distance += span
+                xz = np.linspace(left, right, math.ceil(span / 0.50) + 1)
                 floor = np.array([ground(x, z) for x, z in xz])
                 peak = max(
                     peak,
                     np.max(
                         np.rad2deg(
-                            np.arctan(np.abs(np.diff(floor)) / (length / (len(xz) - 1)))
+                            np.arctan(np.abs(np.diff(floor)) / (span / (len(xz) - 1)))
                         )
                     ),
                 )

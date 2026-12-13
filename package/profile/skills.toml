@@ -25,6 +25,22 @@ controls = ["spend_5", "page_points_5", "spend_6", "page_points_6"]
 classes = [4]
 controls = ["spend_7", "page_points_7", "spend_8", "page_points_8"]
 
+[[window.show]]
+classes = [5]
+controls = ["spend_1", "page_points_1", "spend_2", "page_points_2", "spend_9", "page_points_9"]
+
+[[window.show]]
+classes = [6]
+controls = ["spend_3", "page_points_3", "spend_4", "page_points_4", "spend_10", "page_points_10"]
+
+[[window.show]]
+classes = [7]
+controls = ["spend_5", "page_points_5", "spend_6", "page_points_6", "spend_11", "page_points_11"]
+
+[[window.show]]
+classes = [8]
+controls = ["spend_7", "page_points_7", "spend_8", "page_points_8", "spend_12", "page_points_12"]
+
 [[tooltip.lines]]
 control = "tip_0"
 source = "description"

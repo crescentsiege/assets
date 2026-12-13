@@ -23,103 +23,119 @@ radius=0.6
 id=7
 trigger={circle=[59, 55, 1.0]}
 to_zone=2
-to_position=[111, 5.9415, 18]
+to_position = [942, 8.48157, 728]
 to_heading=2.5
 spread=0
 
 [[spawn]]
 template = 340
-position = [90, 11.10369, 93]
-count = 1
-heading = 0.8
-move = "stand"
+area = { rect = [86, 89, 94, 97] }
+count = 5
+placement = "random"
+heading = "random"
+move = "wander"
+confine = [84, 83, 100, 101]
 respawn = 42
 
 [[spawn]]
 template = 340
-position = [96, 13.67111, 102]
-count = 1
-heading = 0.8
-move = "stand"
+area = { rect = [323, 269, 335, 281] }
+count = 5
+placement = "random"
+heading = "random"
+move = "wander"
+confine = [317, 263, 341, 287]
 respawn = 42
 
 [[spawn]]
 template = 340
-position = [102, 18.29618, 110]
-count = 1
-heading = 0.8
-move = "stand"
+area = { rect = [379, 317, 391, 329] }
+count = 5
+placement = "random"
+heading = "random"
+move = "wander"
+confine = [373, 312, 395, 335]
 respawn = 42
 
 [[spawn]]
 template = 341
-position = [114, 28.16156, 134]
-count = 1
-move = "stand"
-heading = 1.5
+area = { rect = [107, 137, 115, 145] }
+count = 4
+placement = "random"
+heading = "random"
+move = "wander"
+confine = [101, 137, 115, 151]
 respawn = 42
 
 [[spawn]]
 template = 341
-position = [121, 30.64207, 143]
-count = 1
+area = { rect = [497, 416, 509, 428] }
+count = 4
+placement = "random"
+heading = "random"
 move = "wander"
-heading = 1.5
+confine = [491, 410, 515, 434]
 respawn = 42
-confine = [119, 141, 123, 145]
 
 [[spawn]]
 template = 341
-position = [155, 14.6677, 104]
-count = 1
+area = { rect = [582, 499, 594, 511] }
+count = 4
+placement = "random"
+heading = "random"
 move = "wander"
-heading = 1.5
+confine = [576, 493, 598, 517]
 respawn = 42
-confine = [153, 102, 157, 106]
 
 [[spawn]]
 template = 341
-position = [150, 16.34009, 109]
-count = 1
+area = { rect = [700, 634, 712, 646] }
+count = 4
+placement = "random"
+heading = "random"
 move = "wander"
-heading = 1.5
-respawn = 42
-confine = [148, 107, 152, 111]
-
-[[spawn]]
-template = 342
-position = [148, 26.96623, 164]
-count = 1
-move = "stand"
-heading = 1.5
+confine = [694, 628, 718, 652]
 respawn = 42
 
 [[spawn]]
 template = 342
-position = [156, 26.81193, 170]
-count = 1
+area = { rect = [141, 156, 149, 164] }
+count = 3
+placement = "random"
+heading = "random"
 move = "wander"
-heading = 1.5
-respawn = 42
-confine = [154, 168, 158, 172]
+confine = [135, 152, 149, 164]
+respawn = 75
 
 [[spawn]]
 template = 342
-position = [183, 26.34415, 163]
-count = 1
+area = { rect = [700, 651, 712, 663] }
+count = 3
+placement = "random"
+heading = "random"
 move = "wander"
-heading = 1.5
-respawn = 42
-confine = [181, 161, 185, 165]
+confine = [694, 645, 718, 669]
+respawn = 75
 
 [[spawn]]
 template = 342
-position = [189, 26.11368, 159]
-count = 1
+area = { rect = [784, 724, 796, 736] }
+count = 3
+placement = "random"
+heading = "random"
 move = "wander"
-heading = 1.5
-respawn = 42
-confine = [187, 157, 191, 161]
+confine = [778, 718, 802, 742]
+respawn = 75
+
+[[spawn]]
+template = 342
+area = { rect = [940, 851, 952, 863] }
+count = 3
+placement = "random"
+heading = "random"
+move = "wander"
+confine = [934, 845, 958, 869]
+respawn = 75
 
 [[spawn]]
 template = 218
@@ -139,7 +155,7 @@ respawn = 42
 
 [[spawn]]
 template = 220
-position = [172, 27.82806, 183]
+position = [685, 15.65698, 618]
 count = 1
 move = "stand"
 heading = 1.5
@@ -171,7 +187,7 @@ nation = 0
 
 [[warp]]
 id = 8
-trigger = { circle = [211, 211, 1.1] }
+trigger = { circle = [993, 879, 1.1] }
 to_zone = 6
 to_position = [34, 3.98248, 46]
 to_heading = 0.8
