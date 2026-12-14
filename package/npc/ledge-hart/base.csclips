@@ -69,3 +69,57 @@ rate = 30
 blend_time = 0.12
 loop = "pause_blend"
 events = []
+
+[[clip]]
+name = "idle2"
+start = 281
+end = 344
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 314 }]
+
+[[clip]]
+name = "stun"
+start = 345
+end = 382
+rate = 30
+blend_time = 0.12
+loop = "pause_blend"
+events = []
+
+[[clip]]
+name = "alert"
+start = 383
+end = 419
+rate = 30
+blend_time = 0.12
+loop = "pause_blend"
+events = []
+
+[[clip]]
+name = "call"
+start = 420
+end = 471
+rate = 30
+blend_time = 0.12
+loop = "pause_blend"
+events = []
+
+[[clip]]
+name = "sniff"
+start = 472
+end = 524
+rate = 30
+blend_time = 0.12
+loop = "pause_blend"
+events = []
+
+[[clip]]
+name = "shake"
+start = 525
+end = 559
+rate = 30
+blend_time = 0.12
+loop = "pause_blend"
+events = []

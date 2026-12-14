@@ -8,14 +8,19 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'src/npc'))
-from fauna import Animal, Creature, paint, write_creature
+from fauna import Animal, paint
+from articulation import export
+from stride import Runner
 
 
-class Chimeback(Creature):
+class Chimeback(Runner):
+    fall_depth = .28
+
     def __init__(self):
         self.key = 'chimeback'
-        self.animal = Animal(1710, 1.08, 2.34, (112, 84, 58), (198, 161, 106), 'shell_brace')
-        self.rig, self.patches, self.legs, self.index = [], [], [], {}
+        self.animal = Animal(1784, 1.08, 2.34, (112, 84, 58), (198, 161, 106), 'shell_brace')
+        self.rig, self.patches, self.index = [], [], {}
+        self.h = .54
         self.joint('root', None, (0, 0, 0))
         self.joint('trunk', 'root', (0, .54, 0))
         self.joint('neck', 'trunk', (0, .55, .42))
@@ -25,15 +30,19 @@ class Chimeback(Creature):
                   [(.25, .23), (.22, .22), (.16, .15)], 1.5)
         self.tube('skull', 'face', [(0, .56, .60), (0, .59, .75), (0, .49, .91), (0, .38, 1.07)],
                   [(.20, .18), (.22, .19), (.14, .11), (.063, .042)], 2.1, 18)
+        self.joint('jaw', 'skull', (0, .485, .74))
+        self.tube('jaw', 'jaw', [(0, .46, .722), (0, .406, .91), (0, .337, 1.059)],
+                  [(.144, .077), (.102, .036), (.061, .015)], 1.36, 12, 2)
         for sign in (-1, 1):
             self.lobe('skull', 'socket', (sign*.191, .623, .804), (.049, .067, .075), limit=2)
             self.lobe('skull', 'eye', (sign*.222, .633, .815), (.041, .049, .055), limit=2)
             self.lobe('skull', 'nostril', (sign*.059, .407, 1.037), (.023, .018, .030), limit=1)
-            self.tube('skull', 'ear', [(sign*.12, .67, .68), (sign*.21, .88, .58), (sign*.24, .955, .55)],
+            ear = f'ear_{sign}'
+            self.joint(ear, 'skull', (sign*.12, .67, .68))
+            self.tube(ear, 'ear', [(sign*.12, .67, .68), (sign*.21, .88, .58), (sign*.24, .955, .55)],
                       [(.058, .074), (.057, .046), (.014, .015)], 1, 10, 2)
-            for leg, anchor in [('fore', .37), ('hind', -.40)]:
-                self.limb(f'{leg}_{sign}', [(sign*.23, .48, anchor), (sign*.35, .25, anchor-.07),
-                                             (sign*.34, .059, anchor+.055)], .105)
+        self.groups = {"upper": self.patches[:2], "head": self.patches[2:],
+                       "lower": [], "hands": [], "feet": []}
         # Broad overlapping scutes wrap around the flanks. Their free rims tip
         # out when the animal braces, showing the pale mineral underside.
         for i, (z, width, crown) in enumerate([(.42, .30, .91), (.18, .37, 1.02),
@@ -43,19 +52,46 @@ class Chimeback(Creature):
             self.tube(name, 'scute', [(0, crown-.12, z+.11), (0, crown-.16, z+.04),
                                       (0, crown-.23, z-.15), (0, crown-.26, z-.19)],
                       [(width*.72, .12), (width, .17), (width*1.08, .21), (width*.98, .18)], 2.4, 20, limit=2 if i in (1, 3) else 3)
-        self.joint('tail', 'trunk', (0, .47, -.50))
-        self.joint('tail_tip', 'tail', (0, .31, -.93))
-        self.tube('tail', 'scute', [(0, .46, -.44), (0, .37, -.72), (0, .31, -.95)],
-                  [(.22, .16), (.16, .13), (.10, .085)], 1.5)
-        self.tube('tail_tip', 'scute', [(0, .31, -.91), (.045, .27, -1.10), (.11, .30, -1.27)],
-                  [(.11, .10), (.08, .065), (.016, .017)], 1.2)
+            self.groups["upper"].append(self.patches[-1])
+        points = [(0, .46, -.44), (0, .398, -.602), (0, .37, -.72), (0, .33, -.823),
+                  (0, .31, -.93), (.045, .27, -1.10), (.11, .30, -1.27)]
+        for i in range(3):
+            self.joint(f'brush_{i}', 'trunk' if not i else f'brush_{i-1}', points[i*2])
+        self.tube('brush_0', 'scute', points, [(.22, .16), (.19, .141), (.16, .13), (.141, .11),
+                                             (.11, .10), (.08, .065), (.016, .017)], 1.58)
+        tail = self.patches[-1]
+        tail.rest = tail.xyz.copy()
+        tail.rest[..., 1] = np.arange(7)[:, None]
+        def weights(row):
+            j = self.index['brush_0'] + int(row > 3)
+            return (j, j+1), (0, 0, .5, 1, .5, 1, 1)[round(row)]
+        tail.skin = weights
+        self.groups["lower"].append(tail)
+        self.legs_and_paws(.381, .372, self.h, .102, .059)
 
-    def motion(self, action, t, stance):
-        joints, rise = super().motion(action, t, stance)
-        if action == 'shell_brace':
-            crouch = sin(pi*t)**2
-            for i in range(5):
-                joints[self.index[f'plate_{i}']] = ((-.36+.12*sin(8*pi*t-i*.6))*crouch, 0)
+    def motion(self, action, t, name):
+        wave = sin(2*pi*t)
+        pulse = sin(pi*t)**2
+        crouch = pulse if name == 'shell_brace' else 0
+        rest = name in ('shell_brace', 'sniff', 'rattle')
+        joints, rise = super().motion(action, t, "idle" if rest else name)
+        if name == 'sniff':
+            joints[self.index['neck']] = (.32*pulse, .29*wave)
+        if name == 'shell_brace':
+            rise -= .089*crouch
+            joints[self.index['neck']] = (.22*crouch, 0)
+            for leg, (_, _, hip, knee, ankle, _) in self.chains.items():
+                a, b = self.solve(hip, knee, ankle, -rise, 0)
+                joints[self.index[leg]] = (a, 0)
+                joints[self.index[leg+'_knee']] = (b, 0)
+                joints[self.index[leg+'_ankle']] = (-a-b, 0)
+        for i in range(5):
+            ring = sin(8*pi*t-i*.61)
+            rattle = .39*pulse*ring if name == 'rattle' else 0
+            flare = (-.41+.12*ring)*crouch
+            joints[self.index[f'plate_{i}']] = (.05*sin(2*pi*t-.49*i)+flare+rattle, 0)
+        for i in range(3):
+            joints[self.index[f'brush_{i}']] = (.09*pulse, .36*sin(2*pi*t-.59*i))
         return joints, rise
 
 
@@ -66,6 +102,8 @@ def pelt(animal, patch, s, t, rest, xyz, normal):
         colour[((z-.819)/.023)**2 + ((y-.633)/.042)**2 < 1] = (24, 29, 29)
         colour[((z-.837)/.014)**2 + ((y-.652)/.012)**2 < 1] = (255, 239, 186)
         return colour
+    if patch.material in ('paw', 'jaw'):
+        return np.array([70, 51, 37])*(.83+.23*normal[..., 1]+.13*normal[..., 2])[..., None]
     if patch.material != 'scute':
         return paint(animal, patch, s, t, rest, xyz, normal)
     x, y, z = np.moveaxis(xyz, -1, 0)
@@ -93,5 +131,12 @@ def scute_icon():
 
 
 if __name__ == '__main__':
-    write_creature(Chimeback(), pelt, far_minimums={'face': (2, 4)})
+    animal = Chimeback()
+    export(animal, animal.groups, pelt, [("idle2", 63), ("stun", 39), ("alert", 37),
+                                        ("call", 51), ("sniff", 57), ("rattle", 43)],
+           {0: {"face": (3, 8), "scute": (6, 7), "eye": (3, 6), "paw": (3, 5),
+                "foreleg": (5, 6), "haunch": (5, 6)},
+            1: {"eye": (2, 4), "face": (3, 6), "foreleg": (4, 4), "haunch": (4, 4)},
+            2: {"face": (2, 5), "foreleg": (3, 3), "haunch": (3, 3)},
+            3: {"face": (2, 4), "foreleg": (2, 3), "haunch": (2, 3)}})
     scute_icon()

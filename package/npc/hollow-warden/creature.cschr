@@ -3,7 +3,10 @@ timeline = "npc/hollow-warden/base.timeline.glb"
 clips = "npc/hollow-warden/base.csclips"
 
 [lod]
-thresholds = [[7.75455, 14.53979, 29.07958, 58.15916]]
+thresholds = [[6.37357, 11.95044, 23.90088, 47.80175]]
 
 [parts]
 upper = "npc/hollow-warden/body.part.glb"
+head = "npc/hollow-warden/head.part.glb"
+hands = "npc/hollow-warden/hands.part.glb"
+feet = "npc/hollow-warden/feet.part.glb"

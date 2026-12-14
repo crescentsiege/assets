@@ -89,6 +89,9 @@ def atlas(town,out):
     if town=="stillmere":
         from arcade import decorate
         decorate(atlas)
+    else:
+        from brickwork import age
+        age(atlas)
     atlas.save(out)
 
 
@@ -151,6 +154,10 @@ def shapes(m,town,k):
     if town=="stillmere" and k!="bind-stone":
         from arcade import arcade
         arcade(m,k)
+        yield
+    elif town=="embercut" and k!="bind-stone":
+        from brickwork import street
+        street(m,k)
         yield
 
 
@@ -243,8 +250,8 @@ def shell(m,town,k):
             for x in (-2.45,2.45):
                 for z in (-1.60,1.60):col(m,x,z,.8,3.3,.27)
             canopy(m,0,4.03,0,6.6,5.4,1.1,ROOF)
-            m.loft([(.85,0,0,1.75,1.35),(1.54,0,0,1.69,1.32)],12,STONE)
-            m.loft([(1.55,0,0,1.53,1.21),(1.58,0,0,1.51,1.19)],12,METAL)
+            from cistern import basin
+            basin(m)
             for x in (-3.1,3.1):planted_agave(m,x,1.8,.75)
         yield
     elif k=='awning':

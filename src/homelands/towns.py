@@ -46,6 +46,9 @@ def build(t):
     if t=="stillmere":
         from streetwork import stillmere
         stillmere(zone)
+    else:
+        from bazaar import dress
+        dress(zone)
     # Resolve the selected mesh before reserving cells. Some of the new
     # trees lean, so their collision extends to one side of the trunk.
     objects=tomllib.loads('\n'.join(zone))['objects']
@@ -81,12 +84,23 @@ def build(t):
         limescar.dress(zone,walk)
         from paving import verges
         verges(zone)
+        from lakeside import margin
+        margin(zone)
+    else:
+        from badlands import dress
+        dress(zone,walk)
+        import sunscarp
+        sunscarp.dress(zone,walk)
+        from drytrack import sweep
+        sweep(zone)
+        from drywood import shade
+        shade(zone,walk)
     close_band(walk, 18)
-    if t=="stillmere":
+    if t in country.ROADS:
         # Close pockets between neighbouring trunks, walls and steep banks
         # that cannot be entered from the arrival road.
         from check_sedge import reachable
-        seen=reachable(walk,(38,83))
+        seen=reachable(walk,(38,83) if t=="stillmere" else (41,52))
         assert len(seen)>walk.sum()*.99
         walk.fill(False)
         cols, rows = np.asarray(list(seen)).T

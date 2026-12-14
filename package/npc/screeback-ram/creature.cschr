@@ -3,7 +3,11 @@ timeline = "npc/scree-ram/base.timeline.glb"
 clips = "npc/scree-ram/base.csclips"
 
 [lod]
-thresholds = [[13.7181, 25.72143, 51.44286, 102.88573]]
+thresholds = [[10.71227, 20.0855, 40.171, 80.34199]]
 
 [parts]
 upper = "npc/screeback-ram/body.part.glb"
+head = "npc/screeback-ram/head.part.glb"
+lower = "npc/screeback-ram/lower.part.glb"
+hands = "npc/screeback-ram/hands.part.glb"
+feet = "npc/screeback-ram/feet.part.glb"

@@ -1,7 +1,13 @@
-skeleton="npc/tidecrest-otter/creature.skel.glb"
-timeline="npc/tidecrest-otter/base.timeline.glb"
-clips="npc/tidecrest-otter/base.csclips"
+skeleton = "npc/tidecrest-otter/creature.skel.glb"
+timeline = "npc/tidecrest-otter/base.timeline.glb"
+clips = "npc/tidecrest-otter/base.csclips"
+
 [lod]
-thresholds=[[12.90521, 24.19727, 48.39453, 96.78906]]
+thresholds = [[11.88519, 22.28473, 44.56945, 89.1389]]
+
 [parts]
-upper="npc/tidecrest-otter/body.part.glb"
+upper = "npc/tidecrest-otter/body.part.glb"
+head = "npc/tidecrest-otter/head.part.glb"
+lower = "npc/tidecrest-otter/lower.part.glb"
+hands = "npc/tidecrest-otter/hands.part.glb"
+feet = "npc/tidecrest-otter/feet.part.glb"

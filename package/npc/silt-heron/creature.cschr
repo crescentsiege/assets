@@ -3,7 +3,10 @@ timeline = "npc/silt-heron/base.timeline.glb"
 clips = "npc/silt-heron/base.csclips"
 
 [lod]
-thresholds = [[9.85941, 18.4864, 36.9728, 73.9456]]
+thresholds = [[8.75135, 16.40879, 32.81757, 65.63515]]
 
 [parts]
 upper = "npc/silt-heron/body.part.glb"
+head = "npc/silt-heron/head.part.glb"
+hands = "npc/silt-heron/hands.part.glb"
+feet = "npc/silt-heron/feet.part.glb"

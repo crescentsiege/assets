@@ -3,7 +3,11 @@ timeline = "npc/bramble-vixen/base.timeline.glb"
 clips = "npc/bramble-vixen/base.csclips"
 
 [lod]
-thresholds = [[13.10681, 24.57527, 49.15053, 98.30106]]
+thresholds = [[11.6912, 21.92099, 43.84199, 87.68397]]
 
 [parts]
 upper = "npc/bramble-vixen/body.part.glb"
+head = "npc/bramble-vixen/head.part.glb"
+lower = "npc/bramble-vixen/lower.part.glb"
+hands = "npc/bramble-vixen/hands.part.glb"
+feet = "npc/bramble-vixen/feet.part.glb"

@@ -3,7 +3,11 @@ timeline = "npc/fanfoot-skater/base.timeline.glb"
 clips = "npc/fanfoot-skater/base.csclips"
 
 [lod]
-thresholds = [[10.76099, 20.17686, 40.35372, 80.70743]]
+thresholds = [[10.18901, 19.10439, 38.20879, 76.41758]]
 
 [parts]
 upper = "npc/fanfoot-skater/body.part.glb"
+head = "npc/fanfoot-skater/head.part.glb"
+lower = "npc/fanfoot-skater/lower.part.glb"
+hands = "npc/fanfoot-skater/hands.part.glb"
+feet = "npc/fanfoot-skater/feet.part.glb"

@@ -5,9 +5,9 @@
 - [x] Measure the current folder package with `tools/measure_quality.py`. The JSON contains per-asset records and the Markdown report explains the distributions. Repeat from a separate output folder after each pass. In a temporary copy, all 19,798 embedded views round-tripped through the engine encoder and the Python decoder. Both reports matched the originals byte for byte.
 - [x] The native client confirmed both shops and the last field rewards in 15 repeatable frames. Assets #3, comment 6212 includes the replay jobs and receipts. In a separate server session one player completed all 16 contracts from level 30 through 50 and received 1,946 copper across 20 hand-ins. An administrator set the starting level and prerequisite, moved the player between stops, equipped gear and healed. The player earned the hunt credits, collected the drops and used the depth comb.
 - [x] Compare the measurements with the maintainer’s minimums on assets #3, comment 6229. The outdoor targets are at least 120 distinct shapes, at most 12 placements per shape on average and at least 650 placements per km² in the wild. Creatures need 24 bones, four parts and 14 clips including a run, a walk, a stun, two attacks and two idles. Run `python3 tools/check_budgets.py --strict-quality` to list outstanding work.
-- [x] Compare shape variety, wild coverage, cliff faces, ground, trees, buildings and water at eight repeatable locations each in Bellwater Reach, Sedge Ferry, Chalkbank Reach, Lantern Fen, Copper Sluices, Siltglass Outer Terrace, the Weir and Lower Spillway.
+- [x] Compare shape variety, wild coverage, cliff faces, ground, trees, buildings and water at eight repeatable locations each in Bellwater Reach, Sedge Ferry, Chalkbank Reach, Lantern Fen, Copper Sluices, Siltglass Outer Terrace, the Weir, Lower Spillway, Stillmere and Embercut.
 - [x] Check the shared Measure and Court gallery layout against the original collision hulls, fourteen section positions, wall and binds.
-- [ ] Continue with Stillmere and Embercut. Use the same native camera positions within each zone after every pass. Hold new level bands during the review.
+- [ ] Keep new level bands on hold during the quality review.
 - [ ] Bring each creature to the articulation, material and motion floors in `tools/budgets.toml`.
 
 ### Bellwater camera positions
@@ -129,6 +129,36 @@ Start war 3 in zone 4. Use the Weir character, time, viewport, camera and frame 
 | Timber | 28 | 4.00714 | 58 | 0.000 |
 | Watch | 90 | 4.21588 | 75 | -23.962 |
 | Wheel | 34 | 4.11627 | 80 | 53.130 |
+
+### Stillmere camera positions
+
+Use zone 9 with the Bellwater camera and lighting. Set Wren to level 32, nation 1, race 2, class 1, strength 20 and spirit 15 with no equipment. Reedbed and Survey look out over the two upper lakes. The other six views follow the marina from the market to the east gate.
+
+| View | X | Y | Z | Heading |
+|---|---:|---:|---:|---:|
+| Bridge | 98 | 5.9288 | 101 | -60.000 |
+| Counts | 73 | 5.90268 | 90 | 85.764 |
+| East | 141 | 8.6703 | 118 | -63.435 |
+| Forge | 115 | 5.90976 | 111 | -167.578 |
+| Market | 50 | 8.54261 | 91 | 111.855 |
+| Mooring | 48 | 8.54969 | 94 | 3.612 |
+| Reedbed | 514 | 7.39123 | 482 | 37.405 |
+| Survey | 814 | 7.72473 | 694 | -29.358 |
+
+### Embercut camera positions
+
+Use zone 10 with the Bellwater camera, lighting and frame settings. Set Wren to level 32, nation 2, race 6, class 1, strength 20 and spirit 15 with no equipment. Kiln and Pass look along the outer road. Well faces the cistern from the south.
+
+| View | X | Y | Z | Heading |
+|---|---:|---:|---:|---:|
+| Forge | 105 | 18.40238 | 100 | -126.870 |
+| Gate | 144 | 22.45054 | 121 | -41.186 |
+| Kiln | 553 | 15.94043 | 419 | 11.310 |
+| Pass | 902 | 16.69166 | 834 | 98.427 |
+| Start | 42 | 5.11385 | 52 | -86.186 |
+| Switch | 111 | 11.56097 | 59 | 77.471 |
+| Wash | 101 | 12.65522 | 80 | -153.435 |
+| Well | 96 | 17.61355 | 99 | -153.435 |
 
 ## Level 51–60 · Inkfen Narrows (on hold)
 

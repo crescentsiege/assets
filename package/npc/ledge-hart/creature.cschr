@@ -1,7 +1,13 @@
-skeleton="npc/ledge-hart/creature.skel.glb"
-timeline="npc/ledge-hart/base.timeline.glb"
-clips="npc/ledge-hart/base.csclips"
+skeleton = "npc/ledge-hart/creature.skel.glb"
+timeline = "npc/ledge-hart/base.timeline.glb"
+clips = "npc/ledge-hart/base.csclips"
+
 [lod]
-thresholds=[[8.59741, 16.12015, 32.24029, 64.48058]]
+thresholds = [[8.15748, 15.29527, 30.59054, 61.18109]]
+
 [parts]
-upper="npc/ledge-hart/body.part.glb"
+upper = "npc/ledge-hart/body.part.glb"
+head = "npc/ledge-hart/head.part.glb"
+lower = "npc/ledge-hart/lower.part.glb"
+hands = "npc/ledge-hart/hands.part.glb"
+feet = "npc/ledge-hart/feet.part.glb"

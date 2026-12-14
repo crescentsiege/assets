@@ -1,9 +1,9 @@
 [[file]]
 path = "*"
 made_by = "script"
-texture_script = "src/npc/pelage.py"
-script = "src/npc/pelage.py"
-command = ["python3", "src/npc/pelage.py", "waxwing-moth"]
+texture_script = "src/npc/waxwing.py"
+script = "src/npc/waxwing.py"
+command = ["python3", "src/npc/waxwing.py"]
 tools = ["Python 3.14.8", "Pillow 13.0.0", "NumPy 2.5.4"]
 seed = 0
 prompt = ""

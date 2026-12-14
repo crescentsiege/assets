@@ -177,6 +177,54 @@ def check_services():
     assert all(v in dates for v in values.values()), dates
 
 
+def check_lakes():
+    from layout import BRIDGE
+    from math import radians, sin, cos
+    scene = read("package/zones/stillmere.zone.toml")
+    surface = terrain_sampler("stillmere")
+    ponds = read("package/terrain/stillmere.terrain.toml")["water"]
+    mask = np.asarray(Image.open("src/zones/stillmere-walk.png")) != 0
+    assert len(ponds) == 3
+    triangles = 0
+    for k,pond in enumerate(ponds):
+        rows,cols = pond["rows"],pond["columns"]
+        points = np.array([v["position"] for v in pond["vertices"]]).reshape(rows,cols,3)
+        a,b,c,d = points[1:,:-1],points[:-1,:-1],points[:-1,1:],points[1:,1:]
+        assert (np.cross(b-a,c-a)[...,1]>0).all() and (np.cross(c-a,d-a)[...,1]>0).all()
+        triangles += 2*(rows-1)*(cols-1)
+        _,level,_ = pond["centre"]
+        assert (points[...,1]==level).all() and level<=pond["ceiling"]
+        assert np.linalg.norm(points-pond["centre"],axis=-1).max()<=pond["radius"]
+        for edge in (points[0],points[-1],points[:,0],points[:,-1]):
+            for x,_,z in np.linspace(edge[:-1],edge[1:],11).reshape(-1,3):
+                assert surface(x,z)>pond["ceiling"],("exposed water edge",k,x,z)
+        l,_,t = np.min(points,axis=(0,1)).astype(int)
+        r,_,b = np.max(points,axis=(0,1)).astype(int)
+        deck = 0
+        for j,i in zip(*np.where(mask[t:b,l:r])):
+            x,z = l+i+.5,t+j+.5
+            if surface(x,z)>pond["ceiling"]:
+                continue
+            angle = radians(BRIDGE.yaw)
+            u = (x-BRIDGE.x)*cos(angle)-(z-BRIDGE.z)*sin(angle)
+            v = (x-BRIDGE.x)*sin(angle)+(z-BRIDGE.z)*cos(angle)
+            assert k==0 and abs(u)<=8 and abs(v)<=2.02 and BRIDGE.level>pond["ceiling"],(x,z)
+            deck += 1
+        assert deck==(24 if k==0 else 0)
+        counts = [0,0]
+        for obj in scene["objects"]:
+            x,y,z = obj["position"]
+            if not (l<x<r and t<z<b and y<level):
+                continue
+            name = obj["shape"]
+            if "/shallows/" in name or ("/decor/banks/" in name and abs(surface(x,z)-y)<.0001):
+                assert abs(surface(x,z)-y)<.0001 and 0<level-y<.50,(name,x,y,z)
+                counts[int("/shallows/" in name)] += 1
+        assert min(counts)>0
+        print(f"Stillmere pond {k+1}: {counts[0]} rushes, {counts[1]} shoals and {deck} walkable cells above water.")
+    print(f"Stillmere: {triangles:,} upward water triangles and three buried margins.")
+
+
 def check_upper_stations():
     scene = read("package/zones/stillmere.zone.toml")
     surface = terrain_sampler("stillmere")
@@ -199,7 +247,38 @@ def check_upper_stations():
     print("Stillmere: all three survey shelters and stores are dry, and both pile landings meet the water.")
 
 
+def check_cistern():
+    scene=read("package/zones/embercut.zone.toml")
+    [well]=[o for o in scene["objects"] if o["shape"]=="obj/blocking/embercut/landing.glb"]
+    assert well["rotation"]==[0,0,0,1]
+    [pool]=read("package/terrain/embercut.terrain.toml")["water"]
+    assert pool["kind"]=="pond" and pool["texture"]=="environment/water/cistern.ktx2"
+    points=np.array([v["position"] for v in pool["vertices"]]).reshape(pool["rows"],pool["columns"],3)
+    a,b,c,d=points[1:,:-1],points[:-1,:-1],points[:-1,1:],points[1:,1:]
+    assert (np.cross(b-a,c-a)[...,1]>0).all() and (np.cross(c-a,d-a)[...,1]>0).all()
+    assert np.linalg.norm(points-pool["centre"],axis=-1).max()<=pool["radius"]
+    local=(points-well["position"])/well["scale"]
+    assert local[...,1].min()>1.37 and points[...,1].max()<pool["ceiling"]
+    assert pool["ceiling"]<well["position"][1]+1.47*well["scale"][1]
+    assert np.ptp(points[...,1])>.001
+    # The pool perimeter must lie within the sandstone ring, including
+    # the chords between adjacent points where the water turns sharply.
+    angles=(np.arange(12)+.5)*np.pi/6
+    normals=np.array([np.cos(angles),np.sin(angles)])/np.cos(np.pi/12)
+    for side in (local[0],local[-1],local[:,0],local[:,-1]):
+        p=side[:,[0,2]]
+        assert ((p/[1.84,1.43])@normals<1).all()
+        inner=(p/[1.38,1.01])@normals
+        assert np.all(np.any(np.minimum(inner[:-1],inner[1:])>1,axis=1))
+    walk=np.asarray(Image.open("src/zones/embercut-walk.png"))!=0
+    x,z=points[...,0],points[...,2]
+    assert not walk[int(z.min()):int(z.max())+1,int(x.min()):int(x.max())+1].any()
+    print(f"Embercut cistern: {2*len(a)*a.shape[1]} upward triangles, edges inside coping, dry walk grid.")
+
+
 def main():
+    check_cistern()
+    check_lakes()
     check_upper_stations()
     check_services()
     homes = read("src/tables/nation_homes.toml")["row"]

@@ -132,8 +132,15 @@ def check():
         tpl=rows('npc_templates')[kind['template']]
         look=next(r for r in read('package/tables/looks.toml')['row'] if r['id']==tpl['look'])
         desc=read('package/'+look['character']);clips=read('package/'+desc['clips'])['clip']
-        assert len(clips)==8 and all(c['rate']==30 for c in clips)
-        part=glb(desc['parts']['upper']);lod=[sum(triangle_count(part,p) for p in primitives(part,n['mesh'])) for n in part['nodes'] if 'mesh' in n]
+        # Preserve the original timing and size bounds for each companion.
+        assert len(desc['parts'])>=4
+        assert len(clips)==14 and all(c['rate']==30 for c in clips)
+        lod=[0]*4
+        for section in desc['parts'].values():
+            part=glb(section)
+            by_level={n['name']:n['mesh'] for n in part['nodes'] if 'mesh' in n}
+            for i in range(4):
+                lod[i]+=sum(triangle_count(part,p) for p in primitives(part,by_level[f'lod{i}']))
         lo,hi=(550,780) if kind['role']=='familiar' else (1200,1750)
         assert len(lod)==4 and lo<=lod[0]<=hi and lod==sorted(lod,reverse=True)
         with Image.open(ROOT/'package'/look['character'].replace('creature.cschr','hide.png')) as tex:assert tex.size==(512,512)
@@ -206,5 +213,5 @@ def check():
         for c in node.get('children',[]):yield from controls(c)
     menu=set(controls(read('package/ui/layouts/npc_menu.cslayout')['root']))
     assert all(c['control'] in menu for r in rows('npc_menus').values() for c in r['choices'])
-    print('Market: four four-LOD companions, thirty-two clips, nursery and loot conditions, eight wearable pennant fits, daily draw and four outfit parts checked.')
+    print('Market: four companions at four LODs with 30 Hz clips, nursery and loot conditions, eight wearable pennant fits, daily draw and four outfit parts checked.')
 if __name__=='__main__':check()

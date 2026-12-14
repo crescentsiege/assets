@@ -165,6 +165,23 @@ def paint(town,i,base):
         im[...,2] -= 5*np.sin(bed*.098)
         img = Image.fromarray(np.uint8(np.clip(im,0,255)))
         d = ImageDraw.Draw(img)
+    if i==1 and town=="stillmere":
+        # Recessed mortar, a split edge and a vein through each dressed sett.
+        img.paste((86,87,75),(0,0,256,256))
+        for row in range(8):
+            for column in range(-1,5):
+                a,b=column*64+32*(row%2),row*32
+                pigment=np.array(base)*rng.uniform(.83,1.14)
+                def tone(q):
+                    return tuple(np.uint8((pigment*q).clip(0,255)))
+                d.rounded_rectangle((a,b,a+61,b+29),4,fill=tone(.76))
+                d.rounded_rectangle((a+1,b+1,a+59,b+27),4,fill=tone(1))
+                d.line((a+3,b+3,a+56,b+3),fill=tone(1.15),width=2)
+                d.line((a+6,b+24,a+11,b+21,a+15,b+22,a+29,b+14),fill=tone(.89))
+                for _ in range(31):
+                    u,v=a+int(rng.integers(4,54)),b+int(rng.integers(5,24))
+                    d.line((u,v,u+5,v-1),fill=tone(rng.uniform(.81,1.11)))
+        return rotatable(np.asarray(img))
     if i==1:
         for row in range(8):
             for col in range(-1,6):
@@ -182,44 +199,6 @@ def paint(town,i,base):
         if town=='stillmere' and i==0:d.line((a,b,a+2,b-5),fill=t)
         else:d.line((a,b,a+rng.integers(1,5),b-1),fill=t)
     return rotatable(np.asarray(img))
-
-
-def water():
-    vertices=[]
-    for side in np.linspace(1,-1,11):
-        for t in np.linspace(-.999,.999,49):
-            v=side*np.sqrt(1-t*t);r=lake_radius(np.arctan2(v,t))
-            x=72+t*50*r;z=137+v*35*r
-            vertices.append(f'{{position=[{x:.3f},4.6,{z:.3f}],colour=4294967295,uv=[{x/7:.3f},{z/7:.3f}]}}')
-    return ('[[water]]\nkind="pond"\nrows=11\ncolumns=49\ntexture="environment/water/pan-water.ktx2"\n'
-            'centre=[72,4.6,137]\nradius=61\nceiling=4.62\nripple_limit=0.0005\nvertices=['+','.join(vertices)+']\n')
-
-
-def inlet_water():
-    vertices=[]
-    for z in np.linspace(116,91.5,17):
-        width=2.7*step(z,89,5)
-        for offset in (-width,0,width):
-            x=inlet_x(z)+offset
-            vertices.append(f'{{position=[{x:.3f},4.595,{z:.3f}],colour=4294967295,uv=[{x/7:.3f},{z/7:.3f}]}}')
-    return ('[[water]]\nkind="pond"\nrows=17\ncolumns=3\ntexture="environment/water/pan-water.ktx2"\n'
-            'centre=[107,4.595,103]\nradius=19\nceiling=4.61\nripple_limit=0.0005\nvertices=['+','.join(vertices)+']\n')
-
-
-def upper_lakes():
-    rows = []
-    for x, z, rx, rz in country.LAKES:
-        vertices = []
-        for j in range(2):
-            for i in range(2):
-                a = x + (2*i - 1)*rx*1.04
-                b = z + (1 - 2*j)*rz*1.04
-                vertices.append(f"{{position=[{a:.3f},4.15,{b:.3f}],colour=4294967295,uv=[{i*12},{j*8}]}}")
-        rows += ["[[water]]", 'kind="pond"', "rows=2", "columns=2",
-                 'texture="environment/water/pan-water.ktx2"', f"centre=[{x},4.15,{z}]",
-                 f"radius={np.hypot(rx,rz)*1.05:.3f}", "ceiling=4.16", "ripple_limit=0.0004",
-                 "vertices=[" + ",".join(vertices) + "]"]
-    return "\n".join(rows) + "\n"
 
 
 def terrain_sampler(town):
@@ -263,30 +242,16 @@ def build(town):
         rock=exposed_bedding(x[:-1,:-1]+.75,z[:-1,:-1]+.75)
         cells[:,:,2]+=(rock>.5).astype(np.uint16)*8
     png16(data/'cells.png',cells)
+    from paving import paint as paint_road
     if town=="stillmere":
-        from paving import paint as paint_road
+        from lakeside import water
         paint_road(data,mats)
+        pools=water()
     else:
-        axis=(np.arange(506)-.5)*(width/4)/126;x,z=np.meshgrid(axis,axis)
-        tint=weights(town,x,z)@np.array([m.mean(axis=(0,1)) for m in mats])
-        tint*=(1+.036*np.sin(x/14)*np.cos(z/11))[...,None]
-        if town=='embercut':
-            beds=ground(town,x,z)+.027*x+.27*np.sin(x/7)
-            depth=(beds%6.8)/6.8
-            # Pale caprock, rose siltstone and rust bedding follow world elevation.
-            stops=[0,.14,.23,.46,.56,.69,.84,.92,1]
-            rock_colours=np.array([(202,146,99),(228,180,127),(217,153,102),(183,113,79),
-                                   (194,128,87),(230,187,145),(225,176,118),(172,112,85),(202,146,99)])
-            layered=np.stack([np.interp(depth,stops,channel) for channel in rock_colours.T],axis=-1)
-            # Iron-filled joints break across beds. Fans of loose scree cover their toes.
-            strike=(x+.23*z+1.1*np.sin(z*.29))%9.7
-            fissure=np.exp(-((strike-.9)/.38)**2)*(.5+.5*np.sin(z*.41+x*.13))**2
-            granular=np.random.default_rng(401).normal(0,1.7,x.shape)
-            fan=step(np.sin(.21*x+.09*z)+.43*np.sin(.38*x),.38,.67)*(1-step(shelf(x,z),.08,.63))
-            layered=layered*(1-.45*fan[...,None])+np.array([192,144,111])*.45*fan[...,None]
-            layered=layered*(1-.14*fissure[...,None])+granular[...,None]
-            amount=exposed_bedding(x,z)[...,None]
-            tint=tint*(1-amount)+layered*amount
-        idx=np.arange(512)//128*126+np.arange(512)%128
-        Image.fromarray(np.uint8(tint[np.ix_(idx,idx)])).save(data/'far.png')
-    (root/f'{town}.terrain.toml').write_text(f'samples_per_side={samples}\ncell_size=1.5\norigin=[0,0]\nlayer_blend="over"\ntile_image="terrain/data/{town}/cells.png"\ntile_textures='+json.dumps(refs)+f'\n[height]\nimage="terrain/data/{town}/height.png"\nrange=[0,48]\n[colour_map]\nimage="terrain/data/{town}/far.png"\npatches_per_record={patches_per_record}\n'+('[light_map]\nimage="terrain/data/stillmere/wear.png"\ntexels_per_cell=5\nused_texels=3\ndarkness=1.0\n'+water()+inlet_water()+upper_lakes() if town=='stillmere' else ''))
+        from drytrack import cover, surface
+        paint_road(data,mats,cover,surface)
+        from cistern import water
+        pools=water()
+    light=(f'[light_map]\nimage="terrain/data/{town}/wear.png"\n'
+           'texels_per_cell=5\nused_texels=3\ndarkness=1.0\n')
+    (root/f'{town}.terrain.toml').write_text(f'samples_per_side={samples}\ncell_size=1.5\norigin=[0,0]\nlayer_blend="over"\ntile_image="terrain/data/{town}/cells.png"\ntile_textures='+json.dumps(refs)+f'\n[height]\nimage="terrain/data/{town}/height.png"\nrange=[0,48]\n[colour_map]\nimage="terrain/data/{town}/far.png"\npatches_per_record={patches_per_record}\n'+light+pools)

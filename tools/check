@@ -7,6 +7,7 @@ python3 tools/test_quality_floors.py
 python3 tools/check_reach.py
 python3 tools/check_budgets.py "$@"
 python3 tools/check_clips.py
+python3 tools/check_articulation.py
 python3 tools/check_starter_uv.py
 python3 tools/check_transitions.py
 python3 tools/check_crescent_profile.py

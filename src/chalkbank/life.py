@@ -1,61 +1,127 @@
 """The shovel-footed spoil burrower, rack-sweeping hart and two quarry trades."""
 from pathlib import Path
 from dataclasses import replace
-from functools import partial
-from math import sin,pi
+from math import sin,cos,pi
 import sys,tomllib
 import numpy as np
 S=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(S/'npc'),str(S/'market')]
-from fauna import Animal,Creature,Glb,PACKAGE,hierarchy,skin,layout,resolutions,write_part,assemble,bake,write_motion
+from fauna import Animal,PACKAGE,layout,resolutions,write_part,assemble,bake
 from assetlib import lod_thresholds
 from companions import paint as eye_paint
 import residents,garments,workwear
 from sculpt import fixed
 
-class QuarryAnimal(Creature):
+from stride import Runner
+from articulation import export
+
+
+class QuarryAnimal(Runner):
     def __init__(self,hart):
         self.key='ledge-hart' if hart else 'chalk-burrower'
-        self.animal=Animal(2520 if hart else 755,2.4 if hart else .60,1.9 if hart else 1.04,
+        self.animal=Animal(2690 if hart else 796,2.4 if hart else .60,1.9 if hart else 1.04,
                           (146,102,68) if hart else (127,116,90),(216,204,170),'rack_sweep' if hart else 'spoil_shovel')
-        self.rig=[];self.index={};self.patches=[];self.legs=[]
+        self.rig=[];self.index={};self.patches=[]
         self.joint('root',None,(0,0,0))
         h,w,l=(1.07,.28,.60) if hart else (.29,.23,.34)
         neck,head=(1.57,.67) if hart else (.28,.39)
+        self.h=h
+        self.hart=hart
+        self.fall_depth=.421 if hart else .119
+        self.groups={"upper":[],"head":[],"lower":[],"hands":[],"feet":[]}
         self.joint('trunk','root',(0,h,0));self.joint('neck','trunk',(0,h+.07,l*.56));self.joint('skull','neck',(0,neck,head))
         self.lobe('trunk','hide',(0,h,0),(w,w*1.08,l),2,24)
         self.tube('neck','ruff',[(0,h,l*.40),(0,(h+neck)/2,l*.73),(0,neck,head)],[(w*.76,w*.80),(w*.65,w*.68),(w*.45,w*.52)],1.6)
+        self.groups["upper"].extend(self.patches)
         self.lobe('skull','face',(0,neck,head),(w*.60,w*.62,w*.80),2)
         self.tube('skull','muzzle',[(0,neck,head+.06),(0,neck-.035,head+.18),(0,neck-.06,head+.28)],[(w*.53,w*.40),(w*.40,w*.34),(.055,.049)],1.65)
+        self.joint("jaw","skull",(0,neck-.072,head+.066))
+        self.lobe("jaw","jaw",(0,neck-.115,head+.158),(w*.33,.042,.115),1.28,12,2)
+        self.lobe("skull","nose",(0,neck-.039,head+.264),(.069,.041,.037),1.35,10,2)
         for side in (-1,1):
             self.lobe('skull','eye',(side*w*.49,neck+.032,head+.10),(.031,.027,.031),2,10,1)
-            self.point('skull','ear',(side*w*.36,neck+.06,head-.04),(side*w*1.01,neck+(.26 if hart else .095),head-.15),.069 if hart else .044)
-            for i,z in enumerate((l*.61,-l*.58)):
-                fx=side*(w*.85 if hart else w*1.25)
-                foot=(fx,.074,z+(.07 if i==0 else -.03))
-                joint=f'leg_{side}_{i}'
-                self.limb(joint,[(side*w*.67,h,z),(fx,h*(.51 if hart else .62),z+(.18 if i else -.06)),foot],w*(.33 if hart else .41))
-                if not hart and i==0:
-                    self.tube(joint+'_knee','shovel',[foot,(fx+side*.045,.055,z+.15),(fx+side*.059,.035,z+.22)],[(.061,.051),(.113,.038),(.095,.019)],2,10)
-                    for j in (-1,0,1):self.point(joint+'_knee','claw',(fx+side*.053+j*.051,.045,z+.18),(fx+side*.076+j*.060,.024,z+.28),.024)
+            ear=f"ear_{side}"
+            self.joint(ear,"skull",(side*w*.36,neck+.06,head-.04))
+            self.point(ear,'ear',(side*w*.36,neck+.06,head-.04),(side*w*1.01,neck+(.26 if hart else .095),head-.15),.069 if hart else .044)
+            self.patches[-1].limit=2
             if hart:
                 rack=[(side*.10,neck+.10,head-.04),(side*.29,1.90,.56),(side*.54,2.04,.40),(side*.72,2.16,.23),(side*.85,2.39,.12)]
                 self.tube('skull','antler',rack,[(.058,.06),(.061,.057),(.053,.052),(.038,.041),(.008,.008)],2.1,12)
                 for j in (1,2,3):
                     x,y,z=rack[j]
                     self.point('skull','antler',(x,y,z),(x+side*.09,y+.25+j*.025,z+.15),.041)
-        self.point('trunk','ear',(0,h+.10,-l*.75),(0,h+.23,-l-.14),w*.41)
-    def motion(self,action,t,stance):
-        if action!=self.animal.special:return super().motion(action,t,stance)
-        pose,dy=super().motion('idle',t,stance);p=sin(pi*t)**2
-        if action=='rack_sweep':
-            swing=sin(2*pi*t)*p
-            pose[self.index['neck']]=(-.43*p,1.14*swing);pose[self.index['skull']]=(.28*p,.42*swing);pose[self.index['trunk']]=(.14*p,.33*swing)
-        else:
+        self.groups["head"].extend(self.patches[2:])
+        # The short white tail rises from the rump, twisting at the tip.
+        start=len(self.patches)
+        line=[(0,h+w*(.22+.55*t),-l*(.74+.59*t)) for t in np.linspace(0,1,7)]
+        for i in range(3):
+            self.joint(f"brush_{i}","trunk" if not i else f"brush_{i-1}",line[2*i])
+        self.tube("brush_0","flag",line,[(w*r,w*r*.83) for r in (.31,.33,.35,.36,.31,.19,.038)],1.3)
+        tail=self.patches[-1]
+        tail.rest=tail.xyz.copy()
+        tail.rest[...,1]=np.arange(7)[:,None]
+        def weights(row):
+            j=self.index["brush_0"]+int(row>3)
+            return (j,j+1),(0,0,.5,1,.5,1,1)[round(row)]
+        tail.skin=weights
+        self.groups["lower"].extend(self.patches[start:])
+        self.legs_and_paws(w*(1.06 if hart else 1.31),l*.61,h,w*(.294 if hart else .344),
+                           .066 if hart else .036)
+        if not hart:
             for side in (-1,1):
-                pose[self.index[f'leg_{side}_0']]=(-.93*sin(2*pi*t)*p,.34*side*p)
-            pose[self.index['neck']]=(.44*p,0)
-        return pose,dy-.08*p
+                wrist=f"leg_{side}_0_pad"
+                x,y,z=self.chains[f"leg_{side}_0"][-1]
+                start=len(self.patches)
+                self.tube(wrist,"shovel",[(x,y+.014,z),(x+side*.045,y+.013,z+.082),
+                                          (x+side*.065,y+.004,z+.172)],
+                          [(.039,.058),(.039,.113),(.023,.099)],2,10)
+                for j in (-1,0,1):
+                    self.point(wrist,"claw",(x+side*.06+j*.053,y+.013,z+.142),
+                               (x+side*.071+j*.063,y-.016,z+.24),.024)
+                self.groups["hands"].extend(self.patches[start:])
+
+    def motion(self,action,t,name):
+        p=sin(pi*t)**2
+        wave=sin(2*pi*t)
+        rest=name==self.animal.special or (not self.hart and name in ("sniff","stun","die"))
+        pose,dy=super().motion(action,t,"idle" if rest else name)
+        if name=="rack_sweep":
+            pose[self.index["neck"]]=(.64*p,1.21*wave*p)
+            pose[self.index["skull"]]=(.26*p,.51*wave*p,.38*wave*p)
+        if not self.hart:
+            if name in ("attack","attack2"):
+                pose[self.index["jaw"]]=(.30*p,0)
+                pose[self.index["neck"]]=(-.09*p,.19*p*(1 if name=="attack" else -1))
+            if name=="spoil_shovel":
+                pose[self.index["neck"]]=(.17*p,.18*wave*p)
+            elif name=="sniff":
+                pose[self.index["neck"]]=(.23*p,.45*wave*p)
+            elif name=="stun":
+                pose[self.index["skull"]]=(.16*p,.15*wave*p,.39*wave*p)
+            elif name=="die":
+                slump=t*t*(3-2*t)
+                dy=-self.h*self.fall_depth*slump
+                pose[self.index["neck"]]=(.18*slump,.72*slump)
+                pose[self.index["skull"]]=(.07*slump,.36*slump,.62*slump)
+            for limb,(side,rear,hip,knee,ankle,paw) in self.chains.items():
+                if name=="die" or (name=="spoil_shovel" and not rear):
+                    if name=="die":
+                        lift,travel=0,.06*slump
+                    else:
+                        lift=.103*p*(.58+.42*sin(4*pi*t+side*.67))
+                        travel=.104*p*cos(4*pi*t+side*.67)
+                    upper,lower=self.solve(hip,knee,ankle,lift-dy,travel)
+                    pose[self.index[limb]]=(upper,0)
+                    pose[self.index[limb+"_knee"]]=(lower,0)
+                    pose[self.index[limb+"_ankle"]]=(-upper-lower,0)
+                    pose[self.index[limb+"_pad"]]=(-lift*2,side*lift)
+                elif not rear:
+                    # The long blade must clear the floor on the return stroke.
+                    pitch,*_=pose[self.index[limb+"_pad"]]
+                    pose[self.index[limb+"_pad"]]=(-.68*pitch,0)
+        return pose,dy
+
+
 def pelt(a,p,s,t,rest,xyz,n):
     if p.material=='eye':return eye_paint(a,p,s,t,rest,xyz,n)
     x,y,z=np.moveaxis(xyz,-1,0)
@@ -65,25 +131,33 @@ def pelt(a,p,s,t,rest,xyz,n):
     base=np.array(a.hide);wear=np.clip(.37*n[...,1]+.16*np.cos(11*z+2*y),0,.5)
     if p.material in ('antler','shovel','claw'):
         base=np.array((137,113,84) if p.material=='antler' else (103,91,73));wear=.12+.64*t**2;shade+=.075*np.cos(48*s+4*t)
-    elif p.material in ('leg','foot','muzzle'):base=base*.65
+    elif p.material in ('paw','nose','jaw'):
+        base=np.array((47,40,38))
+        wear=.18*np.abs(n[...,1])
+        if p.material=='paw' and a.special=='rack_sweep':
+            shade*=1-.61*np.exp(-((abs(x)-.245)/.009)**2)
+    elif p.material=='flag':
+        wear=.90*t+.09
+    elif p.material=='hide' and a.special=='rack_sweep':
+        spots=np.cos(z*49+2*np.sin(13*y))*np.cos(48*y+3*np.sin(z*11))
+        wear+=.45*(spots>.68)*(y>1.03)
+    elif p.material in ('foreleg','haunch','muzzle'):
+        base=base*.76
     rgb=base+(np.array([220,209,178])-base)*np.asarray(wear)[...,None]
     return rgb*shade[...,None]
+
+
 def animal(hart):
-    c=QuarryAnimal(hart);a=c.animal;prefix='npc/'+c.key;d=PACKAGE/prefix;d.mkdir(parents=True,exist_ok=True)
-    g=Glb();g.doc.update(nodes=hierarchy(c.rig),scenes=[{'nodes':[0]}],scene=0);skin(g,c.rig);g.write(d/'creature.skel.glb')
-    if not hart:
-        # Across the quarry the four shoulder masses and the two shovel blades
-        # carry the silhouette. Tiny ears and individual wrist links merge.
-        for patch in c.patches:
-            if patch.material in ('leg','ear','ruff','muzzle'):
-                patch.limit=min(2,patch.limit)
-    chart=layout(c.patches)
-    levels=[resolutions({'upper':c.patches},max(1,i),int(a.budget*f),{'face':(2,5),'hide':(3,7),'shovel':(2,5),'eye':(2,4)} if i<2 else {'hide':(2,4)}) for i,f in enumerate((1,.60,.30,.13))]
-    write_part(d/'body.part.glb',prefix+'/hide.ktx2',c.rig,lambda i:assemble(c.patches,chart,levels[i]))
-    bake(d/'hide.png',a,c.patches,chart,painter=pelt)
-    clips=[('idle',54),('walk',32),('run',24),('attack',27),('attack2',30),('hit',19),('die',45),(a.special,42)]
-    write_motion(d,c.rig,((n,n,f,None) for n,f in clips),c.motion,starter=True)
-    (d/'creature.cschr').write_text(f'skeleton="{prefix}/creature.skel.glb"\ntimeline="{prefix}/base.timeline.glb"\nclips="{prefix}/base.csclips"\n[lod]\nthresholds={lod_thresholds(prefix + "/creature.skel.glb")}\n[parts]\nupper="{prefix}/body.part.glb"\n')
+    c=QuarryAnimal(hart)
+    export(c,c.groups,pelt,[("idle2",63),("stun",37),("alert",36),
+                            ("call",51),("sniff",52),("shake",34)],
+           {0:{"face":(4,7),"eye":(2,4),"foreleg":(5,4),"haunch":(5,4),"flag":(6,3),
+               "shovel":(2,5),"paw":(2,3),"antler":(4,6),"hide":(4,8)},
+            1:{"face":(3,5),"haunch":(3,3),"foreleg":(3,3),"flag":(4,3),"eye":(2,3)},
+            2:{"face":(2,4),"haunch":(2,3),"foreleg":(2,3),"hide":(3,5)},
+            3:{"hide":(2,4)}},durations={"run":24,"attack":27,"die":45})
+
+
 def worker(slug,trade,*,cloth=None,accessory=None,material_painter=None):
     # The fitted trade rigs already have a seven-clip work cycle. All dressed
     # surfaces share one chart, including the tools, face and bare fingers.

@@ -244,9 +244,16 @@ def write_motion(out, rig, names, sample_pose, height_scale=1, starter=False):
     for joint in sorted({joint for sample in poses for joint in sample}):
         rotations = []
         for sample in poses:
-            pitch, yaw = sample.get(joint, (0, 0))
-            a, b = pitch / 2, yaw / 2
-            rotations.append((sin(a)*cos(b), cos(a)*sin(b), -sin(a)*sin(b), cos(a)*cos(b)))
+            pitch, yaw, *roll = sample.get(joint, (0, 0))
+            x,y = sin(pitch/2)*cos(yaw/2), cos(pitch/2)*sin(yaw/2)
+            z,w = -sin(pitch/2)*sin(yaw/2), cos(pitch/2)*cos(yaw/2)
+            if roll:
+                # Rotate the pitched and turned joint about its parent's
+                # forward axis. Wing beats lift the leading edge this way.
+                angle, = roll
+                a,b = cos(angle/2),sin(angle/2)
+                x,y,z,w = a*x-b*y, a*y+b*x, a*z+b*w, a*w-b*z
+            rotations.append((x,y,z,w))
         samplers.append({"input": times, "output": glb.accessor(rotations, "VEC4")})
         channels.append({"sampler": len(samplers)-1, "target": {"node": joint, "path": "rotation"}})
     samplers.append({"input": times, "output": glb.accessor(heights, "VEC3")})

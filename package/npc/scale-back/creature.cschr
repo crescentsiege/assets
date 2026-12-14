@@ -3,7 +3,11 @@ timeline = "npc/scale-back/base.timeline.glb"
 clips = "npc/scale-back/base.csclips"
 
 [lod]
-thresholds = [[7.52494, 14.10926, 28.21852, 56.43705]]
+thresholds = [[5.2405, 9.82594, 19.65188, 39.30376]]
 
 [parts]
 upper = "npc/scale-back/body.part.glb"
+head = "npc/scale-back/head.part.glb"
+lower = "npc/scale-back/lower.part.glb"
+hands = "npc/scale-back/hands.part.glb"
+feet = "npc/scale-back/feet.part.glb"

@@ -1,5 +1,5 @@
 """A terrace kite that nests in the abandoned wire towers above Bellglass Cut."""
-from math import pi, sin
+from math import pi, sin, cos
 from pathlib import Path
 import sys
 
@@ -8,16 +8,17 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'src/npc'))
-from fauna import Animal, Creature, paint, write_creature
+from fauna import Animal, Creature, paint
+from articulation import export
 from surfaces import Patch
-from sculpt import fixed
+from sculpt import fixed, hinge
 
 
 class Copperthroat(Creature):
     def __init__(self):
         self.key = 'copperthroat-kite'
-        self.animal = Animal(1580, 1.40, 2.60, (76, 75, 78), (214, 153, 88), 'fold_jab')
-        self.rig, self.index, self.patches, self.legs = [], {}, [], []
+        self.animal = Animal(1748, 1.40, 2.60, (76, 75, 78), (214, 153, 88), 'fold_jab')
+        self.rig, self.index, self.patches = [], {}, []
         self.joint('root', None, (0, 0, 0))
         self.joint('trunk', 'root', (0, 1.03, 0))
         self.joint('neck', 'trunk', (0, 1.14, .24))
@@ -27,25 +28,52 @@ class Copperthroat(Creature):
         self.lobe('skull', 'crown', (0, 1.29, .39), (.153, .14, .16), 1.8)
         self.tube('skull', 'bill', [(0, 1.29, .49), (0, 1.285, .61), (0, 1.21, .64)],
                   [(.087, .061), (.051, .038), (.009, .009)], 1.35, 12)
+        self.joint('jaw', 'skull', (0, 1.248, .488))
+        self.tube('jaw', 'bill', [(0, 1.235, .499), (0, 1.228, .56), (0, 1.23, .623)],
+                  [(.065, .035), (.04, .022), (.012, .008)], 1.31, 12, 2)
         for side in (-1, 1):
             self.lobe('skull', 'eye', (side*.14, 1.32, .441), (.031, .038, .041), limit=2)
+        self.groups = {"upper": self.patches[:2], "head": self.patches[2:],
+                       "lower": [], "hands": [], "feet": []}
+        for side in (-1, 1):
+            start = len(self.patches)
             self.joint(f'fan_{side}', 'trunk', (side*.13, 1.12, .06))
             self.joint(f'hand_{side}', f'fan_{side}', (side*.63, 1.19, .12))
             self.feather(f'fan_{side}', 'flight', side, [( .10, 1.13, .00, .22), (.34, 1.19, .02, .28),
                                                           ( .63, 1.20, .10, .17), (.74, 1.18, .14, .07)])
             for i in range(4):
                 length = 1.34 - .077*i
-                self.feather(f'hand_{side}', 'primary', side,
+                vane = f'primary_{side}_{i}'
+                self.joint(vane, f'hand_{side}', (side*.59, 1.19, .13-.062*i))
+                self.feather(vane, 'primary', side,
                              [(.59, 1.19, .13-.062*i, .085), (.87, 1.19, .10-.082*i, .079),
                               (length-.08, 1.15, -.04-.12*i, .051), (length, 1.12, -.08-.13*i, .008)])
-            self.feather('trunk', 'tail-fan', side,
+                if i in (1, 2):
+                    self.patches[-1].limit = 2
+            self.groups["hands"].extend(self.patches[start:])
+            tail = f'tail_{side}'
+            self.joint(tail, "trunk", (side*.035, 1.04, -.29))
+            self.feather(tail, 'tail-fan', side,
                          [(.035, 1.04, -.29, .044), (.063, 1.04, -.46, .075),
                           (.151, 1.09, -.62, .077), (.24, 1.15, -.82, .012)], tail=True)
-            # The tucked talons remain visible below the hovering body.
-            self.tube('trunk', 'leg', [(side*.09, .94, -.10), (side*.12, .79, -.14),
-                                       (side*.12, .81, -.02)], [(.039,.035),(.022,.024),(.024,.025)], 1.1, 10, 2)
+            self.groups["lower"].append(self.patches[-1])
+            leg = f'leg_{side}'
+            self.joint(leg, "trunk", (side*.09, .94, -.10))
+            self.joint(leg+"_ankle", leg, (side*.12, .79, -.14))
+            self.tube(leg, 'leg', [(side*.09, .94, -.10), (side*.12, .79, -.14),
+                                   (side*.12, .81, -.02)], [(.039,.035),(.022,.024),(.024,.025)], 1.1, 10)
+            foot = self.patches[-1]
+            foot.rest = foot.xyz.copy()
+            foot.rest[..., 1] = np.arange(3)[:, None]
+            foot.skin = hinge(self.index[leg], self.index[leg+"_ankle"], 1, .94)
             for toe in (-1, 1):
-                self.point('trunk', 'claw', (side*.12, .82, -.035), (side*.12+toe*.027, .765, .063), .016)
+                root = (side*.12, .817, -.035)
+                name = f'{leg}_toe_{toe}'
+                self.joint(name, leg+"_ankle", root)
+                self.tube(name, "claw", [root, (side*.12+toe*.028, .799, .04),
+                                         (side*.12+toe*.039, .75, .053), (side*.12+toe*.033, .74, .024)],
+                          [(.021,.019),(.015,.014),(.011,.012),(.004,.004)], 1.16, 10, 2)
+            self.groups["feet"].extend(self.patches[-3:])
 
     def feather(self, joint, material, side, rows, tail=False):
         # Elliptical sections keep both sides lit as the wing banks. A tail vane
@@ -66,24 +94,53 @@ class Copperthroat(Creature):
             surface = surface[:,::-1]
         self.patches.append(Patch(material, surface, surface, fixed(self.index[joint]), True, (True, True), 1.7, 3))
 
-    def motion(self, action, t, stance):
-        base = 'idle' if action == self.animal.special else action
-        joints, rise = super().motion(base, t, stance)
+    def motion(self, action, t, name):
         pulse = sin(pi*t)**2
-        # Joint animation has pitch and yaw channels. The wrist sweeps the
-        # primaries back while the shoulders pitch their leading edges down.
-        speed = 2 if action == 'run' else 1
-        beat = sin(2*pi*t*speed)
+        phase = 2*pi*t
+        wave = sin(phase)
+        fall = t*t*(3-2*t) if name == 'die' else 0
+        settle = pulse if name == 'land' else 0
+        fold = min(1, 1.48*fall + settle)
+        turn = pulse if name == 'attack' else -pulse if name == 'attack2' else 0
+        dive = pulse if name == 'fold_jab' else 0
+        wobble = pulse*sin(3*phase) if name == 'stun' else 0
+        lift = pulse if name == 'alert' else 0
+        glide = pulse if name == 'glide' else 0
+        cry = pulse if name == 'call' else 0
+        recoil = pulse if name == 'hit' else 0
+        look = wave*pulse if name == 'idle2' else 0
+        beat = phase * (2 if name in ("walk", "run") else 3)
+        bank = .31*turn + .41*wobble - .23*look
+        tilt = .47*dive + .24*abs(turn) - .34*recoil + .18*fall
+        tilt += .21 if name == "run" else .11 if name == "walk" else 0
+        pose = {
+            "trunk": (tilt, .38*turn, bank),
+            "neck": (.32*dive-.24*cry-.16*lift+.047*wave, .67*look),
+            "skull": (.184*dive+.046*wave-.24*cry, .37*look+.21*turn),
+            "jaw": (.24*turn**2+.41*cry*(.76-.24*cos(3*phase))+.09*pulse, 0),
+        }
+        amplitude = .58*(1-fold)*(1-.92*glide)*(1-.65*dive)*(1-.56*abs(turn)-.35*abs(wobble))
         for side in (-1, 1):
-            sweep = .36*beat + (.48*pulse if action in ('attack', 'fold_jab') else 0)
-            joints[self.index[f'fan_{side}']] = (.36*beat, side*sweep)
-            joints[self.index[f'hand_{side}']] = (-.27*beat, side*(.12+.31*sin(2*pi*t*speed-.5)))
-        if action == 'fold_jab':
-            joints[self.index['neck']] = (.70*pulse, 0)
-            rise -= .42*pulse
-        if action == 'die':
-            rise -= .62*t*t*(3-2*t)
-        return joints, rise + .055*beat
+            blade = amplitude*sin(beat)
+            tuck = .92*fold+.39*dive
+            pose[f"fan_{side}"] = (.13*cos(beat)*(1-fold), side*(tuck+.054*wave),
+                                   side*(blade+.19*fold))
+            pose[f"hand_{side}"] = (-.14*wave, side*(.17+.61*tuck),
+                                    side*(.41*amplitude*sin(beat-.94)-.19*fold))
+            for i in range(4):
+                delay = .87+i*.16
+                pitch = .17*amplitude*cos(beat-delay)
+                sweep = side*(i-1.5)*(.11+.06*lift-.088*fold)
+                pose[f"primary_{side}_{i}"] = (pitch, sweep, side*.25*amplitude*sin(beat-delay))
+            pose[f"tail_{side}"] = (-.17*dive+.09*wave, side*(.22*fold-.21*lift)+bank*.52)
+            leg = f"leg_{side}"
+            pose[leg] = (.34+side*.15*turn-.62*fold+.051*wave, side*.09*wave)
+            pose[leg+"_ankle"] = (-.12+.63*fold-.29*turn, 0)
+            for toe in (-1, 1):
+                pose[f"{leg}_toe_{toe}"] = (.28-.51*fold+.092*wave, toe*(.36*fold+.09*wave))
+        height = (.054*wave-.048*cos(beat))*(1-fold)-.37*dive-.21*abs(turn)+.15*lift
+        height -= .704*settle+.699*fall
+        return {self.index[k]: v for k,v in pose.items()}, height
 
 
 def plumage(animal, patch, s, t, rest, xyz, normal):
@@ -121,5 +178,12 @@ def pinion_icon():
 
 
 if __name__ == '__main__':
-    write_creature(Copperthroat(), plumage, far_minimums={'back':(3,5), 'crown':(2,4)})
+    bird = Copperthroat()
+    export(bird, bird.groups, plumage, [("idle2", 64), ("stun", 39), ("alert", 40),
+                                       ("call", 48), ("glide", 52), ("land", 58)],
+           {0: {"eye": (4, 7), "crown": (5, 9), "flight": (3, 8), "primary": (3, 5),
+                "tail-fan": (3, 6), "leg": (2, 4), "claw": (3, 4)},
+            1: {"eye": (2, 4), "primary": (3, 4), "flight": (3, 5), "leg": (2, 3)},
+            2: {"back": (4, 7), "crown": (3, 6), "primary": (2, 3), "flight": (3, 4)},
+            3: {"back": (3, 5), "crown": (2, 4)}})
     pinion_icon()

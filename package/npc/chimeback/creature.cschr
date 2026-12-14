@@ -3,7 +3,11 @@ timeline = "npc/chimeback/base.timeline.glb"
 clips = "npc/chimeback/base.csclips"
 
 [lod]
-thresholds = [[9.25161, 17.34676, 34.69352, 69.38704]]
+thresholds = [[8.97498, 16.82809, 33.65618, 67.31237]]
 
 [parts]
 upper = "npc/chimeback/body.part.glb"
+head = "npc/chimeback/head.part.glb"
+lower = "npc/chimeback/lower.part.glb"
+hands = "npc/chimeback/hands.part.glb"
+feet = "npc/chimeback/feet.part.glb"

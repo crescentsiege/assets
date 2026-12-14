@@ -3,7 +3,11 @@ timeline = "npc/fenback/base.timeline.glb"
 clips = "npc/fenback/base.csclips"
 
 [lod]
-thresholds = [[7.04474, 13.20889, 26.41777, 52.83554]]
+thresholds = [[6.45432, 12.10185, 24.20369, 48.40738]]
 
 [parts]
 upper = "npc/fenback/body.part.glb"
+head = "npc/fenback/head.part.glb"
+lower = "npc/fenback/lower.part.glb"
+hands = "npc/fenback/hands.part.glb"
+feet = "npc/fenback/feet.part.glb"

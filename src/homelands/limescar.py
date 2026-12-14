@@ -5,7 +5,7 @@ from PIL import Image
 
 from land import ground, P, terrain_sampler
 from banks import small_shape
-from escarpment import Bedding, tor
+from escarpment import Bedding
 from shapes import export
 from verges import place
 
@@ -128,6 +128,82 @@ OUTCROPS={
 }
 
 
+def buttress(m,rng,design):
+    """Follow the inclined beds through the exposed end of a spur."""
+    w,d,h,lean,n,beds=design
+    steps=np.arange(n)*2*pi/n+rng.uniform(-.14,.14,n)
+    size=rng.uniform(.83,1.05,n)
+    dip=rng.uniform(.16,.33)*np.sign(lean)
+    def rim(y,r):
+        f=max(0,y/h)
+        result=[]
+        for a,v in zip(steps,size):
+            taper=1-.33*f*f+.09*f*sin(3*a)
+            x=lean*f+w*r*v*taper*sin(a)
+            z=d*r*v*taper*cos(a)
+            result.append((x,y+dip*x+.09*z+.23*sin(4*a),z))
+        return result
+
+    start=-5.1
+    for j,f in enumerate(beds):
+        y=h*f
+        a,b,c,e=rim(start,.95),rim(y-.27,1.05),rim(y-.08,1),rim(y,.91)
+        for i in range(n):
+            uv=rng.random(2)
+            for lo,hi,col in ((a,b,GREY if j==0 else CHALK),(b,c,FLINT),(c,e,GREY)):
+                m.facet((lo[i-1],lo[i],hi[i],hi[i-1]),col,uv)
+            m.facet((e[i-1],e[i],(lean*f,y+.09,0)),TURF if f==1 else CHALK,uv)
+            m.facet((a[i],a[i-1],(0,start,0)),FLINT,uv)
+        start=y-.31
+    yield
+    # Butt joints and russet seams break up the long bright courses.
+    for i,a in enumerate(steps):
+        x,z=w*.81*sin(a),d*.81*cos(a)
+        u=rng.uniform(.61,1.64)
+        peak=h*rng.uniform(.24,.82)
+        m.loft([(-3.1,x,z,u,u),(.23*peak,x,z,u,.93*u),
+                (peak-.35,x*.74,z*.74,.71*u,.61*u),
+                (peak,x*.74,z*.74,.49*u,.46*u)],6,GREY if i%2 else CHALK)
+    yield
+
+
+def scree(rows,walk,blocked,sample,sites):
+    from country import lake_distance, trail_distance
+    from copse import ROCKS, BRAMBLES
+    from lakewood import CYPRESS
+    from woodlot import COPSE
+    from zones.groves import reserve
+    rng=np.random.default_rng(2337)
+    planted=[]
+    for name,x,z,yaw,scale in sites:
+        if x<200:
+            continue
+        # A long broken slope below the ridge, a shorter one on the far
+        # side. Keep the survey track clear even at its sharpest turn.
+        turn=radians(yaw)
+        for j in range(27):
+            a=turn+rng.uniform(-.72,.72)+(pi if j%2 else 0)
+            r=rng.uniform(4.8,19.4)
+            u,v=round(x+r*cos(a),2),round(z-r*sin(a),2)
+            if lake_distance(u,v)<3.6 or trail_distance("stillmere",u,v)<10:
+                continue
+            size=round(float(rng.uniform(.92,1.3)),3)
+            if j%5==0:
+                group,keys="decor/thickets",BRAMBLES
+            elif j in (2,7,11,14):
+                group,keys="blocking/lakewood",CYPRESS
+            elif j%4==0:
+                group,keys="blocking/woodlot",COPSE
+            else:
+                group,keys="blocking/copse",ROCKS
+                size=round(size*(2.65-.092*r),3)
+            key=str(rng.choice(tuple(keys)))
+            angle=int(rng.integers(360))
+            if group.startswith("blocking") and not reserve(walk,blocked,f"obj/{group}/{key}.glb",u,v,angle,size):
+                continue
+            place(rows,sample,group,key,u,v,angle,size)
+
+
 def dress(rows,walk):
     from zones.groves import reserve, restrictions
     # Bluffs seen across the marina, the lower pier and the high lake.
@@ -150,9 +226,12 @@ def dress(rows,walk):
     for l,t,r,b in restrictions("stillmere"):
         blocked[t:b+1,l:r+1]=True
     sample=terrain_sampler("stillmere")
+    planted=[]
     for name,x,z,yaw,scale in sites:
         if reserve(walk,blocked,f"obj/blocking/limescar/{name}.glb",x,z,yaw,scale):
             place(rows,sample,"blocking/limescar",name,x,z,yaw,scale)
+            planted.append((name,x,z,yaw,scale))
+    scree(rows,walk,blocked,sample,planted)
 
     for name,x,z,yaw in faces():
         place(rows,elevation,"decor/limescar",name,x,z,yaw)
@@ -169,4 +248,4 @@ if __name__=="__main__":
         w,d,h,lean,n,_=design
         def hull(m):
             m.loft([(-3,0,0,w*.91,d*.91),(.37*h,0,0,w*.8,d*.78),(h,lean,0,w*.6,d*.6)],n,CHALK)
-        export("limescar",name,lambda m:tor(m,rng,design),hull,ATLAS,Bedding(),always_lods=True)
+        export("limescar",name,lambda m:buttress(m,rng,design),hull,ATLAS,Bedding(),always_lods=True)

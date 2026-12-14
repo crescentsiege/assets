@@ -3,7 +3,10 @@ timeline = "npc/sluice-crab/base.timeline.glb"
 clips = "npc/sluice-crab/base.csclips"
 
 [lod]
-thresholds = [[10.0708, 18.88274, 37.76549, 75.53097]]
+thresholds = [[8.23088, 15.4329, 30.86579, 61.73159]]
 
 [parts]
 upper = "npc/sluice-crab/body.part.glb"
+head = "npc/sluice-crab/head.part.glb"
+hands = "npc/sluice-crab/hands.part.glb"
+feet = "npc/sluice-crab/feet.part.glb"

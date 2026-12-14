@@ -3,7 +3,11 @@ timeline = "npc/outlet-drake/base.timeline.glb"
 clips = "npc/outlet-drake/base.csclips"
 
 [lod]
-thresholds = [[7.9514, 14.90887, 29.81774, 59.63548]]
+thresholds = [[5.97655, 11.20603, 22.41206, 44.82412]]
 
 [parts]
 upper = "npc/outlet-drake/body.part.glb"
+head = "npc/outlet-drake/head.part.glb"
+lower = "npc/outlet-drake/lower.part.glb"
+hands = "npc/outlet-drake/hands.part.glb"
+feet = "npc/outlet-drake/feet.part.glb"

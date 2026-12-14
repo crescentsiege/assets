@@ -3,7 +3,11 @@ timeline = "npc/copperthroat-kite/base.timeline.glb"
 clips = "npc/copperthroat-kite/base.csclips"
 
 [lod]
-thresholds = [[9.06012, 16.98772, 33.97544, 67.95087]]
+thresholds = [[9.3006, 17.43862, 34.87725, 69.7545]]
 
 [parts]
 upper = "npc/copperthroat-kite/body.part.glb"
+head = "npc/copperthroat-kite/head.part.glb"
+lower = "npc/copperthroat-kite/lower.part.glb"
+hands = "npc/copperthroat-kite/hands.part.glb"
+feet = "npc/copperthroat-kite/feet.part.glb"

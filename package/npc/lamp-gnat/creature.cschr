@@ -3,7 +3,10 @@ timeline = "npc/lamp-gnat/base.timeline.glb"
 clips = "npc/lamp-gnat/base.csclips"
 
 [lod]
-thresholds = [[11.69194, 21.9224, 43.84479, 87.68958]]
+thresholds = [[15.63905, 29.32322, 58.64644, 117.29287]]
 
 [parts]
 upper = "npc/lamp-gnat/body.part.glb"
+head = "npc/lamp-gnat/head.part.glb"
+hands = "npc/lamp-gnat/hands.part.glb"
+feet = "npc/lamp-gnat/feet.part.glb"

@@ -1,7 +1,13 @@
-skeleton="npc/sillback/creature.skel.glb"
-timeline="npc/sillback/base.timeline.glb"
-clips="npc/sillback/base.csclips"
+skeleton = "npc/sillback/creature.skel.glb"
+timeline = "npc/sillback/base.timeline.glb"
+clips = "npc/sillback/base.csclips"
+
 [lod]
-thresholds=[[10.6729, 20.01168, 40.02336, 80.04673]]
+thresholds = [[9.16628, 17.18677, 34.37354, 68.74708]]
+
 [parts]
-upper="npc/sillback/body.part.glb"
+upper = "npc/sillback/body.part.glb"
+head = "npc/sillback/head.part.glb"
+lower = "npc/sillback/lower.part.glb"
+hands = "npc/sillback/hands.part.glb"
+feet = "npc/sillback/feet.part.glb"

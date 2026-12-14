@@ -83,6 +83,9 @@ def awning(m,town,design):
     from arcade import lamp, valance
     valance(m,6.37,eave,2.3,9+n)
     lamp(m,-2.65,eave-1.07,1.94)
+    if town=="embercut":
+        from brickwork import stall
+        stall(m,eave)
     # Counter, rear wall and pots are below the eaves. Build the counter to
     # the new shop width, leaving an open aisle on either side.
     m.box(0,1.03,0,4,.22,1.5,WOOD)

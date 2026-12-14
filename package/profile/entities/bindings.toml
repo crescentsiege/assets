@@ -844,3 +844,122 @@ clips = ["chorus_fold"]
 kind = ["npc"]
 action = "sift_reeds"
 clips = ["sift_reeds"]
+
+[[binding]]
+kind = ["monster"]
+looks = [301, 380]
+action = "idle"
+clips = ["idle", "idle2"]
+choice = "cycle"
+
+[[binding]]
+kind = ["monster"]
+looks = [302, 381, 385]
+action = "idle"
+clips = ["idle", "idle2"]
+choice = "cycle"
+
+[[binding]]
+kind = ["monster"]
+looks = [303, 386]
+action = "idle"
+clips = ["idle", "idle2"]
+choice = "cycle"
+
+[[binding]]
+kind = ["monster"]
+looks = [304, 383, 388]
+action = "idle"
+clips = ["idle", "idle2"]
+choice = "cycle"
+
+[[binding]]
+kind = ["monster"]
+looks = [306, 382]
+action = "idle"
+clips = ["idle", "idle2"]
+choice = "cycle"
+
+[[binding]]
+kind = ["monster"]
+looks = [305, 387]
+action = "idle"
+clips = ["idle", "idle2"]
+choice = "cycle"
+
+[[binding]]
+kind = ["monster"]
+looks = [307, 384]
+action = "idle"
+clips = ["idle", "idle2"]
+choice = "cycle"
+
+[[binding]]
+kind = ["monster"]
+looks = [308, 389]
+action = "idle"
+clips = ["idle", "idle2"]
+choice = "cycle"
+
+[[binding]]
+kind = ["npc"]
+looks = [321, 322, 323, 324]
+action = "idle"
+clips = ["idle", "idle2"]
+choice = "cycle"
+
+[[binding]]
+kind = ["npc"]
+looks = [321, 322, 323, 324]
+action = "attack"
+clips = ["attack", "attack2"]
+choice = "cycle"
+
+[[binding]]
+kind = ["monster"]
+looks = [341, 342]
+action = "idle"
+clips = ["idle", "idle2"]
+choice = "cycle"
+
+[[binding]]
+kind = ["monster"]
+looks = [351, 352]
+action = "idle"
+clips = ["idle", "idle2"]
+choice = "cycle"
+
+[[binding]]
+kind = ["monster"]
+looks = [361, 362]
+action = "idle"
+clips = ["idle", "idle2"]
+choice = "cycle"
+
+[[binding]]
+kind = ["monster"]
+looks = [371, 372]
+action = "idle"
+clips = ["idle", "idle2"]
+choice = "cycle"
+
+[[binding]]
+kind = ["monster"]
+looks = [390]
+action = "idle"
+clips = ["idle", "idle2"]
+choice = "cycle"
+
+[[binding]]
+kind = ["monster"]
+looks = [391]
+action = "idle"
+clips = ["idle", "idle2"]
+choice = "cycle"
+
+[[binding]]
+kind = ["monster"]
+looks = [393]
+action = "idle"
+clips = ["idle", "idle2"]
+choice = "cycle"

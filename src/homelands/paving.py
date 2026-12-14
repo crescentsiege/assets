@@ -78,10 +78,14 @@ def surface(x,z,layers):
     depth=np.minimum(np.minimum(x,z),np.minimum(SIDE-x,SIDE-z))
     talus=smooth((24.2-depth+1.81*ripple)/7.1)
     glaze(np.array([139,141,122])+(18*ripple+19*dapple+9*grain)[...,None],talus)
-    return rgb/np.maximum(.0001,amount[...,None]),amount*np.maximum(talus,.64+.34*grain)
+    # Preserve the fine joints and chips from the tile below the lighting.
+    # The two slate borders still need their full contrast at street level.
+    paving=town*paved*(1-.76*np.exp(-((r-2.52)/.48)**2))
+    opacity=np.maximum(talus,(.64+.34*grain)*(1-.62*paving))
+    return rgb/np.maximum(.0001,amount[...,None]),amount*opacity
 
 
-def paint(data,mats):
+def paint(data,mats,cover=cover,surface=surface):
     from zones.overlays import distance_paint
     axis=(np.arange(2306)-.5)*.5
     image=np.empty((2306,2306,4),dtype=np.uint8)
@@ -109,7 +113,7 @@ def verges(rows):
             return
         group="decor/seedheads" if family is OATS else "decor/wayside"
         place(rows,sample,group,str(rng.choice(family)),round(x,3),round(z,3),yaw,
-              round(float(rng.uniform(.71,1.21)),3))
+              round(float(rng.uniform(.71,1.21))*(.61 if max(x,z)<159 else 1),3))
 
     for town,path in ((True,ROUTES["stillmere"]),(False,ROADS["stillmere"])):
         for (x,z),(u,v) in zip(path,path[1:]):
