@@ -159,12 +159,13 @@ class Outlet(Runner):
                   [(.25,.15),(.20,.13),(.11,.087)],1.8)
         self.joint("jaw","skull",(0,.878,1.06))
         self.tube("jaw","jaw",[(0,.86,1.05),(0,.802,1.278),(0,.829,1.482)],
-                  [(.204,.11),(.176,.064),(.098,.042)],1.45,14,2)
+                  [(.204,.11),(.176,.064),(.098,.042)],1.45,14,3)
         for side in (-1,1):
             brow=f"ear_{side}"
             self.joint(brow,"skull",(side*.18,1.12,1.13))
-            self.lobe(brow,'brow',(side*.18,1.12,1.13),(.13,.09,.16),limit=2)
-            self.lobe('skull','eye',(side*.216,1.087,1.21),(.061,.052,.068),limit=2)
+            self.lobe(brow,'brow',(side*.18,1.12,1.13),(.13,.09,.16),limit=3)
+            self.lobe('skull','eye',(side*.216,1.087,1.21),(.061,.052,.068),limit=3)
+            self.patches[-1].limit=3  # Retain both eyes above the rounded jaw.
             self.point(brow,"glass",(side*.16,1.12,.998),(side*.32,1.21,.652),.069)
             self.patches[-1].limit=2
         self.groups={"upper":self.patches[:2],"head":self.patches[2:],"lower":[],"hands":[],"feet":[]}
@@ -176,7 +177,7 @@ class Outlet(Runner):
             key=f"crest_{j}"
             self.joint(key,"neck" if j<3 else "trunk",(0,1.01,z))
             self.tube(key,'glass',[(0,1.01,z),(.015,1.16+h*.5,z-.10),(0,1.25+h,z-.32)],
-                      [(.11,.112),(.054,.069),(.009,.009)],2,10,3 if j%2==0 else 2)
+                      [(.11,.112),(.054,.069),(.009,.009)],2,10,3)
             self.groups["upper"].append(self.patches[-1])
         line=[(0,.66,-.66),(0,.591,-.903),(0,.52,-1.11),(.061,.47,-1.29),
               (.15,.46,-1.48),(.263,.482,-1.67),(.38,.53,-1.81)]
@@ -232,20 +233,36 @@ def finish(a,p,s,t,rest,xyz,n):
 from crew import dress,paint as coat_paint
 if __name__=='__main__':
     bird=Heron()
+    # The bill, swept crown and trailing wings taper into the body.
+    # Keep both wing joints and the tail through the far switch.
+    for patch in bird.patches:
+        if patch.material in ("eye","tuft","flight","bill"):
+            patch.limit=3
+            if patch.material!="eye":
+                patch.compact_root=patch.compact_tip=True
+                patch.taper_from=3
     export(bird,bird.groups,finish,[("idle2",63),("stun",45),("alert",36),
                                      ("call",54),("preen",65),("shake",34)],
            {0:{"face":(5,9),"eye":(3,6),"plume":(6,9),"shank":(4,6),"toe":(2,4),
                "flight":(4,7),"cover":(2,5),"body":(6,12)},
             1:{"plume":(6,6),"eye":(2,4),"shank":(4,4),"flight":(4,5)},
-            2:{"body":(4,7),"face":(3,5),"plume":(4,5),"shank":(2,3)},
-            3:{"toe":(2,4),"body":(4,7),"face":(3,5),"plume":(3,4),"flight":(2,4),"shank":(2,3)}})
+            2:{"body":(5,8),"face":(3,5),"plume":(5,5),"shank":(3,3),"toe":(2,4),
+               "eye":(2,4),"bill":(2,4),"flight":(3,5),"cover":(2,3),"tuft":(2,3)},
+            3:{"toe":(2,4),"body":(4,7),"face":(3,6),"plume":(5,4),"flight":(4,5),
+               "shank":(2,3),"eye":(2,3),"bill":(2,3),"tuft":(2,3)}},compact=True)
     drake=Outlet()
     export(drake,drake.groups,finish,[("idle2",71),("stun",39),("alert",35),
                                        ("call",55),("sniff",54),("shake",38)],
            {0:{"body":(7,14),"snout":(2,10),"glass":(2,8),"eye":(4,8),
                "foreleg":(5,7),"haunch":(5,7),"tail":(6,8),"paw":(3,6)},
-            1:{"foreleg":(4,5),"haunch":(4,5),"tail":(5,5)},
-            2:{"foreleg":(3,4),"haunch":(3,4),"tail":(4,4)},
-            3:{"body":(3,6),"face":(2,4),"tail":(3,4)}})
+            1:{"eye":(4,7),"brow":(3,5),"foreleg":(4,5),"haunch":(4,5),"tail":(5,5)},
+            # Retain the seven distinct hinges along the back. The eye
+            # and lower jaw stay visible between crest and muzzle.
+            2:{"body":(6,10),"scales":(2,7),"face":(4,8),"snout":(2,7),"jaw":(2,6),
+               "eye":(3,5),"brow":(3,4),"glass":(2,5),"foreleg":(4,5),"haunch":(4,5),
+               "tail":(5,6),"paw":(3,4)},
+            3:{"body":(5,8),"scales":(2,5),"face":(4,6),"snout":(2,5),"jaw":(2,4),
+               "eye":(3,3),"brow":(2,4),"glass":(2,4),"foreleg":(3,4),"haunch":(3,4),
+               "tail":(4,5),"paw":(3,4)}},compact=True)
     worker('wire-reader','quest-giver',cloth=(100,127,128),accessory=dress,material_painter=coat_paint)
     worker('outlet-smith','smith',cloth=(147,123,90),accessory=dress,material_painter=coat_paint)

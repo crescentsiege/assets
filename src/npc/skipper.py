@@ -58,7 +58,7 @@ class Skipper(Creature):
             eye,cheek=f"eye_{side}",f"cheek_{side}"
             base=(side*.11,.353,.267)
             self.joint(eye,"skull",base)
-            self.lobe(eye,"iris",base,(.06,.063,.059),2.8,20,2)
+            self.lobe(eye,"iris",base,(.06,.063,.059),2.8,20,3)
             self.joint(cheek,"skull",(side*.122,.24,.153))
             self.lobe(cheek,"cheek",(side*.159,.217,.21),(.058,.061,.075),1.1)
         self.groups={"upper":self.patches[:2],"head":self.patches[2:],"hands":[],"feet":[]}
@@ -105,6 +105,7 @@ class Skipper(Creature):
                               (x+i*.057,.019,z+length-.019*abs(i))],
                               [(.018,.016),(.023,.012),(.009,.006)],.94,8,3 if not i else 1)
                     self.patches[-1].ends=(False,True)
+                    self.patches[-1].compact_tip=True
                 self.groups["feet" if rear else "hands"].extend(self.patches[start:])
 
     @staticmethod
@@ -218,9 +219,11 @@ class Skipper(Creature):
 if __name__=="__main__":
     skipper=Skipper("reed-skipper")
     skipper.anatomy()
+    # Retain the wide middle contour of the torso and both eyes.
+    # The tips taper beyond the toe ring that makes ground contact.
     export(skipper,skipper.groups,paint,[("idle2",71),("stun",39),("call",52),
                                          ("alert",28),("feed",46),("land",18)],
            {0:{"haunch":(5,5),"foreleg":(5,4),"iris":(4,6),"sac":(3,5)},
-            1:{"haunch":(4,4),"foreleg":(4,3)},2:{"haunch":(3,3),"foreleg":(3,3),"web":(2,4),
-               "hide":(4,6),"jaw":(2,4),"sac":(2,4),"iris":(2,4)},
-            3:{"haunch":(2,3),"foreleg":(2,3),"hide":(2,4),"jaw":(2,3),"web":(2,4)}},compact=True,compact_from=2)
+            1:{"haunch":(4,4),"foreleg":(4,3)},2:{"haunch":(4,3),"foreleg":(4,3),"web":(2,4),
+               "hide":(4,6),"jaw":(2,4),"sac":(2,4),"iris":(3,5)},
+            3:{"haunch":(2,3),"foreleg":(2,3),"hide":(3,4),"iris":(2,3),"jaw":(2,5),"web":(2,4)}},compact=True,compact_from=2)

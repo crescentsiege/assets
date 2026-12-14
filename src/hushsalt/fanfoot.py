@@ -33,7 +33,7 @@ class Fanfoot(Runner):
                   [(.13,.08),(.195,.058),(.17,.027)],1.9,16)
         self.joint('jaw','skull',(0,.536,.69))
         self.tube('jaw','rake',[(0,.522,.68),(0,.483,.80),(0,.49,.875)],
-                  [(.103,.048),(.155,.033),(.12,.016)],1.3,12,2)
+                  [(.103,.048),(.155,.033),(.12,.016)],1.3,12,3)
         for tooth in (-3,-1,1,3):
             x = tooth*.042
             self.point('skull','rake',(x,.524,.872),(x,.493,.978-.009*abs(tooth)),.030)
@@ -80,7 +80,7 @@ class Fanfoot(Runner):
                                      (x+toe*.127,.024,z+.24-abs(toe)*.041)],
                           [(.035,.029),(.031,.023),(.013,.012)],1.26,8,2 if toe else 3)
                 group.append(self.patches[-1])
-        self.legs_and_paws(.404,.30,self.h,.074,.048,webbing)
+        self.legs_and_paws(.404,.30,self.h,.074,.048,webbing,root_inset=(.17,.135))
 
     def motion(self,action,t,name):
         wave=sin(2*pi*t)
@@ -159,11 +159,28 @@ def comb_icon():
 
 if __name__=='__main__':
     skater=Fanfoot()
+    # Keep the socket, iris and lifted gill flaps at distance.
+    # Keep the three toes on each foot through the last switch.
+    for p in skater.patches:
+        if p.material in ("eye","socket","sail","web"):
+            p.limit=3
+        if p.material in ("sail","tail-hide","rake","web"):
+            p.compact_root=p.compact_tip=True
+            p.taper_from=3
+            if p.material=="sail" and p.nrow==2:
+                p.taper_from=2
+            if p.material=="rake" and p.limit==2:
+                p.compact_root=False
+                p.taper_from=2
     export(skater,skater.groups,stripes,[("idle2",63),("stun",41),("alert",36),
                                           ("call",54),("sniff",51),("shake",36)],
            {0:{"eye":(3,6),"head":(5,8),"rake":(2,5),"foreleg":(5,5),"haunch":(5,5),
                "web":(2,4),"tail-hide":(6,5),"sail":(3,6)},
-            1:{"eye":(2,4),"web":(2,3),"foreleg":(4,4),"haunch":(4,4),"tail-hide":(5,4)},
-            2:{"foreleg":(3,3),"haunch":(3,3),"sail":(3,4),"tail-hide":(3,4)},
-            3:{"flank":(3,5),"head":(2,4),"sail":(2,4)}})
+            1:{"eye":(2,4),"head":(5,8),"socket":(2,3),"web":(2,3),"foreleg":(5,5),"haunch":(5,5),
+               "tail-hide":(6,5),"flank":(6,9),"sail":(3,5),"rake":(2,3),"paw":(2,4)},
+            2:{"foreleg":(5,4),"haunch":(5,4),"sail":(3,4),"tail-hide":(4,4),
+               "head":(4,7),"flank":(4,6),"paw":(2,4),"eye":(3,4),"socket":(3,4)},
+            3:{"flank":(4,6),"head":(4,6),"sail":(3,4),"tail-hide":(4,4),
+               "web":(2,3),"foreleg":(2,3),"haunch":(2,3),"eye":(2,4),"socket":(2,3),"rake":(2,4)}},
+           compact=True,compact_from=2)
     comb_icon()

@@ -25,6 +25,11 @@ def coat(body, kit):
     chest, left, right = upper[:3]
     lead, free = (right, left) if kit.solar else (left, right)
     if kit.role == 'warrior':
+        # The raised rim replaces the underlying shoulder plates in
+        # the far mesh. Keep the wrist bands below it.
+        for layer in upper:
+            if layer.finish == 'plate':
+                layer.limit = 2
         # A stepped rim like the bright outer lip of a brine pan.
         for arm in (left, right):
             upper.append(shell(arm, .47, .74, .061, 'pan-rim'))

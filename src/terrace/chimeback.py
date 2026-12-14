@@ -134,11 +134,23 @@ def scute_icon():
 
 if __name__ == '__main__':
     animal = Chimeback()
+    # Carry all five plate rims through the brace. Close the ears
+    # at their tips without reducing the space between the eye sockets.
+    for patch in animal.patches:
+        if patch.material in ("ear", "jaw", "socket", "eye", "scute"):
+            patch.limit = 3
+        if patch.material in ("ear", "jaw"):
+            patch.compact_root = patch.compact_tip = True
+            patch.taper_from = 3
     export(animal, animal.groups, pelt, [("idle2", 63), ("stun", 39), ("alert", 37),
                                         ("call", 51), ("sniff", 57), ("rattle", 43)],
            {0: {"face": (3, 8), "scute": (6, 7), "eye": (4, 8), "socket": (4, 7), "paw": (3, 5),
                 "foreleg": (5, 6), "haunch": (5, 6)},
             1: {"eye": (3, 5), "socket": (3, 5), "face": (3, 6), "foreleg": (4, 4), "haunch": (4, 4)},
-            2: {"face": (2, 5), "foreleg": (3, 3), "haunch": (3, 3)},
-            3: {"scute": (2, 4), "hide": (3, 5), "face": (2, 4), "foreleg": (2, 3), "haunch": (2, 3)}})
+            2: {"face": (3, 7), "foreleg": (4, 4), "haunch": (4, 4), "hide": (4, 7),
+                "scute": (3, 5), "jaw": (2, 4), "socket": (3, 4), "eye": (3, 4),
+                "paw": (2, 4), "ear": (2, 3)},
+            3: {"scute": (2, 4), "hide": (3, 6), "face": (3, 5), "foreleg": (2, 3),
+                "haunch": (2, 3), "eye": (2, 4), "socket": (2, 4), "ear": (2, 3),
+                "jaw": (2, 4)}}, compact=True, compact_from=2)
     scute_icon()

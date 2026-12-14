@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Check Crescent Siege source budgets and optionally validate with cs-pack."""
 import argparse
+from collections import defaultdict
+from itertools import product
 import json
 from fnmatch import fnmatchcase
 from pathlib import Path
@@ -88,7 +90,7 @@ def check_material(material, low, high):
                 f"{texture}: expected a square {low}–{high} px texture, got {dimensions}")
 
 
-def character(path, npc_sizes, covered):
+def character(path, npc_sizes, covered, part_counts=None):
     entry = load_toml(source(path))
     player = path.startswith("chr/")
     if player:
@@ -138,18 +140,70 @@ def character(path, npc_sizes, covered):
                 lod = int(node["name"][-1])
                 require(lod not in lods, f"{part}: duplicate {node['name']}")
                 lods[lod] = primitives(document, node["mesh"])
+        counts = [0] * 4
         for lod, items in lods.items():
-            totals[lod] += sum(triangle_count(document, item) for item in items)
+            counts[lod] = sum(triangle_count(document, item) for item in items)
+            totals[lod] += counts[lod]
             if player:
                 for item in items:
                     material = document["materials"][item["material"]]["extensions"]["CS_material"]
                     check_material(material, 256, 512)
         require(lods.get(0), f"{part}: missing LOD 0 geometry")
+        if player and part_counts is not None:
+            part_counts[part] = tuple(counts)
+    check_totals(totals, minimum, maximum)
+
+
+def check_totals(totals, minimum, maximum):
     require(minimum <= totals[0] <= maximum,
             f"LOD 0 has {totals[0]} triangles, expected {minimum}–{maximum}")
     for lod, target in enumerate((0.60, 0.30, 0.12), start=1):
         require(abs(totals[lod] / totals[0] - target) <= 0.100000001,
                 f"LOD {lod} has {totals[lod]} triangles, expected about {target:.0%} of LOD 0")
+
+
+def outfit_pairs(items, looks, defaults):
+    """Each class can independently leave either clothing slot unequipped."""
+    by_body = {(r["model"], r["body"]): r["part"] for r in looks if "part" in r}
+    choices = defaultdict(set)
+    for item in items:
+        if item.get("slots") not in ([2], [3]):
+            continue
+        slot, = item["slots"]
+        for body in item.get("races", range(1, 9)):
+            asset = by_body.get((item.get("model"), body))
+            if asset is None:
+                continue
+            for calling in item.get("classes", range(1, 5)):
+                choices[body, calling, slot].add(asset)
+    pairs = set()
+    for body, parts in defaults.items():
+        for calling in range(1, 5):
+            uppers = choices[body, calling, 2] | {parts["upper"]}
+            lowers = choices[body, calling, 3] | {parts["lower"]}
+            pairs.update((body, upper, lower) for upper, lower in product(uppers, lowers))
+    return sorted(pairs)
+
+
+def check_outfit_budgets(part_counts):
+    items = load_toml(source("tables/items.toml"))["row"]
+    looks = load_toml(source("tables/item_looks.toml"))["row"]
+    folders = {}
+    for row in looks:
+        if "part" in row:
+            folder = Path(row["part"]).parent.parent
+            require(folders.setdefault(row["body"], folder) == folder, "conflicting outfit body paths")
+    defaults = {body: load_toml(source((folder / "base.cschr").as_posix()))["parts"]
+                for body, folder in folders.items()}
+    pairs = outfit_pairs(items, looks, defaults)
+    for body, upper, lower in pairs:
+        parts = dict(defaults[body], upper=upper, lower=lower)
+        counts = [part_counts[part] for part in parts.values()]
+        try:
+            check_totals([sum(level) for level in zip(*counts, strict=True)], 1500, 3000)
+        except ValueError as error:
+            raise ValueError(f"{upper} with {lower}: {error}") from error
+    print(f"ART-001: {len(pairs)} compatible outfit combinations checked at four mesh levels.")
 
 
 def rigid(path, covered, descriptor=None):
@@ -341,8 +395,11 @@ def main():
                   and path.startswith(("chr/", "npc/"))}
     for path in sorted(set(npc_sizes) - {path for path in characters if path.startswith("npc/")}):
         errors.append(f"{path}: NPC size entry does not name an NPC descriptor")
+    part_counts = {}
     for path in sorted(characters):
-        check(path, character, path, npc_sizes, covered)
+        check(path, character, path, npc_sizes, covered, part_counts)
+    if {"tables/items.toml", "tables/item_looks.toml"} <= files:
+        check("ART-001", check_outfit_budgets, part_counts)
 
     def plug(path):
         data = load_toml(source(path))

@@ -151,13 +151,34 @@ def pelt(a,p,s,t,rest,xyz,n):
 
 def animal(hart):
     c=QuarryAnimal(hart)
+    near={"face":(3,5),"haunch":(3,3),"foreleg":(3,3),"flag":(4,3),"eye":(2,3)}
+    middle={"face":(2,4),"haunch":(2,3),"foreleg":(2,3),"hide":(3,5)}
+    far={"hide":(3,5),"face":(3,4),"antler":(4,4)}
+    if not hart:
+        # Keep the short ears and broad digging pads distinct from
+        # the tapered snout when the individual claws disappear.
+        for p in c.patches:
+            if p.material in ("eye","nose","ear"):
+                p.limit=3
+            if p.material in ("foreleg","haunch"):
+                # A broad hip cap meets the eight-sided trunk even at full extension.
+                p.compact_tip=True
+                p.taper_from=3
+            if p.material in ("paw","ear","flag","ruff","muzzle","shovel"):
+                p.compact_root=p.compact_tip=True
+        near.update(hide=(5,7),ruff=(2,5),face=(4,6),eye=(2,4),paw=(2,3),
+                    muzzle=(2,3),shovel=(2,4))
+        middle.update(face=(4,6),haunch=(3,3),foreleg=(3,3),hide=(5,7),eye=(2,4),
+                      ear=(2,3),ruff=(2,4),flag=(3,4),nose=(2,4),jaw=(2,4),
+                      muzzle=(2,5),shovel=(2,5),paw=(2,4))
+        far.update(hide=(3,8),face=(3,6),eye=(2,4),ear=(2,3),nose=(2,3),foreleg=(1,4),haunch=(1,4),
+                   flag=(2,3),muzzle=(2,3),shovel=(2,4))
     export(c,c.groups,pelt,[("idle2",63),("stun",37),("alert",36),
                             ("call",51),("sniff",52),("shake",34)],
            {0:{"face":(4,7),"eye":(2,4),"foreleg":(5,4),"haunch":(5,4),"flag":(6,3),
                "shovel":(2,5),"paw":(2,3),"antler":(4,6),"hide":(4,8)},
-            1:{"face":(3,5),"haunch":(3,3),"foreleg":(3,3),"flag":(4,3),"eye":(2,3)},
-            2:{"face":(2,4),"haunch":(2,3),"foreleg":(2,3),"hide":(3,5)},
-            3:{"hide":(3,5),"face":(3,4),"antler":(4,4)}},durations={"run":24,"attack":27,"die":45})
+            1:near,
+            2:middle,3:far},compact_from=3 if hart else 2,durations={"run":24,"attack":27,"die":45})
 
 
 def worker(slug,trade,*,cloth=None,accessory=None,material_painter=None):

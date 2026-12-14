@@ -176,6 +176,8 @@ if __name__=="__main__":
     export(animal,animal.groups,paint,[("idle2",64),("stun",33),("rattle",36),("alert",29),
                                        ("forage",49),("fan",47)],
            {0:{"leg":(4,6),"shell":(4,10),"foot":(3,5),"horn":(3,4)},
-            1:{"leg":(4,4),"shell":(4,7)},2:{"leg":(3,4),"shell":(3,5)},
+            1:{"leg":(4,4),"shell":(4,7)},
+            2:{"leg":(3,4),"shell":(3,5),"foot":(2,3),"hide":(4,7),
+               "ruff":(3,5),"skull":(4,6),"snout":(3,4),"horn":(3,3)},
             3:{"foot":(2,3),"leg":(2,3),"shell":(2,4),"hide":(3,4),
-               "ruff":(2,4),"skull":(3,4),"snout":(2,4),"horn":(3,3)}},compact=True)
+               "ruff":(2,4),"skull":(3,4),"snout":(2,4),"horn":(3,3)}},compact=True,compact_from=2)

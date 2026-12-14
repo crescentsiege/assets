@@ -5,6 +5,7 @@ import tomllib
 import numpy as np
 
 from measure_quality import GLB
+from eye_contacts import CENTRES, check_eyes, intersects, lobes
 
 ROOT=Path(__file__).resolve().parents[1]
 PACKAGE=ROOT/"package"
@@ -176,6 +177,38 @@ def check_seated_fits():
     print(f"Sit and rise checked on {len(checked)} distinct fitted parts across {count} meshes.")
 
 
+def posed_patches(path, level, transforms):
+    """Yield bind bounds and posed triangles for each separate patch."""
+    model = GLB(PACKAGE / path)
+    mesh, = [n["mesh"] for n in model.doc["nodes"] if n.get("name") == f"lod{level}"]
+    primitive, = model.doc["meshes"][mesh]["primitives"]
+    positions, joints, weights = (np.array(model.array(primitive["attributes"][key]))
+                                  for key in ("POSITION", "JOINTS_0", "WEIGHTS_0"))
+    triangles = np.array(model.array(primitive["indices"])).reshape(-1, 3)
+    points = np.c_[positions, np.ones(len(positions))]
+    xyz = sum(np.einsum("ptkd,pd->tpk", transforms[idx, :, :3], points * weight[:, None])
+              for idx, weight in zip(joints.T, weights.T, strict=True) if weight.max() > 0)
+    for patch in lobes(positions, triangles):
+        yield positions[patch], xyz[:, patch]
+
+
+def check_leg_roots(desc, transforms, shoulder):
+    # A side view can hide an open gap between the leg root and the flank.
+    # The trunk is the longest upper patch along the spine. In the limb
+    # groups only legs reach shoulder height. Feet and claws sit below.
+    for level in range(4):
+        upper = posed_patches(desc["parts"]["upper"], level, transforms)
+        _, trunk = max(upper, key=lambda item: np.ptp(item[0][..., 2]))
+        for slot in ("hands", "feet"):
+            limbs = posed_patches(desc["parts"][slot], level, transforms)
+            legs = [posed for bind, posed in limbs if bind[..., 1].max() > shoulder]
+            assert len(legs) == 2, (slot, level)
+            for side, leg in enumerate(legs):
+                for frame, (body, limb) in enumerate(zip(trunk, leg, strict=True)):
+                    assert intersects(body, limb) or intersects(limb, body), (
+                        desc["skeleton"], "leg outside trunk", slot, side, level, frame)
+
+
 def check(asset):
     desc=read(PACKAGE/asset)
     skeleton=GLB(PACKAGE/desc["skeleton"])
@@ -265,6 +298,12 @@ def check(asset):
         check_contacts(skeleton,anim,tracks,clips,desc,("idle","walk","run","ripple_breath"))
     if asset.split("/")[1] in ("wick-otter","tidecrest-otter","sillback"):
         check_contacts(skeleton,anim,tracks,clips,desc,("idle","walk","run"))
+    name = asset.split("/")[1]
+    shoulder = {"chalk-burrower": .21, "fanfoot-skater": .39}
+    if name in shoulder:
+        check_leg_roots(desc, skin_transforms(skeleton, anim, tracks), shoulder[name])
+    if name in CENTRES:
+        check_eyes(name, PACKAGE / desc["parts"]["head"])
     print(f"{asset} · {len(joints)} animated joints · {len(clips)} distinct motions · {len(poses)} frames")
 
 

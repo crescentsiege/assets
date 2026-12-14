@@ -140,15 +140,16 @@ class ScaleBack(Runner):
         self.lobe('trunk','shell',(0,.85,0),(.69,.64,1.20),2.6,24)
         self.lobe('skull','snout',(0,.825,1.03),(.41,.30,.55),2.2)
         self.joint("jaw","skull",(0,.742,1.025))
-        self.lobe("jaw","jaw",(0,.612,1.23),(.344,.117,.349),1.51,16,2)
+        self.lobe("jaw","jaw",(0,.612,1.23),(.344,.117,.349),1.51,16,3)
         for side in (-1,1):
             brow=f"ear_{side}"
             self.joint(brow,"skull",(side*.29,.96,1.21))
-            self.lobe(brow,'brow',(side*.292,1.064,1.252),(.149,.105,.175),1.1,12,2)
-            self.lobe("skull","socket",(side*.264,.948,1.283),(.137,.113,.143),1.64,14,2)
+            self.lobe(brow,'brow',(side*.292,1.064,1.252),(.149,.105,.175),1.1,12,3)
+            self.lobe("skull","socket",(side*.264,.948,1.283),(.137,.113,.143),1.64,14,3)
             eye=f"eye_{side}"
             self.joint(eye,"skull",(side*.308,.951,1.322))
-            self.lobe(eye,'eye',(side*.308,.951,1.322),(.089,.084,.094),2.12,14,2)
+            self.lobe(eye,'eye',(side*.308,.951,1.322),(.089,.084,.094),2.12,14)
+            self.patches[-1].limit=3  # Keep the iris above its socket at distance.
         self.groups={"upper":self.patches[:1],"head":self.patches[1:],"lower":[],"hands":[],"feet":[]}
         for j in range(4):
             z=.66-j*.42
@@ -156,7 +157,7 @@ class ScaleBack(Runner):
             key=f"plate_{j}"
             self.joint(key,'trunk',(0,1.17,z-.20))
             self.tube(key,'plate',[(0,1.1,z-.22),(0,1.26,z-.11),(0,1.25,z+.07),(0,1.16,z+.20)],
-                      [(w*.85,.16),(w,.29),(w,.24),(w*.88,.14)],1.85,18,3 if j in (0,2) else 2)
+                      [(w*.85,.16),(w,.29),(w,.24),(w*.88,.14)],1.85,18,3)
             self.groups["upper"].append(self.patches[-1])
         tail=[(0,.83,-.76),(0,.76,-1.01),(0,.67,-1.25),(.051,.572,-1.48),
               (.13,.50,-1.65),(.201,.47,-1.83),(.27,.46,-1.91)]
@@ -237,7 +238,13 @@ if __name__=='__main__':
            {0:{"shell":(7,14),"snout":(6,11),"plate":(3,10),"eye":(5,10),"socket":(4,8),
                "foreleg":(5,7),"haunch":(5,7),"tail":(6,8),"paw":(3,6)},
             1:{"eye":(4,7),"socket":(3,6),"foreleg":(4,5),"haunch":(4,5),"tail":(5,5)},
-            2:{"foreleg":(3,4),"haunch":(3,4),"tail":(4,4)},
-            3:{"foot":(2,3),"shell":(3,6),"snout":(2,4),"tail":(3,4)}})
+            # Each overlapping plate needs both shoulders and the turn
+            # down to the next plate. Keep the brow above the eye socket.
+            2:{"shell":(7,12),"snout":(5,9),"jaw":(3,6),"plate":(3,9),
+               "brow":(3,5),"eye":(4,7),"socket":(4,6),"foreleg":(4,6),
+               "haunch":(4,6),"tail":(5,6),"paw":(3,5)},
+            3:{"shell":(5,8),"snout":(4,6),"jaw":(3,4),"plate":(3,5),
+               "brow":(3,4),"eye":(3,6),"socket":(3,4),"foreleg":(3,4),
+               "haunch":(3,4),"tail":(4,5),"paw":(3,4)}},compact=True,compact_from=2)
     worker('ore-measurer','quest-giver',cloth=(86,103,112))
     worker('pump-fitter','smith',cloth=(141,94,63))

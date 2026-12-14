@@ -1,5 +1,5 @@
 """Skin, unwrap and simplify sculpted surfaces with a shared texel scale per part."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from math import pi
 import numpy as np
 from assetlib import Mesh
@@ -22,6 +22,10 @@ class Patch:
     hem_follow: float = 0
     split_robe: bool = False
     robe_thigh: int | None = None
+    compact_tip: bool = False
+    compact_root: bool = False
+    taper_from: int = 2
+    single_section: object = None
 
     def __post_init__(self):
         p=self.xyz
@@ -158,7 +162,7 @@ def layout(patches,size=512):
     return fit(lo)
 
 
-def resolutions(slots,lod,triangle_budget=None,minimums=None):
+def resolutions(slots,lod,triangle_budget=None,minimums=None,*,patch_minimums=None):
     patches=[p for group in slots.values() for p in group if lod<=p.limit]
     target=(2992,1794,900,364)[lod] if triangle_budget is None else triangle_budget
     counts=[[1,3 if p.closed else 1] for p in patches]
@@ -168,9 +172,11 @@ def resolutions(slots,lod,triangle_budget=None,minimums=None):
         for n,p in zip(counts,patches):
             r,c=minimum.get(p.material,(1,n[1]))
             n[:]=[min(r,p.nrow),max(n[1],min(c,p.ncol))]
-    if minimums:
+    if minimums or patch_minimums:
+        by_material=minimums or {}
+        by_patch=patch_minimums or {}
         for n,p in zip(counts,patches):
-            r,c=minimums.get(p.material,(1,n[1]))
+            r,c=by_patch.get(id(p),by_material.get(p.material,(1,n[1])))
             n[0]=max(n[0],min(r,p.nrow))
             n[1]=max(n[1],min(c,p.ncol))
     def cost(p,r,c): return c*(2*r+sum(p.ends))
@@ -197,11 +203,13 @@ def atlas_uv(rect,s,t):
     return ((x+.5+s*(w-1))/512,(y+.5+t*(h-1))/512)
 
 
-def assemble(patches,rects,resolution,*,compact=False):
+def assemble(patches,rects,resolution,*,compact=False,lod=0):
     mesh=Mesh()
     for i,p in enumerate(patches):
         if id(p) not in resolution: continue
         r,c=resolution[id(p)]
+        if r==1 and lod>=2 and p.single_section is not None:
+            p=replace(p,xyz=p.single_section(p.xyz.copy(),lod))
         rows=p.cuts(r,0)
         cols=p.cuts(c,1)
         start=len(mesh.positions)
@@ -215,18 +223,35 @@ def assemble(patches,rects,resolution,*,compact=False):
         if compact and p.closed and all(p.ends) and r>=2:
             widths=np.linalg.norm(np.diff(p.xyz[[0,-1]],axis=1),axis=2).sum(axis=1)
             poles=widths.max()<.15*p.width
-        rings=rows[1:-1] if poles else rows
+        # A tapered toe has an open root at the heel. Keep its broad
+        # contact ring and close only the opposite end with a pole.
+        # Thin appendages can taper into a joint instead. A single
+        # root on a leg leaves the whole toe ring in ground contact.
+        taper=compact and lod>=p.taper_from and r>=2
+        # A flattened wing can close at both ends even if its root
+        # section is too wide for the automatic lobe rule.
+        if taper and p.compact_root and p.compact_tip:
+            poles=True
+        root_pole=poles or (taper and p.compact_root and not p.ends[1])
+        # A one-segment feeler can keep its full root and cap with a
+        # single tip inside the lamp. Leave its base disc in the atlas.
+        cone=(compact and lod>=p.taper_from and r==1 and p.compact_tip
+              and not p.compact_root and all(p.ends))
+        tip_pole=poles or cone or (taper and p.compact_tip and not p.ends[0])
+        rings=rows[int(root_pole):len(rows)-int(tip_pole)]
         for row in rings:
             for col in cols:
                 vertex(row,col,p.normals[row,col],atlas_uv(rects[i,0],p.ring_u[row,col],p.v[row]))
-        if poles:
-            for end,row in enumerate((rows[0],rows[-1])):
+        if root_pole or tip_pole:
+            for end,enabled in enumerate((root_pole,tip_pole)):
+                if not enabled: continue
+                row=rows[-1] if end else rows[0]
                 center=p.xyz[row,:-1].mean(axis=0)
                 axis=unit(p.normals[row,:-1].mean(axis=0))
                 joint,weight=p.influences(p.rest[row,:-1].mean(axis=0))
                 uv=atlas_uv(rects[i,0],.5,p.v[row])
                 tip=mesh.vertex(center,axis,uv,joint,weight)
-                first=start+end*(r-2)*(c+1)
+                first=start+end*(len(rings)-1)*(c+1)
                 for a in range(first,first+c):
                     mesh.indices.extend((tip,a,a+1) if end else (tip,a+1,a))
         for h in range(len(rings)-1):
@@ -234,10 +259,10 @@ def assemble(patches,rects,resolution,*,compact=False):
                 a=start+h*(c+1)+k
                 b=a+c+1
                 mesh.indices.extend((a,a+1,b+1,a,b+1,b))
-        if poles: continue
+        if (root_pole or tip_pole) and not cone: continue
         j=0
         for end,enabled in enumerate(p.ends):
-            if not enabled: continue
+            if not enabled or (cone and end): continue
             j+=1
             row=rows[-1] if end else 0
             ring=p.xyz[row,:-1]

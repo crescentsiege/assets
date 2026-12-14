@@ -45,10 +45,15 @@ def sculpt(c):
             for z,x in ((1.069,.143),(1.119,.117),(1.172,.092)):
                 c.point("skull","fang",(side*x,.693,z),(side*(x+.007),.617,z+.013),.021,1.8)
     if key=="slateback-boar":
-        c.patches=[p for p in c.patches if p.material not in {"snout","nostril"}]
+        c.patches=[p for p in c.patches if p.material not in {"snout","nostril","horn"}]
         c.tube("skull","tusk-snout",[(0,.458,.651),(0,.452,.734),(0,.446,.805),(0,.451,.837)],
                [(.127,.11),(.128,.093),(.114,.081),(.108,.076)],2.8,16)
         for side in (-1,1):
+            # Start inside the narrowest muzzle ring even at the far
+            # mesh. Both the socket and the tip turn with the skull.
+            c.tube("skull","horn",[(side*.034,.444,.718),(side*.149,.417,.780),
+                                   (side*.221,.478,.857),(side*.256,.562,.896)],
+                   [(.047,.036),(.043,.031),(.025,.017),(.004,.003)],1.7,10)
             c.lobe("skull","nostril",(side*.054,.462,.840),(.022,.022,.009),2,10,2)
     if key=="waxwing-moth":
         c.patches=[p for p in c.patches if p.material!="wing"]

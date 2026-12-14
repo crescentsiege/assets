@@ -31,6 +31,9 @@ class Drake(Runner):
             name=old.rig[p.skin(None)[0][0]][0]
             if name.startswith(("leg_","tail")) or p.material=="crest":
                 continue
+            # The far silhouette benefits more from both full jaws than six small teeth.
+            if p.material=="fang":
+                p.limit=2
             if p.material=="jaw":
                 name="jaw"
             if p.material=="fin":
@@ -109,4 +112,6 @@ if __name__=="__main__":
            {0:{"foreleg":(5,6),"haunch":(5,7),"tail":(6,9),"paw":(3,6)},
             1:{"foreleg":(5,5),"haunch":(5,5),"tail":(5,6)},
             2:{"foreleg":(4,4),"haunch":(4,4),"tail":(4,4)},
-            3:{"hide":(3,5),"skull":(3,4),"ruff":(2,4),"tail":(3,4)}})
+            3:{"hide":(5,8),"skull":(5,8),"ruff":(3,5),"tail":(4,5),
+               "jaw":(3,4),"upper-jaw":(3,5),"fin":(2,3),
+               "brow":(3,4),"paw":(2,4)}},compact=True)

@@ -4,6 +4,7 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 
 python3 tools/test_measure_quality.py
 python3 tools/test_quality_floors.py
+python3 tools/test_outfit_budgets.py
 python3 tools/check_reach.py
 python3 tools/check_budgets.py "$@"
 python3 tools/check_clips.py

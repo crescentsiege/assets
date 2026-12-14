@@ -97,7 +97,7 @@ class Runner(Creature):
         self.groups["lower"].append(tail)
         self.legs_and_paws(width,depth,h,r,sole)
 
-    def legs_and_paws(self,width,depth,h,r,sole,digits=None):
+    def legs_and_paws(self,width,depth,h,r,sole,digits=None,*,root_inset=None):
         self.chains={}
         for side in (-1,1):
             for rear in (False,True):
@@ -115,6 +115,10 @@ class Runner(Creature):
                 self.joint(limb+"_ankle",limb+"_knee",ankle)
                 self.joint(limb+"_pad",limb+"_ankle",paw)
                 rings=[hip,np.mean([hip,knee],0),knee,np.mean([knee,ankle],0),ankle,paw]
+                if root_inset:
+                    # A wide stance can put the hip pivot outside the flank.
+                    # Seat the shoulder ring inside without moving the joint or foot.
+                    rings[0]=(x-side*root_inset[int(rear)],h,z)
                 girth=[1.67,1.68,1,.75,.62,.55] if rear else [1.25,1.31,1,.69,.62,.57]
                 self.tube(limb,"haunch" if rear else "foreleg",rings,
                           [(r*w,r*w*(1.24 if i<=2 else 1)) for i,w in enumerate(girth)],1.67)
@@ -265,14 +269,31 @@ def build(key):
     crests=[p for p in animal.patches if p.material=="crest"]
     for p in crests[1::2]:
         p.limit=2
+    # Keep at least one middle ring on the pads, jaw and ruff.
+    # The ram needs a wider brow to carry its horns. The vixen
+    # needs more sections along its long brush than the docked tails.
+    middle={"foreleg":(3,4),"haunch":(3,4),"tail":(3,4),
+            "jaw":(2,4),"hide":(5,7),"ruff":(2,4)}
+    far={"foreleg":(2,3),"haunch":(2,3),"tail":(2,3),"paw":(2,3),
+         "hide":(3,5),"ruff":(2,4),"skull":(3,5),"snout":(2,3)}
+    if key=="bramble-vixen":
+        middle.update(paw=(3,4),tail=(5,4),skull=(4,7),snout=(2,4))
+        far.update(skull=(2,4),ruff=(2,3),tail=(3,3),snout=(2,4))
+    elif key=="scree-ram":
+        middle.update(paw=(3,4),hide=(6,9),ruff=(2,5),skull=(6,9),
+                      horn=(6,4),snout=(2,5),foreleg=(4,4),haunch=(4,4))
+        far.update(horn=(5,4),hide=(4,6),snout=(2,5),tail=(3,3))
+    else:
+        # Keep the upward turn of the tusks in the smallest silhouette.
+        middle.update(paw=(2,4),skull=(5,8),horn=(3,3))
+        middle["tusk-snout"]=(2,5)
+        far.update(horn=(2,3))
+        far["tusk-snout"]=(2,3)
     export(animal,animal.groups,paint,[("idle2",72),("stun",36),("alert",34),
                                        ("call",59),("sniff",56),("shake",32)],
            {0:{"foreleg":(5,6),"haunch":(5,7),"tail":(6,6),"paw":(3,5),"ear":(2,5)},
             1:{"foreleg":(4,4),"haunch":(4,5),"tail":(5,4),"paw":(2,4)},
-            2:{"foreleg":(3,4),"haunch":(3,4),"tail":(3,4)},
-            3:{"foreleg":(2,3),"haunch":(2,3),"tail":(2,3),"paw":(2,3),
-               "hide":(3,5),"ruff":(2,3 if key=="bramble-vixen" else 4),
-               "horn":(5,4) if key=="scree-ram" else (1,3),"skull":(2,4),"snout":(2,3),"tusk-snout":(2,3)}})
+            2:middle,3:far})
 
 
 if __name__=="__main__":

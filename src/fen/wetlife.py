@@ -25,14 +25,17 @@ class Gnat(Creature):
         self.lobe('skull','face',(0,.44,.19),(.106,.092,.10),1.54)
         for side in (-1,1):
             self.lobe('skull','eye',(side*.068,.463,.258),(.051,.052,.047),1.36,10)
+            self.patches[-1].limit=3  # Preserve the eye between the feeler roots.
             stem=f"stem_{side}"
             club=f"club_{side}"
             a,b,c=(side*.05,.49,.24),(side*.131,.64,.309),(side*.15,.695,.35)
             self.joint(stem,'skull',a)
             self.joint(club,stem,b)
-            self.tube(stem,'feelers',[a,b,c],[(.018,.02),(.011,.011),(.007,.007)],1,8,2)
+            self.tube(stem,'feelers',[a,b,c],[(.018,.02),(.011,.011),(.007,.007)],1,8,3)
+            self.patches[-1].compact_tip=True
+            self.patches[-1].taper_from=3
             self.patches[-1].skin=hinge(self.index[stem],self.index[club],.62,.042)
-            self.lobe(club,'light',c,(.029,.037,.032),1.1,10,1)
+            self.lobe(club,'light',c,(.029,.037,.032),1.1,10,3)
         self.groups={"upper":self.patches[:1],"head":self.patches[1:],"hands":[],"feet":[]}
         self.joint("belly","trunk",(0,.42,-.11))
         self.joint("tail","belly",(0,.38,-.29))
@@ -48,6 +51,10 @@ class Gnat(Creature):
                                  (side*.49,.60,-.12),(side*.64,.60,-.17)],
                       [(.025,.019),(.167,.022),(.179,.018),(.151,.013),(.018,.008)],2.4,18)
             wing=self.patches[-1]
+            # Close both ends of the wing at the last switch. Preserve
+            # both lights and the front legs as they fold in recoil.
+            wing.compact_root=wing.compact_tip=True
+            wing.taper_from=3
             wing.rest=wing.xyz.copy()
             wing.rest[...,1]=abs(wing.xyz[...,0])
             wing.skin=hinge(self.index[fan],self.index[fan+"_tip"],.38,.114)
@@ -58,7 +65,9 @@ class Gnat(Creature):
                 leg=f"leg_{side}_{i}"
                 self.joint(leg,"trunk",hip)
                 self.joint(leg+"_shin",leg,knee)
-                self.tube(leg,"leg",[hip,knee,toe],[(.019,.016),(.017,.014),(.008,.008)],1,8,2 if i==1 else 3)
+                self.tube(leg,"leg",[hip,knee,toe],[(.019,.016),(.017,.014),(.008,.008)],1,8,3)
+                self.patches[-1].compact_root=i!=0
+                self.patches[-1].taper_from=3
                 self.patches[-1].skin=hinge(self.index[leg+"_shin"],self.index[leg],.28,.09)
                 self.groups["feet"].append(self.patches[-1])
 
@@ -244,9 +253,11 @@ if __name__=='__main__':
     export(gnat,gnat.groups,wet,extras,
            {0:{"eye":(3,6),"leg":(2,4),"wing":(4,9),"carapace":(5,9),"abdomen":(4,6),
                "face":(4,7),"feelers":(2,3),"light":(2,4)},
-            1:{"eye":(2,4),"wing":(4,5),"leg":(2,3),"abdomen":(4,4)},
-            2:{"face":(3,4),"carapace":(3,6),"wing":(3,4),"leg":(2,3),"eye":(2,3)},
-            3:{"carapace":(3,5),"face":(3,5),"wing":(3,5),"leg":(2,3)}},compact=True,compact_from=2)
+            1:{"eye":(2,4),"wing":(4,5),"leg":(2,3),"abdomen":(4,4),"light":(2,3)},
+            2:{"face":(4,5),"carapace":(4,7),"wing":(4,5),"leg":(2,3),
+               "abdomen":(4,4),"eye":(2,4),"light":(2,3)},
+            3:{"carapace":(2,6),"face":(3,4),"eye":(2,4),
+               "wing":(3,4),"leg":(2,3),"light":(2,3),"feelers":(1,3)}},compact=True,compact_from=2)
     fen=Fenback()
     export(fen,fen.groups,wet,extras,
            {0:{"eye":(5,9),"ridge":(4,8),"web":(2,6),"skin":(5,7),"flank":(7,14),"lip":(2,8)},

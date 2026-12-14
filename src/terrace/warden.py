@@ -32,6 +32,11 @@ def cut(body,kit):
         upper.append(shell(left if kit.solar else right, .58, .96, .064, cap))
         upper.append(shell(chest, .15, .70, .044, 'cuirass', start=-.70, stop=.70))
     else:
+        # The larger cape covers the short inner collar. Drop the
+        # inner layer first so the two rims do not cross at distance.
+        for layer in upper:
+            if layer.finish=='lining':
+                layer.limit=1
         # The choir's rounded shoulder cape has a scalloped lower edge.
         def scallop(angle, height, xyz, rest):
             drop = (.032+.025*np.cos(8*angle))*(1-height)

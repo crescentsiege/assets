@@ -23,6 +23,13 @@ class Waxwing(Creature):
                     (side is None or p.xyz[...,0].mean()*side>0)]
             patch.skin=skin
             self.patches.append(patch)
+            if material=="horn":
+                patch.limit=3
+            if material in ("forewing","hindwing"):
+                # Follow the leading and trailing edges on each side
+                # of the flex joint. Close the wing at the body and tip.
+                patch.compact_root=patch.compact_tip=True
+                patch.taper_from=3
             self.groups[part].append(patch)
 
         self.joint("trunk","root",(0,.72,0))
@@ -163,5 +170,7 @@ if __name__=="__main__":
                                       ("alight",65),("nectar",44),("signal",32)],
            {0:{"forewing":(5,8),"hindwing":(5,7),"horn":(3,3),"leg":(2,3)},
             1:{"forewing":(5,5),"hindwing":(5,5),"horn":(3,3),"leg":(2,3)},
-            2:{"forewing":(4,4),"hindwing":(3,4),"leg":(2,3)},
-            3:{"leg":(2,3),"forewing":(3,3),"hindwing":(3,3)}})
+            2:{"forewing":(4,4),"hindwing":(3,4),"leg":(2,3),"horn":(2,3),
+               "hide":(2,4),"skull":(3,4),"ruff":(2,3)},
+            3:{"leg":(2,3),"forewing":(3,4),"hindwing":(3,4),"horn":(2,3),
+               "hide":(2,4),"skull":(3,3)}},compact=True,compact_from=2)

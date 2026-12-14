@@ -38,7 +38,7 @@ def export(creature, groups, paint, extras, minimums=None, durations=None, *, co
         rects={(i-offset,j):r for (i,j),r in chart.items() if offset<=i<offset+len(group)}
         name=("body" if slot=="upper" else slot)+".part.glb"
         write_part(folder/name,prefix+"/hide.ktx2",rig,
-                   lambda lod:assemble(group,rects,levels[lod],compact=compact and lod>=compact_from))
+                   lambda lod:assemble(group,rects,levels[lod],lod=lod,compact=compact and lod>=compact_from))
         parts.append(f'{slot} = "{prefix}/{name}"')
         offset+=len(group)
 

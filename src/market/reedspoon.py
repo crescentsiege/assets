@@ -230,12 +230,26 @@ def piping():
 
 if __name__=='__main__':
     bird=Reedspoon()
+    # Preserve the curve at the elbow and the widened end of the bill.
+    # Keep the crest and both eyes while retaining the bent legs and splayed feet.
+    for patch in bird.patches:
+        if patch.material in ("eye","crest"):
+            patch.limit=3
+        if patch.material=="shank":
+            patch.compact_root=True
+            patch.taper_from=3
+        if patch.material in ("throat","feather","bill","crest"):
+            patch.compact_root=patch.compact_tip=True
+            patch.taper_from=2
     export(bird,bird.groups,plumage,[("idle2",66),("stun",41),("alert",32),
                                       ("call",47),("preen",65),("shake",31)],
            {0:{"eye":(2,5),"face":(4,8),"throat":(4,6),"bill":(4,6),"spoon":(3,5),
                "shank":(4,4),"toe":(2,3),"feather":(4,5),"back-plumage":(5,9)},
-            1:{"face":(3,6),"throat":(3,4),"bill":(4,4),"shank":(4,3),"feather":(3,4)},
-            2:{"face":(3,5),"back-plumage":(4,7),"bill":(3,4),"shank":(2,3)},
-            3:{"back-plumage":(4,6),"face":(3,5),"bill":(2,4),"shank":(2,3),"toe":(2,3)}},compact=True)
+            1:{"face":(4,6),"eye":(2,4),"back-plumage":(4,8),"covert":(2,3),"spoon":(2,3),
+               "fan":(2,3),"toe":(2,3),"crest":(2,3),"throat":(3,4),"bill":(4,4),"shank":(4,3),"feather":(3,4)},
+            2:{"face":(4,6),"back-plumage":(4,7),"bill":(4,4),"shank":(2,3),"eye":(2,4),
+               "throat":(4,4),"feather":(4,4),"crest":(2,3)},
+            3:{"back-plumage":(4,5),"face":(3,6),"bill":(4,3),"shank":(2,3),"toe":(1,3),
+               "throat":(3,3),"feather":(3,3),"eye":(2,3),"crest":(2,3)}},compact=True,compact_from=2)
     icons()
     piping()

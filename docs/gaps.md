@@ -43,6 +43,42 @@
 - [x] Retain the webbed toes of both skippers and the feet of both waders in the far mesh. Compare the same contact frames at all four levels for every creature.
 - [x] Carry the three central sails, webbing and eye contours through the last detail switch on the fenback. Retain the gnat’s wing bend and the lantern’s hanging beads.
 - [x] Preserve the broad stone chest and shoulder blocks on both wardens at the last draw distance.
+- [x] Keep the otter and fanfoot bodies broad between the near and far meshes. Compare idle and run from the same angle through both changes.
+- [x] Check the head and body under the raised wings of all three moths in profile. Preserve their width through both distant meshes.
+- [x] Keep the gnat’s eye sockets, the lights on the feelers and the curve of the wings through the middle distance.
+- [x] Support the crawler’s feelers and jaws, the sillback’s spines and the scale-back’s eyes on rounded surfaces at the middle distance.
+- [x] Keep the pool drakes’ moving dorsal crests seated on the back and tail. Support the cheek fans with a full head and jaw in the far mesh.
+- [x] Preserve shoulders, joint bends, hair and hems on the eight base bodies and 32 starter fits at the two longest distances. Keep the picking mesh stable.
+- [x] Preserve the bends in the sleeves and trousers of the 232 interchangeable ferry and field outfits. Check the combined costs of upper and lower parts on each body.
+- [x] Check every compatible upper and lower clothing pair, including one starter piece worn with default clothing, against the four triangle budgets.
+- [x] Seat each boar tusk inside the muzzle on all four meshes. Keep the hoof pads in the middle silhouette. Compare the hit pose, the run and ground contact on all three coats.
+- [x] Round the middle vixen paws and ram hooves. Keep the brush and the ram brow at the last switch. Compare idle, run and hit at every level on all four coats.
+- [x] Carry four jointed primaries per wing into the far kite. Compare the leading and trailing edges in flight and after a hit, then check all four meshes through landing.
+- [x] Retain the eyes and broad backs of both skippers at distance. Keep the webbing in contact with the ground through the jump and landing.
+- [x] Preserve all six legs and both luminous feelers on the lamp gnat. Check the closest three meshes for changes and compare all landing frames.
+- [x] Keep the clubbed antennae of the Waxwing, Ashglass and Mosswing moths visible through the final bank. Compare all four silhouettes and landing contacts.
+- [x] Keep the outlet drake’s eyes, jaw and seven crests visible at all three reductions. Check the tail and feet in profile, running and recoiling.
+- [x] Retain all four scales, eyes and rounded jaw on the Scale-back. Check both distant switches and the lowest point in every clip.
+- [x] Keep the full pads through the first otter switch and the knee bends and ear outlines through the last. Compare the two dive cycles frame by frame.
+- [x] Keep the swept crowns, eyes, wing folds and long bills on both waders at distance. Check the neck curves in profile and sample both birds through the full timeline.
+- [x] Show all eight ochre spines at distance on the Sillback. Check the eye and cheek triangles and their skin weights on both otters, the Sillback and both waders.
+- [x] Keep both lamps, both eyes and all six legs connected in the gnat’s far recoil. Compare all 39 landing frames and check the point of each feeler.
+- [x] Check the digging pads, short ears and eye contact through the last burrower switch. Check all four leg roots against the moving trunk in every clip.
+- [x] Check the Fanfoot Skater’s leg roots, webbing, gill flaps and turning eyes through a heel sweep. Inspect the contact with the flank at all four mesh levels.
+- [x] Check all five Chimeback plates against the trunk and each other through the shell brace and rattle. Keep both ears, sockets, eyes and the jaw.
+- [x] Check both wardens in motion at four distances. Keep the fingers in the middle mesh and the two crown stones, full wrists and lit eyes in the far mesh.
+
+### Player detail review
+
+Run `python3 tools/review_creature_lods.py --players --output out/player-review lunar-elf-f-stillwater solar-beast-m-base` with the native viewer on a display. Use a body name with hyphens, followed by `-base` or a hyphen and the outfit directory name. Omit the names to capture every fit.
+
+Each row compares the same idle, running or seated pose at all four mesh levels. Look for a sleeve losing contact with the shoulder, a panel disappearing at knee height or a lock of hair collapsing into a line. The inspection and overlap measurements work as described below.
+
+### Creature detail review
+
+Run `python3 tools/review_creature_lods.py --output out/creature-review` with the native viewer on a display. Append one or more folder names such as `tidecrest-otter fanfoot-skater` for a subset. The first run makes a separate inspection package. The next capture reuses that release when the inputs and packer match.
+
+Each `levels.jpg` shows idle, run and hit at the same frame and camera across all four authored meshes. The inspection package promotes each level by swapping node names. This tests geometry independently of runtime distance selection. Percentages show foreground intersection divided by union with level zero. Check visible breaks between the head, body and limbs. Thin wings and feelers can lower the score even when the body is intact. See `silhouettes.json` for screen area, overlap and the bounds of every separate region. Inspect even small clusters near eyes, feet and wing tips. Single pixels can be thin tips separated by rasterization. For the ferry otters, Sillback and waders, `tools/check_articulation.py` also checks that each eye crosses the cheek surface and shares the same rigid joint at all four levels.
 
 ### Outfit cameras
 

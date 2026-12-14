@@ -35,6 +35,17 @@ class Warden(Creature):
         def block(part,bone,mat,x,y,z,w,h,d,limit=3):
             self.tube(bone,mat,[(x,y+h*t,z) for t in (0,.14,.79,1)],
                       [(w*u,d*u) for u in (.76,1,.974,.73)],1.4,8,limit)
+            # When only the two end rings remain, joining the narrow
+            # bevels pinches the entire shaft. Keep the broad faces.
+            def simplify(xyz,lod):
+                xyz[0,:,::2]=xyz[1,:,::2]
+                xyz[-1,:,::2]=xyz[-2,:,::2]
+                if lod==3 and bone.endswith("_hand"):
+                    # Include the curled fingertips in the fist silhouette.
+                    xyz[0,:,1]-=.097
+                    xyz[0,:,2]+=.039
+                return xyz
+            self.patches[-1].single_section=simplify
             self.groups[part].append(self.patches[-1])
 
         self.joint("hip","root",(0,1.11,0))
@@ -60,7 +71,7 @@ class Warden(Creature):
             self.joint(brow,"skull",(side*.14,2.248,.241))
             block("head",brow,"stone",side*.148,2.174,.324,.184,.136,.131)
             block("head","skull","ember",side*.114,2.095,.36,.082,.078,.034)
-            block("head","skull","slab",side*.256,2.227,.078,.093,.235,.139,2)
+            block("head","skull","slab",side*.256,2.227,.078,.093,.235,.139,3)
         for side in (-1,1):
             shoulder=f"shoulder_{side}"
             arm=f"arm_{side}"
@@ -76,7 +87,7 @@ class Warden(Creature):
             for i in range(3):
                 digit=f"finger_{side}_{i}"
                 self.joint(digit,arm+"_hand",(side*(.507+.134*i),.841,.192))
-                block("hands",digit,"slab",side*(.507+.134*i),.674+.028*(i%2),.179,.078,.198,.114,1)
+                block("hands",digit,"slab",side*(.507+.134*i),.674+.028*(i%2),.179,.078,.198,.114,2)
         self.chains={}
         for side in (-1,1):
             leg=f"leg_{side}"
@@ -187,4 +198,5 @@ if __name__=="__main__":
     animal.anatomy()
     export(animal,animal.groups,paint,[("idle2",76),("stun",46),("signal",58),
                                       ("wake",64),("listen",45),("kneel",56)],
-           {3:{"slab":(2,4),"stone":(1,4)}})
+           {2:{"slab":(1,6),"stone":(1,6),"socket":(1,5),"ember":(1,4)},
+            3:{"slab":(1,4),"stone":(1,4),"socket":(1,4),"ember":(1,4)}})

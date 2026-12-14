@@ -150,7 +150,7 @@ def bind_rig(body):
 
 def player_pick(body, rig, slots, resolution, base):
     # Keep character picking on the shared skeleton when the visible outfit changes.
-    # Combine the lowest authored meshes into one skinned primitive for ray queries.
+    # Use a fixed simplification for ray queries so visual detail changes leave picking stable.
     hull = Mesh()
     for patches in slots.values():
         part = assemble(patches, layout(patches), resolution)
@@ -168,6 +168,37 @@ def player_pick(body, rig, slots, resolution, base):
     folder = PACKAGE / "chr" / body.path
     glb.write(folder / "pick.part.glb")
     (folder / "player.cschr").write_text(f'collision = "chr/{body.path}/pick.part.glb"\n' + base)
+
+
+def body_levels(slots):
+    # A single strip from the neck to the waist cuts off both shoulders.
+    # Keep rings at the widest sections and at the elbow and knee bends.
+    far={"face":(4,6),"horn":(2,3),"nosepad":(2,4),
+         "bodice":(4,6),"mantle":(2,6),"sleeve":(3,4),"skirt":(2,6),
+         "denim":(3,4),"linen":(3,4),"sash":(1,5)}
+    # Keep existing middle-distance detail in the hair, boots and hands
+    # when adding rows to the larger surfaces.
+    middle=resolutions(slots,2)
+    bends={**far,"bodice":(5,8),"sleeve":(4,5),
+           "denim":(4,5),"linen":(4,5),"skirt":(3,8)}
+    for panels in slots.values():
+        for p in panels:
+            if id(p) in middle and p.material in bends:
+                r,c=middle[id(p)]
+                rows,cols=bends[p.material]
+                middle[id(p)]=[max(r,min(rows,p.nrow)),max(c,min(cols,p.ncol))]
+    # A long open lock needs the ridge between the hairline and the tip.
+    locks={id(p):(2,2) for p in slots["hair"] if not p.closed}
+    # Let the wide vamp carry the foot at the last distance. Separate
+    # toe tips and the little finger can disappear at this scale.
+    distant=slots.copy()
+    distant["feet"]=[p for p in slots["feet"] if p.material!="toehide"]
+    digits=[p for p in slots["hands"] if p.material=="finger"]
+    dropped={id(p) for p in digits[4::5]}
+    distant["hands"]=[p for p in slots["hands"] if id(p) not in dropped]
+    far.update({"toe":(2,3),"foot":(2,4),"boot":(2,3),"shin":(2,3)})
+    return [resolutions(slots,0),resolutions(slots,1),middle,
+            resolutions(distant,3,480,minimums=far,patch_minimums=locks)]
 
 
 def build(key):
@@ -190,7 +221,7 @@ def build(key):
     if key==owner:
         write_motion(folder, rig, clips(), partial(motion, stride_scale=body.stride), body.stride, starter=True)
     slots=Workshop(body).slots
-    levels=[resolutions(slots,lod) for lod in range(4)]
+    levels=body_levels(slots)
     for slot,patches in slots.items():
         rects=layout(patches)
         write_part(folder/f"{slot}.part.glb",f"chr/{body.path}/{slot}.ktx2",rig,
@@ -198,7 +229,7 @@ def build(key):
         bake(folder/f"{slot}.png",body,patches,rects)
     base = descriptor(body.path,owner,skeleton)
     (folder/"base.cschr").write_text(base)
-    player_pick(body, rig, slots, levels[3], base)
+    player_pick(body, rig, slots, resolutions(slots,3), base)
 
 
 if __name__=="__main__":

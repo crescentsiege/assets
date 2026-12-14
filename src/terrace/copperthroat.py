@@ -14,6 +14,15 @@ from surfaces import Patch
 from sculpt import fixed, hinge
 
 
+class Vane(Patch):
+    def cuts(self, count, axis):
+        if self.material == "primary" and axis == 1 and count == 3:
+            # The longest chord of a flattened section runs between
+            # the leading and trailing edges. Keep both as the wing rolls.
+            return np.array([0, self.ncol//4, self.ncol//2, self.ncol])
+        return super().cuts(count, axis)
+
+
 class Copperthroat(Creature):
     def __init__(self):
         self.key = 'copperthroat-kite'
@@ -48,8 +57,6 @@ class Copperthroat(Creature):
                 self.feather(vane, 'primary', side,
                              [(.59, 1.19, .13-.062*i, .085), (.87, 1.19, .10-.082*i, .079),
                               (length-.08, 1.15, -.04-.12*i, .051), (length, 1.12, -.08-.13*i, .008)])
-                if i in (1, 2):
-                    self.patches[-1].limit = 2
             self.groups["hands"].extend(self.patches[start:])
             tail = f'tail_{side}'
             self.joint(tail, "trunk", (side*.035, 1.04, -.29))
@@ -94,7 +101,7 @@ class Copperthroat(Creature):
         face = np.cross(surface[0,1]-surface[0,0], forward)
         if face @ (surface[0,0] - surface[0,:-1].mean(0)) < 0:
             surface = surface[:,::-1]
-        self.patches.append(Patch(material, surface, surface, fixed(self.index[joint]), True, (True, True), 1.7, 3))
+        self.patches.append(Vane(material, surface, surface, fixed(self.index[joint]), True, (True, True), 1.7, 3))
 
     def motion(self, action, t, name):
         pulse = sin(pi*t)**2
@@ -186,6 +193,13 @@ if __name__ == '__main__':
            {0: {"eye": (4, 7), "crown": (5, 9), "flight": (3, 8), "primary": (3, 5),
                 "tail-fan": (3, 6), "leg": (2, 4), "claw": (3, 4)},
             1: {"eye": (2, 4), "primary": (3, 4), "flight": (3, 5), "leg": (2, 3)},
-            2: {"gorget": (3, 5), "back": (4, 7), "crown": (3, 6), "primary": (2, 3), "flight": (3, 4), "leg": (2, 3), "claw": (3, 3)},
-            3: {"gorget": (3, 5), "flight": (2, 4), "primary": (2, 3), "back": (3, 5), "crown": (2, 4), "leg": (2, 3), "claw": (2, 3)}})
+            # All four primaries open as the bird banks. Retain their
+            # separate joints and simplify the small round end caps of
+            # the neck, skull and body to stay within the far budget.
+            2: {"gorget": (3, 5), "back": (4, 7), "crown": (3, 6), "eye": (2, 4),
+                "primary": (3, 4), "flight": (3, 6), "tail-fan": (3, 3), "bill": (2, 4),
+                "leg": (2, 3), "claw": (3, 3)},
+            3: {"gorget": (3, 4), "flight": (2, 4), "primary": (2, 3), "back": (3, 5),
+                "crown": (2, 4), "leg": (2, 3), "claw": (2, 3)}},
+           compact=True, compact_from=2)
     pinion_icon()
