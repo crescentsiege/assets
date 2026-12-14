@@ -5,7 +5,7 @@ clips = "chr/lunar_elf_f/base.csclips"
 
 [layers]
 lower = { first = 1, last = 7 }
-upper = { first = 8, last = 17 }
+upper = { first = 8, last = 23 }
 
 [lod]
 thresholds = [[9.28323, 17.40605, 34.81211, 69.62422]]

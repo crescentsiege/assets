@@ -5,4 +5,9 @@ collision="npc/tally-warden/body.part.glb"
 [lod]
 thresholds=[[9.08476, 17.03393, 34.06785, 68.1357]]
 [parts]
-upper="npc/tally-warden/body.part.glb"
+head="npc/tally-warden/head.part.glb"
+hair="npc/tally-warden/hair.part.glb"
+hands="npc/tally-warden/hands.part.glb"
+upper="npc/tally-warden/upper.part.glb"
+lower="npc/tally-warden/lower.part.glb"
+feet="npc/tally-warden/feet.part.glb"

@@ -1,7 +1,13 @@
 skeleton="npc/smith/resident.skel.glb"
 timeline="npc/smith/base.timeline.glb"
 clips="npc/smith/base.csclips"
+collision="npc/pump-fitter/body.part.glb"
 [lod]
 thresholds=[[9.10657, 17.07481, 34.14963, 68.29925]]
 [parts]
-upper="npc/pump-fitter/body.part.glb"
+head="npc/pump-fitter/head.part.glb"
+hair="npc/pump-fitter/hair.part.glb"
+hands="npc/pump-fitter/hands.part.glb"
+upper="npc/pump-fitter/upper.part.glb"
+lower="npc/pump-fitter/lower.part.glb"
+feet="npc/pump-fitter/feet.part.glb"

@@ -33,12 +33,51 @@ def clips():
                 yield f"{action}_{stance}", action, GAIT.get(action, (length, 0))[0], stance
 
 
+def greeting(joints, action, t):
+    # Match the relaxed stance at either end. Lead with the shoulder,
+    # then bend the forearm and let the open hand follow a little later.
+    def lift(delay):
+        u = max(0., min(1., (t-delay)/(1-2*delay)))
+        ramp = min(1., u/.30, (1-u)/.30)
+        return ramp*ramp*(3-2*ramp)
+
+    if action == "emote":
+        up, curl, hand = lift(0), lift(.05), lift(.095)
+        sweep = sin(2*pi*(1.92*t-.68))*hand
+        joints.update({
+            9: (-.045*up, -.13*up, -.057*up),
+            11: (.11*up*sin(2*pi*(t-.17)), .13*up),
+            12: (.21-1.64*up, -.11+.53*up, .05+.31*up),
+            13: (-.85-.66*curl, .14*curl, -.34+.16*curl+.40*sweep),
+            14: (.36-.26*hand, -.19-.23*hand, .11+.22*sweep),
+            15: (.075+.11*up, .065, -.008-.05*up),
+            16: (-.36-.19*up, 0, .07),
+            17: (.17, .12, -.035),
+        })
+    else:
+        # A small open-handed explanation with a second, softer beat.
+        beat = sin(pi*t)**2
+        accent = beat*sin(4*pi*t)
+        joints.update({
+            9: (.064*beat, .18*beat, .024*accent),
+            11: (.14*accent, -.18*beat),
+            12: (.21-.26*beat, -.11, .05+.055*accent),
+            13: (-.85-.42*beat, 0, -.34),
+            14: (.36+.12*accent, -.19, .11),
+            15: (.075-.61*beat, .065-.29*beat, -.008-.17*beat),
+            16: (-.36-.91*beat+.22*accent, .27*beat, .07),
+            17: (.17+.19*beat, .12+.39*beat, -.035-.51*beat),
+        })
+
+
 def motion(action, t, stance, stride_scale=1.0):
     travel = None
     if action in GAIT:
         frames, speed = GAIT[action]
         travel = frames / 30 * speed / stride_scale
     joints,height = pose(action, t, stance, travel)
+    if action in ("emote", "talk") and not stance:
+        greeting(joints, action, t)
     if action=="idle" and not stance:
         # Rest one forearm nearer the belt. Let the wrists and elbows
         # follow the shoulder lift a few frames later in the breath.
@@ -99,7 +138,7 @@ def motion(action, t, stance, stride_scale=1.0):
 def descriptor(key, owner, skeleton):
     lines=[f'skeleton = "{skeleton}"',f'timeline = "chr/{owner}/base.timeline.glb"',
            f'clips = "chr/{owner}/base.csclips"',"","[layers]","lower = { first = 1, last = 7 }",
-           "upper = { first = 8, last = 17 }","","[lod]",f'thresholds = {lod_thresholds(skeleton)}',"","[parts]"]
+           "upper = { first = 8, last = 23 }","","[lod]",f'thresholds = {lod_thresholds(skeleton)}',"","[parts]"]
     lines += [f'{slot} = "chr/{key}/{slot}.part.glb"' for slot in SLOTS]
     return "\n".join(lines)+"\n"
 

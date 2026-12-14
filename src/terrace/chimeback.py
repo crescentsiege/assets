@@ -140,5 +140,5 @@ if __name__ == '__main__':
                 "foreleg": (5, 6), "haunch": (5, 6)},
             1: {"eye": (3, 5), "socket": (3, 5), "face": (3, 6), "foreleg": (4, 4), "haunch": (4, 4)},
             2: {"face": (2, 5), "foreleg": (3, 3), "haunch": (3, 3)},
-            3: {"face": (2, 4), "foreleg": (2, 3), "haunch": (2, 3)}})
+            3: {"scute": (2, 4), "hide": (3, 5), "face": (2, 4), "foreleg": (2, 3), "haunch": (2, 3)}})
     scute_icon()

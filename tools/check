@@ -10,6 +10,9 @@ python3 tools/check_clips.py
 python3 tools/check_articulation.py
 python3 tools/check_starter_uv.py
 python3 tools/test_visibility.py
+python3 tools/test_robe_fit.py
+python3 tools/test_uniforms.py
+python3 tools/review_uniforms.py
 python3 tools/review_outfits.py --check-only
 python3 tools/check_transitions.py
 python3 tools/check_crescent_profile.py
@@ -40,6 +43,7 @@ python3 tools/check_homelands.py
 python3 tools/check_start_campaigns.py
 python3 tools/check_front.py
 python3 tools/check_contest.py
+python3 tools/check_atlas.py
 lua tools/check_war_rewards.lua
 python3 tools/check_watch_honours.py
 python3 tools/check_front_audio.py

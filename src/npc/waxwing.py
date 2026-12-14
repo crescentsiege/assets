@@ -58,6 +58,8 @@ class Waxwing(Creature):
                 self.joint(root+"_tip",root,fold)
                 keep(wing,hinge(self.index[root],self.index[root+"_tip"],abs(fold[0]),.15),
                      "hands" if fore else "feet",side)
+            # Preserve the first landing pair at every distance. Keep the
+            # rear pair at medium range and spend the far budget on wing tips.
             for i in range(3):
                 foot=f"leg_{side}_{i}"
                 z=.135-.1*i
@@ -67,7 +69,7 @@ class Waxwing(Creature):
                 self.joint(foot,"trunk",upper)
                 self.joint(foot+"_tibia",foot,knee)
                 self.tube(foot,"leg",[upper,knee,toe],[(.022,.018),(.018,.016),(.008,.009)],
-                          .93,8,1)
+                          .93,8,(3,1,2)[i])
                 patch=self.patches[-1]
                 patch.ends=(False,True)
                 patch.skin=hinge(self.index[foot+"_tibia"],self.index[foot],.598,.065)
@@ -161,4 +163,5 @@ if __name__=="__main__":
                                       ("alight",65),("nectar",44),("signal",32)],
            {0:{"forewing":(5,8),"hindwing":(5,7),"horn":(3,3),"leg":(2,3)},
             1:{"forewing":(5,5),"hindwing":(5,5),"horn":(3,3),"leg":(2,3)},
-            2:{"forewing":(4,4),"hindwing":(3,4)}})
+            2:{"forewing":(4,4),"hindwing":(3,4),"leg":(2,3)},
+            3:{"leg":(2,3),"forewing":(3,3),"hindwing":(3,3)}})

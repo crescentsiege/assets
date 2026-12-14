@@ -94,6 +94,66 @@ def paint(person,body,p,s,t,rest,xyz,n):
         sheen+=.045*np.sin(3.4*x+39*y)*np.sin(37*x-2*y)
     return dye*sheen[...,None]
 
+# Left and right arm rests (shoulder and elbow pitch), the open hand
+# used to give directions, and the habitual turn of the head.
+POSTURES = {
+    "fold_cloth":   ((-.29, -.94, -.22, -.64), -1, .13),
+    "salute":       ((-.13, -.35, -.06, -.18), -1, -.21),
+    "strike_anvil": ((-.12, -.52, -.17, -.28),  1, .19),
+    "bind_dressing":((-.43, -.83, -.39, -.92),  1, -.08),
+    "point_ridge":  ((-.31,-1.07, -.12, -.36), -1, .23),
+    "seal_deposit": ((-.27, -.84, -.37, -.80), -1, -.16),
+    "read_gauge":   ((-.27, -.54, -.10, -.29),  1, .16),
+}
+PAUSES = ("scan", "settle")
+REPLIES = ("listen", "explain", "welcome")
+
+
+def conversation(person, action, t):
+    """Keep both boots planted. All the loops meet at the same rest pose."""
+    rest, side, glance = POSTURES[person.job]
+    wave = sin(2*pi*t)
+    beat = sin(pi*t)**2
+    second = beat*sin(4*pi*t)
+    hand = 12 if side == 1 else 15
+    pitch, bend = rest[:2] if side == 1 else rest[2:]
+    joint = {
+        9: (.031*wave, glance*.26*beat),
+        11: (-.026*wave, glance*beat),
+        12: (rest[0]+.036*wave, -.15, .054),
+        13: (rest[1]-.061*wave, 0, -.06),
+        15: (rest[2]-.032*wave, .13, -.054),
+        16: (rest[3]-.045*wave, 0, .06),
+    }
+    if action == "scan":
+        # Turn towards the street, then bring the eyes back first.
+        turn = side*beat*sin(2*pi*t+.45)
+        joint[9] = (.022*wave, .39*turn, -.025*wave)
+        joint[11] = (-.12*beat, .66*turn-.16*side*beat)
+    elif action == "settle":
+        joint[9] = (.11*beat, -.19*side*beat, .074*side*beat)
+        joint[11] = (.28*beat, .31*side*beat)
+        joint[hand+1] = (bend-.51*beat, .13*wave, side*(-.06-.18*beat))
+    elif action == "listen":
+        joint[9] = (.14*beat, .03*wave)
+        joint[11] = (.21*second-.05*beat, -.12*side*beat, .17*side*beat)
+    elif action in ("talk", "explain", "welcome"):
+        if action == "explain":
+            # A low outward sweep traces a route across the field.
+            reach, curl, turn = 1.27, .22, .41+.46*wave
+        elif action == "welcome":
+            reach, curl, turn = .74, 1.34, .49
+            joint[9] = (.16*beat, -.13*side*beat)
+        else:
+            reach, curl, turn = .52, 1.04+.32*second, .17
+        joint[hand] = (pitch-(reach+pitch)*beat, side*((-.15 if side > 0 else -.13)+turn*beat),
+                       side*(.054+.23*beat))
+        joint[hand+1] = (bend-(curl+bend)*beat, 0, side*(-.06-.16*second))
+        joint[hand+2] = (.12*second, -.32*side*beat, .33*side*beat)
+        joint[11] = (.15*second, .19*side*beat)
+    return joint, 0.
+
+
 def job_motion(person,action,t,stance):
     joints,dy=pose(action,t,None)
     if action==person.job:
@@ -162,11 +222,17 @@ def build(key,finish=None,*,motion=job_motion):
     actions=[("idle",60),("walk",30),("turn",30),("talk",40),(p.job,42),("hit",18),("die",44),
              ("run",24),("attack",32)]
     def sample(a,t,stance):
+        if a in ("idle", "talk"):
+            return conversation(p, stance or a, t)
         if a=="turn":
             joints,dy=pose("walk",t,None)
             joints[0]=(0,.74*(3*t*t-2*t**3))
             return joints,dy
         return motion(p,a,t,stance)
-    write_motion(dest,rig,((a,a,n,None) for a,n in actions),sample,starter=True)
+    clips = [(a, a, n, None) for a, n in actions]
+    # Alternate takes reuse the base action for loop and event timing.
+    clips.extend((name, "idle", n, name) for name, n in zip(PAUSES, (102, 83)))
+    clips.extend((name, "talk", n, name) for name, n in zip(REPLIES, (49, 63, 54)))
+    write_motion(dest, rig, clips, sample, starter=True)
 
 if __name__=="__main__":build(sys.argv[1])

@@ -380,19 +380,18 @@ def district(zone, mask, surface, scene):
     return extended
 
 
-def field_chart(zone, village, title, *, chart=None):
+def field_chart(zone, village, title, *, approaches):
+    from terrace.relief import underlay
     f=FIELDS[zone]
-    if chart is None:
-        recipe=tomllib.loads((P/f"terrain/{zone}.terrain.toml").read_text())
-        far=Image.open(P/recipe["colour_map"]["image"]).convert("RGB").resize((512,512))
-        heights=np.asarray(Image.open(P/recipe["height"]["image"]).convert("F").resize((512,512)))
-        dy,dx=np.gradient(heights*(recipe["height"]["range"][1]-recipe["height"]["range"][0])/65535)
-        paper=np.asarray(far)*.49+np.array([220,207,174])*.51
-        chart=Image.fromarray(np.uint8(np.clip(paper*np.clip(1-.18*dx-.14*dy,.76,1.18)[...,None],0,255)))
+    chart = underlay(zone)
     draw=ImageDraw.Draw(chart)
     from lettering import ink
     def point(x,z):
         return round(x*511/f["side"]),round(z*511/f["side"])
+    for route in approaches:
+        centres = [point(x, z) for x, z in route]
+        draw.line(centres, fill="#664939", width=3, joint="curve")
+        draw.line(centres, fill="#edd8a0", width=1, joint="curve")
     for route in (f["road"], f.get("spur", [])):
         if route:
             path = [point(x, z) for x, z in route]
@@ -406,8 +405,8 @@ def field_chart(zone, village, title, *, chart=None):
         left,top,right,bottom = spawn["area"]["rect"]
         a,b = point((left+right)/2,(top+bottom)/2)
         draw.polygon([(a,b-3),(a-3,b+2),(a+3,b+2)],fill="#684d43",outline="#f2dfbb")
-    draw.polygon([(406,484),(402,490),(410,490)],fill="#684d43",outline="#f2dfbb")
-    ink(draw,(416,482),"CAMP",8,"#493d30","#e8dbba")
+    draw.polygon([(406,491),(402,497),(410,497)],fill="#684d43",outline="#f2dfbb")
+    ink(draw,(416,489),"CAMP",8,"#493d30","#e8dbba")
     pins=[(village,f["places"][0]),(f["road"][3],f["places"][1]),
           (f["road"][6],f["places"][2]),(f["road"][-1],f["places"][3])]
     if "spur" in f:
@@ -415,10 +414,25 @@ def field_chart(zone, village, title, *, chart=None):
     for (x,z),label in pins:
         a,b=point(x,z)
         draw.ellipse((a-3,b-3,a+3,b+3),fill="#92562e",outline="#fff0bd")
-        ink(draw,(max(8,min(402,a+6)),b-10),label,9,"#433b2e","#e7d8af")
+        # Reserve the actual stroke advance of the whole caption. Names
+        # at the eastern edge sit below the road, pointing back to the pin.
+        width = sum(5.2 if ch == " " else 8.2 for ch in label)
+        if a+7+width > 502:
+            anchor = (round(a-width)-7, b+1)
+        elif (x, z) == village:
+            # Give the player arrow and the northern waterline room.
+            start = {"reach": 68, "sedge": 70, "chalkbank": 59}.get(zone, a+13)
+            anchor = (start, max(11, b-14))
+        elif "spur" in f and (x, z) == f["spur"][-1]:
+            anchor = (a-13, b-24)
+        else:
+            anchor = (a+7, b-14)
+        assert 9 <= anchor[0] <= 502-width and 9 <= anchor[1] <= 490, (zone, label)
+        ink(draw,anchor,label,10,"#40362b","#f2e3bf")
     draw.rectangle((5,5,506,506),outline="#746449",width=2)
     ink(draw,(17,452),title,18,"#423a31","#eadcba")
     metres=200
+    draw.line((20,485,20+round(metres*511/f["side"]),485),fill="#ecdbb3",width=5)
     draw.line((20,485,20+round(metres*511/f["side"]),485),fill="#514438",width=3)
     ink(draw,(20,488),"200 m",7,"#493d30","#e8dbba")
     return chart

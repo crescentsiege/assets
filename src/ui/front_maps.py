@@ -1,4 +1,5 @@
 """The field atlas and minimap share the same three objective indices."""
+from zone_pages import CHARTS, rows
 from layouts import group, panel, label, img, node, control, inset, entry, scroll, GOLD
 
 CHART = "ui/front/upper-weir.ktx2"
@@ -50,14 +51,33 @@ def world_map():
     size=480
     field=group("field",20,56,size,size,node("image","chart",0,0,size,size,texture=CHART,uv=[0,0,1024,1024]),
                 area("ground",0,0,size,size),overlay(size))
-    world=group("index",20,56,size,size,label("",21,28,420,43,"Field charts",20,"title",GOLD),
-                area("weir",24,95,380,58),dict(img("header_band",24,95,380,58,id="highlight"),hidden=True),
-                label("",44,101,337,43,"Upper Weir",18,"title"),hidden=True)
-    listing=group("grp_page_list",502,88,188,142,panel("",0,0,188,142),
-                  node("list","list_pages",10,10,168,120,font={"role":"ui","size":12}),hidden=True)
-    finder=group("grp_finder",474,80,210,410,panel("",0,0,210,410),
-                 *(label(f"txt_find_{i}",10,6+12*i,170,12,"",8) for i in range(32)),
-                 scroll("scroll",182,8,18,390,True),hidden=True)
+    maps={z["id"]:z["minimap"] for z in rows("zones")}
+    pages=[]
+    cards=[label("",10,0,440,34,"Field charts",18,"title",GOLD)]
+    for i,(page,zone,title,side) in enumerate(CHARTS):
+        x,y=(i%2)*236+5,(i//2)*68+46
+        texture=maps[zone]
+        # Both court instances use the survey plan, without the callout frame.
+        uv=([0,0,1024,1024] if page==2 else [0,0,512,512]) if side else [15,67,183,183]
+        target,highlight=("weir","highlight") if page==2 else (f"to_{zone}",f"over_{zone}")
+        cards.extend([
+            panel("",x,y,228,62),
+            dict(img("header_band",x+2,y+2,224,58,id=highlight),hidden=True),
+            node("image","",x+9,y+(9 if side else 16),44,44 if side else 30,texture=texture,uv=uv),
+            label("",x+62,y+4,162,53,title,12,"title"),
+            area(target,x,y,228,62),
+        ])
+        if page!=2:
+            top,height=(0,size) if side else (75,330)
+            pages.append(group(f"chart_{zone}",20,56,size,size,
+                               node("image","chart",0,top,size,height,texture=texture,uv=uv),
+                               area("ground",0,top,size,height),hidden=True))
+    world=group("index",20,56,size,size,*cards,hidden=True)
+    listing=group("grp_page_list",502,94,198,349,panel("",0,0,198,349),
+                  node("list","list_pages",9,10,180,329,font={"role":"ui","size":11}),hidden=True)
+    finder=group("grp_finder",502,117,198,406,panel("",0,0,198,406),
+                 *(label(f"txt_find_{i}",10,10+12*i,158,12,"",8) for i in range(32)),
+                 scroll("scroll",171,8,18,390,True),hidden=True)
     editor=group("grp_note_edit",140,168,380,126,panel("",0,0,380,126),
                  entry("edit_note",14,15,288),control("btn_kind",306,16,60,30,"Kind"),
                  *(control("btn_"+key,10+i*60,72,58,28,text) for i,(key,text) in enumerate(
@@ -69,7 +89,7 @@ def world_map():
                 *(label("",0,40+31*i,163,25,name,13) for i,(_,name,_) in enumerate(FORTS)),hidden=True)
     return group("world_map",157,92,710,577,panel("frame",0,0,710,577,37),
                  label("txt_page",48,9,550,34,"",21,"title",GOLD),control("btn_close",654,9,43,30,"×"),
-                 world,field,area("area_notes",20,56,size,size),guide,totals(517,332,160),
-                 control("btn_page_list",519,59,158,32,"Charts"),control("btn_finder",519,100,71,30,"Find"),
-                 label("txt_finder",593,100,89,30,"",10),control("flags",519,455,158,34,"Show standards",toggle=True),
+                 world,field,*pages,area("area_notes",20,56,size,size),guide,totals(517,332,160),
+                 control("btn_page_list",506,56,92,32,"Charts"),control("btn_finder",603,56,92,32,"Find"),
+                 label("txt_finder",508,89,185,26,"",10,align="centre"),control("flags",519,530,158,33,"Show standards",toggle=True),
                  listing,finder,notes_tip(),editor,kind,message)

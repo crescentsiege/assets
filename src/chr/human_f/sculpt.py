@@ -231,8 +231,14 @@ def torso(p,style):
             (1.450,0,0,.067,.061)],16,"bodice",upper,tailoring,caps=(False,False))
     for s,shoulder,elbow,hand in [(1,12,13,14),(-1,15,16,17)]:
         def arm(y, hand=hand, elbow=elbow, shoulder=shoulder):
-            if y < 1.07: return hinge(hand,elbow,1.014,.07)(y)
-            return hinge(elbow,shoulder,1.17,.075)(y)
+            if y < 1.065: return hinge(hand,elbow,.964,.049)(y)
+            collar = 18 if shoulder == 12 else 21
+            roll, fold = collar+1, collar+2
+            if y < 1.135:
+                return hinge(elbow, fold, 1.10, .035)(y)
+            if y < 1.28:
+                return hinge(fold, roll, 1.181, .046)(y)
+            return hinge(roll, collar, 1.365, .067)(y)
         cuff = .070 if style=="vigil" else .036
         arm_rows=[(.912,s*.334,.003,cuff,.040),
                 (1.035,s*.314,.003,.051,.047),(1.11,s*.295,-.004,.047,.049),

@@ -103,7 +103,7 @@ class Skipper(Creature):
                     length=.104 if rear else .074
                     self.tube(name+"_toe","web",[toe,(x+i*.028,.021,z+.036),
                               (x+i*.057,.019,z+length-.019*abs(i))],
-                              [(.018,.016),(.023,.012),(.009,.006)],.94,8,2 if not i else 1)
+                              [(.018,.016),(.023,.012),(.009,.006)],.94,8,3 if not i else 1)
                     self.patches[-1].ends=(False,True)
                 self.groups["feet" if rear else "hands"].extend(self.patches[start:])
 
@@ -221,5 +221,6 @@ if __name__=="__main__":
     export(skipper,skipper.groups,paint,[("idle2",71),("stun",39),("call",52),
                                          ("alert",28),("feed",46),("land",18)],
            {0:{"haunch":(5,5),"foreleg":(5,4),"iris":(4,6),"sac":(3,5)},
-            1:{"haunch":(4,4),"foreleg":(4,3)},2:{"haunch":(3,3),"foreleg":(3,3)},
-            3:{"haunch":(2,3),"foreleg":(2,3)}})
+            1:{"haunch":(4,4),"foreleg":(4,3)},2:{"haunch":(3,3),"foreleg":(3,3),"web":(2,4),
+               "hide":(4,6),"jaw":(2,4),"sac":(2,4),"iris":(2,4)},
+            3:{"haunch":(2,3),"foreleg":(2,3),"hide":(2,4),"jaw":(2,3),"web":(2,4)}},compact=True,compact_from=2)

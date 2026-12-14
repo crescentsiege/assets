@@ -5,4 +5,9 @@ collision="npc/sun-herald/body.part.glb"
 [lod]
 thresholds=[[8.86109, 16.61454, 33.22908, 66.45817]]
 [parts]
-upper="npc/sun-herald/body.part.glb"
+head="npc/sun-herald/head.part.glb"
+hair="npc/sun-herald/hair.part.glb"
+hands="npc/sun-herald/hands.part.glb"
+upper="npc/sun-herald/upper.part.glb"
+lower="npc/sun-herald/lower.part.glb"
+feet="npc/sun-herald/feet.part.glb"

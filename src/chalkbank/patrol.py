@@ -20,6 +20,55 @@ def cut(body,kit):
         pieces['upper'].append(shell(shoulder,.64,.88,.050,'buckle' if kit.solar else 'lining'))
     else:pieces['upper'].append(shell(chest,.13,.27,.026,'belt',start=-2.4,stop=2.4))
     return pieces
+def survey_marks(kit, p, s, t, rest, n, rgb):
+    """Quarry crews wear a balance beam or a stepped sun on the same drill."""
+    x, y, _ = np.moveaxis(rest, -1, 0)
+    light = (.9+.12*n[...,1]+.09*n[...,2]+.04*np.cos(10*pi*s))[...,None]
+    shale = np.array((60, 57, 68))*light
+    rust = np.array((142, 52, 34))*light
+    chalk = np.array((241, 224, 180))*light
+    gold = np.array((244, 168, 65))*light
+    beam = kit.role == 'mage'
+    if p.material in ('linen', 'denim'):
+        return mix(rgb, shale if beam else rust, .65)
+    if p.material == 'bodice':
+        if beam:
+            # A pivot between two brass weights. Carry the beam to the
+            # side seams so the crossbar still reads at travel distance.
+            face = abs(x)+.45*abs(y-1.266)
+            rgb = mix(rgb, shale, np.clip((.188-face)*150, 0, 1))
+            rgb = mix(rgb, gold, edge(face-.168, .009))
+            weight = abs(abs(x)-.088)
+            pivot = abs(x)+.62*abs(y-1.30)
+            drop = np.clip((.051-abs(y-1.244))*180, 0, 1)
+            rgb = mix(rgb, chalk, np.maximum(edge(y-1.295,.012), edge(weight,.006)*drop))
+            lozenge = np.minimum(pivot, weight+.62*abs(y-1.216))
+            return mix(rgb, gold, np.clip((.028-lozenge)*240, 0, 1))
+        if p.finish == 'stole':
+            stripe = np.clip((.30-abs(s-.5))*40, 0, 1)
+            return mix(rust, chalk, stripe)
+        rise = y-1.174-.036*np.floor(abs(x)/.055)
+        rgb = mix(rgb, rust, np.clip((rise+.045)*105, 0, 1))
+        rgb = mix(rgb, chalk, edge(rise,.011))
+        disk = np.hypot(x, y-1.255)
+        rays = np.cos(12*np.arctan2(y-1.255,x))
+        return mix(rgb, gold, np.clip((.049+.024*np.maximum(rays,0)-disk)*170, 0, 1))
+    if p.material == 'sleeve':
+        rgb = mix(rgb, shale if beam else rust, np.clip((1.145-y)*65, 0, 1))
+        return mix(rgb, chalk, np.maximum(edge(y-1.111,.012),edge(y-1.073,.006)))
+    if p.material == 'skirtside':
+        if beam:
+            angle = abs(s-.5)
+            rgb = mix(rgb, shale, np.clip((angle-.29)*48, 0, 1))
+            rgb = mix(rgb, gold, edge(angle-.322, .017))
+            return mix(rgb, chalk, edge(t-.135, .024))
+        # The split point repeats the steps of the dawn collar.
+        line = abs(s-.5)+.40*(1-t)
+        rgb = mix(rust, chalk, np.clip((.525-line)*42, 0, 1))
+        return mix(rgb, gold, edge(line-.591, .023))
+    return rgb
+
+
 def paint(kit,body,p,s,t,rest,xyz,n):
     rgb=outfits.textile(kit,body,p,s,t,rest,xyz,n)
     if p.finish in ('coat','cloth','robe','lining','stole','leather'):
@@ -32,7 +81,11 @@ def paint(kit,body,p,s,t,rest,xyz,n):
             scale=edge((t*9)%1-.22,.075)*np.clip((.105-abs(s-.24))*40,0,1)
             rgb=mix(rgb,np.array([188,207,199]),scale*.84)
         rgb=mix(rgb,np.array([195,184,149]) if kit.solar else np.array([205,207,184]),np.clip(binding*.82,0,1))
+    if kit.solar and kit.role in ('mage', 'priest'):
+        return survey_marks(kit, p, s, t, rest, n, rgb)
     return rgb
+
+
 def fittings():
     for old,(key,(role,starter,cloth,lining)) in zip(outfits.DESIGNS,DESIGNS.items()):
         solar=starter in ('gatekeeper','ember-runner','ochre','hearth')

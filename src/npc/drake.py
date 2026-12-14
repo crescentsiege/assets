@@ -108,4 +108,5 @@ if __name__=="__main__":
                                       ("call",54),("sniff",55),("shake",39)],
            {0:{"foreleg":(5,6),"haunch":(5,7),"tail":(6,9),"paw":(3,6)},
             1:{"foreleg":(5,5),"haunch":(5,5),"tail":(5,6)},
-            2:{"foreleg":(4,4),"haunch":(4,4),"tail":(4,4)}})
+            2:{"foreleg":(4,4),"haunch":(4,4),"tail":(4,4)},
+            3:{"hide":(3,5),"skull":(3,4),"ruff":(2,4),"tail":(3,4)}})

@@ -73,6 +73,8 @@ class Copperthroat(Creature):
                 self.tube(name, "claw", [root, (side*.12+toe*.028, .799, .04),
                                          (side*.12+toe*.039, .75, .053), (side*.12+toe*.033, .74, .024)],
                           [(.021,.019),(.015,.014),(.011,.012),(.004,.004)], 1.16, 10, 2)
+                # The toes are the first points to reach the ground.
+                self.patches[-1].limit = 3
             self.groups["feet"].extend(self.patches[-3:])
 
     def feather(self, joint, material, side, rows, tail=False):
@@ -184,6 +186,6 @@ if __name__ == '__main__':
            {0: {"eye": (4, 7), "crown": (5, 9), "flight": (3, 8), "primary": (3, 5),
                 "tail-fan": (3, 6), "leg": (2, 4), "claw": (3, 4)},
             1: {"eye": (2, 4), "primary": (3, 4), "flight": (3, 5), "leg": (2, 3)},
-            2: {"back": (4, 7), "crown": (3, 6), "primary": (2, 3), "flight": (3, 4)},
-            3: {"back": (3, 5), "crown": (2, 4)}})
+            2: {"gorget": (3, 5), "back": (4, 7), "crown": (3, 6), "primary": (2, 3), "flight": (3, 4), "leg": (2, 3), "claw": (3, 3)},
+            3: {"gorget": (3, 5), "flight": (2, 4), "primary": (2, 3), "back": (3, 5), "crown": (2, 4), "leg": (2, 3), "claw": (2, 3)}})
     pinion_icon()

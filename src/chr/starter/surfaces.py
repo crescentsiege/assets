@@ -21,6 +21,7 @@ class Patch:
     limit: int
     hem_follow: float = 0
     split_robe: bool = False
+    robe_thigh: int | None = None
 
     def __post_init__(self):
         p=self.xyz
@@ -80,14 +81,30 @@ class Patch:
         return np.array(chosen)
 
     def influences(self,point):
-        x,y,_=point
+        x,y,z=point
+        if self.robe_thigh is not None and y > .63:
+            # Ease the front rise of the trousers into the pelvis. The
+            # seat keeps following the thigh as the knee folds upward.
+            rise = 2.05*(y-.63)*(1+8*z)
+            return (1, self.robe_thigh), np.clip(1-rise, 0, 1)
         if self.material in {"skirt","skirtside","sashfall"}:
             if self.split_robe:
-                # Each side has its own front and back opening. Carry the
-                # cloth with one thigh from the high hip down, leaving a
-                # little pelvis influence to soften the line at full stride.
-                swing=.89*np.clip((.982-y)/.138,0,1)
-                return (1,2 if x>0 else 5),swing
+                thigh = 2 if x > 0 else 5
+                if y < .63 and z >= 0:
+                    # The front folds over the kneecap.
+                    return (thigh, thigh+1), min(.75, .63-y)
+                follow = .89 + .11*np.clip((.844-y)/.214, 0, 1)
+                if z < 0:
+                    # The back hangs from the pelvis. Blend in the calf
+                    # across the knee and around the sides, so a raised
+                    # heel carries the hem without pulling a sharp fold.
+                    rear = min(1, -z/.155)
+                    carry = .12 + .28*np.clip((.875-y)/.38, 0, 1)
+                    follow *= 1-rear*(1-carry)
+                    follow *= np.clip((.982-y)/.138, 0, 1)
+                    heel = np.clip((.72-y)/.28, 0, 1)*min(1, -z/.08)
+                    return (1, thigh, thigh+1), (1-follow, follow*(1-heel), follow*heel)
+                return (1, thigh), follow*np.clip((.982-y)/.138, 0, 1)
             swing=np.clip((.93-y)/.27,0,1)*(.35+.50*min(1,abs(x)/.16))
             # Long panels need thigh support near the centre seam as the
             # hips descend. Leave the waistband and shorter panels alone.
@@ -180,7 +197,7 @@ def atlas_uv(rect,s,t):
     return ((x+.5+s*(w-1))/512,(y+.5+t*(h-1))/512)
 
 
-def assemble(patches,rects,resolution):
+def assemble(patches,rects,resolution,*,compact=False):
     mesh=Mesh()
     for i,p in enumerate(patches):
         if id(p) not in resolution: continue
@@ -191,14 +208,33 @@ def assemble(patches,rects,resolution):
         def vertex(row,col,normal,uv):
             joints,weight=p.influences(p.rest[row,col])
             return mesh.vertex(p.xyz[row,col],normal,uv,joints,weight)
-        for row in rows:
+        # On small distant animals the tiny end discs of a rounded
+        # lobe can each be a single pole. Keep at least one wide ring
+        # between them and use the strip UVs up to each tip.
+        poles=False
+        if compact and p.closed and all(p.ends) and r>=2:
+            widths=np.linalg.norm(np.diff(p.xyz[[0,-1]],axis=1),axis=2).sum(axis=1)
+            poles=widths.max()<.15*p.width
+        rings=rows[1:-1] if poles else rows
+        for row in rings:
             for col in cols:
                 vertex(row,col,p.normals[row,col],atlas_uv(rects[i,0],p.ring_u[row,col],p.v[row]))
-        for h in range(r):
+        if poles:
+            for end,row in enumerate((rows[0],rows[-1])):
+                center=p.xyz[row,:-1].mean(axis=0)
+                axis=unit(p.normals[row,:-1].mean(axis=0))
+                joint,weight=p.influences(p.rest[row,:-1].mean(axis=0))
+                uv=atlas_uv(rects[i,0],.5,p.v[row])
+                tip=mesh.vertex(center,axis,uv,joint,weight)
+                first=start+end*(r-2)*(c+1)
+                for a in range(first,first+c):
+                    mesh.indices.extend((tip,a,a+1) if end else (tip,a+1,a))
+        for h in range(len(rings)-1):
             for k in range(c):
                 a=start+h*(c+1)+k
                 b=a+c+1
                 mesh.indices.extend((a,a+1,b+1,a,b+1,b))
+        if poles: continue
         j=0
         for end,enabled in enumerate(p.ends):
             if not enabled: continue

@@ -8,7 +8,7 @@ sys.path.insert(0,str(ROOT/'src/sedge'))
 from lettering import ink
 def chart():
     from zones.hunting import field_chart
-    return field_chart("fen", (55,45), "Lantern Fen")
+    return field_chart("fen", (55,45), "Lantern Fen", approaches=(LAMP, DRY))
 
 def build():
     folder=P/'ui/fen';folder.mkdir(exist_ok=True,parents=True);chart().save(folder/'pool-chart.png')

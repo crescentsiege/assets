@@ -168,7 +168,8 @@ def build(guard,crest=False):
            {0:{"eye":(3,6),"ear":(2,4),"nose":(2,5),"face":(4,9),"muzzle":(3,6),
                "foreleg":(5,4),"haunch":(5,4),"paw":(2,3)},
             1:{"face":(3,6),"eye":(2,3),"foreleg":(3,3),"haunch":(3,3)},
-            2:{"face":(2,4),"muzzle":(2,3)}},
+            2:{"face":(2,4),"muzzle":(2,3)},
+            3:{"face":(2,4),"muzzle":(2,3),"bib":(2,3),"hide":(3,4),"scute":(2,3)}},
            durations={"run":24,"attack":27,"die":45})
 
 

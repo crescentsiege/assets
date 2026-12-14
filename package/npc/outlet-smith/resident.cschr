@@ -1,7 +1,13 @@
 skeleton="npc/smith/resident.skel.glb"
 timeline="npc/smith/base.timeline.glb"
 clips="npc/smith/base.csclips"
+collision="npc/outlet-smith/body.part.glb"
 [lod]
 thresholds=[[9.10657, 17.07481, 34.14963, 68.29925]]
 [parts]
-upper="npc/outlet-smith/body.part.glb"
+head="npc/outlet-smith/head.part.glb"
+hair="npc/outlet-smith/hair.part.glb"
+hands="npc/outlet-smith/hands.part.glb"
+upper="npc/outlet-smith/upper.part.glb"
+lower="npc/outlet-smith/lower.part.glb"
+feet="npc/outlet-smith/feet.part.glb"

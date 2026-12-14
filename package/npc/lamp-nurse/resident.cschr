@@ -1,7 +1,13 @@
 skeleton="npc/healer/resident.skel.glb"
 timeline="npc/healer/base.timeline.glb"
 clips="npc/healer/base.csclips"
+collision="npc/lamp-nurse/body.part.glb"
 [lod]
 thresholds=[[9.71486, 18.21536, 36.43073, 72.86146]]
 [parts]
-upper="npc/lamp-nurse/body.part.glb"
+head="npc/lamp-nurse/head.part.glb"
+hair="npc/lamp-nurse/hair.part.glb"
+hands="npc/lamp-nurse/hands.part.glb"
+upper="npc/lamp-nurse/upper.part.glb"
+lower="npc/lamp-nurse/lower.part.glb"
+feet="npc/lamp-nurse/feet.part.glb"

@@ -22,6 +22,12 @@ RIG = (
     ("shoulder_l", 9, (.215, 1.38, 0)), ("elbow_l", 12, (.292, 1.13, 0)),
     ("hand_l", 13, (.334, .92, 0)), ("shoulder_r", 9, (-.215, 1.38, 0)),
     ("elbow_r", 15, (-.292, 1.13, 0)), ("hand_r", 16, (-.334, .92, 0)),
+    # A second set of chest children drives the soft sleeve. The hand
+    # chains keep their exact attachment points and range of motion.
+    ("clavicle_l", 9, (.207, 1.38, 0)), ("upper_arm_roll_l", 9, (.215, 1.38, 0)),
+    ("elbow_fold_l", 19, (.292, 1.13, 0)),
+    ("clavicle_r", 9, (-.207, 1.38, 0)), ("upper_arm_roll_r", 9, (-.215, 1.38, 0)),
+    ("elbow_fold_r", 22, (-.292, 1.13, 0)),
 )
 SLOTS = ("upper", "lower", "head", "hair", "hands", "feet")
 
@@ -79,7 +85,7 @@ def descriptor(style="base", plug=None):
     lines = [
         f'skeleton = "{BODY}/human.skel.glb"', f'timeline = "{BODY}/base.timeline.glb"',
         f'clips = "{BODY}/base.csclips"', "", "[layers]",
-        "lower = { first = 1, last = 7 }", "upper = { first = 8, last = 17 }",
+        "lower = { first = 1, last = 7 }", "upper = { first = 8, last = 23 }",
         "", "[lod]", f'thresholds = {lod_thresholds(BODY + "/human.skel.glb")}', "", "[parts]",
         *(f'{slot} = "{path}"' for slot, path in slots.items()),
     ]
@@ -225,6 +231,21 @@ def planted_offset(rig, joints):
     return 0, up, forward
 
 
+def sleeve_pose(joints):
+    """Raise the collarbone, roll the sleeve and round the elbow crease."""
+    for sign, shoulder, collar in ((1, 12, 18), (-1, 15, 21)):
+        pitch, yaw, roll = (*joints.get(shoulder, (0, 0)), 0)[:3]
+        bend, turn, tilt = (*joints.get(shoulder+1, (0, 0)), 0)[:3]
+        # The inner shoulder stays near the neck as the arm goes up.
+        lift = .050*(1-cos(pitch)) + .82*sign*roll
+        joints[collar] = (.89*pitch, .81*yaw, sign*lift)
+        # Twist towards the crook of the elbow, keeping the fold between
+        # the two bones instead of collapsing the sleeve on the hinge.
+        twist = sign*.042*sin(bend)
+        joints[collar+1] = (pitch, yaw+twist, roll)
+        joints[collar+2] = (.50*bend, .50*turn-twist, .50*tilt)
+
+
 def write_motion(out, rig, names, sample_pose, height_scale=1, starter=False):
     glb = Glb()
     nodes = hierarchy(rig)
@@ -237,6 +258,8 @@ def write_motion(out, rig, names, sample_pose, height_scale=1, starter=False):
         start = len(poses)
         for frame in range(length + 1):
             joints, height = sample_pose(action, frame / length, stance)
+            if len(rig) == len(RIG) and rig[18][0] == "clavicle_l":
+                sleeve_pose(joints)
             poses.append(joints)
             if action in {"sit_down", "sitting", "stand_up"}:
                 offsets.append(planted_offset(rig, joints))

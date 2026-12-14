@@ -76,11 +76,34 @@ def cover(pad, heights):
     return x.size,minimum
 
 
-def resident_triangles(character):
-    model = glb(character["parts"]["upper"])
+def part_triangles(path):
+    model = glb(path)
     meshes = {node["name"]: model["meshes"][node["mesh"]]
               for node in model["nodes"] if "mesh" in node}
     return [sum(triangle_count(model, p) for p in meshes[f"lod{i}"]["primitives"]) for i in range(4)]
+
+
+def resident_triangles(character):
+    slots = character["parts"]
+    assert set(slots) == {"upper", "lower", "head", "hair", "hands", "feet"}
+    counts = [part_triangles(p) for p in slots.values()]
+    assert all(min(group) > 0 for group in counts)
+    visible = list(map(sum, zip(*counts, strict=True)))
+    assert part_triangles(character["collision"]) == visible
+    return visible
+
+
+def check_field_workers():
+    for name in ("cut-reader", "kiln-hand", "lamp-nurse", "reedwright",
+                 "ore-measurer", "pump-fitter", "wire-reader", "outlet-smith"):
+        folder = "npc/" + name
+        character = read("package/" + folder + "/resident.cschr")
+        assert character["collision"] == folder+"/body.part.glb"
+        counts = resident_triangles(character)
+        assert 1100 <= counts[0] <= 1630 and all(a > b for a,b in zip(counts, counts[1:]))
+        for texture in ("portrait", "work-clothes"):
+            assert png_size(f"{folder}/{texture}.png") == (512,512)
+        print(f"{name}, LODs {counts}, two 512² atlases")
 
 
 def check_services():
@@ -124,7 +147,7 @@ def check_services():
             path = looks[template["look"]]["character"]
             assert path == folder+"/resident.cschr"
             character = read("package/" + path)
-            assert character["collision"] == character["parts"]["upper"]
+            assert character["collision"] == folder+"/body.part.glb"
             assert character["skeleton"] == read("package/chr/"+resident["body"]+"/base.cschr")["skeleton"]
             role = "guard" if trade == "herald" else trade
             assert character["timeline"] == f"npc/{role}/base.timeline.glb"
@@ -132,6 +155,7 @@ def check_services():
             assert {"idle", "talk", "turn", "walk", "hit", "die", gestures[trade]} <= clips
             counts = resident_triangles(character)
             assert 1100 <= counts[0] <= 1750 and all(a > b for a,b in zip(counts,counts[1:]))
+            assert png_size(folder+"/portrait.png") == (512,512)
             assert png_size(folder+"/livery.png") == (512,512)
             print(f"{resident['name']}: {trade}, LODs {counts}, 512²")
         accessible(town, route)
@@ -281,6 +305,7 @@ def main():
     check_lakes()
     check_upper_stations()
     check_services()
+    check_field_workers()
     homes = read("src/tables/nation_homes.toml")["row"]
     respawns = read("src/tables/respawn_points.toml")["row"]
     open_wars = read("src/profile/m12/war.toml")["war"]

@@ -5,4 +5,9 @@ collision="npc/quay-ledger/body.part.glb"
 [lod]
 thresholds=[[9.44401, 17.70751, 35.41503, 70.83006]]
 [parts]
-upper="npc/quay-ledger/body.part.glb"
+head="npc/quay-ledger/head.part.glb"
+hair="npc/quay-ledger/hair.part.glb"
+hands="npc/quay-ledger/hands.part.glb"
+upper="npc/quay-ledger/upper.part.glb"
+lower="npc/quay-ledger/lower.part.glb"
+feet="npc/quay-ledger/feet.part.glb"

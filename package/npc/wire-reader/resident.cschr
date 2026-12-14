@@ -1,7 +1,13 @@
 skeleton="npc/quest-giver/resident.skel.glb"
 timeline="npc/quest-giver/base.timeline.glb"
 clips="npc/quest-giver/base.csclips"
+collision="npc/wire-reader/body.part.glb"
 [lod]
 thresholds=[[9.02443, 16.9208, 33.8416, 67.6832]]
 [parts]
-upper="npc/wire-reader/body.part.glb"
+head="npc/wire-reader/head.part.glb"
+hair="npc/wire-reader/hair.part.glb"
+hands="npc/wire-reader/hands.part.glb"
+upper="npc/wire-reader/upper.part.glb"
+lower="npc/wire-reader/lower.part.glb"
+feet="npc/wire-reader/feet.part.glb"

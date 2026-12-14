@@ -85,7 +85,7 @@ class Heron(Creature):
                 key=f"{leg}_toe_{j}"
                 self.joint(key,leg+"_pad",pad)
                 self.tube(key,"toe",[pad,(side*.16+j*.037,.025,.14),(side*.16+j*.09,.016,.26-abs(j)*.05)],
-                          [(.025,.019),(.017,.016),(.008,.009)],1.06,10,2 if j else 3)
+                          [(.025,.019),(.017,.016),(.008,.009)],1.06,10,3)
                 self.patches[-1].ends=(False,True)
             self.groups["feet"].extend(self.patches[-4:])
 
@@ -238,7 +238,7 @@ if __name__=='__main__':
                "flight":(4,7),"cover":(2,5),"body":(6,12)},
             1:{"plume":(6,6),"eye":(2,4),"shank":(4,4),"flight":(4,5)},
             2:{"body":(4,7),"face":(3,5),"plume":(4,5),"shank":(2,3)},
-            3:{"body":(3,6),"face":(2,4),"plume":(3,4),"flight":(2,4),"shank":(2,3)}})
+            3:{"toe":(2,4),"body":(4,7),"face":(3,5),"plume":(3,4),"flight":(2,4),"shank":(2,3)}})
     drake=Outlet()
     export(drake,drake.groups,finish,[("idle2",71),("stun",39),("alert",35),
                                        ("call",55),("sniff",54),("shake",38)],

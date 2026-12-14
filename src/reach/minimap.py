@@ -9,7 +9,8 @@ sys.path.insert(0, str(ROOT / "src"))
 def build():
     sys.path.insert(0, str(ROOT / "src/sedge"))
     from zones.hunting import field_chart
-    chart = field_chart("reach", (31,39), "Bellwater Reach")
+    from landscape import ROAD, TRAIL
+    chart = field_chart("reach", (31,39), "Bellwater Reach", approaches=(ROAD, TRAIL))
     chart.save(ROOT/"package/ui/reach/bellwater-map.png")
 
 

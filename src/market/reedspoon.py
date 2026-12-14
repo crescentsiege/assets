@@ -72,7 +72,7 @@ class Reedspoon(Creature):
                 key=f"{leg}_toe_{toe}"
                 self.joint(key,leg+"_foot",ankle)
                 self.tube(key,"toe",[ankle,(x+toe*.021,.018,.067),(x+toe*.044,.013,.13)],
-                          [(.017,.014),(.013,.009),(.006,.005)],1,8,2 if toe<0 else 1)
+                          [(.017,.014),(.013,.009),(.006,.005)],1,8,3 if toe<0 else 1)
                 self.patches[-1].ends=(False,True)
         slots={"upper":["back-plumage","throat","fan"],"head":["face","crest","eye","bill","spoon"],
                "hands":["feather","covert"],"feet":["shank","toe"]}
@@ -235,7 +235,7 @@ if __name__=='__main__':
            {0:{"eye":(2,5),"face":(4,8),"throat":(4,6),"bill":(4,6),"spoon":(3,5),
                "shank":(4,4),"toe":(2,3),"feather":(4,5),"back-plumage":(5,9)},
             1:{"face":(3,6),"throat":(3,4),"bill":(4,4),"shank":(4,3),"feather":(3,4)},
-            2:{"face":(2,4),"bill":(3,4),"shank":(2,3)},
-            3:{"back-plumage":(2,5),"bill":(2,4),"shank":(2,3)}})
+            2:{"face":(3,5),"back-plumage":(4,7),"bill":(3,4),"shank":(2,3)},
+            3:{"back-plumage":(4,6),"face":(3,5),"bill":(2,4),"shank":(2,3),"toe":(2,3)}},compact=True)
     icons()
     piping()

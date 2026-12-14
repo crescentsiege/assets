@@ -186,4 +186,5 @@ if __name__=="__main__":
     animal=Warden(sys.argv[1])
     animal.anatomy()
     export(animal,animal.groups,paint,[("idle2",76),("stun",46),("signal",58),
-                                      ("wake",64),("listen",45),("kneel",56)])
+                                      ("wake",64),("listen",45),("kneel",56)],
+           {3:{"slab":(2,4),"stone":(1,4)}})

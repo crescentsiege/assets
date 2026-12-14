@@ -20,6 +20,58 @@ def cut(body,kit):
         a,b=sorted([side*.10,side*1.3])
         upper.append(shell(chest,.035,.42,.029,'coat',start=a,stop=b))
     return pieces
+def lantern_dye(kit, p, s, t, rest, n, rgb):
+    """Linen lamp stoles for the keepers, soot-black baffles for the flue crews."""
+    x, y, _ = np.moveaxis(rest, -1, 0)
+    light = np.clip(.90+.14*n[...,1]+.10*n[...,2]+.026*np.sin(12*pi*s), .68, 1.1)
+    dark = np.array((53, 41, 46))*light[...,None]
+    madder = np.array((124, 43, 31))*light[...,None]
+    wick = np.array((251, 226, 171))*light[...,None]
+    brass = np.array((240, 159, 62))*light[...,None]
+    keeper = kit.role == 'priest'
+
+    if p.material in ('linen','denim'):
+        return mix(rgb, dark, .72 if keeper else .57)
+    if p.material == 'sleeve':
+        cuff = np.clip((1.13-y)*38, 0, 1)
+        rgb = mix(rgb, madder if keeper else dark, cuff)
+        return mix(rgb, wick if keeper else brass, edge(y-1.106, .014))
+    if p.material == 'bodice':
+        if keeper:
+            # Two bands run from the shoulders down to the belt, clear
+            # of the bronze guard. A lit lamp sits between them.
+            band = abs(abs(x)-.092)
+            rgb = mix(rgb, madder, np.clip((.165-abs(x))*110, 0, 1))
+            rgb = mix(rgb, wick, np.clip((.038-band)*230, 0, 1))
+            rgb = mix(rgb, brass, edge(band-.046, .007))
+            if p.finish == 'stole':
+                return mix(wick, brass, edge(abs(s-.5)-.38, .055))
+            bowl = np.clip(1.3-abs(x)/.042-abs(y-1.211)/.029, 0, 1)
+            flame = np.hypot(x+.009*np.sin((y-1.26)*45), (y-1.29)*.45)
+            rgb = mix(rgb, wick, np.clip((.032-flame)*185, 0, 1))
+            return mix(rgb, brass, np.clip(2*bowl+edge(y-1.226,.007)*(abs(x)<.054), 0, 1))
+        # Chevrons wrap around both sides of the collar. Wide slots
+        # survive the distant view, finer stitching follows the rim.
+        height = y-.49*abs(x)
+        rgb = mix(rgb, dark, np.clip((height-1.12)*62, 0, 1))
+        slots = np.clip((.58+np.cos(x*93))*3, 0, 1)
+        field = np.clip((.064-abs(height-1.263))*90, 0, 1)
+        rgb = mix(rgb, brass, slots*field)
+        return mix(rgb, wick, np.maximum(edge(height-1.144,.014), edge(height-1.176,.006)))
+    if p.material == 'skirtside':
+        if keeper:
+            # Turn the ends of the hanging stole back under two gold bars.
+            band = abs(s-.5)
+            rgb = mix(madder, wick, np.clip((.29-band)*65, 0, 1))
+            return mix(rgb, brass, np.maximum(edge(t-.10,.034), edge(t-.18,.017)))
+        line = t-.12-.075*np.cos(4*pi*s)
+        rgb = mix(rgb, dark, np.clip((.095-line)*50, 0, 1))
+        bars = np.clip((.30-abs((s*7)%1-.5))*14, 0, 1)
+        rgb = mix(rgb, brass, bars*np.clip((.06-abs(line))*65, 0, 1))
+        return mix(rgb, wick, edge(line-.101,.018))
+    return rgb
+
+
 def wax(kit,body,p,s,t,rest,xyz,n):
     rgb=outfits.textile(kit,body,p,s,t,rest,xyz,n)
     if p.finish in ('plate','buckle','cuirass','scale'):
@@ -32,7 +84,11 @@ def wax(kit,body,p,s,t,rest,xyz,n):
         rgb=mix(rgb,np.array([182,158,108]) if kit.solar else np.array([157,183,180]),highlight)
         welt=edge(t-.11,.023)+.55*edge(t-.155,.012)
         rgb=mix(rgb,np.array(kit.lining),np.clip(.86*welt,0,1))
+    if kit.solar and kit.role in ('mage', 'priest'):
+        return lantern_dye(kit, p, s, t, rest, n, rgb)
     return rgb
+
+
 def forge(mesh,family,solar):
     for i,(x,y,z) in enumerate(mesh.positions):
         if family=='shield':x*=1.19-.27*np.clip(y+.4,0,1);z*=1.18

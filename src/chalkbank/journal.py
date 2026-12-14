@@ -9,7 +9,7 @@ from lettering import ink
 
 def chart():
     from zones.hunting import field_chart
-    return field_chart("chalkbank", (55,45), "Chalkbank Reach")
+    return field_chart("chalkbank", (55,45), "Chalkbank Reach", approaches=ROUTES)
 
 def build():
     d=P/'ui/chalkbank';d.mkdir(parents=True,exist_ok=True);chart().save(d/'survey.png')

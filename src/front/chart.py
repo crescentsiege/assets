@@ -3,6 +3,22 @@ import numpy as np
 from PIL import Image, ImageDraw
 from front_basin import P,heights,weights,PATHS,COURTS,HALF,PADS
 
+def finder_pin(radius):
+    """A fixed survey pin with a glint above its foot, drawn at 4x."""
+    tile = Image.new("RGBA", (80, 80))
+    pen = ImageDraw.Draw(tile)
+    # Keep the lower point centred between the last two texels.
+    pen.polygon([(9, 37), (70, 37), (41, 79), (38, 79)], fill="#20202d")
+    pen.ellipse((7, 2, 72, 66), fill="#20202d")
+    pen.polygon([(16, 37), (63, 37), (40, 72), (39, 72)], fill="#ffedb2")
+    pen.ellipse((12, 7, 67, 61), fill="#ffedb2")
+    pen.ellipse((17, 12, 62, 56), fill="#bb2638")
+    pen.polygon([(40,34-radius), (44,29), (39+radius,34), (44,39),
+                 (40,34+radius), (35,39), (40-radius,34), (35,29)],
+                fill="#fff4d4")
+    return tile.resize((32, 32), Image.Resampling.LANCZOS)
+
+
 def build():
     out=P/'ui/front';out.mkdir(parents=True,exist_ok=True)
     z,x=np.mgrid[:1024,:1024]/2
@@ -46,5 +62,7 @@ def build():
         pen.line((80+8*np.cos(a),16+8*np.sin(a),80+11*np.cos(a),16+11*np.sin(a)),fill='#ffe1a0',width=2)
     pen.ellipse((74,10,86,22),fill='#ffe1a0')
     marks.save(out/'owners.png')
+    for index, radius in enumerate((9, 14, 19)):
+        finder_pin(radius).save(out / f"finder-{index}.png")
 
 if __name__=='__main__':build()

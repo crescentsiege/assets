@@ -10,6 +10,8 @@ from fauna import Animal,PACKAGE,layout,resolutions,write_part,assemble,bake
 from assetlib import lod_thresholds
 from companions import paint as eye_paint
 import residents,garments,workwear
+from counter import layers
+import fieldwear
 from sculpt import fixed
 
 from stride import Runner
@@ -155,38 +157,42 @@ def animal(hart):
                "shovel":(2,5),"paw":(2,3),"antler":(4,6),"hide":(4,8)},
             1:{"face":(3,5),"haunch":(3,3),"foreleg":(3,3),"flag":(4,3),"eye":(2,3)},
             2:{"face":(2,4),"haunch":(2,3),"foreleg":(2,3),"hide":(3,5)},
-            3:{"hide":(2,4)}},durations={"run":24,"attack":27,"die":45})
+            3:{"hide":(3,5),"face":(3,4),"antler":(4,4)}},durations={"run":24,"attack":27,"die":45})
 
 
 def worker(slug,trade,*,cloth=None,accessory=None,material_painter=None):
-    # The fitted trade rigs already have a seven-clip work cycle. All dressed
-    # surfaces share one chart, including the tools, face and bare fingers.
     base=residents.RESIDENTS[trade]
-    person=replace(base,cloth=cloth or ((68,95,111) if trade=='quest-giver' else (130,91,66)),trim=(190,181,142),hair=(91,78,67))
+    person=replace(base,cloth=cloth or ((68,95,111) if trade=='quest-giver' else (130,91,66)),trim=(190,181,142),hair=fieldwear.TRADES[slug][0])
     body=workwear.fit(trade,replace(residents.BODIES[person.base],hair_colour=person.hair))
     w=residents.Workshop(body);workwear.dress(w,trade)
     w.slot='upper'
     if accessory:accessory(w,trade)
-    for h in (() if accessory else (1.11,1.17)):w.tube([(-.08,h,.148,.082,.014),(-.08,h+.018,.152,.081,.014)],10,'survey-bar',fixed(8),1.4)
+    fieldwear.headwear(w,slug)
     patches=sum(w.slots.values(),[])
     for p in patches:
         if p.material in ('finger','toe','strand','plait','strap','accent'):p.limit=1
-    def painter(body,p,s,t,rest,xyz,n):
+    for group in w.slots.values():
+        max(group,key=lambda p:p.width*p.height).limit=3
+    def fabric(body,p,s,t,rest,xyz,n):
         if material_painter:
             painted=material_painter(p,s,t,n)
             if painted is not None:return painted
-        if p.material=='survey-bar':return np.array([205,190,146])*(.84+.14*n[...,1])[...,None]
         rgb=garments.paint(person,body,p,s,t,rest,xyz,n)
         if p.material in ('apron','tabard','glove','canvas','quilt'):
             dust=np.clip(.26-.23*t+.065*np.cos(14*s+2*t),0,.31)
             rgb=rgb*(1-dust[...,None])+np.array([207,198,175])*dust[...,None]
         return rgb
+    def painter(body,p,s,t,rest,xyz,n):
+        rgb = fabric(body,p,s,t,rest,xyz,n)
+        return fieldwear.dye(slug,p.material,rgb,s,t,rest,n)
     prefix='npc/'+slug;d=PACKAGE/prefix;d.mkdir(parents=True,exist_ok=True)
     rig=tuple((name,parent,tuple(body.bind(pos,arm=i>=12))) for i,(name,parent,pos) in enumerate(residents.RIG))
-    levels=[resolutions({'upper':patches},max(1,i),int(1630*f)) for i,f in enumerate((1,.60,.30,.13))]
-    chart=layout(patches);write_part(d/'body.part.glb',prefix+'/work-clothes.ktx2',rig,lambda i:assemble(patches,chart,levels[i]))
-    bake(d/'work-clothes.png',body,patches,chart,painter=painter)
+    levels=[resolutions({'body':patches},max(1,i),int(1630*f),
+                        {'face':(9,16) if i==0 else (5,10),'nosepad':(2,6),'horn':(2,5),'field-cap':(3,10),'rushes':(3,12),'tape':(1,10),
+                         'crest':(2,4),'shoulder-wrap':(3,9),'rim':(1,7),'glass':(1,7),'reed-hat':(3,11)} if i<2 else {})
+            for i,f in enumerate((1,.60,.30,.13))]
+    parts=layers(prefix,body,w.slots,rig,levels,painter,"work-clothes")
     source=tomllib.loads((PACKAGE/'npc'/trade/'resident.cschr').read_text())
-    (d/'resident.cschr').write_text(''.join(f'{k}="{source[k]}"\n' for k in ('skeleton','timeline','clips'))+f'[lod]\nthresholds={lod_thresholds(source["skeleton"])}\n[parts]\nupper="{prefix}/body.part.glb"\n')
+    (d/'resident.cschr').write_text(''.join(f'{k}="{source[k]}"\n' for k in ('skeleton','timeline','clips'))+f'collision="{prefix}/body.part.glb"\n[lod]\nthresholds={lod_thresholds(source["skeleton"])}\n[parts]\n{parts}')
 if __name__=='__main__':
     animal(False);animal(True);worker('cut-reader','quest-giver');worker('kiln-hand','smith')

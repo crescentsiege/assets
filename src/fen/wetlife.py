@@ -126,7 +126,7 @@ class Fenback(Creature):
             self.joint(key,"trunk",(x,.98,-.04))
             self.tube(key,'ridge',[(x*.6,.93,-.86),(x,1.16-abs(i)*.043,-.44),(x,1.35-abs(i)*.095,-.06),
                                    (x*.90,1.29-abs(i)*.065,.31),(x*.72,1.04,.69)],
-                      [(.028,.04),(.085,.12),(.08,.20),(.085,.135),(.035,.045)],2.3,14,3 if i==0 else 2)
+                      [(.028,.04),(.085,.12),(.08,.20),(.085,.135),(.035,.045)],2.3,14,3 if abs(i)<=1 else 2)
             self.groups["lower"].append(self.patches[-1])
         for side in (-1,1):
             for rear in (False,True):
@@ -245,13 +245,15 @@ if __name__=='__main__':
            {0:{"eye":(3,6),"leg":(2,4),"wing":(4,9),"carapace":(5,9),"abdomen":(4,6),
                "face":(4,7),"feelers":(2,3),"light":(2,4)},
             1:{"eye":(2,4),"wing":(4,5),"leg":(2,3),"abdomen":(4,4)},
-            2:{"face":(2,4),"wing":(3,4),"leg":(2,3)},
-            3:{"carapace":(2,5),"face":(2,4),"wing":(2,3)}})
+            2:{"face":(3,4),"carapace":(3,6),"wing":(3,4),"leg":(2,3),"eye":(2,3)},
+            3:{"carapace":(3,5),"face":(3,5),"wing":(3,5),"leg":(2,3)}},compact=True,compact_from=2)
     fen=Fenback()
     export(fen,fen.groups,wet,extras,
            {0:{"eye":(5,9),"ridge":(4,8),"web":(2,6),"skin":(5,7),"flank":(7,14),"lip":(2,8)},
             1:{"skin":(5,5),"ridge":(4,6),"web":(2,4)},
-            2:{"skin":(3,5),"ridge":(4,4)},
-            3:{"flank":(3,7),"face":(2,5),"skin":(3,3)}})
+            2:{"skin":(3,5),"ridge":(4,4),"eye":(3,5),"web":(2,4),
+               "flank":(6,12),"face":(4,8),"sac":(3,5),"brow":(3,5)},
+            3:{"flank":(5,9),"face":(3,6),"skin":(4,4),"ridge":(4,5),
+               "web":(2,4),"eye":(2,4)}},compact=True,compact_from=2)
     worker('reedwright','merchant',cloth=(82,107,87),accessory=dress)
     worker('lamp-nurse','healer',cloth=(113,88,104),accessory=dress)

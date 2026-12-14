@@ -20,9 +20,35 @@
 - [x] Match the width of field belts to the male Solar shirts. Inspect the outer ends of the strap from the back and profile.
 - [x] Check the long field robes on all eight bodies in the fixed poses. Let each panel follow the thigh on its own side of the opening.
 - [x] Draw elevation contours and the two pool paths on the Siltglass map. Keep the live court pins at world scale and show both entry points in a separate enlarged plan.
-- [ ] Check the remaining pale work sets for missing trim or unreadable class details at 14.5 m.
+- [x] Open the local atlas page for all ten fields and both court instances. Check the overview links, note areas, map coordinates and finder against the journal locations.
+- [x] Compare all 56 field uniforms on the two human women at 14.5 m, front and back. Separate the lamp and oilcloth trims in Lantern Fen and the crossbeam and sunrise patterns at Chalkbank.
+- [x] Give the Copper and Terrace crews different shoulder and chest cuts by class. Check the changes from both directions on all eight bodies.
+- [x] Compare the Bellglass storm capes and Hushsalt coats at 14.5 m. Carry the class markings around the back and break up the old shared cuts with coils, a pointed cape, stepped shoulders and a diagonal shawl.
+- [x] Weight the field trouser fronts toward the hips as the wearer sits. Retest the 56 split robes in the native viewer and on the exported meshes.
+- [x] Drape the rear hem from the seat, then check the boots separately from trousers in the same ten poses on 56 field robes. Check clearance at all four levels of detail through sitting and rising.
+- [x] Ease the trailing edge over the lifted heel. Check the split panels against both legs and boots at every frame of the walk and run, plus the seated and stationary samples.
+- [x] Check collarbone motion, upper sleeve twist and elbow folding on all ten player timelines. Compare the unarmed wave and conversation clips at the same frames on all eight bodies.
+- [x] Bind three idle choices and four conversation takes to the 21 town looks. Check their loop seams, timing and distinct poses across all seven libraries.
+- [x] Split the six capital uniforms into six visible pieces per resident. Keep the face, hair and hands on a separate 512² atlas and check the combined picking mesh at every distance.
+- [x] Separate the eight field station outfits into head, hair, hands, upper, lower and feet. Check the portrait and work clothes at the counter and at 14.5 m.
+- [x] Fit the healer’s cuffs to the sleeve weights. Seat the key ring, ledger and reel against the belt or hand and compare the same nine counter poses.
+- [x] Separate the wharf, kiln, island, ore and sluice workers by headwear, hair and markings. Compare the eight portraits in front, profile, at the counter and at 14.5 m.
+- [x] Curve the cuffs around both forearms and turn the edges under. Check both healers with the same nine counter views and at the stride and dressing poses.
+- [x] Distinguish station coats with regional dyes and fitted shoulder wraps. Check the outlet smith’s eye plane and crest against the horn cuffs.
+- [x] Keep the survey marks and straps against the work cloth below the shoulder wraps at the wharf, kiln and copper station.
+- [x] Retain the moths’ leading feet and the copperthroat kite’s toes and throat at all four distances. Compare landing contact and the last fallen pose on the same frames at every level of detail.
+- [x] Preserve the body, muzzle and curling horns at distance. Keep the vixens’, boars’ and rams’ paws under their ankles across all four draw distances. Check the contact frames for idle, walk, run, the species motion and the final grounded pose.
+- [x] Carry the paw pads into the far meshes for eleven more four-legged looks. Check their idle, walk, run and last fallen frames at all four detail levels.
+- [x] Check all six feet at distance for the two shell grazers and the sluice crab. Keep the middle ring of each pad beneath its knee.
+- [x] Retain the webbed toes of both skippers and the feet of both waders in the far mesh. Compare the same contact frames at all four levels for every creature.
+- [x] Carry the three central sails, webbing and eye contours through the last detail switch on the fenback. Retain the gnat’s wing bend and the lantern’s hanging beads.
+- [x] Preserve the broad stone chest and shoulder blocks on both wardens at the last draw distance.
 
 ### Outfit cameras
+
+Use `python3 tools/review_uniforms.py` to check class coverage. To compare the four classes at one level, run the distant outfit views into a shared output directory, then point `--frames` there and select `--level 26` for the Gatewardens. Add `--body human_f` to inspect a single body. The outline measure is the fraction of the combined silhouette covered by only one outfit. The colour measure counts pixels in the shared silhouette where any RGB channel differs by more than 24. Review the actual frames alongside these values. They include hair and exposed skin.
+
+For the two-panel field robes, `python3 tools/measure_robe_fit.py` reports intersecting triangle pairs on the exported level-zero meshes. The `triangle_pairs` counts cover trousers and robe panels. The separate `boot_pairs` counts cover boots against the same panels. Compare each cut with its earlier version at the same clip fractions. Inspect the seat and trailing edge in the viewer as well. The counts include hidden surfaces. Use `--stride` for every walk frame followed by every run frame, omitting the repeated endpoint of each loop. The `frames_per_clip` record gives the split for each fit.
 
 Use `python3 tools/review_outfits.py --store out --output out/fit-review` on the checked unsigned release. The default channel is `asset-check`. Set `--outfit tideguard` for its four fitted versions or `--body lunar_elf_m` for one body. The default renders all eight base bodies. Each output folder contains native frames, camera settings and a sheet. Reuse the checked store for every outfit from that revision.
 

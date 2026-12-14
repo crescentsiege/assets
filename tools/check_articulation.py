@@ -14,8 +14,8 @@ def read(path):
     return tomllib.loads(path.read_text())
 
 
-def height_transforms(skeleton,animation,tracks):
-    """Map each bind-space point to its local height at the sampled frames."""
+def skin_transforms(skeleton,animation,tracks):
+    """Map bind-space points to posed positions at the sampled frames."""
     nodes=skeleton.doc["nodes"]
     n,frames=len(nodes),len(tracks[0])
     world=np.tile(np.eye(4),(n,frames,1,1))
@@ -41,7 +41,11 @@ def height_transforms(skeleton,animation,tracks):
     view=skeleton.doc["bufferViews"][a["bufferView"]]
     assert a["type"]=="MAT4" and a["componentType"]==5126 and view.get("byteStride",64)==64
     inverse=np.frombuffer(skeleton.region(view),dtype="<f4",count=n*16,offset=a.get("byteOffset",0))
-    return (world@inverse.reshape(n,4,4).transpose(0,2,1)[:,None])[:,:,1,:]
+    return world@inverse.reshape(n,4,4).transpose(0,2,1)[:,None]
+
+
+def height_transforms(skeleton,animation,tracks):
+    return skin_transforms(skeleton,animation,tracks)[:,:,1,:]
 
 
 def mesh_heights(model,mesh,vertical):
@@ -57,17 +61,24 @@ def mesh_heights(model,mesh,vertical):
 
 
 def check_contacts(skeleton,animation,tracks,clips,desc,contacts):
+    levels=4
     vertical=height_transforms(skeleton,animation,tracks)
-    lowest=np.full(vertical.shape[1],np.inf)
+    heights=np.full((levels,vertical.shape[1]),np.inf)
     for part in desc["parts"].values():
         model=GLB(PACKAGE/part)
-        [mesh]=[node["mesh"] for node in model.doc["nodes"] if node["name"]=="lod0"]
-        lowest=np.minimum(lowest,mesh_heights(model,mesh,vertical))
-    assert lowest.min()>=-.001, (desc["skeleton"],lowest.argmin(),lowest.min())
-    samples={c["name"]:lowest[c["start"]:c["end"]+1] for c in clips}
-    for name in contacts:
-        assert samples[name].min()<.01,(desc["skeleton"],name,samples[name].min())
-    assert samples["die"][-1]<.01,(desc["skeleton"],samples["die"][-1])
+        for i in range(levels):
+            [mesh]=[node["mesh"] for node in model.doc["nodes"] if node["name"]==f"lod{i}"]
+            heights[i]=np.minimum(heights[i],mesh_heights(model,mesh,vertical))
+    # Changing distance must preserve the frame that contacts the floor.
+    for i,lowest in enumerate(heights):
+        assert lowest.min()>=-.001, (desc["skeleton"],i,lowest.argmin(),lowest.min())
+    for clip in clips:
+        name=clip["name"]
+        if name not in contacts and name!="die":
+            continue
+        start,end=clip["start"],clip["end"]
+        frame=end if name=="die" else start+heights[0,start:end+1].argmin()
+        assert np.all(heights[:,frame]<.01),(desc["skeleton"],name,frame,heights[:,frame])
 
 
 def sitting_heights(desc):
@@ -82,6 +93,59 @@ def sitting_heights(desc):
         sampler=anim["samplers"][channel["sampler"]]
         tracks.append(np.array(timeline.array(sampler["output"]))[frames])
     return frames,height_transforms(skeleton,anim,tracks)
+
+
+def check_player_sleeves():
+    """Require moving, weighted sleeve joints on the modular player bodies."""
+    names = [f"{part}_{side}" for side in ("l", "r")
+             for part in ("clavicle", "upper_arm_roll", "elbow_fold")]
+    timelines = {}
+    rigs = {}
+    count = 0
+    for path in sorted((PACKAGE/"chr").rglob("*.cschr")):
+        desc = read(path)
+        key = desc["skeleton"]
+        if key not in rigs:
+            skel = GLB(PACKAGE/key)
+            nodes = skel.doc["nodes"]
+            assert skel.doc["skins"][0]["joints"] == list(range(len(nodes))), key
+            rig = [node["name"] for node in nodes]
+            assert len(rig) >= 24 and rig[18:24] == names, key
+            assert rig[14] == "hand_l" and rig[17] == "hand_r", key
+            rigs[key] = nodes
+        nodes = rigs[key]
+        track = desc["timeline"]
+        if track not in timelines:
+            tl = GLB(PACKAGE/track)
+            anim, = tl.doc["animations"]
+            animated = set()
+            for channel in anim["channels"]:
+                target = channel["target"]
+                if target["path"] != "rotation" or target["node"] < 18:
+                    continue
+                sampler = anim["samplers"][channel["sampler"]]
+                data = np.array(tl.array(sampler["output"]))
+                assert np.allclose(np.linalg.norm(data, axis=1), 1, atol=1e-5), track
+                if np.ptp(data, axis=0).max() > .001:
+                    animated.add(target["node"])
+            assert animated.issuperset(range(18, 24)), (track, animated)
+            timelines[track] = [node["name"] for node in tl.doc["nodes"]]
+        assert timelines[track] == [node["name"] for node in nodes], path
+        layer = desc["layers"]["upper"]
+        assert layer["first"] == 8 and layer["last"] == len(nodes)-1, path
+        top = GLB(PACKAGE/desc["parts"]["upper"])
+        assert top.doc["nodes"][:len(nodes)] == nodes, path
+        slot, = (node for node in top.doc["nodes"] if node["name"] == "lod0")
+        used = set()
+        for prim in top.doc["meshes"][slot["mesh"]]["primitives"]:
+            attrs = prim["attributes"]
+            indices = np.array(top.array(attrs["JOINTS_0"]))
+            weights = np.array(top.array(attrs["WEIGHTS_0"]))
+            used.update(indices[weights > .05])
+        assert used.issuperset(range(18, 24)), (path, set(range(18, 24))-used)
+        count += 1
+    assert count and timelines
+    print(f"Animated sleeve weights on {count} player descriptors and {len(timelines)} timelines.")
 
 
 def check_seated_fits():
@@ -205,6 +269,7 @@ def check(asset):
 
 
 if __name__=="__main__":
+    check_player_sleeves()
     check_seated_fits()
     policy=read(ROOT/"tools/budgets.toml")["quality"]
     for path in sorted(PACKAGE.glob("npc/*/creature.cschr")):

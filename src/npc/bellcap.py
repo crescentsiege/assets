@@ -88,6 +88,7 @@ class Bellcap(Creature):
                 self.patches[-1].rest[...,1]=np.arange(5)[:,None]
                 self.patches[-1].skin=hinge(self.index[leg],self.index[leg+"_knee"],2,.91)
                 self.lobe(leg+"_pad","foot",(side*.769,.052,c[2]+.012),(.097,.046,.06),1.4,12,2)
+                self.patches[-1].limit=3
                 self.groups["feet"].extend(self.patches[-2:])
 
     @staticmethod
@@ -176,4 +177,5 @@ if __name__=="__main__":
                                        ("forage",49),("fan",47)],
            {0:{"leg":(4,6),"shell":(4,10),"foot":(3,5),"horn":(3,4)},
             1:{"leg":(4,4),"shell":(4,7)},2:{"leg":(3,4),"shell":(3,5)},
-            3:{"leg":(2,3),"shell":(2,4)}})
+            3:{"foot":(2,3),"leg":(2,3),"shell":(2,4),"hide":(3,4),
+               "ruff":(2,4),"skull":(3,4),"snout":(2,4),"horn":(3,3)}},compact=True)

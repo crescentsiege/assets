@@ -1,6 +1,7 @@
 """Waterproof survey cape and wire reel, heat leathers and long-handled outlet tongs."""
 import numpy as np
 from sculpt import fixed
+from workwear import fit_arm
 
 def dress(w,trade):
     reader=trade=='quest-giver'
@@ -18,7 +19,7 @@ def dress(w,trade):
         cut=[]
         for y,rx,rz,opening in [(.48,.27,.21,.78),(.88,.25,.19,.62),(1.18,.24,.18,.54),(1.37,.282,.188,.31),(1.49,.096,.103,.22)]:
             a=np.linspace(opening,2*np.pi-opening,21)
-            cut.append(np.stack((rx*np.sin(a),y+.09*np.cos(a)+.012*np.cos(5*a),rz*np.cos(a)),axis=-1))
+            cut.append(np.stack((rx*np.sin(a),y+min(.09,1.47-y)*np.cos(a)+.012*np.cos(5*a),rz*np.cos(a)),axis=-1))
         w.patch(np.array(cut),'rain-cape',fixed(9),False,detail=4)
         def yoke_hem(angle,v,point):
             x,y,z=point
@@ -28,13 +29,16 @@ def dress(w,trade):
         w.slot='hair'
         loft('reed-hat',[(1.727,0,0,.209,.208),(1.752,0,0,.226,.214),(1.81,0,-.011,.132,.13),(1.87,0,-.018,.035,.036)],11,22)
         w.slot='upper'
+        start = len(w.slots["upper"])
         # A sprung hoop and three spokes leave daylight through the reel.
         a=np.linspace(0,2*np.pi,21);cx,cy,cz=.34,.83,.112
         tube('brass-reel',[(cx+.11*np.cos(k),cy+.14*np.sin(k),cz,.016,.019) for k in a],14)
+        tube('brass-reel',[(cx,.863,-.048,.017,.017),(cx,cy,cz+.014,.024,.024)],14)
         for k in (0,2.1,4.2):
             tube('brass-reel',[(cx,cy,cz,.012,.012),(cx+.11*np.cos(k),cy+.14*np.sin(k),cz,.014,.013)],14,8)
         tube('wire-line',[(cx,.71,cz,.006,.006),(cx+.014,.55,cz,.006,.006)],14,6)
         loft('plummet',[(.487,cx+.013,cz,.006,.006),(.546,cx+.013,cz,.036,.036),(.566,cx+.013,cz,.015,.016)],14,10)
+        fit_arm(w, start)
     else:
         loft('forge-coat',[(.82,0,0,.201,.162),(1.00,0,0,.179,.143),(1.25,0,0,.206,.167),(1.39,0,0,.203,.157),(1.445,0,0,.095,.115)],8)
         loft('slag-collar',[(1.34,0,0,.226,.178),(1.42,0,0,.183,.16),(1.505,0,0,.112,.121)],9)

@@ -1,5 +1,5 @@
 """Working silhouettes and garment painting for the six Bellwater residents."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from math import pi
 import sys
 import numpy as np
@@ -27,6 +27,14 @@ class Fitting(Body):
         return a
 def fit(key,body):
     return Fitting(**vars(body),job=key)
+
+def fit_arm(w, start):
+    """Match the reach of the sleeve and palm, without the tunic waist taper."""
+    group = w.slots["upper"]
+    for i in range(start, len(group)):
+        panel = group[i]
+        group[i] = replace(panel, xyz=w.b.bind(panel.rest, arm=True))
+
 
 def dress(w,key):
     def tube(name,joint,rows,n=12,detail=2,limit=3):
@@ -83,13 +91,22 @@ def dress(w,key):
         for j in range(5):
             x=-.24+j*.021
             tube("herbs",1,[(x,.929,.13,.011,.014),(x+.015*(j-2),1.057+.014*(j%3),.122,.022,.015),(x+.028*(j-2),1.10+.015*(j%3),.114,.003,.004)],8,1.6,1)
-        for side in (-1,1):
-            # Flared open sleeve panels leave a visible cleft over each forearm.
-            for face in (-1,1):
-                rows=[]
-                for y,width,reach in [(.95,.091,.126),(1.04,.099,.107),(1.24,.074,.063),(1.34,.052,.044)]:
-                    rows.append([(side*(.265+(1.32-y)*.32+u*width),y-.064*max(0,1-(y-1.02)/.10)*abs(u),face*(reach-.047*u*u)) for u in np.linspace(-1,1,9)])
-                w.patch(np.asarray(rows),"split-sleeve",fixed(13 if side>0 else 16),False,detail=3)
+        # Turn the cuff back under the wrist, then round the forearm.
+        # The two shallow side notches leave the palm free when it bends.
+        start = len(w.slots["upper"])
+        for sleeve in [p for p in w.slots["upper"] if p.material == "sleeve"]:
+            side = np.sign(sleeve.rest[0, 0, 0])
+            def notch(a, v, pos):
+                x, y, z = pos
+                return x, y + .046 * np.sin(a)**6 * v**3, z
+            w.loft([(.947,side*.330, .003,.032,.031),
+                    (.928,side*.332, .003,.082,.079),
+                    (.966,side*.328, .003,.089,.081),
+                    (1.036,side*.314,.003,.073,.069),
+                    (1.11,side*.295,-.004,.056,.058),
+                    (1.155,side*.288,-.006,.037,.039)],
+                   14,"split-sleeve",sleeve.skin,deform=notch,caps=(False,False),detail=4.1)
+        fit_arm(w, start)
     elif key=="quest-giver":
         ribbon("map-strap",9,[(-.14,1.44,.062),(-.12,1.36,.162),(.03,1.12,.18),(.16,.938,.167)],.024)
         a=np.array([-.275,1.00,-.17]);b=np.array([.265,1.49,-.19])
@@ -100,7 +117,7 @@ def dress(w,key):
         tube("chart",14,[(.338,.90,.024,.038,.038),(.35,.91,.22,.039,.039)])
     else:
         apron("tabard",1.41,.34,.119)
-        tube("chain",1,[(.14,1.01,.154,.012,.012),(.21,.94,.177,.012,.012),(.227,.87,.188,.010,.010)])
+        tube("chain",1,[(.084,.996,.057,.017,.016),(.145,.987,.142,.015,.015),(.222,.915,.196,.014,.014)])
         arc=np.linspace(0,2*pi,19)
         tube("brass",1,[(.222+.052*np.cos(a),.86+.060*np.sin(a),.196,.010,.009) for a in arc],8,3)
         for i in range(3):

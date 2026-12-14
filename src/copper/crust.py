@@ -56,6 +56,7 @@ class Crab(Creature):
                                       (side*.65+j*.088*sc,.51,.61+.318*sc),
                                       (side*.65+j*.021*sc,.532,.61+.41*sc)],
                           [(.081*sc,.061*sc),(.067*sc,.055*sc),(.046*sc,.037*sc),(.009,.008)],1.44,12)
+                self.patches[-1].limit=3
             self.groups["hands"].extend(self.patches[start:])
         for side in (-1,1):
             for i,z in enumerate((.13,-.08,-.26)):
@@ -74,6 +75,7 @@ class Crab(Creature):
                 legskin.rest[...,1]=np.arange(5)[:,None]
                 legskin.skin=hinge(self.index[leg],self.index[leg+"_knee"],2,.96)
                 self.lobe(leg+"_pad","foot",(c[0]+side*.028,.052,c[2]),(.079,.046,.063),1.23,10,2)
+                self.patches[-1].limit=3
                 self.groups["feet"].extend(self.patches[-2:])
 
     def motion(self,action,t,name):
@@ -219,9 +221,7 @@ def pigment(a,p,s,t,rest,xyz,n):
     elif p.material=='claw':tint=np.array([102,75,53])*(1.16-.42*t[...,None])
     else:light+=.05*np.cos(18*t+7*s)
     return tint*light[...,None]
-def apron(w,trade):
-    for x in (-.088,0,.088):
-        w.tube([(x,1.04,.17,.024,.014),(x,1.27,.179,.023,.013)],8,'strap',fixed(8),1.2)
+
 if __name__=='__main__':
     crab=Crab()
     export(crab,crab.groups,pigment,[("idle2",68),("stun",37),("alert",42),
@@ -229,7 +229,8 @@ if __name__=='__main__':
            {0:{"shell":(7,14),"snout":(4,8),"eye":(3,6),"claw":(3,6),"hide":(4,5),"foot":(3,4)},
             1:{"shell":(5,9),"snout":(3,6),"hide":(4,4),"eye":(2,4),"claw":(3,4)},
             2:{"hide":(2,4),"claw":(2,3),"shell":(3,7)},
-            3:{"shell":(3,6),"snout":(2,4),"hide":(2,3)}})
+            3:{"foot":(2,3),"shell":(3,6),"snout":(2,4),"hide":(2,3),
+               "plate":(2,4),"claw":(2,3)}},compact=True)
     beast=ScaleBack()
     export(beast,beast.groups,pigment,[("idle2",69),("stun",43),("alert",39),
                                        ("call",60),("sniff",51),("shake",35)],
@@ -237,6 +238,6 @@ if __name__=='__main__':
                "foreleg":(5,7),"haunch":(5,7),"tail":(6,8),"paw":(3,6)},
             1:{"eye":(4,7),"socket":(3,6),"foreleg":(4,5),"haunch":(4,5),"tail":(5,5)},
             2:{"foreleg":(3,4),"haunch":(3,4),"tail":(4,4)},
-            3:{"shell":(3,6),"snout":(2,4),"tail":(3,4)}})
-    worker('ore-measurer','quest-giver',cloth=(86,103,112),accessory=apron)
-    worker('pump-fitter','smith',cloth=(141,94,63),accessory=apron)
+            3:{"foot":(2,3),"shell":(3,6),"snout":(2,4),"tail":(3,4)}})
+    worker('ore-measurer','quest-giver',cloth=(86,103,112))
+    worker('pump-fitter','smith',cloth=(141,94,63))

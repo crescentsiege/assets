@@ -80,8 +80,14 @@ class Mesh:
         self.positions.append(position)
         self.normals.append(normal)
         self.uv.append(uv)
-        self.joints.append((*joint, 0, 0))
-        self.weights.append((1 - weight, weight, 0, 0))
+        if len(joint) == 3:
+            # A draped panel can span two moving joints and their parent.
+            assert len(weight) == 3 and min(weight) >= 0 and abs(sum(weight)-1) < 1e-6
+            self.joints.append((*joint, 0))
+            self.weights.append((*weight, 0))
+        else:
+            self.joints.append((*joint, 0, 0))
+            self.weights.append((1 - weight, weight, 0, 0))
         return len(self.positions) - 1
 
     def primitive(self, glb, skinned=False, collision=False):

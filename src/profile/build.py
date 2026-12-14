@@ -11,6 +11,7 @@ for directory in ("ui", "item/starter"):
     sys.path.insert(0, str(ROOT / "src" / directory))
 from arsenal import SETS, folder
 from layouts import CREATION_BASE
+from zone_pages import add_pages
 
 BODIES = (
     "human_f/starter",
@@ -457,7 +458,20 @@ def presentation(c):
         stance = next((s for s in STANCE if name.endswith("_" + s)), None)
         action = name.removesuffix("_" + stance) if stance else name
         bindings.append(f"player {action} {stance or '-'} 0 name:{name}")
-    names = {r["name"] for d in (*ROLES, *SPECIES) for r in read(P / "npc" / d / "base.csclips")["clip"]}
+    # A resident's idle and conversation takes are chosen by its look.
+    # Keep them out of the common action list. A creature may still use
+    # the same clip name for an independent action, such as listen.
+    rules = read(ROOT / "src/profile/entities/bindings.toml")["binding"]
+    names = {r["name"] for d in SPECIES for r in read(P / "npc" / d / "base.csclips")["clip"]}
+    for look, role in enumerate(ROLES, 201):
+        takes = {
+            clip
+            for rule in rules
+            if "npc" in rule["kind"] and look in rule.get("looks", [])
+            for clip in rule["clips"]
+            if clip != rule["action"]
+        }
+        names.update(r["name"] for r in read(P / "npc" / role / "base.csclips")["clip"] if r["name"] not in takes)
     for n in sorted(names):
         bindings.append(f"npc {'attack' if n == 'attack2' else n} - {int(n == 'attack2')} name:{n}")
     write(
@@ -518,7 +532,9 @@ def adopt_economy(c, tables, catalogue):
     wkc = read(ROOT / "src/profile/m12/wkc.toml")["wkc"]
     write("profile/wkc.toml", "[wkc]\n" + props(resolve(wkc)))
     helper = ROOT / "src/profile"
-    write("profile/ui/helper.toml", (helper / "m12/helper.toml").read_text().rstrip() + "\n\n"
+    atlas = read(helper / "m12/helper.toml")["hlp"]["world_map"]
+    add_pages(c.tables, atlas)
+    write("profile/ui/helper.toml", "[hlp.world_map]\n" + props(atlas) + "\n\n"
           + (helper / "a8/helper.toml").read_text())
 
     for strings in ("m8/strings/en/item.toml", "m9/strings/en/skill.toml"):

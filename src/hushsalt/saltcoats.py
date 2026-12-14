@@ -21,29 +21,80 @@ DESIGNS = {name:(role, starter, CLOTH[i%2], LINING[i%2])
 
 def coat(body, kit):
     pieces = outfits.cut(body, kit)
-    chest, left, right = pieces['upper'][:3]
-    # The open centre leaves the class's cuirass, robe or stole visible between the lapels.
-    for begin, end in ((-1.55, -.29), (.29, 1.55)):
-        pieces['upper'].append(shell(chest, .19, .94, .048, 'salt-lapel', start=begin, stop=end))
-    pieces['upper'].append(shell(right if kit.solar else left, .18, .55, .059, 'gauge-wrap'))
+    upper = pieces['upper']
+    chest, left, right = upper[:3]
+    lead, free = (right, left) if kit.solar else (left, right)
+    if kit.role == 'warrior':
+        # A stepped rim like the bright outer lip of a brine pan.
+        for arm in (left, right):
+            upper.append(shell(arm, .47, .74, .061, 'pan-rim'))
+            upper.append(shell(arm, .63, .96, .087, 'pan-rim'))
+        upper.append(shell(chest, .29, .86, .041, 'salt-lapel'))
+    elif kit.role == 'rogue':
+        # The measuring arm rides low. Keep the other wrist clear.
+        upper.append(shell(lead, .18, .55, .044, 'gauge-wrap'))
+        upper.append(shell(free, .67, .93, .047, 'salt-lapel'))
+    elif kit.role == 'mage':
+        # A shawl on one side, dropping from shoulder to hip.
+        def fall(a, t, xyz, rest):
+            slope = .5 + .5*np.sin(a)*(1 if kit.solar else -1)
+            drop = .213*slope*(1-t)
+            xyz[..., 1] -= drop
+            rest[..., 1] -= drop
+            return xyz, rest
+        upper.append(shell(chest, .46, .91, .053, 'spring', drape=fall))
+        upper.append(shell(lead, .53, .93, .063, 'spring'))
+    else:
+        # Work the paired pearl bands into the cloth, front and back.
+        # Free strips stand away from the body as the spine bends.
+        upper[:] = [panel for panel in upper if panel.finish not in ('stole', 'lining')]
+        upper.append(shell(chest, .72, .94, .054, 'salt-lapel'))
     return pieces
 
 
 def brine_dye(kit, body, panel, s, t, rest, xyz, normal):
+    x, y, _ = np.moveaxis(rest, -1, 0)
+    glow = (.91 + .15*normal[..., 1] + .12*normal[..., 2])[..., None]
+    ink = np.array((76, 39, 56) if kit.solar else (27, 43, 67))*glow
+    pearl = np.array((254, 226, 187) if kit.solar else (222, 247, 233))*glow
+    dye = np.array(kit.cloth)*glow
+    border = np.array(kit.lining)*glow
+    if panel.finish == 'pan-rim':
+        cut = np.cos(2*np.pi*s*9)
+        base = mix(dye, ink, .45-.4*cut)
+        return mix(base, pearl, edge(t-.21-.055*cut, .082))
     if panel.finish == 'salt-lapel':
-        # Dark channels separate the three chevron rows. A narrow pearl pip sits at each turn.
-        row = (t*3.7 - .37*np.abs((s*3 % 1) - .5)) % 1
-        nacre = np.maximum(edge(row-.28, .056), .78*edge(row-.43, .029))
-        dark = .80 + .12*np.cos(2*np.pi*row)
-        dye = mix(np.zeros_like(xyz)+kit.cloth, np.array(kit.lining), nacre)
-        return dye * (dark + .15*normal[...,1] + .12*normal[...,2])[...,None]
+        row = (t*3.7 - .37*abs((s*8 % 1)-.5)) % 1
+        nacre = np.maximum(edge(row-.28,.062), .74*edge(row-.43,.033))
+        return mix(dye, border, nacre)
+    if panel.finish == 'spring':
+        # Three waterlines follow the oblique fold.
+        base = mix(dye, ink, np.clip((.43-t)*40, 0, 1))
+        rings = np.maximum(edge(t-.12, .037), edge(t-.27, .043))
+        return mix(base, pearl, np.maximum(rings, edge(t-.88, .024)))
     if panel.finish == 'gauge-wrap':
-        ticks = np.maximum(edge((s*8 % 1)-.5,.07), .7*edge(t-.24,.05))
-        return mix(np.zeros_like(xyz)+[75,61,64], np.array(kit.lining), ticks)
+        ticks = np.maximum(edge((s*8 % 1)-.5, .07), .7*edge(t-.24, .05))
+        return mix(ink, pearl, ticks)
     base = outfits.textile(kit, body, panel, s, t, rest, xyz, normal)
-    if panel.finish in ('cloth','coat','stole','robe'):
+    if panel.material in ('denim', 'linen'):
+        return mix(base, ink, .68)
+    if kit.role == 'rogue' and panel.material == 'bodice' and panel.finish != 'belt':
+        stripe = y-1.16+.91*abs(x)
+        return mix(ink, border, np.maximum(edge(stripe, .019), edge(stripe-.076, .014)))
+    if kit.role == 'priest' and panel.material == 'bodice':
+        u = abs(x)-.081
+        v = (y*17) % 1 - .5
+        bead = np.hypot(u, v/17)
+        band = mix(border, pearl, np.clip((.023-bead)*240, 0, 1))
+        band = mix(band, ink, edge(abs(u)-.033, .004))
+        return mix(ink, band, np.clip((.045-abs(u))*260, 0, 1))
+    if panel.material == 'skirtside' and kit.role == 'mage':
+        base = mix(base, ink, np.clip((.28+.085*np.cos(10*np.pi*s)-t)*54, 0, 1))
+    if panel.material == 'skirtside' and kit.role == 'priest':
+        base = mix(dye, border, edge(abs(x)-.104, .021))
+    if panel.finish in ('cloth', 'coat', 'stole', 'robe'):
         pip = np.maximum(edge(t-.18,.024), .62*edge(t-.15-.037*np.cos(2*np.pi*s*9),.016))
-        return mix(base, np.array(kit.lining), pip)
+        return mix(base, border, pip)
     return base
 
 

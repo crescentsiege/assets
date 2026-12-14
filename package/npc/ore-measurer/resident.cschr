@@ -1,7 +1,13 @@
 skeleton="npc/quest-giver/resident.skel.glb"
 timeline="npc/quest-giver/base.timeline.glb"
 clips="npc/quest-giver/base.csclips"
+collision="npc/ore-measurer/body.part.glb"
 [lod]
 thresholds=[[9.02443, 16.9208, 33.8416, 67.6832]]
 [parts]
-upper="npc/ore-measurer/body.part.glb"
+head="npc/ore-measurer/head.part.glb"
+hair="npc/ore-measurer/hair.part.glb"
+hands="npc/ore-measurer/hands.part.glb"
+upper="npc/ore-measurer/upper.part.glb"
+lower="npc/ore-measurer/lower.part.glb"
+feet="npc/ore-measurer/feet.part.glb"

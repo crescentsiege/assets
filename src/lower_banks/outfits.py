@@ -60,8 +60,18 @@ def cut(body,kit):
         ease=np.clip((.956-y)/.10,0,1)*np.clip((y-.50)/.245,0,1)
         tuck=np.clip((y-.928)/.055,0,1)
         rear=np.clip(-tail.xyz[...,2]/.10,0,1)
-        lower.append(taper(tail,1+.095*ease-.115*tuck,
-                           1+(.15+.105*rear)*ease-.105*tuck))
+        fitted=taper(tail,1+.095*ease-.115*tuck,
+                     1+(.15+.105*rear)*ease-.105*tuck)
+        if tail.split_robe:
+            # Spread the trailing quarter of each panel around the boot,
+            # with a shallow rise at the centre back to clear the ground.
+            flare=np.clip((.876-y)/.275,0,1)*np.clip(-fitted.xyz[...,2]/.10,0,1)
+            fitted=taper(fitted,1+.12*flare,1+.30*flare)
+            points=fitted.xyz.copy()
+            points[...,1]+=.035*flare
+            fitted=replace(fitted,xyz=points)
+            fitted.finish=finish
+        lower.append(fitted)
     if role=='warrior':
         for sleeve in (left,right):
             upper.append(shell(sleeve,.53,1,.042 if kit.solar else .035,'plate'))
@@ -77,6 +87,13 @@ def cut(body,kit):
         panel(.42,1.85,.11,'leather')
         lower[0].finish='leather'
     elif role=='mage':
+        # Take in the trouser tops under the two long panels. Leave the
+        # knee and lower leg at full size where the slit exposes them.
+        for i in (0, 1):
+            leg = lower[i]
+            dart = np.clip((leg.rest[...,1]-.69)/.146, 0, 1)
+            lower[i] = taper(leg, 1-.117*dart, 1-.22*dart)
+            lower[i].robe_thigh = 2 if i == 0 else 5
         upper.append(shell(chest,.70,.98,.026,'lining',start=-2.70,stop=2.70))
         for sleeve in (left,right):upper.append(shell(sleeve,.06,.52,.022,'robe'))
         for a,b in [(-pi+.09,-.07),(.07,pi-.09)]:panel(a,b,.27 if kit.solar else .32,'robe')

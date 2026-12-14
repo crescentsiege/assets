@@ -679,6 +679,23 @@ weapon = "shield"
 clips = ["skill_shield"]
 upper = true
 
+# Public counters use the seven town libraries. Keep other NPC looks
+# on their own idle and conversation clips.
+[[binding]]
+kind = ["npc"]
+looks = [201, 202, 203, 204, 205, 206, 207, 218, 219, 221, 222, 231, 232, 241, 242, 251, 252, 253, 254, 255, 256]
+action = "idle"
+clips = ["idle", "scan", "settle"]
+choice = "random"
+weights = [5, 2, 2]
+
+[[binding]]
+kind = ["npc"]
+looks = [201, 202, 203, 204, 205, 206, 207, 218, 219, 221, 222, 231, 232, 241, 242, 251, 252, 253, 254, 255, 256]
+action = "talk"
+clips = ["welcome", "talk", "listen", "explain"]
+choice = "cycle"
+
 [[binding]]
 kind = ["npc"]
 action = "run"

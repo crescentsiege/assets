@@ -3,7 +3,7 @@ from fauna import (Glb, PACKAGE, assemble, bake, hierarchy, layout, lod_threshol
                    resolutions, skin, write_motion, write_part)
 
 
-def export(creature, groups, paint, extras, minimums=None, durations=None):
+def export(creature, groups, paint, extras, minimums=None, durations=None, *, compact=False, compact_from=3):
     rig,animal=creature.rig,creature.animal
     folder=PACKAGE/"npc"/creature.key
     prefix=folder.relative_to(PACKAGE).as_posix()
@@ -16,6 +16,17 @@ def export(creature, groups, paint, extras, minimums=None, durations=None):
     assert len({id(p) for p in patches})==len(patches)==len(creature.patches)
     chart=layout(patches)
     bake(folder/"hide.png",animal,patches,chart,painter=paint)
+    # A paw lobe tapers to a point at either end. Keep the middle
+    # ring, or the pad vanishes into a thin line below the ankle.
+    paws=any(p.material=="paw" for p in patches)
+    if paws:
+        minimums=dict(minimums or {})
+        # A two-segment leg needs a bend at the knee to carry the
+        # lower rings with the moving ankle. The smallest rigs already
+        # omit the leg end discs and have less room in the far mesh.
+        knee=(3,4) if animal.budget>=2000 else (2,3) if animal.budget>800 else (1,3)
+        minimums[3]={"paw":(2,3),"foreleg":knee,"haunch":knee,**minimums.get(3,{})}
+    compact=compact or (paws and animal.budget<=800)
     levels=[resolutions(groups,max(1,lod),int(animal.budget*f),
                         minimums=minimums.get(lod) if minimums else None)
             for lod,f in enumerate((1,.60,.30,.13))]
@@ -26,7 +37,8 @@ def export(creature, groups, paint, extras, minimums=None, durations=None):
         # the original texel rectangles for the side strips and end discs.
         rects={(i-offset,j):r for (i,j),r in chart.items() if offset<=i<offset+len(group)}
         name=("body" if slot=="upper" else slot)+".part.glb"
-        write_part(folder/name,prefix+"/hide.ktx2",rig,lambda lod:assemble(group,rects,levels[lod]))
+        write_part(folder/name,prefix+"/hide.ktx2",rig,
+                   lambda lod:assemble(group,rects,levels[lod],compact=compact and lod>=compact_from))
         parts.append(f'{slot} = "{prefix}/{name}"')
         offset+=len(group)
 

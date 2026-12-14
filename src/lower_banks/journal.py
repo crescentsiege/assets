@@ -11,7 +11,7 @@ from lettering import ink
 
 def chart():
     from zones.hunting import field_chart
-    return field_chart("reach", (31,39), "Bellwater Reach")
+    return field_chart("reach", (31,39), "Bellwater Reach", approaches=(ROAD, TRAIL))
 
 def stake():
     im=Image.new('RGBA',(128,128));d=ImageDraw.Draw(im)

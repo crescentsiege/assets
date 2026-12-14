@@ -8,7 +8,8 @@ PACKAGE=ROOT/'package'
 from lettering import ink
 def chart():
     from zones.hunting import field_chart
-    return field_chart("sedge", (25,49), "Sedge Ferry")
+    towpath = [(x, tow(x)) for x in range(12, 121, 4)]
+    return field_chart("sedge", (25,49), "Sedge Ferry", approaches=(towpath,))
 
 def marker(name):
     im=Image.new('RGBA',(128,128));d=ImageDraw.Draw(im)

@@ -144,6 +144,49 @@ def check(timeline, clip_file, legacy=False):
     return names, rest, drift
 
 
+def check_resident_takes(package, bindings, looks, templates):
+    """Match all resident choices and compare each joint at the wrap seams."""
+    from measure_quality import GLB
+
+    seen = set()
+    libraries = set()
+    for template in templates:
+        look = template["look"]
+        asset = looks[look]["character"]
+        if not asset.endswith("/resident.cschr") or look in seen:
+            continue
+        seen.add(look)
+        desc = tomllib.loads((package/asset).read_text())
+        clips = {c["name"]: c for c in tomllib.loads((package/desc["clips"]).read_text())["clip"]}
+        choices = []
+        for action, count in (("idle", 3), ("talk", 4)):
+            options = clip_choices(bindings, "npc", look, action)
+            require(len(set(options)) >= count and set(options) <= clips.keys(),
+                    f"{asset} missing {action} variants")
+            choices.extend(options)
+        if desc["timeline"] in libraries:
+            continue
+        libraries.add(desc["timeline"])
+        source = GLB(package/desc["timeline"])
+        animation, = source.doc["animations"]
+        tracks = [np.asarray(source.array(sampler["output"])) for sampler in animation["samplers"]]
+        frames = np.concatenate(tracks, axis=1)
+        reference = frames[clips["idle"]["start"]]
+        samples = []
+        for name in choices:
+            clip = clips[name]
+            a, b = clip["start"], clip["end"]
+            require(clip["loop"] == "wrap" and b > a, f"{asset} {name} loop")
+            require(np.allclose(frames[[a,b]], reference, atol=1e-5), f"{asset} {name} seam")
+            poses = frames[np.linspace(a, b, 9).round().astype(int)]
+            require(np.ptp(poses, axis=0).max() > .01, f"{asset} {name} is static")
+            require(all(np.max(abs(poses-other)) > .01 for other in samples),
+                    f"{asset} duplicate take {name}")
+            samples.append(poses)
+    require(seen, "no public residents")
+    print(f"Conversation and idle choices checked on {len(seen)} resident looks and {len(libraries)} timelines.")
+
+
 def audit(package, report):
     package = package.resolve()
     libraries = {}
@@ -192,6 +235,7 @@ def audit(package, report):
             choices = clip_choices(bindings, template["kind"], look, action)
             require(choices and all(clip in names for clip in choices), f"template {template['id']} unresolved {action}")
             require(action in choices, f"template {template['id']} maps {action} to {choices}")
+    check_resident_takes(package, bindings, looks, templates)
     print(f"ENT-056: explicit idle, walk, run, attack, struck and death clips for {len(templates)} templates.")
     if report:
         with report.open("w", newline="") as stream:

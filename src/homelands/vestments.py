@@ -13,7 +13,8 @@ import workwear
 from proportions import Body
 from assetlib import lod_thresholds
 from sculpt import fixed
-from tailor import Workshop, PACKAGE, RIG, layout, resolutions, assemble, write_part, bake
+from tailor import Workshop, PACKAGE, RIG, resolutions
+from counter import layers
 
 @dataclass(frozen=True)
 class ServiceBody(Body):
@@ -41,6 +42,7 @@ def fork(w,name,top,bottom,breadth,split):
 def ledger(w):
     # A pair of board covers meet at the fold, with the lighter cut page block above.
     w.slot='upper'
+    start = len(w.slots['upper'])
     for side in (-1,1):
         for cover in (True,False):
             rows=[]
@@ -52,6 +54,11 @@ def ledger(w):
             outward=(side>0) != cover
             panel(w,'ledger-hide' if cover else 'ledger-paper',rows if outward else rows[::-1],14)
     w.tube([(.342,.810,.208,.014,.014),(.342,1.068,.084,.014,.014)],8,'silver',fixed(14),3)
+    # The clerk grips a leather loop riveted to the spine.
+    w.tube([(.342,.838,.198,.019,.014),(.341,.832,.012,.019,.016),
+            (.341,.898,.012,.019,.016),(.342,.965,.127,.019,.014)],
+           8,'ledger-hide',fixed(14),4)
+    workwear.fit_arm(w, start)
 
 
 
@@ -150,19 +157,20 @@ def build(row):
     for p in patches:
         if p.material in ('finger','toe','strand','plait','strap','accent','chain'):p.limit=1
         if p.material in ('tally','silver','brass','tie','hammer-shaft'):p.limit=min(2,p.limit)
+    for group in w.slots.values():
+        max(group,key=lambda p:p.width*p.height).limit=3
     rig=tuple((n,parent,tuple(body.bind(xyz,arm=i>=12))) for i,(n,parent,xyz) in enumerate(RIG))
     levels=[resolutions({'body':patches},max(i,1),int(1710*f),
-                        {'face':(5,10),'nosepad':(2,6),'horn':(2,5)} if i<2 else {})
+                        {'face':(9,16) if i == 0 else (5,10),'nosepad':(2,6),'horn':(2,5)} if i<2 else {})
             for i,f in enumerate((1,.60,.30,.125))]
     prefix='npc/'+slug
     out=PACKAGE/prefix
     out.mkdir(exist_ok=True,parents=True)
-    chart=layout(patches)
-    write_part(out/'body.part.glb',prefix+'/livery.ktx2',rig,lambda i:assemble(patches,chart,levels[i]))
-    bake(out/'livery.png',body,patches,chart,painter=lambda *args:paint(person,lunar,*args))
+    parts = layers(prefix, body, w.slots, rig, levels,
+                   lambda *args: paint(person, lunar, *args), "livery")
     original=tomllib.loads((PACKAGE/'chr'/body.path/'base.cschr').read_text())
     (out/'resident.cschr').write_text(f'skeleton="{original["skeleton"]}"\ntimeline="npc/{job}/base.timeline.glb"\n'
-        f'clips="npc/{job}/base.csclips"\ncollision="{prefix}/body.part.glb"\n[lod]\nthresholds={lod_thresholds(original["skeleton"])}\n[parts]\nupper="{prefix}/body.part.glb"\n')
+        f'clips="npc/{job}/base.csclips"\ncollision="{prefix}/body.part.glb"\n[lod]\nthresholds={lod_thresholds(original["skeleton"])}\n[parts]\n{parts}')
 
 
 if __name__=='__main__':

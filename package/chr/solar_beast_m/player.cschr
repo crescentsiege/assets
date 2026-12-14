@@ -5,7 +5,7 @@ clips = "chr/solar_beast_f/base.csclips"
 
 [layers]
 lower = { first = 1, last = 7 }
-upper = { first = 8, last = 17 }
+upper = { first = 8, last = 23 }
 
 [lod]
 thresholds = [[8.86109, 16.61454, 33.22908, 66.45817]]

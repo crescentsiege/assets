@@ -127,7 +127,7 @@ class Runner(Creature):
                     return (j,j+1),(0,0,.56,0,.61,0)[round(v)]
                 skin.skin=weights
                 self.lobe(limb+"_pad","paw",(paw[0],paw[1],paw[2]+.026),
-                          (r*.94,sole,r*1.39),1.44,16,2)
+                          (r*.94,sole,r*1.39),1.44,16,3)
                 self.groups[slot].extend(self.patches[-2:])
                 if digits:
                     digits(limb,paw,self.groups[slot])
@@ -260,12 +260,19 @@ class Runner(Creature):
 def build(key):
     animal=Runner(key)
     animal.anatomy()
+    # Keep a short ridge of bristles in silhouette. Keeping every
+    # tip at this scale costs the width of the boar's chest.
+    crests=[p for p in animal.patches if p.material=="crest"]
+    for p in crests[1::2]:
+        p.limit=2
     export(animal,animal.groups,paint,[("idle2",72),("stun",36),("alert",34),
                                        ("call",59),("sniff",56),("shake",32)],
            {0:{"foreleg":(5,6),"haunch":(5,7),"tail":(6,6),"paw":(3,5),"ear":(2,5)},
             1:{"foreleg":(4,4),"haunch":(4,5),"tail":(5,4),"paw":(2,4)},
             2:{"foreleg":(3,4),"haunch":(3,4),"tail":(3,4)},
-            3:{"foreleg":(2,3),"haunch":(2,3),"tail":(2,3)}})
+            3:{"foreleg":(2,3),"haunch":(2,3),"tail":(2,3),"paw":(2,3),
+               "hide":(3,5),"ruff":(2,3 if key=="bramble-vixen" else 4),
+               "horn":(5,4) if key=="scree-ram" else (1,3),"skull":(2,4),"snout":(2,3),"tusk-snout":(2,3)}})
 
 
 if __name__=="__main__":

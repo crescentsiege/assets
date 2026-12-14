@@ -7,7 +7,7 @@ TOKENS=('sound-rod','orange-residue','pump-spindle','keel-scute')
 def build():
     folder=P/'ui/copper';folder.mkdir(exist_ok=True,parents=True)
     from zones.hunting import field_chart
-    field_chart("copper", (35,43), "Copper Sluices").save(folder/"pan-survey.png")
+    field_chart("copper", (35,43), "Copper Sluices", approaches=(LOW, HAUL)).save(folder/"pan-survey.png")
     for i,key in enumerate(TOKENS):
         im=Image.new('RGBA',(128,128));d=ImageDraw.Draw(im)
         d.rounded_rectangle((3,3,124,124),14,fill='#293a39',outline='#bd9469',width=5)

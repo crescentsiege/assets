@@ -140,5 +140,6 @@ if __name__=='__main__':
            {0:{"crown":(4,18),"pearl":(5,10),"petal":(3,8),"ribbon":(3,6),"bead":(4,8)},
             1:{"petal":(3,6),"ribbon":(3,4),"bead":(3,5)},
             2:{"petal":(3,4),"ribbon":(2,3),"bead":(2,4)},
-            3:{"crown":(3,6),"pearl":(2,4)}})
+            3:{"crown":(3,7),"pearl":(3,5),"bead":(2,4),
+               "petal":(2,4),"ribbon":(2,3)}},compact=True)
     chime_icon()

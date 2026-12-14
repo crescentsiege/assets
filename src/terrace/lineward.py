@@ -20,31 +20,83 @@ DESIGNS = {key: (role, starter, CLOTH[i % 2], LINING[i % 2])
 
 def mantle(body, kit):
     parts = outfits.cut(body, kit)
-    chest, left, right = parts['upper'][:3]
-    # One arm carries the coiled signal rope. The opposite sleeve stays free.
-    shoulder = right if kit.solar else left
-    parts['upper'].append(shell(shoulder, .55, .97, .073, 'rope-cuff'))
-    parts['upper'].append(shell(chest, .49, .88, .047, 'storm-cape',
-                                start=-1.85, stop=1.85))
+    upper = parts['upper']
+    chest, left, right = upper[:3]
+    cable, free = (right, left) if kit.solar else (left, right)
+    if kit.role == 'warrior':
+        # Both arms carry coils. A short square storm bib spans the shoulders.
+        for arm in (cable, free):
+            upper.append(shell(arm, .56, .94, .072, 'rope-cuff'))
+        upper.append(shell(chest, .39, .88, .043, 'storm-cape'))
+    elif kit.role == 'rogue':
+        upper.append(shell(cable, .67, .95, .060, 'rope-cuff'))
+        upper.append(shell(free, .18, .31, .020, 'rope-cuff'))
+    elif kit.role == 'mage':
+        # Each side of the cape drops to a single long point.
+        def dip(a, t, xyz, rest):
+            drop = .123*(1-t)*np.cos(a)**4
+            xyz[..., 1] -= drop
+            rest[..., 1] -= drop
+            return xyz, rest
+        upper.append(shell(chest, .45, .95, .049, 'storm-cape', drape=dip))
+    else:
+        # Stitch the two pale ribbons into the bodice so their side
+        # edges sit against the shirt through the whole walking cycle.
+        upper[:] = [panel for panel in upper if panel.finish != 'stole']
+        # The hood folds into a wide, low collar above the two ribbons.
+        upper.append(shell(chest, .64, .95, .053, 'storm-cape'))
+        for arm in (left, right):
+            upper.append(shell(arm, .68, .90, .05, 'storm-cape'))
     return parts
 
 
 def weave(kit, body, patch, s, t, rest, xyz, normal):
     base = outfits.textile(kit, body, patch, s, t, rest, xyz, normal)
+    x, y, _ = np.moveaxis(rest, -1, 0)
+    light = (.89 + .18*normal[..., 1] + .11*normal[..., 2])[..., None]
+    deep = np.array((82, 37, 35) if kit.solar else (28, 48, 62))*light
+    ivory = np.array((255, 222, 141) if kit.solar else (209, 236, 205))*light
+    amber = np.array(kit.lining)*light
+    field = np.array(kit.cloth)*light
     if patch.finish == 'rope-cuff':
-        twist = .5 + .5 * np.cos(2*np.pi*(13*s + 3*t))
-        rib = .5 + .5 * np.cos(2*np.pi*(4*t - .14*np.sin(2*np.pi*13*s)))
-        return np.array(kit.lining) * (.55 + .25*twist + .27*rib)[..., None]
+        twist = .5 + .5*np.cos(2*np.pi*(13*s + 3*t))
+        rib = .5 + .5*np.cos(2*np.pi*(4*t - .14*np.sin(2*np.pi*13*s)))
+        rope = amber*(.55 + .25*twist + .27*rib)[..., None]
+        return mix(rope, deep, edge(abs(t-.5)-.39, .045))
     if patch.finish == 'storm-cape':
-        bars = abs((s*6 % 1) - .5)
-        chevron = edge(t - .16 - .52*bars, .037)
-        border = edge(t - .09, .025) + .55*edge(t - .91, .013)
-        dye = mix(np.zeros_like(xyz) + kit.cloth, np.array(kit.lining),
-                  np.clip(.85*chevron + .85*border, 0, 1))
-        return dye * (.87 + .18*normal[..., 1] + .11*normal[..., 2])[..., None]
+        # The crew reads the same signal on the front and the back.
+        if kit.role == 'warrior':
+            bars = np.clip((.046-np.abs(abs(x)-.076))*125, 0, 1)
+            base = mix(deep, field, .85*bars)
+            base = mix(base, amber, edge(abs(x)-.08, .016))
+        elif kit.role == 'mage':
+            turn = t - .21 - .39*np.clip(abs(x)/.15, 0, 1)
+            base = mix(field, deep, np.clip((turn-.08)*52, 0, 1))
+            base = mix(base, ivory, edge(turn, .056))
+        else:
+            # Struck bells on a pale rolled collar.
+            u = (s*(12 if patch.material == 'bodice' else 6)) % 1 - .5
+            bell = np.clip((.31-.26*t-abs(u))*40, 0, 1)
+            bell *= np.clip((.23-abs(t-.5))*40, 0, 1)
+            base = mix(ivory, field, bell)
+        return mix(base, amber, edge(t-.10, .04))
+    if patch.material in ('denim', 'linen'):
+        return mix(base, deep, .64)
+    if patch.material == 'bodice':
+        if kit.role == 'rogue' and patch.finish != 'belt':
+            knot = y-1.24-.86*x*(1 if kit.solar else -1)
+            base = mix(deep, amber, np.clip((.065-abs(knot))*120, 0, 1))
+            return mix(base, ivory, edge(knot, .013))
+        if kit.role == 'priest':
+            return mix(field, ivory, edge(abs(x)-.074, .028))
     if patch.finish in ('cloth', 'coat', 'robe', 'stole'):
+        if patch.material == 'skirtside':
+            if kit.role == 'mage':
+                base = mix(base, deep, np.clip((.36-t)*64, 0, 1))
+            if kit.role == 'priest':
+                base = mix(field, ivory, np.clip((.068-abs(x))*94, 0, 1))
         double_welt = edge(t-.19, .019) + .7*edge(t-.24, .012)
-        return mix(base, np.array(kit.lining), .9*double_welt)
+        return mix(base, amber, .9*double_welt)
     return base
 
 

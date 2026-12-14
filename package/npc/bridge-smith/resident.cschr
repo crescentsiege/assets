@@ -5,4 +5,9 @@ collision="npc/bridge-smith/body.part.glb"
 [lod]
 thresholds=[[9.99579, 18.7421, 37.4842, 74.96839]]
 [parts]
-upper="npc/bridge-smith/body.part.glb"
+head="npc/bridge-smith/head.part.glb"
+hair="npc/bridge-smith/hair.part.glb"
+hands="npc/bridge-smith/hands.part.glb"
+upper="npc/bridge-smith/upper.part.glb"
+lower="npc/bridge-smith/lower.part.glb"
+feet="npc/bridge-smith/feet.part.glb"

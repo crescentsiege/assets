@@ -78,3 +78,48 @@ rate = 30
 blend_time = 0.12
 loop = "pause_blend"
 events = [{ kind = "sound0", frame = 309 }, { kind = "hit0", frame = 315 }]
+
+[[clip]]
+name = "scan"
+start = 329
+end = 431
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 383 }]
+
+[[clip]]
+name = "settle"
+start = 432
+end = 515
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = [{ kind = "sound0", frame = 476 }]
+
+[[clip]]
+name = "listen"
+start = 516
+end = 565
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = []
+
+[[clip]]
+name = "explain"
+start = 566
+end = 629
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = []
+
+[[clip]]
+name = "welcome"
+start = 630
+end = 684
+rate = 30
+blend_time = 0.12
+loop = "wrap"
+events = []

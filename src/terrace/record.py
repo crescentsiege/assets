@@ -9,15 +9,8 @@ TOKENS=('flood-ledger','west-float','silt-pennon','outlet-proof')
 def build():
     folder=P/'ui/terrace';folder.mkdir(parents=True,exist_ok=True)
     from zones import hunting
-    from relief import underlay
-    chart=underlay()
-    paths=ImageDraw.Draw(chart)
-    span=hunting.FIELDS["terrace"]["side"]
-    for road in (WEST,EAST):
-        centres=[(round(x*511/span),round(z*511/span)) for x,z in road]
-        paths.line(centres,fill='#664939',width=3,joint='curve')
-        paths.line(centres,fill='#edd8a0',width=1,joint='curve')
-    hunting.field_chart("terrace", (35,43), "Siltglass Terrace",chart=chart).save(folder/"datum-chart.png")
+    hunting.field_chart("terrace", (35,43), "Siltglass Terrace",
+                        approaches=(WEST, EAST)).save(folder/"datum-chart.png")
     with Image.open(Path(__file__).parent/'paint/common-warning.png') as raw:ImageOps.fit(raw.convert('RGB'),(1024,1024),method=Image.Resampling.LANCZOS).save(folder/'common-warning.png')
     for i,k in enumerate(TOKENS):
         icon=Image.new('RGBA',(128,128));d=ImageDraw.Draw(icon);d.rounded_rectangle((3,3,124,124),14,fill='#293b3d',outline='#c6ac79',width=5)
