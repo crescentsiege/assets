@@ -380,14 +380,15 @@ def district(zone, mask, surface, scene):
     return extended
 
 
-def field_chart(zone, village, title):
+def field_chart(zone, village, title, *, chart=None):
     f=FIELDS[zone]
-    recipe=tomllib.loads((P/f"terrain/{zone}.terrain.toml").read_text())
-    far=Image.open(P/recipe["colour_map"]["image"]).convert("RGB").resize((512,512))
-    heights=np.asarray(Image.open(P/recipe["height"]["image"]).convert("F").resize((512,512)))
-    dy,dx=np.gradient(heights*(recipe["height"]["range"][1]-recipe["height"]["range"][0])/65535)
-    paper=np.asarray(far)*.49+np.array([220,207,174])*.51
-    chart=Image.fromarray(np.uint8(np.clip(paper*np.clip(1-.18*dx-.14*dy,.76,1.18)[...,None],0,255)))
+    if chart is None:
+        recipe=tomllib.loads((P/f"terrain/{zone}.terrain.toml").read_text())
+        far=Image.open(P/recipe["colour_map"]["image"]).convert("RGB").resize((512,512))
+        heights=np.asarray(Image.open(P/recipe["height"]["image"]).convert("F").resize((512,512)))
+        dy,dx=np.gradient(heights*(recipe["height"]["range"][1]-recipe["height"]["range"][0])/65535)
+        paper=np.asarray(far)*.49+np.array([220,207,174])*.51
+        chart=Image.fromarray(np.uint8(np.clip(paper*np.clip(1-.18*dx-.14*dy,.76,1.18)[...,None],0,255)))
     draw=ImageDraw.Draw(chart)
     from lettering import ink
     def point(x,z):

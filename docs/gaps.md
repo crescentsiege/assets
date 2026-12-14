@@ -8,7 +8,29 @@
 - [x] Compare shape variety, wild coverage, cliff faces, ground, trees, buildings and water at eight repeatable locations each in Bellwater Reach, Sedge Ferry, Chalkbank Reach, Lantern Fen, Copper Sluices, Siltglass Outer Terrace, the Weir, Lower Spillway, Stillmere and Embercut.
 - [x] Check the shared Measure and Court gallery layout against the original collision hulls, fourteen section positions, wall and binds.
 - [ ] Keep new level bands on hold during the quality review.
-- [ ] Bring each creature to the articulation, material and motion floors in `tools/budgets.toml`.
+- [x] Bring all 34 creature looks to the articulation and motion floors in `tools/budgets.toml`. Each has 25–42 moving joints, four or five rendered parts sharing a painted atlas, and 14 clips. The source checks cover distinct poses, loop seams, visible joint weights and local ground clearance. The native viewer can play the full set. The action bindings cycle the two idles and two attacks. Some extra clips are for inspection and have no gameplay trigger.
+- [x] Hold both boots in place while sitting and rising. Check all fitted garment meshes against the local ground plane, including each reduced level of detail.
+- [x] Compare the eight player bodies and 264 fitted outfits in the eight fixed views below. Show the inside faces of open cuffs, shoulder plates and skirt panels as the limbs turn.
+- [x] Relax the unarmed idle. Check both hands against the lower garments on all four levels of detail.
+- [x] Refit the Kilnwright shirt and leggings at the waist. Compare the painted wraps in the same eight poses, then at 14.5 m from the front and back.
+- [x] Fit the Sounder tails over the seated and running legs. Check the belt and the crescent below the collar.
+- [x] Turn the common field buckles into their belts and check the profile views.
+- [x] Tuck field shirts below the waist strap. Ease coat and robe panels over the seat. Check the same sets standing, running and seated.
+- [x] Compare Ropewatch, Haulguard, Leadsman and Sunplumb at 14.5 m on eight bodies. Distinguish the Sunplumb robe from its trousers with a red facing, embroidered plumb line and dark leggings.
+- [x] Match the width of field belts to the male Solar shirts. Inspect the outer ends of the strap from the back and profile.
+- [x] Check the long field robes on all eight bodies in the fixed poses. Let each panel follow the thigh on its own side of the opening.
+- [x] Draw elevation contours and the two pool paths on the Siltglass map. Keep the live court pins at world scale and show both entry points in a separate enlarged plan.
+- [ ] Check the remaining pale work sets for missing trim or unreadable class details at 14.5 m.
+
+### Outfit cameras
+
+Use `python3 tools/review_outfits.py --store out --output out/fit-review` on the checked unsigned release. The default channel is `asset-check`. Set `--outfit tideguard` for its four fitted versions or `--body lunar_elf_m` for one body. The default renders all eight base bodies. Each output folder contains native frames, camera settings and a sheet. Reuse the checked store for every outfit from that revision.
+
+The eight samples are front, quarter, profile, back, step, run, sit and cast. Keep the target at (0, 1, 0.02) m, the camera distance at 4.93 m and the vertical field of view at 29 degrees in a 650 × 650 frame. A cropped hand fails the review. `--check-only` checks slot coverage, body-specific skeletons, clip tables, animation layers, sample frames and fit inventory without starting the viewer.
+
+Use `--distant` for two more views of idle frame zero from 14.5 m and the corresponding crops. Use the same target, field of view and viewport with elevation 8 degrees. The front azimuth is 13 degrees and the rear is 158 degrees. Inspect the central 200 × 250 pixels at native size.
+
+Every body folder includes `regions.json`. For each frame the list contains foreground areas in descending size, with inclusive pixel bounds `[area, left, top, right, bottom]`. The first entry normally covers the figure. Inspect any additional areas for floating fasteners or cloth seen edge-on. Pixels differing in any RGB channel from the top left background count as foreground. Diagonal contact joins areas and regions smaller than 16 pixels are omitted. An extra region is a cue for visual inspection. An overlap inside the silhouette can still hide a seam.
 
 ### Bellwater camera positions
 

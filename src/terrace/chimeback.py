@@ -34,8 +34,8 @@ class Chimeback(Runner):
         self.tube('jaw', 'jaw', [(0, .46, .722), (0, .406, .91), (0, .337, 1.059)],
                   [(.144, .077), (.102, .036), (.061, .015)], 1.36, 12, 2)
         for sign in (-1, 1):
-            self.lobe('skull', 'socket', (sign*.191, .623, .804), (.049, .067, .075), limit=2)
-            self.lobe('skull', 'eye', (sign*.222, .633, .815), (.041, .049, .055), limit=2)
+            self.lobe('skull', 'socket', (sign*.154, .608, .783), (.084, .085, .096), 1.41, 14, 2)
+            self.lobe('skull', 'eye', (sign*.201, .622, .801), (.052, .052, .061), 1.76, 14, 2)
             self.lobe('skull', 'nostril', (sign*.059, .407, 1.037), (.023, .018, .030), limit=1)
             ear = f'ear_{sign}'
             self.joint(ear, 'skull', (sign*.12, .67, .68))
@@ -96,11 +96,13 @@ class Chimeback(Runner):
 
 
 def pelt(animal, patch, s, t, rest, xyz, normal):
+    if patch.material == 'socket':
+        return np.array([62, 41, 33])*(.82+.38*normal[..., 1]+.16*normal[..., 2])[..., None]
     if patch.material == 'eye':
         x, y, z = np.moveaxis(xyz, -1, 0)
         colour = np.full(xyz.shape, (222, 169, 68), dtype=float)
-        colour[((z-.819)/.023)**2 + ((y-.633)/.042)**2 < 1] = (24, 29, 29)
-        colour[((z-.837)/.014)**2 + ((y-.652)/.012)**2 < 1] = (255, 239, 186)
+        colour[((z-.824)/.031)**2 + ((y-.623)/.043)**2 < 1] = (24, 29, 29)
+        colour[((z-.836)/.014)**2 + ((y-.638)/.015)**2 < 1] = (255, 239, 186)
         return colour
     if patch.material in ('paw', 'jaw'):
         return np.array([70, 51, 37])*(.83+.23*normal[..., 1]+.13*normal[..., 2])[..., None]
@@ -134,9 +136,9 @@ if __name__ == '__main__':
     animal = Chimeback()
     export(animal, animal.groups, pelt, [("idle2", 63), ("stun", 39), ("alert", 37),
                                         ("call", 51), ("sniff", 57), ("rattle", 43)],
-           {0: {"face": (3, 8), "scute": (6, 7), "eye": (3, 6), "paw": (3, 5),
+           {0: {"face": (3, 8), "scute": (6, 7), "eye": (4, 8), "socket": (4, 7), "paw": (3, 5),
                 "foreleg": (5, 6), "haunch": (5, 6)},
-            1: {"eye": (2, 4), "face": (3, 6), "foreleg": (4, 4), "haunch": (4, 4)},
+            1: {"eye": (3, 5), "socket": (3, 5), "face": (3, 6), "foreleg": (4, 4), "haunch": (4, 4)},
             2: {"face": (2, 5), "foreleg": (3, 3), "haunch": (3, 3)},
             3: {"face": (2, 4), "foreleg": (2, 3), "haunch": (2, 3)}})
     scute_icon()

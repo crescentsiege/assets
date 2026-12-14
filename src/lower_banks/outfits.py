@@ -1,4 +1,5 @@
 """Eight lockkeeper fittings. Body charts carry the panel cuts and the sounding tape."""
+from dataclasses import replace
 from math import pi
 from pathlib import Path
 import sys
@@ -21,13 +22,46 @@ DESIGNS={
     'banksinger':('priest','hearth',(189,161,124),(152,73,48)),
 }
 
+def taper(panel, width, depth):
+    points=panel.xyz.copy()
+    points[...,0]*=width
+    points[...,2]*=depth
+    fitted=replace(panel,xyz=points)
+    fitted.finish=panel.finish
+    return fitted
+
+
 def cut(body,kit):
     upper,lower=foundation(body)
+    # Tuck the shirt and trouser tops under the belt. Keep the skinning
+    # landmarks, but recalculate the surface normals on the new contours.
+    waist=np.clip((1.045-upper[0].rest[...,1])/.088,0,1)
+    # The lower pattern narrows across the male seat while the shirt
+    # broadens. Meet halfway on both sides of the waist. Keep the belt
+    # depth fixed so its clasp still seats against the front of the strap.
+    wide=kit.solar and body.male
+    if wide:
+        allowance=.152 if body.beast else .084
+        lower[-1]=taper(lower[-1],1+allowance,1)
+    fold=.204 if wide else .15
+    upper[0]=taper(upper[0],1-fold*waist,1-.20*waist)
+    for i,leg in enumerate(lower[:-1]):
+        gather=np.clip((leg.rest[...,1]-.72)/.135,0,1)
+        lower[i]=taper(leg,1-.10*gather,1-.17*gather)
     chest,left,right=upper
     skirt=lower[-1]
     role=kit.role
     def panel(a,b,length,finish):
-        lower.append(skirt_panel(skirt,a,b,length,finish))
+        tail=skirt_panel(skirt,a,b,length,finish)
+        # The waist stays under the strap. Leave extra cloth over the seat
+        # so the scalloped tails can swing clear of the thighs in a stride.
+        tail.split_robe=finish=='robe'
+        y=tail.rest[...,1]
+        ease=np.clip((.956-y)/.10,0,1)*np.clip((y-.50)/.245,0,1)
+        tuck=np.clip((y-.928)/.055,0,1)
+        rear=np.clip(-tail.xyz[...,2]/.10,0,1)
+        lower.append(taper(tail,1+.095*ease-.115*tuck,
+                           1+(.15+.105*rear)*ease-.105*tuck))
     if role=='warrior':
         for sleeve in (left,right):
             upper.append(shell(sleeve,.53,1,.042 if kit.solar else .035,'plate'))
@@ -53,7 +87,14 @@ def cut(body,kit):
         else:
             for a in (-pi,0):panel(a+.03,a+pi-.03,.23,'coat')
     lower.append(shell(skirt,.61,.95,.018,'belt'))
-    lower.append(shell(skirt,.65,.9,.029,'buckle',start=-.23,stop=.23))
+    # The face of the buckle stands above the belt. Turn its two ends
+    # back into the strap so a side view cannot see daylight between them.
+    span=.23
+    def turn_ends(angle,t,xyz,rest):
+        xyz[...,2]-=.020*(abs(angle)/span)**3
+        return xyz,rest
+    lower.append(shell(skirt,.65,.9,.029,'buckle',start=-span,stop=span,
+                       drape=turn_ends,detail=2.10))
     return {'upper':upper,'lower':lower}
 
 def oat_drill(kit, p, s, t, normal):
@@ -95,11 +136,50 @@ def textile(kit,body,p,s,t,rest,xyz,normal):
         rgb=mix(rgb,np.array((228,192,133) if kit.solar else (205,218,206)),notch*tape)
     return rgb
 
+def sunplumb(kit,body,p,s,t,rest,xyz,normal):
+    rgb=textile(kit,body,p,s,t,rest,xyz,normal)
+    # The survey robe carries the instrument's cord down the breast.
+    # Keep the sun high and the hanging weight clear of the waist strap.
+    x,y,z=np.moveaxis(rest,-1,0)
+    light=np.clip(.90+.16*normal[...,1]+.11*normal[...,2],.62,1.1)
+    madder=np.array((118,43,32))*light[...,None]
+    gold=np.array((242,181,75))*light[...,None]
+    if p.material in ('linen','denim'):
+        return rgb*np.array((.68,.53,.47))
+    if p.material=='bodice':
+        if p.finish=='lining':
+            return mix(madder,gold,.84*edge(t-.12,.054))
+        radius=np.hypot(x,y-1.256)
+        angle=np.arctan2(y-1.256,x)
+        rise=np.clip((y-1.087)/.165,0,1)
+        bib=np.clip((.034+.092*rise-abs(x))*180,0,1)
+        rgb=mix(rgb,madder,bib)
+        rays=.062+.032*np.maximum(0,np.cos(8*angle))**2
+        sun=np.clip((rays-radius)*220,0,1)*np.clip((radius-.043)*210,0,1)
+        weight=np.clip((.030-abs(x)-.60*abs(y-1.075))*180,0,1)
+        cord=edge(x,.005)*np.clip((1.23-y)*110,0,1)*np.clip((y-1.073)*150,0,1)
+        return mix(rgb,gold,np.maximum.reduce((sun,edge(radius,.026),weight,cord)))
+    if p.finish=='robe':
+        # Bring the two front edges, scalloped hem and bell cuffs into
+        # one wide red facing. Brass ticks repeat at measured intervals.
+        hem=.29 if p.material=='skirtside' else .37
+        border=t-hem
+        if not p.closed:
+            border=np.minimum(border,1.55*np.minimum(s,1-s)-.13)
+        facing=np.clip((.025-border)*36,0,1)
+        rgb=mix(rgb,madder,facing)
+        marks=edge(t-.134,.046)*np.maximum(0,np.cos(2*pi*s*max(5,round(p.width*14))))**2
+        stitch=np.maximum(edge(border+.046,.025),edge(t-.042,.016))
+        return mix(rgb,gold,np.maximum(stitch,marks))
+    return rgb
+
+
 def build():
     for key,(role,old,cloth,lining) in DESIGNS.items():
         solar=old in ('gatekeeper','ember-runner','ochre','hearth')
         kit=Kit(key.title(),role,solar,cloth,lining,(177,120,63) if solar else (141,161,168),(81,57,41))
         for body in BODIES.values():
             if (body.cloth>=2)==solar:
-                fit(key,body,kit,cut,textile,(old,'kilnwright' if solar else 'sounder'),{'upper':650,'lower':450})
+                dye=sunplumb if key=='sunplumb' else textile
+                fit(key,body,kit,cut,dye,(old,'kilnwright' if solar else 'sounder'),{'upper':650,'lower':450})
 if __name__=='__main__':build()

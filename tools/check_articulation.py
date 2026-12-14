@@ -1,4 +1,4 @@
-"""Exercise the authored creature channels and skin weights behind the quality floors."""
+"""Exercise creature animation and check player contact with the ground."""
 from pathlib import Path
 import tomllib
 
@@ -14,10 +14,10 @@ def read(path):
     return tomllib.loads(path.read_text())
 
 
-def check_contacts(skeleton,animation,tracks,clips,desc,contacts):
-    """Skin every full-detail vertex to check height over the local ground plane."""
+def height_transforms(skeleton,animation,tracks):
+    """Map each bind-space point to its local height at the sampled frames."""
     nodes=skeleton.doc["nodes"]
-    n,frames=len(nodes),clips[-1]["end"]+1
+    n,frames=len(nodes),len(tracks[0])
     world=np.tile(np.eye(4),(n,frames,1,1))
     for index,node in enumerate(nodes):
         world[index,:,:3,3]=node["translation"]
@@ -41,23 +41,75 @@ def check_contacts(skeleton,animation,tracks,clips,desc,contacts):
     view=skeleton.doc["bufferViews"][a["bufferView"]]
     assert a["type"]=="MAT4" and a["componentType"]==5126 and view.get("byteStride",64)==64
     inverse=np.frombuffer(skeleton.region(view),dtype="<f4",count=n*16,offset=a.get("byteOffset",0))
-    vertical=(world@inverse.reshape(n,4,4).transpose(0,2,1)[:,None])[:,:,1,:]
-    lowest=np.full(frames,np.inf)
+    return (world@inverse.reshape(n,4,4).transpose(0,2,1)[:,None])[:,:,1,:]
+
+
+def mesh_heights(model,mesh,vertical):
+    lowest=np.full(vertical.shape[1],np.inf)
+    for prim in model.doc["meshes"][mesh]["primitives"]:
+        attrs=prim["attributes"]
+        points,joints,weights=[np.asarray(model.array(attrs[k])) for k in ("POSITION","JOINTS_0","WEIGHTS_0")]
+        points=np.c_[points,np.ones(len(points))]
+        heights=sum(np.einsum("ptd,pd->pt",vertical[idx],points*w[:,None])
+                    for idx,w in zip(joints.T,weights.T,strict=True) if w.max()>0)
+        lowest=np.minimum(lowest,heights.min(axis=0))
+    return lowest
+
+
+def check_contacts(skeleton,animation,tracks,clips,desc,contacts):
+    vertical=height_transforms(skeleton,animation,tracks)
+    lowest=np.full(vertical.shape[1],np.inf)
     for part in desc["parts"].values():
         model=GLB(PACKAGE/part)
         [mesh]=[node["mesh"] for node in model.doc["nodes"] if node["name"]=="lod0"]
-        for prim in model.doc["meshes"][mesh]["primitives"]:
-            attrs=prim["attributes"]
-            points,joints,weights=[np.asarray(model.array(attrs[k])) for k in ("POSITION","JOINTS_0","WEIGHTS_0")]
-            points=np.c_[points,np.ones(len(points))]
-            heights=sum(np.einsum("ptd,pd->pt",vertical[idx],points*w[:,None])
-                        for idx,w in zip(joints.T,weights.T,strict=True) if w.max()>0)
-            lowest=np.minimum(lowest,heights.min(axis=0))
+        lowest=np.minimum(lowest,mesh_heights(model,mesh,vertical))
     assert lowest.min()>=-.001, (desc["skeleton"],lowest.argmin(),lowest.min())
     samples={c["name"]:lowest[c["start"]:c["end"]+1] for c in clips}
     for name in contacts:
         assert samples[name].min()<.01,(desc["skeleton"],name,samples[name].min())
     assert samples["die"][-1]<.01,(desc["skeleton"],samples["die"][-1])
+
+
+def sitting_heights(desc):
+    skeleton=GLB(PACKAGE/desc["skeleton"])
+    timeline=GLB(PACKAGE/desc["timeline"])
+    clips=read(PACKAGE/desc["clips"])["clip"]
+    frames=[frame for clip in clips if clip["name"].startswith(("sit_down","sitting","stand_up"))
+            for frame in range(clip["start"],clip["end"]+1)]
+    anim,=timeline.doc["animations"]
+    tracks=[]
+    for channel in anim["channels"]:
+        sampler=anim["samplers"][channel["sampler"]]
+        tracks.append(np.array(timeline.array(sampler["output"]))[frames])
+    return frames,height_transforms(skeleton,anim,tracks)
+
+
+def check_seated_fits():
+    from review_outfits import outfits
+    # Shared parts need only one test per rig and animation library.
+    transforms={}
+    checked=set()
+    count=0
+    for _,_,asset in outfits():
+        desc=read(PACKAGE/asset)
+        key=tuple(desc[k] for k in ("skeleton","clips","timeline"))
+        if key not in transforms:
+            transforms[key]=sitting_heights(desc)
+        frames,vertical=transforms[key]
+        for slot,part in desc["parts"].items():
+            if (key,part) in checked:
+                continue
+            checked.add((key,part))
+            model=GLB(PACKAGE/part)
+            for node in model.doc["nodes"]:
+                if "mesh" not in node:
+                    continue
+                low=mesh_heights(model,node["mesh"],vertical)
+                assert low.min()>=-.001,(part,node["name"],frames[low.argmin()],low.min())
+                if slot=="feet":
+                    assert np.ptp(low)<.001,(part,node["name"],"sole moved vertically")
+                count+=1
+    print(f"Sit and rise checked on {len(checked)} distinct fitted parts across {count} meshes.")
 
 
 def check(asset):
@@ -127,6 +179,8 @@ def check(asset):
         check_contacts(skeleton,anim,tracks,clips,desc,("idle","walk","run","splash_strike","land"))
     if asset.split("/")[1] in ("sluice-crab","scale-back","silt-heron","outlet-drake","chimeback","fanfoot-skater"):
         check_contacts(skeleton,anim,tracks,clips,desc,("idle","walk","run",clips[7]["name"]))
+    if asset.split("/")[1]=="brine-lantern":
+        check_contacts(skeleton,anim,tracks,clips,desc,("settle",))
     if desc["skeleton"]=="npc/reedspoon/creature.skel.glb":
         check_contacts(skeleton,anim,tracks,clips,desc,("idle","walk","run","sift_reeds"))
     if desc["skeleton"]=="npc/reed-skipper/creature.skel.glb":
@@ -151,6 +205,7 @@ def check(asset):
 
 
 if __name__=="__main__":
+    check_seated_fits()
     policy=read(ROOT/"tools/budgets.toml")["quality"]
     for path in sorted(PACKAGE.glob("npc/*/creature.cschr")):
         asset=path.relative_to(PACKAGE).as_posix()

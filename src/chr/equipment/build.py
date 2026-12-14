@@ -57,8 +57,10 @@ def fit(key,body,kit=None,cut=build_cut,painter=paint,compatible=(),slot_caps=No
     for slot,patches in garment.items():
         prefix=(dest/slot).relative_to(PACKAGE).as_posix()
         rects=layout(patches)
+        # Lifting an arm or stepping past a long hem exposes the reverse
+        # of the single-layer cuffs, plates and skirt panels on fitted gear.
         write_part(dest/(slot+".part.glb"),prefix+".ktx2",rig,
-                   lambda lod:assemble(patches,rects,levels[lod]))
+                   lambda lod:assemble(patches,rects,levels[lod]),two_sided=True)
         bake(dest/(slot+".png"),body,patches,rects,painter=partial(painter,kit))
         descriptor=descriptor.replace(parts[slot],prefix+".part.glb")
     (dest/"worn.cschr").write_text(descriptor)

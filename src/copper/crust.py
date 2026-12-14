@@ -142,10 +142,11 @@ class ScaleBack(Runner):
         for side in (-1,1):
             brow=f"ear_{side}"
             self.joint(brow,"skull",(side*.29,.96,1.21))
-            self.lobe(brow,'brow',(side*.29,1.01,1.26),(.16,.12,.19),1.1,12,2)
+            self.lobe(brow,'brow',(side*.292,1.064,1.252),(.149,.105,.175),1.1,12,2)
+            self.lobe("skull","socket",(side*.264,.948,1.283),(.137,.113,.143),1.64,14,2)
             eye=f"eye_{side}"
-            self.joint(eye,"skull",(side*.317,1.01,1.34))
-            self.lobe(eye,'eye',(side*.317,1.01,1.34),(.082,.055,.08),1.5,10,2)
+            self.joint(eye,"skull",(side*.308,.951,1.322))
+            self.lobe(eye,'eye',(side*.308,.951,1.322),(.089,.084,.094),2.12,14,2)
         self.groups={"upper":self.patches[:1],"head":self.patches[1:],"lower":[],"hands":[],"feet":[]}
         for j in range(4):
             z=.66-j*.42
@@ -203,6 +204,17 @@ def pigment(a,p,s,t,rest,xyz,n):
         else:tint=np.array([140,103,77])
     elif p.material in ('foot','paw','jaw'):
         tint=np.array([68,54,49])
+    elif p.material=="socket":
+        tint=np.array([51,37,28])
+    elif p.material=="brow":
+        tint=np.array([153,112,71])
+        light+=.16*np.cos(24*t+11*s)
+    elif p.material=="eye" and a.special=="shoulder_roll":
+        _,y,z=np.moveaxis(xyz,-1,0)
+        pupil=((z-1.365)/.051)**2+((y-.95)/.062)**2
+        tint=np.where((pupil<1)[...,None],[29,25,21],[247,180,64])
+        tint=np.where((((y-.976)/.021)**2+((z-1.39)/.016)**2<1)[...,None],[254,249,217],tint)
+        light=1+.14*n[...,1]
     elif p.material=='eye':tint=np.array([226,169,75])*(1-.9*np.exp(-((s-.48)/.13)**2))[...,None]
     elif p.material=='claw':tint=np.array([102,75,53])*(1.16-.42*t[...,None])
     else:light+=.05*np.cos(18*t+7*s)
@@ -221,9 +233,9 @@ if __name__=='__main__':
     beast=ScaleBack()
     export(beast,beast.groups,pigment,[("idle2",69),("stun",43),("alert",39),
                                        ("call",60),("sniff",51),("shake",35)],
-           {0:{"shell":(7,14),"snout":(6,11),"plate":(3,10),"eye":(4,8),
+           {0:{"shell":(7,14),"snout":(6,11),"plate":(3,10),"eye":(5,10),"socket":(4,8),
                "foreleg":(5,7),"haunch":(5,7),"tail":(6,8),"paw":(3,6)},
-            1:{"foreleg":(4,5),"haunch":(4,5),"tail":(5,5)},
+            1:{"eye":(4,7),"socket":(3,6),"foreleg":(4,5),"haunch":(4,5),"tail":(5,5)},
             2:{"foreleg":(3,4),"haunch":(3,4),"tail":(4,4)},
             3:{"shell":(3,6),"snout":(2,4),"tail":(3,4)}})
     worker('ore-measurer','quest-giver',cloth=(86,103,112),accessory=apron)

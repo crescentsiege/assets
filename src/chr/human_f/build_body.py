@@ -52,7 +52,7 @@ def part(slot, style):
     bake(OUT / f"{stem}.png", slot, style)
 
 
-def write_part(path, texture, rig, sculpt_lod):
+def write_part(path, texture, rig, sculpt_lod, *, two_sided=False):
     glb = Glb()
     nodes = hierarchy(rig)
     meshes = []
@@ -64,6 +64,8 @@ def write_part(path, texture, rig, sculpt_lod):
                    scenes=[{"nodes": [0, *range(len(rig), len(nodes))]}], scene=0)
     skin(glb,rig)
     material(glb, texture)
+    if two_sided:
+        glb.doc["materials"][0]["extensions"]["CS_material"]["two_sided"] = True
     glb.write(path)
 
 
@@ -184,9 +186,17 @@ def pose(action, phase, stance, travel=None):
         height = .14*ease
     elif action in {"sit_down","sitting","stand_up"}:
         amount = {"sit_down":ease,"sitting":1,"stand_up":1-ease}[action]
-        joints.update({2:(-1.40*amount,0),5:(-1.40*amount,0),
-                       3:(1.40*amount,0),6:(1.40*amount,0),8:(.18*amount,0)})
-        height = -.37*amount
+        # Rest low over the heels. Bring the knees forward early so the
+        # torso can balance over the feet through the middle of the descent.
+        thigh = -1.98*amount
+        shin = .54*sin(.5*pi*amount)
+        lean = .36*amount + .43*sin(pi*amount)
+        joints.update({2:(thigh,0),5:(thigh,0),3:(shin-thigh,0),6:(shin-thigh,0),
+                       4:(-shin,0),7:(-shin,0),8:(lean,0),10:(-.67*lean,0)})
+        if not stance:
+            reach = -.97*amount - 1.09*sin(pi*amount)
+            joints.update({12:(reach,.09*amount),13:(-.61*amount,0),
+                           15:(reach,-.09*amount),16:(-.61*amount,0)})
     elif action=="talk":
         joints.update({11:(.12*wave,.10*arc),12:(-.44*arc,.17*arc),13:(-.89*arc,0)})
     elif action=="stance_idle" and not stance:
@@ -202,6 +212,19 @@ def animation():
     write_motion(OUT, RIG, names, pose)
 
 
+def planted_offset(rig, joints):
+    """Counter the displacement of a symmetrically bent leg at the root."""
+    up = forward = pitch = 0
+    for joint in (2, 3):
+        pitch += joints[joint][0]
+        _, y, z = rig[joint][2]
+        _, child_y, child_z = rig[joint+1][2]
+        dy, dz = child_y-y, child_z-z
+        up += dy*(1-cos(pitch)) + dz*sin(pitch)
+        forward += dz*(1-cos(pitch)) - dy*sin(pitch)
+    return 0, up, forward
+
+
 def write_motion(out, rig, names, sample_pose, height_scale=1, starter=False):
     glb = Glb()
     nodes = hierarchy(rig)
@@ -209,13 +232,16 @@ def write_motion(out, rig, names, sample_pose, height_scale=1, starter=False):
     samplers = []
     clips = []
     poses = []
-    heights = []
+    offsets = []
     for name, action, length, stance in names:
         start = len(poses)
         for frame in range(length + 1):
             joints, height = sample_pose(action, frame / length, stance)
             poses.append(joints)
-            heights.append((0, height * height_scale, 0))
+            if action in {"sit_down", "sitting", "stand_up"}:
+                offsets.append(planted_offset(rig, joints))
+            else:
+                offsets.append((0, height * height_scale, 0))
         events = []
         if action in {"walk", "run", "walk_back", "attack_moving"}:
             events = [("sound0", length//4), ("sound1", length*3//4)]
@@ -256,7 +282,7 @@ def write_motion(out, rig, names, sample_pose, height_scale=1, starter=False):
             rotations.append((x,y,z,w))
         samplers.append({"input": times, "output": glb.accessor(rotations, "VEC4")})
         channels.append({"sampler": len(samplers)-1, "target": {"node": joint, "path": "rotation"}})
-    samplers.append({"input": times, "output": glb.accessor(heights, "VEC3")})
+    samplers.append({"input": times, "output": glb.accessor(offsets, "VEC3")})
     channels.append({"sampler": len(samplers)-1, "target": {"node": 0, "path": "translation"}})
     glb.doc.update(nodes=nodes, scenes=[{"nodes": [0]}], scene=0, extensionsUsed=["CS_timeline"],
                    animations=[{"channels": channels, "samplers": samplers,

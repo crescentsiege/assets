@@ -19,6 +19,8 @@ class Patch:
     ends: tuple
     detail: float
     limit: int
+    hem_follow: float = 0
+    split_robe: bool = False
 
     def __post_init__(self):
         p=self.xyz
@@ -80,7 +82,17 @@ class Patch:
     def influences(self,point):
         x,y,_=point
         if self.material in {"skirt","skirtside","sashfall"}:
+            if self.split_robe:
+                # Each side has its own front and back opening. Carry the
+                # cloth with one thigh from the high hip down, leaving a
+                # little pelvis influence to soften the line at full stride.
+                swing=.89*np.clip((.982-y)/.138,0,1)
+                return (1,2 if x>0 else 5),swing
             swing=np.clip((.93-y)/.27,0,1)*(.35+.50*min(1,abs(x)/.16))
+            # Long panels need thigh support near the centre seam as the
+            # hips descend. Leave the waistband and shorter panels alone.
+            if self.hem_follow:
+                swing=max(swing,self.hem_follow*np.clip((.81-y)/.24,0,1))
             return (1,2 if x>0 else 5),swing
         if self.material=="mantle":
             follow=np.clip((abs(x)-.142)/.11,0,1)*np.clip((1.46-y)/.09,0,1)

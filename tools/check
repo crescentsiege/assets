@@ -9,6 +9,8 @@ python3 tools/check_budgets.py "$@"
 python3 tools/check_clips.py
 python3 tools/check_articulation.py
 python3 tools/check_starter_uv.py
+python3 tools/test_visibility.py
+python3 tools/review_outfits.py --check-only
 python3 tools/check_transitions.py
 python3 tools/check_crescent_profile.py
 python3 tools/check_bellwater_stock.py

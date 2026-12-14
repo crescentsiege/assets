@@ -68,10 +68,37 @@ def check(timeline, clip_file, legacy=False):
     contacts = trails = 0
     drift = dict.fromkeys(("walk", "run", "walk_back", "attack_moving"), 0.0)
     for clip in clips:
+        if clip["name"].startswith(("sit_down", "sitting", "stand_up")):
+            # Ignore the breathing loop above the waist. The legs and root
+            # must meet exactly at both ends of the seated hold.
+            suffix = "_one_handed" if clip["name"].endswith("_one_handed") else ""
+            hold = by_name["sitting"+suffix]
+            contact = clip["end"] if clip["name"].startswith("sit_down") else clip["start"]
+            for (node, _), samples in channels.items():
+                if node in {"root", "hips"} or node.startswith(("thigh_", "knee_", "ankle_")):
+                    require(np.allclose(samples[contact], samples[hold["start"]], atol=1e-6),
+                            f"{clip['name']} jumps at seated contact on {node}")
+            for frame in range(clip["start"], clip["end"] + 1):
+                for side in ("l", "r"):
+                    y, z = ankle_position(frame, side)
+                    rest_z = sum(rest[j][2] for j in ("hips","thigh_"+side,"knee_"+side,"ankle_"+side))
+                    require(abs(z-rest_z) < 1e-5 and abs(channels["root","translation"][frame,0]) < 1e-5,
+                            f"{clip['name']} frame {frame} slid the {side} boot")
+                    require(abs(y-ankle_at_rest(side)) < 1e-5,
+                            f"{clip['name']} frame {frame} changed {side} boot height")
+                    pitch = sum(2*np.arctan2(q[0], q[3]) for q in (
+                        channels[j+side, "rotation"][frame] for j in ("thigh_", "knee_", "ankle_")))
+                    require(abs(pitch) < 1e-5, f"{clip['name']} frame {frame} rolled {side} boot")
         name, first, last = clip["name"], clip["start"], clip["end"]
         stance = next((s for s in STANCES if name.endswith("_"+s)), None)
         action = name.removesuffix("_"+stance) if stance else name
         require(clip["rate"]==30 and 0 <= first <= last < len(times), name)
+        if name=="idle" and not legacy:
+            require(clip["loop"]=="wrap" and all(np.allclose(v[first],v[last],atol=1e-6)
+                                                  for v in channels.values()),"idle loop closure")
+            for node in ("shoulder_l","elbow_l","hand_l","shoulder_r","elbow_r","hand_r"):
+                rotations=channels[node,"rotation"][first:last+1]
+                require(np.ptp(rotations,axis=0).max()>.005,f"{node} is rigid during idle")
         if stance and action in {"idle", "stance_idle", "walk", "walk_back", "run"}:
             plain = by_name[action]
             for joint in ("root", "hips", "spine", "chest", "neck", "head"):

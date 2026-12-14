@@ -3,7 +3,11 @@ timeline = "npc/brine-lantern/base.timeline.glb"
 clips = "npc/brine-lantern/base.csclips"
 
 [lod]
-thresholds = [[12.01959, 22.53672, 45.07345, 90.14689]]
+thresholds = [[9.02162, 16.91554, 33.83108, 67.66215]]
 
 [parts]
+head = "npc/brine-lantern/head.part.glb"
 upper = "npc/brine-lantern/body.part.glb"
+hands = "npc/brine-lantern/hands.part.glb"
+lower = "npc/brine-lantern/lower.part.glb"
+feet = "npc/brine-lantern/feet.part.glb"

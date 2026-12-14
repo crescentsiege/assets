@@ -62,7 +62,10 @@ def build_cut(body,kit):
             xyz[...,0]*=spread
             xyz[...,2]*=spread+.11*(1-t)*np.cos(5*a)
             return xyz,rest
-        lower.append(shell(skirt,.08,.98,.010,finish,start=lo,stop=hi,material='skirtside',drape=hang))
+        panel=shell(skirt,.08,.98,.010,finish,start=lo,stop=hi,material='skirtside',drape=hang)
+        if length >= .24:
+            panel.hem_follow=.67
+        lower.append(panel)
     def over_chest(lo,hi,amount,finish,**kwargs):
         upper.append(shell(chest,lo,hi,amount,finish,**kwargs))
     if k=='warrior':

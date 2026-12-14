@@ -963,3 +963,10 @@ looks = [393]
 action = "idle"
 clips = ["idle", "idle2"]
 choice = "cycle"
+
+[[binding]]
+kind = ["monster"]
+looks = [394]
+action = "idle"
+clips = ["idle", "idle2"]
+choice = "cycle"

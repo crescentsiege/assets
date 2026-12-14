@@ -39,6 +39,20 @@ def motion(action, t, stance, stride_scale=1.0):
         frames, speed = GAIT[action]
         travel = frames / 30 * speed / stride_scale
     joints,height = pose(action, t, stance, travel)
+    if action=="idle" and not stance:
+        # Rest one forearm nearer the belt. Let the wrists and elbows
+        # follow the shoulder lift a few frames later in the breath.
+        lift = sin(2*pi*t)
+        follow = sin(2*pi*(t-.08))
+        settle = sin(2*pi*(t-.16))
+        joints.update({
+            12: (.21+.046*lift, -.11, .05+.018*lift),
+            13: (-.85-.075*follow, 0, -.34),
+            14: (.36+.046*settle, -.19, .11),
+            15: (.075-.028*lift, .065, -.008-.016*lift),
+            16: (-.36+.057*follow, 0, .07),
+            17: (.17-.035*settle, .12, -.035),
+        })
     if not stance or stance=="one_handed":
         return joints,height
     ls,le,rs,re = STANCES[stance]

@@ -79,6 +79,5 @@ roles = {attack = 2, run = 1, walk = 1, idle = 2, hit = 1, stun = 1, die = 1}
 
 [quality.pending_wild]
 
-# Minimum bones for the original single-part, eight-clip rigs.
+# All hosted creature rigs meet the motion and articulation floors.
 [quality.pending_rigs]
-"npc/brine-lantern/creature.cschr" = 14
