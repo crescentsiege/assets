@@ -60,6 +60,11 @@ def surface(x,z,weights):
     stain = smooth((1.37-wet_edge+.26*pocket)/.94)*smooth((wet_edge+.65)/.59)
     glaze([44,50,36],(.69+.26*blade)*stain)
     glaze([108,135,81],.53*np.exp(-((wet_edge-.14+.11*pocket)/.26)**2))
+    # Catch the reed stacks and the feet of the raised plank paths
+    # against the moss. Let the pools keep their reflected colour.
+    from groundshade import shelter
+    shadow = shelter(x,z,"fen",240,ground)
+    glaze([25,35,39],shadow*(.78+.22*blade)*smooth((wet_edge+.17)/.52))
     return colour/np.maximum(opacity[...,None],.0001),opacity*smooth((233-np.maximum(x,z))/21)
 
 

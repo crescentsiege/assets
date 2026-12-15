@@ -119,8 +119,13 @@ class Creature:
                 self.point("skull","horn",(sign*r*.65,neck-r*.34,headz+r),(sign*r*1.02,neck+r*.24,headz+r*1.50),.041)
             if ram:
                 arc=np.linspace(-.45,pi*1.37,12)
-                self.tube("skull","horn",[(sign*(r*.73+.105*i/11),neck+.125+.170*cos(a),headz-.015-.17*sin(a)) for i,a in enumerate(arc)],
-                          [(.090*(1-i/12),.084*(1-i/12)) for i in range(12)],1.8)
+                # The curl begins above the wool. Carry its wide root down
+                # into the brow so it stays attached as the ear folds away.
+                base=(sign*r*.43,neck+.067,headz+.061)
+                curl=[(sign*(r*.73+.105*i/11),neck+.125+.170*cos(a),headz-.015-.17*sin(a))
+                      for i,a in enumerate(arc)]
+                sizes=[(.090*(1-i/12),.084*(1-i/12)) for i in range(12)]
+                self.tube("skull","horn",[base,*curl],[(.097,.087),*sizes],1.8)
         if moth:
             for sign in (-1,1):
                 self.tube("skull","horn",[(sign*.042,neck+.061,headz),

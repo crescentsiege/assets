@@ -3,7 +3,8 @@ from fauna import (Glb, PACKAGE, assemble, bake, hierarchy, layout, lod_threshol
                    resolutions, skin, write_motion, write_part)
 
 
-def export(creature, groups, paint, extras, minimums=None, durations=None, *, compact=False, compact_from=3):
+def export(creature, groups, paint, extras, minimums=None, durations=None, *, compact=False, compact_from=3,
+           patch_minimums=None, level_budgets=None):
     rig,animal=creature.rig,creature.animal
     folder=PACKAGE/"npc"/creature.key
     prefix=folder.relative_to(PACKAGE).as_posix()
@@ -27,8 +28,9 @@ def export(creature, groups, paint, extras, minimums=None, durations=None, *, co
         knee=(3,4) if animal.budget>=2000 else (2,3) if animal.budget>800 else (1,3)
         minimums[3]={"paw":(2,3),"foreleg":knee,"haunch":knee,**minimums.get(3,{})}
     compact=compact or (paws and animal.budget<=800)
-    levels=[resolutions(groups,max(1,lod),int(animal.budget*f),
-                        minimums=minimums.get(lod) if minimums else None)
+    levels=[resolutions(groups,max(1,lod),(level_budgets or {}).get(lod,int(animal.budget*f)),
+                        minimums=minimums.get(lod) if minimums else None,
+                        patch_minimums=patch_minimums.get(lod) if patch_minimums else None)
             for lod,f in enumerate((1,.60,.30,.13))]
     parts=[]
     offset=0

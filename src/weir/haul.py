@@ -14,6 +14,10 @@ def smooth(t):
     return a*a*(3-2*a)
 
 
+def lower_bed(x,z):
+    return ground(x,z,True)
+
+
 def patina(x,z):
     shingle,path=cover(x,z,True)
     turf=1-shingle-path
@@ -56,6 +60,10 @@ def patina(x,z):
     inset=np.minimum(np.minimum(x,z),np.minimum(128-x,128-z))
     rock=smooth((13.27-inset+.91*drift)/3.83)
     glaze(np.array([103,101,90])+(18*cloud+12*drift+11*grain)[...,None],rock)
+    # Project only the lower basin onto its own 1 m grid.
+    from groundshade import shelter
+    shadow = shelter(x,z,"spillway",128,lower_bed)
+    glaze([27,37,39],shadow*smooth((bank+.19)/.53))
     return pigment/np.maximum(.0001,opacity[...,None]),opacity*(.73+.17*grain)
 
 

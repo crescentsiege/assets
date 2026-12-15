@@ -154,7 +154,18 @@ def animal(hart):
     near={"face":(3,5),"haunch":(3,3),"foreleg":(3,3),"flag":(4,3),"eye":(2,3)}
     middle={"face":(2,4),"haunch":(2,3),"foreleg":(2,3),"hide":(3,5)}
     far={"hide":(3,5),"face":(3,4),"antler":(4,4)}
-    if not hart:
+    if hart:
+        c.seat_legs({3:(.81,.9)})
+        for p in c.patches:
+            if p.material in ("eye","ear","nose"):
+                p.limit=3
+            if p.material in ("antler","foreleg","haunch","flag","ear"):
+                p.convex_caps=True
+        middle.update(hide=(6,12),face=(6,10),ear=(2,5),eye=(3,4),nose=(3,5),flag=(5,5),
+                      ruff=(2,8),muzzle=(3,6),paw=(3,5),antler=(4,5),foreleg=(5,6),haunch=(5,6))
+        far.update(hide=(5,8),face=(5,8),ear=(2,3),eye=(2,4),nose=(2,3),flag=(3,3),
+                   ruff=(2,5),muzzle=(2,4),paw=(2,4))
+    else:
         # Keep the short ears and broad digging pads distinct from
         # the tapered snout when the individual claws disappear.
         for p in c.patches:
@@ -178,7 +189,7 @@ def animal(hart):
            {0:{"face":(4,7),"eye":(2,4),"foreleg":(5,4),"haunch":(5,4),"flag":(6,3),
                "shovel":(2,5),"paw":(2,3),"antler":(4,6),"hide":(4,8)},
             1:near,
-            2:middle,3:far},compact_from=3 if hart else 2,durations={"run":24,"attack":27,"die":45})
+            2:middle,3:far},compact=hart,compact_from=2,durations={"run":24,"attack":27,"die":45})
 
 
 def worker(slug,trade,*,cloth=None,accessory=None,material_painter=None):

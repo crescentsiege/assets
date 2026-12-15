@@ -39,6 +39,40 @@ def cell_image(path):
     return rows[:, 1:].copy().view(">u2").reshape(height, width, 4)
 
 
+def check_light_map(zone, package, recipe):
+    light = recipe["light_map"]
+    stride = light["texels_per_cell"]
+    used = light["used_texels"]
+    assert stride == used + 2 and used > 0
+    with Image.open(package / light["image"]) as image:
+        shade = np.array(image)
+    side = (recipe["samples_per_side"] - 1) * stride
+    assert shade.shape == (side, side, 4)
+    # Each cell stores one guard texel on either side of the used
+    # span. Compare each guard with the adjacent cell's edge sample.
+    shade[shade[..., 3] == 0] = 0
+    for axis in (shade, shade.swapaxes(0, 1)):
+        for offset in (used, used + 1):
+            assert np.array_equal(axis[offset:-2:stride], axis[offset+2::stride]), (
+                "light map seam", zone, offset
+            )
+
+
+def check_additional_maps(zone):
+    package = ROOT / "package"
+    recipe = tomllib.loads((package / f"terrain/{zone}.terrain.toml").read_text())
+    with Image.open(package / recipe["colour_map"]["image"]) as image:
+        distant = np.asarray(image)
+    record = 128 if zone == "spillway" else 512
+    assert distant.shape == (4 * record, 4 * record, 3)
+    for axis in (distant, distant.swapaxes(0, 1)):
+        for seam in range(record, 4 * record, record):
+            assert np.array_equal(axis[seam - 2:seam], axis[seam:seam + 2]), (
+                "far-colour record seam", zone, seam
+            )
+    check_light_map(zone, package, recipe)
+
+
 def main(zone="reach"):
     names = KINDS
     sample = lambda x, z: fields(x, z)[0]
@@ -170,6 +204,7 @@ def main(zone="reach"):
             assert np.array_equal(axis[seam - 2 : seam], axis[seam : seam + 2]), (
                 "far-colour record seam"
             )
+    check_light_map(zone, package, recipe)
     for a, b in sorted(pairs):
         for motif in ("edge", "outer", "inner"):
             prefix = f"{names[a]}--{names[b]}-{motif}"
@@ -199,3 +234,5 @@ if __name__ == "__main__":
     main("copper")
     main("terrace")
     main("weir")
+    for zone in ("spillway", "stillmere", "embercut"):
+        check_additional_maps(zone)

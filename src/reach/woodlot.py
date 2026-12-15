@@ -125,7 +125,7 @@ def build():
                 if family==COPSE:
                     yield from paint(m,design)
                 else:
-                    yield from tree(m,paint,design,SEED+index,lean)
+                    yield from tree(m,paint,design,SEED+index,lean,rounded=True)
             export("woodlot",name,draw,hull,ATLAS,Tree())
 
 

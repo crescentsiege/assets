@@ -85,25 +85,6 @@ def build_zone(name,lower):
     Image.fromarray(np.rint(h/48*65535).astype(np.uint16)).save(data/'height.png')
     previous=tomllib.loads((PACKAGE/'terrain/sedge.terrain.toml').read_text());textures=previous['tile_textures']
     stone,path=cover(x,z,lower);png16(data/'cells.png',transition(np.where(path>.5,3,np.where(stone>.5,1,0)),textures))
-    zz,xx=np.meshgrid((np.arange(506)-.5)*32/126,(np.arange(506)-.5)*32/126,indexing='ij')
-    stone,track=cover(xx,zz,lower)
-    far=np.zeros((*xx.shape,3))
-    for i,weight in ((0,1-stone-track),(1,stone),(3,track)):
-        im=Image.open(PACKAGE/textures[i].replace('.ktx2','.png'))
-        low=np.asarray(im.resize((4,4),Image.Resampling.BOX),float)
-        mip=sum(np.rot90(t,k) for t in (low,low[:,::-1]) for k in range(4))/8
-        colour=mip[np.floor(zz*4).astype(int)%4,np.floor(xx*4).astype(int)%4]
-        if i==0:
-            pix=np.asarray(im);strokes=pix[np.floor(zz*93+xx*17).astype(int)%256,np.floor(xx*89-zz*23).astype(int)%256]
-            colour=colour+[1,2,1]+.15*(strokes-pix.mean(axis=(0,1)))
-        far+=weight[...,None]*colour
-    if lower:
-        from weir import haul
-        haul.bake(data)
-        pigment,opacity=haul.patina(xx,zz)
-        far=far*(1-opacity[...,None])+pigment*opacity[...,None]
-    gutter=np.arange(512)//128*126+np.arange(512)%128
-    Image.fromarray(np.uint8(far)[np.ix_(gutter,gutter)]).save(data/'far.png')
     terrain=f'samples_per_side=129\ncell_size=1.0\norigin=[0,0]\nlayer_blend="over"\ntile_image="terrain/data/{name}/cells.png"\ntile_textures={json.dumps(textures)}\n[height]\nimage="terrain/data/{name}/height.png"\nrange=[0,48]\n[colour_map]\nimage="terrain/data/{name}/far.png"\npatches_per_record=4\n'
     if lower:
         terrain+='[light_map]\nimage="terrain/data/spillway/ruts.png"\ntexels_per_cell=8\nused_texels=6\ndarkness=1.0\n'
@@ -205,10 +186,30 @@ def build_zone(name,lower):
         lower_yards.dress(zone,walk,lambda x,z:ground(x,z,True),road,course)
         from weir import sillstone
         sillstone.dress(zone)
+        from weir import haul
         haul.dress(zone)
         drawdown.edge(zone)
         zone.append(wall(128, 10))
     (PACKAGE/f'zones/{name}.zone.toml').write_text(with_waygates(name, '\n'.join(zone)))
+    # Project shade only after the generator has written the new placements.
+    zz,xx=np.meshgrid((np.arange(506)-.5)*32/126,(np.arange(506)-.5)*32/126,indexing='ij')
+    stone,track=cover(xx,zz,lower)
+    far=np.zeros((*xx.shape,3))
+    for i,weight in ((0,1-stone-track),(1,stone),(3,track)):
+        im=Image.open(PACKAGE/textures[i].replace('.ktx2','.png'))
+        low=np.asarray(im.resize((4,4),Image.Resampling.BOX),float)
+        mip=sum(np.rot90(t,k) for t in (low,low[:,::-1]) for k in range(4))/8
+        colour=mip[np.floor(zz*4).astype(int)%4,np.floor(xx*4).astype(int)%4]
+        if i==0:
+            pix=np.asarray(im);strokes=pix[np.floor(zz*93+xx*17).astype(int)%256,np.floor(xx*89-zz*23).astype(int)%256]
+            colour=colour+[1,2,1]+.15*(strokes-pix.mean(axis=(0,1)))
+        far+=weight[...,None]*colour
+    if lower:
+        haul.bake(data)
+        pigment,opacity=haul.patina(xx,zz)
+        far=far*(1-opacity[...,None])+pigment*opacity[...,None]
+    gutter=np.arange(512)//128*126+np.arange(512)%128
+    Image.fromarray(np.uint8(far)[np.ix_(gutter,gutter)]).save(data/'far.png')
     dest=ROOT/'src/zones';Image.fromarray(walk.astype('uint8')*255).save(dest/(name+'-walk.png'))
     (dest/(name+'.walk.toml')).write_text(f'origin=[0,0]\ncell=1.0\nz_high_closed=false\nimage="zones/{name}-walk.png"\n')
 def audio():

@@ -18,6 +18,10 @@ class Waxwing(Creature):
         self.animal=replace(self.animal,budget=796)
         self.groups={"upper":[],"head":[],"hands":[],"feet":[]}
 
+        def seat(patch,bone,centre):
+            patch.root_anchors={level:(self.index[bone],np.array(centre))
+                                for level in range(patch.limit+1)}
+
         def keep(material,skin,part,side=None):
             patch,=[p for p in old.patches if p.material==material and
                     (side is None or p.xyz[...,0].mean()*side>0)]
@@ -25,11 +29,13 @@ class Waxwing(Creature):
             self.patches.append(patch)
             if material=="horn":
                 patch.limit=3
+                seat(patch,"skull",(side*.018,.79,.251))
             if material in ("forewing","hindwing"):
                 # Follow the leading and trailing edges on each side
                 # of the flex joint. Close the wing at the body and tip.
                 patch.compact_root=patch.compact_tip=True
                 patch.taper_from=3
+                seat(patch,"trunk",(side*.025,.74,.065 if material=="forewing" else .01))
             self.groups[part].append(patch)
 
         self.joint("trunk","root",(0,.72,0))
@@ -38,6 +44,9 @@ class Waxwing(Creature):
         self.joint("neck","trunk",(0,.77,.14573))
         self.joint("skull","neck",(0,.77,.247))
         keep("ruff",fixed(self.index["neck"]),"upper")
+        collar=self.patches[-1]
+        collar.limit=3
+        seat(collar,"trunk",(0,.728,.075))
         for mat in ("skull","snout"):
             keep(mat,fixed(self.index["skull"]),"head")
         for side in (-1,1):
@@ -79,8 +88,14 @@ class Waxwing(Creature):
                           .93,8,(3,1,2)[i])
                 patch=self.patches[-1]
                 patch.ends=(False,True)
+                seat(patch,"trunk",(side*.021,.699,.04+.34*(z-.04)))
                 patch.skin=hinge(self.index[foot+"_tibia"],self.index[foot],.598,.065)
                 self.groups["upper"].append(patch)
+        # Fan the little end caps from a rim vertex. This leaves
+        # room for a short collar even at the farthest distance.
+        for patch in self.patches:
+            if patch.material in ("leg","horn","hide","ruff"):
+                patch.convex_caps=True
 
     def motion(self,action,t,name):
         wave=sin(2*pi*t)
@@ -169,8 +184,8 @@ if __name__=="__main__":
     export(animal,animal.groups,paint,[("idle2",67),("stun",38),("fan",52),
                                       ("alight",65),("nectar",44),("signal",32)],
            {0:{"forewing":(5,8),"hindwing":(5,7),"horn":(3,3),"leg":(2,3)},
-            1:{"forewing":(5,5),"hindwing":(5,5),"horn":(3,3),"leg":(2,3)},
-            2:{"forewing":(4,4),"hindwing":(3,4),"leg":(2,3),"horn":(2,3),
+            1:{"ruff":(1,4),"skull":(4,5),"hide":(3,3),"forewing":(5,6),"hindwing":(5,6),"horn":(3,3),"leg":(2,3)},
+            2:{"forewing":(5,4),"hindwing":(3,4),"leg":(2,3),"horn":(2,3),
                "hide":(2,4),"skull":(3,4),"ruff":(2,3)},
-            3:{"leg":(2,3),"forewing":(3,4),"hindwing":(3,4),"horn":(2,3),
+            3:{"ruff":(2,3),"leg":(2,3),"forewing":(3,4),"hindwing":(3,4),"horn":(2,3),
                "hide":(2,4),"skull":(3,3)}},compact=True,compact_from=2)

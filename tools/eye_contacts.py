@@ -8,6 +8,7 @@ from measure_quality import GLB
 # vertices, so join coincident positions before finding connected components.
 OTTER = ((0, .2806, .38), (.08265, .31395, .4525))
 CENTRES = {
+    "ledge-hart": ((0, 1.57, .67), (.1372, 1.602, .77)),
     "chalk-burrower": ((0, .28, .39), (.1127, .312, .49)),
     "lamp-gnat": ((0, .44, .19), (.068, .463, .258)),
     "wick-otter": OTTER,
@@ -77,3 +78,55 @@ def check_eyes(name, path):
             assert np.all(weights[vertices, 0] == 1), label
             assert len(np.unique(joints[vertices, 0])) == 1, label
             assert intersects(pos[eye], pos[skull]), (label, "eye outside cheek")
+
+
+def check_nostrils(path):
+    """The two close meshes keep separate dark nostrils on the muzzle cap."""
+    model = GLB(path)
+    for level in (0, 1):
+        mesh, = [n["mesh"] for n in model.doc["nodes"] if n.get("name") == f"lod{level}"]
+        primitive, = model.doc["meshes"][mesh]["primitives"]
+        pos, joints, weights = (np.array(model.array(primitive["attributes"][key]))
+                                for key in ("POSITION", "JOINTS_0", "WEIGHTS_0"))
+        triangles = np.array(model.array(primitive["indices"])).reshape(-1, 3)
+        patches = lobes(pos, triangles)
+        centred = [p for p in patches if pos[p, 0].min() < 0 < pos[p, 0].max()]
+        muzzle = max(centred, key=lambda p: pos[p, 2].max())
+        for side in (-1, 1):
+            target = np.array([side * .054, .462, .840])
+            nose, = [p for p in patches if np.linalg.norm(pos[p].mean((0, 1)) - target) < .015]
+            union = np.unique(np.concatenate((muzzle, nose)))
+            assert np.all(weights[union, 0] == 1) and len(np.unique(joints[union, 0])) == 1
+            assert intersects(pos[nose], pos[muzzle]), (path, level, side, "nostril off snout")
+
+
+def check_drake_tips(path, jaws):
+    """Test teeth on the upper jaw and the three claws on each moving pad."""
+    model = GLB(path)
+    for level in range(3 if jaws else 2):
+        mesh, = [n["mesh"] for n in model.doc["nodes"] if n.get("name") == f"lod{level}"]
+        primitive, = model.doc["meshes"][mesh]["primitives"]
+        pos, joints, weights = (np.array(model.array(primitive["attributes"][key]))
+                                for key in ("POSITION", "JOINTS_0", "WEIGHTS_0"))
+        triangles = np.array(model.array(primitive["indices"])).reshape(-1, 3)
+        parts = lobes(pos, triangles)
+        if jaws:
+            parent = max(parts, key=lambda p: pos[p, 2].max())
+            tips = [p for p in parts if pos[p, 2].min() > 1.02 and np.ptp(pos[p, 0]) < .08]
+            assert len(tips) == 6
+            groups = [(parent, tips)]
+        else:
+            groups = []
+            for side in (-1, 1):
+                half = [p for p in parts if side * pos[p, 0].mean() > 0]
+                # The ankle reaches highest and the pad rises above the claws.
+                _, pad, *tips = sorted(half, key=lambda p: pos[p, 1].max(), reverse=True)
+                assert len(tips) == 3
+                groups.append((pad, tips))
+        for parent, tips in groups:
+            for tip in tips:
+                vertices = np.unique(np.concatenate((parent, tip)))
+                assert np.all(weights[vertices, 0] == 1)
+                assert len(np.unique(joints[vertices, 0])) == 1
+                assert intersects(pos[tip], pos[parent]) or intersects(pos[parent], pos[tip]), (
+                    path, level, "detached tooth or claw")

@@ -60,6 +60,11 @@ def surface(x,z,weights):
         radial = np.hypot(x-u,z-v)
         glaze([74,59,43],.63*smooth((s+1.17-radial+drift)*.55))
         glaze([201,147,86],(.51+.39*grit)*smooth((s-radial-debris)*.72))
+    # Break up the orange spoil with shade from the mill and
+    # wash frames. Leave the green pans visible under their rims.
+    from groundshade import shelter
+    shadow = shelter(x,z,"copper",240,ground)
+    glaze([32,35,42],shadow*smooth((rim+.38)/1.17))
     amount = opacity*smooth((234-np.maximum(x,z))/23)*(.67+.24*grit)
     return colour/np.maximum(opacity[...,None],.0001),amount
 

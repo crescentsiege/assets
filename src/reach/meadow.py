@@ -89,6 +89,13 @@ def wear(x,z,weights):
     band=basin*np.exp(-((depth-.095+.031*loam)/.212)**2)
     layer([35,39,30],band*(.63+.23*dapple))
     layer([72,108,89],basin*smooth(-depth/.22)*.72)
+    # Ground beneath eaves and crowns stays cool at every time of day.
+    # Retain mottled pools of light under the trees. This is the same
+    # field in the close light map and the distant colour atlas.
+    from groundshade import shelter
+    shade=shelter(x,z)
+    dapples=.72+.28*dapple
+    layer([26,30,38],shade*dapples*smooth((depth+.15)/.43))
     return pigment_sum/np.maximum(cover[...,None],.00001),cover
 
 

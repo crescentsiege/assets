@@ -242,16 +242,22 @@ def build(town):
         rock=exposed_bedding(x[:-1,:-1]+.75,z[:-1,:-1]+.75)
         cells[:,:,2]+=(rock>.5).astype(np.uint16)*8
     png16(data/'cells.png',cells)
-    from paving import paint as paint_road
     if town=="stillmere":
         from lakeside import water
-        paint_road(data,mats)
-        pools=water()
     else:
-        from drytrack import cover, surface
-        paint_road(data,mats,cover,surface)
         from cistern import water
-        pools=water()
+    pools=water()
     light=(f'[light_map]\nimage="terrain/data/{town}/wear.png"\n'
            'texels_per_cell=5\nused_texels=3\ndarkness=1.0\n')
     (root/f'{town}.terrain.toml').write_text(f'samples_per_side={samples}\ncell_size=1.5\norigin=[0,0]\nlayer_blend="over"\ntile_image="terrain/data/{town}/cells.png"\ntile_textures='+json.dumps(refs)+f'\n[height]\nimage="terrain/data/{town}/height.png"\nrange=[0,48]\n[colour_map]\nimage="terrain/data/{town}/far.png"\npatches_per_record={patches_per_record}\n'+light+pools)
+    return data,mats
+
+
+def paint_streets(town, data, mats):
+    # Both paint passes project scenery from the finished zone.
+    from paving import paint as paint_road
+    if town=="stillmere":
+        paint_road(data,mats)
+    else:
+        from drytrack import cover, surface
+        paint_road(data,mats,cover,surface)

@@ -26,12 +26,22 @@ class Crab(Creature):
             eye=f"eye_{side}"
             origin=(side*.16,.49,.32)
             self.joint(eye,'skull',origin)
-            self.tube(eye,"hide",[origin,(side*.19,.58,.35)],[(.045,.051),(.032,.03)],1.21,10,2)
-            self.lobe(eye,'eye',(side*.19,.59,.35),(.068,.074,.065),1.62,12,2)
+            self.tube(eye,"hide",[origin,(side*.19,.58,.35)],[(.045,.051),(.032,.03)],1.21,10,3)
+            # Cap the stalk from its rim and taper the whiskers to
+            # keep both amber eyes on the far mesh.
+            self.patches[-1].convex_caps=True
+            # Seat the stalks and whiskers deeper in the reduced face.
+            self.patches[-1].root_anchors={l:(self.index["skull"],(side*.126,.462,.286))
+                                           for l in (1,2,3)}
+            self.lobe(eye,'eye',(side*.19,.59,.35),(.068,.074,.065),1.62,12,3)
+            self.patches[-1].limit=3
             barb=f"barb_{side}"
             self.joint(barb,'skull',(side*.08,.44,.35))
             self.point(barb,'claw',(side*.08,.44,.35),(side*.31,.48,.65),.027)
-            self.patches[-1].limit=2
+            self.patches[-1].compact_root=self.patches[-1].compact_tip=True
+            self.patches[-1].limit=3
+            self.patches[-1].root_anchors={l:(self.index["skull"],(side*.068,.433,.29))
+                                           for l in (1,2,3)}
         self.groups={"upper":self.patches[:1],"head":self.patches[1:],"hands":[],"feet":[]}
         for side in (-1,1):
             start=len(self.patches)
@@ -71,6 +81,8 @@ class Crab(Creature):
                 self.tube(leg,'hide',[a,np.mean([a,b],0),b,np.mean([b,c],0),c],
                           [(.063,.071),(.069,.061),(.064,.063),(.046,.051),(.032,.031)],1.52)
                 legskin=self.patches[-1]
+                if i==2:
+                    legskin.root_anchors={3:(self.index["trunk"],(side*.246,.41,-.20))}
                 legskin.rest=legskin.xyz.copy()
                 legskin.rest[...,1]=np.arange(5)[:,None]
                 legskin.skin=hinge(self.index[leg],self.index[leg+"_knee"],2,.96)
@@ -228,9 +240,10 @@ if __name__=='__main__':
     export(crab,crab.groups,pigment,[("idle2",68),("stun",37),("alert",42),
                                      ("snap",38),("feed",61),("rattle",43)],
            {0:{"shell":(7,14),"snout":(4,8),"eye":(3,6),"claw":(3,6),"hide":(4,5),"foot":(3,4)},
-            1:{"shell":(5,9),"snout":(3,6),"hide":(4,4),"eye":(2,4),"claw":(3,4)},
-            2:{"hide":(2,4),"claw":(2,3),"shell":(3,7)},
-            3:{"foot":(2,3),"shell":(3,6),"snout":(2,4),"hide":(2,3),
+            1:{"foot":(2,3),"shell":(5,9),"snout":(3,6),"hide":(4,4),"eye":(2,4),"claw":(3,4)},
+            2:{"hide":(2,4),"claw":(2,3),"shell":(3,7),"snout":(3,6),
+               "eye":(2,4),"plate":(2,4),"foot":(2,3)},
+            3:{"eye":(2,4),"foot":(2,3),"shell":(3,6),"snout":(2,4),"hide":(2,3),
                "plate":(2,4),"claw":(2,3)}},compact=True)
     beast=ScaleBack()
     export(beast,beast.groups,pigment,[("idle2",69),("stun",43),("alert",39),

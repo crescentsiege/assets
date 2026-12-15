@@ -13,6 +13,8 @@ from wildlife import mix, smooth
 
 
 def paint(animal,p,s,t,rest,xyz,n):
+    if p.material=="feeler":
+        p=replace(p,material="horn")
     rgb=finish(animal,p,s,t,rest,xyz,n)
     if p.material=="shell":
         x,y,z=np.moveaxis(xyz,-1,0)
@@ -57,9 +59,9 @@ class Bellcap(Creature):
                       [(.064,.046),(.056,.041),(.032,.026),(.006,.006)],1.56)
             whisker=f"feeler_{side}"
             self.joint(whisker,"skull",(side*.099,.451,.489))
-            self.tube(whisker,"horn",[(side*.099,.451,.489),(side*.149,.53,.551),
+            self.tube(whisker,"feeler",[(side*.099,.451,.489),(side*.149,.53,.551),
                                       (side*.248,.613,.631),(side*.251,.62,.642)],
-                      [(.019,.018),(.013,.011),(.037,.028),(.024,.021)],1.11,10,2)
+                      [(.019,.018),(.013,.011),(.037,.028),(.024,.021)],1.11,10,3)
         self.groups["head"].extend(self.patches[2:])
         for i in range(4):
             z=.249-i*.212
@@ -90,6 +92,10 @@ class Bellcap(Creature):
                 self.lobe(leg+"_pad","foot",(side*.769,.052,c[2]+.012),(.097,.046,.06),1.4,12,2)
                 self.patches[-1].limit=3
                 self.groups["feet"].extend(self.patches[-2:])
+
+        # Use the saved end-disc triangles on the skull and shell rims.
+        for patch in self.patches:
+            patch.convex_caps=patch.material in {"leg","horn","feeler","shell"}
 
     @staticmethod
     def bend(lift):
@@ -173,11 +179,13 @@ class Bellcap(Creature):
 if __name__=="__main__":
     animal=Bellcap(sys.argv[1])
     animal.anatomy()
+    # Five sides on the narrow rear scute leave both feelers thick to the tip.
     export(animal,animal.groups,paint,[("idle2",64),("stun",33),("rattle",36),("alert",29),
                                        ("forage",49),("fan",47)],
-           {0:{"leg":(4,6),"shell":(4,10),"foot":(3,5),"horn":(3,4)},
-            1:{"leg":(4,4),"shell":(4,7)},
-            2:{"leg":(3,4),"shell":(3,5),"foot":(2,3),"hide":(4,7),
-               "ruff":(3,5),"skull":(4,6),"snout":(3,4),"horn":(3,3)},
-            3:{"foot":(2,3),"leg":(2,3),"shell":(2,4),"hide":(3,4),
-               "ruff":(2,4),"skull":(3,4),"snout":(2,4),"horn":(3,3)}},compact=True,compact_from=2)
+           {0:{"leg":(4,6),"shell":(4,10),"foot":(3,5),"horn":(3,4),"feeler":(3,4)},
+            1:{"leg":(4,4),"shell":(4,7),"foot":(2,4),"skull":(5,8),"hide":(4,7),"snout":(2,4),"horn":(2,3)},
+            2:{"leg":(3,4),"shell":(3,8),"foot":(2,3),"hide":(4,7),
+               "ruff":(3,5),"skull":(5,8),"snout":(3,4),"horn":(3,3),"feeler":(3,3)},
+            3:{"foot":(2,3),"leg":(2,3),"shell":(2,6),"hide":(3,6),
+               "ruff":(2,3),"skull":(5,6),"snout":(2,4),"horn":(2,3)}},compact=True,compact_from=2,
+           patch_minimums={3:{id(animal.groups["lower"][-1]):(2,5)}})

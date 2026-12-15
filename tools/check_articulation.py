@@ -1,11 +1,12 @@
 """Exercise creature animation and check player contact with the ground."""
+from collections import Counter
 from pathlib import Path
 import tomllib
 
 import numpy as np
 
 from measure_quality import GLB
-from eye_contacts import CENTRES, check_eyes, intersects, lobes
+from eye_contacts import CENTRES, check_eyes, check_nostrils, check_drake_tips, intersects, lobes
 
 ROOT=Path(__file__).resolve().parents[1]
 PACKAGE=ROOT/"package"
@@ -209,6 +210,127 @@ def check_leg_roots(desc, transforms, shoulder):
                         desc["skeleton"], "leg outside trunk", slot, side, level, frame)
 
 
+def check_tail_fins(desc, transforms):
+    # A straight chord between tail joints can leave the animated fins
+    # behind in a turn even though the resting outline looks continuous.
+    for level in range(4):
+        pieces = list(posed_patches(desc["parts"]["lower"], level, transforms))
+        assert len(pieces) == 3
+        (_, brush), *fins = sorted(pieces, key=lambda p: np.ptp(p[0][..., 2]), reverse=True)
+        for side, (_, fin) in enumerate(fins):
+            for frame, (a, b) in enumerate(zip(brush, fin, strict=True)):
+                assert intersects(a, b) or intersects(b, a), (desc["skeleton"], level, side, frame)
+
+
+def check_ram_head(desc, transforms):
+    # The curls must meet the brow itself. An ear can lie against a
+    # horn in the bind pose and then fold away from it in a turn.
+    for level in range(4):
+        parts = list(posed_patches(desc["parts"]["head"], level, transforms))
+        _, skull = max(parts, key=lambda item: np.ptp(item[0][..., 0]))
+        curls = [patch for bind, patch in parts
+                 if bind[..., 1].max() > 1.24 and np.ptp(bind[..., 2]) > .22]
+        ears = [patch for bind, patch in parts
+                if bind[..., 1].max() > 1.16 and np.ptp(bind[..., 2]) < .19]
+        assert len(curls) == len(ears) == 2
+        for index, patch in enumerate(curls + ears):
+            for frame, (a, b) in enumerate(zip(patch, skull, strict=True)):
+                assert intersects(a, b) or intersects(b, a), (
+                    desc["skeleton"], "loose horn or ear", level, index, frame)
+
+
+def check_toe_webs(desc, transforms):
+    """Follow all twelve web tips as the fan opens and closes."""
+    for slot in ("hands", "feet"):
+        parts = list(posed_patches(desc["parts"][slot], 3, transforms))
+        for side in (-1, 1):
+            half = [(bind, patch) for bind, patch in parts if side * bind[..., 0].mean() > 0]
+            # Only the shank reaches the body. The pad ends behind the three toes.
+            foot = [(bind, patch) for bind, patch in half if bind[..., 1].max() < .20]
+            (_, pad), *webs = sorted(foot, key=lambda p: p[0][..., 2].max())
+            assert len(webs) == 3
+            for i, (_, web) in enumerate(webs):
+                for frame, (a, b) in enumerate(zip(pad, web, strict=True)):
+                    assert intersects(a, b) or intersects(b, a), (
+                        desc["skeleton"], "web outside pad", slot, side, i, frame)
+
+
+def check_moth_joints(desc, transforms):
+    """Keep the legs, wings and head connected during flight and landing."""
+    for level in range(4):
+        # Patches are in export order. The back and middle pairs of
+        # legs and the small mouth disappear at different distances.
+        def pieces(slot):
+            return [p for _, p in posed_patches(desc["parts"][slot], level, transforms)]
+        chest, collar, tail, *legs = pieces("upper")
+        skull, *face = pieces("head")
+        wings = pieces("hands") + pieces("feet")
+        assert len(legs) == (6, 6, 4, 2)[level] and len(wings) == 4
+        assert len(face) == (2 if level == 3 else 3)
+        for root, parts in [(chest, [collar, tail, *legs, *wings]), (skull, [collar, *face])]:
+            for index, part in enumerate(parts):
+                for frame, (a, b) in enumerate(zip(part, root, strict=True)):
+                    assert intersects(a, b) or intersects(b, a), (
+                        desc["skeleton"], "loose moth joint", level, index, frame)
+
+
+def check_crab_joints(desc, transforms):
+    """Check moving joints on the three reduced meshes of the Sluice Crab."""
+    for level in (1, 2, 3):
+        def pieces(slot):
+            return [part for _, part in posed_patches(desc["parts"][slot], level, transforms)]
+        shell, = pieces("upper")
+        snout, *face = pieces("head")
+        arms, feet = pieces("hands"), pieces("feet")
+        assert len(face) == 6
+        assert len(arms) == 8 and len(feet) == 12
+        pairs = []
+        for i in range(2):
+            stalk, eye, whisker = face[3*i:3*i+3]
+            pairs.extend([(stalk, snout), (eye, stalk), (whisker, snout)])
+            arm, palm, left, right = arms[4*i:4*i+4]
+            pairs.extend([(arm, shell), (arm, palm), (left, palm), (right, palm)])
+        for leg, pad in zip(feet[::2], feet[1::2], strict=True):
+            pairs.extend([(leg, shell), (leg, pad)])
+        for index, (part, root) in enumerate(pairs):
+            for frame, (a, b) in enumerate(zip(part, root, strict=True)):
+                assert intersects(a, b) or intersects(b, a), (
+                    desc["skeleton"], "loose crab joint", level, index, frame)
+
+
+def check_bellcap(desc):
+    """Catch detached pads, feelers and legs even when hidden in profile."""
+    for level in range(4):
+        pieces = []
+        for slot, path in desc["parts"].items():
+            model = GLB(PACKAGE / path)
+            mesh, = [n["mesh"] for n in model.doc["nodes"] if n.get("name") == f"lod{level}"]
+            primitive, = model.doc["meshes"][mesh]["primitives"]
+            positions = np.array(model.array(primitive["attributes"]["POSITION"]))
+            faces = np.array(model.array(primitive["indices"])).reshape(-1, 3)
+            # Weld atlas seams. Each oriented edge of a closed patch needs
+            # exactly one opposite edge, including around the planar caps.
+            _, indices = np.unique(positions.round(6), axis=0, return_inverse=True)
+            triangles = indices.ravel()[faces]
+            edges = Counter((a, b) for x, y, z in triangles for a, b in ((x, y), (y, z), (z, x)))
+            assert all(n == edges[b, a] == 1 for (a, b), n in edges.items()), (path, level)
+            patches = lobes(positions, faces)
+            assert len(patches) == {"upper": 2, "lower": 4, "head": 6, "feet": 12}[slot], (path, level)
+            pieces.extend(positions[p] for p in patches)
+        # All four hinged plates, six legs with pads and two feelers
+        # should be reachable through intersecting surfaces.
+        unseen = set(range(1, len(pieces)))
+        stack = [0]
+        while stack and unseen:
+            a = pieces[stack.pop()]
+            for i in sorted(unseen):
+                b = pieces[i]
+                if intersects(a, b) or intersects(b, a):
+                    unseen.remove(i)
+                    stack.append(i)
+        assert not unseen, (desc["skeleton"], "detached pieces", level, unseen)
+
+
 def check(asset):
     desc=read(PACKAGE/asset)
     skeleton=GLB(PACKAGE/desc["skeleton"])
@@ -284,6 +406,8 @@ def check(asset):
         check_contacts(skeleton,anim,tracks,clips,desc,("idle","walk","run","bank_leap","land"))
     if desc["skeleton"]=="npc/waxwing-moth/creature.skel.glb":
         check_contacts(skeleton,anim,tracks,clips,desc,("alight",))
+        if asset.split("/")[1] == "waxwing-moth":
+            check_moth_joints(desc, skin_transforms(skeleton, anim, tracks))
     if desc["skeleton"]=="npc/bramble-vixen/creature.skel.glb":
         check_contacts(skeleton,anim,tracks,clips,desc,("idle","walk","run","feint"))
     if desc["skeleton"]=="npc/slateback-boar/creature.skel.glb":
@@ -299,9 +423,27 @@ def check(asset):
     if asset.split("/")[1] in ("wick-otter","tidecrest-otter","sillback"):
         check_contacts(skeleton,anim,tracks,clips,desc,("idle","walk","run"))
     name = asset.split("/")[1]
-    shoulder = {"chalk-burrower": .21, "fanfoot-skater": .39}
+    shoulder = {"chalk-burrower": .21, "fanfoot-skater": .39,
+                "wick-otter": .12, "tidecrest-otter": .12, "sillback": .30, "slateback-boar": .32,
+                "bramble-vixen": .27, "ledge-hart": .60, "reed-skipper": .11}
     if name in shoulder:
-        check_leg_roots(desc, skin_transforms(skeleton, anim, tracks), shoulder[name])
+        transforms = skin_transforms(skeleton, anim, tracks)
+        check_leg_roots(desc, transforms, shoulder[name])
+        if name == "fanfoot-skater":
+            check_toe_webs(desc, transforms)
+        if name == "tidecrest-otter":
+            check_tail_fins(desc, transforms)
+    if name in ("bellcap-crawler", "shellcap-grazer"):
+        check_bellcap(desc)
+    if name in ("slateback-boar", "kiln-boar", "reedbank-boar"):
+        check_nostrils(PACKAGE / desc["parts"]["head"])
+    if name == "scree-ram":
+        check_ram_head(desc, skin_transforms(skeleton, anim, tracks))
+    if name in ("pool-drake", "silver-pool-drake"):
+        for slot in ("hands", "feet", "head"):
+            check_drake_tips(PACKAGE / desc["parts"][slot], slot == "head")
+    if name == "sluice-crab":
+        check_crab_joints(desc, skin_transforms(skeleton, anim, tracks))
     if name in CENTRES:
         check_eyes(name, PACKAGE / desc["parts"]["head"])
     print(f"{asset} · {len(joints)} animated joints · {len(clips)} distinct motions · {len(poses)} frames")

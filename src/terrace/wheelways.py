@@ -70,6 +70,10 @@ def colour(x,z,layers):
     shelf = smooth((22.3-depth+1.87*drift)/6.4)
     tone = np.array([124,118,107])+(17*drift+14*cloud+7*grain)[...,None]
     glaze(tone,shelf)
+    # Keep the blue pools clear beneath the gauge frames.
+    from groundshade import shelter
+    shadow = shelter(x,z,"terrace",240,ground)
+    glaze([34,40,50],shadow*smooth((shore(x,z)+.28)/1.1)*smooth((236-np.maximum(x,z))/24))
     intensity = .65+.32*grain
     return colour/np.maximum(.0001,opacity[...,None]),opacity*(intensity+(1-intensity)*shelf)
 

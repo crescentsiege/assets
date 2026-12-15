@@ -14,7 +14,7 @@ SHALE, OCHRE, SHADE, TURF = range(4)
 
 
 def pigments():
-    """Iron seams, stepped joints and pale chipped edges over fractured slate."""
+    """Chipped slate beds, oxidised joints and pale lichen on exposed stone."""
     rng = np.random.default_rng(SEED)
     canvas = Image.new("RGB",(1024,1024))
     y,x = np.mgrid[0:1:512j,0:1:512j]
@@ -23,29 +23,55 @@ def pigments():
         image = Image.fromarray(rng.integers(0,256,(h,w),dtype=np.uint8))
         return np.asarray(image.resize((512,512),Image.Resampling.BICUBIC))/127.5-1
 
-    for i,colour in enumerate([(119,117,111),(129,118,100),(96,93,87),(95,115,53)]):
-        grit = field(411,389)*9+field(168,152)*10+field(73,65)*8
+    def mix(rgb,colour,amount):
+        return rgb+(colour-rgb)*np.clip(amount,0,1)[:,:,None]
+
+    for i,colour in enumerate([(122,121,118),(126,118,106),(92,94,95),(95,115,53)]):
+        grit = field(411,389)*8+field(168,152)*9+field(73,65)*7
         grain = field(23,23)*13+field(7,7)*14+field(4,6)*15
-        warp = field(12,16)*.009+field(76,63)*.003
-        u = x+warp+.04*np.sin(15*y+6*x)+y*(.41 if i==1 else -.22)
-        v = y+warp+.028*np.sin(x*9+y*3)+.08*x
-        value = grit+grain*.8
-        if i!=TURF:
-            value += 14*field(6,39)+8*field(9,130)
-            for j,level in enumerate(np.cumsum(rng.uniform(.026,.16,16))):
-                # Discontinuous bedding planes, lit on one edge.
-                dist = (v-level)*rng.uniform(65,230)
-                weight = np.clip(.7+.54*np.sin(14*x+j),0,1)
-                value += weight*(26*np.exp(-(dist+.94)**2)-65*np.exp(-dist**2))
-            for j in range(15):
-                crack = u-rng.uniform(-.2,1.2)+v*rng.uniform(-.29,.29)
-                length = np.clip(2-9*abs(v-rng.random()),0,1)
-                value += length*(29*np.exp(-((crack-.006)*166)**2)-63*np.exp(-(crack*184)**2))
+        if i==TURF:
+            value = grain*.95+grit+20*field(200,30)+11*field(102,63)
             rgb = colour+value[:,:,None]
-            stain = np.clip(.52*field(13,9)+.34*field(87,76)+.24*grain/24-.31,0,1)
-            rgb += stain[:,:,None]*[-26,13,-42]
         else:
-            rgb = colour+(value+22*field(200,30)+12*field(102,63))[:,:,None]
+            # Fractures shift the outcrop in steps. The beds dip together
+            # across each joint, so the cracks can end on a particular seam.
+            warp = field(6,9)*.012+field(26,34)*.005+field(99,97)*.002
+            u = x+warp+y*(.18 if i==1 else -.20)
+            v = y+(.09,-.063,.035)[i]*x+.093*abs(x-.36)+warp*.86
+            v += field(5,7)*.011+field(25,28)*.004
+            value = grit+grain*.72+13*field(10,49)+9*field(6,142)
+            joins = np.zeros_like(x)
+            for k in range(14):
+                step = u-rng.uniform(-.23,1.23)+rng.uniform(-.43,.43)*v
+                step += rng.uniform(-.46,.46)*abs(v-rng.random())
+                span = np.clip(1.74-9*abs(v-rng.random()),0,1)
+                v += (step>0)*span*rng.uniform(-.07,.07)
+                d = step*rng.uniform(91,220)
+                joins = np.maximum(joins,span*np.exp(-d*d*.24))
+                value += span*(24*np.exp(-(d+1.25)**2)-55*np.exp(-d*d))
+            dust = field(46,33)+field(138,121)*.48
+            iron = .3*joins
+            for level in np.cumsum(rng.uniform(.036,.183,16)):
+                # An undercut below a broad worn lip with scattered chips.
+                dist = (v-level)*rng.uniform(60,132)+.24*dust
+                strength = np.clip(.55+field(6,4)*.74+field(14,12)*.52,0,1)
+                if i==OCHRE:
+                    strength *= .66
+                foot = np.exp(-np.maximum(0,dist)*.51)*(dist>0)
+                value += strength*(38*np.exp(-(dist+1.04)**2)-57*np.exp(-dist**2)-32*foot)
+                value += (dist>0)*rng.uniform(-6,6)
+                value += strength*np.clip(1-abs(dist+3.1)*.25,0,1)*16
+                iron += strength*foot*rng.uniform(.12,.52)
+            rgb = colour+value[:,:,None]
+            if i==OCHRE:
+                # Grey bleached sections interrupt the oxide band.
+                pale = np.clip(.28+.48*grain/28+.22*dust,0,1)
+                rgb += pale[:,:,None]*[-12,-3,6]
+            rgb += np.clip(iron,0,1)[:,:,None]*[25,0,-21]
+            # Lichen breaks around the shaded crevices and the exposed lip.
+            patches = .66*field(6,7)+.31*field(31,29)+.20*dust-.31*joins
+            rgb = mix(rgb,np.array([88,101,64])+grit[:,:,None],(patches-.32)*2.4)
+            rgb = mix(rgb,np.array([149,153,109])+grit[:,:,None],(patches-.64)*3.5)
         canvas.paste(Image.fromarray(np.uint8(np.clip(rgb,0,255))),(512*(i%2),512*(i//2)))
     canvas.save(PACKAGE/"obj/decor/escarpment/strata.png")
 

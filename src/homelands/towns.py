@@ -21,7 +21,8 @@ SERVICE={'stillmere':[(71,90),(114,109),(125,106)], 'embercut':[(92,92),(107,94)
 
 def build(t):
     from check_reach import collision_mesh
-    masonry.build(t);land.build(t)
+    masonry.build(t)
+    road_inputs = land.build(t)
     width = country.width(t)
     z,x=np.mgrid[.5:width,.5:width];h=ground(t,x,z)
     dz,dx=np.gradient(h);walk=(np.hypot(dx,dz)<.72)&(x>2)&(x<width-2)&(z>2)&(z<width-2)
@@ -107,6 +108,7 @@ def build(t):
         walk[rows,cols]=True
     zone.append(wall(width, 18))
     (P/f'zones/{t}.zone.toml').write_text(with_waygates(t, '\n'.join(zone)))
+    land.paint_streets(t,*road_inputs)
     Image.fromarray(np.uint8(walk)*255).save(ROOT/f'src/zones/{t}-walk.png')
     env=(P/'environment/reach.csenv').read_text()
     if t=='embercut':

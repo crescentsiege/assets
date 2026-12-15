@@ -69,6 +69,11 @@ def patina(x,z,w):
     tide = ground(x,z)-LEVEL
     wet = smooth((.68-tide+.11*swale)/.45)*smooth((tide+.54)/.37)
     glaze([36,53,39],wet*(.77+.12*grain)*smooth((46-z)/3))
+    # Let the sheds, mooring posts and stacks cast cool shade on
+    # the towpath. Keep the underwater paint clear below the waterline.
+    from groundshade import shelter
+    shadow = shelter(x,z,"sedge",152,ground)
+    glaze([24,37,41],shadow*(.73+.27*grain)*smooth((tide+.18)/.46))
     fade = smooth((145-np.maximum(x,z))/25)
     return colour/np.maximum(.0001,opacity[...,None]),opacity*fade
 

@@ -136,6 +136,14 @@ class Runner(Creature):
                 if digits:
                     digits(limb,paw,self.groups[slot])
 
+    def seat_legs(self,anchors):
+        """Set the shoulder and hip ring centres relative to the standing hips."""
+        for p in self.patches:
+            if p.material in ("foreleg","haunch"):
+                center=p.xyz[0,:-1].mean(axis=0)
+                p.root_anchors={level:(self.index["trunk"],center*(width,1,depth))
+                                for level,(width,depth) in anchors.items()}
+
     @staticmethod
     def solve(hip,knee,ankle,lift,forward):
         # Two planar segments with a fixed lateral offset. The elbow and
@@ -276,24 +284,53 @@ def build(key):
             "jaw":(2,4),"hide":(5,7),"ruff":(2,4)}
     far={"foreleg":(2,3),"haunch":(2,3),"tail":(2,3),"paw":(2,3),
          "hide":(3,5),"ruff":(2,4),"skull":(3,5),"snout":(2,3)}
+    near={}
+    budgets={}
     if key=="bramble-vixen":
         middle.update(paw=(3,4),tail=(5,4),skull=(4,7),snout=(2,4))
         far.update(skull=(2,4),ruff=(2,3),tail=(3,3),snout=(2,4))
     elif key=="scree-ram":
+        # Keep both coils and the outer ear rims through the first
+        # reduction. A seventh section carries the curl over the brow.
+        near.update(horn=(12,5),ear=(2,5))
+        budgets[1]=1442
         middle.update(paw=(3,4),hide=(6,9),ruff=(2,5),skull=(6,9),
-                      horn=(6,4),snout=(2,5),foreleg=(4,4),haunch=(4,4))
-        far.update(horn=(5,4),hide=(4,6),snout=(2,5),tail=(3,3))
+                      horn=(7,4),ear=(2,4),snout=(2,5),foreleg=(4,4),haunch=(4,4))
+        for p in animal.patches:
+            if p.material in ("foreleg","haunch","horn","ear","tail","ruff"):
+                p.convex_caps=True
+        far.update(horn=(6,4),hide=(5,7),skull=(5,8),snout=(2,5),tail=(3,3),ear=(2,3),
+                   foreleg=(3,4),haunch=(3,4),paw=(2,4))
     else:
         # Keep the upward turn of the tusks in the smallest silhouette.
         middle.update(paw=(2,4),skull=(5,8),horn=(3,3))
         middle["tusk-snout"]=(2,5)
         far.update(horn=(2,3))
         far["tusk-snout"]=(2,3)
+    if key=="bramble-vixen":
+        animal.seat_legs({3:(.84,.91)})
+        for p in animal.patches:
+            if p.material in ("foreleg","haunch","tail","ruff"):
+                p.convex_caps=True
+        far.update(hide=(4,7),foreleg=(3,4),haunch=(3,4),paw=(2,4),skull=(4,6),tail=(4,4))
+    # A nostril needs one full-width ring between its end discs
+    # to reach the muzzle. A single strip floats above the nose.
+    nostrils={}
+    if key=="slateback-boar":
+        nostrils={"nostril":(2,5)}
+        # Two extra 18-triangle rims leave the first reduction’s
+        # jaw, ruff and tusk sections intact.
+        budgets[1]=int(animal.animal.budget*.60)+36
+        animal.seat_legs({3:(.76,.89)})
+        for p in animal.patches:
+            if p.material in ("foreleg","haunch","tail","horn","crest"):
+                p.convex_caps=True
+        far.update(hide=(5,8),foreleg=(3,4),haunch=(3,4),paw=(2,4),skull=(4,7))
     export(animal,animal.groups,paint,[("idle2",72),("stun",36),("alert",34),
                                        ("call",59),("sniff",56),("shake",32)],
-           {0:{"foreleg":(5,6),"haunch":(5,7),"tail":(6,6),"paw":(3,5),"ear":(2,5)},
-            1:{"foreleg":(4,4),"haunch":(4,5),"tail":(5,4),"paw":(2,4)},
-            2:middle,3:far})
+           {0:{**nostrils,"foreleg":(5,6),"haunch":(5,7),"tail":(6,6),"paw":(3,5),"ear":(2,5)},
+            1:{**near,**nostrils,"foreleg":(4,4),"haunch":(4,5),"tail":(5,4),"paw":(2,4)},
+            2:middle,3:far},level_budgets=budgets,compact=True)
 
 
 if __name__=="__main__":

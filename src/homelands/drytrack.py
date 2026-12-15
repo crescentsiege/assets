@@ -4,7 +4,7 @@ from math import atan2, degrees, hypot
 import numpy as np
 
 import country
-from land import distance, weights, terrain_sampler, ROUTES
+from land import ground, distance, weights, terrain_sampler, ROUTES
 from paving import smooth
 from verges import place
 from zones.hunting import noise
@@ -14,6 +14,10 @@ def cover(x,z):
     if z.flat[0]>192:
         return country.cover("embercut",x,z)
     return weights("embercut",x,z)
+
+
+def kiln_ground(x,z):
+    return ground("embercut",x,z)
 
 
 def surface(x,z,layers):
@@ -74,11 +78,17 @@ def surface(x,z,layers):
         glaze([67,57,48],smooth((1.41-wet)*3.3))
         spill=np.hypot((x-98.42-.27*wind)/.95,(z-95.73)/2.36)
         glaze([92,73,60],smooth((1.12-spill-.32*grit)*2.42))
+    # Shade the legs of the raised kilns and the baskets by the
+    # cistern, keeping the red grit visible between their feet.
+    from groundshade import shelter
+    shadow = shelter(x,z,"embercut",country.SIDE,kiln_ground)
+    glaze([46,34,36],shadow*(.82+.18*grit))
     # Bring the stone joints back through the road colour. Retain the
     # dark wheel marks, brick shoulders and damp stone round the cistern.
     protect=np.maximum(np.exp(-(wheel/.46)**2),np.exp(-((r-2.67)/.55)**2))
     protect=np.maximum(protect,smooth((5.7-np.hypot(x-99,z-92))/1.8))
     opacity=(.74+.19*grit)*(1-(.82-.36*protect)*flags*town)
+    opacity += (1-opacity)*shadow*.58
     return rgb/np.maximum(.0001,alpha[...,None]),alpha*opacity
 
 

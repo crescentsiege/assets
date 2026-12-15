@@ -163,12 +163,20 @@ def paint(a,p,s,t,rest,xyz,n):
 
 def build(guard,crest=False):
     animal=FerryAnimal(guard,crest)
+    patch_minimums={}
     # The otter's two crest points leave too few triangles for the
     # trunk unless the rounded surfaces keep their middle sections.
     middle={"face":(2,4),"muzzle":(2,3)}
     far={"face":(2,4),"muzzle":(2,3),"bib":(2,3),"hide":(3,4),"scute":(2,3)}
     near={"face":(3,6),"eye":(2,3),"foreleg":(3,3),"haunch":(3,3)}
     if guard:
+        animal.seat_legs({2:(.96,.98),3:(.92,.96)})
+        trunk=id(animal.groups["upper"][0])
+        patch_minimums={2:{trunk:(4,8)},3:{trunk:(4,6)}}
+        animal.groups["lower"][0].convex_caps=True
+        for p in animal.patches:
+            if p.material in ("foreleg","haunch"):
+                p.convex_caps=True
         # Keep all eight ochre points seated on the outer shoulders
         # of the plates. Match the knee bend to the four paw pads.
         for p in animal.patches:
@@ -183,17 +191,23 @@ def build(guard,crest=False):
         far.update(scute=(3,5),hide=(3,4),horn=(2,3),face=(3,6),muzzle=(3,3),eye=(2,3),nose=(2,3),
                    ear=(2,3),foreleg=(2,3),haunch=(2,3))
     else:
+        animal.seat_legs({2:(.86,.92),3:(.67,.81)})
+        trunk=id(animal.groups["upper"][0])
+        brush=animal.groups["lower"][0]
+        patch_minimums={2:{trunk:(4,7) if crest else (4,8)},
+                        3:{trunk:(4,6),id(brush):(3,3)}}
         middle.update({"hide":(3,5) if crest else (4,6),"bib":(2,3) if crest else (3,3),
                        "nose":(2,3),"face":(3,6),"eye":(2,4),
                        "muzzle":(3,4),"ear":(2,3),"paw":(2,4)})
-        # Retain a knee bend and the distinctive ears. At the far
-        # distance, close the pads at their poles and the tail at
-        # the rump and tip. Leave the central rings at full width.
+        # Spend the saved triangles on the flank and the two bends
+        # that keep the tip of the brush inside both moving fins.
         for p in animal.patches:
             if p.material=="eye" or (p.material=="ear" and not crest):
                 p.limit=3
             if p.material=="nose" and not crest:
                 p.limit=3
+            if p.material in ("foreleg","haunch"):
+                p.convex_caps=True
             tail=any(p is panel for panel in animal.groups["lower"])
             point=p.material=="bib" and p.nrow==2
             if crest and (point or tail):
@@ -201,18 +215,24 @@ def build(guard,crest=False):
             if p.material in ("paw","foreleg","haunch") or point or tail:
                 p.compact_root=p.compact_tip=True
                 p.taper_from=2 if p.material=="paw" else 3
+            if point:
+                p.compact_root=False
+                p.convex_caps=True
+                patch_minimums[3][id(p)]=(1,3)
+        brush.compact_root=False
+        brush.convex_caps=True
         near.update(paw=(2,3),face=(4,6) if crest else (4,8),muzzle=(3,5),ear=(2,4),nose=(2,4),
                     bib=(2,4) if crest else (3,5),eye=(2,3) if crest else (3,4),
                     hide=(5,8),foreleg=(4,4),haunch=(4,4))
-        middle.update(foreleg=(2,3),haunch=(2,3))
+        middle.update(foreleg=(3,3),haunch=(2,3))
         far.update({"bib":(2,3),"eye":(2,3),"ear":(2,3),"nose":(2,3),"face":(3,6),"hide":(3,3),
-                    "foreleg":(3,3),"haunch":(3,3)})
+                    "foreleg":(2,3),"haunch":(2,3)})
     export(animal,animal.groups,paint,[("idle2",65),("stun",37),("alert",31),
                                       ("call",54),("sniff",42),("shake",31)],
            {0:{"eye":(3,6),"ear":(2,4),"nose":(2,5),"face":(4,9),"muzzle":(3,6),
                "foreleg":(5,4),"haunch":(5,4),"paw":(2,3)},
             1:near,
-            2:middle,3:far},compact=True,compact_from=2 if guard else 1,
+            2:middle,3:far},patch_minimums=patch_minimums,compact=True,compact_from=2 if guard else 1,
            durations={"run":24,"attack":27,"die":45})
 
 

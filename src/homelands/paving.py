@@ -4,7 +4,7 @@ import numpy as np
 from PIL import Image
 
 from country import trail_distance, lake_distance, ROADS, SIDE
-from land import distance, ROUTES, shore, terrain_sampler, weights
+from land import ground, distance, ROUTES, shore, terrain_sampler, weights
 from zones.hunting import noise
 
 
@@ -19,6 +19,10 @@ def cover(x,z):
         from country import cover as country_cover
         return country_cover("stillmere",x,z)
     return weights("stillmere",x,z)
+
+
+def harbour_ground(x,z):
+    return ground("stillmere",x,z)
 
 
 def surface(x,z,layers):
@@ -78,10 +82,17 @@ def surface(x,z,layers):
     depth=np.minimum(np.minimum(x,z),np.minimum(SIDE-x,SIDE-z))
     talus=smooth((24.2-depth+1.81*ripple)/7.1)
     glaze(np.array([139,141,122])+(18*ripple+19*dapple+9*grain)[...,None],talus)
+    # Work across the whole field so the survey camps cast the
+    # same soft ground shade as the waterfront warehouses.
+    from groundshade import shelter
+    shadow = shelter(x,z,"stillmere",SIDE,harbour_ground)
+    shade = shadow*smooth((water+.52)/1.38)
+    glaze([24,36,47],shade)
     # Preserve the fine joints and chips from the tile below the lighting.
     # The two slate borders still need their full contrast at street level.
     paving=town*paved*(1-.76*np.exp(-((r-2.52)/.48)**2))
     opacity=np.maximum(talus,(.64+.34*grain)*(1-.62*paving))
+    opacity += (1-opacity)*shade*.61
     return rgb/np.maximum(.0001,amount[...,None]),amount*opacity
 
 

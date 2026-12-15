@@ -107,11 +107,16 @@ class Drake(Runner):
 if __name__=="__main__":
     animal=Drake(sys.argv[1])
     animal.anatomy()
+    # Keep a broad ring in each pad where the three claws overlap.
+    # Each pad needs 22 more triangles in the first reduction. Keep
+    # the jaw meridians in the middle mesh to support all six teeth.
     export(animal,animal.groups,paint,[("idle2",68),("stun",38),("alert",31),
                                       ("call",54),("sniff",55),("shake",39)],
            {0:{"foreleg":(5,6),"haunch":(5,7),"tail":(6,9),"paw":(3,6)},
-            1:{"foreleg":(5,5),"haunch":(5,5),"tail":(5,6)},
-            2:{"foreleg":(4,4),"haunch":(4,4),"tail":(4,4)},
+            1:{"foreleg":(5,5),"haunch":(5,5),"tail":(5,6),"paw":(3,5)},
+            2:{"foreleg":(4,4),"haunch":(4,4),"tail":(4,4),"paw":(3,5),"upper-jaw":(4,8),"jaw":(3,6),
+               "hide":(6,10),"skull":(7,10),"ruff":(3,5),"fin":(2,4),"brow":(3,4)},
             3:{"hide":(5,8),"skull":(5,8),"ruff":(3,5),"tail":(4,5),
                "jaw":(3,4),"upper-jaw":(3,5),"fin":(2,3),
-               "brow":(3,4),"paw":(2,4)}},compact=True)
+               "brow":(3,4),"paw":(2,4)}},compact=True,
+           level_budgets={1:int(animal.animal.budget*.60)+4*22})

@@ -26,6 +26,8 @@ class Patch:
     compact_root: bool = False
     taper_from: int = 2
     single_section: object = None
+    convex_caps: bool = False
+    root_anchors: dict | None = None
 
     def __post_init__(self):
         p=self.xyz
@@ -210,11 +212,24 @@ def assemble(patches,rects,resolution,*,compact=False,lod=0):
         r,c=resolution[id(p)]
         if r==1 and lod>=2 and p.single_section is not None:
             p=replace(p,xyz=p.single_section(p.xyz.copy(),lod))
+        if p.root_anchors and lod in p.root_anchors:
+            # The coarsest flank may lie inside the hip pivot. Keep the
+            # first ring seated on the trunk while the knee swings freely.
+            trunk,center=p.root_anchors[lod]
+            xyz=p.xyz.copy()
+            xyz[0]+=center-xyz[0,:-1].mean(axis=0)
+            p=replace(p,xyz=xyz)
+        def influence(row,point):
+            # The first ring also anchors wings, legs and feelers.
+            # Their rest heights encode hinge weights, not row numbers.
+            if row==0 and p.root_anchors and lod in p.root_anchors:
+                return ((trunk,trunk),0.)
+            return p.influences(point)
         rows=p.cuts(r,0)
         cols=p.cuts(c,1)
         start=len(mesh.positions)
         def vertex(row,col,normal,uv):
-            joints,weight=p.influences(p.rest[row,col])
+            joints,weight=influence(row,p.rest[row,col])
             return mesh.vertex(p.xyz[row,col],normal,uv,joints,weight)
         # On small distant animals the tiny end discs of a rounded
         # lobe can each be a single pole. Keep at least one wide ring
@@ -232,10 +247,14 @@ def assemble(patches,rects,resolution,*,compact=False,lod=0):
         # section is too wide for the automatic lobe rule.
         if taper and p.compact_root and p.compact_tip:
             poles=True
-        root_pole=poles or (taper and p.compact_root and not p.ends[1])
-        # A one-segment feeler can keep its full root and cap with a
-        # single tip inside the lamp. Leave its base disc in the atlas.
-        cone=(compact and lod>=p.taper_from and r==1 and p.compact_tip
+        # At long range a buried shoulder can use one vertex. Keep
+        # the opposite cap broad enough to meet the webbed toe.
+        socket=(taper and p.compact_root and not p.compact_tip and all(p.ends)
+                and p.root_anchors is not None and lod in p.root_anchors)
+        root_pole=poles or socket or (taper and p.compact_root and not p.ends[1])
+        # Keep the base disc of a tapered feeler or a tail with a
+        # broad root. Only the tip collapses to a pole.
+        cone=(compact and lod>=p.taper_from and (r==1 or p.convex_caps) and p.compact_tip
               and not p.compact_root and all(p.ends))
         tip_pole=poles or cone or (taper and p.compact_tip and not p.ends[0])
         rings=rows[int(root_pole):len(rows)-int(tip_pole)]
@@ -248,7 +267,7 @@ def assemble(patches,rects,resolution,*,compact=False,lod=0):
                 row=rows[-1] if end else rows[0]
                 center=p.xyz[row,:-1].mean(axis=0)
                 axis=unit(p.normals[row,:-1].mean(axis=0))
-                joint,weight=p.influences(p.rest[row,:-1].mean(axis=0))
+                joint,weight=influence(row,p.rest[row,:-1].mean(axis=0))
                 uv=atlas_uv(rects[i,0],.5,p.v[row])
                 tip=mesh.vertex(center,axis,uv,joint,weight)
                 first=start+end*(len(rings)-1)*(c+1)
@@ -259,11 +278,12 @@ def assemble(patches,rects,resolution,*,compact=False,lod=0):
                 a=start+h*(c+1)+k
                 b=a+c+1
                 mesh.indices.extend((a,a+1,b+1,a,b+1,b))
-        if (root_pole or tip_pole) and not cone: continue
+        if (root_pole or tip_pole) and not (cone or socket): continue
         j=0
         for end,enabled in enumerate(p.ends):
             if not enabled or (cone and end): continue
             j+=1
+            if socket and not end: continue
             row=rows[-1] if end else 0
             ring=p.xyz[row,:-1]
             center=p.xyz[row,cols[:-1]].mean(0)
@@ -273,7 +293,14 @@ def assemble(patches,rects,resolution,*,compact=False,lod=0):
             if normal@outward<0: normal*=-1
             planar=(p.xyz[row]-center)@basis[:2].T
             local=(planar-planar.min(0))/np.maximum(1.e-9,np.ptp(planar,axis=0))
-            joint,weight=p.influences(p.rest[row,cols[:-1]].mean(0))
+            # A planar convex cap can use a fan anchored at the rim.
+            # Omit the duplicate at the seam and keep the cap UV island.
+            if socket or (compact and lod>=2 and p.convex_caps):
+                rim=[vertex(row,k,normal,atlas_uv(rects[i,j],*local[k])) for k in cols[:-1]]
+                for a,b in zip(rim[1:],rim[2:]):
+                    mesh.indices.extend((rim[0],a,b) if end else (rim[0],b,a))
+                continue
+            joint,weight=influence(row,p.rest[row,cols[:-1]].mean(0))
             mid=mesh.vertex(center,normal,atlas_uv(rects[i,j],*local[cols[:-1]].mean(0)),joint,weight)
             rim=[vertex(row,k,normal,atlas_uv(rects[i,j],*local[k])) for k in cols]
             for a,b in zip(rim,rim[1:]):

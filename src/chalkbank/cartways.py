@@ -64,6 +64,11 @@ def surface(x,z,weights):
     dark = smooth((1.22-level+.19*pockets)/.87)*smooth((level+.67)/.63)
     glaze([46,54,45],tide*dark*(.72+.22*grit))
     glaze([119,155,113],tide*.41*np.exp(-((level-.19+.07*pockets)/.27)**2))
+    # The walls and sleds cool the chalk beneath them. Taper off at
+    # the waterline where the inlet paint takes over.
+    from groundshade import shelter
+    shadow = shelter(x,z,"chalkbank",240,ground)
+    glaze([43,44,48],shadow*(.76+.24*grit)*(1-tide+tide*smooth((level+.21)/.52)))
     return colour/np.maximum(opacity[...,None],.0001),opacity*smooth((235-np.maximum(x,z))/24)
 
 

@@ -62,6 +62,13 @@ def colour(x,z,layers):
     waterline[bank]=np.exp(-((heights(x[bank],z[bank])-5.21+.13*clod[bank])/.62)**2)
     glaze([52,52,39],waterline*(.95+.13*scratches))
     glaze([86,96,57],waterline*light)
+    # Cool the open court beneath the timber galleries and the stone
+    # piers. The stream under the crossings keeps its painted bed.
+    from groundshade import shelter
+    shadow = shelter(x,z,"weir",512,heights)
+    shade = shadow.copy()
+    shade[bank] *= smooth((heights(x[bank],z[bank])-4.81)/.59)
+    glaze([30,39,46],shade)
     coverage=.67+.18*scratches
     return pigment/np.maximum(.00001,opacity[...,None]),opacity*coverage
 

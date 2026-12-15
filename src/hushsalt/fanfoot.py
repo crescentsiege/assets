@@ -79,7 +79,13 @@ class Fanfoot(Runner):
                 self.tube(key,"web",[base,(x+toe*.082,.038,z+.148),
                                      (x+toe*.127,.024,z+.24-abs(toe)*.041)],
                           [(.035,.029),(.031,.023),(.013,.012)],1.26,8,2 if toe else 3)
-                group.append(self.patches[-1])
+                # At the far level the web tapers to a point at each end.
+                # Seat its root in the pad and let the outer ring fan out.
+                patch=self.patches[-1]
+                patch.rest=patch.xyz.copy()
+                patch.rest[...,1]=np.arange(3)[:,None]
+                patch.root_anchors={3:(self.index[leg+"_pad"],(x+toe*.017,y,z+.026))}
+                group.append(patch)
         self.legs_and_paws(.404,.30,self.h,.074,.048,webbing,root_inset=(.17,.135))
 
     def motion(self,action,t,name):

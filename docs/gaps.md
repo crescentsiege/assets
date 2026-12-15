@@ -67,6 +67,33 @@
 - [x] Check the Fanfoot Skater’s leg roots, webbing, gill flaps and turning eyes through a heel sweep. Inspect the contact with the flank at all four mesh levels.
 - [x] Check all five Chimeback plates against the trunk and each other through the shell brace and rattle. Keep both ears, sockets, eyes and the jaw.
 - [x] Check both wardens in motion at four distances. Keep the fingers in the middle mesh and the two crown stones, full wrists and lit eyes in the far mesh.
+- [x] Keep Bellcap and Shellcap pads attached, round the shell rims and check all four closed meshes for detached pieces.
+- [x] Seat both otters’ legs inside the reduced flanks and check the Tidecrest fins against the moving tail at all four distances.
+- [x] Check all four Sillback leg roots through the stride, brace and fall on each mesh.
+- [x] Check the hips, shoulders and tusks of the three boars at the farthest distance.
+- [x] Check the vixens through the stride. Keep both ears against the skull and fill the far chest and brush.
+- [x] Keep the Hart’s face and shoulders together under all six antler branches and test the full stride.
+- [x] Give all three boars a full nostril rim in the closest two meshes and test both sides against the moving muzzle.
+- [x] Root both ram horns in the brow, preserve the curl through the first reduction and check the ears and horns through all 14 motions.
+- [x] Keep all twelve claws seated on the Pool Drake pads and test the six teeth against the upper jaw on both variants.
+- [x] Anchor the forelegs of both skippers and preserve the heel bend and web contact through the far reduction.
+- [x] Keep the Fanfoot Skater webs seated when the far mesh reduces the root rings to points and check all twelve against the pads.
+- [x] Anchor the wings and legs in the thorax, join the moth heads to their collars and check the moving joints across all four meshes.
+- [x] Keep the crab eyes visible at a distance and check each moving claw, stalk, whisker, leg and pad across the three reductions.
+- [x] Paint soft ground shade from the visible scenery in Bellwater. Check the light map at every cell edge and compare the ground beneath the green, the stalls, the woodpile and the fallen trees.
+- [x] Paint layered beech leaves and cooler fir sprays and verify the 3D tree meshes and collision shapes against the previous version.
+- [x] Carry the shade beneath the sheds, posts and stacked goods at Sedge Ferry into both terrain maps, keeping it out of the deeper channel.
+- [x] Ground the kiln, sleds and quarried stone in the pale cartways. Check the wet margin and the joins between guarded samples.
+- [x] Broaden the upper branches of the woodlot beeches and elms and break up the canopy with layered tufts. Refresh the shade they cast in Bellwater, Sedge Ferry and Chalkbank.
+- [x] Break the cliff seams into offset beds and weather the outcrops with chipped ledges, iron and lichen. Compare the eight Bellwater views.
+- [x] Soften the joins between the reed stacks, platforms and peat at the edge of the pools.
+- [x] Paint the cool shadow of the wheel, pipe supports and ore stands over the marked haul roads.
+- [x] Settle the survey frames and camp on the ash track. Verify both charts against the distant terrain colour.
+- [x] Bring out branch sockets, lichen and splits in the bark. Check the cylinder join on the source atlas and four box-filtered reductions.
+- [x] Ground the Weir court walls, timber galleries and piers while leaving the stream clear under the crossings.
+- [x] Seat the Spillway watch houses and haul timbers in shade above the high-water stain.
+- [x] Carry the shade at the Stillmere warehouses out to the survey camps. Check the harbour paving on the eight matched routes.
+- [x] Set the Embercut kilns, baskets and trail camps into cool shade on the oxide tracks.
 
 ### Player detail review
 

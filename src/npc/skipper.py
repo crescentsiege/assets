@@ -97,6 +97,14 @@ class Skipper(Creature):
                     w=(0,0,.55,0,.64,1)[round(v)]
                     return (base+i,base+i+1),w
                 patch.skin=skin
+                patch.taper_from=3
+                patch.compact_root=True
+                if rear:
+                    patch.root_anchors={3:(self.index["trunk"],(side*.065,.202,-.103))}
+                if not rear:
+                    # Keep the shoulder inside the small angular torso.
+                    patch.root_anchors={1:(self.index["trunk"],(side*.106,.228,.088)),
+                                        3:(self.index["trunk"],(side*.072,.215,.060))}
                 # The two outside lobes splay farther than the middle toe.
                 for i in (-1,0,1):
                     x,y,z=toe
@@ -226,4 +234,4 @@ if __name__=="__main__":
            {0:{"haunch":(5,5),"foreleg":(5,4),"iris":(4,6),"sac":(3,5)},
             1:{"haunch":(4,4),"foreleg":(4,3)},2:{"haunch":(4,3),"foreleg":(4,3),"web":(2,4),
                "hide":(4,6),"jaw":(2,4),"sac":(2,4),"iris":(3,5)},
-            3:{"haunch":(2,3),"foreleg":(2,3),"hide":(3,4),"iris":(2,3),"jaw":(2,5),"web":(2,4)}},compact=True,compact_from=2)
+            3:{"haunch":(4,3),"foreleg":(3,3),"hide":(3,4),"iris":(2,3),"jaw":(2,3),"web":(2,4)}},compact=True,compact_from=2)
