@@ -52,12 +52,77 @@ def paint():
 
 def faces():
     # Orient the raised edge away from the walkable side. Every section
-    # projects into the seven metre closed strip, including the foot rubble.
+    # has its wall and foot rubble inside the closed strip. Low flakes
+    # follow the open bank below the wall.
     for k,label in enumerate(("spring","sunrise","winter","dusk")):
         for i in range(32):
             t=16+32*i
             x,z=((t,5),(1019,t),(1024-t,1019),(5,1024-t))[k]
             yield f"{label}-{i:02}",x,z,-90*k
+
+
+def ledges(m,x,z,yaw):
+    """Low shelves of broken stone across the two steep banks of the landing."""
+    # Align the fans with the fall of the hillside. Sample the alternating
+    # triangles in the height grid so the chips sit flush even on a fold.
+    from zones.waygates import ground as survey
+
+    rng=np.random.default_rng([SEED,x,z])
+    a=yaw*pi/180
+    origin=ground(x,z)
+
+    def footprint(s,t):
+        return x+s*cos(a)+t*sin(a), z-s*sin(a)+t*cos(a)
+
+    def floor(s,t):
+        u,v=footprint(s,t)
+        return survey("sedge",u,v)-origin
+
+    # Keep the sill clear of the water, planks and the route onto the ford.
+    for i in range(16):
+        along=-15+(i+.5)*30/16+rng.uniform(-.45,.45)
+        deep=rng.uniform(3.15,7.65)
+        for j in range(3):
+            s=along+rng.uniform(-.83,.83)
+            t=deep+.95*j
+            u,v=footprint(s,t)
+            if min(u,v)<8 or max(u,v)>117 or floor(s,t)+origin<4.65:
+                continue
+            radius=rng.uniform(1.04,1.95)*(.85**j)
+            width=rng.uniform(.41,.89)
+            rake=rng.uniform(-.21,.21)
+            offsets=[]
+            for k in range(6):
+                angle=k*pi/3+rng.uniform(-.18,.18)
+                ds=radius*cos(angle)*rng.uniform(.78,1.09)
+                dt=width*sin(angle)+ds*rake
+                offsets.append((ds,dt))
+            def ring(scale,rise):
+                out=[]
+                for ds,dt in offsets:
+                    p,q=s+scale*ds,t+scale*dt
+                    h=floor(p,q)+rise
+                    out.append((p,h,q))
+                return out
+
+            toe=ring(1,-.68)
+            lip=ring(.86,rng.uniform(.035,.106))
+            crown=(s,floor(s,t)+.12,t)
+            # Limit relief over the walk surface, including between vertices.
+            drop=0.
+            for k in range(6):
+                for p,q in ((lip[k-1],lip[k]),(crown,lip[k])):
+                    u,h,v=((l+r)*.5 for l,r in zip(p,q))
+                    drop=max(drop,h-floor(u,v)-.14)
+            if drop>.095:
+                continue
+            lip=[(u,h-drop,v) for u,h,v in lip]
+            crown=(s,crown[1]-drop,t)
+            mat=rng.choice((SHALE,OCHRE,SHADE,SHALE,TURF))
+            uv=rng.random(2)
+            for k in range(6):
+                m.facet([toe[k],toe[k-1],lip[k-1],lip[k]],SHADE,uv)
+                m.facet([crown,lip[k],lip[k-1]],mat,uv)
 
 
 def beds(m,rng,x,z,yaw):
@@ -106,6 +171,9 @@ def beds(m,rng,x,z,yaw):
                 m.facet([lip[k],lip[k+1],top[k+1],top[k]],cap,uv)
             for k in range(1,4):
                 m.facet([top[0],top[k],top[k+1]],cap,uv)
+    assert max(p[2] for p in m.positions)<2
+    if (z==5 and x<128) or (x==5 and z<96):
+        ledges(m,x,z,yaw)
     yield
     for i in range(21):
         u=rng.uniform(-16,16)
@@ -131,7 +199,7 @@ def build():
     for name,x,z,yaw in faces():
         m=Bedding()
         small_shape(name,m,beds(m,rng,x,z,yaw),ATLAS,"marl")
-        assert max(p[2] for p in m.positions)<2
+        assert len(m.indices)//3 <= 3000
 
 
 def dress(rows):

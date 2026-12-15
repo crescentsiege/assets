@@ -1,4 +1,5 @@
 """Controls used by the national council and the Weir castle steward (WKC-090–106)."""
+from siege_register import mark_heading
 from layouts import control, entry, inset, label, node
 from market_windows import window
 
@@ -18,7 +19,7 @@ def windows():
                 for i, (name, caption) in enumerate(pairs)]
 
     def add(key, title, children):
-        result[key] = window(key, title, children)
+        result[key] = mark_heading(window(key, title, children))
 
     ok, close, cancel = ("ok", "Confirm"), ("close", "Close"), ("cancel", "Cancel")
     for key in ("ruler_box", "ruler_choice"):

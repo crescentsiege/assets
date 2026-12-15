@@ -94,6 +94,25 @@
 - [x] Seat the Spillway watch houses and haul timbers in shade above the high-water stain.
 - [x] Carry the shade at the Stillmere warehouses out to the survey camps. Check the harbour paving on the eight matched routes.
 - [x] Set the Embercut kilns, baskets and trail camps into cool shade on the oxide tracks.
+- [x] Extend the ash track shade past the pools to the outer survey camps. Verify Bellglass and Track at their original cameras and compare the other six views again.
+- [x] Vary the width and fall of the exposed iron beds at the sluices. Keep the 100 cliff sections behind the closed bank and compare them from the same eight positions.
+- [x] Set the foot of the ash bank back under the fluted cliff sections. Check the closed band, unchanged walk surface and eight original views, especially Float, Mast and Outlet.
+- [x] Break up the Sedge Ferry willows with hanging clusters and smaller leaf patterns. Check the Ford sightline, all six collision meshes and the shade maps wherever the trees grow.
+- [x] Close the exposed ends of the cut-stone courses under the Embercut parapets. Match their edges and check both Well and Forge from the original eight cameras.
+- [x] Set the lake bank back beneath the limestone at Stillmere. Keep the water sheets, walked terrain and cliff profiles fixed, then repeat the eight shoreline views.
+- [x] Expose the lower marl on the ferry bank at distance. Recheck the full crest, wet margins and eight existing views including Bitts and Reedbed.
+- [x] Continue the Sedge shade to the outer lamp stations. Repeat the eight ferry views and add a pair at each of two distant stops on the chalk road.
+- [x] Extend the scenery shade along the road to the twin jib and the wharf crane. Check two distant camps and repeat the eight original views.
+- [x] Extend the scenery shade along the road to the net eaves and the spool room. Check two distant camps and repeat the eight original views.
+- [x] Extend the scenery shade along the road to the pump shed and the haul beacon. Check two distant camps and repeat the eight original views.
+- [x] Carry the cool shade under the trees to the far side of Bellwater. Check the eight village views and two of the outer woodlots.
+- [x] Fit the two national emblems inside the Weir clock and the title bars of the public counters. Check both nations with all 31 windows.
+- [x] Fit broken stone to the slopes below seven Sedge cliff sections. Check relief over the walking surface, the river and the eight ferry cameras.
+- [x] Set out work yards on the Sedge lamp road and wear tracks to each of its 21 stations. Preserve spawning grounds, door approaches and the carriage road. Compare Lamphouse and Signal with the eight ferry views.
+- [x] Dress the 21 outer crane and quarry stations with thorn trees, slaking boxes, tailings and cart tracks. Check the approach to each and compare Crane and Jib with the original eight views.
+- [x] Lay out the outer reedwright yards, willows and worn approaches. Check all 21 doorways and compare two outer stations with the eight pool views.
+- [x] Break the pale chalk heaps at the crane yards into small angular chips. Leave dense fans beside the working faces and thin them to pairs along the track. Check the buried edges against the exported ground at all 21 yards.
+- [x] Use small, earth-stained marl fragments at the 21 lamp stations. Keep the large water-worn stones by the bank. Thin the scatter towards the road and check Signal and Lamphouse from the original approaches.
 
 ### Player detail review
 

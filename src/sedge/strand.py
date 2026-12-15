@@ -1,5 +1,5 @@
 """The ferry shore. Water-worn crags, willow curtains and the work of the net lofts."""
-from math import cos, sin, pi
+from math import atan2, cos, sin, pi
 
 from fittings import Shipyard, spar, OAK, IRON, ROPE, BRONZE, PAINT, SLATE
 from bank_dressing import ShakeRoof
@@ -8,6 +8,7 @@ from shapes import BARK, LEAF, STONE, WOOD, CLOTH, WINDOW, export
 from sheds import WEATHER, loft
 from verges import FAMILIES, distribute, palette, place
 from woodlot import broadleaf
+from canopy import FRESH, Tree
 from escarpment import Bedding, ATLAS as BEDROCK, SHALE, SHADE, OCHRE, TURF
 from land import bank, ground
 
@@ -71,16 +72,55 @@ WILLOWS = {
 }
 
 
+class Willow(Tree):
+    def loft(self,rows,sides,mat):
+        first = len(self.positions)
+        super().loft(rows,sides,mat)
+        if mat != LEAF:
+            return
+        # Give each quarter of the crown its own leaf scale. Fold the
+        # texture at a shared row of twigs so the seams meet exactly.
+        for j in range(len(rows)):
+            for k in range(sides+1):
+                u = (1-abs(k%4-2)/2)*.86+.07+.052*sin(1.7*j+k*pi/2)
+                self.uv[first+j*(sides+1)+k] = self.map_uv(LEAF,u,1-j/(len(rows)-1))
+
+
+def tassels(m,index):
+    # Deep green beneath the spreading arms, pale new growth on top.
+    for n,(vertex,a,b,j) in enumerate(m.shoots):
+        x,y,z = m.positions[vertex]
+        theta = atan2(z-b,x-a)+.29*cos(2*n+index)
+        u,v = cos(theta),sin(theta)
+        depth = .51+.18*sin(n*1.35+index)
+        width = .34+.09*sin(n*2.2-index)
+        fall = .61+.25*cos(n+index)-.09*(j-2)
+        slot = FRESH if j==3 and n%3 else LEAF
+        top = (x-.09*u,y+.36,z-.09*v)
+        end = (x+.59*depth*u,y-fall,z+.59*depth*v)
+        ring = []
+        for k in range(4):
+            angle = k*pi/2+.22*sin(n+index)
+            h = y-.13+.09*cos(angle+n)
+            dx,dz = depth*(.23+.84*cos(angle)),width*sin(angle)
+            ring.append((x+dx*u-dz*v,h,z+dx*v+dz*u))
+        for k in range(4):
+            left,right = ring[k-1],ring[k]
+            m.simple_face((top,right,left),slot,((.51,.06),(.83,.46),(.17,.46)))
+            m.simple_face((end,left,right),slot,((.47,.96),(.17,.46),(.83,.46)))
+
+
 def willow(m, design, index):
     """Forked crowns with long pendent sprays, a flared base and wet runners."""
-    from canopy import FRESH, skirts
+    from canopy import skirts
     from shapes import Surface
 
     yield from broadleaf(m, design)
     tips = []
+    count = 5 if len(design[2]) == 4 else 6
     for i,(x,z,y,w,d) in enumerate(design[2]):
-        for k in range(6):
-            a = .37*index+i+pi*k/3
+        for k in range(count):
+            a = .37*index+i+2*pi*k/count
             u,v = .84*w*cos(a),.72*w*sin(a)
             # Drape tapered bundles from the crown, arching outwards first.
             drop = min(y-1.39, d*(.83+.39*cos(3*a)+.15*sin(5*a)))
@@ -95,14 +135,15 @@ def willow(m, design, index):
                 (y+.16,x+.83*u,z+.83*v,.18,.16)],4,LEAF)
             tips.append((tip,a,x+1.16*u,z+1.16*v,y-.59*drop))
     yield
+    tassels(m,index)
     for j,((x,y,z),a,u,v,h) in enumerate(tips):
-        for k in range(5):
-            t = .22*k
+        for k in range(3):
+            t = .42*k
             m.leaf(x+(u-x)*t,y+(h-y)*t,z+(v-z)*t,a+2.42*k,
                    .14+.08*sin(k+j),.067,-.39-.13*cos(a+k),FRESH if k%3 else LEAF)
     skirts(m, 52781+index)
     # Keep the root fan level and vary the pull of the wind above the fork.
-    lean = (-.13,.17,.085,-.083,.14,-.17)[index]
+    lean = (.10,.17,.085,-.083,.14,-.17)[index]
     for i,(x,y,z) in enumerate(m.positions):
         m.positions[i] = (x+lean*max(0,y-1.75),y,z)
     yield
@@ -220,11 +261,11 @@ def build():
     for name,profile in CRAGS.items():
         export("strand",name,lambda m: escarpment(m,profile),
                lambda m: m.box(0,-.18,0,2.12,.64,1.38,STONE),BEDROCK,Shingle())
-    from canopy import ATLAS, Tree
+    from canopy import ATLAS
     for index,(name,design) in enumerate(WILLOWS.items()):
         export("strand",name,lambda m: willow(m,design,index),
                lambda m: m.loft([(-.3,0,0,.38,.38),(5,0,0,.66*.38,.66*.38)],8,BARK),
-               ATLAS,Tree())
+               ATLAS,Willow())
     for i,name in enumerate(SHEDS):
         export("strand",name,lambda m: workshop(m,name),
                lambda m: m.box(0,-.28,0,5.11,3.7,4.13,STONE),WEATHER,ShakeRoof(i))

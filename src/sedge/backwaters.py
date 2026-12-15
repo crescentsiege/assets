@@ -195,3 +195,14 @@ def dress(zone,walk):
         x,y,z = tomllib.loads(zone[i+3])["scale"]
         height = round(y*(.8,1.26,1.03)[n%3],4)
         zone[i+3] = f"scale = [{x},{height},{z}]"
+
+    from zones.roadside import plant
+    plant("sedge",zone,walk,ground,{
+        "goods":("blocking/copse",tuple(STORES)),
+        "spoil":("blocking/copse",tuple(ROCKS)),
+        "tree":("blocking/strand",tuple(WILLOWS)),
+        "log":("blocking/copse",tuple(LOGS)),
+        "brush":("decor/thickets",tuple(BRAMBLES)),
+        "herbs":("decor/banks",BLOOM+("field-oats","broom-grass")),
+        "chips":("decor/banks",GRAVEL),
+    })

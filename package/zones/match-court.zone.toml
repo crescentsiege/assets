@@ -208,7 +208,7 @@ scale=[0.9157, 0.9157, 0.9157]
 
 [[objects]]
 shape="obj/decor/banks/pearl-buttons.glb"
-position=[122.2718, 20.2166, 11.8455]
+position=[122.2718, 10.0945, 11.8455]
 rotation=[0, -0.9510565, 0, 0.309017]
 scale=[1.3198, 1.3198, 1.3198]
 
@@ -262,7 +262,7 @@ scale=[1.0593, 1.0593, 1.0593]
 
 [[objects]]
 shape="obj/decor/banks/brook-aster.glb"
-position=[39.9221, 20.7359, 11.8627]
+position=[39.9221, 8.7698, 11.8627]
 rotation=[0, -0.9510565, 0, -0.309017]
 scale=[1.0703, 1.0703, 1.0703]
 
@@ -280,7 +280,7 @@ scale=[0.9418, 0.9418, 0.9418]
 
 [[objects]]
 shape="obj/blocking/woodlot/cloud-brush.glb"
-position=[183.6933, 22.42, 13.4817]
+position=[183.6933, 20.3602, 13.4817]
 rotation=[0, 1.0, 0, -0.0]
 scale=[1.1307, 1.1307, 1.1307]
 
@@ -400,7 +400,7 @@ scale=[0.8207, 0.8207, 0.8207]
 
 [[objects]]
 shape="obj/decor/banks/field-oats.glb"
-position=[84.4732, 28.6243, 10.4943]
+position=[84.4732, 26.4064, 10.4943]
 rotation=[0, 0.9510565, 0, -0.309017]
 scale=[1.1319, 1.1319, 1.1319]
 
@@ -448,7 +448,7 @@ scale=[1.0811, 1.0811, 1.0811]
 
 [[objects]]
 shape="obj/blocking/woodlot/hearth-crook.glb"
-position=[188.8311, 23.7291, 13.0563]
+position=[188.8311, 20.59, 13.0563]
 rotation=[0, 0.601815, 0, -0.7986355]
 scale=[0.8072, 0.8072, 0.8072]
 
@@ -664,7 +664,7 @@ scale=[0.8248, 0.8248, 0.8248]
 
 [[objects]]
 shape="obj/blocking/woodlot/spring-shoot.glb"
-position=[11.9874, 24.581, 187.1939]
+position=[11.9874, 16.856, 187.1939]
 rotation=[0, -0.2249511, 0, -0.9743701]
 scale=[0.919, 0.919, 0.919]
 
@@ -694,13 +694,13 @@ scale=[0.9212, 0.9212, 0.9212]
 
 [[objects]]
 shape="obj/decor/spillway/river-stones.glb"
-position=[12.6205, 16.5803, 140.6352]
+position=[12.6205, 10.2316, 140.6352]
 rotation=[0, -0.5877853, 0, 0.809017]
 scale=[1.5153, 1.5153, 1.5153]
 
 [[objects]]
 shape="obj/decor/banks/stepping-fan.glb"
-position=[88.8098, 8.9236, 13.8321]
+position=[88.8098, 7.0184, 13.8321]
 rotation=[0, 0.9510565, 0, 0.309017]
 scale=[1.5375, 1.5375, 1.5375]
 
@@ -712,7 +712,7 @@ scale=[0.8556, 0.8556, 0.8556]
 
 [[objects]]
 shape="obj/decor/banks/white-spray.glb"
-position=[12.2561, 20.4726, 157.6476]
+position=[12.2561, 11.4784, 157.6476]
 rotation=[0, 0.0, 0, -1.0]
 scale=[0.9401, 0.9401, 0.9401]
 
@@ -778,7 +778,7 @@ scale=[1.3918, 1.3918, 1.3918]
 
 [[objects]]
 shape="obj/decor/banks/ditch-fern.glb"
-position=[12.1362, 19.5272, 110.8544]
+position=[12.1362, 9.3685, 110.8544]
 rotation=[0, 0.9510565, 0, -0.309017]
 scale=[1.2041, 1.2041, 1.2041]
 
@@ -898,7 +898,7 @@ scale=[0.732, 0.732, 0.732]
 
 [[objects]]
 shape="obj/decor/banks/split-flake.glb"
-position=[57.3865, 28.7921, 10.7058]
+position=[57.3865, 24.3867, 10.7058]
 rotation=[0, 0.0, 0, -1.0]
 scale=[1.4879, 1.4879, 1.4879]
 
@@ -1000,7 +1000,7 @@ scale=[1.1112, 1.1112, 1.1112]
 
 [[objects]]
 shape="obj/blocking/woodlot/windbreak.glb"
-position=[14.0481, 16.6767, 182.6333]
+position=[14.0481, 15.6776, 182.6333]
 rotation=[0, 0.1045285, 0, -0.9945219]
 scale=[0.7284, 0.7284, 0.7284]
 
@@ -1258,7 +1258,7 @@ scale=[0.9626, 0.9626, 0.9626]
 
 [[objects]]
 shape="obj/decor/banks/bee-balm.glb"
-position=[11.225, 27.9718, 168.9455]
+position=[11.225, 20.7386, 168.9455]
 rotation=[0, -0.5877853, 0, 0.809017]
 scale=[1.4801, 1.4801, 1.4801]
 
@@ -1330,7 +1330,7 @@ scale=[0.5442, 0.5442, 0.5442]
 
 [[objects]]
 shape="obj/decor/banks/amber-rim.glb"
-position=[84.552, 8.131, 14.0212]
+position=[84.552, 6.8458, 14.0212]
 rotation=[0, -0.9510565, 0, -0.309017]
 scale=[1.2043, 1.2043, 1.2043]
 
@@ -1522,7 +1522,7 @@ scale=[0.94, 0.94, 0.94]
 
 [[objects]]
 shape="obj/decor/banks/split-flake.glb"
-position=[10.6318, 29.2275, 149.0913]
+position=[10.6318, 26.2815, 149.0913]
 rotation=[0, -0.9510565, 0, 0.309017]
 scale=[1.3202, 1.3202, 1.3202]
 
@@ -1732,7 +1732,7 @@ scale=[0.9141, 0.9141, 0.9141]
 
 [[objects]]
 shape="obj/decor/banks/field-oats.glb"
-position=[13.7752, 10.8132, 112.2373]
+position=[13.7752, 8.7969, 112.2373]
 rotation=[0, -0.5877853, 0, -0.809017]
 scale=[1.2723, 1.2723, 1.2723]
 
@@ -1828,7 +1828,7 @@ scale=[1.0489, 1.0489, 1.0489]
 
 [[objects]]
 shape="obj/decor/banks/hare-foot.glb"
-position=[159.8522, 25.716, 11.1829]
+position=[159.8522, 17.6155, 11.1829]
 rotation=[0, 0.5877853, 0, -0.809017]
 scale=[0.9548, 0.9548, 0.9548]
 
@@ -2026,7 +2026,7 @@ scale=[1.1135, 1.1135, 1.1135]
 
 [[objects]]
 shape="obj/decor/banks/brook-aster.glb"
-position=[14.4571, 13.331, 168.9555]
+position=[14.4571, 13.0599, 168.9555]
 rotation=[0, -0.9510565, 0, 0.309017]
 scale=[0.7897, 0.7897, 0.7897]
 

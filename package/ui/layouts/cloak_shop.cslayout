@@ -85,7 +85,7 @@ uv = [859, 292, 1019, 340]
 [[root.children]]
 kind = "text"
 id = "heading"
-rect = [48, 11, 512, 44]
+rect = [48, 11, 474, 44]
 font = { role = "title", size = 20 }
 text = { literal = "Cloak register" }
 colour = 4292920466
@@ -662,3 +662,21 @@ colour = 4294110427
 align = "centre"
 valign = "middle"
 single_line = true
+
+[[root.children]]
+kind = "image"
+id = "nation_image_1"
+rect = [484, 12, 515, 43]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [234, 158, 292, 216]
+hidden = true
+
+[[root.children]]
+kind = "image"
+id = "nation_image_2"
+rect = [484, 12, 515, 43]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [296, 158, 354, 216]
+hidden = true

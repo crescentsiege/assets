@@ -87,7 +87,7 @@ uv = [859, 292, 1019, 340]
 [[root.children]]
 kind = "text"
 id = "heading"
-rect = [46, 12, 886, 46]
+rect = [46, 12, 850, 46]
 font = { role = "title", size = 22 }
 text = { literal = "The Sill register" }
 colour = 4292920466

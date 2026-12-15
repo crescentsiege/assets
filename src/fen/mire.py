@@ -77,8 +77,13 @@ def build():
     png16(data/'cells.png',overlay_cells(P,edges,KINDS,mats,weights(x,z).argmax(axis=-1),refs))
     from zones import overlays
     from footpath import surface
-    overlays.bake(data/"tow.png",weights,surface)
-    Image.fromarray(overlays.distance_paint(mats,weights,surface)).save(data/"far.png")
+
+    def dry(x,z):
+        return np.clip((narrows.radius(x,z)-.86)/.33,0,1)
+    field = overlays.shade_field("fen",ground,233,21,(25,35,39),dry,
+                                  tints=([139,116,80],[54,49,36],[81,115,62]))
+    overlays.bake(data/"tow.png",weights,surface,field=field)
+    Image.fromarray(overlays.distance_paint(mats,weights,surface,field=field)).save(data/"far.png")
     from reflections import water as lamp_pools
     water = list(lamp_pools())
     y,x=np.mgrid[:256,:256]

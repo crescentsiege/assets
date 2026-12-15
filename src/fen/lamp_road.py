@@ -68,6 +68,21 @@ def build():
     from narrows import radius, FORD
     z, x = np.mgrid[.5:1024,.5:1024]
     walk &= (radius(x,z) >= .84) | (np.abs(x-FORD) <= 2.5)
+    from zones.roadside import plant
+    from poolside import MARSH
+    from copse import ROCKS, BRAMBLES, LOGS
+    from roadwork import LOADS
+    from banks import STONES
+    plant("fen",out,walk,ground,{
+        "goods":("blocking/roadwork",LOADS),
+        "spoil":("blocking/copse",tuple(ROCKS)),
+        "tree":("blocking/strand",("pool-willow","flood-comb","punt-shade",
+                                  "river-braid","night-roost","storm-willow")),
+        "log":("blocking/copse",tuple(LOGS)),
+        "brush":("decor/thickets",tuple(BRAMBLES)),
+        "herbs":("decor/marsh",tuple(MARSH)),
+        "chips":("decor/banks",tuple(STONES)),
+    })
     close_band(walk, 18)
     out.append(wall(1024, 18))
     (P/'zones/fen.zone.toml').write_text(with_waygates('fen', '\n'.join(out)))

@@ -69,24 +69,57 @@ def patina(x,z,w):
     tide = ground(x,z)-LEVEL
     wet = smooth((.68-tide+.11*swale)/.45)*smooth((tide+.54)/.37)
     glaze([36,53,39],wet*(.77+.12*grain)*smooth((46-z)/3))
+    # Broken pale marl spills onto the steep bank opposite the ferry.
+    # Strands of dark moss interrupt the scree above the wet margin.
+    depth = np.minimum(x,z)
+    run = smooth((16.1-depth+1.92*swale+wind)/6.2)
+    bank = run*smooth((tide-.75)/2)*(1-track)*(1-planks)
+    tint = np.array([120,112,93])+(22*swale+12*grain+6*wind)[...,None]
+    glaze(tint,.91*bank)
+    glaze([67,74,47],.72*bank*smooth((grain+swale-.76)*2.7))
     # Let the sheds, mooring posts and stacks cast cool shade on
     # the towpath. Keep the underwater paint clear below the waterline.
     from groundshade import shelter
     shadow = shelter(x,z,"sedge",152,ground)
     glaze([24,37,41],shadow*(.73+.27*grain)*smooth((tide+.18)/.46))
     fade = smooth((145-np.maximum(x,z))/25)
-    return colour/np.maximum(.0001,opacity[...,None]),opacity*fade
+    # The local pigments end at the ferry. Fade in the outer field
+    # through the same reach of the road, keeping the wet bank clear.
+    tint,outer = outer_paint(x,z)
+    amount = opacity*fade + outer
+    rgb = colour*fade[...,None] + tint*outer[...,None]
+    return rgb/np.maximum(.0001,amount[...,None]),amount
+
+
+def outer_paint(x,z):
+    from land import ground
+    from groundshade import shelter
+    fade = smooth((145-np.maximum(x,z))/25)
+    from zones.roadside import yards
+    shade=(1-fade)*shelter(x,z,"sedge",1024,ground)*.84
+    wash,cover=yards("sedge",x,z,([157,129,87],[67,57,35],[99,121,49]))
+    opacity=shade+(1-shade)*cover
+    paint=wash*(1-shade[...,None])+np.array([24,37,41])*shade[...,None]
+    return paint/np.maximum(opacity[...,None],1e-9),opacity
 
 
 def bake(folder):
-    axes = np.arange(608)
-    position = axes//4+(axes%4-.5)/2
-    x,z = np.meshgrid(position,position)
+    # Paint the two unique samples of each cell once. Duplicate their
+    # neighbours into the guard border before exporting the light map.
+    axis = (np.arange(2050)-.5)/2
+    pixels = np.zeros((2050,2050,4),np.uint8)
+    for j in range(0,len(axis),96):
+        x,z = np.meshgrid(axis,axis[j:j+96])
+        patch = pixels[j:j+len(x)]
+        rgb,amount = outer_paint(x,z)
+        patch[...,:3] = np.uint8(np.rint(np.clip(rgb,0,255)))
+        patch[...,3] = np.uint8(np.rint(amount*255))
+    x,z = np.meshgrid(axis[:306],axis[:306])
     colour,opacity = patina(x,z,weights(x,z))
-    patch = Image.fromarray(np.uint8(np.clip(np.rint(np.dstack([colour,255*opacity])),0,255)))
-    image = Image.new("RGBA",(4096,4096))
-    image.paste(patch,(0,0))
-    image.save(folder/"towpath.png")
+    pixels[:306,:306] = np.uint8(np.clip(np.rint(np.dstack([colour,255*opacity])),0,255))
+    t = np.arange(4096)
+    indices = t//4*2+t%4
+    Image.fromarray(pixels[np.ix_(indices,indices)]).save(folder/"towpath.png")
 
 
 def dress(rows):

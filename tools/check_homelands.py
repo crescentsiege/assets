@@ -174,6 +174,24 @@ def check_services():
     for window, required in controls.items():
         root = read("package/"+registry[window]["layout"])["root"]
         assert required | {"nation_image_1", "nation_image_2"} <= {n["id"] for n in descendants(root)}
+    # The timer uses a narrow frame. It cannot share the counter window offsets.
+    marked = set(controls) | {"war_timer", "vote_board", "arena_count", "arena_create", "arena_list",
+        "arena_lobby", "arena_message", "arena_password", "castle_admin", "castle_collect", "castle_rate",
+        "castle_rate_message", "castle_tariff", "cloak_list", "cloak_shop", "election", "election_board",
+        "election_list", "election_nominate", "election_plan", "introduction", "report_check", "ruler_box",
+        "ruler_choice", "tax_rate", "treasury"}
+    for window in sorted(marked):
+        root = read("package/"+registry[window]["layout"])["root"]
+        left, top, right, bottom = root["rect"]
+        children = {child["id"]: child for child in root["children"]}
+        lunar, solar = (children["nation_image_"+n] for n in ("1", "2"))
+        assert lunar["hidden"] and solar["hidden"] and lunar["uv"] != solar["uv"], window
+        assert lunar["rect"] == solar["rect"], window
+        x, y, r, b = lunar["rect"]
+        assert 0 <= x < r <= right-left and 0 <= y < b <= bottom-top, window
+        for name in ("str_note", "str_time") if window=="war_timer" else ("heading",):
+            a, c, d, e = children[name]["rect"]
+            assert r <= a or d <= x or b <= c or e <= y, (window, name)
     choices = {n["id"] for n in descendants(read("package/"+registry["npc_menu"]["layout"])["root"])}
     assert {"Text_Title","btn_close","choice_1","choice_2"} <= choices
     buttons = {n["id"]: n for n in read("package/"+registry["npc_menu"]["layout"])["root"]["children"]}

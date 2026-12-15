@@ -72,14 +72,20 @@ def surface(x,z,weights):
     return colour/np.maximum(opacity[...,None],.0001),opacity*smooth((235-np.maximum(x,z))/24)
 
 
+def field():
+    from zones import overlays
+    return overlays.shade_field("chalkbank",ground,235,24,(43,44,48),
+                                tints=([202,184,147],[93,74,59],[114,135,69]))
+
+
 def bake(folder):
     from zones import overlays
-    overlays.bake(folder/"cartways.png",cover,surface)
+    overlays.bake(folder/"cartways.png",cover,surface,field=field())
 
 
 def distance_paint(mats):
     from zones import overlays
-    return overlays.distance_paint(mats,cover,surface)
+    return overlays.distance_paint(mats,cover,surface,field=field())
 
 
 def dress(rows):

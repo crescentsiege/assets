@@ -1,4 +1,5 @@
 """Charter Hall rosters, clerk counters, correspondence and crew conversations."""
+from siege_register import mark_heading
 from layouts import GOLD, cell, control, entry, group, img, inset, label, node, scroll
 from contracts import button, listing
 from guide_windows import multiline, sheet
@@ -198,4 +199,4 @@ def cloak_counter():
         fields.append(control(f"btn_colour{i}",26+i*125,303,118,30,title,"tab",True))
     fields += [label("text_grade",28,280,206,30,""),label("text_page",244,280,124,30,"",align="centre"),
                *actions((("btn_prev","Previous"),("btn_next","Next"),("btn_buy","Purchase"),("btn_close","Close")),23,347,510)]
-    return [offer,sheet("cloak_shop","Cloak register",560,410,fields)]
+    return [mark_heading(offer),mark_heading(sheet("cloak_shop","Cloak register",560,410,fields))]

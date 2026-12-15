@@ -96,7 +96,7 @@ def fields(x, z):
 
 def far_colour(materials):
     """Paint sixteen 256 m squares with a shared one-texel guard at each edge."""
-    from meadow import wear
+    from meadow import wash
     from PIL import Image
     # The distant image is sampled a few metres beyond the full-detail
     # ring. Keep two samples per metre and paint in strips to bound memory.
@@ -112,8 +112,8 @@ def far_colour(materials):
     for start in range(0,len(coord),128):
         x,z = np.meshgrid(coord,coord[start:start+128])
         weights,_ = fields(x,z)
-        tint,alpha = wear(x,z,weights)
-        alpha = (alpha*smooth((126-np.maximum(x,z))/18))[...,None]
+        tint,alpha = wash(x,z,weights)
+        alpha = alpha[...,None]
         # Blend the continuous fields in linear light. The renderer already
         # applies slope lighting to this surface and to the detailed tiles.
         mix = np.maximum(0,weights)**3

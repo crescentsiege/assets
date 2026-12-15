@@ -1,4 +1,5 @@
 """Spillway bout bookings, stakes, and the authorities’ report ledger."""
+from siege_register import mark_heading
 from layouts import cell, control, entry, group, img, inset, label, node, scroll
 from market_windows import window, buttons
 
@@ -12,7 +13,7 @@ def windows():
 
     out = {}
     def add(key,title,parts):
-        out[key] = window(key,title,parts)
+        out[key] = mark_heading(window(key,title,parts))
 
     rows = [inset(30,106,660,188)]
     for n in range(1,6):

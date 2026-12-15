@@ -21,7 +21,19 @@ from zones.boundaries import outer_bank
 from zones import hunting
 
 def ground(x,z):
-    return hunting.height("terrace", x, z, town_ground)
+    y = hunting.height("terrace", x, z, town_ground)
+    # At distance the first twelve-metre patch ends part way up
+    # the bluff. Set the foot back behind that sample so the coarse
+    # slope cannot hide the bases of the fluted columns. Preserve
+    # the cliff anchors at 10 m and the walk boundary at 15 m.
+    side = hunting.FIELDS["terrace"]["side"]
+    d = np.minimum(np.minimum(x,z), np.minimum(side-x,side-z))
+    if not np.any((d > 10) & (d < 15)):
+        return y
+    edge = hunting.height("terrace", np.clip(x,15,side-15), np.clip(z,15,side-15), town_ground)
+    f = np.clip((d-10)/2.5,0,1)
+    shelf = y + (np.minimum(y,edge+.18)-y)*f*f*(3-2*f)
+    return np.where((d > 10) & (d < 15), shelf, y)
 
 
 def weights(x,z):

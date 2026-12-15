@@ -75,6 +75,18 @@ def build():
     cartways.dress(lines)
     thorn.vary(lines)
     inlet.dress(lines)
+    from zones.roadside import plant
+    from yard import STOCK
+    from talus import OUTCROPS, HERBS, CHIPS
+    plant("chalkbank",lines,walk,ground,{
+        "goods":("blocking/weighhouse",tuple(STOCK)),
+        "spoil":("blocking/talus",tuple(OUTCROPS)),
+        "tree":("blocking/downwood",tuple(thorn.THORNS)),
+        "log":("blocking/copse",tuple(heath.LOGS)),
+        "brush":("decor/thickets",tuple(heath.BRAMBLES)),
+        "herbs":("decor/downland",tuple(HERBS)),
+        "chips":("decor/downland",tuple(CHIPS)),
+    },rows_per_side=4)
     close_band(walk, 24)
     lines.append(wall(1024, 24))
     (P/'zones/chalkbank.zone.toml').write_text(with_waygates('chalkbank', '\n'.join(lines)))

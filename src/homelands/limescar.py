@@ -3,7 +3,7 @@ from math import sin, cos, pi, radians
 import numpy as np
 from PIL import Image
 
-from land import ground, P, terrain_sampler
+from land import uncut, P, terrain_sampler
 from banks import small_shape
 from escarpment import Bedding
 from shapes import export
@@ -41,7 +41,8 @@ def paint():
 
 
 def elevation(x,z):
-    return ground("stillmere",x,z)
+    # Keep the local origin and rock profile on the original survey.
+    return uncut("stillmere",x,z)
 
 
 def faces():

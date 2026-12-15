@@ -3,13 +3,23 @@ from layouts import group, panel, label, control, img, inset, scroll, node, GOLD
 from market_windows import window
 
 
-def nation_marks(x,y):
-    return [dict(img('emblem.'+nation,x,y,31,31,id=f'nation_image_{i}'),hidden=True)
+def nation_marks(x,y,size=31):
+    return [dict(img('emblem.'+nation,x,y,size,size,id=f'nation_image_{i}'),hidden=True)
             for i,nation in enumerate(('lunar','solar'),1)]
 
 
+def mark_heading(layout):
+    """Put the two alternative nation seals in a reserved part of the title bar."""
+    title, = (c for c in layout['children'] if c['id']=='heading')
+    x = layout['rect'][2]-layout['rect'][0]-76
+    y = (title['rect'][1]+title['rect'][3]-31)//2
+    title['rect'][2] = x-10
+    layout['children'].extend(nation_marks(x,y))
+    return layout
+
+
 def standings():
-    children=[panel('frame',0,0,954,588,50),label('heading',46,12,840,34,'The Sill register',22,'title',GOLD),
+    children=[panel('frame',0,0,954,588,50),label('heading',46,12,804,34,'The Sill register',22,'title',GOLD),
               control('btn_close',786,539,124,34,'Close'),*nation_marks(860,13)]
     sections=[('rulers','Ruler',36,64,1),('candidates','Company standings',36,146,8),
               ('heroes','Last contest · national points',36,365,2),('kills','Last contest · kills',36,449,3),
@@ -34,9 +44,10 @@ def register_windows():
         dict(button('sudden',52,'Request an assault',190,280),hidden=True),button('close',510,'Close')])
     guard['styles']=['hides_others','hide_on_move']
     out={'castle_guard':guard}
-    out['war_timer'] = group('war_timer',0,0,158,34,panel('frame',0,0,158,34,12),
-                             label('str_note',9,4,76,26,'The Weir',13),
-                             label('str_time',85,4,64,26,'',15,'title',GOLD,align='right'),
+    out['war_timer'] = group('war_timer',0,0,208,34,panel('frame',0,0,208,34),
+                             *nation_marks(15,5,24),
+                             label('str_note',45,4,80,26,'The Weir',13),
+                             label('str_time',128,4,64,26,'',15,'title',GOLD,align='right'),
                              styles=['keep_on_hide_all'])
     for key,title in [('siege_applicants','Applicant companies'),('siege_defenders','Defending companies'),
                       ('siege_schedule','Siege schedule')]:
@@ -64,5 +75,7 @@ def register_windows():
     out['confirm_box']=dict(window('confirm_box','Withdraw application',[
         label('text_msg',46,99,610,100,''),button('ok',220,'Withdraw'),button('cancel',510,'Keep application')]),
         styles=['exclusive_mouse','always_on_top'])
-    for layout in out.values():layout['children'].extend(nation_marks(632,14))
+    for key,layout in out.items():
+        if key!='war_timer':
+            mark_heading(layout)
     return out

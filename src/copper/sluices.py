@@ -117,8 +117,13 @@ def build():
             tile.unlink()
     from zones import overlays
     from cartmarks import surface
-    overlays.bake(data/"cartmarks.png",weights,surface)
-    Image.fromarray(overlays.distance_paint(mats,weights,surface)).save(data/'far.png')
+
+    def dry(x,z):
+        edge = np.minimum.reduce([seep_radius(x,z,*site[:4]) for site in SEEPS])
+        return np.clip((edge-.91)/.36,0,1)
+    field = overlays.shade_field("copper",ground,234,23,(32,35,42),dry)
+    overlays.bake(data/"cartmarks.png",weights,surface,field=field)
+    Image.fromarray(overlays.distance_paint(mats,weights,surface,field=field)).save(data/'far.png')
     y,x=np.mgrid[:256,:256]
     ripple=np.sin(y*np.pi/16+1.4*np.sin(x*np.pi/64))+.47*np.cos(y*np.pi/8-x*np.pi/64)
     rgb=np.array([80,148,150])*(.96+.035*ripple[...,None])+np.maximum(ripple-1.16,0)[...,None]*np.array([44,48,47])

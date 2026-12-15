@@ -85,29 +85,50 @@ def beds(m,rng,x,z,yaw):
                      for s,f in ((left,j/7),(left+4,j/7),(left+4,(j+1)/7),(left,(j+1)/7))],
                     ORE,rng.random(2))
 
-    joints = np.linspace(-21.76,21.76,10)
-    joints[1:-1] += rng.uniform(-1.16,1.16,8)
+    # The softer iron beds thin out at the shoulders of a fold. Let the
+    # main seam drift between adjacent sections using distance along the bank.
+    along = (x,z,1024-x,1024-z)[-yaw//90]
+    def fold(t):
+        s = along+t
+        return .102*sin(.094*s)+.064*cos(.178*s+.8)+.027*sin(.41*s)
+
+    widths = np.exp(rng.uniform(-.52,.53,9))
+    joints = -21.76+43.52*np.r_[0,np.cumsum(widths)/sum(widths)]
     for left,right in zip(joints,joints[1:]):
-        lean = rng.uniform(-1.13,1.33)
+        mid = (left+right)*.5
+        lean = rng.uniform(-1.54,1.45)
         phase = rng.uniform(0,2*pi)
-        layers = [0,.19,.25,.38,.59,.67,.83,.92,1]+rng.uniform(-.021,.021,9)
+        dip = fold(mid)
+        layers = np.array([0,.135,.245,.434,.56,.67,.82,.935,1])
+        layers[1:-1] += rng.uniform(-.028,.028,7)
+        layers += dip*np.sin(pi*layers)
+        # Break up the bands with occasional exposed seams, pockets of
+        # sandstone and banks of crumbling, soil-capped stone.
+        seam = 3 if sin(.138*(along+mid)+1.3)>.44 else 4
+        shelf = 6 if cos(.11*(along+mid))>.17 else 5
+        layers[seam+1] = .41*layers[seam]+.59*layers[seam+1]
         for j,(lo,hi) in enumerate(zip(layers,layers[1:])):
-            slot = (RUST,ORE,SAND,RUST,ORE,RUST,SAND,RUST)[j]
-            cap = SAGE if j==7 or rng.random()<.11 else SAND
-            lip = rng.uniform(.32,1.18)
-            jut = rng.uniform(-.12,.37)
+            slot = RUST
+            if (j==seam and rng.random()<.76) or (j==1 and rng.random()<.28):
+                slot = ORE
+            elif (j==shelf and rng.random()<.72) or (j==2 and rng.random()<.33):
+                slot = SAND
+            cap = SAGE if j==7 or rng.random()<.09 else slot
+            lip = rng.uniform(.22,1.29)
+            jut = rng.uniform(-.26,.60)
             uv = rng.random(2)
             def edge(f,back):
                 line = []
-                for k,r in enumerate((0,.11,.61,.88,1)):
-                    t = left-.31+r*(right-left+.62)+f*lean+.18*sin(phase+3*f+2*k)
-                    dip = .49*sin(t*.33+phase)-.79*(r-.5)
-                    d = front(f)+jut-back+(-1.61,.07,.32,-.13,-1.71)[k]
-                    line.append((t,elevation(t,f)+dip,min(4.94,d)))
+                for k,r in enumerate((0,.12,.49,.89,1)):
+                    t = left-.37+r*(right-left+.74)+f*lean+.18*sin(phase+3*f+2*k)
+                    offset = .36*sin(t*.33+phase)+.61*cos(phase)*(r-.5)
+                    d = front(f)+jut-back+(-1.12,.16,.28,.03,-1.32)[k]
+                    height = f+.58*(fold(t)-dip)*sin(pi*f)
+                    line.append((t,elevation(t,height)+offset,min(4.94,d)))
                 return line
 
-            foot = edge(lo-(.23 if j==0 else .018),lip)
-            ledge = edge(hi-.016,0)
+            foot = edge(lo-(.23 if j==0 else .016),lip)
+            ledge = edge(hi-min(.016,(hi-lo)*.32),0)
             top = edge(hi,lip)
             for k in range(4):
                 m.facet([foot[k],foot[k+1],ledge[k+1],ledge[k]],slot,uv)

@@ -20,10 +20,7 @@ def build():
     Image.fromarray(np.rint(heights/32*65535).clip(0,65535).astype(np.uint16)).save(data/"height.png")
     textures,materials=make(PACKAGE,data,axis)
     Image.fromarray(far_colour(materials)).save(data/"far-colour.png")
-    meadow = light_map()
-    light = Image.new("RGBA", (4096,4096))
-    light.paste(meadow, (0,0))
-    light.save(data/"meadow-light.png")
+    light_map().save(data/"meadow-light.png")
     names=", ".join(f'"{t}"' for t in textures)
     (PACKAGE/"terrain/reach.terrain.toml").write_text(f'''samples_per_side = {len(axis)}
 cell_size = 1.0

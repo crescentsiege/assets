@@ -133,6 +133,23 @@ def town_weights(town,x,z):
 
 
 def ground(town, x, z):
+    height = uncut(town, x, z)
+    if town != "stillmere":
+        return height
+    # The first coarse patch ends at 12 m. Keep the sampled bank
+    # below the flint seam so the full rock face meets the lakeshore.
+    side = country.SIDE
+    d = np.minimum(np.minimum(x,z), np.minimum(side-x,side-z))
+    if not np.any((d > 8) & (d < 16.5)):
+        return height
+    shore_y = uncut(town, np.clip(x,18,side-18), np.clip(z,18,side-18))
+    amount = step(d,8,4)*(1-step(d,14.5,2))
+    # Leave dry rock behind the western limit of the 4.60 m lake.
+    floor = np.maximum(shore_y+.12,5.16)
+    return height - amount*np.maximum(0,height-floor)
+
+
+def uncut(town, x, z):
     if town not in country.ROADS:
         return town_ground(town, x, z)
     nearby = town_ground(town, np.clip(x, 0, 166), np.clip(z, 0, 166))

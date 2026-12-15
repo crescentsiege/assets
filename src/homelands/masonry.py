@@ -161,6 +161,37 @@ def shapes(m,town,k):
         yield
 
 
+def facing(m):
+    """Return the cut sandstone into the solid core at both ends."""
+    xs = (-2.47,-1.76,.08,1.49,2.47)
+    # Each bedding seam is one row shared by the two adjoining courses.
+    # The ends follow the entire profile, including the projecting lip.
+    rows = []
+    for i in range(6):
+        for fraction,depth in ((0,.54),(.21,.69),(.75,.77)):
+            y = -5.50+.94*(i+fraction)
+            rows.append([(x,y+.061*math.sin(x*1.4+i),
+                          -depth-.061*math.sin(x*1.6+i*.76)) for x in xs])
+    rows.append([(x,.14,-.56) for x in xs])
+
+    def back(p):
+        return (p[0],p[1],-.32)
+
+    for lower,upper in zip(rows,rows[1:]):
+        for j in range(4):
+            face = [lower[j+1],lower[j],upper[j],upper[j+1]]
+            m.simple_face(face,BED)
+            m.simple_face([back(p) for p in reversed(face)],BED)
+        for j in (0,4):
+            a,b = lower[j],upper[j]
+            side = [a,b,back(b),back(a)]
+            m.simple_face(side if j==4 else side[::-1],BED)
+    for row in (rows[0],rows[-1]):
+        for a,b in zip(row,row[1:]):
+            cap = [b,a,back(a),back(b)]
+            m.simple_face(cap if row is rows[-1] else cap[::-1],BED)
+
+
 def shell(m,town,k):
     lunar=town=='stillmere';w,d=SIZES[k]
     if k in ('bank','forge'):
@@ -272,24 +303,7 @@ def shell(m,town,k):
         wall(m,0,.1,0,5.10,.25,1.22,TRIM)
         for x in (-2.21,2.21):wall(m,x,-5.3,.43,.63,5.8,.46,TRIM)
         if not lunar:
-            # Dressed on the street side, exposed stratified rock on the cut side.
-            for i in range(6):
-                y=-5.9+i*1.03
-                xs=(-2.78,-1.76,.08,1.49,2.68)
-                rings=[]
-                for dy,projection in ((0,.80),(.22,1.30),(.77,1.22),(1.04,.84)):
-                    rings.append([(x,y+dy+.11*math.sin(x*1.4+i),
-                                   -projection-.21*math.sin(x*1.6+i*.76)) for x in xs])
-                for lower,upper in zip(rings,rings[1:]):
-                    for j in range(4):
-                        m.simple_face([lower[j+1],lower[j],upper[j],upper[j+1]],BED)
-                for j in range(4):
-                    a,b=rings[-1][j:j+2]
-                    m.simple_face([b,a,(a[0],a[1]-.04,.02),(b[0],b[1]-.04,.02)],BED)
-                for j in (0,4):
-                    a,b=rings[0][j],rings[-1][j]
-                    side=[a,(a[0],a[1],.03),(b[0],b[1],.03),b]
-                    m.simple_face(side if j==4 else side[::-1],BED)
+            facing(m)
         yield
         wall(m,0,.18,.43,4.8,.12,.45,TRIM)
         yield

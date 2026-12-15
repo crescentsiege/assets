@@ -444,7 +444,7 @@ scale=[0.72, 0.72, 0.72]
 
 [[objects]]
 shape="obj/blocking/stillmere-streets/vent-row.glb"
-position=[15.4336, 18.2369, 86.3188]
+position=[15.4336, 14.5167, 86.3188]
 rotation=[0, 0.1913209, 0, 0.9815275]
 scale=[0.68, 0.68, 0.68]
 
@@ -942,13 +942,13 @@ scale=[0.5184, 0.5184, 0.5184]
 
 [[objects]]
 shape="obj/blocking/terrace/proof-anvil.glb"
-position=[14.4434, 22.8884, 90.7555]
+position=[14.4434, 11.3019, 90.7555]
 rotation=[0, 0.3425102, 0, 0.9395141]
 scale=[0.646, 0.646, 0.646]
 
 [[objects]]
 shape="obj/blocking/ferry/quench-trough.glb"
-position=[15.9592, 16.1356, 90.8749]
+position=[15.9592, 15.263, 90.8749]
 rotation=[0, 0.2593228, 0, 0.9657907]
 scale=[0.68, 0.68, 0.68]
 
@@ -960,7 +960,7 @@ scale=[0.5372, 0.5372, 0.5372]
 
 [[objects]]
 shape="obj/blocking/waystation-brazier.glb"
-position=[13.4198, 26.7348, 90.5833]
+position=[13.4198, 11.3278, 90.5833]
 rotation=[0, 0.1913209, 0, 0.9815275]
 scale=[0.646, 0.646, 0.646]
 

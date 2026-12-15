@@ -99,20 +99,46 @@ def wear(x,z,weights):
     return pigment_sum/np.maximum(cover[...,None],.00001),cover
 
 
-def light_map():
-    from groundcover import fields
-    # The two interior texels and the one-texel guards of each block sample
-    # the same continuous field. Guard samples coincide with adjacent cells.
-    texels=np.arange(512)
-    pos=texels//4+(texels%4-.5)/2
-    x,z=np.meshgrid(pos,pos)
-    weights,_=fields(x,z)
-    rgb,alpha=wear(x,z,weights)
+def wash(x,z,weights=None):
+    """Blend the green into the wider field in the last 18 metres."""
+    from groundshade import shelter
     fade=smooth((126-np.maximum(x,z))/18)
-    out=np.zeros((512,512,4),dtype=np.uint8)
-    out[:,:,:3]=np.uint8(np.rint(np.clip(rgb,0,255)))
-    out[:,:,3]=np.uint8(np.rint(255*alpha*fade))
-    return Image.fromarray(out)
+    shade=(1-fade)*.84*shelter(x,z,extent=1024)
+    tint=np.broadcast_to([26.,30.,38.],(*x.shape,3)).copy()
+    if np.any(fade):
+        # Only the corner containing the village needs the detailed wash.
+        rows,cols=np.nonzero(fade)
+        bounds=np.s_[:rows.max()+1,:cols.max()+1]
+        if weights is None:
+            from groundcover import fields
+            local_weights,_=fields(x[bounds],z[bounds])
+        else:
+            local_weights=weights[bounds]
+        pigment,alpha=wear(x[bounds],z[bounds],local_weights)
+        local=alpha*fade[bounds]
+        total=local+shade[bounds]
+        colour=pigment*local[...,None]+tint[bounds]*shade[bounds][...,None]
+        blend=tint[bounds]
+        blend[:]=pigment
+        mix=shade[bounds]>0
+        blend[mix]=colour[mix]/total[mix,None]
+        shade[bounds]=total
+    return tint,shade
+
+
+def light_map():
+    # Each cell owns two samples and repeats one sample of each neighbour.
+    # Sample each position once, including a border around the entire map.
+    axis=(np.arange(2050)-.5)/2
+    pixels=np.empty((2050,2050,4),dtype=np.uint8)
+    for j in range(0,len(axis),128):
+        x,z=np.meshgrid(axis,axis[j:j+128])
+        rgb,alpha=wash(x,z)
+        pixels[j:j+len(x),:,:3]=np.uint8(np.rint(np.clip(rgb,0,255)))
+        pixels[j:j+len(x),:,3]=np.uint8(np.rint(255*alpha))
+    t=np.arange(4096)
+    i=t//4*2+t%4
+    return Image.fromarray(pixels[np.ix_(i,i)])
 
 
 def clover_tile(material,seed):

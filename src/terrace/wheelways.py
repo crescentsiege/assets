@@ -72,8 +72,12 @@ def colour(x,z,layers):
     glaze(tone,shelf)
     # Keep the blue pools clear beneath the gauge frames.
     from groundshade import shelter
-    shadow = shelter(x,z,"terrace",240,ground)
-    glaze([34,40,50],shadow*smooth((shore(x,z)+.28)/1.1)*smooth((236-np.maximum(x,z))/24))
+    # Keep the fine projection around the gauge pools. Blend into
+    # the full field across the 24 m rise towards the survey camps.
+    fine = smooth((236-np.maximum(x,z))/24)
+    shadow = fine*shelter(x,z,"terrace",240,ground)
+    shadow += (1-fine)*shelter(x,z,"terrace",int(FIELD["side"]),ground)
+    glaze([34,40,50],shadow*smooth((shore(x,z)+.28)/1.1))
     intensity = .65+.32*grain
     return colour/np.maximum(.0001,opacity[...,None]),opacity*(intensity+(1-intensity)*shelf)
 

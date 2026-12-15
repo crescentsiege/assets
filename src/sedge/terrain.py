@@ -44,6 +44,10 @@ def build():
     depth=np.minimum(np.minimum(x,z),np.minimum(1024-x,1024-z))
     foot=h[np.clip(z,7,1017),np.clip(x,7,1017)]
     h=np.where((depth>3)&(depth<7),np.minimum(h,foot+.12),h)
+    # In a distant patch the last terrain row can meet the
+    # first walkable cell directly. Tuck that row behind the
+    # marl as well. Retain the full crest at depths 1 to 3.
+    h=np.where(depth==0,np.minimum(h,foot+1.35),h)
     Image.fromarray(np.rint(h/48*65535).astype(np.uint16)).save(data/'height.png')
     cells=overlay_cells(PACKAGE,tiles,KINDS,materials,weights(x,z).argmax(axis=-1),textures)
     used_edges = {(PACKAGE / ref).with_suffix('.png') for ref in textures}

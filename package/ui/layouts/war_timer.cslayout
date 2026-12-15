@@ -4,13 +4,13 @@ design_size = [1024, 768]
 [root]
 kind = "window"
 id = "war_timer"
-rect = [0, 0, 158, 34]
+rect = [0, 0, 208, 34]
 styles = ["keep_on_hide_all"]
 
 [[root.children]]
 kind = "window"
 id = "frame"
-rect = [0, 0, 158, 34]
+rect = [0, 0, 208, 34]
 
 [[root.children.children]]
 kind = "image"
@@ -22,14 +22,14 @@ uv = [534, 158, 547, 171]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [13, 0, 145, 13]
+rect = [13, 0, 195, 13]
 texture = "ui/skin/enamel.ktx2"
 uv = [547, 158, 695, 171]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [145, 0, 158, 13]
+rect = [195, 0, 208, 13]
 texture = "ui/skin/enamel.ktx2"
 uv = [695, 158, 708, 171]
 
@@ -43,14 +43,14 @@ uv = [534, 171, 547, 275]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [13, 13, 145, 21]
+rect = [13, 13, 195, 21]
 texture = "ui/skin/enamel.ktx2"
 uv = [547, 171, 695, 275]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [145, 13, 158, 21]
+rect = [195, 13, 208, 21]
 texture = "ui/skin/enamel.ktx2"
 uv = [695, 171, 708, 275]
 
@@ -64,29 +64,39 @@ uv = [534, 275, 547, 288]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [13, 21, 145, 34]
+rect = [13, 21, 195, 34]
 texture = "ui/skin/enamel.ktx2"
 uv = [547, 275, 695, 288]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [145, 21, 158, 34]
+rect = [195, 21, 208, 34]
 texture = "ui/skin/enamel.ktx2"
 uv = [695, 275, 708, 288]
 
-[[root.children.children]]
+[[root.children]]
 kind = "image"
-id = ""
-rect = [13, 13, 145, 25]
+id = "nation_image_1"
+rect = [15, 5, 39, 29]
 role = 0
 texture = "ui/skin/enamel.ktx2"
-uv = [859, 292, 1019, 340]
+uv = [234, 158, 292, 216]
+hidden = true
+
+[[root.children]]
+kind = "image"
+id = "nation_image_2"
+rect = [15, 5, 39, 29]
+role = 0
+texture = "ui/skin/enamel.ktx2"
+uv = [296, 158, 354, 216]
+hidden = true
 
 [[root.children]]
 kind = "text"
 id = "str_note"
-rect = [9, 4, 85, 30]
+rect = [45, 4, 125, 30]
 font = { role = "ui", size = 13 }
 text = { literal = "The Weir" }
 colour = 4294110427
@@ -97,28 +107,10 @@ single_line = true
 [[root.children]]
 kind = "text"
 id = "str_time"
-rect = [85, 4, 149, 30]
+rect = [128, 4, 192, 30]
 font = { role = "title", size = 15 }
 text = { literal = "" }
 colour = 4292920466
 align = "right"
 valign = "middle"
 single_line = true
-
-[[root.children]]
-kind = "image"
-id = "nation_image_1"
-rect = [632, 14, 663, 45]
-role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [234, 158, 292, 216]
-hidden = true
-
-[[root.children]]
-kind = "image"
-id = "nation_image_2"
-rect = [632, 14, 663, 45]
-role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [296, 158, 354, 216]
-hidden = true

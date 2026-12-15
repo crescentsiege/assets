@@ -1,0 +1,11 @@
+[[file]]
+path = "*"
+made_by = "script"
+script = "src/zones/spalls.py"
+command = ["python3", "src/zones/spalls.py", "sedge"]
+tools = ["Python 3.14.10", "NumPy 2.5.5", "Pillow 13.0.0"]
+seed = 41987
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
