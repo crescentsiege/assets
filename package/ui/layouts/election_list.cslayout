@@ -15,73 +15,73 @@ rect = [0, 0, 720, 482]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 13, 13]
-texture = "ui/skin/enamel.ktx2"
-uv = [534, 158, 547, 171]
+rect = [0, 0, 44, 44]
+texture = "ui/skin/night-brass.ktx2"
+uv = [214, 2, 258, 46]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [13, 0, 707, 13]
-texture = "ui/skin/enamel.ktx2"
-uv = [547, 158, 695, 171]
+rect = [44, 0, 676, 44]
+texture = "ui/skin/night-brass.ktx2"
+uv = [258, 2, 362, 46]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [707, 0, 720, 13]
-texture = "ui/skin/enamel.ktx2"
-uv = [695, 158, 708, 171]
+rect = [676, 0, 720, 44]
+texture = "ui/skin/night-brass.ktx2"
+uv = [362, 2, 406, 46]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 13, 13, 469]
-texture = "ui/skin/enamel.ktx2"
-uv = [534, 171, 547, 275]
+rect = [0, 44, 44, 438]
+texture = "ui/skin/night-brass.ktx2"
+uv = [214, 46, 258, 118]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [13, 13, 707, 469]
-texture = "ui/skin/enamel.ktx2"
-uv = [547, 171, 695, 275]
+rect = [44, 44, 676, 438]
+texture = "ui/skin/night-brass.ktx2"
+uv = [258, 46, 362, 118]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [707, 13, 720, 469]
-texture = "ui/skin/enamel.ktx2"
-uv = [695, 171, 708, 275]
+rect = [676, 44, 720, 438]
+texture = "ui/skin/night-brass.ktx2"
+uv = [362, 46, 406, 118]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 469, 13, 482]
-texture = "ui/skin/enamel.ktx2"
-uv = [534, 275, 547, 288]
+rect = [0, 438, 44, 482]
+texture = "ui/skin/night-brass.ktx2"
+uv = [214, 118, 258, 162]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [13, 469, 707, 482]
-texture = "ui/skin/enamel.ktx2"
-uv = [547, 275, 695, 288]
+rect = [44, 438, 676, 482]
+texture = "ui/skin/night-brass.ktx2"
+uv = [258, 118, 362, 162]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [707, 469, 720, 482]
-texture = "ui/skin/enamel.ktx2"
-uv = [695, 275, 708, 288]
+rect = [676, 438, 720, 482]
+texture = "ui/skin/night-brass.ktx2"
+uv = [362, 118, 406, 162]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [13, 13, 707, 66]
+rect = [28, 62, 692, 69]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [859, 292, 1019, 340]
+texture = "ui/skin/night-brass.ktx2"
+uv = [110, 462, 262, 469]
 
 [[root.children]]
 kind = "text"
@@ -89,7 +89,7 @@ id = "heading"
 rect = [48, 14, 634, 49]
 font = { role = "title", size = 23 }
 text = { literal = "Election candidates" }
-colour = 4292920466
+colour = 4294956683
 align = "left"
 valign = "middle"
 single_line = true
@@ -103,64 +103,64 @@ rect = [40, 64, 678, 398]
 kind = "image"
 id = ""
 rect = [0, 0, 3, 3]
-texture = "ui/skin/enamel.ktx2"
-uv = [2, 406, 5, 409]
+texture = "ui/skin/night-brass.ktx2"
+uv = [138, 214, 141, 217]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [3, 0, 635, 3]
-texture = "ui/skin/enamel.ktx2"
-uv = [5, 406, 127, 409]
+texture = "ui/skin/night-brass.ktx2"
+uv = [141, 214, 263, 217]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [635, 0, 638, 3]
-texture = "ui/skin/enamel.ktx2"
-uv = [127, 406, 130, 409]
+texture = "ui/skin/night-brass.ktx2"
+uv = [263, 214, 266, 217]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 3, 3, 331]
-texture = "ui/skin/enamel.ktx2"
-uv = [2, 409, 5, 467]
+texture = "ui/skin/night-brass.ktx2"
+uv = [138, 217, 141, 275]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [3, 3, 635, 331]
-texture = "ui/skin/enamel.ktx2"
-uv = [5, 409, 127, 467]
+texture = "ui/skin/night-brass.ktx2"
+uv = [141, 217, 263, 275]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [635, 3, 638, 331]
-texture = "ui/skin/enamel.ktx2"
-uv = [127, 409, 130, 467]
+texture = "ui/skin/night-brass.ktx2"
+uv = [263, 217, 266, 275]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 331, 3, 334]
-texture = "ui/skin/enamel.ktx2"
-uv = [2, 467, 5, 470]
+texture = "ui/skin/night-brass.ktx2"
+uv = [138, 275, 141, 278]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [3, 331, 635, 334]
-texture = "ui/skin/enamel.ktx2"
-uv = [5, 467, 127, 470]
+texture = "ui/skin/night-brass.ktx2"
+uv = [141, 275, 263, 278]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [635, 331, 638, 334]
-texture = "ui/skin/enamel.ktx2"
-uv = [127, 467, 130, 470]
+texture = "ui/skin/night-brass.ktx2"
+uv = [263, 275, 266, 278]
 
 [[root.children]]
 kind = "button"
@@ -173,32 +173,32 @@ kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [2, 2, 140, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [90, 288, 228, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 1
-texture = "ui/skin/enamel.ktx2"
-uv = [144, 2, 282, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [232, 288, 370, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 2
-texture = "ui/skin/enamel.ktx2"
-uv = [286, 2, 424, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [374, 288, 512, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 3
-texture = "ui/skin/enamel.ktx2"
-uv = [428, 2, 566, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [516, 288, 654, 324]
 
 [[root.children]]
 kind = "text"
@@ -206,7 +206,7 @@ id = "strid00"
 rect = [60, 69, 360, 100]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = false
@@ -217,7 +217,7 @@ id = "strclan00"
 rect = [367, 69, 647, 100]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = false
@@ -233,32 +233,32 @@ kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [2, 2, 140, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [90, 288, 228, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 1
-texture = "ui/skin/enamel.ktx2"
-uv = [144, 2, 282, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [232, 288, 370, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 2
-texture = "ui/skin/enamel.ktx2"
-uv = [286, 2, 424, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [374, 288, 512, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 3
-texture = "ui/skin/enamel.ktx2"
-uv = [428, 2, 566, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [516, 288, 654, 324]
 
 [[root.children]]
 kind = "text"
@@ -266,7 +266,7 @@ id = "strid01"
 rect = [60, 101, 360, 132]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = false
@@ -277,7 +277,7 @@ id = "strclan01"
 rect = [367, 101, 647, 132]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = false
@@ -293,32 +293,32 @@ kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [2, 2, 140, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [90, 288, 228, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 1
-texture = "ui/skin/enamel.ktx2"
-uv = [144, 2, 282, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [232, 288, 370, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 2
-texture = "ui/skin/enamel.ktx2"
-uv = [286, 2, 424, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [374, 288, 512, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 3
-texture = "ui/skin/enamel.ktx2"
-uv = [428, 2, 566, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [516, 288, 654, 324]
 
 [[root.children]]
 kind = "text"
@@ -326,7 +326,7 @@ id = "strid02"
 rect = [60, 133, 360, 164]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = false
@@ -337,7 +337,7 @@ id = "strclan02"
 rect = [367, 133, 647, 164]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = false
@@ -353,32 +353,32 @@ kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [2, 2, 140, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [90, 288, 228, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 1
-texture = "ui/skin/enamel.ktx2"
-uv = [144, 2, 282, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [232, 288, 370, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 2
-texture = "ui/skin/enamel.ktx2"
-uv = [286, 2, 424, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [374, 288, 512, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 3
-texture = "ui/skin/enamel.ktx2"
-uv = [428, 2, 566, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [516, 288, 654, 324]
 
 [[root.children]]
 kind = "text"
@@ -386,7 +386,7 @@ id = "strid03"
 rect = [60, 165, 360, 196]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = false
@@ -397,7 +397,7 @@ id = "strclan03"
 rect = [367, 165, 647, 196]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = false
@@ -413,32 +413,32 @@ kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [2, 2, 140, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [90, 288, 228, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 1
-texture = "ui/skin/enamel.ktx2"
-uv = [144, 2, 282, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [232, 288, 370, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 2
-texture = "ui/skin/enamel.ktx2"
-uv = [286, 2, 424, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [374, 288, 512, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 3
-texture = "ui/skin/enamel.ktx2"
-uv = [428, 2, 566, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [516, 288, 654, 324]
 
 [[root.children]]
 kind = "text"
@@ -446,7 +446,7 @@ id = "strid04"
 rect = [60, 197, 360, 228]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = false
@@ -457,7 +457,7 @@ id = "strclan04"
 rect = [367, 197, 647, 228]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = false
@@ -473,32 +473,32 @@ kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [2, 2, 140, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [90, 288, 228, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 1
-texture = "ui/skin/enamel.ktx2"
-uv = [144, 2, 282, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [232, 288, 370, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 2
-texture = "ui/skin/enamel.ktx2"
-uv = [286, 2, 424, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [374, 288, 512, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 3
-texture = "ui/skin/enamel.ktx2"
-uv = [428, 2, 566, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [516, 288, 654, 324]
 
 [[root.children]]
 kind = "text"
@@ -506,7 +506,7 @@ id = "strid05"
 rect = [60, 229, 360, 260]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = false
@@ -517,7 +517,7 @@ id = "strclan05"
 rect = [367, 229, 647, 260]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = false
@@ -533,32 +533,32 @@ kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [2, 2, 140, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [90, 288, 228, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 1
-texture = "ui/skin/enamel.ktx2"
-uv = [144, 2, 282, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [232, 288, 370, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 2
-texture = "ui/skin/enamel.ktx2"
-uv = [286, 2, 424, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [374, 288, 512, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 3
-texture = "ui/skin/enamel.ktx2"
-uv = [428, 2, 566, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [516, 288, 654, 324]
 
 [[root.children]]
 kind = "text"
@@ -566,7 +566,7 @@ id = "strid06"
 rect = [60, 261, 360, 292]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = false
@@ -577,7 +577,7 @@ id = "strclan06"
 rect = [367, 261, 647, 292]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = false
@@ -593,32 +593,32 @@ kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [2, 2, 140, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [90, 288, 228, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 1
-texture = "ui/skin/enamel.ktx2"
-uv = [144, 2, 282, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [232, 288, 370, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 2
-texture = "ui/skin/enamel.ktx2"
-uv = [286, 2, 424, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [374, 288, 512, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 3
-texture = "ui/skin/enamel.ktx2"
-uv = [428, 2, 566, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [516, 288, 654, 324]
 
 [[root.children]]
 kind = "text"
@@ -626,7 +626,7 @@ id = "strid07"
 rect = [60, 293, 360, 324]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = false
@@ -637,7 +637,7 @@ id = "strclan07"
 rect = [367, 293, 647, 324]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = false
@@ -653,32 +653,32 @@ kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [2, 2, 140, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [90, 288, 228, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 1
-texture = "ui/skin/enamel.ktx2"
-uv = [144, 2, 282, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [232, 288, 370, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 2
-texture = "ui/skin/enamel.ktx2"
-uv = [286, 2, 424, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [374, 288, 512, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 3
-texture = "ui/skin/enamel.ktx2"
-uv = [428, 2, 566, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [516, 288, 654, 324]
 
 [[root.children]]
 kind = "text"
@@ -686,7 +686,7 @@ id = "strid08"
 rect = [60, 325, 360, 356]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = false
@@ -697,7 +697,7 @@ id = "strclan08"
 rect = [367, 325, 647, 356]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = false
@@ -713,32 +713,32 @@ kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [2, 2, 140, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [90, 288, 228, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 1
-texture = "ui/skin/enamel.ktx2"
-uv = [144, 2, 282, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [232, 288, 370, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 2
-texture = "ui/skin/enamel.ktx2"
-uv = [286, 2, 424, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [374, 288, 512, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 620, 31]
 role = 3
-texture = "ui/skin/enamel.ktx2"
-uv = [428, 2, 566, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [516, 288, 654, 324]
 
 [[root.children]]
 kind = "text"
@@ -746,7 +746,7 @@ id = "strid09"
 rect = [60, 357, 360, 388]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = false
@@ -757,7 +757,7 @@ id = "strclan09"
 rect = [367, 357, 647, 388]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = false
@@ -773,32 +773,32 @@ kind = "image"
 id = ""
 rect = [0, 0, 190, 38]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [2, 2, 140, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [90, 288, 228, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 190, 38]
 role = 1
-texture = "ui/skin/enamel.ktx2"
-uv = [144, 2, 282, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [232, 288, 370, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 190, 38]
 role = 2
-texture = "ui/skin/enamel.ktx2"
-uv = [286, 2, 424, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [374, 288, 512, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 190, 38]
 role = 3
-texture = "ui/skin/enamel.ktx2"
-uv = [428, 2, 566, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [516, 288, 654, 324]
 
 [[root.children.children]]
 kind = "text"
@@ -806,7 +806,7 @@ id = "label"
 rect = [1, 0, 189, 38]
 font = { role = "ui", size = 14 }
 text = { literal = "Vote" }
-colour = 4294110427
+colour = 4294966254
 align = "centre"
 valign = "middle"
 single_line = true
@@ -822,32 +822,32 @@ kind = "image"
 id = ""
 rect = [0, 0, 190, 38]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [2, 2, 140, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [90, 288, 228, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 190, 38]
 role = 1
-texture = "ui/skin/enamel.ktx2"
-uv = [144, 2, 282, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [232, 288, 370, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 190, 38]
 role = 2
-texture = "ui/skin/enamel.ktx2"
-uv = [286, 2, 424, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [374, 288, 512, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 190, 38]
 role = 3
-texture = "ui/skin/enamel.ktx2"
-uv = [428, 2, 566, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [516, 288, 654, 324]
 
 [[root.children.children]]
 kind = "text"
@@ -855,7 +855,7 @@ id = "label"
 rect = [1, 0, 189, 38]
 font = { role = "ui", size = 14 }
 text = { literal = "Close" }
-colour = 4294110427
+colour = 4294966254
 align = "centre"
 valign = "middle"
 single_line = true
@@ -865,8 +865,8 @@ kind = "image"
 id = "nation_image_1"
 rect = [644, 16, 675, 47]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [234, 158, 292, 216]
+texture = "ui/skin/night-brass.ktx2"
+uv = [270, 214, 328, 272]
 hidden = true
 
 [[root.children]]
@@ -874,6 +874,6 @@ kind = "image"
 id = "nation_image_2"
 rect = [644, 16, 675, 47]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [296, 158, 354, 216]
+texture = "ui/skin/night-brass.ktx2"
+uv = [332, 214, 390, 272]
 hidden = true

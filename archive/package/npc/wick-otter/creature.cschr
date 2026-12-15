@@ -1,0 +1,13 @@
+skeleton = "npc/wick-otter/creature.skel.glb"
+timeline = "npc/wick-otter/base.timeline.glb"
+clips = "npc/wick-otter/base.csclips"
+
+[lod]
+thresholds = [[11.88519, 22.28473, 44.56945, 89.1389]]
+
+[parts]
+upper = "npc/wick-otter/body.part.glb"
+head = "npc/wick-otter/head.part.glb"
+lower = "npc/wick-otter/lower.part.glb"
+hands = "npc/wick-otter/hands.part.glb"
+feet = "npc/wick-otter/feet.part.glb"

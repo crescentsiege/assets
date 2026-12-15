@@ -1,0 +1,20 @@
+[[row]]
+id = 1
+card = 1
+stars = 1
+title = "quay.card.reed"
+text = "quay.card.reed.text"
+
+[[row]]
+id = 2
+card = 2
+stars = 2
+title = "quay.card.lantern"
+text = "quay.card.lantern.text"
+
+[[row]]
+id = 3
+card = 3
+stars = 3
+title = "quay.card.floodgate"
+text = "quay.card.floodgate.text"

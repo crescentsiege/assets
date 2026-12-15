@@ -578,8 +578,8 @@ stack_max = 100000
 
 [[row]]
 id = 410
-name = "item.reed_spur.name"
-icon = "ui/icons/reed-spur.ktx2"
+name = "vale.silk"
+icon = "ui/twinlight/silk.ktx2"
 category = "other"
 stack_max = 25
 price = 4
@@ -618,16 +618,16 @@ price = 4
 
 [[row]]
 id = 415
-name = "item.scree_horn.name"
-icon = "ui/icons/scree-horn.ktx2"
+name = "vale.pin"
+icon = "ui/twinlight/pin.ktx2"
 category = "other"
 stack_max = 25
 price = 4
 
 [[row]]
 id = 416
-name = "item.warden_shard.name"
-icon = "ui/icons/warden-shard.ktx2"
+name = "vale.clapper"
+icon = "ui/twinlight/clapper.ktx2"
 category = "other"
 stack_max = 25
 price = 4
@@ -1923,274 +1923,274 @@ weight = 11
 
 [[row]]
 id = 1316
-name = "chalk.issue.cutwatch_upper"
+name = "vale.kit1316"
 icon = "ui/icons/river-patrol/cutwatch-upper.ktx2"
 model = 1316
 category = "armour"
 slots = [2]
-grade = 3
-level_min = 11
+grade = 1
+level_min = 5
 classes = [1, 5]
 races = [1, 2, 3, 4]
-price = 46
+price = 17
 weight = 7
-durability_max = 84
-defence = 18
+durability_max = 60
+defence = 9
 struck_sound = 313
 
 [[row]]
 id = 1317
-name = "chalk.issue.cutwatch_lower"
+name = "vale.kit1317"
 icon = "ui/icons/river-patrol/cutwatch-lower.ktx2"
 model = 1317
 category = "armour"
 slots = [3]
-grade = 3
-level_min = 11
+grade = 1
+level_min = 5
 classes = [1, 5]
 races = [1, 2, 3, 4]
-price = 39
+price = 16
 weight = 7
-durability_max = 84
-defence = 16
+durability_max = 60
+defence = 8
 struck_sound = 313
 
 [[row]]
 id = 1318
-name = "chalk.issue.tileward_upper"
+name = "vale.kit1318"
 icon = "ui/icons/river-patrol/tileward-upper.ktx2"
 model = 1318
 category = "armour"
 slots = [2]
-grade = 3
-level_min = 11
+grade = 1
+level_min = 5
 classes = [1, 5]
 races = [5, 6, 7, 8]
-price = 46
+price = 17
 weight = 7
-durability_max = 84
-defence = 18
+durability_max = 60
+defence = 9
 struck_sound = 313
 
 [[row]]
 id = 1319
-name = "chalk.issue.tileward_lower"
+name = "vale.kit1319"
 icon = "ui/icons/river-patrol/tileward-lower.ktx2"
 model = 1319
 category = "armour"
 slots = [3]
-grade = 3
-level_min = 11
+grade = 1
+level_min = 5
 classes = [1, 5]
 races = [5, 6, 7, 8]
-price = 39
+price = 16
 weight = 7
-durability_max = 84
-defence = 16
+durability_max = 60
+defence = 8
 struck_sound = 313
 
 [[row]]
 id = 1320
-name = "chalk.issue.ledge_strider_upper"
+name = "vale.kit1320"
 icon = "ui/icons/river-patrol/ledge-strider-upper.ktx2"
 model = 1320
 category = "armour"
 slots = [2]
-grade = 3
-level_min = 11
+grade = 1
+level_min = 5
 classes = [2, 6]
 races = [1, 2, 3, 4]
-price = 46
+price = 17
 weight = 7
-durability_max = 84
-defence = 17
+durability_max = 60
+defence = 8
 struck_sound = 313
 
 [[row]]
 id = 1321
-name = "chalk.issue.ledge_strider_lower"
+name = "vale.kit1321"
 icon = "ui/icons/river-patrol/ledge-strider-lower.ktx2"
 model = 1321
 category = "armour"
 slots = [3]
-grade = 3
-level_min = 11
+grade = 1
+level_min = 5
 classes = [2, 6]
 races = [1, 2, 3, 4]
-price = 39
+price = 16
 weight = 7
-durability_max = 84
-defence = 15
+durability_max = 60
+defence = 7
 struck_sound = 313
 
 [[row]]
 id = 1322
-name = "chalk.issue.flint_runner_upper"
+name = "vale.kit1322"
 icon = "ui/icons/river-patrol/flint-runner-upper.ktx2"
 model = 1322
 category = "armour"
 slots = [2]
-grade = 3
-level_min = 11
+grade = 1
+level_min = 5
 classes = [2, 6]
 races = [5, 6, 7, 8]
-price = 46
+price = 17
 weight = 7
-durability_max = 84
-defence = 17
+durability_max = 60
+defence = 8
 struck_sound = 313
 
 [[row]]
 id = 1323
-name = "chalk.issue.flint_runner_lower"
+name = "vale.kit1323"
 icon = "ui/icons/river-patrol/flint-runner-lower.ktx2"
 model = 1323
 category = "armour"
 slots = [3]
-grade = 3
-level_min = 11
+grade = 1
+level_min = 5
 classes = [2, 6]
 races = [5, 6, 7, 8]
-price = 39
+price = 16
 weight = 7
-durability_max = 84
-defence = 15
+durability_max = 60
+defence = 7
 struck_sound = 313
 
 [[row]]
 id = 1324
-name = "chalk.issue.bar_reader_upper"
+name = "vale.kit1324"
 icon = "ui/icons/river-patrol/bar-reader-upper.ktx2"
 model = 1324
 category = "armour"
 slots = [2]
-grade = 3
-level_min = 11
+grade = 1
+level_min = 5
 classes = [3, 7]
 races = [1, 2, 3, 4]
-price = 46
+price = 17
 weight = 7
-durability_max = 84
-defence = 17
+durability_max = 60
+defence = 8
 struck_sound = 313
 
 [[row]]
 id = 1325
-name = "chalk.issue.bar_reader_lower"
+name = "vale.kit1325"
 icon = "ui/icons/river-patrol/bar-reader-lower.ktx2"
 model = 1325
 category = "armour"
 slots = [3]
-grade = 3
-level_min = 11
+grade = 1
+level_min = 5
 classes = [3, 7]
 races = [1, 2, 3, 4]
-price = 39
+price = 16
 weight = 7
-durability_max = 84
-defence = 15
+durability_max = 60
+defence = 7
 struck_sound = 313
 
 [[row]]
 id = 1326
-name = "chalk.issue.sun_fulcrum_upper"
+name = "vale.kit1326"
 icon = "ui/icons/river-patrol/sun-fulcrum-upper.ktx2"
 model = 1326
 category = "armour"
 slots = [2]
-grade = 3
-level_min = 11
+grade = 1
+level_min = 5
 classes = [3, 7]
 races = [5, 6, 7, 8]
-price = 46
+price = 17
 weight = 7
-durability_max = 84
-defence = 17
+durability_max = 60
+defence = 8
 struck_sound = 313
 
 [[row]]
 id = 1327
-name = "chalk.issue.sun_fulcrum_lower"
+name = "vale.kit1327"
 icon = "ui/icons/river-patrol/sun-fulcrum-lower.ktx2"
 model = 1327
 category = "armour"
 slots = [3]
-grade = 3
-level_min = 11
+grade = 1
+level_min = 5
 classes = [3, 7]
 races = [5, 6, 7, 8]
-price = 39
+price = 16
 weight = 7
-durability_max = 84
-defence = 15
+durability_max = 60
+defence = 7
 struck_sound = 313
 
 [[row]]
 id = 1328
-name = "chalk.issue.white_cantor_upper"
+name = "vale.kit1328"
 icon = "ui/icons/river-patrol/white-cantor-upper.ktx2"
 model = 1328
 category = "armour"
 slots = [2]
-grade = 3
-level_min = 11
+grade = 1
+level_min = 5
 classes = [4, 8]
 races = [1, 2, 3, 4]
-price = 46
+price = 17
 weight = 7
-durability_max = 84
-defence = 17
+durability_max = 60
+defence = 8
 struck_sound = 313
 
 [[row]]
 id = 1329
-name = "chalk.issue.white_cantor_lower"
+name = "vale.kit1329"
 icon = "ui/icons/river-patrol/white-cantor-lower.ktx2"
 model = 1329
 category = "armour"
 slots = [3]
-grade = 3
-level_min = 11
+grade = 1
+level_min = 5
 classes = [4, 8]
 races = [1, 2, 3, 4]
-price = 39
+price = 16
 weight = 7
-durability_max = 84
-defence = 15
+durability_max = 60
+defence = 7
 struck_sound = 313
 
 [[row]]
 id = 1330
-name = "chalk.issue.dawn_scale_upper"
+name = "vale.kit1330"
 icon = "ui/icons/river-patrol/dawn-scale-upper.ktx2"
 model = 1330
 category = "armour"
 slots = [2]
-grade = 3
-level_min = 11
+grade = 1
+level_min = 5
 classes = [4, 8]
 races = [5, 6, 7, 8]
-price = 46
+price = 17
 weight = 7
-durability_max = 84
-defence = 17
+durability_max = 60
+defence = 8
 struck_sound = 313
 
 [[row]]
 id = 1331
-name = "chalk.issue.dawn_scale_lower"
+name = "vale.kit1331"
 icon = "ui/icons/river-patrol/dawn-scale-lower.ktx2"
 model = 1331
 category = "armour"
 slots = [3]
-grade = 3
-level_min = 11
+grade = 1
+level_min = 5
 classes = [4, 8]
 races = [5, 6, 7, 8]
-price = 39
+price = 16
 weight = 7
-durability_max = 84
-defence = 15
+durability_max = 60
+defence = 7
 struck_sound = 313
 
 [[row]]

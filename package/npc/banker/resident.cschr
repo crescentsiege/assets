@@ -4,7 +4,7 @@ clips = "npc/banker/base.csclips"
 collision = "npc/banker/pick.part.glb"
 
 [lod]
-thresholds = [[10.11804, 18.97133, 37.94266, 75.88532]]
+thresholds = [[25.29511, 48.0607, 86.00336, 145.44686]]
 
 [parts]
 upper = "npc/banker/upper.part.glb"

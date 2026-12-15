@@ -1,0 +1,140 @@
+format = 1
+design_size = [1024, 768]
+
+[root]
+kind = "window"
+id = "stall_board"
+rect = [0, 0, 248, 66]
+styles = ["never_focus"]
+
+[[root.children]]
+kind = "window"
+id = ""
+rect = [0, 0, 248, 66]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 13, 13]
+texture = "ui/skin/night-brass.ktx2"
+uv = [410, 2, 423, 15]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 0, 235, 13]
+texture = "ui/skin/night-brass.ktx2"
+uv = [423, 2, 571, 15]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [235, 0, 248, 13]
+texture = "ui/skin/night-brass.ktx2"
+uv = [571, 2, 584, 15]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 13, 13, 53]
+texture = "ui/skin/night-brass.ktx2"
+uv = [410, 15, 423, 119]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 13, 235, 53]
+texture = "ui/skin/night-brass.ktx2"
+uv = [423, 15, 571, 119]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [235, 13, 248, 53]
+texture = "ui/skin/night-brass.ktx2"
+uv = [571, 15, 584, 119]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 53, 13, 66]
+texture = "ui/skin/night-brass.ktx2"
+uv = [410, 119, 423, 132]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 53, 235, 66]
+texture = "ui/skin/night-brass.ktx2"
+uv = [423, 119, 571, 132]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [235, 53, 248, 66]
+texture = "ui/skin/night-brass.ktx2"
+uv = [571, 119, 584, 132]
+
+[[root.children]]
+kind = "image"
+id = ""
+rect = [12, 19, 40, 47]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [270, 214, 328, 272]
+
+[[root.children]]
+kind = "area"
+id = "good_0"
+rect = [49, 11, 92, 54]
+area_kind = "board"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 43, 43]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children]]
+kind = "area"
+id = "good_1"
+rect = [96, 11, 139, 54]
+area_kind = "board"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 43, 43]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children]]
+kind = "area"
+id = "good_2"
+rect = [143, 11, 186, 54]
+area_kind = "board"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 43, 43]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children]]
+kind = "area"
+id = "good_3"
+rect = [190, 11, 233, 54]
+area_kind = "board"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 43, 43]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]

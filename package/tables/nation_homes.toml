@@ -1,13 +1,13 @@
 [[row]]
 id = 1
 nation = 1
-zone = 9
-area = [83.2, 91.2, 84.1, 92.1]
-heading = 1.1
+zone = 1
+area = [253.6, 243.6, 254.4, 244.4]
+heading = 0.0
 
 [[row]]
 id = 2
 nation = 2
-zone = 10
-area = [96.2, 87.2, 97.1, 88.1]
-heading = 1.1
+zone = 1
+area = [257.6, 243.6, 258.4, 244.4]
+heading = 0.0

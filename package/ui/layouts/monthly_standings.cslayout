@@ -14,73 +14,73 @@ rect = [0, 0, 916, 457]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 13, 13]
-texture = "ui/skin/enamel.ktx2"
-uv = [534, 158, 547, 171]
+rect = [0, 0, 44, 44]
+texture = "ui/skin/night-brass.ktx2"
+uv = [214, 2, 258, 46]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [13, 0, 903, 13]
-texture = "ui/skin/enamel.ktx2"
-uv = [547, 158, 695, 171]
+rect = [44, 0, 872, 44]
+texture = "ui/skin/night-brass.ktx2"
+uv = [258, 2, 362, 46]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [903, 0, 916, 13]
-texture = "ui/skin/enamel.ktx2"
-uv = [695, 158, 708, 171]
+rect = [872, 0, 916, 44]
+texture = "ui/skin/night-brass.ktx2"
+uv = [362, 2, 406, 46]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 13, 13, 444]
-texture = "ui/skin/enamel.ktx2"
-uv = [534, 171, 547, 275]
+rect = [0, 44, 44, 413]
+texture = "ui/skin/night-brass.ktx2"
+uv = [214, 46, 258, 118]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [13, 13, 903, 444]
-texture = "ui/skin/enamel.ktx2"
-uv = [547, 171, 695, 275]
+rect = [44, 44, 872, 413]
+texture = "ui/skin/night-brass.ktx2"
+uv = [258, 46, 362, 118]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [903, 13, 916, 444]
-texture = "ui/skin/enamel.ktx2"
-uv = [695, 171, 708, 275]
+rect = [872, 44, 916, 413]
+texture = "ui/skin/night-brass.ktx2"
+uv = [362, 46, 406, 118]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 444, 13, 457]
-texture = "ui/skin/enamel.ktx2"
-uv = [534, 275, 547, 288]
+rect = [0, 413, 44, 457]
+texture = "ui/skin/night-brass.ktx2"
+uv = [214, 118, 258, 162]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [13, 444, 903, 457]
-texture = "ui/skin/enamel.ktx2"
-uv = [547, 275, 695, 288]
+rect = [44, 413, 872, 457]
+texture = "ui/skin/night-brass.ktx2"
+uv = [258, 118, 362, 162]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [903, 444, 916, 457]
-texture = "ui/skin/enamel.ktx2"
-uv = [695, 275, 708, 288]
+rect = [872, 413, 916, 457]
+texture = "ui/skin/night-brass.ktx2"
+uv = [362, 118, 406, 162]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [13, 13, 903, 58]
+rect = [28, 54, 888, 61]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [859, 292, 1019, 340]
+texture = "ui/skin/night-brass.ktx2"
+uv = [110, 462, 262, 469]
 
 [[root.children]]
 kind = "text"
@@ -88,7 +88,7 @@ id = "heading"
 rect = [48, 11, 868, 44]
 font = { role = "title", size = 20 }
 text = { literal = "This month’s honours" }
-colour = 4292920466
+colour = 4294956683
 align = "left"
 valign = "middle"
 single_line = true
@@ -104,7 +104,7 @@ id = ""
 rect = [13, 6, 409, 37]
 font = { role = "title", size = 17 }
 text = { literal = "Lunar Accord" }
-colour = 4292920466
+colour = 4294956683
 align = "left"
 valign = "middle"
 single_line = true
@@ -118,64 +118,64 @@ rect = [0, 46, 427, 353]
 kind = "image"
 id = ""
 rect = [0, 0, 3, 3]
-texture = "ui/skin/enamel.ktx2"
-uv = [2, 406, 5, 409]
+texture = "ui/skin/night-brass.ktx2"
+uv = [138, 214, 141, 217]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
 rect = [3, 0, 424, 3]
-texture = "ui/skin/enamel.ktx2"
-uv = [5, 406, 127, 409]
+texture = "ui/skin/night-brass.ktx2"
+uv = [141, 214, 263, 217]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
 rect = [424, 0, 427, 3]
-texture = "ui/skin/enamel.ktx2"
-uv = [127, 406, 130, 409]
+texture = "ui/skin/night-brass.ktx2"
+uv = [263, 214, 266, 217]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
 rect = [0, 3, 3, 304]
-texture = "ui/skin/enamel.ktx2"
-uv = [2, 409, 5, 467]
+texture = "ui/skin/night-brass.ktx2"
+uv = [138, 217, 141, 275]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
 rect = [3, 3, 424, 304]
-texture = "ui/skin/enamel.ktx2"
-uv = [5, 409, 127, 467]
+texture = "ui/skin/night-brass.ktx2"
+uv = [141, 217, 263, 275]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
 rect = [424, 3, 427, 304]
-texture = "ui/skin/enamel.ktx2"
-uv = [127, 409, 130, 467]
+texture = "ui/skin/night-brass.ktx2"
+uv = [263, 217, 266, 275]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
 rect = [0, 304, 3, 307]
-texture = "ui/skin/enamel.ktx2"
-uv = [2, 467, 5, 470]
+texture = "ui/skin/night-brass.ktx2"
+uv = [138, 275, 141, 278]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
 rect = [3, 304, 424, 307]
-texture = "ui/skin/enamel.ktx2"
-uv = [5, 467, 127, 470]
+texture = "ui/skin/night-brass.ktx2"
+uv = [141, 275, 263, 278]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
 rect = [424, 304, 427, 307]
-texture = "ui/skin/enamel.ktx2"
-uv = [127, 467, 130, 470]
+texture = "ui/skin/night-brass.ktx2"
+uv = [263, 275, 266, 278]
 
 [[root.children.children]]
 kind = "text"
@@ -183,7 +183,7 @@ id = "accord_place_0"
 rect = [9, 54, 39, 78]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -202,7 +202,7 @@ id = "accord_name_0"
 rect = [74, 54, 204, 78]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -213,7 +213,7 @@ id = "accord_clan_0"
 rect = [210, 54, 332, 78]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -224,7 +224,7 @@ id = "accord_score_0"
 rect = [340, 54, 417, 78]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "right"
 valign = "middle"
 single_line = true
@@ -235,7 +235,7 @@ id = "accord_place_1"
 rect = [9, 85, 39, 109]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -254,7 +254,7 @@ id = "accord_name_1"
 rect = [74, 85, 204, 109]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -265,7 +265,7 @@ id = "accord_clan_1"
 rect = [210, 85, 332, 109]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -276,7 +276,7 @@ id = "accord_score_1"
 rect = [340, 85, 417, 109]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "right"
 valign = "middle"
 single_line = true
@@ -287,7 +287,7 @@ id = "accord_place_2"
 rect = [9, 116, 39, 140]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -306,7 +306,7 @@ id = "accord_name_2"
 rect = [74, 116, 204, 140]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -317,7 +317,7 @@ id = "accord_clan_2"
 rect = [210, 116, 332, 140]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -328,7 +328,7 @@ id = "accord_score_2"
 rect = [340, 116, 417, 140]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "right"
 valign = "middle"
 single_line = true
@@ -339,7 +339,7 @@ id = "accord_place_3"
 rect = [9, 147, 39, 171]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -358,7 +358,7 @@ id = "accord_name_3"
 rect = [74, 147, 204, 171]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -369,7 +369,7 @@ id = "accord_clan_3"
 rect = [210, 147, 332, 171]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -380,7 +380,7 @@ id = "accord_score_3"
 rect = [340, 147, 417, 171]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "right"
 valign = "middle"
 single_line = true
@@ -391,7 +391,7 @@ id = "accord_place_4"
 rect = [9, 178, 39, 202]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -410,7 +410,7 @@ id = "accord_name_4"
 rect = [74, 178, 204, 202]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -421,7 +421,7 @@ id = "accord_clan_4"
 rect = [210, 178, 332, 202]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -432,7 +432,7 @@ id = "accord_score_4"
 rect = [340, 178, 417, 202]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "right"
 valign = "middle"
 single_line = true
@@ -443,7 +443,7 @@ id = "accord_place_5"
 rect = [9, 209, 39, 233]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -462,7 +462,7 @@ id = "accord_name_5"
 rect = [74, 209, 204, 233]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -473,7 +473,7 @@ id = "accord_clan_5"
 rect = [210, 209, 332, 233]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -484,7 +484,7 @@ id = "accord_score_5"
 rect = [340, 209, 417, 233]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "right"
 valign = "middle"
 single_line = true
@@ -495,7 +495,7 @@ id = "accord_place_6"
 rect = [9, 240, 39, 264]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -514,7 +514,7 @@ id = "accord_name_6"
 rect = [74, 240, 204, 264]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -525,7 +525,7 @@ id = "accord_clan_6"
 rect = [210, 240, 332, 264]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -536,7 +536,7 @@ id = "accord_score_6"
 rect = [340, 240, 417, 264]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "right"
 valign = "middle"
 single_line = true
@@ -547,7 +547,7 @@ id = "accord_place_7"
 rect = [9, 271, 39, 295]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -566,7 +566,7 @@ id = "accord_name_7"
 rect = [74, 271, 204, 295]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -577,7 +577,7 @@ id = "accord_clan_7"
 rect = [210, 271, 332, 295]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -588,7 +588,7 @@ id = "accord_score_7"
 rect = [340, 271, 417, 295]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "right"
 valign = "middle"
 single_line = true
@@ -599,7 +599,7 @@ id = "accord_place_8"
 rect = [9, 317, 39, 341]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -618,7 +618,7 @@ id = "accord_name_8"
 rect = [74, 317, 204, 341]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -629,7 +629,7 @@ id = "accord_clan_8"
 rect = [210, 317, 332, 341]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -640,7 +640,7 @@ id = "accord_score_8"
 rect = [340, 317, 417, 341]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "right"
 valign = "middle"
 single_line = true
@@ -656,7 +656,7 @@ id = ""
 rect = [13, 6, 409, 37]
 font = { role = "title", size = 17 }
 text = { literal = "Solar Dominion" }
-colour = 4292920466
+colour = 4294956683
 align = "left"
 valign = "middle"
 single_line = true
@@ -670,64 +670,64 @@ rect = [0, 46, 427, 353]
 kind = "image"
 id = ""
 rect = [0, 0, 3, 3]
-texture = "ui/skin/enamel.ktx2"
-uv = [2, 406, 5, 409]
+texture = "ui/skin/night-brass.ktx2"
+uv = [138, 214, 141, 217]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
 rect = [3, 0, 424, 3]
-texture = "ui/skin/enamel.ktx2"
-uv = [5, 406, 127, 409]
+texture = "ui/skin/night-brass.ktx2"
+uv = [141, 214, 263, 217]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
 rect = [424, 0, 427, 3]
-texture = "ui/skin/enamel.ktx2"
-uv = [127, 406, 130, 409]
+texture = "ui/skin/night-brass.ktx2"
+uv = [263, 214, 266, 217]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
 rect = [0, 3, 3, 304]
-texture = "ui/skin/enamel.ktx2"
-uv = [2, 409, 5, 467]
+texture = "ui/skin/night-brass.ktx2"
+uv = [138, 217, 141, 275]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
 rect = [3, 3, 424, 304]
-texture = "ui/skin/enamel.ktx2"
-uv = [5, 409, 127, 467]
+texture = "ui/skin/night-brass.ktx2"
+uv = [141, 217, 263, 275]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
 rect = [424, 3, 427, 304]
-texture = "ui/skin/enamel.ktx2"
-uv = [127, 409, 130, 467]
+texture = "ui/skin/night-brass.ktx2"
+uv = [263, 217, 266, 275]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
 rect = [0, 304, 3, 307]
-texture = "ui/skin/enamel.ktx2"
-uv = [2, 467, 5, 470]
+texture = "ui/skin/night-brass.ktx2"
+uv = [138, 275, 141, 278]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
 rect = [3, 304, 424, 307]
-texture = "ui/skin/enamel.ktx2"
-uv = [5, 467, 127, 470]
+texture = "ui/skin/night-brass.ktx2"
+uv = [141, 275, 263, 278]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
 rect = [424, 304, 427, 307]
-texture = "ui/skin/enamel.ktx2"
-uv = [127, 467, 130, 470]
+texture = "ui/skin/night-brass.ktx2"
+uv = [263, 275, 266, 278]
 
 [[root.children.children]]
 kind = "text"
@@ -735,7 +735,7 @@ id = "dominion_place_0"
 rect = [9, 54, 39, 78]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -754,7 +754,7 @@ id = "dominion_name_0"
 rect = [74, 54, 204, 78]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -765,7 +765,7 @@ id = "dominion_clan_0"
 rect = [210, 54, 332, 78]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -776,7 +776,7 @@ id = "dominion_score_0"
 rect = [340, 54, 417, 78]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "right"
 valign = "middle"
 single_line = true
@@ -787,7 +787,7 @@ id = "dominion_place_1"
 rect = [9, 85, 39, 109]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -806,7 +806,7 @@ id = "dominion_name_1"
 rect = [74, 85, 204, 109]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -817,7 +817,7 @@ id = "dominion_clan_1"
 rect = [210, 85, 332, 109]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -828,7 +828,7 @@ id = "dominion_score_1"
 rect = [340, 85, 417, 109]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "right"
 valign = "middle"
 single_line = true
@@ -839,7 +839,7 @@ id = "dominion_place_2"
 rect = [9, 116, 39, 140]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -858,7 +858,7 @@ id = "dominion_name_2"
 rect = [74, 116, 204, 140]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -869,7 +869,7 @@ id = "dominion_clan_2"
 rect = [210, 116, 332, 140]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -880,7 +880,7 @@ id = "dominion_score_2"
 rect = [340, 116, 417, 140]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "right"
 valign = "middle"
 single_line = true
@@ -891,7 +891,7 @@ id = "dominion_place_3"
 rect = [9, 147, 39, 171]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -910,7 +910,7 @@ id = "dominion_name_3"
 rect = [74, 147, 204, 171]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -921,7 +921,7 @@ id = "dominion_clan_3"
 rect = [210, 147, 332, 171]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -932,7 +932,7 @@ id = "dominion_score_3"
 rect = [340, 147, 417, 171]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "right"
 valign = "middle"
 single_line = true
@@ -943,7 +943,7 @@ id = "dominion_place_4"
 rect = [9, 178, 39, 202]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -962,7 +962,7 @@ id = "dominion_name_4"
 rect = [74, 178, 204, 202]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -973,7 +973,7 @@ id = "dominion_clan_4"
 rect = [210, 178, 332, 202]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -984,7 +984,7 @@ id = "dominion_score_4"
 rect = [340, 178, 417, 202]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "right"
 valign = "middle"
 single_line = true
@@ -995,7 +995,7 @@ id = "dominion_place_5"
 rect = [9, 209, 39, 233]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -1014,7 +1014,7 @@ id = "dominion_name_5"
 rect = [74, 209, 204, 233]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -1025,7 +1025,7 @@ id = "dominion_clan_5"
 rect = [210, 209, 332, 233]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -1036,7 +1036,7 @@ id = "dominion_score_5"
 rect = [340, 209, 417, 233]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "right"
 valign = "middle"
 single_line = true
@@ -1047,7 +1047,7 @@ id = "dominion_place_6"
 rect = [9, 240, 39, 264]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -1066,7 +1066,7 @@ id = "dominion_name_6"
 rect = [74, 240, 204, 264]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -1077,7 +1077,7 @@ id = "dominion_clan_6"
 rect = [210, 240, 332, 264]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -1088,7 +1088,7 @@ id = "dominion_score_6"
 rect = [340, 240, 417, 264]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "right"
 valign = "middle"
 single_line = true
@@ -1099,7 +1099,7 @@ id = "dominion_place_7"
 rect = [9, 271, 39, 295]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -1118,7 +1118,7 @@ id = "dominion_name_7"
 rect = [74, 271, 204, 295]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -1129,7 +1129,7 @@ id = "dominion_clan_7"
 rect = [210, 271, 332, 295]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -1140,7 +1140,7 @@ id = "dominion_score_7"
 rect = [340, 271, 417, 295]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "right"
 valign = "middle"
 single_line = true
@@ -1151,7 +1151,7 @@ id = "dominion_place_8"
 rect = [9, 317, 39, 341]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -1170,7 +1170,7 @@ id = "dominion_name_8"
 rect = [74, 317, 204, 341]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -1181,7 +1181,7 @@ id = "dominion_clan_8"
 rect = [210, 317, 332, 341]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
@@ -1192,7 +1192,7 @@ id = "dominion_score_8"
 rect = [340, 317, 417, 341]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "right"
 valign = "middle"
 single_line = true

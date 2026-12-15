@@ -7,7 +7,7 @@ lower = { first = 1, last = 7 }
 upper = { first = 8, last = 23 }
 
 [lod]
-thresholds = [[9.99579, 18.7421, 37.4842, 74.96839]]
+thresholds = [[24.98946, 47.47998, 84.96418, 143.68942]]
 
 [parts]
 upper = "chr/lunar_human_m/wickwarden/upper.part.glb"

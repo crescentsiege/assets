@@ -67,7 +67,7 @@ def progressive(glb,levels):
     for (v0,i0),(v1,i1) in zip(levels,levels[1:]):
         steps.extend((i1-i0,v1-v0,0,0,0,0))
     for index,(vertices,_) in enumerate(reversed(levels)):
-        threshold=45.0+index*72.0/(len(levels)-1)
+        threshold=72.0+index*96.0/(len(levels)-1)
         distances.extend((struct.unpack("<I",struct.pack("<f",threshold))[0],vertices))
     return {"min_vertices":levels[0][0],"min_indices":levels[0][1],
             "steps":glb.accessor(((v,) for v in steps),"SCALAR",5125),

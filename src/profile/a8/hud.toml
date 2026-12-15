@@ -147,7 +147,27 @@ route = "info"
 filter_toggle = "filter_system"
 colour = 0xffceddd1
 
-# Keep the experience strip within the travel panel beside the centred hotkeys.
+[chat]
+entry_controls = ["edit0"]
+drag_handles = [{ control = "text0", views = [0, 1] }]
+snap = 10.0
+stretch = ["text0", "text_message", "base_area", "glass"]
+views = [{}, { hide = ["base_area", "base_chat", "base_msgwnd"] }, { output_only = true, fade = true }, { hidden = true }]
+tabs = [
+    { button = "tab_all", channels = ["say", "shout", "whisper", "nation", "gm"] },
+    { button = "tab_say", channels = ["say"] },
+    { button = "tab_shout", channels = ["shout"] },
+    { button = "tab_whisper", channels = ["whisper"] },
+    { button = "tab_nation", channels = ["nation"] }
+]
+
+[info]
+drag_handles = [{ control = "text_message", views = [0, 1] }]
+snap = 10.0
+dock = 10.0
+max_width = 0.6
+
+# Keep the experience strip within the travel panel above the hotkeys.
 [windows.task_bar.ids]
 base_right = ""
 btn_00 = "base_menu/btn_menu"

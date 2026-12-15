@@ -1,0 +1,28 @@
+[fam.window]
+page_offset = [16, 106]
+
+[fam.vitals]
+anchor = { window = "hp_bar", control = "familiar_anchor" }
+satiety = "{value:.0}%"
+
+[fam.stance_names]
+assist = "fam.stance_names.assist"
+protect = "fam.stance_names.protect"
+loot = "fam.stance_names.loot"
+hide = "fam.stance_names.hide"
+guard = "fam.stance_names.guard"
+hold = "fam.stance_names.hold"
+watch = "fam.stance_names.watch"
+formation = "fam.stance_names.formation"
+rest = "fam.stance_names.rest"
+
+[fam.stance_lines]
+assist = "fam.stance_lines.assist"
+protect = "fam.stance_lines.protect"
+loot = "fam.stance_lines.loot"
+hide = "fam.stance_lines.hide"
+guard = "fam.stance_lines.guard"
+hold = "fam.stance_lines.hold"
+watch = "fam.stance_lines.watch"
+formation = "fam.stance_lines.formation"
+rest = "fam.stance_lines.rest"

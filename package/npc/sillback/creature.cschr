@@ -3,7 +3,7 @@ timeline = "npc/sillback/base.timeline.glb"
 clips = "npc/sillback/base.csclips"
 
 [lod]
-thresholds = [[9.16628, 17.18677, 34.37354, 68.74708]]
+thresholds = [[22.91569, 43.53982, 77.91336, 131.76524]]
 
 [parts]
 upper = "npc/sillback/body.part.glb"

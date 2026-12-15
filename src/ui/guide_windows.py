@@ -1,4 +1,5 @@
 """Field journal, service handbook, command browser and harbour notices."""
+from layouts import control as compact_button
 from layouts import GOLD, bar, cell, window_button as control, window_heading, window_label, entry, group, img, inset, label, node, panel, scroll
 
 
@@ -39,7 +40,7 @@ def journal():
                    scroll("scroll", 595, 10, 18, 237, True),
                    label("txt_quest_count", 13, 274, 530, 29, ""),
                    dict(label("txt_default", 14, 4, 553, 24, ""), hidden=True))
-    rows = [entry("edit_level", 11, 11, 83), control("btn_check", 106, 11, 126, 36, "Find contracts")]
+    rows = [entry("edit_level", 11, 11, 83), control("btn_check", 106, 11, 156, 36, "Find contracts")]
     for index in range(3):
         y = 62+67*index
         rows.extend([control(f"btn_title{index}", 9, y, 187, 38, ""),
@@ -95,20 +96,21 @@ def windows():
         multiline("txt_event", 35, 294, 353, 65), dict(multiline("txt_tip", 35, 294, 353, 65), hidden=True),
         control("btn_close", 278, 371, 114, 36, "Close")])
     end = group("end_screen", 0, 0, 1024, 768,
-                node("image", "img_farewell", 0, 0, 1024, 768, texture="ui/skin/bellwater.ktx2", uv=[0,128,1024,896]))
+                node("image", "img_farewell", 0, 0, 1024, 768, texture="ui/skin/bellwater.ktx2", uv=[0,0,1024,768]),
+                img("seal",476,595))
     result = [handbook(), journal(), browser, prompt, notice, end, exit_menu()]
     return {tree["id"]:tree for tree in result} | taskbars()
 
 
 def taskbars():
-    menu = group("base_menu", 0, 0, 274, 47, panel("", 0, 0, 274, 47),
-                 control("btn_menu", 8, 2, 66, 27, "Travel"),
-                 control("btn_helper_0", 80, 2, 78, 27, "Journal"),
-                 control("btn_question_0", 164, 2, 102, 27, "Commands"),
-                 label("str_usernotice", 8, 29, 258, 17, "", 10))
+    menu = group("base_menu", 0, 0, 274, 47, panel("", 0, 0, 274, 35),
+                 compact_button("btn_menu", 8, 4, 66, 27, "Travel", caption_size=12),
+                 compact_button("btn_helper_0", 80, 4, 78, 27, "Journal", caption_size=12),
+                 compact_button("btn_question_0", 164, 4, 102, 27, "Commands", caption_size=12),
+                 label("str_usernotice", 8, 35, 258, 12, "", 9))
     secondary = group("base_head", 0, 0, 427, 94,
                       label("", 21, 7, 245, 29, "Travel desk", 13, "title", GOLD),
-                      control("btn_atlas", 9, 46, 96, 34, "Weir atlas"),
+                      control("btn_atlas", 9, 46, 96, 34, "Vale atlas"),
                       control("btn_pack", 111, 46, 105, 34, "Travel pack"),
                       control("btn_character", 222, 46, 106, 34, "Character"),
                       exit_button("btn_leave", 334, 46, 82, 34, "open"))
@@ -120,8 +122,11 @@ def taskbars():
                               bar("progress_exp", 8, 8, width-103, 9, "experience"),
                               label("str_exp", width-88, 1, 88, 23, "", 12, align="right"),
                               control("btn_change", 241, 0, 25, 23, "↔")))
-    menu["rect"] = [0, 25, 274, 72]
-    return {"task_bar":group("task_bar", 18, 520, 274, 72, *variants, menu),
+    # The client extends the task bar to the viewport and pins its origin at x=0.
+    for variant in variants:
+        variant["rect"] = [743, 0, 1017, 25]
+    menu["rect"] = [743, 25, 1017, 72]
+    return {"task_bar":group("task_bar", 0, 616, 1024, 72, *variants, menu),
             "task_bar_sub":group("task_bar_sub", 18, 430, 427, 94,
                                  panel("", 0, 0, 427, 94), img("header_band", 8, 8, 411, 27, id="img_head_strip"),
                                  secondary, styles=["hide_on_move"])}

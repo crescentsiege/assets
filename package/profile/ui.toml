@@ -14,7 +14,6 @@ restore = [
     { window = "familiar_bar", when = ["familiar"] },
     { window = "familiar_vitals", when = ["familiar"] },
     { window = "top_notice" },
-    { window = "war_timer" },
     { window = "event_strip_quest" },
     { window = "event_strip_notice" },
 ]

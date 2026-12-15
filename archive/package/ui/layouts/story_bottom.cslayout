@@ -1,0 +1,118 @@
+format = 1
+design_size = [1024, 768]
+
+[root]
+kind = "window"
+id = "story_bottom"
+rect = [0, 0, 1024, 128]
+
+[[root.children]]
+kind = "image"
+id = "img_background"
+rect = [0, 0, 1024, 128]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [410, 2, 584, 132]
+
+[[root.children]]
+kind = "button"
+id = "btn_0"
+rect = [88, 40, 460, 86]
+mode = "push"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 372, 46]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [90, 288, 228, 324]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 372, 46]
+role = 1
+texture = "ui/skin/night-brass.ktx2"
+uv = [232, 288, 370, 324]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 372, 46]
+role = 2
+texture = "ui/skin/night-brass.ktx2"
+uv = [374, 288, 512, 324]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 372, 46]
+role = 3
+texture = "ui/skin/night-brass.ktx2"
+uv = [516, 288, 654, 324]
+
+[[root.children]]
+kind = "button"
+id = "btn_1"
+rect = [528, 40, 900, 86]
+mode = "push"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 372, 46]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [90, 288, 228, 324]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 372, 46]
+role = 1
+texture = "ui/skin/night-brass.ktx2"
+uv = [232, 288, 370, 324]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 372, 46]
+role = 2
+texture = "ui/skin/night-brass.ktx2"
+uv = [374, 288, 512, 324]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 372, 46]
+role = 3
+texture = "ui/skin/night-brass.ktx2"
+uv = [516, 288, 654, 324]
+
+[[root.children]]
+kind = "image"
+id = "img_0"
+rect = [90, 89, 458, 93]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [110, 462, 262, 469]
+
+[[root.children]]
+kind = "image"
+id = "img_1"
+rect = [530, 89, 898, 93]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [110, 462, 262, 469]
+
+[[root.children]]
+kind = "text"
+id = "txt_skip"
+rect = [824, 2, 1000, 30]
+font = { role = "ui", size = 12 }
+text = { literal = "Esc  ·  Return" }
+colour = 4294966254
+align = "right"
+valign = "middle"
+single_line = true

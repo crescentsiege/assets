@@ -1,0 +1,13 @@
+skeleton = "npc/scree-ram/creature.skel.glb"
+timeline = "npc/scree-ram/base.timeline.glb"
+clips = "npc/scree-ram/base.csclips"
+
+[lod]
+thresholds = [[10.71227, 20.0855, 40.171, 80.34199]]
+
+[parts]
+upper = "npc/scree-ram/body.part.glb"
+head = "npc/scree-ram/head.part.glb"
+lower = "npc/scree-ram/lower.part.glb"
+hands = "npc/scree-ram/hands.part.glb"
+feet = "npc/scree-ram/feet.part.glb"

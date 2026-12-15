@@ -1,0 +1,6 @@
+format = 1
+
+[[event]]
+id = 2104
+when = []
+do = [{ op = "story_scene", scene = 21, to = "self" }]

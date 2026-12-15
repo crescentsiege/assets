@@ -4,7 +4,7 @@ clips = "npc/merchant/base.csclips"
 collision = "npc/merchant/pick.part.glb"
 
 [lod]
-thresholds = [[10.43149, 19.55905, 39.1181, 78.2362]]
+thresholds = [[26.07873, 49.54959, 88.66769, 149.95272]]
 
 [parts]
 upper = "npc/merchant/upper.part.glb"

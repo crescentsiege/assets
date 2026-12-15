@@ -2,9 +2,13 @@
 
 # Crescent Siege
 
-Crescent Siege is an open-source online RPG about a river at war. The Lunar Accord and the Solar Dominion share one waterway, and whoever holds its weirs, gates and crossings holds the valley. Take contracts from the towns that work the river, grow your character from Bellwater Reach to Siltglass Weir, and fight with your clan for the crossings.
+Crescent Siege is an open-source online RPG. Someone has stolen the clapper from Bellrest’s dawn bell. Travellers from the Lunar Accord and the Solar Dominion start together in Twinlight Vale. Look for Lio below the tower, follow the red pennants to Captain Tavi and find out what stirred up the moths.
 
-## In-game gallery
+The walkable valley spans about 400 metres in each direction. Follow the two road loops from Bellrest to Glasswater and the Crown Elm. Ten quests lead from Lio’s missing bell rope to Hushback at Split Crown. Wear the clothes Orin fits for you and take field dressings for the climb. See [the playtest guide](tools/playtest/README.md) and [work still in progress](docs/gaps.md). Start in a new save directory. The village has moved since the first playtest. The default window is 1600 × 900.
+
+## Gallery from the earlier campaign
+
+The images below show the [archived river campaign](archive/README.md). Its zones, contracts and battles are retired.
 
 | **Bellwater Reach** | **Stillmere Quay** |
 | --- | --- |
@@ -25,7 +29,7 @@ Crescent Siege is an open-source online RPG about a river at war. The Lunar Acco
 
 ![Four character model renders, from left to right: Moon Herald, Bridge Smith, Sun Herald and Court Banker](media/people-of-the-river.webp)
 
-From left, Sela Oren and Harl Tern of Stillmere, then Korr Issan and Orra Dask of Embercut. These are model renders of the heralds, smith and banker players meet in the two home towns. [Image credits and provenance](CREDITS.md#readme-gallery)
+From left, Sela Oren and Harl Tern of Stillmere, then Korr Issan and Orra Dask of Embercut. These are model renders of the heralds, smith and banker players met in the two home towns. [Image credits and provenance](CREDITS.md#readme-gallery)
 
 ## Requirements
 
@@ -49,9 +53,9 @@ cs-pack inspect out/realm-1/ --package crescent.base@0.1.0
 On Linux x86-64, the playtest script prepares a signed realm on loopback with a player account and a GM account. It prints the launcher command, realm link and paths to the passwords. Keep the first terminal open and run the launcher in a second terminal.
 
 ```sh
-./tools/playtest/playtest.py start --engine-checkout ../engine
+./tools/playtest/playtest.py start --engine-checkout ../engine --state "$HOME/.local/state/crescent-twinlight-dawn"
 # Second terminal
-./tools/playtest/playtest.py launch
+./tools/playtest/playtest.py launch --state "$HOME/.local/state/crescent-twinlight-dawn"
 ```
 
 Choose **Install**, then **Play**. The default ports are 29460 for HTTPS, 29461 for login and 29462 for the world. Ctrl-C in the first terminal stops the realm. [Playtest requirements, accounts and controls](tools/playtest/README.md)

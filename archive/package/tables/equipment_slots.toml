@@ -1,0 +1,75 @@
+[[row]]
+id = 0
+key = "right"
+role = "right_hand"
+armour_sound = "none"
+label = "slot.right"
+
+[[row]]
+id = 1
+key = "left"
+role = "left_hand"
+armour_sound = "none"
+label = "slot.left"
+
+[[row]]
+id = 2
+key = "upper"
+role = "body"
+part_slot = "upper"
+armour_sound = "upper"
+label = "slot.upper"
+
+[[row]]
+id = 3
+key = "lower"
+role = "body"
+part_slot = "lower"
+armour_sound = "lower"
+label = "slot.lower"
+
+[[row]]
+id = 4
+key = "head"
+role = "body"
+part_slot = "head"
+armour_sound = "none"
+label = "slot.head"
+
+[[row]]
+id = 5
+key = "hair"
+role = "body"
+part_slot = "hair"
+armour_sound = "none"
+label = "slot.hair"
+
+[[row]]
+id = 6
+key = "hands"
+role = "body"
+part_slot = "hands"
+armour_sound = "none"
+label = "slot.hands"
+
+[[row]]
+id = 7
+key = "feet"
+role = "body"
+part_slot = "feet"
+armour_sound = "none"
+label = "slot.feet"
+
+[[row]]
+id = 9
+key = "pennant"
+role = "back"
+armour_sound = "none"
+label = "slot.pennant"
+
+[[row]]
+id = 8
+key = "familiar"
+role = "other"
+armour_sound = "none"
+label = "quay.slot"

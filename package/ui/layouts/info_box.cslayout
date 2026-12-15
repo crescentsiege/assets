@@ -4,175 +4,28 @@ design_size = [1024, 768]
 [root]
 kind = "window"
 id = "info_box"
-rect = [0, 0, 280, 108]
-
-[[root.children]]
-kind = "window"
-id = "base_msgwnd"
-rect = [0, 0, 280, 108]
-
-[[root.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 13, 13]
-texture = "ui/skin/enamel.ktx2"
-uv = [534, 158, 547, 171]
-
-[[root.children.children]]
-kind = "image"
-id = ""
-rect = [13, 0, 267, 13]
-texture = "ui/skin/enamel.ktx2"
-uv = [547, 158, 695, 171]
-
-[[root.children.children]]
-kind = "image"
-id = ""
-rect = [267, 0, 280, 13]
-texture = "ui/skin/enamel.ktx2"
-uv = [695, 158, 708, 171]
-
-[[root.children.children]]
-kind = "image"
-id = ""
-rect = [0, 13, 13, 95]
-texture = "ui/skin/enamel.ktx2"
-uv = [534, 171, 547, 275]
-
-[[root.children.children]]
-kind = "image"
-id = ""
-rect = [13, 13, 267, 95]
-texture = "ui/skin/enamel.ktx2"
-uv = [547, 171, 695, 275]
-
-[[root.children.children]]
-kind = "image"
-id = ""
-rect = [267, 13, 280, 95]
-texture = "ui/skin/enamel.ktx2"
-uv = [695, 171, 708, 275]
-
-[[root.children.children]]
-kind = "image"
-id = ""
-rect = [0, 95, 13, 108]
-texture = "ui/skin/enamel.ktx2"
-uv = [534, 275, 547, 288]
-
-[[root.children.children]]
-kind = "image"
-id = ""
-rect = [13, 95, 267, 108]
-texture = "ui/skin/enamel.ktx2"
-uv = [547, 275, 695, 288]
-
-[[root.children.children]]
-kind = "image"
-id = ""
-rect = [267, 95, 280, 108]
-texture = "ui/skin/enamel.ktx2"
-uv = [695, 275, 708, 288]
-
-[[root.children.children]]
-kind = "image"
-id = ""
-rect = [13, 13, 267, 39]
-role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [859, 292, 1019, 340]
-
-[[root.children]]
-kind = "text"
-id = ""
-rect = [29, 7, 153, 30]
-font = { role = "title", size = 15 }
-text = { literal = "Activity" }
-colour = 4292920466
-align = "left"
-valign = "middle"
-single_line = true
+rect = [404, 552, 662, 768]
 
 [[root.children]]
 kind = "window"
 id = "base_area"
-rect = [0, 0, 280, 108]
+rect = [0, 0, 258, 192]
 
 [[root.children.children]]
-kind = "window"
-id = ""
-rect = [12, 37, 267, 105]
-
-[[root.children.children.children]]
 kind = "image"
-id = ""
-rect = [0, 0, 3, 3]
-texture = "ui/skin/enamel.ktx2"
-uv = [2, 406, 5, 409]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [3, 0, 252, 3]
-texture = "ui/skin/enamel.ktx2"
-uv = [5, 406, 127, 409]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [252, 0, 255, 3]
-texture = "ui/skin/enamel.ktx2"
-uv = [127, 406, 130, 409]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 3, 3, 65]
-texture = "ui/skin/enamel.ktx2"
-uv = [2, 409, 5, 467]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [3, 3, 252, 65]
-texture = "ui/skin/enamel.ktx2"
-uv = [5, 409, 127, 467]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [252, 3, 255, 65]
-texture = "ui/skin/enamel.ktx2"
-uv = [127, 409, 130, 467]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 65, 3, 68]
-texture = "ui/skin/enamel.ktx2"
-uv = [2, 467, 5, 470]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [3, 65, 252, 68]
-texture = "ui/skin/enamel.ktx2"
-uv = [5, 467, 127, 470]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [252, 65, 255, 68]
-texture = "ui/skin/enamel.ktx2"
-uv = [127, 467, 130, 470]
+id = "glass"
+rect = [0, 0, 258, 192]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [98, 462, 106, 470]
 
 [[root.children]]
 kind = "text"
 id = "text_message"
-rect = [17, 40, 243, 102]
-font = { role = "chat", size = 13 }
+rect = [6, 4, 234, 188]
+font = { role = "chat", size = 7.5, bold = true }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "bottom"
 single_line = false
@@ -180,7 +33,7 @@ single_line = false
 [[root.children]]
 kind = "scrollbar"
 id = "scroll"
-rect = [249, 40, 267, 102]
+rect = [238, 4, 256, 188]
 vertical = true
 
 [[root.children.children]]
@@ -194,37 +47,37 @@ kind = "image"
 id = ""
 rect = [0, 0, 18, 18]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [654, 42, 672, 60]
+texture = "ui/skin/night-brass.ktx2"
+uv = [68, 440, 86, 458]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 18, 18]
 role = 1
-texture = "ui/skin/enamel.ktx2"
-uv = [676, 42, 694, 60]
+texture = "ui/skin/night-brass.ktx2"
+uv = [90, 440, 108, 458]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 18, 18]
 role = 2
-texture = "ui/skin/enamel.ktx2"
-uv = [698, 42, 716, 60]
+texture = "ui/skin/night-brass.ktx2"
+uv = [112, 440, 130, 458]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 18, 18]
 role = 3
-texture = "ui/skin/enamel.ktx2"
-uv = [720, 42, 738, 60]
+texture = "ui/skin/night-brass.ktx2"
+uv = [134, 440, 152, 458]
 
 [[root.children.children]]
 kind = "button"
 id = "end"
-rect = [0, 44, 18, 62]
+rect = [0, 166, 18, 184]
 mode = "push"
 role = 1
 
@@ -233,105 +86,137 @@ kind = "image"
 id = ""
 rect = [0, 0, 18, 18]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [742, 42, 760, 60]
+texture = "ui/skin/night-brass.ktx2"
+uv = [156, 440, 174, 458]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 18, 18]
 role = 1
-texture = "ui/skin/enamel.ktx2"
-uv = [764, 42, 782, 60]
+texture = "ui/skin/night-brass.ktx2"
+uv = [178, 440, 196, 458]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 18, 18]
 role = 2
-texture = "ui/skin/enamel.ktx2"
-uv = [786, 42, 804, 60]
+texture = "ui/skin/night-brass.ktx2"
+uv = [200, 440, 218, 458]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 18, 18]
 role = 3
-texture = "ui/skin/enamel.ktx2"
-uv = [808, 42, 826, 60]
+texture = "ui/skin/night-brass.ktx2"
+uv = [222, 440, 240, 458]
 
 [[root.children.children]]
 kind = "slider"
 id = "position"
-rect = [0, 18, 18, 44]
+rect = [0, 18, 18, 166]
 vertical = true
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 18, 26]
+rect = [0, 0, 18, 148]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [472, 292, 480, 384]
+texture = "ui/skin/night-brass.ktx2"
+uv = [742, 2, 750, 94]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 18, 18]
 role = 1
-texture = "ui/skin/enamel.ktx2"
-uv = [506, 292, 521, 310]
+texture = "ui/skin/night-brass.ktx2"
+uv = [420, 440, 435, 458]
+
+[[root.children]]
+kind = "window"
+id = "base_msgwnd"
+rect = [0, 192, 258, 216]
+
+[[root.children.children]]
+kind = "image"
+id = "handle"
+rect = [0, 0, 258, 24]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [394, 214, 554, 262]
+
+[[root.children]]
+kind = "image"
+id = "img_sizechange"
+rect = [0, 0, 17, 11]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [110, 462, 262, 469]
+
+[[root.children]]
+kind = "text"
+id = "activity"
+rect = [9, 192, 114, 216]
+font = { role = "ui", size = 11 }
+text = { literal = "Activity" }
+colour = 4294956683
+align = "left"
+valign = "middle"
+single_line = true
 
 [[root.children]]
 kind = "window"
 id = "base_option"
-rect = [0, 0, 280, 108]
+rect = [170, 192, 258, 216]
 
 [[root.children.children]]
 kind = "button"
 id = "btn_msgwnd_lock"
-rect = [164, 8, 215, 29]
+rect = [0, 2, 42, 22]
 mode = "toggle"
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 51, 21]
+rect = [0, 0, 42, 20]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [2, 2, 140, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [90, 288, 228, 324]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 51, 21]
+rect = [0, 0, 42, 20]
 role = 1
-texture = "ui/skin/enamel.ktx2"
-uv = [144, 2, 282, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [232, 288, 370, 324]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 51, 21]
+rect = [0, 0, 42, 20]
 role = 2
-texture = "ui/skin/enamel.ktx2"
-uv = [286, 2, 424, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [374, 288, 512, 324]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 51, 21]
+rect = [0, 0, 42, 20]
 role = 3
-texture = "ui/skin/enamel.ktx2"
-uv = [428, 2, 566, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [516, 288, 654, 324]
 
 [[root.children.children.children]]
 kind = "text"
 id = "label"
-rect = [1, 0, 50, 21]
-font = { role = "ui", size = 11 }
+rect = [1, 0, 41, 20]
+font = { role = "ui", size = 10 }
 text = { literal = "Lock" }
-colour = 4294110427
+colour = 4294966254
 align = "centre"
 valign = "middle"
 single_line = true
@@ -339,56 +224,48 @@ single_line = true
 [[root.children.children]]
 kind = "button"
 id = "btn_option"
-rect = [218, 8, 263, 29]
+rect = [43, 2, 85, 22]
 mode = "push"
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 45, 21]
+rect = [0, 0, 42, 20]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [2, 2, 140, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [90, 288, 228, 324]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 45, 21]
+rect = [0, 0, 42, 20]
 role = 1
-texture = "ui/skin/enamel.ktx2"
-uv = [144, 2, 282, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [232, 288, 370, 324]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 45, 21]
+rect = [0, 0, 42, 20]
 role = 2
-texture = "ui/skin/enamel.ktx2"
-uv = [286, 2, 424, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [374, 288, 512, 324]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 45, 21]
+rect = [0, 0, 42, 20]
 role = 3
-texture = "ui/skin/enamel.ktx2"
-uv = [428, 2, 566, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [516, 288, 654, 324]
 
 [[root.children.children.children]]
 kind = "text"
 id = "label"
-rect = [1, 0, 44, 21]
-font = { role = "ui", size = 11 }
+rect = [1, 0, 41, 20]
+font = { role = "ui", size = 10 }
 text = { literal = "View" }
-colour = 4294110427
+colour = 4294966254
 align = "centre"
 valign = "middle"
 single_line = true
-
-[[root.children]]
-kind = "image"
-id = "img_sizechange"
-rect = [0, 0, 13, 5]
-role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [703, 292, 855, 299]

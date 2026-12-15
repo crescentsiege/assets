@@ -33,10 +33,9 @@ def check():
     party = read("profile/ui/quests_party.toml")["nqp"]["party"]
     clans = read("profile/social.toml")["clans"]
     titles = clans["title_symbols"]
-    king = read("profile/war.toml")["ruler"]["title"]
-    king_symbol, = [row["texture"] for row in titles if row["title"] == king]
-    assert king_symbol != party["leader_symbol"]
-    for texture in (king_symbol, party["leader_symbol"]):
+    symbols = [r["texture"] for r in titles]
+    assert party["leader_symbol"] not in symbols
+    for texture in (*symbols, party["leader_symbol"]):
         with Image.open(PACKAGE / Path(texture).with_suffix(".png")) as image:
             assert image.size == (32, 32) and image.getchannel("A").getextrema() == (0, 255)
 
@@ -86,34 +85,75 @@ def check():
             title = child(face, caption, "text")
             if style == "quest":
                 assert not title["single_line"] and title["rect"][3] - title["rect"][1] >= 36
-                assert title["rect"][2] - title["rect"][0] >= 288
+                assert title["rect"][2] - title["rect"][0] >= 242
         child(box, "btn_fold", "button")
         child(box, "btn_unfold", "button")
-    assert {1, 100, 111, 120, 131} <= {q["id"] for q in read("tables/quests.toml")["row"] if q.get("notice")}
+    assert all(q.get("notice") for q in read("tables/quests.toml")["row"])
+    target = window("target_bar")["rect"]
+    notice = window("event_strip_quest")["rect"]
+    assert (1024+target[2]-target[0])//2 < 1024-(notice[2]-notice[0]), "quest strip covers target"
     assert not child(window("event_content"), "text_content", "text")["single_line"]
     child(window("event_content"), "scroll", "scrollbar")
 
     chat = window("chat")
     child(child(chat, "edit0", "entry"), "str_Ch", "text")
-    child(chat, "text0", "text")
+    for view, name in ((chat, "text0"), (window("info_box"), "text_message")):
+        output = child(view, name, "text")
+        assert output["font"] == {"role": "chat", "size": 7.5, "bold": True}
+        assert output["valign"] == "bottom" and not output["single_line"]
+        assert output["rect"][3] - output["rect"][1] >= 180
+        child(child(view, "base_option", "window"), "btn_option", "button")
+    profile = read("profile/hud.toml")
+    assert profile["chat"]["entry_controls"] == ["edit0"]
+    assert child(chat, "edit0", "entry")["hidden"]
+    for tab in profile["chat"]["tabs"]:
+        child(chat, tab["button"], "button")
+    assert profile["info"]["dock"] == 10
+    for key, output in (("chat", "text0"), ("info", "text_message")):
+        section = profile[key]
+        assert section["drag_handles"] == [{"control": output, "views": [0, 1]}]
+        assert section["snap"] == 10
+        assert output in profile["chat"]["stretch"]
+    menu = child(window("task_bar"), "base_menu", "window")
+    panel = child(menu, "", "window")["rect"]
+    for key in ("btn_menu", "btn_helper_0", "btn_question_0"):
+        _, top, _, bottom = child(menu, key, "button")["rect"]
+        assert top - panel[1] == panel[3] - bottom
+    tabs = [c for c in window("skills")["children"] if c["id"].startswith("tab_")]
+    assert tabs and all(c["mode"] == "push" for c in tabs)
+    viewer = window("quest_viewer")
+    for i in range(4):
+        row = child(viewer, f"group_{i}", "window")
+        for kind in ("needs", "return"):
+            area = child(row, f"area_{kind}_{i}", "area")
+            assert not area.get("children"), "Empty contract areas must have no visible frame"
+    progress = window("quest_complete")
+    assert progress["rect"][2] <= 360 and not any(c["kind"] == "image" for c in progress["children"])
+    first = [child(progress, "group_"+k, "window")["rect"] for k in ("top", "0", "base")]
+    assert sum(r[3] - r[1] for r in first) <= 64
     child(chat, "scroll", "scrollbar")
     assert read("profile/hud.toml")["banner"]["y"] == 150
     for channel in read("profile/hud.toml")["chat"]["channels"]:
         child(child(chat, "base_filter", "window"), channel["filter_toggle"], "button")
-    child(window("info_box"), "text_message", "text")
     child(window("target_bar"), "pro_target", "progress")
     child(window("buff_bar"), "img_bar", "image")
     child(window("top_notice"), "text_notice", "text")
     task = window("task_bar")["rect"]
     hotkeys = window("hotkeys")["rect"]
-    task_edge = registry["task_bar"]["place"]["anchor"]["offset"][0] + task[2] - task[0]
-    bar_start = (1024 - (hotkeys[2] - hotkeys[0])) // 2 + registry["hotkeys"]["place"]["anchor"]["offset"][0]
-    assert task_edge < bar_start, "The travel controls overlap the first hotkey at 1024 pixels"
+    for name in ("task_bar", "chat", "info_box"):
+        assert registry[name]["place"] == {"scaled": {"fonts": False}}
+    anchor = registry["hotkeys"]["place"]["anchor"]
+    assert anchor["edge"] == "bottom-right"
+    bar_top = 768 + anchor["offset"][1] - (hotkeys[3] - hotkeys[1])
+    assert task[3] <= bar_top, "The travel controls overlap the hotkeys"
     desk = window("task_bar_sub")
     for button in read("profile/ui/helper.toml")["hlp"]["subbar"]["buttons"]:
         group, control = button["control"].split("/")
         child(child(desk, group, "window"), control, "button")
         assert button["arg"] in registry
+        if control == "btn_character":
+            # The status frame and its active page close together through the Close control.
+            assert button["action"] == "window_open"
     for name in ("base_task00", "base_task01"):
         variant = child(window("task_bar"), name, "window")
         child(variant, "progress_exp", "progress")
@@ -128,7 +168,7 @@ def check():
         for slot in range(8):
             assert child(group, f"key_{slot}", "text")["text"]["literal"] == str(slot + 1)
         child(group, row["page"], "text")
-    print("Bellwater HUD: live vitals, target, buffs, XP, chat, information, minimap and eight hotkeys resolved.")
+    print("Twinlight HUD: live vitals, target, buffs, XP, chat, information, minimap and eight hotkeys resolved.")
 
 
 if __name__ == "__main__":

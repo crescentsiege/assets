@@ -46,9 +46,17 @@ REEDS = {
 
 
 def plants(m, habit, spread, width, groups):
+    # Keep every other stem at distance. Restore the rest in two steps,
+    # cutting only between complete stems with their flowers and leaves.
+    halfway = sum(n//2 for x,z,h,n in groups)//2
+    extra = 0
     for phase in (0,1):
         for x,z,height,count in groups:
             for i in range(phase,count,2):
+                if phase:
+                    if extra == halfway and extra:
+                        yield
+                    extra += 1
                 a = i*2.4+z*3
                 h = height*(.83+.17*sin(i*4.1))
                 reach = spread*(.9+.27*cos(i*3.6))

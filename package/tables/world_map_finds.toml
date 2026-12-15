@@ -1,719 +1,119 @@
 [[row]]
-id = 1
+id = 205
 page = 2
 kind = "npc"
-name = "weir.bailiff"
-x = 64.0
-z = 238.0
+name = "vale.actor205"
+x = 259
+z = 250
 
 [[row]]
-id = 2
-page = 3
-name = "ferry.loc21.name"
+id = 202
+page = 2
 kind = "npc"
-x = 31.0
-z = 39.0
+name = "vale.actor202"
+x = 279
+z = 237
 
 [[row]]
-id = 3
-page = 4
-name = "ferry.loc22.name"
+id = 201
+page = 2
 kind = "npc"
-x = 89.0
-z = 40.0
+name = "vale.actor201"
+x = 222
+z = 252
 
 [[row]]
-id = 4
-page = 4
-name = "ferry.loc23.name"
-kind = "monster"
-x = 493.0
-z = 343.0
-
-[[row]]
-id = 5
-page = 4
-name = "ferry.loc24.name"
-kind = "monster"
-x = 38.0
-z = 45.0
-
-[[row]]
-id = 6
-page = 4
-name = "ferry.loc25.name"
-kind = "monster"
-x = 99.0
-z = 50.0
-
-[[row]]
-id = 7
-page = 3
-name = "banks.loc101"
+id = 203
+page = 2
 kind = "npc"
-x = 33.0
-z = 34.0
+name = "vale.actor203"
+x = 295
+z = 258
 
 [[row]]
-id = 8
-page = 3
-name = "banks.loc102"
+id = 204
+page = 2
 kind = "npc"
-x = 686.0
-z = 459.0
+name = "vale.actor204"
+x = 231
+z = 277
 
 [[row]]
-id = 9
-page = 3
-name = "banks.loc103"
+id = 206
+page = 2
 kind = "npc"
-x = 40.0
-z = 38.0
+name = "vale.actor206"
+x = 278
+z = 279
 
 [[row]]
-id = 10
-page = 3
-name = "banks.loc104"
+id = 207
+page = 2
 kind = "npc"
-x = 24.0
-z = 35.0
+name = "vale.actor207"
+x = 224
+z = 239
 
 [[row]]
-id = 11
-page = 3
-name = "banks.loc105"
+id = 217
+page = 2
 kind = "npc"
-x = 31.0
-z = 39.0
+name = "vale.actor217"
+x = 293
+z = 222
 
 [[row]]
-id = 12
-page = 3
-name = "banks.loc106"
-kind = "npc"
-x = 34.0
-z = 40.0
-
-[[row]]
-id = 13
-page = 3
-name = "banks.loc111"
+id = 302
+page = 2
 kind = "monster"
-x = 48.0
-z = 23.0
+name = "vale.actor302"
+x = 198
+z = 238
 
 [[row]]
-id = 14
-page = 3
-name = "banks.loc112"
+id = 301
+page = 2
 kind = "monster"
-x = 50.0
-z = 33.0
+name = "vale.actor301"
+x = 201
+z = 280
 
 [[row]]
-id = 15
-page = 3
-name = "banks.loc113"
+id = 305
+page = 2
 kind = "monster"
-x = 55.0
-z = 60.0
+name = "vale.actor305"
+x = 370
+z = 229
 
 [[row]]
-id = 16
-page = 3
-name = "banks.loc114"
+id = 304
+page = 2
 kind = "monster"
-x = 171.0
-z = 181.0
+name = "vale.actor304"
+x = 339
+z = 335
 
 [[row]]
-id = 17
-page = 3
-name = "banks.loc115"
+id = 306
+page = 2
 kind = "monster"
-x = 660.0
-z = 506.0
+name = "vale.actor306"
+x = 183
+z = 103
 
 [[row]]
-id = 18
-page = 4
-name = "banks.loc121"
-kind = "npc"
-x = 89.0
-z = 40.0
-
-[[row]]
-id = 19
-page = 4
-name = "banks.loc122"
-kind = "npc"
-x = 33.0
-z = 53.0
-
-[[row]]
-id = 20
-page = 4
-name = "banks.loc123"
-kind = "npc"
-x = 28.0
-z = 57.0
-
-[[row]]
-id = 21
-page = 4
-name = "banks.loc124"
-kind = "npc"
-x = 668.0
-z = 362.0
-
-[[row]]
-id = 22
-page = 4
-name = "banks.loc125"
-kind = "npc"
-x = 112.0
-z = 16.0
-
-[[row]]
-id = 23
-page = 4
-name = "banks.loc131"
+id = 307
+page = 2
 kind = "monster"
-x = 871.0
-z = 649.0
+name = "vale.actor307"
+x = 256
+z = 103
 
 [[row]]
-id = 24
-page = 4
-name = "banks.loc132"
+id = 308
+page = 2
 kind = "monster"
-x = 337.0
-z = 221.0
-
-[[row]]
-id = 25
-page = 4
-name = "banks.loc133"
-kind = "monster"
-x = 540.0
-z = 363.0
-
-[[row]]
-id = 26
-page = 6
-name = "chalk.pin150"
-kind = "npc"
-x = 55.0
-z = 45.0
-
-[[row]]
-id = 27
-page = 6
-name = "chalk.pin151"
-kind = "npc"
-x = 158.0
-z = 116.0
-
-[[row]]
-id = 28
-page = 6
-name = "chalk.pin152"
-kind = "npc"
-x = 685.0
-z = 618.0
-
-[[row]]
-id = 29
-page = 6
-name = "chalk.pin153"
-kind = "monster"
-x = 385.0
-z = 323.0
-
-[[row]]
-id = 30
-page = 6
-name = "chalk.pin154"
-kind = "monster"
-x = 706.0
-z = 640.0
-
-[[row]]
-id = 31
-page = 6
-name = "chalk.pin155"
-kind = "monster"
-x = 946.0
-z = 857.0
-
-[[row]]
-id = 32
-page = 7
-name = "fen.pin171"
-kind = "npc"
-x = 36.0
-z = 52.0
-
-[[row]]
-id = 33
-page = 7
-name = "fen.pin172"
-kind = "npc"
-x = 48.0
-z = 148.0
-
-[[row]]
-id = 34
-page = 7
-name = "fen.pin173"
-kind = "npc"
-x = 682.0
-z = 562.0
-
-[[row]]
-id = 35
-page = 7
-name = "fen.pin174"
-kind = "monster"
-x = 319.0
-z = 381.0
-
-[[row]]
-id = 36
-page = 7
-name = "fen.pin175"
-kind = "monster"
-x = 703.0
-z = 584.0
-
-[[row]]
-id = 37
-page = 7
-name = "fen.pin176"
-kind = "monster"
-x = 761.0
-z = 734.0
-
-[[row]]
-id = 38
-page = 8
-name = "copper.pin181"
-kind = "npc"
-x = 35.0
-z = 43.0
-
-[[row]]
-id = 39
-page = 8
-name = "copper.pin182"
-kind = "npc"
-x = 132.0
-z = 100.0
-
-[[row]]
-id = 40
-page = 8
-name = "copper.pin183"
-kind = "npc"
-x = 711.0
-z = 612.0
-
-[[row]]
-id = 41
-page = 8
-name = "copper.pin184"
-kind = "monster"
-x = 408.0
-z = 335.0
-
-[[row]]
-id = 42
-page = 8
-name = "copper.pin185"
-kind = "monster"
-x = 732.0
-z = 634.0
-
-[[row]]
-id = 43
-page = 8
-name = "copper.pin186"
-kind = "monster"
-x = 793.0
-z = 700.0
-
-[[row]]
-id = 44
-page = 9
-name = "terrace.pin191"
-kind = "npc"
-x = 27.0
-z = 38.0
-
-[[row]]
-id = 45
-page = 9
-name = "terrace.pin192"
-kind = "npc"
-x = 29.0
-z = 35.0
-
-[[row]]
-id = 46
-page = 9
-name = "terrace.pin193"
-kind = "npc"
-x = 722.0
-z = 606.0
-
-[[row]]
-id = 47
-page = 9
-name = "terrace.pin194"
-kind = "monster"
-x = 375.0
-z = 313.0
-
-[[row]]
-id = 48
-page = 9
-name = "terrace.pin195"
-kind = "monster"
-x = 575.0
-z = 538.0
-
-[[row]]
-id = 49
-page = 9
-name = "terrace.pin196"
-kind = "monster"
-x = 809.0
-z = 761.0
-
-[[row]]
-id = 50
-page = 10
-name = "npc.bridge_smith.name"
-kind = "npc"
-x = 114.0
-z = 109.0
-
-[[row]]
-id = 51
-page = 10
-name = "npc.moon_herald.name"
-kind = "npc"
-x = 125.0
-z = 106.0
-
-[[row]]
-id = 52
-page = 11
-name = "npc.tilewright.name"
-kind = "npc"
-x = 107.0
-z = 94.0
-
-[[row]]
-id = 53
-page = 11
-name = "npc.sun_herald.name"
-kind = "npc"
-x = 129.0
-z = 114.0
-
-[[row]]
-id = 54
-page = 5
-name = "weir.pilot"
-kind = "npc"
-x = 26.0
-z = 43.0
-
-[[row]]
-id = 55
-page = 11
-name = "canyon.resident0"
-kind = "npc"
-x = 45.0
-z = 60.0
-
-[[row]]
-id = 56
-page = 11
-name = "canyon.resident1"
-kind = "npc"
-x = 321.0
-z = 188.0
-
-[[row]]
-id = 57
-page = 11
-name = "canyon.resident2"
-kind = "npc"
-x = 565.0
-z = 428.0
-
-[[row]]
-id = 58
-page = 11
-name = "canyon.resident3"
-kind = "npc"
-x = 896.0
-z = 823.0
-
-[[row]]
-id = 59
-page = 11
-name = "canyon.beast0"
-kind = "monster"
-x = 70.0
-z = 39.0
-
-[[row]]
-id = 60
-page = 11
-name = "canyon.beast1"
-kind = "monster"
-x = 258.0
-z = 158.0
-
-[[row]]
-id = 61
-page = 11
-name = "canyon.beast2"
-kind = "monster"
-x = 473.0
-z = 289.0
-
-[[row]]
-id = 62
-page = 11
-name = "canyon.beast3"
-kind = "monster"
-x = 682.0
-z = 503.0
-
-[[row]]
-id = 63
-page = 11
-name = "canyon.beast4"
-kind = "monster"
-x = 849.0
-z = 671.0
-
-[[row]]
-id = 64
-page = 10
-name = "mere.resident0"
-kind = "npc"
-x = 39.0
-z = 89.0
-
-[[row]]
-id = 65
-page = 10
-name = "mere.resident1"
-kind = "npc"
-x = 318.0
-z = 219.0
-
-[[row]]
-id = 66
-page = 10
-name = "mere.resident2"
-kind = "npc"
-x = 518.0
-z = 492.0
-
-[[row]]
-id = 67
-page = 10
-name = "mere.resident3"
-kind = "npc"
-x = 864.0
-z = 814.0
-
-[[row]]
-id = 68
-page = 10
-name = "mere.beast0"
-kind = "monster"
-x = 67.0
-z = 55.0
-
-[[row]]
-id = 69
-page = 10
-name = "mere.beast1"
-kind = "monster"
-x = 266.0
-z = 200.0
-
-[[row]]
-id = 70
-page = 10
-name = "mere.beast2"
-kind = "monster"
-x = 476.0
-z = 338.0
-
-[[row]]
-id = 71
-page = 10
-name = "mere.beast3"
-kind = "monster"
-x = 605.0
-z = 578.0
-
-[[row]]
-id = 72
-page = 10
-name = "mere.beast4"
-kind = "monster"
-x = 822.0
-z = 677.0
-
-[[row]]
-id = 73
-page = 9
-name = "terrace.pin1800"
-kind = "npc"
-x = 605.0
-z = 975.0
-
-[[row]]
-id = 74
-page = 9
-name = "terrace.pin1801"
-kind = "npc"
-x = 706.0
-z = 903.0
-
-[[row]]
-id = 75
-page = 9
-name = "terrace.pin1802"
-kind = "monster"
-x = 875.0
-z = 810.0
-
-[[row]]
-id = 76
-page = 9
-name = "terrace.pin1802"
-kind = "monster"
-x = 773.0
-z = 822.0
-
-[[row]]
-id = 77
-page = 9
-name = "terrace.pin1802"
-kind = "monster"
-x = 741.0
-z = 901.0
-
-[[row]]
-id = 78
-page = 9
-name = "terrace.pin1803"
-kind = "monster"
-x = 744.0
-z = 831.0
-
-[[row]]
-id = 79
-page = 9
-name = "terrace.pin1803"
-kind = "monster"
-x = 713.0
-z = 945.0
-
-[[row]]
-id = 80
-page = 9
-name = "terrace.pin1804"
-kind = "monster"
-x = 666.0
-z = 899.0
-
-[[row]]
-id = 81
-page = 9
-name = "terrace.pin1804"
-kind = "monster"
-x = 645.0
-z = 974.0
-
-[[row]]
-id = 82
-page = 8
-name = "hushsalt.pin1810"
-kind = "npc"
-x = 755.0
-z = 931.0
-
-[[row]]
-id = 83
-page = 8
-name = "hushsalt.pin1811"
-kind = "npc"
-x = 535.0
-z = 935.0
-
-[[row]]
-id = 84
-page = 8
-name = "hushsalt.pin1812"
-kind = "monster"
-x = 897.0
-z = 932.0
-
-[[row]]
-id = 85
-page = 8
-name = "hushsalt.pin1812"
-kind = "monster"
-x = 854.0
-z = 849.0
-
-[[row]]
-id = 86
-page = 8
-name = "hushsalt.pin1812"
-kind = "monster"
-x = 802.0
-z = 926.0
-
-[[row]]
-id = 87
-page = 8
-name = "hushsalt.pin1813"
-kind = "monster"
-x = 743.0
-z = 906.0
-
-[[row]]
-id = 88
-page = 8
-name = "hushsalt.pin1813"
-kind = "monster"
-x = 683.0
-z = 973.0
-
-[[row]]
-id = 89
-page = 8
-name = "hushsalt.pin1814"
-kind = "monster"
-x = 563.0
-z = 917.0
-
-[[row]]
-id = 90
-page = 8
-name = "hushsalt.pin1814"
-kind = "monster"
-x = 559.0
-z = 973.0
+name = "vale.actor308"
+x = 390
+z = 141

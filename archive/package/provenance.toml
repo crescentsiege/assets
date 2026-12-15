@@ -1,0 +1,54 @@
+[[file]]
+path = "profile/**/*.toml"
+made_by = "script"
+script = "src/profile/build.py"
+tools = ["Python 3.14.8"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "tables/*.toml"
+made_by = "script"
+script = "src/profile/build.py"
+tools = ["Python 3.14.8"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "strings/en/*.toml"
+made_by = "script"
+script = "src/profile/build.py"
+tools = ["Python 3.14.8"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "profile/rules/*.luau"
+made_by = "script"
+script = "src/profile/build.py"
+tools = ["Python 3.14.8"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "events/*.csevt"
+made_by = "script"
+script = "src/profile/build.py"
+tools = ["Python 3.14.8"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

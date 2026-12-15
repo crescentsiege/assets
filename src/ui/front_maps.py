@@ -1,8 +1,8 @@
 """The field atlas and minimap share the same three objective indices."""
-from zone_pages import CHARTS, rows
+CHARTS = ((2, 1, "Twinlight Vale", 1024),)
 from layouts import group, panel, label, img, node, control, inset, entry, scroll, GOLD
 
-CHART = "ui/front/upper-weir.ktx2"
+CHART = "ui/twinlight/vale.ktx2"
 FORTS = ((5,"Reedcut",132),(0,"Crown",256),(6,"Kiln",380))
 
 
@@ -40,7 +40,7 @@ def minimap():
                     overlay(size))
     actions=group("Group_Toggle",0,0,228,378,control("btn_minimize",194,9,24,24,"−"),
                   control("Btn_ZoomOut",12,249,27,25,"−"),control("Btn_ZoomIn",41,249,27,25,"+"),
-                  control("btn_globalmap",71,249,68,25,"Atlas"),control("flags",142,249,74,25,"Flags",toggle=True))
+                  control("btn_globalmap",71,249,68,25,"Atlas") )
     alpha=node("slider","scroll_alpha",132,276,79,17,[img("track_h",0,5,79,7),img("thumb_h",0,0,15,17,1)],vertical=False)
     return group("minimap",782,14,228,378,panel("frame",0,0,228,378,28),
                  label("str_zoneid",18,7,173,25,"",12,"title",GOLD),map_group,area("area_notes",12,43,size,size),actions,
@@ -51,7 +51,7 @@ def world_map():
     size=480
     field=group("field",20,56,size,size,node("image","chart",0,0,size,size,texture=CHART,uv=[0,0,1024,1024]),
                 area("ground",0,0,size,size),overlay(size))
-    maps={z["id"]:z["minimap"] for z in rows("zones")}
+    maps={1: CHART}
     pages=[]
     cards=[label("",10,0,440,34,"Field charts",18,"title",GOLD)]
     for i,(page,zone,title,side) in enumerate(CHARTS):
@@ -91,5 +91,5 @@ def world_map():
                  label("txt_page",48,9,550,34,"",21,"title",GOLD),control("btn_close",654,9,43,30,"×"),
                  world,field,*pages,area("area_notes",20,56,size,size),guide,totals(517,332,160),
                  control("btn_page_list",506,56,92,32,"Charts"),control("btn_finder",603,56,92,32,"Find"),
-                 label("txt_finder",508,89,185,26,"",10,align="centre"),control("flags",519,530,158,33,"Show standards",toggle=True),
+                 label("txt_finder",508,89,185,26,"",10,align="centre"),
                  listing,finder,notes_tip(),editor,kind,message)

@@ -3,7 +3,7 @@ timeline = "npc/tidecrest-otter/base.timeline.glb"
 clips = "npc/tidecrest-otter/base.csclips"
 
 [lod]
-thresholds = [[11.88519, 22.28473, 44.56945, 89.1389]]
+thresholds = [[29.71297, 56.45464, 101.02409, 170.84956]]
 
 [parts]
 upper = "npc/tidecrest-otter/body.part.glb"

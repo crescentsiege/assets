@@ -1,0 +1,5 @@
+[quests]
+kill_credit = "party"
+
+[party]
+share_range = 24.0

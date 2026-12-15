@@ -3,7 +3,7 @@ timeline = "npc/waxwing-moth/base.timeline.glb"
 clips = "npc/waxwing-moth/base.csclips"
 
 [lod]
-thresholds = [[13.01917, 24.41094, 48.82189, 97.64377]]
+thresholds = [[32.54792, 61.84105, 110.66294, 187.15056]]
 
 [parts]
 upper = "npc/waxwing-moth/body.part.glb"

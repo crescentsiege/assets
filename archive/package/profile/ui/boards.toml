@@ -1,0 +1,10 @@
+[blc.board]
+rows = 6
+columns = [{ content = "name", first = 0 }, { content = "title", first = 6 }, { content = "price", first = 12 }]
+page = "guide.sale.page"
+
+[blc.end_screen]
+hold = 1.0
+
+[[blc.end_screen.sets]]
+img_farewell = "ui/skin/bellwater.ktx2"

@@ -1,0 +1,15 @@
+format = 1
+design_size = [1024, 768]
+
+[root]
+kind = "window"
+id = "buff_bar"
+rect = [0, 0, 32, 32]
+
+[[root.children]]
+kind = "image"
+id = "img_bar"
+rect = [0, 0, 32, 32]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]

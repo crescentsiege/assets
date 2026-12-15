@@ -11,8 +11,8 @@ kind = "image"
 id = "img_secret"
 rect = [4, 5, 32, 33]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [234, 158, 292, 216]
+texture = "ui/skin/night-brass.ktx2"
+uv = [270, 214, 328, 272]
 
 [[root.children]]
 kind = "text"
@@ -20,7 +20,7 @@ id = "str_room_name"
 rect = [41, 3, 233, 35]
 font = { role = "ui", size = 12 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true

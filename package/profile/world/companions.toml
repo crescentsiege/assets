@@ -1,5 +1,5 @@
 [familiars]
-zones = [1, 2, 3, 4]
+zones = [1]
 loot_range = 12
 owner_range = 24
 loot_interval = 1.5

@@ -17,32 +17,32 @@ kind = "image"
 id = ""
 rect = [0, 0, 177, 33]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [2, 42, 93, 70]
+texture = "ui/skin/night-brass.ktx2"
+uv = [701, 372, 792, 400]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 177, 33]
 role = 1
-texture = "ui/skin/enamel.ktx2"
-uv = [97, 42, 188, 70]
+texture = "ui/skin/night-brass.ktx2"
+uv = [796, 372, 887, 400]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 177, 33]
 role = 2
-texture = "ui/skin/enamel.ktx2"
-uv = [192, 42, 283, 70]
+texture = "ui/skin/night-brass.ktx2"
+uv = [891, 372, 982, 400]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 177, 33]
 role = 3
-texture = "ui/skin/enamel.ktx2"
-uv = [287, 42, 378, 70]
+texture = "ui/skin/night-brass.ktx2"
+uv = [2, 408, 93, 436]
 
 [[root.children.children]]
 kind = "text"
@@ -50,7 +50,7 @@ id = "label"
 rect = [1, 0, 176, 33]
 font = { role = "ui", size = 11 }
 text = { literal = "Ferry wardrobe" }
-colour = 4294110427
+colour = 4294966254
 align = "centre"
 valign = "middle"
 single_line = true
@@ -60,8 +60,8 @@ kind = "image"
 id = "tab_end"
 rect = [219, 19, 225, 49]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [703, 292, 855, 299]
+texture = "ui/skin/night-brass.ktx2"
+uv = [110, 462, 262, 469]
 
 [[root.children]]
 kind = "button"
@@ -74,32 +74,32 @@ kind = "image"
 id = ""
 rect = [0, 0, 72, 32]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [2, 2, 140, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [90, 288, 228, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 72, 32]
 role = 1
-texture = "ui/skin/enamel.ktx2"
-uv = [144, 2, 282, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [232, 288, 370, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 72, 32]
 role = 2
-texture = "ui/skin/enamel.ktx2"
-uv = [286, 2, 424, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [374, 288, 512, 324]
 
 [[root.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 72, 32]
 role = 3
-texture = "ui/skin/enamel.ktx2"
-uv = [428, 2, 566, 38]
+texture = "ui/skin/night-brass.ktx2"
+uv = [516, 288, 654, 324]
 
 [[root.children.children]]
 kind = "text"
@@ -107,7 +107,7 @@ id = "label"
 rect = [1, 0, 71, 32]
 font = { role = "ui", size = 11 }
 text = { literal = "Close" }
-colour = 4294110427
+colour = 4294966254
 align = "centre"
 valign = "middle"
 single_line = true

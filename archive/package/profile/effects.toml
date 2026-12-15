@@ -1,0 +1,14 @@
+arc_angle = 0.120059
+arc_gravity = 9.8
+
+[events.quest_available]
+ids = [1301]
+choice = "first"
+
+[events.quest_active]
+ids = [1302]
+choice = "first"
+
+[events.quest_ready]
+ids = [1303]
+choice = "first"

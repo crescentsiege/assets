@@ -1,0 +1,13 @@
+skeleton = "npc/pool-drake/creature.skel.glb"
+timeline = "npc/pool-drake/base.timeline.glb"
+clips = "npc/pool-drake/base.csclips"
+
+[lod]
+thresholds = [[8.03391, 15.06358, 30.12717, 60.25434]]
+
+[parts]
+upper = "npc/pool-drake/body.part.glb"
+head = "npc/pool-drake/head.part.glb"
+lower = "npc/pool-drake/lower.part.glb"
+hands = "npc/pool-drake/hands.part.glb"
+feet = "npc/pool-drake/feet.part.glb"

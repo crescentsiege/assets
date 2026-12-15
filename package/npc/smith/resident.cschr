@@ -4,7 +4,7 @@ clips = "npc/smith/base.csclips"
 collision = "npc/smith/pick.part.glb"
 
 [lod]
-thresholds = [[9.10657, 17.07481, 34.14963, 68.29925]]
+thresholds = [[22.76642, 43.25619, 77.40582, 130.9069]]
 
 [parts]
 upper = "npc/smith/upper.part.glb"

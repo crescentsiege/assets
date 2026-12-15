@@ -11,16 +11,16 @@ kind = "image"
 id = "img_left"
 rect = [0, 32, 236, 36]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [703, 292, 855, 299]
+texture = "ui/skin/night-brass.ktx2"
+uv = [110, 462, 262, 469]
 
 [[root.children]]
 kind = "image"
 id = "img_right"
 rect = [236, 32, 480, 36]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [703, 292, 855, 299]
+texture = "ui/skin/night-brass.ktx2"
+uv = [110, 462, 262, 469]
 
 [[root.children]]
 kind = "text"
@@ -28,7 +28,7 @@ id = "text_notice"
 rect = [15, 2, 465, 31]
 font = { role = "title", size = 16 }
 text = { literal = "" }
-colour = 4292920466
+colour = 4294956683
 align = "centre"
 valign = "middle"
 single_line = true

@@ -1,0 +1,75 @@
+[[row]]
+id = 1
+label = "charter.chief"
+field_label = "charter.chief"
+permissions = ["invite", "remove", "appoint", "notice", "disband", "transfer", "alliance", "symbol", "points_method", "clan_war", "donate"]
+chief = true
+max = 1
+appointable = false
+sort = 0
+
+[[row]]
+id = 2
+label = "charter.member"
+field_label = "charter.member"
+permissions = ["donate"]
+chief = false
+max = 0
+appointable = true
+sort = 20
+
+[[row]]
+id = 3
+label = "charter.quartermaster"
+field_label = "charter.quartermaster"
+permissions = ["invite", "donate", "notice"]
+chief = false
+max = 2
+appointable = true
+sort = 10
+
+[[row]]
+id = 4
+label = "exit.commander"
+field_label = "exit.commander"
+permissions = ["invite", "notice"]
+chief = false
+appointable = false
+external = true
+sort = 1
+
+[[row]]
+id = 5
+label = "charter.steward"
+field_label = "charter.steward"
+permissions = ["invite", "remove", "appoint", "notice", "donate"]
+max = 1
+appointable = true
+sort = 2
+
+[[row]]
+id = 6
+label = "charter.envoy"
+field_label = "charter.envoy"
+permissions = ["alliance", "invite", "donate"]
+max = 2
+appointable = true
+sort = 3
+
+[[row]]
+id = 7
+label = "charter.bearer"
+field_label = "charter.bearer"
+permissions = ["symbol", "clan_war", "donate"]
+max = 2
+appointable = true
+sort = 4
+
+[[row]]
+id = 8
+label = "charter.bursar"
+field_label = "charter.bursar"
+permissions = ["points_method", "donate"]
+max = 1
+appointable = true
+sort = 5

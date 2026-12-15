@@ -201,7 +201,7 @@ def progressive(glb, levels):
         previous_vertices,previous_indices=levels[len(steps)]
         steps.append((indices-previous_indices,vertices-previous_vertices,0,0,0,0))
     for i,(vertices,_) in enumerate(reversed(levels)):
-        bits=struct.unpack("<I",struct.pack("<f",3+i*4))[0]
+        bits=struct.unpack("<I",struct.pack("<f",26+i*12))[0]
         distances.extend((bits,vertices))
     return {"min_vertices":levels[0][0],"min_indices":levels[0][1],
             "steps":glb.accessor(((word,) for row in steps for word in row),"SCALAR",5125),

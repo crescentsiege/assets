@@ -1,0 +1,3 @@
+"rooms.count_text" = "{count} / {max} travellers"
+"rooms.event.joined" = "{name} joined the conversation."
+"rooms.event.left" = "{name} left the conversation."

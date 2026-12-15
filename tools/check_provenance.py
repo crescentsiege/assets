@@ -170,6 +170,18 @@ def replay(command, outputs):
         shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(
             ".*", "__pycache__", "out",
         ))
+        # Some shared art is baked from the retired landscape and its service
+        # tables. Restore those inputs only for the old campaign's recipes,
+        # inside the throwaway tree and before deleting the expected outputs.
+        retired = {"reach", "homelands", "sedge", "lower_banks", "chalkbank",
+                   "fen", "copper", "terrace", "weir", "front", "zones"}
+        if (copy / "archive/package").is_dir() and any(
+                arg.startswith("src/") and arg.split("/")[1] in retired for arg in command):
+            # Earlier signs use the destination names as lettering in their atlas.
+            for folder in ("terrain", "obj", "npc", "music", "sound", "zones", "events", "tables",
+                           "profile", "strings"):
+                shutil.copytree(copy / "archive/package" / folder,
+                                copy / "package" / folder, dirs_exist_ok=True)
         for output in outputs:
             (copy / output.relative_to(ROOT)).unlink()
         subprocess.run(command, cwd=copy, check=True, timeout=600)

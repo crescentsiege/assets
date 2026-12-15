@@ -1,0 +1,858 @@
+format = 1
+design_size = [1024, 768]
+
+[root]
+kind = "window"
+id = "hud"
+rect = [0, 0, 1024, 768]
+
+[[root.children]]
+kind = "window"
+id = ""
+rect = [18, 17, 295, 115]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 13, 13]
+texture = "ui/skin/night-brass.ktx2"
+uv = [410, 2, 423, 15]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 0, 264, 13]
+texture = "ui/skin/night-brass.ktx2"
+uv = [423, 2, 571, 15]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [264, 0, 277, 13]
+texture = "ui/skin/night-brass.ktx2"
+uv = [571, 2, 584, 15]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 13, 13, 85]
+texture = "ui/skin/night-brass.ktx2"
+uv = [410, 15, 423, 119]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 13, 264, 85]
+texture = "ui/skin/night-brass.ktx2"
+uv = [423, 15, 571, 119]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [264, 13, 277, 85]
+texture = "ui/skin/night-brass.ktx2"
+uv = [571, 15, 584, 119]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 85, 13, 98]
+texture = "ui/skin/night-brass.ktx2"
+uv = [410, 119, 423, 132]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 85, 264, 98]
+texture = "ui/skin/night-brass.ktx2"
+uv = [423, 119, 571, 132]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [264, 85, 277, 98]
+texture = "ui/skin/night-brass.ktx2"
+uv = [571, 119, 584, 132]
+
+[[root.children]]
+kind = "area"
+id = "portrait"
+rect = [30, 30, 87, 94]
+area_kind = "portrait"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 57, 64]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [754, 2, 834, 82]
+
+[[root.children]]
+kind = "text"
+id = "name"
+rect = [97, 28, 279, 50]
+font = { role = "title", size = 13 }
+text = { literal = "" }
+colour = 4294956683
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "progress"
+id = "health"
+rect = [98, 50, 274, 60]
+direction = "right"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 176, 10]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [879, 440, 991, 452]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 176, 10]
+role = 1
+texture = "ui/skin/night-brass.ktx2"
+uv = [531, 440, 643, 452]
+
+[[root.children]]
+kind = "progress"
+id = "mana"
+rect = [98, 65, 274, 75]
+direction = "right"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 176, 10]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [879, 440, 991, 452]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 176, 10]
+role = 1
+texture = "ui/skin/night-brass.ktx2"
+uv = [647, 440, 759, 452]
+
+[[root.children]]
+kind = "progress"
+id = "experience"
+rect = [98, 80, 274, 90]
+direction = "right"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 176, 10]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [879, 440, 991, 452]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 176, 10]
+role = 1
+texture = "ui/skin/night-brass.ktx2"
+uv = [763, 440, 875, 452]
+
+[[root.children]]
+kind = "window"
+id = "target"
+rect = [376, 18, 648, 68]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 13, 13]
+texture = "ui/skin/night-brass.ktx2"
+uv = [410, 2, 423, 15]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 0, 259, 13]
+texture = "ui/skin/night-brass.ktx2"
+uv = [423, 2, 571, 15]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [259, 0, 272, 13]
+texture = "ui/skin/night-brass.ktx2"
+uv = [571, 2, 584, 15]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 13, 13, 37]
+texture = "ui/skin/night-brass.ktx2"
+uv = [410, 15, 423, 119]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 13, 259, 37]
+texture = "ui/skin/night-brass.ktx2"
+uv = [423, 15, 571, 119]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [259, 13, 272, 37]
+texture = "ui/skin/night-brass.ktx2"
+uv = [571, 15, 584, 119]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 37, 13, 50]
+texture = "ui/skin/night-brass.ktx2"
+uv = [410, 119, 423, 132]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 37, 259, 50]
+texture = "ui/skin/night-brass.ktx2"
+uv = [423, 119, 571, 132]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [259, 37, 272, 50]
+texture = "ui/skin/night-brass.ktx2"
+uv = [571, 119, 584, 132]
+
+[[root.children]]
+kind = "text"
+id = "target_name"
+rect = [401, 28, 623, 48]
+font = { role = "ui", size = 11 }
+text = { literal = "Target" }
+colour = 4294966254
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "progress"
+id = "target_health"
+rect = [399, 48, 626, 56]
+direction = "right"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 227, 8]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [879, 440, 991, 452]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 227, 8]
+role = 1
+texture = "ui/skin/night-brass.ktx2"
+uv = [531, 440, 643, 452]
+
+[[root.children]]
+kind = "window"
+id = "minimap"
+rect = [843, 18, 1005, 181]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 13, 13]
+texture = "ui/skin/night-brass.ktx2"
+uv = [410, 2, 423, 15]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 0, 149, 13]
+texture = "ui/skin/night-brass.ktx2"
+uv = [423, 2, 571, 15]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [149, 0, 162, 13]
+texture = "ui/skin/night-brass.ktx2"
+uv = [571, 2, 584, 15]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 13, 13, 150]
+texture = "ui/skin/night-brass.ktx2"
+uv = [410, 15, 423, 119]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 13, 149, 150]
+texture = "ui/skin/night-brass.ktx2"
+uv = [423, 15, 571, 119]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [149, 13, 162, 150]
+texture = "ui/skin/night-brass.ktx2"
+uv = [571, 15, 584, 119]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 150, 13, 163]
+texture = "ui/skin/night-brass.ktx2"
+uv = [410, 119, 423, 132]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 150, 149, 163]
+texture = "ui/skin/night-brass.ktx2"
+uv = [423, 119, 571, 132]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [149, 150, 162, 163]
+texture = "ui/skin/night-brass.ktx2"
+uv = [571, 119, 584, 132]
+
+[[root.children]]
+kind = "area"
+id = "map"
+rect = [855, 30, 993, 168]
+area_kind = "minimap"
+
+[[root.children.children]]
+kind = "image"
+id = "map_art"
+rect = [0, 0, 138, 138]
+texture = "ui/skin/bellwater.ktx2"
+uv = [2, 780, 242, 1020]
+
+[[root.children]]
+kind = "window"
+id = "chat"
+rect = [18, 580, 292, 736]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 13, 13]
+texture = "ui/skin/night-brass.ktx2"
+uv = [410, 2, 423, 15]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 0, 261, 13]
+texture = "ui/skin/night-brass.ktx2"
+uv = [423, 2, 571, 15]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [261, 0, 274, 13]
+texture = "ui/skin/night-brass.ktx2"
+uv = [571, 2, 584, 15]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 13, 13, 143]
+texture = "ui/skin/night-brass.ktx2"
+uv = [410, 15, 423, 119]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 13, 261, 143]
+texture = "ui/skin/night-brass.ktx2"
+uv = [423, 15, 571, 119]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [261, 13, 274, 143]
+texture = "ui/skin/night-brass.ktx2"
+uv = [571, 15, 584, 119]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 143, 13, 156]
+texture = "ui/skin/night-brass.ktx2"
+uv = [410, 119, 423, 132]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 143, 261, 156]
+texture = "ui/skin/night-brass.ktx2"
+uv = [423, 119, 571, 132]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [261, 143, 274, 156]
+texture = "ui/skin/night-brass.ktx2"
+uv = [571, 119, 584, 132]
+
+[[root.children]]
+kind = "text"
+id = "chat_title"
+rect = [66, 593, 268, 618]
+font = { role = "title", size = 12 }
+text = { literal = "Local chat" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "entry"
+id = "chat_entry"
+rect = [30, 689, 279, 726]
+password = false
+max_bytes = 32
+font = { role = "ui", size = 12 }
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 249, 37]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [2, 372, 171, 404]
+
+[[root.children.children]]
+kind = "text"
+id = "value"
+rect = [9, 1, 240, 36]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "window"
+id = ""
+rect = [30, 622, 278, 682]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 3, 3]
+texture = "ui/skin/night-brass.ktx2"
+uv = [138, 214, 141, 217]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [3, 0, 245, 3]
+texture = "ui/skin/night-brass.ktx2"
+uv = [141, 214, 263, 217]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [245, 0, 248, 3]
+texture = "ui/skin/night-brass.ktx2"
+uv = [263, 214, 266, 217]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 3, 3, 57]
+texture = "ui/skin/night-brass.ktx2"
+uv = [138, 217, 141, 275]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [3, 3, 245, 57]
+texture = "ui/skin/night-brass.ktx2"
+uv = [141, 217, 263, 275]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [245, 3, 248, 57]
+texture = "ui/skin/night-brass.ktx2"
+uv = [263, 217, 266, 275]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 57, 3, 60]
+texture = "ui/skin/night-brass.ktx2"
+uv = [138, 275, 141, 278]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [3, 57, 245, 60]
+texture = "ui/skin/night-brass.ktx2"
+uv = [141, 275, 263, 278]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [245, 57, 248, 60]
+texture = "ui/skin/night-brass.ktx2"
+uv = [263, 275, 266, 278]
+
+[[root.children]]
+kind = "list"
+id = "messages"
+rect = [36, 625, 272, 679]
+font = { role = "chat", size = 11 }
+
+[[root.children]]
+kind = "window"
+id = "party"
+rect = [18, 135, 206, 249]
+
+[[root.children.children]]
+kind = "window"
+id = ""
+rect = [0, 0, 188, 114]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 13, 13]
+texture = "ui/skin/night-brass.ktx2"
+uv = [410, 2, 423, 15]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [13, 0, 175, 13]
+texture = "ui/skin/night-brass.ktx2"
+uv = [423, 2, 571, 15]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [175, 0, 188, 13]
+texture = "ui/skin/night-brass.ktx2"
+uv = [571, 2, 584, 15]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 13, 13, 101]
+texture = "ui/skin/night-brass.ktx2"
+uv = [410, 15, 423, 119]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [13, 13, 175, 101]
+texture = "ui/skin/night-brass.ktx2"
+uv = [423, 15, 571, 119]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [175, 13, 188, 101]
+texture = "ui/skin/night-brass.ktx2"
+uv = [571, 15, 584, 119]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 101, 13, 114]
+texture = "ui/skin/night-brass.ktx2"
+uv = [410, 119, 423, 132]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [13, 101, 175, 114]
+texture = "ui/skin/night-brass.ktx2"
+uv = [423, 119, 571, 132]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [175, 101, 188, 114]
+texture = "ui/skin/night-brass.ktx2"
+uv = [571, 119, 584, 132]
+
+[[root.children.children]]
+kind = "text"
+id = "party_title"
+rect = [31, 12, 171, 34]
+font = { role = "ui", size = 11 }
+text = { literal = "Party" }
+colour = 4294956683
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "member_0"
+rect = [21, 42, 171, 63]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "progress"
+id = "party_hp_0"
+rect = [22, 64, 164, 70]
+direction = "right"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 142, 6]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [879, 440, 991, 452]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 142, 6]
+role = 1
+texture = "ui/skin/night-brass.ktx2"
+uv = [531, 440, 643, 452]
+
+[[root.children.children]]
+kind = "text"
+id = "member_1"
+rect = [21, 72, 171, 93]
+font = { role = "ui", size = 11 }
+text = { literal = "" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "progress"
+id = "party_hp_1"
+rect = [22, 94, 164, 100]
+direction = "right"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 142, 6]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [879, 440, 991, 452]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 142, 6]
+role = 1
+texture = "ui/skin/night-brass.ktx2"
+uv = [531, 440, 643, 452]
+
+[[root.children]]
+kind = "window"
+id = ""
+rect = [305, 77, 601, 120]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 3, 3]
+texture = "ui/skin/night-brass.ktx2"
+uv = [138, 214, 141, 217]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [3, 0, 293, 3]
+texture = "ui/skin/night-brass.ktx2"
+uv = [141, 214, 263, 217]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [293, 0, 296, 3]
+texture = "ui/skin/night-brass.ktx2"
+uv = [263, 214, 266, 217]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 3, 3, 40]
+texture = "ui/skin/night-brass.ktx2"
+uv = [138, 217, 141, 275]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [3, 3, 293, 40]
+texture = "ui/skin/night-brass.ktx2"
+uv = [141, 217, 263, 275]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [293, 3, 296, 40]
+texture = "ui/skin/night-brass.ktx2"
+uv = [263, 217, 266, 275]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 40, 3, 43]
+texture = "ui/skin/night-brass.ktx2"
+uv = [138, 275, 141, 278]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [3, 40, 293, 43]
+texture = "ui/skin/night-brass.ktx2"
+uv = [141, 275, 263, 278]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [293, 40, 296, 43]
+texture = "ui/skin/night-brass.ktx2"
+uv = [263, 275, 266, 278]
+
+[[root.children]]
+kind = "area"
+id = "buff_0"
+rect = [311, 83, 342, 114]
+area_kind = "buff"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 31, 31]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children]]
+kind = "area"
+id = "buff_1"
+rect = [347, 83, 378, 114]
+area_kind = "buff"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 31, 31]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children]]
+kind = "area"
+id = "buff_2"
+rect = [383, 83, 414, 114]
+area_kind = "buff"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 31, 31]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children]]
+kind = "area"
+id = "buff_3"
+rect = [419, 83, 450, 114]
+area_kind = "buff"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 31, 31]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children]]
+kind = "area"
+id = "buff_4"
+rect = [455, 83, 486, 114]
+area_kind = "buff"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 31, 31]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children]]
+kind = "area"
+id = "buff_5"
+rect = [491, 83, 522, 114]
+area_kind = "buff"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 31, 31]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children]]
+kind = "area"
+id = "buff_6"
+rect = [527, 83, 558, 114]
+area_kind = "buff"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 31, 31]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children]]
+kind = "area"
+id = "buff_7"
+rect = [563, 83, 594, 114]
+area_kind = "buff"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 31, 31]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]

@@ -1,0 +1,6 @@
+[[row]]
+id = 1
+format = "minutes_seconds"
+note = "exit.front_clock"
+tooltip = "exit.front_clock_tip"
+hide_outside = [3]

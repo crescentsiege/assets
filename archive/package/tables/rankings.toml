@@ -1,0 +1,31 @@
+[[row]]
+id = 1
+subject = "clan"
+score = "points"
+tiebreak = "members"
+partition = "nation"
+size = 32
+min_score = 1
+every = 900
+sets_clan_ranking = true
+clan_places = 5
+
+[[row]]
+id = 2
+subject = "character"
+score = "stat.national_points"
+partition = "nation"
+size = 32
+min_score = 1
+exclude_gm = true
+every = 900
+
+[[row]]
+id = 3
+subject = "character"
+score = "stat.national_points_month"
+partition = "nation"
+size = 32
+min_score = 1
+exclude_gm = true
+every = 900

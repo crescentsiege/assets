@@ -1,0 +1,6 @@
+[stall]
+styles = [{ style = 0, board = 4 }, { style = 1, board = 4 }]
+forbidden_zones = [3, 4]
+
+[mall]
+deliver = "bag"

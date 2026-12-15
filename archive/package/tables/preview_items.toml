@@ -1,0 +1,21 @@
+[[row]]
+id = 1
+tab = 0
+sub_tab = 0
+item = 521
+with = [522]
+name = "quay.fit1"
+text = "quay.fit1.text"
+nations = [1]
+order = 1
+
+[[row]]
+id = 2
+tab = 0
+sub_tab = 0
+item = 523
+with = [524]
+name = "quay.fit2"
+text = "quay.fit2.text"
+nations = [2]
+order = 2

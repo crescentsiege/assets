@@ -1,0 +1,11 @@
+[familiars]
+zones = [1, 2, 3, 4]
+loot_range = 12
+owner_range = 24
+loot_interval = 1.5
+satiety_start = 8300
+satiety_decay = 45
+experience_percent = 12
+
+[guards]
+max=1

@@ -1,0 +1,165 @@
+[[row]]
+id = 1
+kind = "world"
+title = "weir.atlas"
+group = "index"
+zones = []
+list_order = 1
+npc_marks = false
+minimap_zones = []
+
+[[row]]
+id = 2
+kind = "zone"
+title = "weir.map"
+group = "field"
+area = "field/ground"
+world = [0, 0, 512, 512]
+uniform = true
+zones = [3]
+list_order = 2
+npc_marks = false
+minimap_zones = [3]
+
+[[row]]
+id = 3
+kind = "zone"
+title = "zone.bellwater_reach.name"
+group = "chart_1"
+area = "chart_1/ground"
+world = [0, 0, 1024, 1024]
+uniform = true
+zones = [1]
+list_order = 3
+npc_marks = false
+minimap_zones = [1]
+
+[[row]]
+id = 4
+kind = "zone"
+title = "zone.sedge.name"
+group = "chart_2"
+area = "chart_2/ground"
+world = [0, 0, 1024, 1024]
+uniform = true
+zones = [2]
+list_order = 4
+npc_marks = false
+minimap_zones = [2]
+
+[[row]]
+id = 5
+kind = "zone"
+title = "zone.spillway.name"
+group = "chart_4"
+area = "chart_4/ground"
+world = [0, 0, 128, 128]
+uniform = true
+zones = [4]
+list_order = 5
+npc_marks = false
+minimap_zones = [4]
+
+[[row]]
+id = 6
+kind = "zone"
+title = "zone.chalkbank.name"
+group = "chart_5"
+area = "chart_5/ground"
+world = [0, 0, 1024, 1024]
+uniform = true
+zones = [5]
+list_order = 6
+npc_marks = false
+minimap_zones = [5]
+
+[[row]]
+id = 7
+kind = "zone"
+title = "zone.fen.name"
+group = "chart_6"
+area = "chart_6/ground"
+world = [0, 0, 1024, 1024]
+uniform = true
+zones = [6]
+list_order = 7
+npc_marks = false
+minimap_zones = [6]
+
+[[row]]
+id = 8
+kind = "zone"
+title = "zone.copper.name"
+group = "chart_7"
+area = "chart_7/ground"
+world = [0, 0, 1024, 1024]
+uniform = true
+zones = [7]
+list_order = 8
+npc_marks = false
+minimap_zones = [7]
+
+[[row]]
+id = 9
+kind = "zone"
+title = "zone.terrace.name"
+group = "chart_8"
+area = "chart_8/ground"
+world = [0, 0, 1152, 1152]
+uniform = true
+zones = [8]
+list_order = 9
+npc_marks = false
+minimap_zones = [8]
+
+[[row]]
+id = 10
+kind = "zone"
+title = "zone.stillmere.name"
+group = "chart_9"
+area = "chart_9/ground"
+world = [0, 0, 1152, 1152]
+uniform = true
+zones = [9]
+list_order = 10
+npc_marks = false
+minimap_zones = [9]
+
+[[row]]
+id = 11
+kind = "zone"
+title = "zone.embercut.name"
+group = "chart_10"
+area = "chart_10/ground"
+world = [0, 0, 1152, 1152]
+uniform = true
+zones = [10]
+list_order = 11
+npc_marks = false
+minimap_zones = [10]
+
+[[row]]
+id = 12
+kind = "close_up"
+title = "weir.measure"
+group = "chart_11"
+area = "chart_11/ground"
+world = [78, 23, 126, 56]
+uniform = true
+zones = [11]
+list_order = 12
+npc_marks = false
+minimap_zones = [11]
+
+[[row]]
+id = 13
+kind = "close_up"
+title = "weir.court"
+group = "chart_12"
+area = "chart_12/ground"
+world = [78, 23, 126, 56]
+uniform = true
+zones = [12]
+list_order = 13
+npc_marks = false
+minimap_zones = [12]

@@ -1,4 +1,5 @@
 [defaults]
+"video.resolution" = [1600, 900]
 "ui.scale" = "auto"
 
 [[window]]

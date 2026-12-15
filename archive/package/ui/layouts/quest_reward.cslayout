@@ -1,0 +1,312 @@
+format = 1
+design_size = [1024, 768]
+
+[root]
+kind = "window"
+id = "quest_reward"
+rect = [0, 0, 499, 364]
+
+[[root.children]]
+kind = "window"
+id = "frame"
+rect = [0, 0, 499, 364]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 44, 44]
+texture = "ui/skin/night-brass.ktx2"
+uv = [214, 2, 258, 46]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [44, 0, 455, 44]
+texture = "ui/skin/night-brass.ktx2"
+uv = [258, 2, 362, 46]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [455, 0, 499, 44]
+texture = "ui/skin/night-brass.ktx2"
+uv = [362, 2, 406, 46]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 44, 44, 320]
+texture = "ui/skin/night-brass.ktx2"
+uv = [214, 46, 258, 118]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [44, 44, 455, 320]
+texture = "ui/skin/night-brass.ktx2"
+uv = [258, 46, 362, 118]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [455, 44, 499, 320]
+texture = "ui/skin/night-brass.ktx2"
+uv = [362, 46, 406, 118]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 320, 44, 364]
+texture = "ui/skin/night-brass.ktx2"
+uv = [214, 118, 258, 162]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [44, 320, 455, 364]
+texture = "ui/skin/night-brass.ktx2"
+uv = [258, 118, 362, 162]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [455, 320, 499, 364]
+texture = "ui/skin/night-brass.ktx2"
+uv = [362, 118, 406, 162]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [28, 54, 471, 61]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [110, 462, 262, 469]
+
+[[root.children]]
+kind = "text"
+id = "heading"
+rect = [48, 11, 451, 44]
+font = { role = "title", size = 20 }
+text = { literal = "Received" }
+colour = 4294956683
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "window"
+id = "group_0"
+rect = [27, 71, 474, 122]
+
+[[root.children.children]]
+kind = "area"
+id = "area_0"
+rect = [0, 0, 43, 43]
+area_kind = "icon"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 43, 43]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children.children]]
+kind = "text"
+id = "txt_first_0"
+rect = [57, 3, 361, 28]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "txt_second_0"
+rect = [57, 25, 403, 45]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "window"
+id = "group_1"
+rect = [27, 125, 474, 176]
+
+[[root.children.children]]
+kind = "area"
+id = "area_1"
+rect = [0, 0, 43, 43]
+area_kind = "icon"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 43, 43]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children.children]]
+kind = "text"
+id = "txt_first_1"
+rect = [57, 3, 361, 28]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "txt_second_1"
+rect = [57, 25, 403, 45]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "window"
+id = "group_2"
+rect = [27, 179, 474, 230]
+
+[[root.children.children]]
+kind = "area"
+id = "area_2"
+rect = [0, 0, 43, 43]
+area_kind = "icon"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 43, 43]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children.children]]
+kind = "text"
+id = "txt_first_2"
+rect = [57, 3, 361, 28]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "txt_second_2"
+rect = [57, 25, 403, 45]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "window"
+id = "group_3"
+rect = [27, 233, 474, 284]
+
+[[root.children.children]]
+kind = "area"
+id = "area_3"
+rect = [0, 0, 43, 43]
+area_kind = "icon"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 43, 43]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children.children]]
+kind = "text"
+id = "txt_first_3"
+rect = [57, 3, 361, 28]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "txt_second_3"
+rect = [57, 25, 403, 45]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "window"
+id = "group_bottom"
+rect = [28, 300, 472, 339]
+
+[[root.children.children]]
+kind = "button"
+id = "btn_close"
+rect = [313, 0, 440, 31]
+mode = "push"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 127, 31]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [90, 288, 228, 324]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 127, 31]
+role = 1
+texture = "ui/skin/night-brass.ktx2"
+uv = [232, 288, 370, 324]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 127, 31]
+role = 2
+texture = "ui/skin/night-brass.ktx2"
+uv = [374, 288, 512, 324]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 127, 31]
+role = 3
+texture = "ui/skin/night-brass.ktx2"
+uv = [516, 288, 654, 324]
+
+[[root.children.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 126, 31]
+font = { role = "ui", size = 11 }
+text = { literal = "Close" }
+colour = 4294966254
+align = "centre"
+valign = "middle"
+single_line = true

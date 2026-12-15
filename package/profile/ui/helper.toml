@@ -1,6 +1,7 @@
 [hlp.world_map]
-open = [{ zones = [3], areas = [], page = 2 }, { zones = [1], areas = [], page = 3 }, { zones = [2], areas = [], page = 4 }, { zones = [4], areas = [], page = 5 }, { zones = [5], areas = [], page = 6 }, { zones = [6], areas = [], page = 7 }, { zones = [7], areas = [], page = 8 }, { zones = [8], areas = [], page = 9 }, { zones = [9], areas = [], page = 10 }, { zones = [10], areas = [], page = 11 }, { zones = [11], areas = [], page = 12 }, { zones = [12], areas = [], page = 13 }]
-links = [{ area = "index/weir", highlight = "index/highlight", page = 2 }, { area = "index/to_1", highlight = "index/over_1", page = 3 }, { area = "index/to_2", highlight = "index/over_2", page = 4 }, { area = "index/to_4", highlight = "index/over_4", page = 5 }, { area = "index/to_5", highlight = "index/over_5", page = 6 }, { area = "index/to_6", highlight = "index/over_6", page = 7 }, { area = "index/to_7", highlight = "index/over_7", page = 8 }, { area = "index/to_8", highlight = "index/over_8", page = 9 }, { area = "index/to_9", highlight = "index/over_9", page = 10 }, { area = "index/to_10", highlight = "index/over_10", page = 11 }, { area = "index/to_11", highlight = "index/over_11", page = 12 }, { area = "index/to_12", highlight = "index/over_12", page = 13 }]
+open = [{zones=[1],areas=[],page=2}]
+npc_mark = { image = "ui/twinlight/resident.ktx2", hover_image = "ui/twinlight/resident-hover.ktx2", size = 7 }
+links = [{area="index/weir",highlight="index/highlight",page=2}]
 note_kinds = [{ kind = 0, image = "ui/charter/reed.ktx2", size = 16, button = "btn_kind_0" }]
 find_colours = { npc = 4288866009, monster = 4294164890, chosen = 4294962553 }
 find_arrow = { frames = ["ui/front/finder-0.ktx2", "ui/front/finder-1.ktx2", "ui/front/finder-2.ktx2", "ui/front/finder-1.ktx2"], step = 0.19, size = 20 }
@@ -17,7 +18,7 @@ arg = "inventory"
 
 [[hlp.subbar.buttons]]
 control = "base_head/btn_character"
-action = "window"
+action = "window_open"
 arg = "status"
 
 [[hlp.subbar.buttons]]

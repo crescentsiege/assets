@@ -1,0 +1,375 @@
+"""Twinlight's active profile. The old campaign is retained as a separate build target."""
+import json
+import tomllib
+
+from world import RESIDENTS, CAMPS
+
+
+def publish(source, write, props):
+    # The catalogue also supplies the archive. Select local story keys only
+    # after applying the Vale's replacements to its tables and profile.
+    outputs = {}
+    compile_vale(source,outputs.__setitem__,props)
+    story = {
+        'banks', 'canyon', 'chalk', 'commission', 'copper', 'fen', 'ferry',
+        'hushsalt', 'mere', 'npc', 'quay', 'quest', 'terrace', 'travel', 'weir', 'zone',
+    }
+    # The runtime also requests global UI keys directly. Restrict pruning to
+    # known local dialogue, guide text and object names from earlier zones.
+    def values(data):
+        if isinstance(data,dict):
+            for item in data.values():
+                yield from values(item)
+        elif isinstance(data,list):
+            for item in data:
+                yield from values(item)
+        elif isinstance(data,str):
+            yield data
+
+    used = set()
+    for path,body in outputs.items():
+        if path.startswith(('profile/', 'tables/')) and path.endswith('.toml'):
+            used.update(values(tomllib.loads(body)))
+    for path,body in outputs.items():
+        if path.startswith('strings/en/'):
+            group = path.removeprefix('strings/en/').removesuffix('.toml')
+            if group in story or group == 'guide':
+                lines = []
+                for key,value in tomllib.loads(body).items():
+                    local = group in story or key.startswith((
+                        'guide.charter', 'guide.errand', 'guide.signal.', 'guide.tip.',
+                        'guide.dispatch', 'guide.route', 'guide.recruit', 'guide.landing',
+                        'guide.otter', 'guide.page', 'guide.topic'))
+                    if not local or key in used:
+                        lines.append(json.dumps(key)+' = '+json.dumps(value,ensure_ascii=False))
+                if not lines:
+                    continue
+                body = '\n'.join(lines)
+        write(path,body)
+
+
+def compile_vale(source, write, props):
+    def read(path):
+        return tomllib.loads((source/path).read_text())
+
+    def rows(name):
+        return read(f'tables/{name}.toml')['row']
+
+    def table(name,records):
+        write(f'tables/{name}.toml','\n\n'.join('[[row]]\n'+props(r) for r in records))
+
+    def edit(path, replacements):
+        text = (source/path).read_text()
+        for before,after in replacements.items():
+            assert before in text, (path,before)
+            text = text.replace(before,after)
+        write(path,text)
+
+    def lines(path,changes):
+        body = []
+        for line in (source/path).read_text().splitlines():
+            key = line.partition(' = ')[0]
+            if key in changes:
+                if changes[key]:
+                    body.append(key+' = '+changes[key])
+            else:
+                body.append(line)
+        write(path,'\n'.join(body))
+
+    strings = {}
+    def text(key,value):
+        strings['vale.'+key] = value
+        return 'vale.'+key
+
+    omitted = {'quest_scripts','war_objectives','war_waves','story_scenes','schedules'}
+    for folder in ('profile','tables','strings'):
+        for file in sorted((source/folder).rglob('*')):
+            if not file.is_file() or file.stem in omitted or 'front' in file.parts[:-1]:
+                continue
+            write(file.relative_to(source).as_posix(),file.read_text())
+    # Single neutral field. Zone 1 keeps the realm start and map opening rules identical.
+    zone = text('name','Twinlight Vale')
+    chart = 'ui/twinlight/vale.ktx2'
+    table('zones',[dict(id=1,name=zone,label=zone,minimap=chart,zone='zones/twinlight.cszone',
+                        environment='environment/reach.csenv',server='zones/twinlight.cszsrv',
+                        hostility=1,talk_other_nations=True,music_town=5)])
+    lines('strings/en/nation.toml',{
+        '"nation.n1.history"':'"The lake towns keep the watch for the Lunar Accord. In Bellrest they share the guard with their highland neighbours."',
+        '"nation.n2.history"':'"The highland courts ride under the sun disc of the Solar Dominion. In Bellrest their caravans supply both nations."'})
+    lines('strings/en/race.toml',{
+        '"race.n1.human.help"':'"Accord humans tend the orchards of Bellrest and fish on Glasswater. Choose any of the four classes."',
+        '"race.n2.beastfolk.help"':'"Horned beastfolk guide travellers along the sunlit ridges above the Vale. Choose any of the four classes."'})
+    table('hostility',[rows('hostility')[0]])
+    table('quest_maps',[dict(id=1,image=chart,area=[0,0,512,512],zones=[1])])
+    table('world_map_pages',[dict(rows('world_map_pages')[0],title=text('atlas','Vale atlas')),
+          dict(rows('world_map_pages')[1],title=zone,zones=[1],npc_marks=True,minimap_zones=[1],world=[0,0,512,512])])
+    table('nations',[dict(r,select_scene='profile/front/scenes/twinlight.toml') for r in rows('nations')])
+    for name in ('nation_homes','respawn_points'):
+        table(name,[dict(id=n,nation=n,zone=1,area=[x-.4,243.6,x+.4,244.4],heading=0.0)
+                    for n,x in enumerate((254,258),1)])
+    # At one metre per cell, seven eight-cell patches keep the square
+    # and the approaches to its gates on the tiled, shaded surface.
+    edit('profile/profile.toml', {'"strings", "ui"':'"strings", "terrain", "ui"'})
+    write('profile/terrain.toml','fixed_detail = 7')
+    write('profile/characters.toml','[[start]]\nnation=1\nzone=1\n\n[[start]]\nnation=2\nzone=1')
+    # Closing a full-screen map restores these windows unconditionally.
+    # The old countdown has no contest in the Vale to give it a value.
+    edit('profile/ui.toml', {'    { window = "war_timer" },\n':''})
+    write('profile/war.toml','war = []\ncastle = []')
+    lines('profile/wkc.toml',{k:None for k in ('objective_sound','objective_flags','war_map','siege',
+          'duel','arena','titles','election','ruler','ruler_choice','treasury','introduction','board')})
+    write('profile/world/helper.toml','[town]\npoints=[]')
+    edit('profile/world/quests_party.toml', {'[quests]':'[quests]\nnpc_list_done = false'})
+    edit('profile/world/companions.toml',{'zones = [1, 2, 3, 4]':'zones = [1]'})
+    edit('profile/world/stalls.toml',{'forbidden_zones = [3, 4]':'forbidden_zones = []'})
+    lines('profile/ui/helper.toml',{'open':('[{zones=[1],areas=[],page=2}]\n'
+                                            'npc_mark = { image = "ui/twinlight/resident.ktx2", '
+                                            'hover_image = "ui/twinlight/resident-hover.ktx2", size = 7 }'),
+                                    'links':'[{area="index/weir",highlight="index/highlight",page=2}]'})
+    lines('profile/ui/quests_party.toml',{'zones':'[{text="guide.board.all"},{zone=1,text="vale.name"}]',
+                                         'zone_names':'[{zone=1,text="vale.name"}]'})
+    # Nation zero alone is not an alliance. Mark only village residents
+    # as neutral for the target, name plate and minimap in the Vale.
+    lines('profile/hud.toml',{'tips':(
+        '["vale.tip","vale.travel"]\n\n'
+        '[relation]\n'
+        'neutral_types = [{ zones = [1], nations = [0], uses = ["name","target"], min_type = 200 }]\n\n'
+        '[plate]\n'
+        'npc_colours = [{ when = "npc_enemy", colour = 0xffff8080 }, '
+        '{ when = "npc_neutral", colour = 0xff83efb0 }]')})
+    text('tip','Talk to Lio below the bell tower. The guard captain is by the red pennants.')
+    text('travel','Glasswater lies west, the Crown Elm east and Split Crown north.')
+    table('helper_messages',[dict(rows('helper_messages')[2],text='vale.tip')])
+    table('tips',[dict(id=1,title=zone,lines=['vale.tip','vale.travel'],levels=[1,10],experience=[0,4294967295])])
+    # The short guide and its journal tree share six pages. Keep these keys
+    # stable for the existing commands and render each window's line breaks.
+    guide = {
+        '"guide.cat2"':'"Market"',
+        '"guide.cmd.atlas"':'"Open the Vale atlas."',
+        '"guide.section1"':'"In Bellrest"',
+        '"guide.section2"':'"Beyond the village"',
+    }
+    pages = [
+        ('First steps','Right-click Lio under the bell tower. Press M and point at a pale dot to see who is there.|Follow the red pennants northeast to Captain Tavi.'),
+        ('Merchant and inn','Pella buys goods at the west stall. Choose Other business if you see a quest list, then Buy or sell.|Enna stores spare items at the inn southeast of the square.'),
+        ('Healer and smith','Look for Ves southwest of the tower to buy field dressings.|Orin repairs gear at the east forge. Leave two spaces in your pack for his fitted clothes. Press I for inventory.'),
+        ('Two road loops','Both loops meet the north and south roads. Follow the spokes back to the bell tower.|Glasswater is west. The Crown Elm stands east. For Split Crown take the north road to the ridge.'),
+        ('Out in the fields','Choose one creature at a time. Check the ground after the fight and take the items in your journal.|Moths and skippers live near town. Crawlers and boars roam farther out. Look for rams and drakes beyond the outer loop.'),
+        ('Travelling together','At Nara on the northeast path, choose Other business from the quest list to reach the Party board.|Each traveller needs a pin and a clapper. Check your packs before returning to town. You can finish the story alone.'),
+    ]
+    for i,(title,body) in enumerate(pages,1):
+        guide[f'"guide.page{i}.title"'] = json.dumps(title)
+        guide[f'"guide.page{i}.body"'] = json.dumps(body,ensure_ascii=False)
+        guide[f'"guide.topic{i}.body"'] = json.dumps(body.replace('|','<br>'),ensure_ascii=False)
+    lines('strings/en/guide.toml',guide)
+    table('help_pages',[r for r in rows('help_pages') if r['id']<=6])
+    table('help_topics',[r for r in rows('help_topics') if r['id'] in (1,2) or 11<=r['id']<=16])
+    scene = read('profile/front/scenes/stillmere.toml')
+    marks = scene.pop('slots')
+    moves = scene.pop('moves')
+    tracks = [f'profile/front/camera/twinlight-{i}.toml' for i in range(3)]
+    scene.update(zone='zones/twinlight.cszone',opening=tracks[0])
+    body = [props(scene)]
+    for i,slot in enumerate(marks):
+        x,z = 251+i*5,272
+        body.append('[[slots]]\n'+props(dict(slot,position=[x,12,z])))
+        write(tracks[i],props(dict(format=1,keys_per_second=30,eye=[[x,13.3,z+3.55]],look_at=[[x,12.91,z]])))
+    for move in moves:
+        body.append('[[moves]]\n'+props(dict(move,path=tracks[move['to']])))
+    write('profile/front/scenes/twinlight.toml','\n\n'.join(body))
+
+    labels = {i:f"{name}, {job.lower()}" for i,(name,job,_,_) in RESIDENTS.items()}
+    labels.update({302:'Waxwing moth',301:'Reed skipper',305:'Bellcap crawler',304:'Reedbank boar',
+                   306:'Scree ram',307:'Hushback',308:'Pool drake'})
+    # Service choices do not require a particular nation or quest state.
+    services = {201:[('Buy or sell','shop',1),('Market day','quests',0)],
+                203:[('Repair gear','repair',0),('A good fit','quests',0)],
+                204:[('Field dressings','shop',2)],206:[('Store items','storage',0)],
+                217:[('Scout reports','quests',0),('Party board','party_board',0)]}
+    menus = []
+    for tid,options in services.items():
+        choices = []
+        for i,(caption,action,arg) in enumerate(options,1):
+            choices.append(dict(control=f'choice_{i}',label_control=f'choice_{i}_label',
+                                label=text(f'choice{tid}_{i}',caption),action=action,arg=arg))
+        menus.append(dict(id=tid,window='npc_menu',title=f'vale.actor{tid}',choices=choices))
+    table('npc_menus',menus)
+    table('shops',rows('shops')[:2])
+    table('shop_items',[r for r in rows('shop_items') if r['shop'] in (1,2) and r['item']==400])
+    levels = {302:1,301:2,305:5,304:6,306:8,307:10,308:9}
+    companions = {r['template'] for r in rows('companion_kinds')}
+    templates = [r for r in rows('npc_templates') if r['id'] in companions]
+    templates.extend(dict(r,name=text(f'actor{i}',labels[i]),level=levels.get(i,1))
+                     for r in rows('npc_templates') if (i:=r['id']) in labels)
+    for row in templates:
+        if row['id'] in RESIDENTS:
+            row.update(type=200,nation=0)
+    table('npc_templates',templates)
+    looks = {r['looks'] for r in rows('races')}
+    looks.update(r['look'] for r in templates+rows('forms'))
+    table('looks',[dict(r,label='hushback',character='npc/hushback/creature.cschr')
+                   if r['id']==307 else r for r in rows('looks') if r['id'] in looks])
+    controls = 'profile/controls/controls.toml'
+    no_collision = read(controls)['move']['npc_never_collide']
+    lines(controls,{'npc_never_collide':json.dumps([i for i in no_collision if i in looks])})
+    # An empty filter would bind a retired action to every actor of that kind.
+    bindings = []
+    for binding in read('profile/entities/bindings.toml')['binding']:
+        if 'looks' in binding:
+            binding['looks'] = [i for i in binding['looks'] if i in looks]
+            if not binding['looks']:
+                continue
+        bindings.append('[[binding]]\n'+props(binding))
+    write('profile/entities/bindings.toml','\n\n'.join(bindings))
+    combat = [r for r in rows('npc_combat') if r['id'] in companions]
+    for row in rows('npc_combat'):
+        tid = row['id']
+        if tid not in labels:
+            continue
+        if tid in RESIDENTS:
+            row = dict(id=tid,hp_max=50,attack=0,defence=2,experience=0,aggression='peaceful',
+                       flags=['invulnerable'],talk='quests')
+            if tid in services:
+                row.update(talk='auto',menu=tid)
+        else:
+            level = levels[tid]
+            if tid == 302:
+                for key in ("cast_skill","attack_style","attack_range"):
+                    row.pop(key,None)
+            row.update(hp_max=12+5*level,attack=2+level,defence=min(level,5),experience=level+2,
+                       aggression='passive',search_range=0,chase_range=10)
+            if tid==307:
+                row.update(hp_max=165,attack=14,experience=20,money_min=5,money_max=9)
+        combat.append(row)
+    table('npc_combat',combat)
+    table('drop_tables',[r for r in rows('drop_tables') if r['id'] in CAMPS])
+    table('drop_entries',[dict(r,chance=1000000) for r in rows('drop_entries')
+                          if r['table'] in CAMPS and r['index']==0])
+    goods = rows('items')
+    for item in goods:
+        i = item['id']
+        if i in (410,415,416):
+            name,icon = {410:('Reed silk tuft','silk'),415:('Bell pin','pin'),
+                         416:('Dawn clapper','clapper')}[i]
+            item.update(name=text(icon,name),icon=f'ui/twinlight/{icon}.ktx2')
+        if 1316<=i<1332:
+            # Two national cuts of each class fit. Both have the same stats.
+            job,part = divmod(i-1316,4)
+            name = ('Bell guard','Pathfinder','Star reader','Lamp keeper')[job]
+            piece = ('coat','leggings')[part%2]
+            item.update(name=text(f'kit{i}',f'{name} {piece}'),level_min=5,grade=1,
+                        defence=9-(job!=0)-part%2,price=17-part%2,durability_max=60)
+    table('items',goods)
+    sites = {i:(x,z) for i,(_,_,x,z) in RESIDENTS.items()}
+    sites.update({i:v[0] for i,v in CAMPS.items()})
+    sites[305],sites[306] = CAMPS[305][2],CAMPS[306][1]
+    finds,locations = [],[]
+    for tid,(x,z) in sites.items():
+        kind = 'npc' if tid in RESIDENTS else 'monster'
+        title = f'vale.actor{tid}'
+        finds.append(dict(id=tid,page=2,kind=kind,name=title,x=x,z=z))
+        locations.append(dict(id=tid,template=tid,kind=kind,name=title,description=title,caption=title,
+                              portrait=0,zone=1,map_mark=kind=='npc',points=[dict(nation=0,x=x,z=z)],show_point=True))
+    table('world_map_finds',finds)
+    table('quest_locations',locations)
+    table('quest_headings',[dict(id=1,title=text('heading','The silent bell'),order=1)])
+    quests,steps = [],[]
+    def lesson(title,giver,npc,offer,task,done,xp,*,kills=None,needs=None):
+        q = len(quests)+1
+        def string(k,s):
+            return text(f'q{q}.{k}',s)
+        row = dict(id=q,notice=True,title=string('title',title),summary=string('summary',task),
+                   description=string('description',offer),heading=1,giver=[dict(template=giver)],
+                   location=giver,level_min=1,repeat='once')
+        if q>1:
+            row['requires'] = [q-1]
+        quests.append(row)
+        step = dict(quest=q,step=1,variant=0,npc=npc,location=npc,text_offer=string('offer',offer),
+                    text_active=string('active',task),text_ready=string('ready',task),text_done=string('done',done),
+                    rewards=[dict(kind='experience',count=xp,pick=0),dict(kind='money',count=q+6,pick=0)])
+        if kills:
+            tid,count = kills
+            kill = dict(templates=[tid],count=count,label=tid)
+            if tid == 302:
+                # Display the scale beside the moth name. Progress counts kills.
+                kill['item'] = 411
+            step['kills'] = [kill]
+        if needs:
+            step['needs'] = needs
+        steps.append(step)
+
+    lesson('First steps',205,202,
+           'Our bell has lost its voice. Someone cut the rope at dawn and took the clapper. Tell Captain Tavi.',
+           'Follow the red pennants northeast to Tavi.',
+           'A torn wing caught in the rope. Could you check the green?',36)
+    lesson('Wings in the grass',202,202,
+           'Waxwings cloud the western green. Pick one at a time, then come back and tell me what stirred them.',
+           'Defeat two waxwing moths northwest of Bellrest and return to Tavi.',
+           'Reed silk on their wings! Find Sen at the green cottage west of the tower.',45,kills=(302,2))
+    lesson('Reed silk',207,207,
+           'Skippers spin the strongest line in the Vale. Bring two tufts from the green southwest of here. One is yours to keep.',
+           'Collect two reed silk tufts from reed skippers and return to Sen.',
+           'I can splice the rope with one tuft. Take the other to Pella by the market.',36,
+           kills=(301,2),needs=[dict(kind='item',item=410,count=1,consume=True,source=301)])
+    lesson('Market day',207,201,
+           'At the west stall, choose Other business, then Buy or sell. Sell Pella the spare tuft and ask her about Market day.',
+           'Visit Pella west of the tower. Choose Other business, then Buy or sell to sell your spare silk.',
+           'Every spool helps. Orin at the east forge has been looking for you.',55)
+    lesson('A good fit',203,203,
+           'Two brass buckles and a stitch of reed silk. Leave two spaces in your pack and try this suit on.',
+           'Speak to Orin at the east forge to collect your fitted clothes.',
+           'Open your inventory with I and equip both pieces. See Nara by the northeast path for your first patrol.',84)
+    base = steps.pop()
+    for job in range(4):
+        for side in range(2):
+            variant = 2*job+side
+            upper = 1316+2*variant
+            parts = [dict(kind='item',item=i,count=1,pick=0) for i in (upper,upper+1)]
+            steps.append(dict(base,variant=variant,classes=[job+1],nations=[side+1],
+                              rewards=base['rewards']+parts))
+    lesson('Shell lesson',217,217,
+           'Bellcaps have taken the east path. Press K to open your skills. Try one when a crawler turns to face you.',
+           'Defeat three bellcap crawlers east of the inner loop, then report to Nara.',
+           'There are hoofprints across those shell chips. Something ran straight for the orchard.',62,kills=(305,3))
+    lesson('Orchard patrol',217,217,
+           'Three boars broke through our pear trees. Circle southeast to the white blossoms and drive them out.',
+           'Defeat three reedbank boars in the southeast orchard. Return to Nara.',
+           'Bronze scraps in the mud! Hushback came through with the clapper. The boars were running from him.',150,kills=(304,3))
+    lesson('Two by two',217,217,
+           'Try my Party board. Invite a friend and agree who takes the drops before you set out. You can go alone too.',
+           'At Nara, choose Other business, then Party board. Return to her and choose Two by two.',
+           'Each traveller needs a bell pin. Stay together on the ridge and check your packs before you leave.',180)
+    lesson('The broken ring',217,217,
+           'A ram snagged the bell ring on its horn. Take the outer road northwest to the rams above the bend.',
+           'Defeat a scree ram, pick up a bell pin and bring it back to Nara.',
+           'The pin fits! Hushback guards the road between the two spires at Split Crown.',257,
+           kills=(306,1),needs=[dict(kind='item',item=415,count=1,consume=True,source=306)])
+    lesson('First light',217,205,
+           'Bring the clapper back to Lio. Take field dressings from Ves in the southwest cottage before you climb.',
+           'Defeat Hushback at Split Crown, take the dawn clapper and return to Lio below the tower.',
+           'One pull for the lake towns. One for the highlands. Listen to them answer each other across the Vale!',100,
+           kills=(307,1),needs=[dict(kind='item',item=416,count=1,consume=True,source=307)])
+    # A private story scene for the traveller returning the clapper. No map
+    # movement or other player's quest state changes on the bell pull.
+    write('events/dawn.csevt','format = 1\n\n[[event]]\nid = 2104\nwhen = []\n'
+          'do = [{ op = "story_scene", scene = 21, to = "self" }]')
+    table('quest_scripts',[dict(quest=10,complete_event=2104)])
+    sounds = []
+    for sound in rows('sound'):
+        if sound['kind']=='music' and sound['id']!=5:
+            continue
+        path = sound['asset']
+        if path.startswith('sound/ambience/') and not path.startswith((
+                'sound/ambience/reach/', 'sound/ambience/weather/')):
+            continue
+        sounds.append(sound)
+    sounds.append(dict(id=2420,asset='music/twinlight/two-pulls.opus',kind='music',max_instances=0))
+    table('sound',sounds)
+    first = text('lake','The first note drifts over Glasswater.')
+    second = text('ridge','The second comes back from Split Crown. Bellrest wakes.')
+    table('story_scenes',[dict(id=21,music=2420,music_volume=.72,music_fade=1.6,
+          captions=[dict(text=first,start=.8,end=4.3),dict(text=second,start=4.8,end=11.2)],
+          top_visible=12)])
+    table('quests',quests)
+    table('quest_steps',steps)
+    write('strings/en/vale.toml','\n'.join(json.dumps(k)+' = '+json.dumps(v,ensure_ascii=False) for k,v in sorted(strings.items())))

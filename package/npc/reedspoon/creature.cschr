@@ -3,7 +3,7 @@ timeline = "npc/reedspoon/base.timeline.glb"
 clips = "npc/reedspoon/base.csclips"
 
 [lod]
-thresholds = [[12.029, 22.55437, 45.10873, 90.21747]]
+thresholds = [[30.07249, 57.13773, 102.24646, 172.91681]]
 
 [parts]
 upper = "npc/reedspoon/body.part.glb"

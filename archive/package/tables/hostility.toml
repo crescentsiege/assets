@@ -1,0 +1,23 @@
+[[row]]
+id = 1
+players = "never"
+npcs = "not_nation_npc"
+opponent = false
+
+[[row]]
+id = 2
+players = "other_nation"
+npcs = "other_nation"
+opponent = true
+
+[[row]]
+id = 3
+players = "not_alliance"
+npcs = "all"
+opponent = true
+
+[[row]]
+id = 4
+players = "all"
+npcs = "never"
+opponent = true

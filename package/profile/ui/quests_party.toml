@@ -31,8 +31,8 @@ groups = ["grp_help"]
 rows = 12
 columns = [{ content = "kind", first = 0 }, { content = "name", first = 12 }, { content = "message", first = 24 }]
 kinds = ["guide.board.all", "guide.board.seekers", "guide.board.parties"]
-zones = [{ text = "guide.board.all" }, { zone = 1, text = "guide.route1" }, { zone = 2, text = "guide.route2" }, { zone = 5, text = "guide.route5" }, { zone = 6, text = "guide.route6" }, { zone = 7, text = "guide.route7" }, { zone = 8, text = "guide.route8" }]
-zone_names = [{ zone = 1, text = "guide.route1" }, { zone = 2, text = "guide.route2" }, { zone = 5, text = "guide.route5" }, { zone = 6, text = "guide.route6" }, { zone = 7, text = "guide.route7" }, { zone = 8, text = "guide.route8" }]
+zones = [{text="guide.board.all"},{zone=1,text="vale.name"}]
+zone_names = [{zone=1,text="vale.name"}]
 level_texts = ["guide.board.all", "guide.band0", "guide.band1", "guide.band2", "guide.band3", "guide.band4", "guide.band5", "guide.band6", "guide.band7", "guide.band8", "guide.band9"]
 
 [nqp.party]

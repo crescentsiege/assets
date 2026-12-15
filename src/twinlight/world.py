@@ -1,0 +1,325 @@
+"""Bellrest's buildings, orchard rows, slopes, lake rim and walkable ground."""
+from functools import lru_cache
+import math
+import random
+import struct
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+import land
+from land import P, ground
+import landmarks
+import orchard
+import headlands
+from zones.boundaries import close_band, wall
+from check_reach import collision_mesh
+from check_sedge import reachable
+from woodlot import FIR, BEECH, COPSE
+
+RESIDENTS = {
+    205: ("Lio", "Bell keeper", 259, 250), 202: ("Tavi", "Guard captain", 279, 237),
+    201: ("Pella", "Merchant", 222, 252), 203: ("Orin", "Smith", 295, 258),
+    204: ("Ves", "Healer", 231, 277), 206: ("Enna", "Innkeeper", 278, 279),
+    207: ("Sen", "Gatherer", 224, 239), 217: ("Nara", "Scout", 293, 222),
+}
+CAMPS = {
+    302: [(198,238),(279,205),(306,231),(309,275)],
+    301: [(201,280),(157,231),(311,329),(226,204)],
+    305: [(150,282),(160,209),(370,229),(185,326)],
+    304: [(339,335),(304,357),(195,174),(163,302)],
+    306: [(327,101),(183,103),(419,180),(211,415)],
+    307: [(256,103)],
+    308: [(390,141),(123,380),(397,369),(309,427)],
+}
+START = (256,246)
+SEED = 43042
+
+
+def family(directory):
+    return [directory+'/'+p.stem for p in sorted((P/'obj'/directory).glob('*.glb'))]
+
+
+@lru_cache(None)
+def hull(shape):
+    verts = collision_mesh(P/shape).reshape(-1,3)
+    return verts.min(axis=0), verts.max(axis=0)
+
+
+def build():
+    landmarks.build()
+    orchard.models()
+    soil = land.build()
+    rng = random.Random(SEED)
+    z,x = np.mgrid[.5:512,.5:512]
+    walk = land.shore(x,z) > 0
+    close_band(walk,56)
+    objects = []
+    def add(name,x,z,scale=1,yaw=0,sink=0):
+        a = math.radians(yaw)
+        y = float(ground(x,z))-sink
+        shape = f"obj/{name}.glb"
+        objects.append(dict(shape=shape,position=[round(x,4),round(y,4),round(z,4)],
+                            rotation=[0,round(math.sin(a/2),7),0,round(math.cos(a/2),7)],
+                            scale=[round(scale,4)]*3))
+        if name.startswith("decor/"):
+            return
+        lo,hi = hull(shape)
+        r = 2+scale*math.hypot(max(-lo[0],hi[0]),max(-lo[2],hi[2]))
+        patch = np.s_[max(0,int(z-r)):int(z+r+1),max(0,int(x-r)):int(x+r+1)]
+        zz,xx = np.mgrid[patch]+.5
+        u = (xx-x)*math.cos(a)-(zz-z)*math.sin(a)
+        v = (xx-x)*math.sin(a)+(zz-z)*math.cos(a)
+        # A pennant centred on a grid corner must still block the cells
+        # touched by its narrow post.
+        margin = .49 if name.endswith("/pennant") else .25
+        walk[patch] &= ~((u>=lo[0]*scale-margin)&(u<=hi[0]*scale+margin)&
+                         (v>=lo[2]*scale-margin)&(v<=hi[2]*scale+margin))
+
+    add("blocking/twinlight/dawn-bell",265,265)
+    add("blocking/twinlight/crown-elm",419,232,3.1)
+    # Each counter faces its lane. Keep the bell, the well and all three
+    # character selection marks clear of the spokes.
+    for name,x,z,yaw in [
+        ("village/covered-well",246,264,20), ("village/dyers-stall",218,249,38),
+        ("stillmere/forge",296,266,180), ("stillmere/bank",283,286,-142),
+        ("village/ridge-cottage",226,284,141), ("village/green-cottage",218,233,38),
+        ("village/slate-cottage",283,230,-35), ("stillmere/awning",299,218,-50),
+        ("stillmere-streets/bread-canopy",233,247,60), ("stillmere-streets/fruit-twins",241,242,45),
+        ("stillmere-streets/blue-kiosk",267,233,-45), ("stillmere-streets/tea-gables",281,269,-130),
+        ("village/green-cottage",241,227,27), ("village/ridge-cottage",269,220,-22),
+        ("village/slate-cottage",236,267,130), ("village/green-cottage",269,293,-145),
+        ("village/ridge-cottage",293,244,-68), ("village/slate-cottage",219,269,110),
+        ("stillmere-streets/bale-stall",246,236,15), ("village/dyers-stall",278,250,-60),
+    ]:
+        add("blocking/"+name,x,z,1,yaw)
+    for x,z in [(266,251),(272,246),(277,241),(283,236),(250,211),(262,303),(211,251),(300,251)]:
+        add("blocking/twinlight/pennant",x,z,1,-24)
+    pear = ['blocking/lakewood/'+k for k in ('fan-pear','late-bloom','white-crook','foam-tree',
+                                               'arched-bough','snow-flower','lantern-pear')]
+    for x,z in [(238,250),(250,237),(264,237),(276,262),(238,262),(239,279),
+                (269,282),(231,228),(288,268),(269,230),(223,246),(286,251)]:
+        add(rng.choice(pear),x,z,rng.uniform(.8,1.2),rng.randrange(360))
+    fir = ["blocking/woodlot/"+k for k in FIR]+['blocking/forest/silver-fir']
+    leaf = ["blocking/woodlot/"+k for k in BEECH]+family("blocking/aspen")+family("blocking/fenwood")
+    brush = ["blocking/woodlot/"+k for k in COPSE]+family("decor/thickets")
+    rock = family("blocking/limescar")+family("blocking/tor")
+    rock += [name for name in family("blocking/copse") if not name.endswith(("stack","load"))]
+    low = sum((family("decor/"+d) for d in ("wayside","seedheads","meadow","rosettes")),[])
+    low += ["decor/downland/"+name for name in ("chalk-star","cinder-mallow","cotton-weed","down-thyme",
+             "downland-rattle","goatsbeard","golden-mat","lime-campion","spoon-fern")]
+    banks = family("decor/banks")+family("decor/shallows")+family("decor/marsh")
+    # Keep every route and the encounter clearings free of trunks and stone.
+    reserve = land.roads(4)
+    d = ImageDraw.Draw(reserve)
+    for group in CAMPS.values():
+        for x,z in group:
+            d.ellipse((x-14,z-14,x+14,z+14),255)
+    for x,z,r in [(419,232,22),(256,101,19)]:
+        d.ellipse((x-r,z-r,x+r,z+r),255)
+    reserved = np.asarray(reserve)>0
+    for cx,cz in CAMPS[304]:
+        for u in range(-3,4):
+            for v in (-3,-2,2,3):
+                x,z = cx+7*u+rng.randrange(-1,2),cz+7*v+rng.randrange(-1,2)
+                if not reserved[z,x]:
+                    add(rng.choice(pear),x,z,rng.uniform(.94,1.37),rng.randrange(360))
+    for x,z in [(234,112),(282,113),(235,70),(277,70)]:
+        add("blocking/limescar/split-spire",x,z,3.2,rng.randrange(360),1.2)
+    # Beyond the playable rim the southern wood parts at small hill farms.
+    # The highest ridge lies behind them, so the roofs break the tree line.
+    for j in range(3):
+        for t in range(28,482,5):
+            x,z = t, 461+j*10+rng.randrange(5)
+            if min(abs(t-v) for v in (120,287,398))>15:
+                add(rng.choice(fir),x,z,rng.uniform(1.12,2.1),rng.randrange(360),.35)
+    for t in range(32,485,7):
+        for x,z in [(t,35+rng.randrange(18)),(462+rng.randrange(16),t),(35+rng.randrange(16),t)]:
+            if land.shore(x,z)<0 or (x>455 and min(abs(z-v) for v in (165,318))<15):
+                continue
+            name = rng.choice(rock if t%3==0 else fir)
+            add(name,x,z,rng.uniform(1.28,2.12),rng.randrange(360),.6)
+    for cx,cz,yaw in [(120,474,175),(287,475,-162),(398,474,156),(475,165,-84),(474,318,-105)]:
+        for i,name in enumerate(("village/slate-cottage","roadwork/loft-house","village/ridge-cottage")):
+            x,z = (cx-11+i*11,cz+i%2*4) if cz>450 else (cx+i%2*4,cz-11+i*11)
+            add("blocking/"+name,x,z,1.16,yaw+(i-1)*23,.42)
+    for _ in range(390):
+        cx,cz = rng.randrange(65,447),rng.randrange(65,447)
+        typ = rng.choice([leaf,brush,fir,low,low,rock,leaf])
+        for _ in range(rng.randrange(3,7)):
+            x,z = cx+rng.randrange(-9,10),cz+rng.randrange(-9,10)
+            if reserved[z,x] or not walk[z,x] or math.hypot(x-256,z-256)<55:
+                continue
+            # Keep a sightline across the pasture to the three high roofs.
+            name,scale,yaw = rng.choice(typ),rng.uniform(.76,1.4),rng.randrange(360)
+            if name.startswith("blocking/") and z>394 and abs(x-286)<8+.12*(z-394):
+                continue
+            add(name,x,z,scale,yaw,.06)
+    for z in range(130,384,2):
+        for x in range(107,55,-1):
+            if land.shore(x,z)<4:
+                if walk[z,x]:
+                    add(rng.choice(banks),x,z,rng.uniform(.7,1.2),rng.randrange(360),.08)
+                break
+    # A shingle spit with a double reed bed marks the western road end.
+    for name,z,offset in [('ferry-shingle',250,1.4),('stepping-fan',253,1),
+                          ('sickle-reed',248,-.7),('sickle-reed',254,-.6)]:
+        x = next(i for i in range(56,108) if land.shore(i,z)>0)
+        add("decor/banks/"+name,x+offset,z,1.6,z*47%360,.06)
+    for path in land.ROADS[:3]:
+        for x,z in path:
+            u,v = x+rng.randint(-12,12),z+rng.randint(-12,12)
+            if soil[v,u]==0 and not reserved[v,u] and walk[v,u]:
+                add(rng.choice(low),u,v,rng.uniform(.85,1.15),rng.randrange(360))
+    # The southern porch frames the view on arrival. Keep the road down its centre open.
+    for name,x,z,scale,yaw in [
+        ("roadwork/herb-house",243,281,1.1,147),("stillmere-streets/bread-canopy",268,275,1,-143),
+        ("yards/rain-butt",246,275,1,35),("yards/trestle",250,266,1,15),
+        ("yards/coopering",244,268,1,52),("roadwork/twine-tubs",242,262,1,68),
+        ("roadwork/folded-bolts",263,260,1,48),("roadwork/dyers-jars",269,261,1,-32),
+        ("green-yard/linen-hampers",270,266,1,-30),("roadwork/lamp-crate",264,270,1,11),
+        ("roadwork/ring-seat",249,261,1,39),("roadwork/slatted-case",244,260,1,31),
+        ("lakewood/late-bloom",247,270,1,28),("lakewood/foam-tree",265,273,1,42),
+        ("lakewood/lantern-pear",247,287,1.23,25),("woodlot/bell-elm",264,292,1.35,-12),
+        ("woodlot/gate-pollard",248,300,1.4,60),("roadwork/loft-house",270,302,1.1,-104),
+        ("village/slate-cottage",242,295,1.08,92),("stillmere/awning",239,289,1,76),
+        ("yards/orchard-ladder",276,232,.93,120),("yards/kindling",281,235,.86,10),
+        ("yards/winter-store",274,235,.93,34),("lakewood/white-crook",273,232,1.03,52),
+        ("lakewood/fan-pear",286,237,1.14,79),("woodlot/orchard-dome",288,222,1.16,63),
+    ]:
+        add("blocking/"+name,x,z,scale,yaw)
+    blooms = ["decor/banks/"+k for k in ("brook-aster","bee-balm","crown-fern","white-spray",
+                                          "hare-foot","fan-sedge","field-oats","sun-cups")]
+    for cx,cz in [(241,264),(248,271),(265,270),(270,269),(273,233),(286,238),(280,242),
+                  (246,289),(263,287),(233,275),(229,247),(263,297),(266,252),(240,247)]:
+        for _ in range(8):
+            x,z = cx+rng.uniform(-3,3),cz+rng.uniform(-3,3)
+            if walk[int(z),int(x)] and min(abs(z-256),abs(x-256))>5:
+                add(rng.choice(blooms),x,z,rng.uniform(.7,1.35),rng.randrange(360),.02)
+    orchard.scatter(add,walk,pear,blooms,CAMPS)
+    headlands.build(add,ground)
+    finish(objects,walk,soil)
+
+
+def finish(objects,walk,soil):
+    for path in land.ROADS:
+        for x,z in path:
+            assert walk[z,x], (x,z)
+    seen = reachable(walk,START)
+    assert len(seen) > .99*walk.sum(), (len(seen),walk.sum())
+    walk.fill(False)
+    cols,rows = np.asarray(list(seen)).T
+    walk[rows,cols] = True
+    print(len(objects),"placements",len({o["shape"] for o in objects}),"shapes",len(seen),"reachable cells")
+    for _,_,x,z in RESIDENTS.values():
+        assert walk[z,x], (x,z)
+    zone = ['terrain="terrain/twinlight.csterrain"','ray_top=108','[grid]',
+            'sub_cell_size=2','sub_cells_per_cell=8']
+    for obj in objects:
+        zone += ['','[[objects]]',f'shape="{obj["shape"]}"']
+        zone += [f"{k}={obj[k]}" for k in ("position","rotation","scale")]
+    for track in ("lake-margin","market-green","beech-canopy","hollow-stone"):
+        zone += ['','[[sound_sets]]','loops=[{sound="sound/ambience/reach/'+track+'.opus"},{},{},{}]']
+    # Beyond the last stand of trees the road enters Split Crown's stone bowl.
+    for x,z,u,v,i in [(0,0,113,512,0),(113,0,214,132,2),(214,0,298,132,3),
+                      (298,0,512,132,2),(113,132,512,205,2),(113,307,512,512,2),
+                      (113,205,205,307,2),(307,205,512,307,2),(205,205,307,307,1)]:
+        zone += ['','[[sound_areas]]',f'min=[{x},{z}]',f'max=[{u},{v}]',f'set={i}']
+    zone.append(wall(512,56))
+    folder = P/"zones"
+    folder.mkdir(exist_ok=True)
+    (folder/"twinlight.zone.toml").write_text("\n".join(zone))
+    header = struct.pack("<3f3I",0,0,1,512,512,0)
+    directory = struct.pack("<4sHHI4sII4sII",b"CSBW",1,0,2,b"HEAD",40,len(header),b"CELL",64,walk.size)
+    (folder/"twinlight.cswalk").write_bytes(directory.ljust(40,b"\0")+header+walk.tobytes())
+    server = ['format=1','events="events/dawn.csevt"','walk_grid="zones/twinlight.cswalk"','[start]','position=[256,12,246]','heading=0.0']
+    for nation,x in enumerate((254,258),1):
+        server += ['','[[bind]]',f'id={nation}',f'nation={nation}',f'position=[{x},12,244]',
+                   'radius=0.6','heading=0.0']
+    for tid,(_,_,x,z) in RESIDENTS.items():
+        heading = math.atan2(256-x,256-z) if tid!=205 else math.atan2(-3,-4)
+        server += ['','[[spawn]]',f'template={tid}',f'position=[{x},12,{z}]',
+                   f'heading={heading%(2*math.pi):.6f}','count=1','respawn=30']
+    for tid,sites in CAMPS.items():
+        for x,z in sites:
+            assert walk[z-7:z+8,x-7:x+8].all(),(tid,x,z)
+            if tid==307:
+                server += ['','[[spawn]]',f'template={tid}',
+                           f'position=[{x},{ground(x,z):.4f},{z}]','heading=0.0',
+                           'count=1',f'confine=[{x-8},{z-8},{x+8},{z+8}]','respawn=40']
+                continue
+            server += ['','[[spawn]]',f'template={tid}',
+                       f'area={{rect=[{x-6},{z-6},{x+6},{z+6}]}}','placement="random"',
+                       'count=4','heading="random"','move="wander"',
+                       f'confine=[{x-8},{z-8},{x+8},{z+8}]','respawn=22']
+    (folder/"twinlight.cszsrv").write_text("\n".join(server)+"\n")
+    land.wash(objects)
+    minimap(soil,objects)
+
+
+def resident_pins(directory):
+    # The nearest pair in the 480-pixel atlas is over ten pixels apart.
+    # Use a dark ring for the roads and an ivory ring for the woods.
+    for name, centre, rim in [('resident','#3edce6','#fff2bd'),
+                              ('resident-hover','#fff6b5','#ff9934')]:
+        image = Image.new('RGBA',(64,64))
+        brush = ImageDraw.Draw(image)
+        for inset,colour in ((0,'#111629'),(11,rim),(19,centre)):
+            brush.ellipse([inset,inset,63-inset,63-inset],colour)
+        image.resize((16,16),Image.Resampling.LANCZOS).save(directory/(name+'.png'))
+
+
+def landmarks_on_chart(d):
+    # Use the same navy keyline at minimap and atlas scales. Keep the
+    # bell narrow so its north edge stays clear of Lio's service marker.
+    ink, light, gold = '#162538', '#fff2bd', '#f3b74b'
+    x,z = 530,530
+    d.ellipse((x-3,z+4,x+3,z+10),gold,ink,2)
+    bell = [(0,-10),(-6,-5),(-6,0),(-9,5),(9,5),(6,0),(6,-5)]
+    points = [(x+i,z+j) for i,j in bell]
+    d.polygon(points, gold)
+    d.line(points+points[:1],ink,3,joint='curve')
+    d.line((x-2,z-4,x-3,z+1),light,2)
+    x,z = 838,464
+    d.ellipse((x-16,z-16,x+16,z+16),ink,light,2)
+    d.line((x,z+2,x,z+10),gold,4)
+    for u,v in [(-5,0),(5,0),(0,-6)]:
+        d.ellipse((x+u-6,z+v-6,x+u+6,z+v+5),light)
+    x,z = 512,206
+    d.ellipse((x-17,z-17,x+17,z+17),ink,light,2)
+    d.polygon([(x-13,z+7),(x-5,z-10),(x+4,z+7)],gold)
+    d.polygon([(x-3,z+7),(x+5,z-9),(x+13,z+7)],light)
+    for i in range(3):
+        d.arc((106+i*3,486+i*9,134-i*3,494+i*9),0,180,light,3)
+
+
+def minimap(soil,objects):
+    z,x = np.mgrid[:513,:513]
+    h = ground(x,z)
+    colours = np.array([(135,166,104),(164,177,99),(225,201,145),(170,134,101),(242,211,147),
+                        (121,161,95),(138,130,87),(98,137,80),(137,118,82),(194,158,106),
+                        (146,141,138),(223,223,208)])
+    art = colours[soil]
+    art[h<4.8] = [64,139,155]
+    dz,dx = np.gradient(h)
+    shade = np.clip(1+(dx+dz)*.57,.55,1.32)
+    im = Image.fromarray(np.uint8((art*shade[...,None]).clip(0,255))).crop((0,0,512,512)).resize((1024,1024),Image.Resampling.BICUBIC)
+    d = ImageDraw.Draw(im)
+    for obj in objects:
+        if '/blocking/' not in obj['shape']:
+            continue
+        x,_,z = obj['position']
+        x,z = 2*x,2*z
+        if any(k in obj['shape'] for k in ('wood','forest','aspen','crown-elm')):
+            r = obj['scale'][0]*4
+            d.ellipse((x-r,z-r,x+r,z+r),'#396b50')
+        elif obj['shape'].split('/')[2] in {'village','stillmere','stillmere-streets'}:
+            d.rectangle((x-4,z-4,x+4,z+4),'#a25539','#653f30')
+    landmarks_on_chart(d)
+    (P/"ui/twinlight").mkdir(exist_ok=True)
+    im.save(P/"ui/twinlight/vale.png")
+    resident_pins(P/"ui/twinlight")
+
+
+if __name__ == "__main__":
+    build()

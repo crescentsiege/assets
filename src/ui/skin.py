@@ -184,7 +184,7 @@ def build():
     for n,(x,y,r,b) in regions().items():atlas.paste(widget(n,r-x,b-y),(x,y))
     atlas.save(OUT/"enamel.png")
     scene=panorama()
-    with Image.open(ROOT/"package/terrain/data/reach/far-colour.png") as terrain:
+    with Image.open(ROOT/"archive/package/terrain/data/reach/far-colour.png") as terrain:
         inset=terrain.convert("RGB").resize((240,240),Image.Resampling.LANCZOS)
     scene.paste(inset,(2,780))
     scene.save(OUT/"bellwater.png")

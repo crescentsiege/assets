@@ -1,0 +1,2 @@
+protect_time = 8
+sources = ["saved_bind", "table", "bind", "start"]

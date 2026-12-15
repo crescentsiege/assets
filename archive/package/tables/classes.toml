@@ -1,0 +1,51 @@
+[[row]]
+id = 1
+name = "class.c1.name"
+help = "class.c1.help"
+create_slot = 1
+favoured = [1]
+
+[[row]]
+id = 2
+name = "class.c2.name"
+help = "class.c2.help"
+create_slot = 2
+favoured = [2]
+
+[[row]]
+id = 3
+name = "class.c3.name"
+help = "class.c3.help"
+create_slot = 3
+favoured = [3]
+
+[[row]]
+id = 4
+name = "class.c4.name"
+help = "class.c4.help"
+create_slot = 4
+favoured = [4]
+
+[[row]]
+id = 5
+line = 1
+favoured = [1]
+name = "class.c5.name"
+
+[[row]]
+id = 6
+line = 2
+favoured = [2]
+name = "class.c6.name"
+
+[[row]]
+id = 7
+line = 3
+favoured = [3]
+name = "class.c7.name"
+
+[[row]]
+id = 8
+line = 4
+favoured = [4]
+name = "class.c8.name"

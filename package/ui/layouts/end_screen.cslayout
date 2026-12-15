@@ -11,4 +11,12 @@ kind = "image"
 id = "img_farewell"
 rect = [0, 0, 1024, 768]
 texture = "ui/skin/bellwater.ktx2"
-uv = [0, 128, 1024, 896]
+uv = [0, 0, 1024, 768]
+
+[[root.children]]
+kind = "image"
+id = ""
+rect = [476, 595, 548, 667]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [838, 2, 910, 74]

@@ -1,0 +1,113 @@
+format = 1
+design_size = [1024, 768]
+
+[root]
+kind = "window"
+id = "preview_tabs"
+rect = [0, 0, 720, 56]
+
+[[root.children]]
+kind = "button"
+id = "btn_tab_0"
+rect = [34, 18, 211, 51]
+mode = "toggle"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 177, 33]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [701, 372, 792, 400]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 177, 33]
+role = 1
+texture = "ui/skin/night-brass.ktx2"
+uv = [796, 372, 887, 400]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 177, 33]
+role = 2
+texture = "ui/skin/night-brass.ktx2"
+uv = [891, 372, 982, 400]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 177, 33]
+role = 3
+texture = "ui/skin/night-brass.ktx2"
+uv = [2, 408, 93, 436]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 176, 33]
+font = { role = "ui", size = 11 }
+text = { literal = "Ferry wardrobe" }
+colour = 4294966254
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "image"
+id = "tab_end"
+rect = [219, 19, 225, 49]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [110, 462, 262, 469]
+
+[[root.children]]
+kind = "button"
+id = "btn_close"
+rect = [619, 17, 691, 49]
+mode = "push"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 72, 32]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [90, 288, 228, 324]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 72, 32]
+role = 1
+texture = "ui/skin/night-brass.ktx2"
+uv = [232, 288, 370, 324]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 72, 32]
+role = 2
+texture = "ui/skin/night-brass.ktx2"
+uv = [374, 288, 512, 324]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 72, 32]
+role = 3
+texture = "ui/skin/night-brass.ktx2"
+uv = [516, 288, 654, 324]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 71, 32]
+font = { role = "ui", size = 11 }
+text = { literal = "Close" }
+colour = 4294966254
+align = "centre"
+valign = "middle"
+single_line = true

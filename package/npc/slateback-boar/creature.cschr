@@ -3,7 +3,7 @@ timeline = "npc/slateback-boar/base.timeline.glb"
 clips = "npc/slateback-boar/base.csclips"
 
 [lod]
-thresholds = [[13.11698, 24.59434, 49.18869, 98.37738]]
+thresholds = [[32.79246, 62.30567, 111.49436, 188.55664]]
 
 [parts]
 upper = "npc/slateback-boar/body.part.glb"

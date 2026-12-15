@@ -1,0 +1,5 @@
+[helper]
+tree_help = "grp_help/tree_help"
+txt_help = "grp_help/txt_help"
+edit_find = "grp_help/edit_find"
+txt_back = "grp_help/txt_back"

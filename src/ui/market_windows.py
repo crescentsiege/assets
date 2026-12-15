@@ -1,4 +1,4 @@
-"""Native market and account panels built with Bellwater's existing enamel skin."""
+"""Native market and account panels built with the Night Brass skin."""
 from layouts import group,panel,label,inset,control,entry,cell,img,node,GOLD,window_heading
 def window(key,title,children):
     heading = (window_heading(title,720) if key in {'sale_board','item_service','familiar_service'}
@@ -11,7 +11,7 @@ def buttons(buttons,y=416,caption_size=11):
 def txt(id,x,y,w,text=''):return label(id,x,y,w,26,text,14)
 def art(id,key,x,y,size):return node('image',id,x,y,size,size,texture=f'ui/market/{key}.ktx2',uv=[0,0,256,256])
 def service_result(nursery):
-    target_x, target_y = (62,133) if nursery else (52,165)
+    target_x, target_y = (85,148) if nursery else (52,165)
     result_x, result_y = 266, target_y
     icon = 'market/wick-otter' if nursery else 'ferry/copper-ferrule'
     input_icon = 'market/wick-egg' if nursery else 'ferry/copper-ferrule'
@@ -48,11 +48,11 @@ def windows():
             grid.append(txt(f'text_{6*col+row:02}',x,136+row*30,width))
     for kind,title in [('buy','Wanted'),('sell','For sale')]:
         grid.append(dict(node('image','img_title_'+kind,48,70,244,29,
-                              [txt('',10,1,222,title)],texture='ui/skin/enamel.ktx2',
+                              [txt('',10,1,222,title)],texture='ui/skin/night-brass.ktx2',
                               uv=img('header_band',0,0)['uv']),hidden=kind=='sell'))
         headings=[txt('',x,0,width,heading) for x,width,heading in columns]
         grid.append(node('image','img_head_'+kind,0,106,688,26,headings,
-                         texture='ui/skin/enamel.ktx2',uv=img('header_band',0,0)['uv'],hidden=kind=='sell'))
+                         texture='ui/skin/night-brass.ktx2',uv=img('header_band',0,0)['uv'],hidden=kind=='sell'))
     grid.append(txt('string_page',537,361,130))
     add('sale_board','Quay notices',grid+buttons([('page_up','Previous'),('page_down','Next'),('refresh','Refresh')],355,14)+buttons([('register','Post'),('remove','Withdraw'),('whisper','Whisper'),('trade','Trade'),('exit','Close')],caption_size=14))
     add('sale_board_edit','Post a quay notice',[txt('',45,87,160,'Heading'),entry('edit_title',203,81,428),txt('',45,146,160,'Price'),entry('edit_price',203,139,200),txt('',45,205,160,'Details'),entry('edit_memo',203,197,428)]+buttons([('ok','Post'),('cancel','Cancel')]))
@@ -115,8 +115,8 @@ def windows():
     add('stall_confirm','Confirm sale',[txt('text_message',56,112,605)]+buttons([('ok','Confirm'),('cancel','Cancel')]))
     stock=[cell(f'a_slot_{i}',344+(i%8)*40,136+i//8*40,size=37) for i in range(32)]
     stock+=[txt(f's_count_{i}',346+(i%8)*40,153+i//8*40,31) for i in range(32)]
-    add('familiar_service','Reed nursery',stock+[txt('',45,103,120,'Egg or harness'),cell('egg',62,133,'service'),
-        txt('',149,103,108,'Supply'),cell('nursery_supply',169,133,'service'),entry('edit_name',48,238,255),txt('text_gold',50,88,230),txt('str_label',50,204,230,'Name'),txt('txt_final_name',50,287,242),
+    add('familiar_service','Reed nursery',stock+[txt('',26,116,145,'Egg or harness'),cell('egg',85,148,'service'),
+        txt('',181,116,78,'Supply'),cell('nursery_supply',193,148,'service'),entry('edit_name',48,238,255),txt('text_gold',50,88,230),txt('str_label',50,204,230,'Name'),txt('txt_final_name',50,287,242),
         *[dict(node('image',f'img_final_{i}',262,279,38,38,texture='ui/icons/market/'+asset+'.ktx2',uv=[0,0,32,32]),hidden=True)
           for i,asset in enumerate(('wick-egg','wick-otter'))],txt('text_prompt',50,320,580),txt('text_prompt_sub',50,351,580)]+buttons([('ok','Apply'),('cancel','Cancel'),('review','Inspect'),('conversation','Talk'),('close','Close')],caption_size=14))
     add('item_service','Temper a ferry tool',stock+[

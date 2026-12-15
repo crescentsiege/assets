@@ -7,7 +7,7 @@ lower = { first = 1, last = 7 }
 upper = { first = 8, last = 23 }
 
 [lod]
-thresholds = [[9.08476, 17.03393, 34.06785, 68.1357]]
+thresholds = [[22.7119, 43.15261, 77.22046, 130.59343]]
 
 [parts]
 upper = "chr/solar_beast_f/rush-dancer/upper.part.glb"

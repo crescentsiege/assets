@@ -1,0 +1,14 @@
+[[row]]
+card = 1
+picture = "ui/market/reed.ktx2"
+uv = { min = [0, 0], max = [1, 1] }
+
+[[row]]
+card = 2
+picture = "ui/market/lantern.ktx2"
+uv = { min = [0, 0], max = [1, 1] }
+
+[[row]]
+card = 3
+picture = "ui/market/floodgate.ktx2"
+uv = { min = [0, 0], max = [1, 1] }

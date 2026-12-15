@@ -30,7 +30,7 @@ def icons():
     index(folder,"Starter icons",[f"{len(files)} distinct RGBA textures, 32×32 px each. Zero mesh triangles. Left examples show native pixels, right examples show the same art at 2×.", "", "[Complete icon contact sheet](icons.png)"])
 
 def widgets(target,atlas):
-    from skin import regions
+    from night_brass import regions
     items=regions()
     w=1010;row=0;y=64;x=17;last=None
     panels=[]
@@ -99,9 +99,9 @@ def render(root,faces,samples=None,scene=None,scale=1):
             side=min(w-4*scale,h-4*scale,32*scale)
             im.alpha_composite(icon.resize((side,side),Image.Resampling.LANCZOS),(x+(w-side)//2,y+(h-side)//2))
             if id in samples.get("@cooldown",{}):
-                from skin import regions
+                from night_brass import regions
                 box=regions()["cooldown."+str(samples["@cooldown"][id])]
-                sweep=tex("ui/skin/enamel.ktx2").crop(box).resize((side,side),Image.Resampling.BILINEAR)
+                sweep=tex("ui/skin/night-brass.ktx2").crop(box).resize((side,side),Image.Resampling.BILINEAR)
                 im.alpha_composite(sweep,(x+(w-side)//2,y+(h-side)//2))
         if id=="portrait" and "@face" in samples:
             im.alpha_composite(samples["@face"].resize((w-8*scale,h-8*scale),Image.Resampling.LANCZOS),(x+4*scale,y+4*scale))
@@ -113,7 +113,7 @@ def screen_review():
     import fonts
     folder=DEST/"ui";folder.mkdir(parents=True,exist_ok=True)
     scaled=folder/"2x";scaled.mkdir(exist_ok=True)
-    with Image.open(P/"ui/skin/enamel.png") as atlas:count=widgets(folder/"widget-states.png",atlas)
+    with Image.open(P/"ui/skin/night-brass.png") as atlas:count=widgets(folder/"widget-states.png",atlas)
     with Image.open(folder/"widget-states.png") as native:
         native.resize((native.width*2,native.height*2),Image.Resampling.BILINEAR).save(scaled/"widget-states.png")
     with tempfile.TemporaryDirectory(dir=viewer.STORE) as t:

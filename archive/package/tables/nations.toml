@@ -1,0 +1,15 @@
+[[row]]
+id = 1
+name = "nation.n1.name"
+history = "nation.n1.history"
+select_scene = "profile/front/scenes/stillmere.toml"
+king_label = "nation.n1.ruler"
+create_text = "nation.n1.calling"
+
+[[row]]
+id = 2
+name = "nation.n2.name"
+history = "nation.n2.history"
+select_scene = "profile/front/scenes/embercut.toml"
+king_label = "nation.n2.ruler"
+create_text = "nation.n2.calling"

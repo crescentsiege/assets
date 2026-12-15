@@ -40,7 +40,14 @@ def glb(path):
                 and length == file.seek(0, 2) and 20 < 20 + size <= length,
                 "invalid GLB header")
         file.seek(20)
-        return json.loads(file.read(size))
+        document = json.loads(file.read(size))
+    # Props and character parts can share textures across generator directories.
+    for material in document.get("materials", []):
+        shader = material.get("extensions", {}).get("CS_material", {})
+        for texture in texture_refs(shader):
+            require(texture.endswith(".ktx2"), f"{path}: invalid texture ID {texture}")
+            source(str(Path(texture).with_suffix(".png")))
+    return document
 
 
 def triangle_count(document, primitive):

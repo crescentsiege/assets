@@ -1,0 +1,98 @@
+"""Cut limestone, a bronze bell hung in an open lantern and a weather-bent elm."""
+
+from land import P
+from shapes import export, BARK
+from canopy import Tree, ATLAS, tree
+from woodlot import broadleaf
+from PIL import Image, ImageDraw
+import numpy as np
+
+LIME, TILE, BRONZE, TIMBER, RED, BLUE, GILT, SHADE, GLOW = range(9)
+
+
+def pigments():
+    rng = np.random.default_rng(43042)
+    atlas = Image.new("RGB",(768,768))
+    for i,c in enumerate(((234,200,148),(42,111,125),(198,121,44),(106,61,41),(194,52,38),
+                          (45,111,155),(250,188,67),(46,39,44),(255,223,129))):
+        v,u = np.mgrid[:256,:256]
+        if i in (LIME,TILE):
+            row = v//32
+            seam = (v%32<2)|((u+row*32)%64<2)
+            light = 8*np.cos(row*75+((u+row*32)//64)*8)-29*seam+15*(v%32==3)
+        elif i in (BRONZE,GILT):
+            light = 34*np.cos(u*.049)+12*np.cos(u*.1)+26*(v%82<3)-18*(v%82<7)
+        else:
+            light = 10*np.sin(u*.15+np.sin(v*.09))+5*np.cos(u*.7-v*.01)
+        shade = light+rng.normal(0,5,u.shape)
+        piece = Image.fromarray(np.uint8(np.clip(c+shade[...,None],0,255)))
+        if i in (RED,BLUE):
+            d = ImageDraw.Draw(piece)
+            d.rectangle((12,10,242,245),outline="#f8c669",width=6)
+            d.polygon([(128,34),(164,112),(208,128),(166,146),(128,220),(90,146),(48,128),(92,110)],"#ffdd7b")
+            d.polygon([(128,77),(149,128),(128,179),(107,128)],"#ffeac1")
+        atlas.paste(piece,(256*(i%3),256*(i//3)))
+    atlas.resize((512,512),Image.Resampling.LANCZOS).save(P/"obj/blocking/twinlight/chimes.png")
+
+
+def tower(m):
+    # Open upper stage. The flare is visible between the four posts from any road.
+    m.box(0,-.3,0,6,15.3,6,LIME)
+    for x in (-2.65,2.65):
+        for z in (-2.65,2.65):
+            m.box(x,14,z,.56,7,.56,TIMBER)
+    m.loft([(15.85,0,0,2.16,2.16),(16.18,0,0,2.1,2.1),(16.9,0,0,1.6,1.6),
+            (19.1,0,0,1.23,1.23),(19.7,0,0,.75,.75),(19.85,0,0,.18,.18)],20,BRONZE)
+    m.loft([(20.8,0,0,5.9,5.9),(22.4,0,0,3.5,3.5),(24,0,0,2.35,2.35),
+            (27,0,0,1.1,1.1),(30,0,0,.12,.12)],8,TILE)
+    m.box(0,29.4,0,.12,3.7,.12,BRONZE)
+    m.box(1.52,31.1,0,3,1.92,.06,RED)
+    yield
+    for y,width,mat in [(0,7.4,TIMBER),(.5,7,LIME),(1,6.7,BRONZE),(6.6,6.5,TIMBER),
+                        (13,6.5,TIMBER),(14.5,7.2,BRONZE),(20.2,7.3,TIMBER),(20.7,8,BRONZE)]:
+        m.box(0,y,0,width,.4,width,mat)
+    # Keep the bronze bands and cornices after the glazing has receded.
+    yield
+    for side in (-1,1):
+        for k in (-2.75,2.75):
+            m.box(k,.6,side*3,.36,13.9,.38,TIMBER)
+            m.box(side*3,.6,k,.38,13.9,.36,TIMBER)
+    yield
+    for side in (-1,1):
+        for k in (-1.65,1.65):
+            m.box(k,8,side*3,.68,4,.1,SHADE)
+            m.box(side*3,8,k,.1,4,.68,SHADE)
+            m.box(k,8.25,side*3.08,.36,3.4,.08,GLOW)
+            m.box(side*3.08,8.25,k,.08,3.4,.36,GLOW)
+        m.box(0,1,side*3,2.14,4.45,.32,TIMBER)
+        m.box(side*3,2,0,.16,3.9,1.86,RED if side==1 else BLUE)
+    for y,r in ((16.12,2.15),(18.65,1.37),(19,1.3),(20.8,5.91),(24,2.4),(29.8,.38)):
+        m.loft([(y,0,0,r,r),(y+.13,0,0,r,r)],20 if y<20 else 8,GILT)
+    m.box(0,19.73,0,.54,.65,.54,TIMBER)
+    yield
+
+
+def pennant(m):
+    m.box(0,-.2,0,.15,3.8,.15,TIMBER)
+    m.box(0,0,0,.52,.45,.52,LIME)
+    m.box(.51,1.42,0,.94,1.74,.095,RED)
+    yield
+    m.box(.46,3.2,0,1.32,.12,.12,BRONZE)
+    m.loft([(3.51,0,0,.07,.07),(3.64,0,0,.17,.17),(3.95,0,0,.012,.012)],8,GILT)
+    yield
+
+
+def crown(m):
+    arms = [(0,0,9,3.2,4.2),(-2.9,.6,7,2.7,3.2),(2.4,1.6,7.1,3.1,3.7),
+            (2.6,-1.5,6,2.8,3.3),(-2.4,-2,5.4,2.1,2.6),(-.8,2.9,6,2.5,3)]
+    yield from tree(m,broadleaf,(4.2,-.3,arms),43042,.034,rounded=True)
+
+
+def build():
+    (P/"obj/blocking/twinlight").mkdir(exist_ok=True)
+    pigments()
+    swatch = "obj/blocking/twinlight/chimes.ktx2"
+    export("twinlight","dawn-bell",tower,lambda m:m.box(0,-.3,0,7.4,21,7.4,LIME),swatch)
+    export("twinlight","pennant",pennant,lambda m:m.box(0,-.2,0,.46,3.8,.46,LIME),swatch)
+    export("twinlight","crown-elm",crown,
+           lambda m:m.loft([(-.4,0,0,.5,.48),(5,-.21,0,.27,.27)],10,BARK),ATLAS,Tree())

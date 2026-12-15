@@ -1,0 +1,252 @@
+"""Bellrest, Glasswater and the two circuit roads. All map coordinates are metres."""
+import json
+from pathlib import Path
+import sys
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+ROOT = Path(__file__).resolve().parents[2]
+P = ROOT / "package"
+sys.path[:0] = [str(ROOT/"src/reach"), str(ROOT/"src"), str(ROOT/"tools")]
+from transitions import overlay_cells, png16
+
+
+def curve(start, *legs):
+    points = [start]
+    for a,b,end in legs:
+        first = points[-1]
+        for t in np.linspace(0,1,81)[1:]:
+            s = 1-t
+            points.append(tuple(round(s**3*u + 3*t*s*s*v + 3*s*t*t*w + t**3*x)
+                                for u,v,w,x in zip(first,a,b,end)))
+    return points
+
+
+OUTER = curve((256,130), ((333,120),(381,158),(393,230)),
+              ((408,294),(374,351),(329,373)), ((274,400),(210,397),(177,373)),
+              ((134,344),(105,286),(127,215)), ((143,159),(179,134),(256,130)))
+INNER = curve((256,181), ((310,177),(334,220),(332,256)), ((331,293),(299,330),(250,330)),
+              ((204,328),(181,302),(180,256)), ((177,212),(210,178),(256,181)))
+RIDGE = curve((197,142), ((199,116),(215,95),(257,84)), ((297,91),(321,111),(322,141)))
+SPOKES = [curve((256,130), ((249,147),(249,166),(256,181))), [(256,181),(256,330)],
+          curve((256,330), ((260,351),(260,373),(255,391))), [(118,256),(396,256)]]
+ROADS = [INNER,OUTER,RIDGE,*SPOKES]
+LANES = [[(256,256),end] for end in [(279,237),(293,222),(224,239),(231,277),(278,279),
+                                     (222,252),(295,258)]]
+
+
+def roads(extra=0):
+    im = Image.new("L",(513,513))
+    draw = ImageDraw.Draw(im)
+    for path in ROADS+LANES:
+        draw.line(path,255,max(1,(5 if path in LANES else 9)+extra*2),joint="curve")
+    r = 16+extra
+    draw.ellipse((256-r,256-r,256+r,256+r),255)
+    return im
+
+
+def smooth(v):
+    t = np.clip(v,0,1)
+    return t*t*(3-2*t)
+
+
+def shore(x,z):
+    return (np.hypot((x+10)/102,(z-248)/157)-1)*102 + 3*np.cos(z/16)+2*np.sin(z/6)
+
+
+def ground(x,z):
+    x,z = np.asarray(x),np.asarray(z)
+    d = np.hypot(x-256,z-256)
+    foothill = smooth((d-54)/64)
+    folds = (2.1*np.cos((x+z)/33) + 1.7*np.sin((z-2*x)/48)
+             + .44*np.cos((2*x+z)/12) + .18*np.sin(z/6)*np.cos(x/9))
+    ridge = smooth((162-z+6*np.sin(x/28))/87)
+    toe = np.minimum(np.minimum(x,z),np.minimum(512-x,512-z))
+    h = 12 + foothill*(folds+ridge*15+4*smooth((90-toe)/36))
+    bank = shore(x,z)
+    base = 2 + 4*smooth((bank+9)/14) + (h-6)*smooth((bank-3)/42)
+    # Crags and a wooded terrace rise beyond the last walk cell. Long
+    # saddles on the south and east sides hold the roofs of the hill farms.
+    along = x+z
+    wall = 1.45*np.sin(along/21)+.95*np.cos(along/10)+.46*np.sin(along/3.4)
+    flutes = np.sin(along/4.7+toe/9)+.51*np.sin(along/2.2-toe/6)
+    ledge = smooth((56-toe)/(16+2.1*flutes+.7*wall))
+    top = np.clip(49+4.6*wall+1.8*flutes,38,63.8)
+    plateau = 25+8*ridge+2.4*wall
+    # Flat shelves seat the hill farms above the walkable wood.
+    farm = np.maximum.reduce([smooth((23-abs(x-a))/7) for a in (120,287,398)])
+    farm *= smooth((z-458)/10)
+    east = np.maximum.reduce([smooth((23-abs(z-a))/7) for a in (165,318)])
+    farm = np.maximum(farm,east*smooth((x-458)/10))
+    plateau += farm*(29-plateau)
+    terrace = (1-ledge)*base+ledge*plateau
+    hill = smooth((33-toe)/(26+4*flutes))*(1-farm*smooth((toe-16)/9))
+    highland = terrace+hill*(top-terrace)
+    # Across Glasswater, the western ridge breaks into the lake instead.
+    bay = smooth((z-106)/43)*smooth((408-z)/43)*smooth((114-x)/24)
+    nose = 24+5*np.cos(z/15)+3*np.sin(z/5)+1.2*np.cos(z/2)
+    apron = smooth((nose-x)/11)
+    rake = 2.2*np.cos(z/7+x/6)+1.7*np.sin(z/3)
+    shelf = apron*(10+rake+11*smooth((22-x)/11))
+    crest = 40+8.1*np.sin(z/23)+5.3*np.sin(z/9)+2.4*np.sin(z/3)
+    cliff = smooth((nose*.44+9-x)/14)
+    crag = base+shelf+cliff*(crest-2-shelf)
+    skyline = 49+4.6*np.sin(along/14)+2.8*np.cos(along/6.4)+1.1*np.sin(along/2.8)
+    return np.maximum(highland+bay*(crag-highland),skyline*smooth((12-toe)/12))
+
+
+def water():
+    # Glasswater runs into the western bank. Raised ground hides all four seams.
+    lines = ['[[water]]','kind="pond"','rows=97','columns=27',
+             'texture="environment/water/lake.ktx2"','centre=[52,4.8,252]',
+             'radius=200','ceiling=4.81','ripple_limit=0.0005','vertices=[']
+    for j,i in np.ndindex(97,27):
+        lines.append(f'{{position=[{4*i},4.8,{444-4*j}],colour=3539992575,uv=[{i/3:.6f},{j/3:.6f}]}},')
+    return "\n".join(lines+["]",""])
+
+
+NAMES = ['meadow-grass','upland-grass','lake-sand','scree-rock','pale-road',
+         'lake-grass','wet-mud','forest-floor','root-dirt','packed-dirt','slate-rock','snow-edge']
+
+
+def materials(x,z,h):
+    bank = shore(x,z)
+    margin = np.minimum.reduce([x,z,512-x,512-z])
+    field = np.sin(x/31)+np.cos(z/21)+.43*np.sin((x+z)/9)+.16*np.cos((x-z)/4)
+    soil = np.where(field>.62,1,0)
+    # The fir wood has a root-streaked floor. The high ridge turns to slate
+    # and snow, while damp grass and mud follow the western coves.
+    grove = (z>316+13*field) | ((x>349+16*field) & (z<246))
+    soil[grove & (field<.26)] = 7
+    soil[grove & (field<-.98)] = 8
+    soil[(margin < 54+field*5) | (h>24)] = 3
+    soil[(z<136) & (h>19+field)] = 10
+    soil[(z<85) & (h>33+field)] = 11
+    soil[(bank<18+field*3)&(x>44)] = 5
+    soil[(bank<6+field)&(x>42)] = 2
+    soil[(bank<1+field)&(x>42)] = 6
+    # Let grass reclaim irregular lengths of the broad shoulders, keeping
+    # the main road and the village lanes continuous at the centre.
+    route = np.asarray(roads())>0
+    core = np.asarray(roads(-2))>0
+    middle = np.asarray(roads(-1))>0
+    fringe = np.sin(x/5+z/9)+np.cos(z/3-x/6)+.55*np.cos(z/1.9+x/1.5)
+    soil[np.asarray(roads(4))>0] = 0
+    soil[core | (middle & (fringe>-.68)) | (route & (fringe>.72))] = 4
+    packed = (np.hypot(x-256,z-256)<35) & (field+.5*fringe>.45)
+    soil[packed & (soil!=4)] = 9
+    assert set(np.unique(soil))==set(range(len(NAMES)))
+    return soil,field
+
+
+def build():
+    data = P/"terrain/data/twinlight"
+    edges = P/"terrain/twinlight-edges"
+    for folder in (data,edges):
+        folder.mkdir(parents=True,exist_ok=True)
+    z,x = np.mgrid[:513,:513]
+    h = ground(x,z)
+    Image.fromarray(np.uint16(np.rint(h*65535/64))).save(data/"height.png")
+    names = NAMES
+    soil,field = materials(x,z,h)
+    refs = [f'terrain/reach-ground/{name}.ktx2' for name in names]
+    mats = [np.array(Image.open((P/path).with_suffix('.png')).convert("RGB")) for path in refs]
+    cells = overlay_cells(P,edges,names,mats,soil,refs)
+    used = {(P/ref).with_suffix('.png') for ref in refs}
+    for prior in edges.glob('*.png'):
+        if prior not in used:
+            prior.unlink()
+    png16(data/"cells.png", cells)
+    # Colour on the far patches includes the repeated texel on each side.
+    means = np.stack([m.mean(axis=(0,1)) for m in mats])
+    colour = means[soil]*(1+.056*field[...,None])
+    # The distant sheet reaches past the prop draw distance. Paint strata,
+    # light on exposed ribs and blue-green shade around the waterline.
+    edge = np.minimum(np.minimum(x,z),np.minimum(512-x,512-z))
+    wall = smooth((56-edge)/21)
+    bank = shore(x,z)
+    lake = smooth((-bank-5)/11)*smooth((40-x)/15)*smooth((h-4)/3)
+    wall = np.maximum(wall,lake)
+    band = .4*np.sin(h*1.8+x/7-z/8)+.6*np.cos(h*.83+field*.47)
+    broken = np.sin((x+z)*.85+field)+np.sin(1.6*x-1.9*z)*.4
+    dz,dx = np.gradient(h)
+    rock = .11*band+.10*broken+.21*np.sin((x+z)/4+edge/7)+.19*np.cos((x+z)/12)
+    ledge = smooth((h-13+2*field)/20)
+    grey = [81,118,101]+ledge[...,None]*np.array([94,46,37])
+    light = .96+rock+.19*np.tanh((dx+dz)*.4)
+    cliffs = grey*np.clip(light,.44,1.4)[...,None]
+    strata = .5+.5*np.cos(.95*h+np.sin(z/7)+np.sin(z/17))
+    seams = .5+.5*np.sin(z/3+np.cos(h/3)+x*.37)
+    exposed = np.clip(.62+.24*strata+.32*seams+.11*broken,.46,1.35)
+    sandstone = np.array([176,150,116])*exposed[...,None]
+    cliffs += lake[...,None]*(sandstone-cliffs)
+    colour = (1-wall[...,None])*colour+wall[...,None]*cliffs
+    far = Image.fromarray(np.uint8(colour.clip(0,255))).resize((1022,1022),Image.Resampling.BICUBIC)
+    t = np.arange(1024)
+    i = t//512*510+t%512
+    Image.fromarray(np.asarray(far)[np.ix_(i,i)]).save(data/"far.png")
+    (P/"terrain/twinlight.terrain.toml").write_text(f'''samples_per_side=513
+cell_size=1
+origin=[0,0]
+layer_blend="over"
+tile_image="terrain/data/twinlight/cells.png"
+tile_textures={json.dumps(refs)}
+[height]
+image="terrain/data/twinlight/height.png"
+range=[0,64]
+[colour_map]
+image="terrain/data/twinlight/far.png"
+patches_per_record=32
+[light_map]
+image="terrain/data/twinlight/wear.png"
+texels_per_cell=4
+used_texels=2
+darkness=1.0
+''' + water())
+    # Preserve the existing scatter exclusion along the full road reserve.
+    soil[np.asarray(roads())>0] = 4
+    return soil
+
+
+def wash(objects):
+    # A common light map breaks up tile repetition and beds the canopies and eaves.
+    shade = Image.new('L',(1026,1026))
+    d = ImageDraw.Draw(shade)
+    for obj in objects:
+        if '/blocking/' not in obj['shape']:
+            continue
+        x,_,z = obj['position']
+        tree = any(k in obj['shape'] for k in ('wood','forest','aspen','crown-elm'))
+        r = (6 if tree else 9)*obj['scale'][0]
+        u,v = 2*x+.3*r,2*z+.2*r
+        d.ellipse((u-r,v-.7*r,u+r,v+.7*r),130)
+    shadow = np.asarray(shade.filter(ImageFilter.GaussianBlur(3)))
+    rut = np.asarray(roads(-3).filter(ImageFilter.GaussianBlur(1)).resize((1026,1026)))/255.
+    pixels = np.empty((1026,1026,4),dtype=np.uint8)
+    for j in range(0,1026,100):
+        x,z = np.meshgrid((np.arange(1026)-.5)/2,(np.arange(j,min(j+100,1026))-.5)/2)
+        grass = .5+.23*np.sin(x/7+z/16)+.16*np.sin(z/4-x/8)+.11*np.sin(2*x-3*z)
+        grain = .5+.5*np.sin(5.5*x+7.3*z)*np.cos(11.3*x-1.2*z)
+        road = rut[j:j+100]
+        overlay = np.maximum(road*.55,.06+.21*grass+.1*grain)
+        tint = np.stack((77+110*grass,114+55*grass,56+18*grass),-1)
+        tint += road[...,None]*([220,166,91]-tint)
+        # Broken radial setts and paired bronze rings around the two-nation square.
+        dx,dz = x-256,z-256
+        radius = np.hypot(dx,dz)
+        a = np.arctan2(dz,dx)
+        paved = radius<14.5
+        joint = (radius%1.25<.17)|(((a*radius+np.floor(radius/1.25)*.6)%1.55)<.18)
+        brass = (abs(radius-10.5)<.4)|(abs(radius-12)<.3)
+        stone = (1+.09*np.cos(np.floor(radius/1.25)*12)+.15*grain-.35*joint)
+        flags = stone[...,None]*np.where(brass[...,None],[243,168,67],[146,147,151])
+        tint = np.where(paved[...,None],flags,tint)
+        overlay = np.where(paved,.71,overlay)
+        dark = shadow[j:j+100]/255.
+        alpha = dark+overlay*(1-dark)
+        col = (tint*(overlay*(1-dark))[...,None]+[27,30,47]*dark[...,None])/alpha[...,None]
+        pixels[j:j+100] = np.uint8(np.dstack((col,alpha*255)).clip(0,255))
+    t = np.arange(2048)
+    idx = t//4*2+t%4
+    Image.fromarray(pixels[np.ix_(idx,idx)]).save(P/'terrain/data/twinlight/wear.png')

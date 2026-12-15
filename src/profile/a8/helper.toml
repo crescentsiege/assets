@@ -10,7 +10,7 @@ arg = "inventory"
 
 [[hlp.subbar.buttons]]
 control = "base_head/btn_character"
-action = "window"
+action = "window_open"
 arg = "status"
 
 [[hlp.subbar.buttons]]

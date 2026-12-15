@@ -4,7 +4,7 @@ clips = "npc/lockkeeper/base.csclips"
 collision = "npc/lockkeeper/pick.part.glb"
 
 [lod]
-thresholds = [[10.21891, 19.16045, 38.3209, 76.6418]]
+thresholds = [[25.54727, 48.5398, 86.8607, 146.89678]]
 
 [parts]
 upper = "npc/lockkeeper/upper.part.glb"

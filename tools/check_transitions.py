@@ -76,6 +76,10 @@ def check_additional_maps(zone):
 def main(zone="reach"):
     names = KINDS
     sample = lambda x, z: fields(x, z)[0]
+    if zone == "twinlight":
+        sys.path.insert(0, str(ROOT / "src/twinlight"))
+        from land import NAMES as names, ground, materials
+        sample = lambda x, z: np.eye(len(names))[materials(x,z,ground(x,z))[0]]
     if zone == "sedge":
         sys.path.insert(0, str(ROOT / "src/sedge"))
         from land import weights as sample
@@ -196,8 +200,8 @@ def main(zone="reach"):
             edges += 1
     with Image.open(package / recipe["colour_map"]["image"]) as image:
         distant = np.asarray(image)
-    side = {"reach": 2048, "chalkbank": 2048, "fen": 2048, "copper": 2048, "terrace": 2048, "weir": 2048}.get(zone, 512)
-    record = 512 if zone in ("reach","chalkbank","fen","copper","terrace","weir") else 128
+    side = {"twinlight": 1024, "reach": 2048, "chalkbank": 2048, "fen": 2048, "copper": 2048, "terrace": 2048, "weir": 2048}.get(zone, 512)
+    record = 512 if zone in ("twinlight","reach","chalkbank","fen","copper","terrace","weir") else 128
     assert distant.shape == (side, side, 3)
     for axis in (distant, distant.swapaxes(0, 1)):
         for seam in range(record, side, record):
@@ -227,6 +231,9 @@ def main(zone="reach"):
 
 
 if __name__ == "__main__":
+    if (ROOT/"package/terrain/twinlight.terrain.toml").exists():
+        main("twinlight")
+        sys.exit(0)
     main()
     main("sedge")
     main("chalkbank")

@@ -1,0 +1,71 @@
+[[file]]
+path = "vale.png"
+made_by = "script"
+script = "src/twinlight/world.py"
+command = ["python3", "src/twinlight/world.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 43042
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "silk.png"
+made_by = "script"
+script = "src/twinlight/keepsakes.py"
+command = ["python3", "src/twinlight/keepsakes.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "pin.png"
+made_by = "script"
+script = "src/twinlight/keepsakes.py"
+command = ["python3", "src/twinlight/keepsakes.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "clapper.png"
+made_by = "script"
+script = "src/twinlight/keepsakes.py"
+command = ["python3", "src/twinlight/keepsakes.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "resident.png"
+made_by = "script"
+script = "src/twinlight/world.py"
+command = ["python3", "src/twinlight/world.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 43042
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "resident-hover.png"
+made_by = "script"
+script = "src/twinlight/world.py"
+command = ["python3", "src/twinlight/world.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 43042
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

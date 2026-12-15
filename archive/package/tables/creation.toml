@@ -1,0 +1,351 @@
+[[row]]
+id = 11
+race = 1
+class = 1
+base = [8, 7, 5, 6]
+points = 6
+looks = 101
+right_hand = 201
+left_hand = 202
+parts = [204, 205, 0, 0, 0, 0]
+
+[[row]]
+id = 12
+race = 1
+class = 2
+base = [8, 7, 5, 6]
+points = 6
+looks = 101
+right_hand = 206
+left_hand = 207
+parts = [209, 210, 0, 0, 0, 0]
+
+[[row]]
+id = 13
+race = 1
+class = 3
+base = [8, 7, 5, 6]
+points = 6
+looks = 101
+right_hand = 211
+left_hand = 0
+parts = [212, 213, 0, 0, 0, 0]
+
+[[row]]
+id = 14
+race = 1
+class = 4
+base = [8, 7, 5, 6]
+points = 6
+looks = 101
+right_hand = 214
+left_hand = 215
+parts = [216, 217, 0, 0, 0, 0]
+
+[[row]]
+id = 21
+race = 2
+class = 1
+base = [8, 7, 5, 6]
+points = 6
+looks = 102
+right_hand = 201
+left_hand = 202
+parts = [204, 205, 0, 0, 0, 0]
+
+[[row]]
+id = 22
+race = 2
+class = 2
+base = [8, 7, 5, 6]
+points = 6
+looks = 102
+right_hand = 206
+left_hand = 207
+parts = [209, 210, 0, 0, 0, 0]
+
+[[row]]
+id = 23
+race = 2
+class = 3
+base = [8, 7, 5, 6]
+points = 6
+looks = 102
+right_hand = 211
+left_hand = 0
+parts = [212, 213, 0, 0, 0, 0]
+
+[[row]]
+id = 24
+race = 2
+class = 4
+base = [8, 7, 5, 6]
+points = 6
+looks = 102
+right_hand = 214
+left_hand = 215
+parts = [216, 217, 0, 0, 0, 0]
+
+[[row]]
+id = 31
+race = 3
+class = 1
+base = [8, 7, 5, 6]
+points = 6
+looks = 103
+right_hand = 201
+left_hand = 202
+parts = [204, 205, 0, 0, 0, 0]
+
+[[row]]
+id = 32
+race = 3
+class = 2
+base = [8, 7, 5, 6]
+points = 6
+looks = 103
+right_hand = 206
+left_hand = 207
+parts = [209, 210, 0, 0, 0, 0]
+
+[[row]]
+id = 33
+race = 3
+class = 3
+base = [8, 7, 5, 6]
+points = 6
+looks = 103
+right_hand = 211
+left_hand = 0
+parts = [212, 213, 0, 0, 0, 0]
+
+[[row]]
+id = 34
+race = 3
+class = 4
+base = [8, 7, 5, 6]
+points = 6
+looks = 103
+right_hand = 214
+left_hand = 215
+parts = [216, 217, 0, 0, 0, 0]
+
+[[row]]
+id = 41
+race = 4
+class = 1
+base = [8, 7, 5, 6]
+points = 6
+looks = 104
+right_hand = 201
+left_hand = 202
+parts = [204, 205, 0, 0, 0, 0]
+
+[[row]]
+id = 42
+race = 4
+class = 2
+base = [8, 7, 5, 6]
+points = 6
+looks = 104
+right_hand = 206
+left_hand = 207
+parts = [209, 210, 0, 0, 0, 0]
+
+[[row]]
+id = 43
+race = 4
+class = 3
+base = [8, 7, 5, 6]
+points = 6
+looks = 104
+right_hand = 211
+left_hand = 0
+parts = [212, 213, 0, 0, 0, 0]
+
+[[row]]
+id = 44
+race = 4
+class = 4
+base = [8, 7, 5, 6]
+points = 6
+looks = 104
+right_hand = 214
+left_hand = 215
+parts = [216, 217, 0, 0, 0, 0]
+
+[[row]]
+id = 51
+race = 5
+class = 1
+base = [8, 7, 5, 6]
+points = 6
+looks = 105
+right_hand = 218
+left_hand = 219
+parts = [221, 222, 0, 0, 0, 0]
+
+[[row]]
+id = 52
+race = 5
+class = 2
+base = [8, 7, 5, 6]
+points = 6
+looks = 105
+right_hand = 223
+left_hand = 224
+parts = [226, 227, 0, 0, 0, 0]
+
+[[row]]
+id = 53
+race = 5
+class = 3
+base = [8, 7, 5, 6]
+points = 6
+looks = 105
+right_hand = 228
+left_hand = 0
+parts = [229, 230, 0, 0, 0, 0]
+
+[[row]]
+id = 54
+race = 5
+class = 4
+base = [8, 7, 5, 6]
+points = 6
+looks = 105
+right_hand = 231
+left_hand = 232
+parts = [233, 234, 0, 0, 0, 0]
+
+[[row]]
+id = 61
+race = 6
+class = 1
+base = [8, 7, 5, 6]
+points = 6
+looks = 106
+right_hand = 218
+left_hand = 219
+parts = [221, 222, 0, 0, 0, 0]
+
+[[row]]
+id = 62
+race = 6
+class = 2
+base = [8, 7, 5, 6]
+points = 6
+looks = 106
+right_hand = 223
+left_hand = 224
+parts = [226, 227, 0, 0, 0, 0]
+
+[[row]]
+id = 63
+race = 6
+class = 3
+base = [8, 7, 5, 6]
+points = 6
+looks = 106
+right_hand = 228
+left_hand = 0
+parts = [229, 230, 0, 0, 0, 0]
+
+[[row]]
+id = 64
+race = 6
+class = 4
+base = [8, 7, 5, 6]
+points = 6
+looks = 106
+right_hand = 231
+left_hand = 232
+parts = [233, 234, 0, 0, 0, 0]
+
+[[row]]
+id = 71
+race = 7
+class = 1
+base = [8, 7, 5, 6]
+points = 6
+looks = 107
+right_hand = 218
+left_hand = 219
+parts = [221, 222, 0, 0, 0, 0]
+
+[[row]]
+id = 72
+race = 7
+class = 2
+base = [8, 7, 5, 6]
+points = 6
+looks = 107
+right_hand = 223
+left_hand = 224
+parts = [226, 227, 0, 0, 0, 0]
+
+[[row]]
+id = 73
+race = 7
+class = 3
+base = [8, 7, 5, 6]
+points = 6
+looks = 107
+right_hand = 228
+left_hand = 0
+parts = [229, 230, 0, 0, 0, 0]
+
+[[row]]
+id = 74
+race = 7
+class = 4
+base = [8, 7, 5, 6]
+points = 6
+looks = 107
+right_hand = 231
+left_hand = 232
+parts = [233, 234, 0, 0, 0, 0]
+
+[[row]]
+id = 81
+race = 8
+class = 1
+base = [8, 7, 5, 6]
+points = 6
+looks = 108
+right_hand = 218
+left_hand = 219
+parts = [221, 222, 0, 0, 0, 0]
+
+[[row]]
+id = 82
+race = 8
+class = 2
+base = [8, 7, 5, 6]
+points = 6
+looks = 108
+right_hand = 223
+left_hand = 224
+parts = [226, 227, 0, 0, 0, 0]
+
+[[row]]
+id = 83
+race = 8
+class = 3
+base = [8, 7, 5, 6]
+points = 6
+looks = 108
+right_hand = 228
+left_hand = 0
+parts = [229, 230, 0, 0, 0, 0]
+
+[[row]]
+id = 84
+race = 8
+class = 4
+base = [8, 7, 5, 6]
+points = 6
+looks = 108
+right_hand = 231
+left_hand = 232
+parts = [233, 234, 0, 0, 0, 0]

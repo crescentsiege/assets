@@ -4,7 +4,7 @@ from guide_windows import multiline, sheet
 
 
 def button(key, x, y, width, caption):
-    return control(key, x, y, width, 31, caption)
+    return control(key, x, y, width, 31, caption, "primary" if key in ("btn_menu_0","btn_accept") else "button")
 
 
 def buttons(choices, x, y, width):
@@ -26,13 +26,13 @@ def interactions():
     for long in (False,True):
         key = "npc_dialogue_menu" if long else "npc_dialogue"
         h = 632 if long else 391
-        content = [portrait(34,76,70),label("txt_title",122,66,470,38,"",17,"title",GOLD),
+        content = [img("seal",34,76,70,70), portrait(34,76,70),label("txt_title",122,66,470,38,"",17,"title",GOLD),
                    multiline("txt_talk",122,109,432,80),scroll("scroll" if long else "scroll_bar",572,99,18,93,True)]
         for i in range(14 if long else 2):
             x=28+286*(i%2) if long else 28
             y=207+46*(i//2 if long else i)
             name=f"group_menu_{i}" if long else f"group_{i}"
-            choice=control(f"btn_{i}" if long else f"btn_normal_{i}",0,0,279 if long else 561,35," ")
+            choice=control(f"btn_{i}" if long else f"btn_normal_{i}",0,0,279 if long else 561,35," ","primary" if i==0 else "button",caption_size=11 if long else 14)
             content.append(group(name,x,y,279 if long else 561,35,choice))
         content.extend([img("separator",29,h-87,560,6,id="img_bottom"),button("btn_close",462,h-62,126,"Close")])
         result.append(sheet(key,"Conversation",620,h,content))
@@ -50,14 +50,14 @@ def interactions():
 
 
 def contracts():
-    content = [portrait(28,75,66),button("btn_npc",26,146,83,"Location"),label("txt_title",118,69,509,33,"",18,"title",GOLD),
+    content = [img("seal",34,70,66,66),portrait(34,70,66),button("btn_npc",26,146,83,"Location"),label("txt_title",118,69,509,33,"",18,"title",GOLD),
                multiline("txt_note",118,109,496,104),scroll("scroll",633,89,18,111,True),
                group("group_middle",26,224,628,25,label("",5,0,289,24,"Required",14,"title",GOLD),
                      label("",320,0,287,24,"Reward",14,"title",GOLD))]
     for i in range(4):
         row=[]
         for x,side in ((0,"needs"),(319,"return")):
-            row.extend([cell(f"area_{side}_{i}",x,0,"icon",40),label(f"txt_{side}_first_{i}",x+48,0,160,20,""),
+            row.extend([node("area",f"area_{side}_{i}",x,0,40,40,area_kind="icon"),label(f"txt_{side}_first_{i}",x+48,0,160,20,""),
                         label(f"txt_{side}_second_{i}",x+48,20,165,19,"",10),
                         button(f"btn_{side}_{i}",x+220,5,75,"Details")])
         row.append(label(f"txt_needs_count_{i}",0,22,36,16,"",9,align="right"))
@@ -69,7 +69,7 @@ def contracts():
     content.append(button("btn_hide",552,12,103,"Minimize"))
     viewer=sheet("quest_viewer","Contract",682,574,content)
     map_view=sheet("quest_map","Contract map",801,550,[
-        node("image","img_map",26,75,385,385,texture="ui/sedge/soundings.ktx2",uv=[0,0,512,512]),
+        node("image","img_map",26,75,385,385,texture="ui/twinlight/vale.ktx2",uv=[0,0,1024,1024]),
         dict(img("emblem.lunar",0,0,17,17,id="img_point"),hidden=True),portrait(441,77,63),
         multiline("txt_talk",436,160,302,186),scroll("scroll_bar",751,163,18,174,True),
         multiline("txt_map_desc",436,362,321,94),*buttons((("back","Back"),("close","Close")),469,486,304)])
@@ -78,11 +78,15 @@ def contracts():
         reward.append(group(f"group_{i}",27,71+54*i,447,51,cell(f"area_{i}",0,0,"icon",43),
                             label(f"txt_first_{i}",57,3,304,25,""),label(f"txt_second_{i}",57,25,346,20,"")))
     reward.append(group("group_bottom",28,300,444,39,button("btn_close",313,0,127,"Close")))
-    completed=[group("group_top",24,59,432,41,label("txt_title",8,2,420,32,"",16,"title",GOLD)),
-               group("group_base",24,102,431,266,inset(0,0,431,266))]
+    # The client hides unused rows and moves the foot to the last visible
+    # one. Paint each row separately so a single update occupies only 60 px.
+    completed=[group("group_top",0,0,352,32,img("header_band",0,0,352,32),
+                     label("txt_title",12,0,328,32,"",14,"title",GOLD)),
+               group("group_base",0,252,352,6,img("separator",0,0,352,6))]
     for i in range(10):
-        completed.append(group(f"group_{i}",31,110+i*25,412,25,img("emblem.lunar",0,3,16,16,id=f"img_msg_{i}"),
-                               label(f"txt_msg_{i}",25,0,382,24,"")))
+        completed.append(group(f"group_{i}",0,32+i*22,352,22,img("inset",0,0,352,22),
+                               img("emblem.lunar",9,3,16,16,id=f"img_msg_{i}"),
+                               label(f"txt_msg_{i}",31,0,311,22,"",13)))
     tracker=group("quest_tracker",689,224,324,252,
                   group("bar_title",0,0,324,39,img("header_band",0,0,324,39),
                         label("str_title",13,3,138,31,"Contracts",16,"title",GOLD),
@@ -92,7 +96,7 @@ def contracts():
                         button("btn_line_title",6,7,307," "),label("txt_line",13,44,297,25,""),
                         img("separator",4,201,316,6,id="img_bottom")))
     return [viewer,map_view,sheet("quest_reward","Received",499,364,reward),
-            sheet("quest_complete","Contract progress",483,393,completed),tracker]
+            group("quest_complete",0,0,352,258,*completed),tracker]
 
 
 def crews():

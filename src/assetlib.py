@@ -28,7 +28,7 @@ def lod_thresholds(skeleton, scale=1.0):
     extents = np.ptp(joints, axis=0)
     extents[extents < 0.5] += 0.5
     radius = float(np.linalg.norm(extents)) / 2
-    return [[round(1.134 * distance / (scale * radius), 5) for distance in (8, 15, 30, 60)]]
+    return [[round(1.134 * distance / (scale * radius), 5) for distance in (20, 38, 68, 115)]]
 
 
 class Glb:

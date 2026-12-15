@@ -1,5 +1,11 @@
 [notice]
-tips = ["guide.tip.ferry", "guide.tip.nursery"]
+tips = ["vale.tip","vale.travel"]
+
+[relation]
+neutral_types = [{ zones = [1], nations = [0], uses = ["name","target"], min_type = 200 }]
+
+[plate]
+npc_colours = [{ when = "npc_enemy", colour = 0xffff8080 }, { when = "npc_neutral", colour = 0xff83efb0 }]
 
 [banner]
 y = 150
@@ -106,6 +112,20 @@ arg = "command_list"
 [minimap]
 attached = false
 zoom = 2.5
+
+[chat]
+entry_controls = ["edit0"]
+drag_handles = [{ control = "text0", views = [0, 1] }]
+snap = 10.0
+stretch = ["text0", "text_message", "base_area", "glass"]
+views = [{  }, { hide = ["base_area", "base_chat", "base_msgwnd"] }, { output_only = true, fade = true }, { hidden = true }]
+tabs = [{ button = "tab_all", channels = ["say", "shout", "whisper", "nation", "gm"] }, { button = "tab_say", channels = ["say"] }, { button = "tab_shout", channels = ["shout"] }, { button = "tab_whisper", channels = ["whisper"] }, { button = "tab_nation", channels = ["nation"] }]
+
+[info]
+drag_handles = [{ control = "text_message", views = [0, 1] }]
+snap = 10.0
+dock = 10.0
+max_width = 0.6
 
 [[chat.channels]]
 name = "say"

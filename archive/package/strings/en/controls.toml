@@ -1,0 +1,8 @@
+"controls.attack_start" = "Attacking {name}."
+"controls.attack_stop" = "You stopped attacking."
+"controls.attack_unreachable" = "You cannot reach that target."
+"controls.exit_cancelled" = "You are staying in the field."
+"controls.exit_countdown" = "Leaving in {seconds} seconds."
+"controls.exit_in_battle" = "Finish the fight before leaving."
+"controls.too_far_npc" = "Move closer to speak."
+"controls.too_far_object" = "Move closer to use this."

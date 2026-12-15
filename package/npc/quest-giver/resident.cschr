@@ -4,7 +4,7 @@ clips = "npc/quest-giver/base.csclips"
 collision = "npc/quest-giver/pick.part.glb"
 
 [lod]
-thresholds = [[9.02443, 16.9208, 33.8416, 67.6832]]
+thresholds = [[22.56107, 42.86602, 76.70762, 129.72613]]
 
 [parts]
 upper = "npc/quest-giver/upper.part.glb"

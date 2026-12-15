@@ -1,0 +1,423 @@
+format = 1
+design_size = [1024, 768]
+
+[root]
+kind = "window"
+id = "quest_complete"
+rect = [0, 0, 483, 393]
+
+[[root.children]]
+kind = "window"
+id = "frame"
+rect = [0, 0, 483, 393]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 44, 44]
+texture = "ui/skin/night-brass.ktx2"
+uv = [214, 2, 258, 46]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [44, 0, 439, 44]
+texture = "ui/skin/night-brass.ktx2"
+uv = [258, 2, 362, 46]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [439, 0, 483, 44]
+texture = "ui/skin/night-brass.ktx2"
+uv = [362, 2, 406, 46]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 44, 44, 349]
+texture = "ui/skin/night-brass.ktx2"
+uv = [214, 46, 258, 118]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [44, 44, 439, 349]
+texture = "ui/skin/night-brass.ktx2"
+uv = [258, 46, 362, 118]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [439, 44, 483, 349]
+texture = "ui/skin/night-brass.ktx2"
+uv = [362, 46, 406, 118]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 349, 44, 393]
+texture = "ui/skin/night-brass.ktx2"
+uv = [214, 118, 258, 162]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [44, 349, 439, 393]
+texture = "ui/skin/night-brass.ktx2"
+uv = [258, 118, 362, 162]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [439, 349, 483, 393]
+texture = "ui/skin/night-brass.ktx2"
+uv = [362, 118, 406, 162]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [28, 54, 455, 61]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [110, 462, 262, 469]
+
+[[root.children]]
+kind = "text"
+id = "heading"
+rect = [48, 11, 435, 44]
+font = { role = "title", size = 20 }
+text = { literal = "Contract progress" }
+colour = 4294956683
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "window"
+id = "group_top"
+rect = [24, 59, 456, 100]
+
+[[root.children.children]]
+kind = "text"
+id = "txt_title"
+rect = [8, 2, 428, 34]
+font = { role = "title", size = 16 }
+text = { literal = "" }
+colour = 4294956683
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "window"
+id = "group_base"
+rect = [24, 102, 455, 368]
+
+[[root.children.children]]
+kind = "window"
+id = ""
+rect = [0, 0, 431, 266]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 3, 3]
+texture = "ui/skin/night-brass.ktx2"
+uv = [138, 214, 141, 217]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [3, 0, 428, 3]
+texture = "ui/skin/night-brass.ktx2"
+uv = [141, 214, 263, 217]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [428, 0, 431, 3]
+texture = "ui/skin/night-brass.ktx2"
+uv = [263, 214, 266, 217]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 3, 3, 263]
+texture = "ui/skin/night-brass.ktx2"
+uv = [138, 217, 141, 275]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [3, 3, 428, 263]
+texture = "ui/skin/night-brass.ktx2"
+uv = [141, 217, 263, 275]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [428, 3, 431, 263]
+texture = "ui/skin/night-brass.ktx2"
+uv = [263, 217, 266, 275]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 263, 3, 266]
+texture = "ui/skin/night-brass.ktx2"
+uv = [138, 275, 141, 278]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [3, 263, 428, 266]
+texture = "ui/skin/night-brass.ktx2"
+uv = [141, 275, 263, 278]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [428, 263, 431, 266]
+texture = "ui/skin/night-brass.ktx2"
+uv = [263, 275, 266, 278]
+
+[[root.children]]
+kind = "window"
+id = "group_0"
+rect = [31, 110, 443, 135]
+
+[[root.children.children]]
+kind = "image"
+id = "img_msg_0"
+rect = [0, 3, 16, 19]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [270, 214, 328, 272]
+
+[[root.children.children]]
+kind = "text"
+id = "txt_msg_0"
+rect = [25, 0, 407, 24]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "window"
+id = "group_1"
+rect = [31, 135, 443, 160]
+
+[[root.children.children]]
+kind = "image"
+id = "img_msg_1"
+rect = [0, 3, 16, 19]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [270, 214, 328, 272]
+
+[[root.children.children]]
+kind = "text"
+id = "txt_msg_1"
+rect = [25, 0, 407, 24]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "window"
+id = "group_2"
+rect = [31, 160, 443, 185]
+
+[[root.children.children]]
+kind = "image"
+id = "img_msg_2"
+rect = [0, 3, 16, 19]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [270, 214, 328, 272]
+
+[[root.children.children]]
+kind = "text"
+id = "txt_msg_2"
+rect = [25, 0, 407, 24]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "window"
+id = "group_3"
+rect = [31, 185, 443, 210]
+
+[[root.children.children]]
+kind = "image"
+id = "img_msg_3"
+rect = [0, 3, 16, 19]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [270, 214, 328, 272]
+
+[[root.children.children]]
+kind = "text"
+id = "txt_msg_3"
+rect = [25, 0, 407, 24]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "window"
+id = "group_4"
+rect = [31, 210, 443, 235]
+
+[[root.children.children]]
+kind = "image"
+id = "img_msg_4"
+rect = [0, 3, 16, 19]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [270, 214, 328, 272]
+
+[[root.children.children]]
+kind = "text"
+id = "txt_msg_4"
+rect = [25, 0, 407, 24]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "window"
+id = "group_5"
+rect = [31, 235, 443, 260]
+
+[[root.children.children]]
+kind = "image"
+id = "img_msg_5"
+rect = [0, 3, 16, 19]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [270, 214, 328, 272]
+
+[[root.children.children]]
+kind = "text"
+id = "txt_msg_5"
+rect = [25, 0, 407, 24]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "window"
+id = "group_6"
+rect = [31, 260, 443, 285]
+
+[[root.children.children]]
+kind = "image"
+id = "img_msg_6"
+rect = [0, 3, 16, 19]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [270, 214, 328, 272]
+
+[[root.children.children]]
+kind = "text"
+id = "txt_msg_6"
+rect = [25, 0, 407, 24]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "window"
+id = "group_7"
+rect = [31, 285, 443, 310]
+
+[[root.children.children]]
+kind = "image"
+id = "img_msg_7"
+rect = [0, 3, 16, 19]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [270, 214, 328, 272]
+
+[[root.children.children]]
+kind = "text"
+id = "txt_msg_7"
+rect = [25, 0, 407, 24]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "window"
+id = "group_8"
+rect = [31, 310, 443, 335]
+
+[[root.children.children]]
+kind = "image"
+id = "img_msg_8"
+rect = [0, 3, 16, 19]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [270, 214, 328, 272]
+
+[[root.children.children]]
+kind = "text"
+id = "txt_msg_8"
+rect = [25, 0, 407, 24]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "window"
+id = "group_9"
+rect = [31, 335, 443, 360]
+
+[[root.children.children]]
+kind = "image"
+id = "img_msg_9"
+rect = [0, 3, 16, 19]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [270, 214, 328, 272]
+
+[[root.children.children]]
+kind = "text"
+id = "txt_msg_9"
+rect = [25, 0, 407, 24]
+font = { role = "ui", size = 12 }
+text = { literal = "" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true

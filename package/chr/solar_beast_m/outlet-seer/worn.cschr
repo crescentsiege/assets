@@ -7,7 +7,7 @@ lower = { first = 1, last = 7 }
 upper = { first = 8, last = 23 }
 
 [lod]
-thresholds = [[8.86109, 16.61454, 33.22908, 66.45817]]
+thresholds = [[22.15272, 42.09017, 75.31926, 127.37815]]
 
 [parts]
 upper = "chr/solar_beast_m/outlet-seer/upper.part.glb"

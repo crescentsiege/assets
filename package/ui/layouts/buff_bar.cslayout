@@ -11,5 +11,5 @@ kind = "image"
 id = "img_bar"
 rect = [0, 0, 32, 32]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [175, 110, 217, 152]
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]

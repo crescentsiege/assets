@@ -72,6 +72,14 @@ action = "hide_all"
 keys = ["ShiftLeft+KeyC"]
 
 [[bind]]
+action = "hud.chat_view"
+keys = ["Digit9"]
+
+[[bind]]
+action = "hud.info_view"
+keys = ["Digit0"]
+
+[[bind]]
 action = "hud.chat_focus"
 keys = ["Enter", "NumpadEnter"]
 

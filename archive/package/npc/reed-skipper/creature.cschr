@@ -1,0 +1,12 @@
+skeleton = "npc/reed-skipper/creature.skel.glb"
+timeline = "npc/reed-skipper/base.timeline.glb"
+clips = "npc/reed-skipper/base.csclips"
+
+[lod]
+thresholds = [[13.00029, 24.37555, 48.7511, 97.5022]]
+
+[parts]
+upper = "npc/reed-skipper/body.part.glb"
+head = "npc/reed-skipper/head.part.glb"
+hands = "npc/reed-skipper/hands.part.glb"
+feet = "npc/reed-skipper/feet.part.glb"

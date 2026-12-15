@@ -1,0 +1,7 @@
+"mail.alarm_text" = "A letter has arrived."
+"mail.count_text" = "Letters · {count} / {max}"
+"mail.full_text" = "Your post box is full."
+"mail.page_text" = "{page} / {pages}"
+"mail.postage_text" = "Postage · {amount} copper"
+"mail.sender_text" = "From {name}"
+"mail.sent_text" = "The post horn has sounded. Your letter is on its way."

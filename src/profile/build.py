@@ -2,11 +2,13 @@
 
 import json
 import sys
+import tempfile
 import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 P = ROOT / "package"
+OUTPUT = P
 for directory in ("ui", "item/starter"):
     sys.path.insert(0, str(ROOT / "src" / directory))
 from arsenal import SETS, folder
@@ -56,7 +58,7 @@ def read(p):
 
 
 def write(path, text):
-    path = P / path
+    path = OUTPUT / path
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text.rstrip() + "\n")
 
@@ -462,7 +464,12 @@ def presentation(c):
     # Keep them out of the common action list. A creature may still use
     # the same clip name for an independent action, such as listen.
     rules = read(ROOT / "src/profile/entities/bindings.toml")["binding"]
-    names = {r["name"] for d in SPECIES for r in read(P / "npc" / d / "base.csclips")["clip"]}
+    def catalogue_clips(name):
+        path = Path("npc") / name / "base.csclips"
+        root = P if (P / path).exists() else ROOT / "archive/package"
+        return read(root / path)["clip"]
+
+    names = {r["name"] for d in SPECIES for r in catalogue_clips(d)}
     for look, role in enumerate(ROLES, 201):
         takes = {
             clip
@@ -471,7 +478,7 @@ def presentation(c):
             for clip in rule["clips"]
             if clip != rule["action"]
         }
-        names.update(r["name"] for r in read(P / "npc" / role / "base.csclips")["clip"] if r["name"] not in takes)
+        names.update(r["name"] for r in catalogue_clips(role) if r["name"] not in takes)
     for n in sorted(names):
         bindings.append(f"npc {'attack' if n == 'attack2' else n} - {int(n == 'attack2')} name:{n}")
     write(
@@ -574,7 +581,7 @@ def adopt_economy(c, tables, catalogue):
         write("profile/" + destination, (ROOT / "src/profile" / source).read_text())
 
 
-def build():
+def catalogue_build():
     c = Content()
     equipment(c)
     # Publish the registered presentation rows from the same records the settlement
@@ -725,6 +732,8 @@ def build():
     sections.extend(f"[windows.{name}.ids]\n" + props(window["ids"]) for name, window in hud["windows"].items())
     sections.extend("[[taskbar.buttons]]\n" + props(row) for row in hud["taskbar"]["buttons"])
     sections.append("[minimap]\nattached = false\nzoom = 2.5")
+    sections.append("[chat]\n" + props({key: value for key, value in hud["chat"].items() if key != "channels"}))
+    sections.append("[info]\n" + props(hud["info"]))
     sections.extend("[[chat.channels]]\n" + props(row) for row in hud["chat"]["channels"])
     write("profile/hud.toml", "\n\n".join(sections))
     write("profile/ui/settings.toml", (ROOT / "src/profile/a8/settings.toml").read_text())
@@ -746,6 +755,23 @@ def build():
             )
         ),
     )
+
+
+def build():
+    global OUTPUT
+    if sys.argv[1:] == ["--archive"]:
+        OUTPUT = ROOT / "archive/package"
+        catalogue_build()
+        return
+    sys.path.insert(0,str(ROOT/"src/twinlight"))
+    from campaign import publish
+    with tempfile.TemporaryDirectory() as directory:
+        OUTPUT = Path(directory)
+        try:
+            catalogue_build()
+        finally:
+            OUTPUT = P
+        publish(Path(directory),write,props)
 
 
 if __name__ == "__main__":

@@ -65,13 +65,17 @@ def contacts():
                   inset(322,100,281,174),listing("List_Blocked",333,109,259,154),
                   *actions((("Btn_Add","Add friend"),("Btn_Delete","Remove"),("Btn_Whisper","Whisper"),("Btn_Party","Invite"),
                             ("Btn_Refresh","Refresh"),("Btn_Block","Block"),("Btn_Unblock","Unblock")),24,289,581,4)])]
+    # CSC-101 shrinks the menu by the image height for each unused row.
+    # Keep the artwork, hit rectangles and row spacing on that same grid.
     rows=[]
+    step=27
+    height=16*step
     for i in range(16):
-        rows.extend([img("header_band",0,27*i,202,25,id=f"img_dynamic{i:02}"),
-                     button(f"btn_dynamic{i:02}",0,27*i,202," ")])
-    result.append(group("player_menu",0,0,220,494,img("header_band",8,3,202,20,id="img_head"),
-                        group("base_dynamic",8,28,202,432,*rows),
-                        group("base_default",8,463,202,29,button("btn_message",0,0,202,"Whisper")),styles=["hide_on_move"]))
+        rows.extend([img("header_band",0,step*i,202,step,id=f"img_dynamic{i:02}"),
+                     control(f"btn_dynamic{i:02}",0,step*i,202,step," ")])
+    result.append(group("player_menu",0,0,220,28+height+31,img("header_band",8,3,202,20,id="img_head"),
+                        group("base_dynamic",8,28,202,height,*rows),
+                        group("base_default",8,28+height,202,31,button("btn_message",0,0,202,"Whisper")),styles=["hide_on_move"]))
     result.append(sheet("whisper_open","Private letter line",480,325,[
         button("btn_bar",27,66,220," "),label("exit_id",40,68,185,27,""),button("btn_hide",274,66,76,"Fold"),
         button("btn_close",362,66,86,"Close"),multiline("exit_chat",30,112,385,106),scroll("scroll",428,111,18,109,True),

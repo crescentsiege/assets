@@ -188,7 +188,7 @@ place = "centre"
 [hotkeys]
 styles = ["never_focus", "keep_on_hide_all"]
 layout = "ui/layouts/hotkeys.cslayout"
-place = { anchor = { edge = "bottom", offset = [0, -8] } }
+place = { anchor = { edge = "bottom-right", offset = [-4, 0] } }
 
 [castle_guard]
 layout = "ui/layouts/castle_guard.cslayout"
@@ -248,11 +248,11 @@ place = "centre"
 [task_bar]
 styles = ["never_focus", "keep_on_hide_all"]
 layout = "ui/layouts/task_bar.cslayout"
-place = { anchor = { edge = "bottom-left", offset = [12, -8] } }
+place = { scaled = { fonts = false } }
 
 [task_bar_sub]
 layout = "ui/layouts/task_bar_sub.cslayout"
-place = { anchor = { edge = "top-left", offset = [0, -90], after = "task_bar" } }
+place = { anchor = { edge = "bottom-right", offset = [-88, -170] } }
 
 [stall_board]
 layout = "ui/layouts/stall_board.cslayout"
@@ -533,7 +533,7 @@ place = "centre"
 [chat]
 styles = ["never_focus", "keep_on_hide_all"]
 layout = "ui/layouts/chat.cslayout"
-place = { anchor = { edge = "bottom-left", offset = [12, -83] } }
+place = { scaled = { fonts = false } }
 
 [hp_bar]
 styles = ["never_focus", "keep_on_hide_all"]
@@ -565,7 +565,7 @@ place = { anchor = { edge = "top", offset = [0, 12] } }
 [info_box]
 styles = ["never_focus", "keep_on_hide_all"]
 layout = "ui/layouts/info_box.cslayout"
-place = { anchor = { edge = "bottom-right", offset = [-12, -82] } }
+place = { scaled = { fonts = false } }
 
 [buff_bar]
 styles = ["never_focus", "keep_on_hide_all"]

@@ -11,32 +11,32 @@ kind = "image"
 id = "img_top"
 rect = [0, 0, 252, 12]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [859, 292, 1019, 340]
+texture = "ui/skin/night-brass.ktx2"
+uv = [394, 214, 554, 262]
 
 [[root.children]]
 kind = "image"
 id = "img_middle"
 rect = [0, 12, 252, 73]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [2, 406, 130, 470]
+texture = "ui/skin/night-brass.ktx2"
+uv = [138, 214, 266, 278]
 
 [[root.children]]
 kind = "image"
 id = "img_bottom"
 rect = [0, 73, 252, 86]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [859, 292, 1019, 340]
+texture = "ui/skin/night-brass.ktx2"
+uv = [394, 214, 554, 262]
 
 [[root.children]]
 kind = "image"
 id = "img_emoticon"
 rect = [9, 22, 45, 58]
 role = 0
-texture = "ui/skin/enamel.ktx2"
-uv = [292, 292, 372, 372]
+texture = "ui/skin/night-brass.ktx2"
+uv = [754, 2, 834, 82]
 hidden = true
 
 [[root.children]]
@@ -45,7 +45,7 @@ id = "txt_text"
 rect = [54, 20, 244, 72]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
-colour = 4294110427
+colour = 4294966254
 align = "left"
 valign = "top"
 single_line = false

@@ -1,4 +1,5 @@
 [quests]
+npc_list_done = false
 kill_credit = "party"
 
 [party]

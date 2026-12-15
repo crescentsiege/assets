@@ -1,0 +1,4 @@
+format = 1
+keys_per_second = 30
+eye = [[251, 13.3, 275.55]]
+look_at = [[251, 12.91, 272]]

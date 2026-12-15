@@ -416,7 +416,7 @@ def check(asset):
         check_contacts(skeleton,anim,tracks,clips,desc,("idle","walk","run","ridge_charge"))
     if desc["skeleton"]=="npc/bellcap-crawler/creature.skel.glb":
         check_contacts(skeleton,anim,tracks,clips,desc,("idle","walk","run","shell_brace"))
-    if desc["skeleton"]=="npc/hollow-warden/creature.skel.glb":
+    if desc["skeleton"] in ("npc/hollow-warden/creature.skel.glb","npc/hushback/creature.skel.glb"):
         check_contacts(skeleton,anim,tracks,clips,desc,("idle","walk","run","kneel"))
     if desc["skeleton"]=="npc/pool-drake/creature.skel.glb":
         check_contacts(skeleton,anim,tracks,clips,desc,("idle","walk","run","ripple_breath"))

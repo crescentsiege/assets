@@ -29,12 +29,6 @@ kind = "music"
 max_instances = 0
 
 [[row]]
-id = 6
-asset = "music/reach/under-the-watchfires.opus"
-kind = "music"
-max_instances = 0
-
-[[row]]
 id = 680
 asset = "sound/market/wick-chirp.opus"
 kind = "positional"
@@ -115,24 +109,6 @@ max_instances = 0
 [[row]]
 id = 1611
 asset = "sound/chalkbank/hart-fall.opus"
-kind = "positional"
-max_instances = 0
-
-[[row]]
-id = 1612
-asset = "music/chalkbank/white-cut.opus"
-kind = "music"
-max_instances = 0
-
-[[row]]
-id = 1613
-asset = "sound/ambience/chalkbank/loose-chalk.opus"
-kind = "positional"
-max_instances = 0
-
-[[row]]
-id = 1614
-asset = "sound/ambience/chalkbank/kiln-draught.opus"
 kind = "positional"
 max_instances = 0
 
@@ -353,24 +329,6 @@ kind = "positional"
 max_instances = 0
 
 [[row]]
-id = 1812
-asset = "music/copper/water-on-copper.opus"
-kind = "music"
-max_instances = 0
-
-[[row]]
-id = 1813
-asset = "sound/ambience/copper/settling-trickle.opus"
-kind = "positional"
-max_instances = 0
-
-[[row]]
-id = 1814
-asset = "sound/ambience/copper/pump-resonance.opus"
-kind = "positional"
-max_instances = 0
-
-[[row]]
 id = 1700
 asset = "sound/fen/wick-click.opus"
 kind = "positional"
@@ -443,24 +401,6 @@ kind = "positional"
 max_instances = 0
 
 [[row]]
-id = 1712
-asset = "music/fen/lights-across-peat.opus"
-kind = "music"
-max_instances = 0
-
-[[row]]
-id = 1713
-asset = "sound/ambience/fen/pool-crickets.opus"
-kind = "positional"
-max_instances = 0
-
-[[row]]
-id = 1714
-asset = "sound/ambience/fen/under-the-boards.opus"
-kind = "positional"
-max_instances = 0
-
-[[row]]
 id = 1301
 asset = "sound/front/accord-bells.opus"
 kind = "ui"
@@ -477,42 +417,6 @@ id = 1303
 asset = "sound/front/clan-seal.opus"
 kind = "ui"
 max_instances = 4
-
-[[row]]
-id = 1304
-asset = "music/front/the-divided-measure.opus"
-kind = "music"
-max_instances = 0
-
-[[row]]
-id = 1305
-asset = "sound/ambience/front/across-the-muster.opus"
-kind = "positional"
-max_instances = 0
-
-[[row]]
-id = 1306
-asset = "sound/ambience/front/chain-in-the-cut.opus"
-kind = "positional"
-max_instances = 0
-
-[[row]]
-id = 1307
-asset = "sound/ambience/weir/underflow.opus"
-kind = "positional"
-max_instances = 0
-
-[[row]]
-id = 1308
-asset = "music/weir/weight-of-the-gates.opus"
-kind = "music"
-max_instances = 0
-
-[[row]]
-id = 1309
-asset = "sound/ambience/sedge/sedge-wind.opus"
-kind = "positional"
-max_instances = 0
 
 [[row]]
 id = 551
@@ -947,24 +851,6 @@ kind = "positional"
 max_instances = 0
 
 [[row]]
-id = 1912
-asset = "music/terrace/the-common-mark.opus"
-kind = "music"
-max_instances = 0
-
-[[row]]
-id = 1913
-asset = "sound/ambience/terrace/wind-on-wire.opus"
-kind = "positional"
-max_instances = 0
-
-[[row]]
-id = 1914
-asset = "sound/ambience/terrace/outlet-surge.opus"
-kind = "positional"
-max_instances = 0
-
-[[row]]
 id = 581
 asset = "sound/ambience/weather/rain.opus"
 kind = "positional"
@@ -1337,24 +1223,6 @@ kind = "positional"
 max_instances = 4
 
 [[row]]
-id = 650
-asset = "sound/ambience/sedge/hollow-piles.opus"
-kind = "positional"
-max_instances = 0
-
-[[row]]
-id = 651
-asset = "sound/ambience/sedge/sedge-wind.opus"
-kind = "positional"
-max_instances = 0
-
-[[row]]
-id = 652
-asset = "music/sedge/three-notches.opus"
-kind = "music"
-max_instances = 0
-
-[[row]]
 id = 653
 asset = "sound/sedge/rope-bite.opus"
 kind = "positional"
@@ -1443,12 +1311,6 @@ id = 685
 asset = "sound/market/pannier-rustle.opus"
 kind = "positional"
 max_instances = 3
-
-[[row]]
-id = 1110
-asset = "sound/ambience/lower-banks/south-bank-rushes.opus"
-kind = "positional"
-max_instances = 0
 
 [[row]]
 id = 1120
@@ -1665,3 +1527,9 @@ id = 2411
 asset = "sound/reedspoon/bill-call.opus"
 kind = "positional"
 max_instances = 3
+
+[[row]]
+id = 2420
+asset = "music/twinlight/two-pulls.opus"
+kind = "music"
+max_instances = 0

@@ -1,13 +1,53 @@
 # Content gaps
 
-## Quality review
+## World reset · 1C §4A
+
+Assets #3, comment 8329 supersedes the zone passes and level extensions below. Twinlight Vale is the only active zone. The previous campaign and its exit fixtures are in [the archive](../archive/README.md).
+
+- [x] **ART-042** · Post the Twinlight Vale plan, NPCs, ten quests and reuse list for review. Comment 8336 includes the map. The maintainer approved it as drawn in comment 8439.
+- [x] **ART-043** · Show Night Brass and Red Vellum on the same HUD, inventory and conversation. Comment 8339 includes both sets at 1024 × 768.
+- [x] **ART-044** · Open at 1600 × 900 by default and preserve the player’s override. Q-1904 supersedes the size in comment 8365.
+- [x] **ART-043** · Apply Night Brass, selected in comment 8433, to all 173 layout files. `python3 tools/check_viewports.py` checks 160 registered windows at 1600 × 900, 1920 × 1080 and 1024 × 768. The native viewer rendered 161 layouts at each size. Check the connected HUD, inventory, login and character selection in `out/quality/night-brass-pairs.jpg`. The static check covers scale 1. It cannot evaluate arbitrary live text or window movement during play.
+- [x] **ART-040** · Move the twelve server records, eleven maps, previous starts, scenes, progression tables, shops, quests and tests to the archive alongside the new zone. Run the old campaign checks in an isolated tree with the shared art.
+- [x] **ART-041** · Start both nations in Bellrest. The first playtest includes both loops, eight residents, six kinds of field encounters and four linked quests through *Market day*. Selling is taught in dialogue. The hand-in checks that the player reaches Pella.
+- [x] Finish *A good fit* through *First light*. Orin awards a coat and leggings fitted to the traveller’s class and nation. Selling, using a skill, equipping and party practice are guided by dialogue. The server checks kills and item hand-ins. The final hand-in triggers the two pulls of the bell.
+- [x] Give the ridge a broken skyline and shaded rock layers. Compare all eight sites in `out/quality/twinlight-ridges-pairs.jpg`. The walk grid is unchanged.
+- [x] Archive 2,097 additional inputs in dedicated prop and terrain folders. Keep eight shared texture sheets referenced by live meshes. Regenerating Twinlight without them reproduces the same scene, walk grid and map. Replace the old help tree with six pages about the Vale.
+- [x] Retain only the looks referenced by races, actors and transformations. Archive the other 39 NPC folders, including their provenance. Keep the earlier campaign text in the archive. Use the same six guide pages in both windows.
+- [x] Check the model catalogue against placed scenery and the runtime loot chest and stall. Keep the Bellrest theme and the final bell scene in the live package.
+- [x] Mark the four roads into Bellrest with paired lanterns, stone walls and flowering pears. Give Glasswater a reed fringe and a broken far bank. The three eight-view comparisons are `out/quality/twinlight-approaches-pairs.jpg`, `out/quality/twinlight-headlands-pairs.jpg` and `out/quality/twinlight-glasswater-pairs.jpg`. Each uses the same cameras on both sides.
+- [x] Recheck the walk through both loops, every resident, each encounter band and Split Crown against the occupied cells after placing the scenery. Run `python3 tools/twinlight_walk.py` to list the route and stops. The compact Vale has 2,009 placements, 251 model IDs, 248 distinct meshes and 145,608 connected walk cells.
+- [x] Use the hollow stone loop on the climb to Split Crown. Keep the shore, trees, market and weather loops in the Vale. Archive 18 other loops and check every region for gaps and overlaps.
+- [x] Mark all eight residents on the atlas with hover labels for both nations. Give the bell, Crown Elm and Split Crown separate symbols. Point players to Other business when the quest list takes priority at Pella or Nara.
+- [x] Keep the contest timer off the field HUD after closing the map. The Travel desk, town prompt and map labels use the Vale names.
+- [x] **ART-041** · Bring the village, encounter bands and ridge inside a 400 m square with wooded slopes, farms and the far bank outside the walk. Use all twelve terrain materials and paint transitions between them. See `out/quality/twinlight-compact-vale-pairs.jpg` for the change in scale. The next pass kept the tiled surface for seven patches and cleared the views of Tavi and the hill farms. See `out/quality/twinlight-terrain-detail-pairs.jpg` for those comparisons.
+- [x] Keep four character detail levels. At a 65° vertical field of view and unit scale the switches are at 20, 38 and 68 m, with a 115 m cutoff. Give the bell tower two intermediate stages and keep flowering stems together when their clusters thin out.
+- [x] Show friendly resident names for both nations. Retire completed contracts from the NPC list. Show the scale beside the waxwing objective. Check the empty reward slots in `out/quality/twinlight-contracts-pairs.jpg` and the three path tabs in `out/quality/twinlight-skill-tabs-pairs.jpg`.
+- [x] Draw only the active rows of the progress notice. See `out/quality/twinlight-progress-pairs.jpg` for the first and last moth. Center the three menu buttons above the ticker.
+- [x] **Assets #3, comment 8571** · Dock Local chat and Activity along the bottom edge. Hold the log font at 10 px as the panels scale. Use Enter to type and 9 or 0 to cycle views. The two filled screens are `out/quality/twinlight-logs-1024-filled.png` and `out/quality/twinlight-logs-1600-filled.png`. See `out/quality/twinlight-logs-pairs.jpg` for typing and idle states.
+- [x] Open the Character window from Travel and close its active page with the frame. Check the Close button and U independently.
+- [ ] Trim remaining shared catalogue entries and unused art. The shared level curve and item library still extend beyond the introductory quests.
+- [ ] **T-ART-05** · The source check covers eight starts, a single walkable component, both road loops, both nations’ service and quest dependencies, monster ground, closed edges and hostility. Comment 8496 includes the eight server runs through all ten quests and a separate walk through both loops, every service and each encounter band. An administrator handled travel and pre-fight healing in the quest runs. The walk used ordinary players. Inspect every approach and the shoreline in the client.
+
+### Features left off in Twinlight
+
+Paths below are relative to `package/`. Start a separate playtest database. Previously saved zone IDs and quest progress belong to the archived campaign.
+
+| Feature | Effective setting |
+|---|---|
+| Other towns and exits | Both `profile/characters.toml` starts and all homes and respawns use zone 1. The only server record, `zones/twinlight.cszsrv`, has no warps or exit events. Its event file only plays the dawn bell scene. In `profile/world/helper.toml`, `town.points = []`. |
+| Player combat | `tables/zones.toml` selects `hostility = 1`. That row in `tables/hostility.toml` sets `players = "never"`. |
+| Wars, sieges and waves | In `profile/war.toml`, `war = []` and `castle = []`. The schedules, war objectives and wave tables are absent. The only quest script starts a private story scene after quest 10. `profile/wkc.toml` omits `war_map`, `objective_flags` and `objective_sound`. |
+| Clan matches, duels and arena | `profile/war.toml` omits `clan_battle`, `duel` and `arena`. The zone table contains no match field or instance. |
+
+## Earlier quality review
 
 - [x] Measure the current folder package with `tools/measure_quality.py`. The JSON contains per-asset records and the Markdown report explains the distributions. Repeat from a separate output folder after each pass. In a temporary copy, all 19,798 embedded views round-tripped through the engine encoder and the Python decoder. Both reports matched the originals byte for byte.
 - [x] The native client confirmed both shops and the last field rewards in 15 repeatable frames. Assets #3, comment 6212 includes the replay jobs and receipts. In a separate server session one player completed all 16 contracts from level 30 through 50 and received 1,946 copper across 20 hand-ins. An administrator set the starting level and prerequisite, moved the player between stops, equipped gear and healed. The player earned the hunt credits, collected the drops and used the depth comb.
 - [x] Compare the measurements with the maintainer’s minimums on assets #3, comment 6229. The outdoor targets are at least 120 distinct shapes, at most 12 placements per shape on average and at least 650 placements per km² in the wild. Creatures need 24 bones, four parts and 14 clips including a run, a walk, a stun, two attacks and two idles. Run `python3 tools/check_budgets.py --strict-quality` to list outstanding work.
 - [x] Compare shape variety, wild coverage, cliff faces, ground, trees, buildings and water at eight repeatable locations each in Bellwater Reach, Sedge Ferry, Chalkbank Reach, Lantern Fen, Copper Sluices, Siltglass Outer Terrace, the Weir, Lower Spillway, Stillmere and Embercut.
 - [x] Check the shared Measure and Court gallery layout against the original collision hulls, fourteen section positions, wall and binds.
-- [ ] Keep new level bands on hold during the quality review.
+- [x] Park new level bands and the remaining zone passes for the world reset.
 - [x] Bring all 34 creature looks to the articulation and motion floors in `tools/budgets.toml`. Each has 25–42 moving joints, four or five rendered parts sharing a painted atlas, and 14 clips. The source checks cover distinct poses, loop seams, visible joint weights and local ground clearance. The native viewer can play the full set. The action bindings cycle the two idles and two attacks. Some extra clips are for inspection and have no gameplay trigger.
 - [x] Hold both boots in place while sitting and rising. Check all fitted garment meshes against the local ground plane, including each reduced level of detail.
 - [x] Compare the eight player bodies and 264 fitted outfits in the eight fixed views below. Show the inside faces of open cuffs, shoulder plates and skirt panels as the limbs turn.

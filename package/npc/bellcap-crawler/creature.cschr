@@ -3,7 +3,7 @@ timeline = "npc/bellcap-crawler/base.timeline.glb"
 clips = "npc/bellcap-crawler/base.csclips"
 
 [lod]
-thresholds = [[9.15573, 17.167, 34.334, 68.66801]]
+thresholds = [[22.88934, 43.48974, 77.82374, 131.61368]]
 
 [parts]
 upper = "npc/bellcap-crawler/body.part.glb"

@@ -29,32 +29,46 @@ def vitals():
 
 
 def messages(chat):
-    w, h = (360, 158) if chat else (280, 108)
-    title = "Local chat" if chat else "Activity"
+    # One pair along the bottom of the 1024 px play area, clear of the travel bar.
+    w, h = (404 if chat else 258), 216
     base = "base_chat" if chat else "base_msgwnd"
     lock = "btn_chat_lock" if chat else "btn_msgwnd_lock"
-    output = label("text0" if chat else "text_message", 17, 40, w-54, 62, "", 13, "chat")
+    output = label("text0" if chat else "text_message", 24 if chat else 6, 4, w-30, h-32, "", 7.5, "chat")  # 10 px at 96 dpi
+    output["font"]["bold"] = True
     output.update(single_line=False, valign="bottom")
-    controls = [panel(base, 0, 0, w, h, 26), label("", 29, 7, 124, 23, title, 15, "title", GOLD),
-                group("base_area", 0, 0, w, h, inset(12, 37, w-25, 68)), output,
-                scroll("scroll", w-31, 40, 18, 62, True),
-                group("base_option", 0, 0, w, h,
-                      control(lock, w-116, 8, 51, 21, "Lock", toggle=True),
-                      control("btn_option", w-62, 8, 45, 21, "View")),
-                img("separator", w-13 if chat else 0, 0, 13, 5, id="img_sizechange")]
+    strip = h-24
+    controls = [group("base_area", 0, 0, w, strip, img("veil", 0, 0, w, strip, id="glass")), output,
+                scroll("scroll", 2 if chat else w-20, 4, 18, h-32, True),
+                group(base, 0, strip, w, 24, img("header_band", 0, 0, w, 24, id="handle")),
+                img("separator", w-17 if chat else 0, 0, 17, 11, id="img_sizechange")]
     if chat:
-        edit = entry("edit0", 12, 111, w-24)
-        edit["children"][1]["id"] = "str_Ch"
-        controls.extend([edit, control("btn_filter", 173, 8, 61, 21, "Filter"),
-                         group("base_filter", 87, 36, 184, 64, inset(0, 0, 184, 64),
-                               *[control("filter_"+key, 4+59*(i%3), 4+28*(i//3), 58, 25, key.title(), toggle=True)
+        x = 3
+        for key, caption, width in (("all", "All", 38), ("say", "Local", 49), ("shout", "Shout", 53),
+                                    ("whisper", "Whisper", 59), ("nation", "Nation", 55)):
+            controls.append(control("tab_"+key, x, strip+2, width, 20, caption, toggle=True, caption_size=10))
+            x += width+1
+        controls.append(control("btn_filter", 265, strip+2, 48, 20, "Filter", caption_size=10))
+    else:
+        controls.append(label("activity", 9, strip, 105, 24, "Activity", 11, "ui", GOLD))
+    controls.append(group("base_option", w-88, strip, 88, 24,
+                          control(lock, 0, 2, 42, 20, "Lock", toggle=True, caption_size=10),
+                          control("btn_option", 43, 2, 42, 20, "View", caption_size=10)))
+    if chat:
+        # HUD-108 shows the editor only on focus. Cover the channel strip while typing.
+        controls.extend([node("entry", "edit0", 1, strip, w-2, 24,
+                              [img("entry.normal", 0, 0, w-2, 24), label("str_Ch", 6, 0, w-14, 24, "", 11)],
+                              hidden=True, max_bytes=128, font={"role": "chat", "size": 11}),
+                         group("base_filter", w-230, strip-66, 223, 64, inset(0, 0, 223, 64),
+                               *[control("filter_"+key, 4+72*(i%3), 4+28*(i//3), 70, 25, key.title(), toggle=True)
                                  for i,key in enumerate(("say","shout","whisper","nation","gm","system"))], hidden=True)])
-    return group("chat" if chat else "info_box", 0, 0, w, h, *controls)
+    # LAY-041 scales these adjacent windows with the screen, preserving
+    # the font size so larger viewports fit more history.
+    return group("chat" if chat else "info_box", 0 if chat else 404, 768-h, w, h, *controls)
 
 
 def field_notice(style, mark):
     name = "event_strip_" + style
-    width = 340 if style == "quest" else 258
+    width = 294 if style == "quest" else 258
     button = control("btn_item", 0, 0, width, 38, "")
     for face, caption in zip(button["children"], ("text_normal", "text_down", "text_on", "text_disable")):
         if style == "quest":

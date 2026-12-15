@@ -3,7 +3,7 @@ timeline = "npc/pool-drake/base.timeline.glb"
 clips = "npc/pool-drake/base.csclips"
 
 [lod]
-thresholds = [[8.03391, 15.06358, 30.12717, 60.25434]]
+thresholds = [[20.08478, 38.16108, 68.28825, 115.48748]]
 
 [parts]
 upper = "npc/pool-drake/body.part.glb"

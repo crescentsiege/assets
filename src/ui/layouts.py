@@ -3,10 +3,10 @@ from pathlib import Path
 import json
 import sys
 import tomllib
-from skin import ROOT,regions
+from night_brass import ROOT,regions
 
 R=regions()
-GOLD=0xffe0c492;WHITE=0xfff2ecdb;MUTED=0xffc4d4c9
+GOLD=0xffffd68b;WHITE=0xfffffbee;MUTED=0xffbdd4df
 def node(kind,id,x,y,w,h,children=(),**kwargs):
     result=dict(kind=kind,id=id,rect=[x,y,x+w,y+h],**kwargs)
     if children:result["children"]=list(children)
@@ -14,12 +14,12 @@ def node(kind,id,x,y,w,h,children=(),**kwargs):
 def group(id,x,y,w,h,*children,**kw):return node("window",id,x,y,w,h,children,**kw)
 def img(sprite,x,y,w=None,h=None,role=0,id=""):
     uv=R[sprite]
-    return node("image",id,x,y,w if w is not None else uv[2]-uv[0],h if h is not None else uv[3]-uv[1],role=role,texture="ui/skin/enamel.ktx2",uv=list(uv))
+    return node("image",id,x,y,w if w is not None else uv[2]-uv[0],h if h is not None else uv[3]-uv[1],role=role,texture="ui/skin/night-brass.ktx2",uv=list(uv))
 def label(id,x,y,w,h,text,size=12,role="ui",color=WHITE,align="left"):
     return node("text",id,x,y,w,h,font={"role":role,"size":size},text={"literal":text},colour=color,align=align,valign="middle",single_line=True)
 def control(id,x,y,w,h,text,kind="button",toggle=False,*,caption_size=11):
     children=[img(kind+"."+s,0,0,w,h,i) for i,s in enumerate(("normal","pressed","hover","disabled"))]
-    if text:children.append(label("label",1,0,w-2,h,text,caption_size,align="centre"))
+    if text:children.append(label("label",1,0,w-2,h,text,caption_size,color=0xff352110 if kind=="primary" else WHITE,align="centre"))
     return node("button",id,x,y,w,h,children,mode="toggle" if toggle else "push")
 def window_button(id,x,y,w,h,text,kind="button",toggle=False):
     return control(id,x,y,w,h,text,kind,toggle,caption_size=14)
@@ -45,32 +45,35 @@ def sliced(sprite,w,h,border):
     for j in range(3):
         for i in range(3):
             tiles.append(node("image","",xx[i],yy[j],xx[i+1]-xx[i],yy[j+1]-yy[j],
-                        texture="ui/skin/enamel.ktx2",uv=[uu[i],vv[j],uu[i+1],vv[j+1]]))
+                        texture="ui/skin/night-brass.ktx2",uv=[uu[i],vv[j],uu[i+1],vv[j+1]]))
     return tiles
 def panel(id,x,y,w,h,header_height=0):
-    tiles = sliced("panel", w, h, FRAME_BORDER)
-    if header_height:
+    large = min(w,h) >= 180 and w >= 300
+    tiles = sliced("folio", w, h, 44) if large else sliced("panel", w, h, FRAME_BORDER)
+    if header_height and large:
+        tiles.append(img("separator", 28, FRAME_BORDER+header_height-4, w-56, 7))
+    elif header_height > 26:
         tiles.append(img("header_band", FRAME_BORDER, FRAME_BORDER, w-2*FRAME_BORDER, header_height))
     return group(id,x,y,w,h,*tiles)
 def inset(x,y,w,h):
     return group("",x,y,w,h,*sliced("inset",w,h,3))
 def background():return node("image","bellwater",0,0,1024,768,texture="ui/skin/bellwater.ktx2",uv=[0,0,1024,768])
 def framed(title):
-    return [background(),panel("frame",92,51,840,666,72),label("title",92+TITLE_INSET,74,840-2*TITLE_INSET,59,title,29,"title",GOLD),img("separator",125,141,772,7)]
+    return [background(),panel("frame",92,51,840,666),label("title",92+TITLE_INSET,74,840-2*TITLE_INSET,59,title,29,"title",GOLD),img("separator",125,141,772,7)]
 def login(width=1024):
     height = width * 9 // 16
     panel_x = 218 if width == 1024 else 579
-    fields=[panel("frame",0,0,396,510,62),img("emblem.lunar",25,19,47,47),
+    fields=[panel("frame",0,0,396,510),img("emblem.lunar",25,19,47,47),
             label("",86,22,285,41,"Crescent Siege",24,"title",GOLD),img("separator",29,81,336,7),
-            label("",30,100,330,40,"Enter Bellwater",20,"title"),
+            label("",30,100,330,40,"Enter Twinlight Vale",20,"title"),
             label("",31,165,335,24,"Account",11,color=MUTED),entry("account",29,195,338),
             label("",31,247,335,24,"Password",11,color=MUTED),entry("password",29,277,338,True),
-            control("submit",29,337,338,46,"Sign in"),
+            control("submit",29,337,338,46,"Sign in","primary",caption_size=15),
             control("register",29,397,162,35,"Create account"),control("homepage",204,397,163,35,"Website"),
             control("options",29,446,162,35,"Settings"),control("quit",204,446,163,35,"Quit")]
     for f in fields:
         if f["id"]=="account":f["max_bytes"]=20
-    hidden=[group("world_list",580,121,396,510,panel("",0,0,396,510,69),label("group_1",TITLE_INSET,24,300,42,"Bellwater",19,"title"),
+    hidden=[group("world_list",580,121,396,510,panel("",0,0,396,510,69),label("group_1",TITLE_INSET,24,300,42,"Twinlight Vale",19,"title"),
                   control("connect",26,408,340,39,"Connect"),hidden=True)]
     dispatches = [panel("", 0, 0, 360, 376, 48), window_heading("Nation dispatches", 360)]
     for nation, emblem in enumerate(("lunar", "solar"), 1):
@@ -91,17 +94,21 @@ def login(width=1024):
         x, y, right, bottom = field["rect"]
         field["rect"] = [panel_x + x, 121 + y, panel_x + right, 121 + bottom]
     account = group("panel_account", 0, 0, 1024, 768,
-                    *([label("",48,595,495,52,"Bellwater Reach",31,"title",WHITE),
-                       label("",50,653,477,29,"The road through the western marshes",13,color=WHITE)]
+                    *([label("",48,595,495,52,"Twinlight Vale",31,"title",WHITE),
+                       label("",50,653,477,29,"The bell stands silent in Bellrest",13,color=WHITE)]
                       if width > 1024 else []), *fields)
     # The artwork and the interactive groups are siblings. Image children cannot receive mouse input.
     # LAY-041 picks a canvas wide enough to crop at intermediate widths. Taller windows see the
     # lower bank of the same painting below the 16:9 landscape.
     landscape = node("image", "landscape", 0, 0, width, height,
                      texture="ui/skin/bellwater.ktx2", uv=[0, 64, 1024, 640])
-    bank = node("image", "lower_bank", 0, height, width, 16384-height,
-                texture="ui/skin/bellwater.ktx2", uv=[0, 640, 1024, 768])
-    return group("login", 0, 0, width, 16384, landscape, bank, account, *hidden,
+    # Continue the reed bed at the landscape scale before extending its foot.
+    depth = width // 8
+    reeds = node("image", "reeds", 0, height, width, depth,
+                 texture="ui/skin/bellwater.ktx2", uv=[0, 640, 1024, 768])
+    bank = node("image", "lower_bank", 0, height+depth, width, 16384-height-depth,
+                texture="ui/skin/bellwater.ktx2", uv=[0, 767, 1024, 768])
+    return group("login", 0, 0, width, 16384, landscape, reeds, bank, account, *hidden,
                  label("account_status", panel_x, 641, 390, 27, ""))
 CREATION_BASE = {"strength": 8, "agility": 7, "intellect": 5, "spirit": 6}
 CREATION_POINTS = 6
@@ -118,7 +125,7 @@ def creation(solar=False):
             race.append(button)
     race += [dict(label("description",17,293,268,164,"Solar Dominion" if solar else "Lunar Accord",14,color=GOLD),
                   single_line=False,valign="top"),
-              control("create",17,485,267,44,"Create character"),control("cancel",17,544,267,34,"Back")]
+              control("create",17,485,267,44,"Create character","primary",caption_size=14),control("cancel",17,544,267,34,"Back")]
     cls=[label("heading",TITLE_INSET-17,0,246,39,"Calling",18,"title",GOLD)]
     for i,name in enumerate(("Warrior","Rogue","Mage","Priest")):
         cls.append(control(f"class_{i+1}",(i%2)*136,50+(i//2)*40,126,33,name,"tab",True))
@@ -158,7 +165,7 @@ def traveller_select():
         ("left",41,288,127,"Previous"), ("right",179,288,127,"Next"),
         ("create",41,351,127,"Create"), ("delete",179,351,127,"Delete"),
         ("start",41,423,265,"Enter world"), ("back",41,530,127,"Back"), ("exit",179,530,127,"Exit")):
-        children.append(control(role,x,y,width,39,caption))
+        children.append(control(role,x,y,width,39,caption,"primary" if role=="start" else "button",caption_size=14))
     return group("character_select",0,0,1024,768,*children)
 
 
@@ -171,15 +178,17 @@ def nation_screen(width):
                 texture="ui/skin/bellwater.ktx2",uv=[0,63,1024,64]),
            node("image","landscape",left,top,width,height,
                 texture="ui/skin/bellwater.ktx2",uv=[0,64,1024,640]),
-           node("image","lower_bank",left,top+height,width,16384-top-height,
-                texture="ui/skin/bellwater.ktx2",uv=[0,640,1024,768])]
+           node("image","reeds",left,top+height,width,width//8,
+                texture="ui/skin/bellwater.ktx2",uv=[0,640,1024,768]),
+           node("image","lower_bank",left,top+height+width//8,width,16384-top-height-width//8,
+                texture="ui/skin/bellwater.ktx2",uv=[0,767,1024,768])]
     content = [panel("frame",38,58,582,524,67),
                label("title",38+TITLE_INSET,72,475,43,"Choose a nation",23,"title",GOLD)]
     for i,(nation,caption) in enumerate((("lunar","Lunar Accord"),("solar","Solar Dominion")),1):
         y = 149+(i-1)*151
         content += [img("emblem."+nation,62,y,70,70),
                     control(f"nation_{i}",152,y,435,41,caption,"tab",True),
-                    dict(label(f"text_{i}",153,y+46,430,83,"",14),single_line=False)]
+                    dict(label(f"text_{i}",153,y+46,430,98,"",12),single_line=False)]
     content.append(control("back",440,519,147,37,"Back"))
     return group("nation_select",0,0,658,640,*art,*content)
 
@@ -198,24 +207,27 @@ def inventory_discard():
                                ("middle", 13, height-26, top+13, bottom-13),
                                ("bottom", height-13, 13, bottom-13, bottom)):
         parts.append(node("image", "img_Destroy_"+name, 0, y, width, h, hidden=True,
-                          texture="ui/skin/enamel.ktx2", uv=[left, v1, right, v2]))
+                          texture="ui/skin/night-brass.ktx2", uv=[left, v1, right, v2]))
     parts.extend([dict(window_label("string_Destroy", 12, 10, width-24, 35, align="centre"), hidden=True),
                   dict(window_button("btn_Destroy_cancel", 15, 53, 145, 38, "Keep item"), hidden=True),
                   dict(window_button("btn_Destroy_ok", 169, 53, 145, 38, "Destroy"), hidden=True)])
     return node("area", "area_samma", 119, 582, width, height, parts, area_kind="trash")
 
 def inventory():
-    out=framed("Inventory")
-    out += [inset(119,215,329,354),inset(477,223,369,301),
-            label("",128,166,284,33,"Equipped",16,"title"),label("",491,166,368,33,"Travel pack",16,"title"),
-            node("area","area_char",183,215,204,357,area_kind="portrait"),img("separator",485,211,373,5),
+    out=[img("veil",0,0,1024,768),panel("frame",92,51,840,666),
+         label("title",372,74,280,59,"Inventory",30,"title",GOLD,"centre"),
+         img("separator",141,101,220,7),img("separator",636,101,66,7),img("separator",125,141,772,7)]
+    out += [inset(119,215,329,360),inset(477,223,369,301),
+            label("",128,166,284,33,"Equipped",19,"title",GOLD),label("",491,166,368,33,"Travel pack",19,"title",GOLD),
+            img("dial",181,282),
+            node("area","area_char",183,215,204,351,area_kind="portrait"),img("separator",485,211,373,5),
             label("text_weight",491,545,356,28,"Pack weight",12,color=MUTED),label("text_gold",491,582,350,28,"Copper",12,color=GOLD),
-            control("btn_close",735,633,127,36,"Close"),control("btn_gold",491,633,168,36,"Coin pouch")]
+            control("btn_close",735,633,127,36,"Close","primary",caption_size=14),control("btn_gold",491,633,168,36,"Coin pouch",caption_size=14)]
     for i in range(10):out.extend(counted_cell(f"worn_{i}",131+262*(i//5),229+(i%5)*65,"worn",46,32+i))
     for i in range(32):out.extend(counted_cell(f"a_slot_{i}",487+i%8*45,245+i//8*68,"bag",40,i))
     # Crescent's additional storage is at a banker or in the familiar harness.
     out.extend([
-        group("base_cos", 395, 65, 308, 69, inset(0, 0, 308, 69),
+        group("base_cos", 123, 65, 308, 69, inset(0, 0, 308, 69),
               dict(img("inset", 0, 0, 308, 69, id="img_hide"), hidden=True),
               label("", 12, 6, 284, 27, "Visit a banker to store spare gear."),
               label("", 12, 34, 284, 27, "Open the harness for the pannier."), hidden=True),
@@ -250,7 +262,7 @@ def hud():
         parts.append(cell(f"buff_{i}",311+i*36,83,"buff",31))
     return group("hud",0,0,1024,768,*parts)
 def map_image(x,y,w,h):
-    return node("image","map_art",x,y,w,h,texture="ui/skin/bellwater.ktx2",uv=[2,780,242,1020])
+    return node("image","map_art",x,y,w,h,texture="ui/twinlight/vale.ktx2",uv=[0,0,1024,1024])
 def skill_book():
     width, height = 748, 506
     controls = [
@@ -273,11 +285,11 @@ def skill_book():
         name = names[tree["label"]]
         hidden = 1 not in tree["classes"]
         controls.append(dict(window_button(f"tab_{tree['button']}", 22 + column*141, 73, 138, 35,
-                                           name, "tab", toggle=True), hidden=hidden))
+                                           name, "tab"), hidden=hidden))
         if page:
             x = 185 + (column - 1)*181
             controls.extend([
-                dict(window_button(f"spend_{page}", x, 416, 133, 34, "Train " + name), hidden=hidden),
+                dict(control(f"spend_{page}", x, 416, 133, 34, "Train " + name, caption_size=12), hidden=hidden),
                 dict(window_label(f"page_points_{page}", x+136, 416, 39, 34, align="centre"), hidden=hidden),
             ])
     for slot in range(6):
@@ -305,12 +317,12 @@ def class_change():
 
 def other(key):
     title,rows,action={
-        "npc_menu":("Conversation",["Trade supplies","Ask about Bellwater","Leave","Fittings","Charters"],"Speak"),
+        "npc_menu":("Conversation",["Trade supplies","Ask about Bellrest","Leave","Fittings","Charters"],"Speak"),
         "bank":("Counting house",["Deposit","Withdraw","Coin ledger"],"Confirm"),
-        "quest":("Quest journal",["The broken watch","On the ridge","Return to the surveyor"],"Track quest"),
+        "quest":("Quest journal",["The silent bell","First steps","Report to Captain Tavi"],"Track quest"),
         "settings":("Settings",["Interface scale","Sound volume","Music volume"],"Apply"),
-        "message_box":("Confirm",["Return to Bellwater Green?"],"Continue"),
-        "map":("Bellwater map",["Bellwater Green","Forest verge","Ruined watchtower","Cave mouth"],"Set marker")
+        "message_box":("Confirm",["Return to Bellrest?"],"Continue"),
+        "map":("Vale map",["Bellrest","Glasswater","Crown Elm","Split Crown"],"Set marker")
     }[key]
     transparent=key in {"settings","message_box","npc_menu"}
     out=framed(title)
@@ -347,7 +359,7 @@ def other(key):
         out.extend([control("btn_page_up",534,420,46,33,"‹"),label("string_page",585,420,171,33,"",align="centre"),
                     control("btn_page_down",762,420,46,33,"›")])
         out.append(label("text_gold",535,474,250,32,"Copper",12,color=GOLD))
-    if key=="map":out.extend([map_image(522,178,329,329),label("",524,523,332,30,"Bellwater Reach",15,"title",GOLD,align="centre")])
+    if key=="map":out.extend([map_image(522,178,329,329),label("",524,523,332,30,"Twinlight Vale",15,"title",GOLD,align="centre")])
     if key=="settings":
         out.extend([control("fullscreen",138,377,23,23,"","check",True),label("",176,371,360,36,"Fullscreen"),
                     control("show_names",138,421,23,23,"","check",True),label("",176,415,360,36,"Show character names")])
@@ -364,16 +376,16 @@ def cursor():
 def tooltip():
     return node("tooltip","tooltip",0,0,242,56,[*sliced("tooltip",242,56,FRAME_BORDER),label("text",24,4,194,46,"Field dressing",12)])
 def message_box():
-    return group("message_box",284,237,456,275,panel("",0,0,456,275,48),
+    return group("message_box",284,237,456,275,panel("",0,0,456,275),
                  label("title",TITLE_INSET,18,456-2*TITLE_INSET,38,"Return to town",19,"title",GOLD),img("separator",25,65,405,7),
-                 dict(label("message",26,78,405,58,"Return to Bellwater Green?",14), single_line=False),
+                 dict(label("message",26,78,405,58,"Return to Bellrest?",14), single_line=False),
                  dict(entry("entry",26,139,400),hidden=True),control("yes",238,199,92,37,"Yes"),
                  control("no",340,199,90,37,"No"),dict(control("ok",172,199,112,37,"OK"),hidden=True),
                  dict(control("cancel",172,199,112,37,"Cancel"),hidden=True))
 def ferry_story():
     backdrop=node("image","img_background",0,0,1024,640,
                   texture="ui/sedge/drowned-weir.ktx2",uv=[0,105,1024,745])
-    top=group("story_top",0,128,1024,640,backdrop,
+    top=group("story_top",0,128,1024,640,backdrop,panel("",12,535,1000,85),
               label("str_story",32,548,960,58,"",19,"title",WHITE,"centre"))
     middle=group("story_middle",0,240,1024,288,img("panel",0,0,512,288,id="img_left"),
                  img("panel",512,0,512,288,id="img_right"),label("str_intro",24,190,976,64,""))
@@ -383,15 +395,15 @@ def ferry_story():
                  label("txt_skip",824,2,176,28,"Esc  ·  Return",12,align="right"))
     return {"story_top":top,"story_middle":middle,"story_bottom":bottom}
 def hotkeys():
-    children = [inset(0, 0, 436, 73), label("page", 396, 7, 34, 45, "1", align="centre")]
+    children = [panel("", 0, 0, 354, 73), label("page", 325, 7, 25, 45, "1", align="centre")]
     for i in range(8):
-        x = 6+i*49
-        children.extend([cell(f"hotkey_{i}", x, 6, "hotkey", 45),
-                         dict(img("slot.normal", x+6, 12, 32, 32, id=f"icon_{i}"), hidden=True),
-                         dict(label(f"name_{i}", x, 7, 45, 35, ""), hidden=True),
-                         label(f"count_{i}", x+2, 30, 40, 18, "", 10, align="right"),
-                         label(f"key_{i}", x, 50, 45, 19, str(i+1), 12, color=GOLD, align="centre")])
-    return group("hotkeys", 306, 673, 436, 73, group("bar", 0, 0, 436, 73, *children))
+        x = 5+i*40
+        children.extend([cell(f"hotkey_{i}", x, 6, "hotkey", 38),
+                         dict(img("slot.normal", x+3, 9, 32, 32, id=f"icon_{i}"), hidden=True),
+                         dict(label(f"name_{i}", x, 7, 38, 35, ""), hidden=True),
+                         label(f"count_{i}", x+2, 27, 34, 18, "", 10, align="right"),
+                         label(f"key_{i}", x, 47, 38, 19, str(i+1), 12, color=GOLD, align="centre")])
+    return group("hotkeys", 306, 673, 354, 73, group("bar", 0, 0, 354, 73, *children))
 
 def count_dialog():
     field = entry("edit_trade", 94, 85, 190)

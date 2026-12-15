@@ -1,0 +1,12 @@
+skeleton = "npc/hushback/creature.skel.glb"
+timeline = "npc/hushback/base.timeline.glb"
+clips = "npc/hushback/base.csclips"
+
+[lod]
+thresholds = [[15.93392, 30.27444, 54.17532, 91.62002]]
+
+[parts]
+upper = "npc/hushback/body.part.glb"
+head = "npc/hushback/head.part.glb"
+hands = "npc/hushback/hands.part.glb"
+feet = "npc/hushback/feet.part.glb"
