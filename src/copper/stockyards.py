@@ -71,13 +71,25 @@ def workyards():
 def dress(lines,walk):
     objects = tomllib.loads("\n".join(lines))["objects"]
     groups = islands("copper",objects,GROUPS,9814,127,[(519,874,957,948),(529,944,586,982),(651,940,713,981)])
+    scatter(lines,walk,(*groups,*workyards()))
+
+
+def windbreaks(lines,walk):
+    """Cluster broken fir and shale on the exposed upper benches."""
+    objects = tomllib.loads("\n".join(lines))["objects"]
+    sites = [(FIR,OUTCROPS,LOGS,BRAMBLES,HERBS),(COPSE,ROCKS,SNAGS,BRAMBLES),
+             (OUTCROPS,CRAGS,BRAMBLES,HERBS),(SNAGS,LOGS,COPSE,FIR,HERBS)]
+    scatter(lines,walk,islands("copper",objects,sites,17435,96))
+
+
+def scatter(lines,walk,sites):
     blocked = ~walk.copy()
     z,x = np.mgrid[.5:256,.5:256]
     for road in ROUTES:
         blocked[:256,:256] |= distance(x,z,road)<5
     for l,t,r,b in restrictions("copper"):
         blocked[t:b+1,l:r+1] = True
-    for name,u,v,yaw,size in (*groups,*workyards()):
+    for name,u,v,yaw,size in sites:
         group = next(folder for folder,names in FAMILIES.items() if name in names)
         if group.startswith("blocking"):
             if not reserve(walk,blocked,f"obj/{group}/{name}.glb",u,v,yaw,size):

@@ -27,7 +27,7 @@ def clump(rows, name, x, z, turn, scale=1):
     place(rows,ground,group,name,x,z,turn,scale)
 
 
-def field(rows):
+def field(rows, *, seed=40319, count=146):
     """Pick new grove centres in open ground. Branch out along a local axis
     with one canopy or boulder, a secondary stem, then lower cover and litter.
     """
@@ -39,7 +39,7 @@ def field(rows):
             keep.append((x-5,z-5,x+5,z+5))
     keep.append((949,804,987,843))
     region = FIELDS["reach"]
-    rng = np.random.default_rng(40319)
+    rng = np.random.default_rng(seed)
     sample = rng.uniform(32,992,(24000,2))
     x,z = sample.T
     free = ((x>148)|(z>148)) & (track_distance(region,x,z)>20)
@@ -63,7 +63,7 @@ def field(rows):
         (BEECH, ROCKS, LOGS, COPSE, BRAMBLES, ("bee-balm","brook-aster")),
         (ROCKS, LOGS, BRAMBLES, ("broom-grass","field-oats")),
     )
-    for i in range(146):
+    for i in range(count):
         a,b = eligible[int(rng.choice(np.argpartition(gaps,-23)[-23:]))]
         heading = rng.uniform(-np.pi,np.pi)
         groups = groupings[i%len(groupings)]

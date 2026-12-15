@@ -84,13 +84,25 @@ def dress(lines,walk):
     objects = tomllib.loads("\n".join(lines))["objects"]
     # Leave the ford, the curing yard and both surveyed roads alone.
     field = islands("fen",objects,FIELD,7421,124,[(497,869,940,944)])
+    scatter(lines,walk,(*field,*banks(),*village()))
+
+
+def windbreaks(lines,walk):
+    """Set willow and alder on the open shoulders above the Inkfen towpath."""
+    objects = tomllib.loads("\n".join(lines))["objects"]
+    sites = [(WILLOWS,LOGS,BRAMBLES,MARSH),(BEECH,COPSE,SNAGS,BRAMBLES),
+             (CRAGS,WILLOWS,BRAMBLES,ROCKS),(SNAGS,COPSE,REEDS,MARSH)]
+    scatter(lines,walk,islands("fen",objects,sites,19831,62))
+
+
+def scatter(lines,walk,sites):
     occupied = ~walk.copy()
     z,x = np.mgrid[.5:256,.5:256]
     for road in (LAMP,DRY):
         occupied[:256,:256] |= distance(x,z,road)<2.4
     for l,t,r,b in restrictions("fen"):
         occupied[t:b+1,l:r+1] = True
-    for name,a,b,angle,scale in (*field,*banks(),*village()):
+    for name,a,b,angle,scale in sites:
         group = next(folder for folder,names in FAMILIES.items() if name in names)
         if group.startswith("blocking"):
             path = f"obj/{group}/{name}.glb"

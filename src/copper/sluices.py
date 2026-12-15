@@ -121,7 +121,8 @@ def build():
     def dry(x,z):
         edge = np.minimum.reduce([seep_radius(x,z,*site[:4]) for site in SEEPS])
         return np.clip((edge-.91)/.36,0,1)
-    field = overlays.shade_field("copper",ground,234,23,(32,35,42),dry)
+    field = overlays.shade_field("copper",ground,234,23,(32,35,42),dry,
+                                  tints=([180,122,78],[90,57,44],[103,110,59]))
     overlays.bake(data/"cartmarks.png",weights,surface,field=field)
     Image.fromarray(overlays.distance_paint(mats,weights,surface,field=field)).save(data/'far.png')
     y,x=np.mgrid[:256,:256]

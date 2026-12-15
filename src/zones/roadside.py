@@ -15,6 +15,8 @@ def stops(zone):
 
 def plant(zone,rows,walk,ground,palette,*,rows_per_side=5):
     from verges import place
+    # Match Bellwater's half-metre footprint clearance in check_launch.
+    margin=.51 if zone=="reach" else .34
     region=FIELDS[zone]
     rng=np.random.default_rng(region["seed"]*1713)
     avoid=list(restrictions(zone))
@@ -45,7 +47,7 @@ def plant(zone,rows,walk,ground,palette,*,rows_per_side=5):
             return round(x+side*c+depth*s,2),round(z-side*s+depth*c,2)
         def scatter(theme,u,v,heading,scale):
             folder,name=draw(theme)
-            if theme=="chips" and zone in ("chalkbank","sedge"):
+            if theme=="chips" and zone in ("chalkbank","sedge","fen","copper"):
                 # A full fan under each working face gives way to isolated
                 # fragments towards the carriage track. Keep the station's
                 # original random sequence for every other placement.
@@ -76,7 +78,7 @@ def plant(zone,rows,walk,ground,palette,*,rows_per_side=5):
                     continue
                 if max(abs(ground(u+du,v+dv)-ground(u,v)) for du,dv in ((1,0),(0,1),(-1,0),(0,-1)))>.38:
                     continue
-                if not reserve(walk,blocked,path,u,v,angle,scale):
+                if not reserve(walk,blocked,path,u,v,angle,scale,margin=margin):
                     continue
                 place(rows,ground,group,name,u,v,angle,scale)
                 occupied.append((u,v))

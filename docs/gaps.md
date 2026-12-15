@@ -113,6 +113,18 @@
 - [x] Lay out the outer reedwright yards, willows and worn approaches. Check all 21 doorways and compare two outer stations with the eight pool views.
 - [x] Break the pale chalk heaps at the crane yards into small angular chips. Leave dense fans beside the working faces and thin them to pairs along the track. Check the buried edges against the exported ground at all 21 yards.
 - [x] Use small, earth-stained marl fragments at the 21 lamp stations. Keep the large water-worn stones by the bank. Thin the scatter towards the road and check Signal and Lamphouse from the original approaches.
+- [x] Set peat-stained shingle into the turf around the 21 reedwright stations. Thin the chips from a fan at each workshop to pairs at the approach. Check Eaves and Spool alongside the eight original views.
+- [x] Dress the outer pump sites and beacons with ore spoil, crates and wheel tracks. Check all 21 stations and compare Pump and Haul alongside the original eight views.
+- [x] Bring the orchard and elm groups down to the Bellwater road. Check the approaches with the full collision clearance and compare both woodlots with the eight village views.
+- [x] Bed rust, ore and weathered copper chips at the 21 pump sites. Scale the spoil to 26–31 percent and thin each fan from eleven fragments at the working face to two by the track. Check Pump and Haul alongside the eight fixed views.
+- [x] Illustrate Reed, Lantern and Floodgate for the ferry fortune draw. Conceal the three results behind a shared card back, clarify the main button on each page and compare all five native page states.
+- [x] Fill long stretches of open ground beyond the Stillmere survey camps. Compare the two widest clearings and the eight original views, then check walkable ground, spawns and road clearance.
+- [x] Break up the open ash flats with rocky thickets beyond the road. Measure distances to the nearest prop and check two clearings alongside the eight original views.
+- [x] Plant smaller windbreaks in the most exposed gaps on the Sedge floodplain. Check Glade and Hollow beside the eight original views and measure clearance along the road.
+- [x] Fill the gaps beyond the aspen belts on the terrace. Recheck the court, road, spawn reservations and the eight camp views with two more from the high ground.
+- [x] Group the last open pockets of Bellwater under mixed beech and fir cover. Keep the orchard plantings, compare the two largest glades and repeat the original eight views.
+- [x] Plant fir and scattered ore outcrops on the benches above the Hushsalt Steps. Compare the eight sluice views and the two widest openings, and verify the spur road.
+- [x] Set off the Inkfen towpath with willow, peat shelves and marsh plants. Check the road, all reserved spawns and the pool views with two additional views of the flats.
 
 ### Player detail review
 

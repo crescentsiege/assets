@@ -123,6 +123,13 @@ def wash(x,z,weights=None):
         mix=shade[bounds]>0
         blend[mix]=colour[mix]/total[mix,None]
         shade[bounds]=total
+    from zones.roadside import yards
+    wash,cover=yards("reach",x,z,([163,132,88],[91,53,43],[88,119,58]))
+    use=cover>0
+    alpha=shade[use,None]
+    total=alpha+(1-alpha)*cover[use,None]
+    tint[use]=(tint[use]*alpha+wash[use]*(1-alpha))/total
+    shade[use]=total[:,0]
     return tint,shade
 
 

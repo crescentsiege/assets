@@ -206,3 +206,32 @@ def dress(zone,walk):
         "herbs":("decor/banks",BLOOM+("field-oats","broom-grass")),
         "chips":("decor/banks",GRAVEL),
     })
+    outlying_copse(zone,walk)
+
+
+def outlying_copse(rows,walk):
+    """Find room for smaller windbreaks between the lamp road and the water."""
+    from zones.groves import islands as survey, reserve, restrictions
+    field=FIELDS["sedge"]
+    scene=tomllib.loads("\n".join(rows))["objects"]
+    avoid=[(916,714,972,772)]
+    groups=[
+        (WILLOWS,LOGS,BRAMBLES,BLOOM),
+        (CRAGS,COPSE,BRAMBLES,REEDS),
+        (FIR,SNAGS,LOGS,BRAMBLES),
+        (ROCKS,BEECH,WILLOWS,BLOOM),
+    ]
+    families={"blocking/strand":(*WILLOWS,*CRAGS),
+              "blocking/copse":(*LOGS,*ROCKS),
+              "blocking/woodlot":(*FIR,*BEECH,*SNAGS,*COPSE),
+              "decor/thickets":BRAMBLES,
+              "decor/banks":(*BLOOM,*REEDS)}
+    blocked=~walk.copy()
+    for l,t,r,b in [*restrictions("sedge"),*avoid]:
+        blocked[t:b+1,l:r+1]=True
+    for name,x,z,turn,size in survey("sedge",scene,groups,14705,86,avoid,field=field):
+        group=next(k for k,names in families.items() if name in names)
+        if group.startswith("blocking/") and not reserve(
+                walk,blocked,f"obj/{group}/{name}.glb",x,z,turn,size):
+            continue
+        place(rows,ground,group,name,x,z,turn,size)

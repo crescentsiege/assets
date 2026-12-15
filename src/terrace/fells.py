@@ -77,6 +77,16 @@ def stations():
 def dress(lines,walk):
     objects = tomllib.loads("\n".join(lines))["objects"]
     drifts = islands("terrace",objects,DRIFTS,3185,164)
+    scatter(lines,walk,(*stations(),*drifts))
+
+
+def high_ground(lines,walk):
+    """Occupy gaps left between the tower road and the established aspen belts."""
+    objects = tomllib.loads("\n".join(lines))["objects"]
+    scatter(lines,walk,islands("terrace",objects,DRIFTS,3473,106))
+
+
+def scatter(lines,walk,sites):
     blocked = ~walk.copy()
     z,x = np.mgrid[.5:192,.5:192]
     for road in (WEST,EAST):
@@ -85,7 +95,7 @@ def dress(lines,walk):
     blocked[775:950,660:881] |= track_distance(FIELDS["terrace"],x,z)<4
     for l,t,r,b in restrictions("terrace"):
         blocked[t:b+1,l:r+1] = True
-    for name,u,v,yaw,size in (*stations(),*drifts):
+    for name,u,v,yaw,size in sites:
         group = next(folder for folder,names in KITS.items() if name in names)
         if group.startswith("blocking"):
             if not reserve(walk,blocked,f"obj/{group}/{name}.glb",u,v,yaw,size):

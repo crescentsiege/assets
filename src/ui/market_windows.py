@@ -73,15 +73,18 @@ def windows():
         x, y = 421 + index%5*46, 159 + index//5*48
         out['char_seal_info']['children'].append(cell(f'worn_{index}',x,y,'worn',42))
     select=[]
-    for i,key in enumerate(('reed','lantern','floodgate')):
-        select.append(node('button',f'btn_card_{i}',53+i*184,62,150,150,[art('',key,0,0,150)],mode='push'))
-    select.append(txt('str_hint',52,244,530,'Choose a card.'))
+    for i in range(3):
+        select.append(node('button',f'btn_card_{i}',53+i*184,62,150,150,[art('','tide',0,0,150)],mode='push'))
+    select.append(txt('str_hint',52,244,530,'Choose a card, then continue.'))
     result=[art('img_card','lantern',28,20,205),img('header_band',252,20,368,35,id='img_card_frame'),
             txt('str_title',264,25,346)]
     result += [txt(f'str_line_{i}',264,64+22*i,352) for i in range(8)]
     result += [img('emblem.lunar',264+i*23,253,20,20,id=f'img_star_{i}') for i in range(8)]
-    add('fortune','The water’s fortune',[page('base_pick',select,False),page('base_card',[txt('str_greeting',28,0,600),art('img_card_flying','reed',218,65,193)]),page('base_result',result),
-        node('image','img_light',0,0,128,128,texture='fx/starter/mage/bloom.ktx2',uv=[0,0,128,128],hidden=True)]+buttons([('ok','Turn card')]))
+    result.append(label('',28,250,205,26,'Continue to accept.',14,color=GOLD,align='centre'))
+    turn=[txt('str_greeting',28,0,600),art('img_card_flying','tide',218,65,193),
+          label('',116,273,400,26,'Continue to read your fortune.',14,color=GOLD,align='centre')]
+    add('fortune','The water’s fortune',[page('base_pick',select,False),page('base_card',turn),page('base_result',result),
+        node('image','img_light',0,0,128,128,texture='fx/starter/mage/bloom.ktx2',uv=[0,0,128,128],hidden=True)]+buttons([('ok','Continue')]))
     add('form_choice','Read the riverform',[node('list','list_group',48,95,195,228,font={'role':'ui','size':13}),node('list','list_form',263,95,408,228,font={'role':'ui','size':13})]+buttons([('ok','Take form'),('close','Close')]))
     add('preview','Quay wardrobe',[inset(32,79,348,292),node('area','area_model',40,87,332,277,area_kind=0),cell('entry_0',410,126),txt('entry_name_0',471,126,196),txt('entry_text_0',411,184,261),txt('text_page',420,295,237),control('btn_subtab_0',407,77,181,35,'Ferry outfits')]+buttons([('left','Turn left'),('right','Turn right'),('reset','Reset'),('store','Store'),('prev','Previous'),('next','Next'),('close','Close')]))
     tabstrip = [control('btn_tab_0',34,18,177,33,'Ferry wardrobe','tab',True),

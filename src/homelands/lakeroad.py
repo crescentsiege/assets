@@ -73,7 +73,9 @@ def dress(rows,walk):
     field=dict(road=ROADS["stillmere"],town=192,side=SIDE,inset=18)
     objects=tomllib.loads("\n".join(rows))["objects"]
     lakes=[(x-rx,z-rz,x+rx,z+rz) for x,z,rx,rz in LAKES]
-    drifts=islands("stillmere",objects,GROUPS,8162,164,lakes,field=field)
+    # A second sweep fills the open grass between the survey camps.
+    # Keep the original order so the established groups stay in place.
+    drifts=islands("stillmere",objects,GROUPS,8162,328,lakes,field=field)
     blocked=~walk.copy()
     for l,t,r,b in restrictions("stillmere"):
         blocked[t:b+1,l:r+1]=True

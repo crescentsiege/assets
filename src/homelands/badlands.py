@@ -107,11 +107,24 @@ def dress(rows,walk):
     field=dict(road=ROADS["embercut"],town=192,side=SIDE,inset=18)
     objects=tomllib.loads("\n".join(rows))["objects"]
     groups=islands("embercut",objects,MOTIFS,9312,206,field=field)
+    scatter(rows,walk,(*workshops(),*groups))
+
+
+def thickets(rows,walk):
+    # Survey again after the drywood canopy is in place. This preserves
+    # the clearings occupied by the established trees and their roots.
+    field=dict(road=ROADS["embercut"],town=192,side=SIDE,inset=18)
+    objects=tomllib.loads("\n".join(rows))["objects"]
+    groups=islands("embercut",objects,MOTIFS,1641,52,field=field)
+    scatter(rows,walk,groups)
+
+
+def scatter(rows,walk,placements):
     blocked=~walk.copy()
     for l,t,r,b in restrictions("embercut"):
         blocked[t:b+1,l:r+1]=True
     sample=terrain_sampler("embercut")
-    for name,x,z,yaw,scale in (*workshops(),*groups):
+    for name,x,z,yaw,scale in placements:
         group=next(k for k,values in GROUPS.items() if name in values)
         if group.startswith("blocking"):
             if trail_distance("embercut",x,z)<5.5:

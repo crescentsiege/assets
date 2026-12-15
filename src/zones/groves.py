@@ -63,10 +63,10 @@ def footprint(path):
     return vertices.min(0),vertices.max(0)
 
 
-def reserve(walk,blocked,path,x,z,yaw,scale):
+def reserve(walk,blocked,path,x,z,yaw,scale,*,margin=.34):
     """Mark a rotated prop in the walk grid only if the whole site is clear."""
     low,high = footprint(path)
-    low,high = low*scale-.34,high*scale+.34
+    low,high = low*scale-margin,high*scale+margin
     r = ceil(np.linalg.norm(np.maximum(-low,high))+1)
     rows,cols = np.mgrid[int(z)-r:int(z)+r+1,int(x)-r:int(x)+r+1]
     c,s = cos(radians(yaw)),sin(radians(yaw))

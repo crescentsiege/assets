@@ -88,6 +88,8 @@ def build():
     trees(out,walk)
     from ripples import dress as fringe
     fringe(out)
+    from fells import high_ground
+    high_ground(out,walk)
     close_band(walk, 15)
     out.append(wall(1152, 15))
     (P/'zones/terrace.zone.toml').write_text(with_waygates('terrace', '\n'.join(out)));Image.fromarray(np.uint8(walk)*255).save(ROOT/'src/zones/terrace-walk.png')

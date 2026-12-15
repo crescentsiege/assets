@@ -74,6 +74,21 @@ def build():
     retaining_walls(out)
     from spoil import dress as ore
     ore(out)
+    from zones.roadside import plant
+    from copse import STORES, LOGS, BRAMBLES
+    from talus import HERBS, OUTCROPS, CHIPS
+    from woodlot import FIR, COPSE
+    plant("copper",out,walk,ground,{
+        "goods":("blocking/copse",tuple(STORES)),
+        "spoil":("blocking/talus",tuple(OUTCROPS)),
+        "tree":("blocking/woodlot",tuple(FIR)+tuple(COPSE)),
+        "log":("blocking/copse",tuple(LOGS)),
+        "brush":("decor/thickets",tuple(BRAMBLES)),
+        "herbs":("decor/downland",tuple(HERBS)),
+        "chips":("decor/downland",tuple(CHIPS)),
+    })
+    from stockyards import windbreaks
+    windbreaks(out,walk)
     close_band(walk, 18)
     # Do not leave isolated spawnable cells between successive trough hulls.
     walk[1:-1,1:-1] &= walk[:-2,1:-1] | walk[2:,1:-1] | walk[1:-1,:-2] | walk[1:-1,2:]

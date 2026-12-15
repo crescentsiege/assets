@@ -23455,6 +23455,1596 @@ position = [219.98, 10.42006, 241.51]
 rotation = [0.0,0.98480775,0.0,-0.17364818]
 scale = [0.7343999999999999,0.7343999999999999,0.7343999999999999]
 
+[[objects]]
+shape = "obj/blocking/spoil/flint-step.glb"
+position = [382.937, 28.62221, 815.076]
+rotation = [0.0,0.30901699,0.0,0.95105652]
+scale = [0.952,0.952,0.952]
+
+[[objects]]
+shape = "obj/blocking/spoil/flint-step.glb"
+position = [387.218, 28.76692, 818.851]
+rotation = [0.0,0.81411552,0.0,0.58070296]
+scale = [1.049,1.049,1.049]
+
+[[objects]]
+shape = "obj/decor/rosettes/dry-star.glb"
+position = [377.816, 28.49691, 812.93]
+rotation = [0.0,0.44619781,0.0,0.89493436]
+scale = [1.381,1.381,1.381]
+
+[[objects]]
+shape = "obj/decor/banks/broken-toe.glb"
+position = [390.14, 28.90480, 822.933]
+rotation = [0.0,0.50000000,0.0,-0.86602540]
+scale = [1.128,1.128,1.128]
+
+[[objects]]
+shape = "obj/decor/seedheads/wind-tuft.glb"
+position = [373.529, 28.43820, 816.312]
+rotation = [0.0,0.07845910,0.0,-0.99691733]
+scale = [1.234,1.234,1.234]
+
+[[objects]]
+shape = "obj/blocking/woodlot/wind-shear.glb"
+position = [382.059, 25.30400, 414.776]
+rotation = [0.0,0.93358043,0.0,-0.35836795]
+scale = [1.229,1.229,1.229]
+
+[[objects]]
+shape = "obj/blocking/copse/windthrow.glb"
+position = [385.467, 25.40807, 419.551]
+rotation = [0.0,0.98768834,0.0,0.15643447]
+scale = [0.899,0.899,0.899]
+
+[[objects]]
+shape = "obj/decor/thickets/gorse-arch.glb"
+position = [378.649, 25.22774, 409.493]
+rotation = [0.0,0.30070580,0.0,-0.95371695]
+scale = [1.233,1.233,1.233]
+
+[[objects]]
+shape = "obj/blocking/woodlot/low-hazel.glb"
+position = [390.37, 25.62066, 418.939]
+rotation = [0.0,0.95105652,0.0,-0.30901699]
+scale = [1.336,1.336,1.336]
+
+[[objects]]
+shape = "obj/decor/seedheads/copper-rattle.glb"
+position = [374.752, 25.06888, 411.239]
+rotation = [0.0,0.75470958,0.0,0.65605903]
+scale = [1.058,1.058,1.058]
+
+[[objects]]
+shape = "obj/decor/downland/cinder-mallow.glb"
+position = [391.172, 25.63662, 421.749]
+rotation = [0.0,0.87881711,0.0,0.47715876]
+scale = [0.982,0.982,0.982]
+
+[[objects]]
+shape = "obj/blocking/spoil/fault-line.glb"
+position = [305.504, 27.25484, 436.654]
+rotation = [0.0,0.10452846,0.0,-0.99452190]
+scale = [0.938,0.938,0.938]
+
+[[objects]]
+shape = "obj/decor/rosettes/spear-spray.glb"
+position = [310.555, 27.20157, 439.919]
+rotation = [0.0,0.97814760,0.0,-0.20791169]
+scale = [0.91,0.91,0.91]
+
+[[objects]]
+shape = "obj/blocking/spoil/quarry-tooth.glb"
+position = [300.681, 27.36933, 434.36]
+rotation = [0.0,0.25038000,0.0,0.96814764]
+scale = [1.258,1.258,1.258]
+
+[[objects]]
+shape = "obj/decor/downland/cinder-mallow.glb"
+position = [314.9, 27.03259, 440.525]
+rotation = [0.0,0.78801075,0.0,-0.61566148]
+scale = [1.265,1.265,1.265]
+
+[[objects]]
+shape = "obj/decor/rosettes/rim-bloom.glb"
+position = [296.745, 27.73347, 437.391]
+rotation = [0.0,0.69465837,0.0,0.71933980]
+scale = [1.425,1.425,1.425]
+
+[[objects]]
+shape = "obj/blocking/spoil/flint-step.glb"
+position = [971.514, 33.88732, 631.892]
+rotation = [0.0,0.15643447,0.0,0.98768834]
+scale = [1.365,1.365,1.365]
+
+[[objects]]
+shape = "obj/decor/thickets/berry-mound.glb"
+position = [975.509, 33.81004, 636.095]
+rotation = [0.0,0.60876143,0.0,-0.79335334]
+scale = [0.965,0.965,0.965]
+
+[[objects]]
+shape = "obj/decor/seedheads/straw-tail.glb"
+position = [966.414, 34.07658, 629.126]
+rotation = [0.0,0.89493436,0.0,0.44619781]
+scale = [1.469,1.469,1.469]
+
+[[objects]]
+shape = "obj/decor/banks/twin-caps.glb"
+position = [980.97, 33.51382, 635.875]
+rotation = [0.0,0.52991926,0.0,-0.84804810]
+scale = [1.234,1.234,1.234]
+
+[[objects]]
+shape = "obj/blocking/woodlot/ground-ivy.glb"
+position = [965.299, 34.05616, 626.199]
+rotation = [0.0,0.15643447,0.0,-0.98768834]
+scale = [0.836,0.836,0.836]
+
+[[objects]]
+shape = "obj/blocking/woodlot/hollow-stub.glb"
+position = [508.196, 31.71712, 916.139]
+rotation = [0.0,0.47715876,0.0,0.87881711]
+scale = [1.325,1.325,1.325]
+
+[[objects]]
+shape = "obj/blocking/woodlot/hedge-arch.glb"
+position = [514.511, 31.54046, 917.005]
+rotation = [0.0,0.96363045,0.0,0.26723838]
+scale = [1.362,1.362,1.362]
+
+[[objects]]
+shape = "obj/decor/rosettes/spear-spray.glb"
+position = [503.353, 31.81355, 912.456]
+rotation = [0.0,0.56640624,0.0,0.82412619]
+scale = [0.856,0.856,0.856]
+
+[[objects]]
+shape = "obj/decor/seedheads/bare-panicle.glb"
+position = [517.775, 31.38991, 912.12]
+rotation = [0.0,0.33380686,0.0,-0.94264149]
+scale = [1.256,1.256,1.256]
+
+[[objects]]
+shape = "obj/decor/thickets/brier.glb"
+position = [499.786, 31.89258, 912.098]
+rotation = [0.0,0.99939083,0.0,0.03489950]
+scale = [1.268,1.268,1.268]
+
+[[objects]]
+shape = "obj/decor/rosettes/torch-fan.glb"
+position = [622.913, 31.92155, 1059.263]
+rotation = [0.0,0.25038000,0.0,0.96814764]
+scale = [0.995,0.995,0.995]
+
+[[objects]]
+shape = "obj/decor/downland/down-thyme.glb"
+position = [628.616, 32.04798, 1060.274]
+rotation = [0.0,0.04361939,0.0,0.99904822]
+scale = [0.99,0.99,0.99]
+
+[[objects]]
+shape = "obj/blocking/copse/broken-limb.glb"
+position = [617.674, 31.72480, 1056.298]
+rotation = [0.0,0.03489950,0.0,0.99939083]
+scale = [1.11,1.11,1.11]
+
+[[objects]]
+shape = "obj/decor/banks/low-crown.glb"
+position = [631.977, 32.13071, 1061.224]
+rotation = [0.0,0.43837115,0.0,-0.89879405]
+scale = [1.088,1.088,1.088]
+
+[[objects]]
+shape = "obj/blocking/spoil/spoil-foot.glb"
+position = [614.907, 31.57141, 1053.203]
+rotation = [0.0,0.89493436,0.0,0.44619781]
+scale = [0.94,0.94,0.94]
+
+[[objects]]
+shape = "obj/blocking/spoil/quarry-tooth.glb"
+position = [796.953, 31.03663, 453.459]
+rotation = [0.0,0.27563736,0.0,-0.96126170]
+scale = [0.934,0.934,0.934]
+
+[[objects]]
+shape = "obj/blocking/spoil/drip-ledge.glb"
+position = [800.741, 30.56177, 448.324]
+rotation = [0.0,0.64944805,0.0,0.76040597]
+scale = [1.401,1.401,1.401]
+
+[[objects]]
+shape = "obj/decor/rosettes/torch-fan.glb"
+position = [796.005, 31.36595, 458.355]
+rotation = [0.0,0.46947156,0.0,0.88294759]
+scale = [0.863,0.863,0.863]
+
+[[objects]]
+shape = "obj/decor/banks/ferry-shingle.glb"
+position = [803.279, 30.31096, 446.124]
+rotation = [0.0,0.43837115,0.0,0.89879405]
+scale = [1.407,1.407,1.407]
+
+[[objects]]
+shape = "obj/decor/seedheads/bare-panicle.glb"
+position = [794.005, 31.59059, 461.152]
+rotation = [0.0,0.84804810,0.0,0.52991926]
+scale = [1.06,1.06,1.06]
+
+[[objects]]
+shape = "obj/blocking/woodlot/wind-shear.glb"
+position = [998.879, 32.21386, 170.474]
+rotation = [0.0,0.93358043,0.0,0.35836795]
+scale = [1.02,1.02,1.02]
+
+[[objects]]
+shape = "obj/blocking/copse/windthrow.glb"
+position = [1004.465, 31.88362, 169.154]
+rotation = [0.0,0.90996127,0.0,-0.41469324]
+scale = [0.92,0.92,0.92]
+
+[[objects]]
+shape = "obj/decor/thickets/broom.glb"
+position = [993.676, 32.46786, 169.729]
+rotation = [0.0,0.99452190,0.0,0.10452846]
+scale = [1.142,1.142,1.142]
+
+[[objects]]
+shape = "obj/blocking/woodlot/elder-cup.glb"
+position = [1008.387, 31.60877, 166.743]
+rotation = [0.0,0.28401534,0.0,-0.95881973]
+scale = [1.061,1.061,1.061]
+
+[[objects]]
+shape = "obj/decor/seedheads/switch-oats.glb"
+position = [990.953, 32.64999, 172.569]
+rotation = [0.0,0.79863551,0.0,-0.60181502]
+scale = [1.394,1.394,1.394]
+
+[[objects]]
+shape = "obj/decor/downland/goatsbeard.glb"
+position = [1010.737, 31.47217, 166.592]
+rotation = [0.0,0.63607822,0.0,-0.77162458]
+scale = [0.959,0.959,0.959]
+
+[[objects]]
+shape = "obj/blocking/spoil/drip-ledge.glb"
+position = [675.86, 33.87108, 388.123]
+rotation = [0.0,0.44619781,0.0,0.89493436]
+scale = [1.436,1.436,1.436]
+
+[[objects]]
+shape = "obj/decor/rosettes/rim-bloom.glb"
+position = [679.515, 33.85805, 382.815]
+rotation = [0.0,0.99965732,0.0,0.02617695]
+scale = [1.152,1.152,1.152]
+
+[[objects]]
+shape = "obj/blocking/spoil/shell-slab.glb"
+position = [668.942, 33.90169, 388.19]
+rotation = [0.0,0.89493436,0.0,0.44619781]
+scale = [1.263,1.263,1.263]
+
+[[objects]]
+shape = "obj/decor/downland/down-thyme.glb"
+position = [679.014, 33.85373, 377.188]
+rotation = [0.0,0.99254615,0.0,-0.12186934]
+scale = [0.982,0.982,0.982]
+
+[[objects]]
+shape = "obj/decor/rosettes/coral-tips.glb"
+position = [667.111, 33.83765, 391.507]
+rotation = [0.0,0.42261826,0.0,-0.90630779]
+scale = [1.055,1.055,1.055]
+
+[[objects]]
+shape = "obj/blocking/spoil/broken-bench.glb"
+position = [1068.972, 34.70054, 67.051]
+rotation = [0.0,0.16504761,0.0,0.98628560]
+scale = [1.375,1.375,1.375]
+
+[[objects]]
+shape = "obj/decor/thickets/brook-hedge.glb"
+position = [1075.312, 34.89113, 67.829]
+rotation = [0.0,0.70710678,0.0,-0.70710678]
+scale = [1.117,1.117,1.117]
+
+[[objects]]
+shape = "obj/decor/seedheads/switch-oats.glb"
+position = [1063.813, 34.50747, 66.901]
+rotation = [0.0,0.99984770,0.0,0.01745241]
+scale = [0.988,0.988,0.988]
+
+[[objects]]
+shape = "obj/decor/banks/ferry-shingle.glb"
+position = [1078.756, 34.74617, 71.808]
+rotation = [0.0,0.78801075,0.0,-0.61566148]
+scale = [1.466,1.466,1.466]
+
+[[objects]]
+shape = "obj/blocking/woodlot/spring-shoot.glb"
+position = [1060.888, 34.36895, 67.147]
+rotation = [0.0,0.15643447,0.0,0.98768834]
+scale = [1.012,1.012,1.012]
+
+[[objects]]
+shape = "obj/blocking/woodlot/bare-crook.glb"
+position = [444.616, 27.56387, 766.349]
+rotation = [0.0,0.03489950,0.0,-0.99939083]
+scale = [1.277,1.277,1.277]
+
+[[objects]]
+shape = "obj/blocking/woodlot/rainberry.glb"
+position = [450.433, 27.71529, 763.909]
+rotation = [0.0,0.99862953,0.0,0.05233596]
+scale = [1.399,1.399,1.399]
+
+[[objects]]
+shape = "obj/decor/rosettes/rim-bloom.glb"
+position = [438.936, 27.43338, 764.805]
+rotation = [0.0,0.76040597,0.0,0.64944805]
+scale = [1.093,1.093,1.093]
+
+[[objects]]
+shape = "obj/decor/seedheads/bare-panicle.glb"
+position = [453.136, 27.82138, 759.761]
+rotation = [0.0,0.26723838,0.0,0.96363045]
+scale = [1.258,1.258,1.258]
+
+[[objects]]
+shape = "obj/decor/thickets/brier.glb"
+position = [437.864, 27.46042, 768.84]
+rotation = [0.0,0.87881711,0.0,0.47715876]
+scale = [0.87,0.87,0.87]
+
+[[objects]]
+shape = "obj/decor/rosettes/dry-star.glb"
+position = [186.67, 31.41547, 833.369]
+rotation = [0.0,0.07845910,0.0,-0.99691733]
+scale = [0.924,0.924,0.924]
+
+[[objects]]
+shape = "obj/decor/downland/cotton-weed.glb"
+position = [191.702, 31.22966, 836.379]
+rotation = [0.0,0.99862953,0.0,0.05233596]
+scale = [1.316,1.316,1.316]
+
+[[objects]]
+shape = "obj/blocking/copse/storm-bole.glb"
+position = [181.416, 31.61268, 832.787]
+rotation = [0.0,0.92718385,0.0,0.37460659]
+scale = [1.437,1.437,1.437]
+
+[[objects]]
+shape = "obj/decor/banks/twin-caps.glb"
+position = [194.424, 31.14347, 840.105]
+rotation = [0.0,0.89493436,0.0,-0.44619781]
+scale = [1.256,1.256,1.256]
+
+[[objects]]
+shape = "obj/blocking/spoil/drip-ledge.glb"
+position = [966.485, 32.74315, 361.141]
+rotation = [0.0,0.54463904,0.0,-0.83867057]
+scale = [0.87,0.87,0.87]
+
+[[objects]]
+shape = "obj/blocking/spoil/fault-line.glb"
+position = [969.52, 32.96004, 366.565]
+rotation = [0.0,0.97029573,0.0,0.24192190]
+scale = [1.251,1.251,1.251]
+
+[[objects]]
+shape = "obj/decor/rosettes/torch-fan.glb"
+position = [963.694, 32.58957, 357.175]
+rotation = [0.0,0.09584575,0.0,-0.99539620]
+scale = [1.269,1.269,1.269]
+
+[[objects]]
+shape = "obj/decor/banks/twin-caps.glb"
+position = [973.63, 33.05806, 368.496]
+rotation = [0.0,0.29237170,0.0,0.95630476]
+scale = [1.403,1.403,1.403]
+
+[[objects]]
+shape = "obj/decor/seedheads/switch-oats.glb"
+position = [958.755, 32.55313, 356.482]
+rotation = [0.0,0.96126170,0.0,-0.27563736]
+scale = [1.166,1.166,1.166]
+
+[[objects]]
+shape = "obj/blocking/woodlot/split-snag.glb"
+position = [419.677, 31.14070, 967.278]
+rotation = [0.0,0.30070580,0.0,0.95371695]
+scale = [0.98,0.98,0.98]
+
+[[objects]]
+shape = "obj/blocking/copse/broken-limb.glb"
+position = [423.871, 31.11227, 971.388]
+rotation = [0.0,0.89100652,0.0,-0.45399050]
+scale = [0.851,0.851,0.851]
+
+[[objects]]
+shape = "obj/decor/thickets/gorse-arch.glb"
+position = [415.422, 31.16354, 964.102]
+rotation = [0.0,0.52249856,0.0,0.85264016]
+scale = [1.476,1.476,1.476]
+
+[[objects]]
+shape = "obj/blocking/woodlot/catkin.glb"
+position = [425.775, 31.10778, 975.324]
+rotation = [0.0,0.43051110,0.0,-0.90258528]
+scale = [1.26,1.26,1.26]
+
+[[objects]]
+shape = "obj/decor/seedheads/switch-oats.glb"
+position = [413.997, 31.13491, 960.819]
+rotation = [0.0,0.96592583,0.0,-0.25881905]
+scale = [1.396,1.396,1.396]
+
+[[objects]]
+shape = "obj/decor/downland/cinder-mallow.glb"
+position = [428.219, 31.06306, 975.752]
+rotation = [0.0,0.82903757,0.0,-0.55919290]
+scale = [1.276,1.276,1.276]
+
+[[objects]]
+shape = "obj/blocking/spoil/book-ends.glb"
+position = [415.392, 27.30164, 474.366]
+rotation = [0.0,0.92387953,0.0,-0.38268343]
+scale = [1.128,1.128,1.128]
+
+[[objects]]
+shape = "obj/decor/rosettes/coral-tips.glb"
+position = [422.912, 27.39341, 471.954]
+rotation = [0.0,0.03489950,0.0,-0.99939083]
+scale = [0.899,0.899,0.899]
+
+[[objects]]
+shape = "obj/blocking/spoil/spoil-foot.glb"
+position = [411.456, 27.35713, 477.027]
+rotation = [0.0,0.99539620,0.0,0.09584575]
+scale = [0.944,0.944,0.944]
+
+[[objects]]
+shape = "obj/decor/downland/goatsbeard.glb"
+position = [425.777, 27.43365, 469.685]
+rotation = [0.0,0.85264016,0.0,0.52249856]
+scale = [1.288,1.288,1.288]
+
+[[objects]]
+shape = "obj/decor/rosettes/coral-tips.glb"
+position = [411.74, 27.53550, 480.968]
+rotation = [0.0,0.74314483,0.0,0.66913061]
+scale = [1.441,1.441,1.441]
+
+[[objects]]
+shape = "obj/blocking/spoil/fault-line.glb"
+position = [758.609, 29.68833, 821.407]
+rotation = [0.0,0.55193699,0.0,0.83388582]
+scale = [1.295,1.295,1.295]
+
+[[objects]]
+shape = "obj/decor/thickets/billows.glb"
+position = [762.917, 29.63470, 825.69]
+rotation = [0.0,0.35020738,0.0,-0.93667219]
+scale = [1.439,1.439,1.439]
+
+[[objects]]
+shape = "obj/decor/seedheads/bare-panicle.glb"
+position = [754.708, 29.76548, 818.656]
+rotation = [0.0,0.83867057,0.0,0.54463904]
+scale = [1.088,1.088,1.088]
+
+[[objects]]
+shape = "obj/decor/banks/twin-caps.glb"
+position = [768.32, 29.50319, 824.425]
+rotation = [0.0,0.99904822,0.0,-0.04361939]
+scale = [1.257,1.257,1.257]
+
+[[objects]]
+shape = "obj/blocking/woodlot/elder-cup.glb"
+position = [751.454, 29.87060, 818.924]
+rotation = [0.0,0.98768834,0.0,-0.15643447]
+scale = [1.099,1.099,1.099]
+
+[[objects]]
+shape = "obj/blocking/woodlot/split-snag.glb"
+position = [261.494, 27.32918, 785.073]
+rotation = [0.0,0.97236992,0.0,0.23344536]
+scale = [1.205,1.205,1.205]
+
+[[objects]]
+shape = "obj/blocking/woodlot/moss-pad.glb"
+position = [269.774, 27.22796, 787.296]
+rotation = [0.0,0.32556815,0.0,0.94551858]
+scale = [1.401,1.401,1.401]
+
+[[objects]]
+shape = "obj/decor/rosettes/ground-star.glb"
+position = [257.722, 27.30029, 788.639]
+rotation = [0.0,0.80385686,0.0,0.59482279]
+scale = [1.113,1.113,1.113]
+
+[[objects]]
+shape = "obj/decor/seedheads/salt-ears.glb"
+position = [272.247, 27.33177, 783.631]
+rotation = [0.0,0.21643961,0.0,0.97629601]
+scale = [1.459,1.459,1.459]
+
+[[objects]]
+shape = "obj/decor/thickets/broom.glb"
+position = [254.804, 27.32911, 789.876]
+rotation = [0.0,0.35836795,0.0,-0.93358043]
+scale = [1.19,1.19,1.19]
+
+[[objects]]
+shape = "obj/decor/rosettes/torch-fan.glb"
+position = [908.711, 36.10460, 604.783]
+rotation = [0.0,0.83388582,0.0,0.55193699]
+scale = [0.946,0.946,0.946]
+
+[[objects]]
+shape = "obj/decor/downland/cotton-weed.glb"
+position = [911.517, 36.04234, 599.63]
+rotation = [0.0,0.99939083,0.0,-0.03489950]
+scale = [1.475,1.475,1.475]
+
+[[objects]]
+shape = "obj/blocking/copse/windthrow.glb"
+position = [906.45, 36.09596, 609.152]
+rotation = [0.0,0.60876143,0.0,-0.79335334]
+scale = [1.115,1.115,1.115]
+
+[[objects]]
+shape = "obj/decor/banks/vein-chips.glb"
+position = [912.939, 35.96001, 594.929]
+rotation = [0.0,0.77162458,0.0,0.63607822]
+scale = [1.458,1.458,1.458]
+
+[[objects]]
+shape = "obj/blocking/spoil/broken-bench.glb"
+position = [909.731, 35.97590, 614.114]
+rotation = [0.0,0.28401534,0.0,-0.95881973]
+scale = [1.346,1.346,1.346]
+
+[[objects]]
+shape = "obj/blocking/spoil/flint-step.glb"
+position = [896.386, 33.33877, 182.681]
+rotation = [0.0,0.86602540,0.0,-0.50000000]
+scale = [1.228,1.228,1.228]
+
+[[objects]]
+shape = "obj/blocking/spoil/flint-step.glb"
+position = [902.331, 33.38109, 184.479]
+rotation = [0.0,0.97814760,0.0,0.20791169]
+scale = [1.447,1.447,1.447]
+
+[[objects]]
+shape = "obj/decor/rosettes/spear-spray.glb"
+position = [891.34, 33.27921, 182.139]
+rotation = [0.0,0.58778525,0.0,-0.80901699]
+scale = [1.07,1.07,1.07]
+
+[[objects]]
+shape = "obj/decor/banks/vein-chips.glb"
+position = [905.801, 33.40502, 185.374]
+rotation = [0.0,0.46947156,0.0,-0.88294759]
+scale = [1.069,1.069,1.069]
+
+[[objects]]
+shape = "obj/decor/seedheads/wind-tuft.glb"
+position = [887.945, 33.24018, 181.695]
+rotation = [0.0,0.97629601,0.0,-0.21643961]
+scale = [1.429,1.429,1.429]
+
+[[objects]]
+shape = "obj/blocking/woodlot/bare-crook.glb"
+position = [260.046, 27.96006, 570.202]
+rotation = [0.0,0.70710678,0.0,-0.70710678]
+scale = [1.347,1.347,1.347]
+
+[[objects]]
+shape = "obj/blocking/copse/storm-bole.glb"
+position = [265.701, 28.18706, 570.387]
+rotation = [0.0,0.15643447,0.0,0.98768834]
+scale = [0.88,0.88,0.88]
+
+[[objects]]
+shape = "obj/decor/thickets/berry-mound.glb"
+position = [253.746, 27.80050, 574.23]
+rotation = [0.0,0.99813480,0.0,-0.06104854]
+scale = [1.407,1.407,1.407]
+
+[[objects]]
+shape = "obj/blocking/woodlot/elder-cup.glb"
+position = [270.016, 28.38308, 572.586]
+rotation = [0.0,0.99254615,0.0,-0.12186934]
+scale = [0.826,0.826,0.826]
+
+[[objects]]
+shape = "obj/decor/seedheads/copper-rattle.glb"
+position = [251.45, 27.71416, 573.123]
+rotation = [0.0,0.96126170,0.0,-0.27563736]
+scale = [1.435,1.435,1.435]
+
+[[objects]]
+shape = "obj/decor/downland/cotton-weed.glb"
+position = [271.617, 28.46099, 574.523]
+rotation = [0.0,0.47715876,0.0,-0.87881711]
+scale = [1.219,1.219,1.219]
+
+[[objects]]
+shape = "obj/blocking/spoil/lime-chimneys.glb"
+position = [400.955, 27.99304, 702.981]
+rotation = [0.0,0.99904822,0.0,-0.04361939]
+scale = [1.251,1.251,1.251]
+
+[[objects]]
+shape = "obj/decor/rosettes/wind-rosette.glb"
+position = [403.295, 27.75052, 709.639]
+rotation = [0.0,0.53729961,0.0,-0.84339145]
+scale = [1.291,1.291,1.291]
+
+[[objects]]
+shape = "obj/blocking/spoil/drip-ledge.glb"
+position = [395.739, 28.02870, 700.778]
+rotation = [0.0,0.89493436,0.0,-0.44619781]
+scale = [1.393,1.393,1.393]
+
+[[objects]]
+shape = "obj/decor/downland/cotton-weed.glb"
+position = [405.661, 27.67356, 712.47]
+rotation = [0.0,0.72537437,0.0,0.68835458]
+scale = [1.274,1.274,1.274]
+
+[[objects]]
+shape = "obj/decor/rosettes/dry-star.glb"
+position = [396.535, 28.20022, 697.098]
+rotation = [0.0,0.48480962,0.0,0.87461971]
+scale = [1.385,1.385,1.385]
+
+[[objects]]
+shape = "obj/blocking/spoil/spoil-foot.glb"
+position = [101.819, 28.85112, 412.569]
+rotation = [0.0,0.60181502,0.0,0.79863551]
+scale = [1.043,1.043,1.043]
+
+[[objects]]
+shape = "obj/decor/thickets/broom.glb"
+position = [105.075, 28.95404, 405.998]
+rotation = [0.0,0.47715876,0.0,-0.87881711]
+scale = [1.19,1.19,1.19]
+
+[[objects]]
+shape = "obj/decor/seedheads/switch-oats.glb"
+position = [97.429, 28.80543, 413.188]
+rotation = [0.0,0.00872654,0.0,-0.99996192]
+scale = [0.949,0.949,0.949]
+
+[[objects]]
+shape = "obj/decor/banks/slate-step.glb"
+position = [110.525, 29.06563, 405.845]
+rotation = [0.0,0.97029573,0.0,-0.24192190]
+scale = [0.878,0.878,0.878]
+
+[[objects]]
+shape = "obj/blocking/woodlot/catkin.glb"
+position = [96.584, 28.79579, 417.782]
+rotation = [0.0,0.97629601,0.0,0.21643961]
+scale = [1.214,1.214,1.214]
+
+[[objects]]
+shape = "obj/blocking/woodlot/wind-shear.glb"
+position = [620.673, 27.31764, 238.122]
+rotation = [0.0,0.97814760,0.0,0.20791169]
+scale = [1.353,1.353,1.353]
+
+[[objects]]
+shape = "obj/blocking/woodlot/ground-ivy.glb"
+position = [626.736, 27.23820, 238.664]
+rotation = [0.0,0.64944805,0.0,-0.76040597]
+scale = [0.834,0.834,0.834]
+
+[[objects]]
+shape = "obj/decor/rosettes/ground-star.glb"
+position = [615.506, 27.49580, 239.058]
+rotation = [0.0,0.02617695,0.0,0.99965732]
+scale = [1.362,1.362,1.362]
+
+[[objects]]
+shape = "obj/decor/seedheads/salt-ears.glb"
+position = [630.281, 27.31838, 240.885]
+rotation = [0.0,0.87035570,0.0,-0.49242356]
+scale = [1.056,1.056,1.056]
+
+[[objects]]
+shape = "obj/decor/thickets/berry-mound.glb"
+position = [613.086, 27.29559, 235.007]
+rotation = [0.0,0.83388582,0.0,-0.55193699]
+scale = [0.906,0.906,0.906]
+
+[[objects]]
+shape = "obj/decor/rosettes/coral-tips.glb"
+position = [592.495, 29.58506, 991.414]
+rotation = [0.0,0.94264149,0.0,-0.33380686]
+scale = [0.908,0.908,0.908]
+
+[[objects]]
+shape = "obj/decor/downland/cotton-weed.glb"
+position = [597.057, 29.56150, 994.351]
+rotation = [0.0,0.81915204,0.0,-0.57357644]
+scale = [0.989,0.989,0.989]
+
+[[objects]]
+shape = "obj/blocking/copse/storm-bole.glb"
+position = [590.873, 29.44153, 984.555]
+rotation = [0.0,0.59482279,0.0,-0.80385686]
+scale = [0.909,0.909,0.909]
+
+[[objects]]
+shape = "obj/decor/banks/buried-fin.glb"
+position = [602.451, 29.43046, 994.33]
+rotation = [0.0,0.41469324,0.0,0.90996127]
+scale = [1.133,1.133,1.133]
+
+[[objects]]
+shape = "obj/blocking/spoil/eroded-v.glb"
+position = [585.877, 29.64430, 987.058]
+rotation = [0.0,0.79863551,0.0,0.60181502]
+scale = [1.284,1.284,1.284]
+
+[[objects]]
+shape = "obj/blocking/spoil/book-ends.glb"
+position = [210.321, 28.70489, 622.416]
+rotation = [0.0,0.87035570,0.0,0.49242356]
+scale = [1.057,1.057,1.057]
+
+[[objects]]
+shape = "obj/blocking/spoil/broken-bench.glb"
+position = [216.254, 28.78322, 620.774]
+rotation = [0.0,0.02617695,0.0,-0.99965732]
+scale = [0.976,0.976,0.976]
+
+[[objects]]
+shape = "obj/decor/rosettes/torch-fan.glb"
+position = [204.747, 28.45101, 617.484]
+rotation = [0.0,0.87035570,0.0,0.49242356]
+scale = [1.177,1.177,1.177]
+
+[[objects]]
+shape = "obj/decor/banks/low-crown.glb"
+position = [219.63, 28.93351, 623.776]
+rotation = [0.0,0.45399050,0.0,-0.89100652]
+scale = [1.421,1.421,1.421]
+
+[[objects]]
+shape = "obj/decor/seedheads/wind-tuft.glb"
+position = [201.539, 28.44693, 620.982]
+rotation = [0.0,0.43051110,0.0,0.90258528]
+scale = [1.182,1.182,1.182]
+
+[[objects]]
+shape = "obj/blocking/woodlot/bare-crook.glb"
+position = [586.734, 26.52072, 145.415]
+rotation = [0.0,0.55193699,0.0,-0.83388582]
+scale = [0.955,0.955,0.955]
+
+[[objects]]
+shape = "obj/blocking/copse/storm-bole.glb"
+position = [592.418, 26.51565, 147.257]
+rotation = [0.0,0.00872654,0.0,-0.99996192]
+scale = [1.368,1.368,1.368]
+
+[[objects]]
+shape = "obj/decor/thickets/brier.glb"
+position = [582.079, 26.42044, 147.027]
+rotation = [0.0,0.66262005,0.0,0.74895572]
+scale = [0.964,0.964,0.964]
+
+[[objects]]
+shape = "obj/blocking/woodlot/moss-pad.glb"
+position = [596.322, 26.37015, 151.928]
+rotation = [0.0,0.56640624,0.0,0.82412619]
+scale = [1.175,1.175,1.175]
+
+[[objects]]
+shape = "obj/decor/seedheads/bare-panicle.glb"
+position = [578.352, 26.43696, 146.354]
+rotation = [0.0,0.91706007,0.0,-0.39874907]
+scale = [1.416,1.416,1.416]
+
+[[objects]]
+shape = "obj/decor/downland/goatsbeard.glb"
+position = [598.155, 26.45315, 150.84]
+rotation = [0.0,0.62251464,0.0,-0.78260816]
+scale = [1.311,1.311,1.311]
+
+[[objects]]
+shape = "obj/blocking/spoil/eroded-v.glb"
+position = [1042.112, 33.76649, 686.001]
+rotation = [0.0,0.54463904,0.0,0.83867057]
+scale = [1.253,1.253,1.253]
+
+[[objects]]
+shape = "obj/decor/rosettes/torch-fan.glb"
+position = [1045.612, 33.24366, 680.65]
+rotation = [0.0,0.97437006,0.0,-0.22495105]
+scale = [1.014,1.014,1.014]
+
+[[objects]]
+shape = "obj/decor/downland/cinder-mallow.glb"
+position = [1046.875, 32.87645, 676.468]
+rotation = [0.0,0.64944805,0.0,-0.76040597]
+scale = [1.261,1.261,1.261]
+
+[[objects]]
+shape = "obj/decor/rosettes/spear-spray.glb"
+position = [1037.828, 34.39122, 692.959]
+rotation = [0.0,0.20791169,0.0,-0.97814760]
+scale = [1.288,1.288,1.288]
+
+[[objects]]
+shape = "obj/blocking/spoil/spoil-foot.glb"
+position = [534.836, 29.67562, 258.002]
+rotation = [0.0,0.95630476,0.0,-0.29237170]
+scale = [1.105,1.105,1.105]
+
+[[objects]]
+shape = "obj/decor/thickets/bank-hedge.glb"
+position = [539.624, 29.69685, 253.44]
+rotation = [0.0,0.72537437,0.0,-0.68835458]
+scale = [1.361,1.361,1.361]
+
+[[objects]]
+shape = "obj/decor/seedheads/switch-oats.glb"
+position = [535.321, 29.68573, 264.064]
+rotation = [0.0,0.32556815,0.0,0.94551858]
+scale = [1.334,1.334,1.334]
+
+[[objects]]
+shape = "obj/decor/banks/buried-fin.glb"
+position = [542.761, 29.67373, 250.656]
+rotation = [0.0,0.78801075,0.0,0.61566148]
+scale = [1.34,1.34,1.34]
+
+[[objects]]
+shape = "obj/blocking/woodlot/spring-shoot.glb"
+position = [529.184, 29.57031, 262.765]
+rotation = [0.0,0.99996192,0.0,-0.00872654]
+scale = [1.141,1.141,1.141]
+
+[[objects]]
+shape = "obj/blocking/woodlot/white-limb.glb"
+position = [464.79, 29.20063, 546.269]
+rotation = [0.0,0.30070580,0.0,-0.95371695]
+scale = [1.064,1.064,1.064]
+
+[[objects]]
+shape = "obj/blocking/woodlot/rainberry.glb"
+position = [470.499, 29.02506, 548.03]
+rotation = [0.0,0.96126170,0.0,-0.27563736]
+scale = [1.035,1.035,1.035]
+
+[[objects]]
+shape = "obj/decor/rosettes/rim-bloom.glb"
+position = [460.268, 29.34119, 544.919]
+rotation = [0.0,0.31730466,0.0,0.94832366]
+scale = [0.985,0.985,0.985]
+
+[[objects]]
+shape = "obj/decor/seedheads/switch-oats.glb"
+position = [474.565, 28.89871, 549.108]
+rotation = [0.0,0.91354546,0.0,0.40673664]
+scale = [0.975,0.975,0.975]
+
+[[objects]]
+shape = "obj/decor/thickets/broom.glb"
+position = [457.214, 29.43746, 544.063]
+rotation = [0.0,0.14780941,0.0,0.98901586]
+scale = [1.369,1.369,1.369]
+
+[[objects]]
+shape = "obj/decor/rosettes/rim-bloom.glb"
+position = [469.692, 31.37923, 868.711]
+rotation = [0.0,0.25038000,0.0,-0.96814764]
+scale = [0.897,0.897,0.897]
+
+[[objects]]
+shape = "obj/decor/downland/down-thyme.glb"
+position = [472.524, 31.53422, 873.871]
+rotation = [0.0,0.84804810,0.0,-0.52991926]
+scale = [0.872,0.872,0.872]
+
+[[objects]]
+shape = "obj/blocking/copse/storm-bole.glb"
+position = [466.485, 31.24440, 864.526]
+rotation = [0.0,0.84339145,0.0,0.53729961]
+scale = [1.375,1.375,1.375]
+
+[[objects]]
+shape = "obj/decor/banks/slate-step.glb"
+position = [479.598, 31.48806, 874.514]
+rotation = [0.0,0.73135370,0.0,-0.68199836]
+scale = [1.46,1.46,1.46]
+
+[[objects]]
+shape = "obj/blocking/spoil/mill-face.glb"
+position = [146.586, 26.74821, 572.237]
+rotation = [0.0,0.50000000,0.0,-0.86602540]
+scale = [1.329,1.329,1.329]
+
+[[objects]]
+shape = "obj/blocking/spoil/flint-step.glb"
+position = [153.732, 26.84278, 572.373]
+rotation = [0.0,0.29237170,0.0,0.95630476]
+scale = [0.958,0.958,0.958]
+
+[[objects]]
+shape = "obj/decor/rosettes/spear-spray.glb"
+position = [146.008, 26.80942, 565.018]
+rotation = [0.0,0.07845910,0.0,0.99691733]
+scale = [1.055,1.055,1.055]
+
+[[objects]]
+shape = "obj/decor/banks/ferry-shingle.glb"
+position = [156.114, 26.86558, 576.196]
+rotation = [0.0,0.97814760,0.0,0.20791169]
+scale = [1.349,1.349,1.349]
+
+[[objects]]
+shape = "obj/decor/seedheads/straw-tail.glb"
+position = [140.452, 26.74046, 566.18]
+rotation = [0.0,0.36650123,0.0,-0.93041757]
+scale = [1.261,1.261,1.261]
+
+[[objects]]
+shape = "obj/blocking/woodlot/white-limb.glb"
+position = [529.545, 28.28949, 170.122]
+rotation = [0.0,0.93358043,0.0,-0.35836795]
+scale = [0.829,0.829,0.829]
+
+[[objects]]
+shape = "obj/blocking/copse/storm-bole.glb"
+position = [535.198, 28.05773, 173.828]
+rotation = [0.0,0.30901699,0.0,-0.95105652]
+scale = [0.895,0.895,0.895]
+
+[[objects]]
+shape = "obj/decor/thickets/brier.glb"
+position = [529.304, 28.14700, 163.861]
+rotation = [0.0,0.82903757,0.0,0.55919290]
+scale = [1.478,1.478,1.478]
+
+[[objects]]
+shape = "obj/blocking/woodlot/river-thorn.glb"
+position = [538.715, 27.90056, 175.547]
+rotation = [0.0,0.19936793,0.0,-0.97992470]
+scale = [1.002,1.002,1.002]
+
+[[objects]]
+shape = "obj/decor/seedheads/wind-tuft.glb"
+position = [524.589, 28.43956, 164.654]
+rotation = [0.0,0.77162458,0.0,-0.63607822]
+scale = [1.158,1.158,1.158]
+
+[[objects]]
+shape = "obj/decor/downland/chalk-star.glb"
+position = [539.776, 27.89458, 177.545]
+rotation = [0.0,0.78801075,0.0,0.61566148]
+scale = [1.469,1.469,1.469]
+
+[[objects]]
+shape = "obj/blocking/spoil/drip-ledge.glb"
+position = [1064.275, 29.01946, 169.931]
+rotation = [0.0,0.00000000,0.0,1.00000000]
+scale = [1.142,1.142,1.142]
+
+[[objects]]
+shape = "obj/decor/rosettes/spear-spray.glb"
+position = [1066.575, 29.00182, 176.212]
+rotation = [0.0,0.96814764,0.0,-0.25038000]
+scale = [1.375,1.375,1.375]
+
+[[objects]]
+shape = "obj/blocking/spoil/white-hogback.glb"
+position = [1061.11, 29.09443, 166.631]
+rotation = [0.0,0.93667219,0.0,0.35020738]
+scale = [0.827,0.827,0.827]
+
+[[objects]]
+shape = "obj/decor/downland/goatsbeard.glb"
+position = [1066.323, 29.07096, 180.718]
+rotation = [0.0,0.91354546,0.0,-0.40673664]
+scale = [0.959,0.959,0.959]
+
+[[objects]]
+shape = "obj/decor/rosettes/torch-fan.glb"
+position = [1058.703, 29.15749, 164.693]
+rotation = [0.0,0.99965732,0.0,0.02617695]
+scale = [1.168,1.168,1.168]
+
+[[objects]]
+shape = "obj/blocking/spoil/eroded-v.glb"
+position = [989.704, 33.22238, 1086.421]
+rotation = [0.0,0.17364818,0.0,-0.98480775]
+scale = [1.161,1.161,1.161]
+
+[[objects]]
+shape = "obj/decor/thickets/gorse-arch.glb"
+position = [995.859, 33.09129, 1086.485]
+rotation = [0.0,0.95630476,0.0,-0.29237170]
+scale = [1.273,1.273,1.273]
+
+[[objects]]
+shape = "obj/decor/seedheads/salt-ears.glb"
+position = [984.464, 33.27897, 1084.688]
+rotation = [0.0,0.71933980,0.0,0.69465837]
+scale = [0.935,0.935,0.935]
+
+[[objects]]
+shape = "obj/decor/banks/twin-caps.glb"
+position = [998.761, 33.25225, 1091.276]
+rotation = [0.0,0.98628560,0.0,-0.16504761]
+scale = [1.457,1.457,1.457]
+
+[[objects]]
+shape = "obj/blocking/woodlot/spring-shoot.glb"
+position = [982.494, 33.28570, 1083.585]
+rotation = [0.0,0.95630476,0.0,-0.29237170]
+scale = [1.109,1.109,1.109]
+
+[[objects]]
+shape = "obj/blocking/woodlot/hollow-stub.glb"
+position = [563.118, 30.34828, 75.901]
+rotation = [0.0,0.79335334,0.0,-0.60876143]
+scale = [1.2,1.2,1.2]
+
+[[objects]]
+shape = "obj/blocking/woodlot/river-thorn.glb"
+position = [568.193, 30.34373, 79.306]
+rotation = [0.0,0.90996127,0.0,0.41469324]
+scale = [0.935,0.935,0.935]
+
+[[objects]]
+shape = "obj/decor/rosettes/wind-rosette.glb"
+position = [558.3, 30.30570, 73.116]
+rotation = [0.0,0.01745241,0.0,0.99984770]
+scale = [1.237,1.237,1.237]
+
+[[objects]]
+shape = "obj/decor/seedheads/wind-tuft.glb"
+position = [570.689, 30.20078, 82.774]
+rotation = [0.0,0.35836795,0.0,-0.93358043]
+scale = [1.279,1.279,1.279]
+
+[[objects]]
+shape = "obj/decor/thickets/brook-hedge.glb"
+position = [557.057, 30.38355, 71.074]
+rotation = [0.0,0.88701083,0.0,0.46174861]
+scale = [0.91,0.91,0.91]
+
+[[objects]]
+shape = "obj/decor/rosettes/ground-star.glb"
+position = [262.633, 19.96136, 338.18]
+rotation = [0.0,0.48480962,0.0,0.87461971]
+scale = [1.048,1.048,1.048]
+
+[[objects]]
+shape = "obj/decor/downland/down-thyme.glb"
+position = [268.082, 20.78160, 342.557]
+rotation = [0.0,0.92050485,0.0,0.39073113]
+scale = [1.119,1.119,1.119]
+
+[[objects]]
+shape = "obj/blocking/copse/windthrow.glb"
+position = [257.711, 19.68744, 335.46]
+rotation = [0.0,0.24192190,0.0,0.97029573]
+scale = [1.287,1.287,1.287]
+
+[[objects]]
+shape = "obj/decor/banks/ferry-shingle.glb"
+position = [270.277, 21.79943, 346.028]
+rotation = [0.0,0.17364818,0.0,0.98480775]
+scale = [0.977,0.977,0.977]
+
+[[objects]]
+shape = "obj/blocking/spoil/spoil-foot.glb"
+position = [259.428, 18.07628, 331.036]
+rotation = [0.0,0.35836795,0.0,0.93358043]
+scale = [1.172,1.172,1.172]
+
+[[objects]]
+shape = "obj/blocking/spoil/lime-chimneys.glb"
+position = [979.827, 33.69469, 469.571]
+rotation = [0.0,0.59482279,0.0,-0.80385686]
+scale = [1.054,1.054,1.054]
+
+[[objects]]
+shape = "obj/blocking/spoil/spoil-foot.glb"
+position = [985.58, 34.11157, 466.013]
+rotation = [0.0,0.99813480,0.0,-0.06104854]
+scale = [1.004,1.004,1.004]
+
+[[objects]]
+shape = "obj/decor/rosettes/coral-tips.glb"
+position = [981.951, 33.54749, 476.339]
+rotation = [0.0,0.97437006,0.0,0.22495105]
+scale = [0.941,0.941,0.941]
+
+[[objects]]
+shape = "obj/decor/banks/buried-fin.glb"
+position = [988.673, 34.34873, 463.265]
+rotation = [0.0,0.99862953,0.0,-0.05233596]
+scale = [1.172,1.172,1.172]
+
+[[objects]]
+shape = "obj/decor/seedheads/switch-oats.glb"
+position = [979.886, 33.37454, 478.089]
+rotation = [0.0,0.99619470,0.0,-0.08715574]
+scale = [1.079,1.079,1.079]
+
+[[objects]]
+shape = "obj/blocking/woodlot/white-limb.glb"
+position = [895.018, 32.47029, 297.225]
+rotation = [0.0,0.87035570,0.0,-0.49242356]
+scale = [0.855,0.855,0.855]
+
+[[objects]]
+shape = "obj/blocking/copse/storm-bole.glb"
+position = [899.001, 32.35984, 293.297]
+rotation = [0.0,0.19080900,0.0,-0.98162718]
+scale = [1.13,1.13,1.13]
+
+[[objects]]
+shape = "obj/decor/thickets/brook-hedge.glb"
+position = [893.456, 32.48363, 302.601]
+rotation = [0.0,0.98325491,0.0,0.18223553]
+scale = [1.189,1.189,1.189]
+
+[[objects]]
+shape = "obj/blocking/woodlot/river-thorn.glb"
+position = [905.817, 32.14909, 293.742]
+rotation = [0.0,0.94264149,0.0,0.33380686]
+scale = [0.957,0.957,0.957]
+
+[[objects]]
+shape = "obj/decor/seedheads/switch-oats.glb"
+position = [891.794, 32.49533, 305.436]
+rotation = [0.0,0.34202014,0.0,0.93969262]
+scale = [1.082,1.082,1.082]
+
+[[objects]]
+shape = "obj/decor/downland/golden-mat.glb"
+position = [906.865, 32.11122, 292.562]
+rotation = [0.0,0.30070580,0.0,0.95371695]
+scale = [0.985,0.985,0.985]
+
+[[objects]]
+shape = "obj/blocking/spoil/quarry-tooth.glb"
+position = [690.175, 29.57866, 975.938]
+rotation = [0.0,0.95371695,0.0,0.30070580]
+scale = [1.155,1.155,1.155]
+
+[[objects]]
+shape = "obj/decor/rosettes/ember-crown.glb"
+position = [694.761, 29.98733, 970.87]
+rotation = [0.0,0.99904822,0.0,0.04361939]
+scale = [1.351,1.351,1.351]
+
+[[objects]]
+shape = "obj/blocking/spoil/shell-slab.glb"
+position = [686.075, 29.30718, 978.546]
+rotation = [0.0,0.62251464,0.0,0.78260816]
+scale = [1.387,1.387,1.387]
+
+[[objects]]
+shape = "obj/decor/downland/cotton-weed.glb"
+position = [699.849, 30.31071, 971.529]
+rotation = [0.0,0.37460659,0.0,0.92718385]
+scale = [1.147,1.147,1.147]
+
+[[objects]]
+shape = "obj/decor/rosettes/spear-spray.glb"
+position = [683.54, 29.17079, 979.252]
+rotation = [0.0,0.98162718,0.0,-0.19080900]
+scale = [1.416,1.416,1.416]
+
+[[objects]]
+shape = "obj/blocking/spoil/fault-line.glb"
+position = [115.85, 28.40602, 458.735]
+rotation = [0.0,0.66262005,0.0,0.74895572]
+scale = [1.088,1.088,1.088]
+
+[[objects]]
+shape = "obj/decor/thickets/brook-hedge.glb"
+position = [122.538, 28.20606, 463.755]
+rotation = [0.0,0.81411552,0.0,-0.58070296]
+scale = [1.169,1.169,1.169]
+
+[[objects]]
+shape = "obj/decor/seedheads/wind-tuft.glb"
+position = [111.733, 28.45607, 464.91]
+rotation = [0.0,0.80385686,0.0,0.59482279]
+scale = [1.039,1.039,1.039]
+
+[[objects]]
+shape = "obj/decor/banks/stepping-fan.glb"
+position = [124.942, 28.25117, 456.934]
+rotation = [0.0,0.29237170,0.0,0.95630476]
+scale = [1.18,1.18,1.18]
+
+[[objects]]
+shape = "obj/blocking/woodlot/elder-cup.glb"
+position = [108.172, 28.55229, 463.853]
+rotation = [0.0,0.57357644,0.0,0.81915204]
+scale = [1.342,1.342,1.342]
+
+[[objects]]
+shape = "obj/blocking/woodlot/bare-crook.glb"
+position = [671.617, 33.69403, 870.052]
+rotation = [0.0,0.68199836,0.0,-0.73135370]
+scale = [1.255,1.255,1.255]
+
+[[objects]]
+shape = "obj/blocking/woodlot/catkin.glb"
+position = [675.329, 33.56193, 874.347]
+rotation = [0.0,0.80385686,0.0,-0.59482279]
+scale = [1.361,1.361,1.361]
+
+[[objects]]
+shape = "obj/decor/rosettes/ember-crown.glb"
+position = [667.594, 33.81311, 866.253]
+rotation = [0.0,0.55919290,0.0,0.82903757]
+scale = [0.95,0.95,0.95]
+
+[[objects]]
+shape = "obj/decor/seedheads/switch-oats.glb"
+position = [677.288, 33.44615, 877.885]
+rotation = [0.0,0.30901699,0.0,0.95105652]
+scale = [1.37,1.37,1.37]
+
+[[objects]]
+shape = "obj/decor/thickets/brier.glb"
+position = [664.749, 33.86106, 864.515]
+rotation = [0.0,0.99452190,0.0,0.10452846]
+scale = [0.921,0.921,0.921]
+
+[[objects]]
+shape = "obj/decor/rosettes/spear-spray.glb"
+position = [254.994, 27.97892, 524.949]
+rotation = [0.0,0.98480775,0.0,-0.17364818]
+scale = [1.438,1.438,1.438]
+
+[[objects]]
+shape = "obj/decor/downland/goatsbeard.glb"
+position = [262.28, 28.40735, 523.226]
+rotation = [0.0,0.20791169,0.0,-0.97814760]
+scale = [1.325,1.325,1.325]
+
+[[objects]]
+shape = "obj/blocking/copse/forkfall.glb"
+position = [251.163, 27.85411, 521.434]
+rotation = [0.0,0.60181502,0.0,-0.79863551]
+scale = [0.909,0.909,0.909]
+
+[[objects]]
+shape = "obj/decor/banks/split-flake.glb"
+position = [266.375, 28.61534, 524.337]
+rotation = [0.0,0.26723838,0.0,-0.96363045]
+scale = [1.15,1.15,1.15]
+
+[[objects]]
+shape = "obj/blocking/spoil/broken-bench.glb"
+position = [993.77, 31.82603, 262.719]
+rotation = [0.0,0.55193699,0.0,-0.83388582]
+scale = [1.078,1.078,1.078]
+
+[[objects]]
+shape = "obj/blocking/spoil/fault-line.glb"
+position = [999.731, 31.93838, 264.221]
+rotation = [0.0,0.98480775,0.0,0.17364818]
+scale = [1.04,1.04,1.04]
+
+[[objects]]
+shape = "obj/decor/rosettes/torch-fan.glb"
+position = [989.506, 31.82526, 258.471]
+rotation = [0.0,0.74314483,0.0,-0.66913061]
+scale = [1.404,1.404,1.404]
+
+[[objects]]
+shape = "obj/decor/banks/slate-step.glb"
+position = [1002.466, 31.97023, 266.428]
+rotation = [0.0,0.00000000,0.0,1.00000000]
+scale = [1.442,1.442,1.442]
+
+[[objects]]
+shape = "obj/decor/seedheads/switch-oats.glb"
+position = [986.249, 31.76136, 258.422]
+rotation = [0.0,0.18223553,0.0,-0.98325491]
+scale = [1.019,1.019,1.019]
+
+[[objects]]
+shape = "obj/blocking/woodlot/hollow-stub.glb"
+position = [498.325, 29.87082, 822.125]
+rotation = [0.0,0.56640624,0.0,-0.82412619]
+scale = [1.145,1.145,1.145]
+
+[[objects]]
+shape = "obj/blocking/copse/windthrow.glb"
+position = [500.694, 30.02500, 829.251]
+rotation = [0.0,0.59482279,0.0,0.80385686]
+scale = [0.967,0.967,0.967]
+
+[[objects]]
+shape = "obj/decor/thickets/gorse-arch.glb"
+position = [493.288, 29.73440, 820.852]
+rotation = [0.0,0.97437006,0.0,0.22495105]
+scale = [1.342,1.342,1.342]
+
+[[objects]]
+shape = "obj/blocking/woodlot/moss-pad.glb"
+position = [504.674, 30.12949, 831.603]
+rotation = [0.0,0.48480962,0.0,0.87461971]
+scale = [1.307,1.307,1.307]
+
+[[objects]]
+shape = "obj/decor/seedheads/bare-panicle.glb"
+position = [490.644, 29.65063, 819.474]
+rotation = [0.0,0.95630476,0.0,-0.29237170]
+scale = [1.237,1.237,1.237]
+
+[[objects]]
+shape = "obj/decor/downland/cotton-weed.glb"
+position = [505.633, 30.15783, 832.469]
+rotation = [0.0,0.36650123,0.0,0.93041757]
+scale = [1.309,1.309,1.309]
+
+[[objects]]
+shape = "obj/blocking/spoil/fault-line.glb"
+position = [316.39, 30.04273, 617.514]
+rotation = [0.0,0.84339145,0.0,0.53729961]
+scale = [1.084,1.084,1.084]
+
+[[objects]]
+shape = "obj/decor/rosettes/rim-bloom.glb"
+position = [321.36, 30.28849, 613.834]
+rotation = [0.0,0.24192190,0.0,-0.97029573]
+scale = [1.402,1.402,1.402]
+
+[[objects]]
+shape = "obj/blocking/spoil/spoil-foot.glb"
+position = [312.34, 29.87852, 620.904]
+rotation = [0.0,0.99996192,0.0,-0.00872654]
+scale = [1.231,1.231,1.231]
+
+[[objects]]
+shape = "obj/decor/downland/cinder-mallow.glb"
+position = [325.302, 30.40850, 614.989]
+rotation = [0.0,0.10452846,0.0,0.99452190]
+scale = [1.448,1.448,1.448]
+
+[[objects]]
+shape = "obj/decor/rosettes/torch-fan.glb"
+position = [310.004, 29.79719, 623.609]
+rotation = [0.0,0.81411552,0.0,-0.58070296]
+scale = [1.07,1.07,1.07]
+
+[[objects]]
+shape = "obj/blocking/spoil/shell-slab.glb"
+position = [362.633, 31.89289, 526.443]
+rotation = [0.0,0.28401534,0.0,0.95881973]
+scale = [1.151,1.151,1.151]
+
+[[objects]]
+shape = "obj/decor/thickets/bank-hedge.glb"
+position = [368.787, 31.83863, 526.993]
+rotation = [0.0,0.35836795,0.0,0.93358043]
+scale = [1.334,1.334,1.334]
+
+[[objects]]
+shape = "obj/decor/seedheads/straw-tail.glb"
+position = [357.646, 32.00854, 527.715]
+rotation = [0.0,0.99939083,0.0,0.03489950]
+scale = [0.941,0.941,0.941]
+
+[[objects]]
+shape = "obj/decor/banks/ferry-shingle.glb"
+position = [372.388, 31.78434, 527.211]
+rotation = [0.0,0.48480962,0.0,0.87461971]
+scale = [0.966,0.966,0.966]
+
+[[objects]]
+shape = "obj/blocking/woodlot/low-hazel.glb"
+position = [353.892, 32.02888, 527.879]
+rotation = [0.0,0.30070580,0.0,0.95371695]
+scale = [0.835,0.835,0.835]
+
+[[objects]]
+shape = "obj/blocking/woodlot/hollow-stub.glb"
+position = [195.113, 29.17557, 1066.123]
+rotation = [0.0,0.21643961,0.0,-0.97629601]
+scale = [0.914,0.914,0.914]
+
+[[objects]]
+shape = "obj/blocking/woodlot/ground-ivy.glb"
+position = [202.131, 29.13427, 1067.458]
+rotation = [0.0,0.09584575,0.0,-0.99539620]
+scale = [0.985,0.985,0.985]
+
+[[objects]]
+shape = "obj/decor/rosettes/wind-rosette.glb"
+position = [195.017, 28.77312, 1059.563]
+rotation = [0.0,0.96592583,0.0,-0.25881905]
+scale = [0.911,0.911,0.911]
+
+[[objects]]
+shape = "obj/decor/seedheads/salt-ears.glb"
+position = [200.667, 29.58495, 1074.613]
+rotation = [0.0,0.13052619,0.0,0.99144486]
+scale = [1.113,1.113,1.113]
+
+[[objects]]
+shape = "obj/decor/thickets/berry-mound.glb"
+position = [190.595, 28.81211, 1059.133]
+rotation = [0.0,0.73727734,0.0,-0.67559021]
+scale = [0.949,0.949,0.949]
+
+[[objects]]
+shape = "obj/decor/rosettes/ground-star.glb"
+position = [471.385, 30.03501, 126.009]
+rotation = [0.0,0.38268343,0.0,-0.92387953]
+scale = [1.23,1.23,1.23]
+
+[[objects]]
+shape = "obj/decor/downland/golden-mat.glb"
+position = [477.02, 29.56293, 120.014]
+rotation = [0.0,0.25038000,0.0,0.96814764]
+scale = [1.246,1.246,1.246]
+
+[[objects]]
+shape = "obj/blocking/copse/forkfall.glb"
+position = [466.327, 30.08151, 122.31]
+rotation = [0.0,0.52991926,0.0,-0.84804810]
+scale = [1.333,1.333,1.333]
+
+[[objects]]
+shape = "obj/decor/banks/ferry-shingle.glb"
+position = [480.826, 29.57593, 124.461]
+rotation = [0.0,0.20791169,0.0,-0.97814760]
+scale = [1.16,1.16,1.16]
+
+[[objects]]
+shape = "obj/blocking/spoil/flint-step.glb"
+position = [463.191, 30.31662, 125.293]
+rotation = [0.0,0.68199836,0.0,0.73135370]
+scale = [0.844,0.844,0.844]
+
+[[objects]]
+shape = "obj/blocking/spoil/eroded-v.glb"
+position = [102.801, 29.02103, 858.969]
+rotation = [0.0,0.46947156,0.0,0.88294759]
+scale = [0.965,0.965,0.965]
+
+[[objects]]
+shape = "obj/blocking/spoil/eroded-v.glb"
+position = [107.832, 29.34776, 857.344]
+rotation = [0.0,0.71933980,0.0,0.69465837]
+scale = [1.161,1.161,1.161]
+
+[[objects]]
+shape = "obj/decor/rosettes/sage-cup.glb"
+position = [97.43, 28.63721, 861.515]
+rotation = [0.0,0.87035570,0.0,0.49242356]
+scale = [0.934,0.934,0.934]
+
+[[objects]]
+shape = "obj/decor/banks/split-flake.glb"
+position = [111.95, 29.64117, 855.759]
+rotation = [0.0,0.07845910,0.0,-0.99691733]
+scale = [0.996,0.996,0.996]
+
+[[objects]]
+shape = "obj/decor/seedheads/wind-tuft.glb"
+position = [96.412, 28.25751, 866.92]
+rotation = [0.0,0.62251464,0.0,0.78260816]
+scale = [1.459,1.459,1.459]
+
+[[objects]]
+shape = "obj/blocking/woodlot/white-limb.glb"
+position = [235.945, 28.45892, 743.676]
+rotation = [0.0,0.58778525,0.0,0.80901699]
+scale = [1.093,1.093,1.093]
+
+[[objects]]
+shape = "obj/blocking/copse/windthrow.glb"
+position = [241.998, 28.40855, 747.407]
+rotation = [0.0,0.97814760,0.0,0.20791169]
+scale = [0.939,0.939,0.939]
+
+[[objects]]
+shape = "obj/decor/thickets/ground-rose.glb"
+position = [230.919, 28.39529, 744.442]
+rotation = [0.0,0.09584575,0.0,-0.99539620]
+scale = [1.441,1.441,1.441]
+
+[[objects]]
+shape = "obj/blocking/woodlot/blown-hazel.glb"
+position = [246.133, 28.48055, 746.515]
+rotation = [0.0,0.21643961,0.0,0.97629601]
+scale = [1.007,1.007,1.007]
+
+[[objects]]
+shape = "obj/decor/seedheads/copper-rattle.glb"
+position = [227.895, 28.31868, 747.353]
+rotation = [0.0,0.90996127,0.0,0.41469324]
+scale = [1.329,1.329,1.329]
+
+[[objects]]
+shape = "obj/decor/downland/down-thyme.glb"
+position = [247.947, 28.44906, 748.0]
+rotation = [0.0,0.96592583,0.0,0.25881905]
+scale = [1.436,1.436,1.436]
+
+[[objects]]
+shape = "obj/blocking/spoil/spoil-foot.glb"
+position = [149.171, 31.12075, 765.493]
+rotation = [0.0,0.72537437,0.0,0.68835458]
+scale = [0.821,0.821,0.821]
+
+[[objects]]
+shape = "obj/decor/rosettes/torch-fan.glb"
+position = [156.714, 30.90605, 767.675]
+rotation = [0.0,0.83867057,0.0,-0.54463904]
+scale = [1.108,1.108,1.108]
+
+[[objects]]
+shape = "obj/blocking/spoil/lime-chimneys.glb"
+position = [144.056, 31.36070, 766.025]
+rotation = [0.0,0.62251464,0.0,0.78260816]
+scale = [1.055,1.055,1.055]
+
+[[objects]]
+shape = "obj/decor/downland/golden-mat.glb"
+position = [160.449, 30.71583, 767.373]
+rotation = [0.0,0.76604444,0.0,0.64278761]
+scale = [1.442,1.442,1.442]
+
+[[objects]]
+shape = "obj/decor/rosettes/torch-fan.glb"
+position = [141.263, 31.55675, 767.688]
+rotation = [0.0,0.99691733,0.0,0.07845910]
+scale = [0.938,0.938,0.938]
+
+[[objects]]
+shape = "obj/blocking/spoil/white-hogback.glb"
+position = [683.743, 31.20961, 1049.101]
+rotation = [0.0,0.20791169,0.0,-0.97814760]
+scale = [1.373,1.373,1.373]
+
+[[objects]]
+shape = "obj/decor/thickets/broom.glb"
+position = [689.12, 31.00650, 1046.315]
+rotation = [0.0,0.65605903,0.0,0.75470958]
+scale = [1.17,1.17,1.17]
+
+[[objects]]
+shape = "obj/decor/seedheads/wind-tuft.glb"
+position = [680.255, 31.50031, 1053.343]
+rotation = [0.0,0.92050485,0.0,-0.39073113]
+scale = [0.973,0.973,0.973]
+
+[[objects]]
+shape = "obj/decor/banks/low-crown.glb"
+position = [692.538, 30.90710, 1044.783]
+rotation = [0.0,0.99452190,0.0,-0.10452846]
+scale = [1.359,1.359,1.359]
+
+[[objects]]
+shape = "obj/blocking/woodlot/blown-hazel.glb"
+position = [678.724, 31.73095, 1056.843]
+rotation = [0.0,1.00000000,0.0,0.00000000]
+scale = [1.359,1.359,1.359]
+
 [[walls]]
 points = [[18, 18], [1134, 18], [1134, 1134], [18, 1134], [18, 18]]
 facing = "right"
@@ -23467,7 +25057,7 @@ position = [31, 5.08699, 56]
 rotation = [0, 0.99424483, 0, 0.10713175]
 
 [[object_effects]]
-object = 3903
+object = 4168
 effect = "fx/travel/threshold.cseffect"
 offset = [0, 1.65, 0]
 
@@ -23483,7 +25073,7 @@ position = [142, 22.13217, 103]
 rotation = [0, -0.32061299, 0, 0.94721028]
 
 [[object_effects]]
-object = 3904
+object = 4169
 effect = "fx/travel/threshold.cseffect"
 offset = [0, 1.65, 0]
 

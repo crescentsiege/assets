@@ -42,26 +42,7 @@ def reading(m):
     for x in (-.52,.50):m.loft([(1.023,x,0,.086,.086),(1.22,x,0,.075,.075),(1.30,x,0,.02,.02)],8,PLASTER)
     yield
 SIGNS=[('nursery-reed','reed',(45,83,75)),('market-lantern','lamp',(94,56,66))]
-def card(name,symbol,base):
-    # Lithographic landscape behind each figure: changing sky, banks and their reflection.
-    im=emblem(symbol,base,(219,188,121));d=ImageDraw.Draw(im)
-    rng=np.random.default_rng(104)
-    for y in range(33,222):
-        f=(y-33)/189;c=tuple(int(v) for v in np.array(base)*(.64+.55*f))
-        d.line((29,y,226,y),fill=c)
-    for i in range(31):
-        x,y=rng.integers(34,222),rng.integers(38,112);d.point((x,y),fill=(227,208,154))
-    for j in range(4):
-        pts=[(x,144+j*12+8*math.sin(x*.021+j)+3*math.cos(x*.092-j)) for x in range(29,228,2)]
-        d.polygon(pts+[(226,219),(29,219)],fill=tuple(int(c*(1.28-.16*j)) for c in base))
-    for i in range(60):
-        x=int(rng.integers(34,211));y=int(rng.integers(164,212));d.line((x,y,x+i%11+2,y),fill=tuple(int(c*1.28) for c in base))
-    ink=(243,208,137);cut=emblem(symbol,(0,0,0),ink).crop((43,40,214,208)).resize((128,126))
-    mask=cut.convert('L').point(lambda x:255 if x>20 else 0)
-    im.paste(cut,(64,53),mask)
-    for x in (24,231):
-        for y in (24,231):d.polygon([(x,y-6),(x+4,y),(x,y+6),(x-4,y)],fill=ink)
-    return im
+
 def wick_egg():
     # Paint the existing 32-pixel nursery slot at double size for a clean outline.
     size = 64
@@ -109,8 +90,10 @@ def build():
     for i,(name,fn,dims) in enumerate([('boatside-stall',canopy,(3.3,2.74,1.62)),('hatching-pen',nursery,(2.7,.72,2.12)),('sale-board',board,(2.16,2.5,.34)),('pilots-table',reading,(1.63,1.95,1.48))]):
         w,h,d=dims;tex='obj/blocking/market/'+SIGNS[int(i==3)][0]+'.ktx2'
         export('market',name,fn,lambda m:m.box(0,-.1,0,w,h,d,WOOD),tex,BuildingSurface(),always_lods=True)
-    for name,sym,base in [('reed','reed',(56,93,78)),('lantern','lamp',(123,69,52)),('floodgate','gate',(57,74,104))]:
-        card(name,sym,base).save(ui/(name+'.png'))
+    import riverprints
+    for name,paint in (("reed",riverprints.reed),("lantern",riverprints.lantern),
+                       ("floodgate",riverprints.floodgate),("tide",riverprints.tide)):
+        paint().save(ui/(name+'.png'))
     for i,(name,sym) in enumerate([('wick-egg','seal'),('wick-otter','reed'),('feed-pouch','parcel'),('reed-pannier','bridge'),('quay-pennant','rank'),('sillback','gate'),('release','key'),('lantern-blessing','lamp'),('name-tag','quill'),('tide-stone','wheel')]):
         icon = wick_egg() if name == 'wick-egg' else emblem(sym,[(48,73,69),(76,58,68),(104,70,48)][i%3],(237,203,139),32)
         icon.save(icons/(name+'.png'))

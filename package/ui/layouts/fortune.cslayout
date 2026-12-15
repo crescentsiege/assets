@@ -110,7 +110,7 @@ mode = "push"
 kind = "image"
 id = ""
 rect = [0, 0, 150, 150]
-texture = "ui/market/reed.ktx2"
+texture = "ui/market/tide.ktx2"
 uv = [0, 0, 256, 256]
 
 [[root.children.children]]
@@ -123,7 +123,7 @@ mode = "push"
 kind = "image"
 id = ""
 rect = [0, 0, 150, 150]
-texture = "ui/market/lantern.ktx2"
+texture = "ui/market/tide.ktx2"
 uv = [0, 0, 256, 256]
 
 [[root.children.children]]
@@ -136,7 +136,7 @@ mode = "push"
 kind = "image"
 id = ""
 rect = [0, 0, 150, 150]
-texture = "ui/market/floodgate.ktx2"
+texture = "ui/market/tide.ktx2"
 uv = [0, 0, 256, 256]
 
 [[root.children.children]]
@@ -144,7 +144,7 @@ kind = "text"
 id = "str_hint"
 rect = [52, 244, 582, 270]
 font = { role = "ui", size = 14 }
-text = { literal = "Choose a card." }
+text = { literal = "Choose a card, then continue." }
 colour = 4294110427
 align = "left"
 valign = "middle"
@@ -171,8 +171,19 @@ single_line = true
 kind = "image"
 id = "img_card_flying"
 rect = [218, 65, 411, 258]
-texture = "ui/market/reed.ktx2"
+texture = "ui/market/tide.ktx2"
 uv = [0, 0, 256, 256]
+
+[[root.children.children]]
+kind = "text"
+id = ""
+rect = [116, 273, 516, 299]
+font = { role = "ui", size = 14 }
+text = { literal = "Continue to read your fortune." }
+colour = 4292920466
+align = "centre"
+valign = "middle"
+single_line = true
 
 [[root.children]]
 kind = "window"
@@ -358,6 +369,17 @@ role = 0
 texture = "ui/skin/enamel.ktx2"
 uv = [234, 158, 292, 216]
 
+[[root.children.children]]
+kind = "text"
+id = ""
+rect = [28, 250, 233, 276]
+font = { role = "ui", size = 14 }
+text = { literal = "Continue to accept." }
+colour = 4292920466
+align = "centre"
+valign = "middle"
+single_line = true
+
 [[root.children]]
 kind = "image"
 id = "img_light"
@@ -409,7 +431,7 @@ kind = "text"
 id = "label"
 rect = [1, 0, 125, 37]
 font = { role = "ui", size = 11 }
-text = { literal = "Turn card" }
+text = { literal = "Continue" }
 colour = 4294110427
 align = "centre"
 valign = "middle"

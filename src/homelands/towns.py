@@ -96,6 +96,8 @@ def build(t):
         sweep(zone)
         from drywood import shade
         shade(zone,walk)
+        from badlands import thickets
+        thickets(zone,walk)
     close_band(walk, 18)
     if t in country.ROADS:
         # Close pockets between neighbouring trunks, walls and steep banks

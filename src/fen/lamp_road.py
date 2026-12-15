@@ -83,6 +83,8 @@ def build():
         "herbs":("decor/marsh",tuple(MARSH)),
         "chips":("decor/banks",tuple(STONES)),
     })
+    from hollows import windbreaks
+    windbreaks(out,walk)
     close_band(walk, 18)
     out.append(wall(1024, 18))
     (P/'zones/fen.zone.toml').write_text(with_waygates('fen', '\n'.join(out)))

@@ -1,4 +1,4 @@
-"""Fans of chipped chalk and marl around the work stations."""
+"""Fans of chipped chalk, marl, shingle and ore around the work stations."""
 from math import cos, sin, pi
 from pathlib import Path
 from random import Random
@@ -81,6 +81,8 @@ def fan(m,band,index):
 def build(zone):
     palette = {
         "chalkbank": [(173,162,138),(149,144,127),(126,119,105),(185,175,151)],
+        "copper": [(149,81,49),(83,69,64),(153,102,65),(65,105,82)],
+        "fen": [(108,114,101),(129,127,105),(99,100,89),(140,141,122)],
         "sedge": [(135,132,112),(116,116,98),(151,143,123),(112,105,94)],
     }
     group = zone+"-spalls"

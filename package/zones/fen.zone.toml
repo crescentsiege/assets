@@ -16639,10 +16639,10 @@ rotation = [0.0,0.39073113,0.0,0.92050485]
 scale = [1.032,1.032,1.032]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [272.25, 4.48309, 262.7]
+shape = "obj/decor/fen-spalls/fan-1-3.glb"
+position = [272.25, 4.47185, 262.7]
 rotation = [0.0,0.93041757,0.0,0.36650123]
-scale = [0.977,0.977,0.977]
+scale = [0.2834,0.2834,0.2834]
 
 [[objects]]
 shape = "obj/decor/thickets/brier.glb"
@@ -16657,10 +16657,10 @@ rotation = [0.0,0.00872654,0.0,0.99996192]
 scale = [1.357,1.357,1.357]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [268.82, 4.73371, 266.35]
+shape = "obj/decor/fen-spalls/fan-1-3.glb"
+position = [268.82, 4.72222, 266.35]
 rotation = [0.0,0.96126170,0.0,-0.27563736]
-scale = [0.782,0.782,0.782]
+scale = [0.2267,0.2267,0.2267]
 
 [[objects]]
 shape = "obj/decor/thickets/broom.glb"
@@ -16675,10 +16675,10 @@ rotation = [0.0,0.55919290,0.0,0.82903757]
 scale = [1.282,1.282,1.282]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [268.42, 4.82332, 268.64]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [268.42, 4.81240, 268.64]
 rotation = [0.0,0.72537437,0.0,0.68835458]
-scale = [0.888,0.888,0.888]
+scale = [0.2487,0.2487,0.2487]
 
 [[objects]]
 shape = "obj/decor/thickets/broom.glb"
@@ -16693,10 +16693,10 @@ rotation = [0.0,0.97814760,0.0,-0.20791169]
 scale = [0.859,0.859,0.859]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [270.67, 4.84168, 271.57]
+shape = "obj/decor/fen-spalls/fan-1-2.glb"
+position = [270.67, 4.83066, 271.57]
 rotation = [0.0,0.46947156,0.0,0.88294759]
-scale = [1.039,1.039,1.039]
+scale = [0.3014,0.3014,0.3014]
 
 [[objects]]
 shape = "obj/decor/thickets/berry-mound.glb"
@@ -16711,34 +16711,34 @@ rotation = [0.0,0.05233596,0.0,-0.99862953]
 scale = [1.093,1.093,1.093]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [272.27, 4.90445, 274.5]
+shape = "obj/decor/fen-spalls/fan-2-1.glb"
+position = [272.27, 4.89294, 274.5]
 rotation = [0.0,0.76040597,0.0,-0.64944805]
-scale = [0.884,0.884,0.884]
+scale = [0.2475,0.2475,0.2475]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [273.48, 4.66820, 269.48]
+shape = "obj/decor/fen-spalls/fan-0-0.glb"
+position = [273.48, 4.65781, 269.48]
 rotation = [0.0,-0.06104854,0.0,0.99813480]
-scale = [1.027,1.027,1.027]
+scale = [0.3183,0.3183,0.3183]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [272.59, 4.78612, 271.8]
+shape = "obj/decor/fen-spalls/fan-1-3.glb"
+position = [272.59, 4.77462, 271.8]
 rotation = [0.0,0.23344536,0.0,0.97236992]
-scale = [0.946,0.946,0.946]
+scale = [0.2744,0.2744,0.2744]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [273.52, 4.85545, 274.21]
+shape = "obj/decor/fen-spalls/fan-2-3.glb"
+position = [273.52, 4.84398, 274.21]
 rotation = [0.0,-0.20791169,0.0,0.97814760]
-scale = [0.993,0.993,0.993]
+scale = [0.2781,0.2781,0.2781]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [273.39, 4.96887, 276.76]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [273.39, 4.95829, 276.76]
 rotation = [0.0,0.06975647,0.0,0.99756405]
-scale = [1.023,1.023,1.023]
+scale = [0.266,0.266,0.266]
 
 [[objects]]
 shape = "obj/decor/thickets/brook-hedge.glb"
@@ -16753,10 +16753,10 @@ rotation = [0.0,0.90258528,0.0,-0.43051110]
 scale = [1.202,1.202,1.202]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [281.32, 4.19390, 262.63]
+shape = "obj/decor/fen-spalls/fan-2-1.glb"
+position = [281.32, 4.18292, 262.63]
 rotation = [0.0,0.87881711,0.0,0.47715876]
-scale = [1.102,1.102,1.102]
+scale = [0.3086,0.3086,0.3086]
 
 [[objects]]
 shape = "obj/decor/thickets/bank-hedge.glb"
@@ -16771,10 +16771,10 @@ rotation = [0.0,0.42261826,0.0,-0.90630779]
 scale = [1.199,1.199,1.199]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [283.57, 4.24837, 265.38]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [283.57, 4.23737, 265.38]
 rotation = [0.0,0.22495105,0.0,0.97437006]
-scale = [1.046,1.046,1.046]
+scale = [0.272,0.272,0.272]
 
 [[objects]]
 shape = "obj/decor/thickets/ground-rose.glb"
@@ -16789,10 +16789,10 @@ rotation = [0.0,0.82903757,0.0,-0.55919290]
 scale = [1.074,1.074,1.074]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [282.14, 4.43650, 269.33]
+shape = "obj/decor/fen-spalls/fan-2-1.glb"
+position = [282.14, 4.42521, 269.33]
 rotation = [0.0,0.23344536,0.0,0.97236992]
-scale = [1.214,1.214,1.214]
+scale = [0.3399,0.3399,0.3399]
 
 [[objects]]
 shape = "obj/decor/thickets/gorse-arch.glb"
@@ -16807,10 +16807,10 @@ rotation = [0.0,0.89493436,0.0,-0.44619781]
 scale = [1.186,1.186,1.186]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [283.92, 4.56809, 272.86]
+shape = "obj/decor/fen-spalls/fan-3-2.glb"
+position = [283.92, 4.55669, 272.86]
 rotation = [0.0,0.50000000,0.0,-0.86602540]
-scale = [1.068,1.068,1.068]
+scale = [0.2776,0.2776,0.2776]
 
 [[objects]]
 shape = "obj/decor/thickets/brook-hedge.glb"
@@ -16825,34 +16825,34 @@ rotation = [0.0,0.09584575,0.0,0.99539620]
 scale = [1.335,1.335,1.335]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [281.51, 4.69089, 274.64]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [281.51, 4.67959, 274.64]
 rotation = [0.0,0.62932039,0.0,-0.77714596]
-scale = [1.22,1.22,1.22]
+scale = [0.3172,0.3172,0.3172]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [276.89, 4.57991, 269.85]
+shape = "obj/decor/fen-spalls/fan-0-0.glb"
+position = [276.89, 4.56893, 269.85]
 rotation = [0.0,0.05233596,0.0,0.99862953]
-scale = [0.801,0.801,0.801]
+scale = [0.2483,0.2483,0.2483]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [276.41, 4.67001, 271.72]
+shape = "obj/decor/fen-spalls/fan-1-1.glb"
+position = [276.41, 4.65854, 271.72]
 rotation = [0.0,-0.08715574,0.0,0.99619470]
-scale = [0.785,0.785,0.785]
+scale = [0.2277,0.2277,0.2277]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [277.38, 4.76910, 274.54]
+shape = "obj/decor/fen-spalls/fan-2-0.glb"
+position = [277.38, 4.75765, 274.54]
 rotation = [0.0,0.09584575,0.0,0.99539620]
-scale = [0.866,0.866,0.866]
+scale = [0.2426,0.2426,0.2426]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [277.09, 4.85375, 276.23]
+shape = "obj/decor/fen-spalls/fan-3-2.glb"
+position = [277.09, 4.84282, 276.23]
 rotation = [0.0,0.12186934,0.0,0.99254615]
-scale = [1.048,1.048,1.048]
+scale = [0.2725,0.2725,0.2725]
 
 [[objects]]
 shape = "obj/blocking/roadwork/tile-hod.glb"
@@ -16897,10 +16897,10 @@ rotation = [0.0,0.07845910,0.0,-0.99691733]
 scale = [0.867,0.867,0.867]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [295.67, 3.82508, 254.83]
+shape = "obj/decor/fen-spalls/fan-2-0.glb"
+position = [295.67, 3.81445, 254.83]
 rotation = [0.0,0.84339145,0.0,-0.53729961]
-scale = [0.914,0.914,0.914]
+scale = [0.256,0.256,0.256]
 
 [[objects]]
 shape = "obj/decor/thickets/ground-rose.glb"
@@ -16915,10 +16915,10 @@ rotation = [0.0,0.99813480,0.0,-0.06104854]
 scale = [1.304,1.304,1.304]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [298.69, 3.87096, 255.3]
+shape = "obj/decor/fen-spalls/fan-1-3.glb"
+position = [298.69, 3.86075, 255.3]
 rotation = [0.0,0.52249856,0.0,0.85264016]
-scale = [1.343,1.343,1.343]
+scale = [0.3896,0.3896,0.3896]
 
 [[objects]]
 shape = "obj/decor/thickets/berry-mound.glb"
@@ -16933,10 +16933,10 @@ rotation = [0.0,0.93969262,0.0,0.34202014]
 scale = [0.942,0.942,0.942]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [302.63, 3.89888, 253.37]
+shape = "obj/decor/fen-spalls/fan-0-2.glb"
+position = [302.63, 3.88870, 253.37]
 rotation = [0.0,0.35020738,0.0,-0.93667219]
-scale = [0.948,0.948,0.948]
+scale = [0.2938,0.2938,0.2938]
 
 [[objects]]
 shape = "obj/decor/thickets/broom.glb"
@@ -16951,10 +16951,10 @@ rotation = [0.0,0.43837115,0.0,-0.89879405]
 scale = [1.134,1.134,1.134]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [304.26, 4.05289, 257.52]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [304.26, 4.04186, 257.52]
 rotation = [0.0,0.53729961,0.0,-0.84339145]
-scale = [1.075,1.075,1.075]
+scale = [0.3011,0.3011,0.3011]
 
 [[objects]]
 shape = "obj/decor/thickets/berry-mound.glb"
@@ -16969,34 +16969,34 @@ rotation = [0.0,0.87035570,0.0,-0.49242356]
 scale = [1.271,1.271,1.271]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [307.65, 4.14040, 256.84]
+shape = "obj/decor/fen-spalls/fan-3-1.glb"
+position = [307.65, 4.12994, 256.84]
 rotation = [0.0,0.87461971,0.0,0.48480962]
-scale = [0.896,0.896,0.896]
+scale = [0.2331,0.2331,0.2331]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [303.04, 3.90740, 253.3]
+shape = "obj/decor/fen-spalls/fan-0-2.glb"
+position = [303.04, 3.89739, 253.3]
 rotation = [0.0,0.50753836,0.0,0.86162916]
-scale = [1.129,1.129,1.129]
+scale = [0.3501,0.3501,0.3501]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [305.56, 3.99068, 253.8]
+shape = "obj/decor/fen-spalls/fan-1-0.glb"
+position = [305.56, 3.97959, 253.8]
 rotation = [0.0,0.73135370,0.0,0.68199836]
-scale = [0.771,0.771,0.771]
+scale = [0.2236,0.2236,0.2236]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [307.48, 4.04847, 253.53]
+shape = "obj/decor/fen-spalls/fan-2-3.glb"
+position = [307.48, 4.03798, 253.53]
 rotation = [0.0,0.61566148,0.0,0.78801075]
-scale = [0.84,0.84,0.84]
+scale = [0.2351,0.2351,0.2351]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [308.78, 4.11248, 254.19]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [308.78, 4.10182, 254.19]
 rotation = [0.0,0.49242356,0.0,0.87035570]
-scale = [0.704,0.704,0.704]
+scale = [0.1829,0.1829,0.1829]
 
 [[objects]]
 shape = "obj/decor/thickets/brier.glb"
@@ -17011,10 +17011,10 @@ rotation = [0.0,0.56640624,0.0,0.82412619]
 scale = [1.185,1.185,1.185]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [299.02, 3.66554, 243.42]
+shape = "obj/decor/fen-spalls/fan-2-0.glb"
+position = [299.02, 3.65537, 243.42]
 rotation = [0.0,0.96363045,0.0,-0.26723838]
-scale = [0.953,0.953,0.953]
+scale = [0.2669,0.2669,0.2669]
 
 [[objects]]
 shape = "obj/decor/thickets/berry-mound.glb"
@@ -17029,10 +17029,10 @@ rotation = [0.0,0.23344536,0.0,-0.97236992]
 scale = [1.367,1.367,1.367]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [300.93, 3.71462, 244.95]
+shape = "obj/decor/fen-spalls/fan-1-2.glb"
+position = [300.93, 3.70458, 244.95]
 rotation = [0.0,0.01745241,0.0,0.99984770]
-scale = [1.0,1.0,1.0]
+scale = [0.2901,0.2901,0.2901]
 
 [[objects]]
 shape = "obj/decor/thickets/brier.glb"
@@ -17047,10 +17047,10 @@ rotation = [0.0,0.99254615,0.0,-0.12186934]
 scale = [0.972,0.972,0.972]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [304.76, 3.78926, 242.52]
+shape = "obj/decor/fen-spalls/fan-2-0.glb"
+position = [304.76, 3.77899, 242.52]
 rotation = [0.0,0.25038000,0.0,-0.96814764]
-scale = [0.988,0.988,0.988]
+scale = [0.2766,0.2766,0.2766]
 
 [[objects]]
 shape = "obj/decor/thickets/brook-hedge.glb"
@@ -17065,10 +17065,10 @@ rotation = [0.0,0.70090926,0.0,-0.71325045]
 scale = [1.383,1.383,1.383]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [308.5, 3.93403, 244.47]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [308.5, 3.92328, 244.47]
 rotation = [0.0,0.77714596,0.0,0.62932039]
-scale = [1.379,1.379,1.379]
+scale = [0.3584,0.3584,0.3584]
 
 [[objects]]
 shape = "obj/decor/thickets/broom.glb"
@@ -17083,34 +17083,34 @@ rotation = [0.0,0.43051110,0.0,-0.90258528]
 scale = [1.388,1.388,1.388]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [310.91, 4.03070, 244.17]
+shape = "obj/decor/fen-spalls/fan-3-2.glb"
+position = [310.91, 4.01989, 244.17]
 rotation = [0.0,0.83867057,0.0,-0.54463904]
-scale = [0.888,0.888,0.888]
+scale = [0.2308,0.2308,0.2308]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [304.36, 3.85234, 248.81]
+shape = "obj/decor/fen-spalls/fan-0-3.glb"
+position = [304.36, 3.84190, 248.81]
 rotation = [0.0,0.62932039,0.0,0.77714596]
-scale = [1.114,1.114,1.114]
+scale = [0.3453,0.3453,0.3453]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [306.72, 3.95276, 250.27]
+shape = "obj/decor/fen-spalls/fan-1-1.glb"
+position = [306.72, 3.94236, 250.27]
 rotation = [0.0,0.41469324,0.0,0.90996127]
-scale = [0.769,0.769,0.769]
+scale = [0.2229,0.2229,0.2229]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [308.06, 4.00510, 250.5]
+shape = "obj/decor/fen-spalls/fan-2-0.glb"
+position = [308.06, 3.99396, 250.5]
 rotation = [0.0,0.37460659,0.0,0.92718385]
-scale = [1.1,1.1,1.1]
+scale = [0.3079,0.3079,0.3079]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [310.47, 4.10675, 250.77]
+shape = "obj/decor/fen-spalls/fan-3-2.glb"
+position = [310.47, 4.09598, 250.77]
 rotation = [0.0,0.70710678,0.0,0.70710678]
-scale = [1.11,1.11,1.11]
+scale = [0.2887,0.2887,0.2887]
 
 [[objects]]
 shape = "obj/blocking/copse/heather-slab.glb"
@@ -17149,10 +17149,10 @@ rotation = [0.0,0.46174861,0.0,0.88701083]
 scale = [0.874,0.874,0.874]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [283.95, 5.08624, 282.64]
+shape = "obj/decor/fen-spalls/fan-2-3.glb"
+position = [283.95, 5.07458, 282.64]
 rotation = [0.0,0.99965732,0.0,-0.02617695]
-scale = [1.176,1.176,1.176]
+scale = [0.3292,0.3292,0.3292]
 
 [[objects]]
 shape = "obj/decor/thickets/billows.glb"
@@ -17167,10 +17167,10 @@ rotation = [0.0,0.98480775,0.0,-0.17364818]
 scale = [0.773,0.773,0.773]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [282.85, 4.86293, 278.41]
+shape = "obj/decor/fen-spalls/fan-0-0.glb"
+position = [282.85, 4.85235, 278.41]
 rotation = [0.0,0.98628560,0.0,0.16504761]
-scale = [1.119,1.119,1.119]
+scale = [0.3468,0.3468,0.3468]
 
 [[objects]]
 shape = "obj/decor/thickets/gorse-arch.glb"
@@ -17185,10 +17185,10 @@ rotation = [0.0,0.97437006,0.0,-0.22495105]
 scale = [1.127,1.127,1.127]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [285.72, 4.75289, 276.91]
+shape = "obj/decor/fen-spalls/fan-1-1.glb"
+position = [285.72, 4.74182, 276.91]
 rotation = [0.0,0.93358043,0.0,0.35836795]
-scale = [0.999,0.999,0.999]
+scale = [0.2897,0.2897,0.2897]
 
 [[objects]]
 shape = "obj/decor/thickets/gorse-arch.glb"
@@ -17203,10 +17203,10 @@ rotation = [0.0,0.74314483,0.0,0.66913061]
 scale = [1.276,1.276,1.276]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [287.34, 4.58350, 273.9]
+shape = "obj/decor/fen-spalls/fan-2-0.glb"
+position = [287.34, 4.57223, 273.9]
 rotation = [0.0,0.06104854,0.0,-0.99813480]
-scale = [0.855,0.855,0.855]
+scale = [0.2395,0.2395,0.2395]
 
 [[objects]]
 shape = "obj/decor/thickets/brier.glb"
@@ -17221,34 +17221,34 @@ rotation = [0.0,0.68835458,0.0,-0.72537437]
 scale = [0.921,0.921,0.921]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [290.43, 4.48017, 272.13]
+shape = "obj/decor/fen-spalls/fan-3-2.glb"
+position = [290.43, 4.46883, 272.13]
 rotation = [0.0,0.53729961,0.0,-0.84339145]
-scale = [0.977,0.977,0.977]
+scale = [0.2541,0.2541,0.2541]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [283.74, 4.65053, 274.5]
+shape = "obj/decor/fen-spalls/fan-0-0.glb"
+position = [283.74, 4.63958, 274.5]
 rotation = [0.0,0.94264149,0.0,0.33380686]
-scale = [0.951,0.951,0.951]
+scale = [0.2947,0.2947,0.2947]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [285.61, 4.53375, 272.58]
+shape = "obj/decor/fen-spalls/fan-1-3.glb"
+position = [285.61, 4.52276, 272.58]
 rotation = [0.0,0.90630779,0.0,0.42261826]
-scale = [0.811,0.811,0.811]
+scale = [0.2352,0.2352,0.2352]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [287.58, 4.46141, 271.46]
+shape = "obj/decor/fen-spalls/fan-2-0.glb"
+position = [287.58, 4.45073, 271.46]
 rotation = [0.0,0.90630779,0.0,0.42261826]
-scale = [0.747,0.747,0.747]
+scale = [0.2092,0.2092,0.2092]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [287.92, 4.34306, 268.97]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [287.92, 4.33172, 268.97]
 rotation = [0.0,0.99254615,0.0,0.12186934]
-scale = [0.788,0.788,0.788]
+scale = [0.2048,0.2048,0.2048]
 
 [[objects]]
 shape = "obj/decor/thickets/broom.glb"
@@ -17263,10 +17263,10 @@ rotation = [0.0,0.69465837,0.0,-0.71933980]
 scale = [1.114,1.114,1.114]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [273.91, 4.89748, 275.45]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [273.91, 4.88591, 275.45]
 rotation = [0.0,0.39073113,0.0,0.92050485]
-scale = [0.969,0.969,0.969]
+scale = [0.2712,0.2712,0.2712]
 
 [[objects]]
 shape = "obj/decor/thickets/broom.glb"
@@ -17281,10 +17281,10 @@ rotation = [0.0,0.43837115,0.0,0.89879405]
 scale = [1.167,1.167,1.167]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [275.87, 4.80364, 274.49]
+shape = "obj/decor/fen-spalls/fan-1-2.glb"
+position = [275.87, 4.79230, 274.49]
 rotation = [0.0,0.49242356,0.0,-0.87035570]
-scale = [1.08,1.08,1.08]
+scale = [0.3132,0.3132,0.3132]
 
 [[objects]]
 shape = "obj/decor/thickets/ground-rose.glb"
@@ -17299,10 +17299,10 @@ rotation = [0.0,0.40673664,0.0,-0.91354546]
 scale = [1.174,1.174,1.174]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [277.25, 4.61888, 271.03]
+shape = "obj/decor/fen-spalls/fan-1-2.glb"
+position = [277.25, 4.60769, 271.03]
 rotation = [0.0,0.36650123,0.0,0.93041757]
-scale = [1.282,1.282,1.282]
+scale = [0.3719,0.3719,0.3719]
 
 [[objects]]
 shape = "obj/decor/thickets/ground-rose.glb"
@@ -17317,10 +17317,10 @@ rotation = [0.0,0.90996127,0.0,0.41469324]
 scale = [0.87,0.87,0.87]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [279.71, 4.44990, 268.42]
+shape = "obj/decor/fen-spalls/fan-2-1.glb"
+position = [279.71, 4.43861, 268.42]
 rotation = [0.0,0.63607822,0.0,0.77162458]
-scale = [1.147,1.147,1.147]
+scale = [0.3211,0.3211,0.3211]
 
 [[objects]]
 shape = "obj/decor/thickets/brier.glb"
@@ -17335,34 +17335,34 @@ rotation = [0.0,0.48480962,0.0,-0.87461971]
 scale = [0.84,0.84,0.84]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [280.94, 4.28520, 264.93]
+shape = "obj/decor/fen-spalls/fan-3-1.glb"
+position = [280.94, 4.27515, 264.93]
 rotation = [0.0,0.55193699,0.0,-0.83388582]
-scale = [0.879,0.879,0.879]
+scale = [0.2286,0.2286,0.2286]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [281.46, 4.61371, 273.0]
+shape = "obj/decor/fen-spalls/fan-0-2.glb"
+position = [281.46, 4.60322, 273.0]
 rotation = [0.0,0.92718385,0.0,0.37460659]
-scale = [0.74,0.74,0.74]
+scale = [0.2293,0.2293,0.2293]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [282.34, 4.48267, 270.47]
+shape = "obj/decor/fen-spalls/fan-1-3.glb"
+position = [282.34, 4.47193, 270.47]
 rotation = [0.0,0.99026807,0.0,0.13917310]
-scale = [0.725,0.725,0.725]
+scale = [0.2102,0.2102,0.2102]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [283.02, 4.39870, 268.82]
+shape = "obj/decor/fen-spalls/fan-2-0.glb"
+position = [283.02, 4.38774, 268.82]
 rotation = [0.0,0.89879405,0.0,0.43837115]
-scale = [0.836,0.836,0.836]
+scale = [0.2341,0.2341,0.2341]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [284.64, 4.30566, 267.24]
+shape = "obj/decor/fen-spalls/fan-3-0.glb"
+position = [284.64, 4.29469, 267.24]
 rotation = [0.0,0.95881973,0.0,0.28401534]
-scale = [0.765,0.765,0.765]
+scale = [0.1988,0.1988,0.1988]
 
 [[objects]]
 shape = "obj/blocking/copse/heather-slab.glb"
@@ -17401,10 +17401,10 @@ rotation = [0.0,0.40673664,0.0,-0.91354546]
 scale = [0.941,0.941,0.941]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [320.22, 10.24561, 368.28]
+shape = "obj/decor/fen-spalls/fan-1-2.glb"
+position = [320.22, 10.23300, 368.28]
 rotation = [0.0,0.34202014,0.0,-0.93969262]
-scale = [1.271,1.271,1.271]
+scale = [0.3685,0.3685,0.3685]
 
 [[objects]]
 shape = "obj/decor/thickets/berry-mound.glb"
@@ -17419,10 +17419,10 @@ rotation = [0.0,0.67559021,0.0,-0.73727734]
 scale = [0.857,0.857,0.857]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [320.09, 10.36487, 370.64]
+shape = "obj/decor/fen-spalls/fan-1-1.glb"
+position = [320.09, 10.35252, 370.64]
 rotation = [0.0,0.80901699,0.0,0.58778525]
-scale = [1.31,1.31,1.31]
+scale = [0.38,0.38,0.38]
 
 [[objects]]
 shape = "obj/decor/thickets/billows.glb"
@@ -17437,10 +17437,10 @@ rotation = [0.0,0.83388582,0.0,0.55193699]
 scale = [0.835,0.835,0.835]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [322.11, 10.38207, 374.04]
+shape = "obj/decor/fen-spalls/fan-1-3.glb"
+position = [322.11, 10.36994, 374.04]
 rotation = [0.0,0.75470958,0.0,0.65605903]
-scale = [0.995,0.995,0.995]
+scale = [0.2885,0.2885,0.2885]
 
 [[objects]]
 shape = "obj/decor/thickets/brier.glb"
@@ -17455,10 +17455,10 @@ rotation = [0.0,0.58778525,0.0,-0.80901699]
 scale = [1.251,1.251,1.251]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [324.57, 10.29806, 375.84]
+shape = "obj/decor/fen-spalls/fan-2-1.glb"
+position = [324.57, 10.28606, 375.84]
 rotation = [0.0,0.85264016,0.0,-0.52249856]
-scale = [1.202,1.202,1.202]
+scale = [0.3366,0.3366,0.3366]
 
 [[objects]]
 shape = "obj/decor/thickets/brook-hedge.glb"
@@ -17473,34 +17473,34 @@ rotation = [0.0,0.59482279,0.0,-0.80385686]
 scale = [1.151,1.151,1.151]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [327.02, 10.20573, 377.33]
+shape = "obj/decor/fen-spalls/fan-2-1.glb"
+position = [327.02, 10.19570, 377.33]
 rotation = [0.0,0.59482279,0.0,-0.80385686]
-scale = [0.901,0.901,0.901]
+scale = [0.2522,0.2522,0.2522]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [325.35, 10.08270, 372.21]
+shape = "obj/decor/fen-spalls/fan-0-2.glb"
+position = [325.35, 10.07372, 372.21]
 rotation = [0.0,0.10452846,0.0,0.99452190]
-scale = [1.078,1.078,1.078]
+scale = [0.3341,0.3341,0.3341]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [327.47, 10.03962, 374.0]
+shape = "obj/decor/fen-spalls/fan-1-3.glb"
+position = [327.47, 10.02721, 374.0]
 rotation = [0.0,0.14780941,0.0,0.98901586]
-scale = [1.06,1.06,1.06]
+scale = [0.3073,0.3073,0.3073]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [327.54, 10.08195, 375.88]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [327.54, 10.07656, 375.88]
 rotation = [0.0,0.38268343,0.0,0.92387953]
-scale = [1.106,1.106,1.106]
+scale = [0.3097,0.3097,0.3097]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [328.96, 10.07747, 377.51]
+shape = "obj/decor/fen-spalls/fan-3-1.glb"
+position = [328.96, 10.06858, 377.51]
 rotation = [0.0,0.17364818,0.0,0.98480775]
-scale = [0.909,0.909,0.909]
+scale = [0.2363,0.2363,0.2363]
 
 [[objects]]
 shape = "obj/decor/thickets/brier.glb"
@@ -17515,10 +17515,10 @@ rotation = [0.0,0.90630779,0.0,-0.42261826]
 scale = [1.067,1.067,1.067]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [329.55, 9.62803, 362.32]
+shape = "obj/decor/fen-spalls/fan-2-3.glb"
+position = [329.55, 9.61571, 362.32]
 rotation = [0.0,0.52991926,0.0,-0.84804810]
-scale = [0.797,0.797,0.797]
+scale = [0.2232,0.2232,0.2232]
 
 [[objects]]
 shape = "obj/decor/thickets/billows.glb"
@@ -17533,10 +17533,10 @@ rotation = [0.0,0.93667219,0.0,-0.35020738]
 scale = [0.79,0.79,0.79]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [330.33, 9.70496, 365.98]
+shape = "obj/decor/fen-spalls/fan-1-3.glb"
+position = [330.33, 9.69279, 365.98]
 rotation = [0.0,0.33380686,0.0,0.94264149]
-scale = [1.329,1.329,1.329]
+scale = [0.3854,0.3854,0.3854]
 
 [[objects]]
 shape = "obj/decor/thickets/billows.glb"
@@ -17551,10 +17551,10 @@ rotation = [0.0,0.52991926,0.0,0.84804810]
 scale = [0.961,0.961,0.961]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [334.98, 9.50947, 366.67]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [334.98, 9.49725, 366.67]
 rotation = [0.0,0.99452190,0.0,-0.10452846]
-scale = [0.829,0.829,0.829]
+scale = [0.2155,0.2155,0.2155]
 
 [[objects]]
 shape = "obj/decor/thickets/brier.glb"
@@ -17569,10 +17569,10 @@ rotation = [0.0,0.90996127,0.0,0.41469324]
 scale = [0.808,0.808,0.808]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [334.43, 9.63273, 370.15]
+shape = "obj/decor/fen-spalls/fan-3-0.glb"
+position = [334.43, 9.62063, 370.15]
 rotation = [0.0,0.99813480,0.0,0.06104854]
-scale = [1.332,1.332,1.332]
+scale = [0.3464,0.3464,0.3464]
 
 [[objects]]
 shape = "obj/decor/thickets/broom.glb"
@@ -17587,34 +17587,34 @@ rotation = [0.0,0.49242356,0.0,-0.87035570]
 scale = [1.096,1.096,1.096]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [335.34, 9.65291, 372.53]
+shape = "obj/decor/fen-spalls/fan-3-1.glb"
+position = [335.34, 9.64025, 372.53]
 rotation = [0.0,0.04361939,0.0,-0.99904822]
-scale = [0.861,0.861,0.861]
+scale = [0.2238,0.2238,0.2238]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [329.29, 9.87677, 370.52]
+shape = "obj/decor/fen-spalls/fan-0-1.glb"
+position = [329.29, 9.86388, 370.52]
 rotation = [0.0,0.09584575,0.0,0.99539620]
-scale = [1.117,1.117,1.117]
+scale = [0.3463,0.3463,0.3463]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [330.8, 9.83723, 371.57]
+shape = "obj/decor/fen-spalls/fan-1-3.glb"
+position = [330.8, 9.82458, 371.57]
 rotation = [0.0,0.17364818,0.0,0.98480775]
-scale = [1.136,1.136,1.136]
+scale = [0.3294,0.3294,0.3294]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [331.17, 9.88574, 374.19]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [331.17, 9.87333, 374.19]
 rotation = [0.0,0.06975647,0.0,0.99756405]
-scale = [0.848,0.848,0.848]
+scale = [0.2373,0.2373,0.2373]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [332.37, 9.87533, 376.01]
+shape = "obj/decor/fen-spalls/fan-3-0.glb"
+position = [332.37, 9.86336, 376.01]
 rotation = [0.0,0.18223553,0.0,0.98325491]
-scale = [1.062,1.062,1.062]
+scale = [0.2761,0.2761,0.2761]
 
 [[objects]]
 shape = "obj/blocking/roadwork/folded-bolts.glb"
@@ -17641,10 +17641,10 @@ rotation = [0.0,0.86162916,0.0,0.50753836]
 scale = [1.173,1.173,1.173]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [352.21, 8.40309, 355.81]
+shape = "obj/decor/fen-spalls/fan-0-0.glb"
+position = [352.21, 8.39169, 355.81]
 rotation = [0.0,0.95630476,0.0,0.29237170]
-scale = [0.899,0.899,0.899]
+scale = [0.2787,0.2787,0.2787]
 
 [[objects]]
 shape = "obj/decor/thickets/billows.glb"
@@ -17659,10 +17659,10 @@ rotation = [0.0,0.64278761,0.0,0.76604444]
 scale = [1.183,1.183,1.183]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [355.45, 8.30874, 357.07]
+shape = "obj/decor/fen-spalls/fan-1-2.glb"
+position = [355.45, 8.29740, 357.07]
 rotation = [0.0,0.24192190,0.0,-0.97029573]
-scale = [0.957,0.957,0.957]
+scale = [0.2776,0.2776,0.2776]
 
 [[objects]]
 shape = "obj/decor/thickets/berry-mound.glb"
@@ -17677,10 +17677,10 @@ rotation = [0.0,0.99813480,0.0,0.06104854]
 scale = [0.994,0.994,0.994]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [357.63, 8.18295, 355.04]
+shape = "obj/decor/fen-spalls/fan-1-3.glb"
+position = [357.63, 8.17163, 355.04]
 rotation = [0.0,0.99254615,0.0,0.12186934]
-scale = [0.868,0.868,0.868]
+scale = [0.2516,0.2516,0.2516]
 
 [[objects]]
 shape = "obj/decor/thickets/gorse-arch.glb"
@@ -17695,34 +17695,34 @@ rotation = [0.0,0.81915204,0.0,-0.57357644]
 scale = [1.03,1.03,1.03]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [361.82, 8.07197, 355.91]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [361.82, 8.06038, 355.91]
 rotation = [0.0,0.49242356,0.0,-0.87035570]
-scale = [0.786,0.786,0.786]
+scale = [0.2044,0.2044,0.2044]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [355.0, 8.23767, 353.41]
+shape = "obj/decor/fen-spalls/fan-0-3.glb"
+position = [355.0, 8.22668, 353.41]
 rotation = [0.0,0.69465837,0.0,0.71933980]
-scale = [1.073,1.073,1.073]
+scale = [0.3326,0.3326,0.3326]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [357.64, 8.12290, 352.35]
+shape = "obj/decor/fen-spalls/fan-1-1.glb"
+position = [357.64, 8.11120, 352.35]
 rotation = [0.0,0.68835458,0.0,0.72537437]
-scale = [0.862,0.862,0.862]
+scale = [0.25,0.25,0.25]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [359.8, 8.05574, 352.36]
+shape = "obj/decor/fen-spalls/fan-2-0.glb"
+position = [359.8, 8.04437, 352.36]
 rotation = [0.0,0.80385686,0.0,0.59482279]
-scale = [1.135,1.135,1.135]
+scale = [0.3178,0.3178,0.3178]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [361.2, 8.02268, 352.72]
+shape = "obj/decor/fen-spalls/fan-3-0.glb"
+position = [361.2, 8.01144, 352.72]
 rotation = [0.0,0.90996127,0.0,0.41469324]
-scale = [0.946,0.946,0.946]
+scale = [0.2459,0.2459,0.2459]
 
 [[objects]]
 shape = "obj/decor/thickets/gorse-arch.glb"
@@ -17737,10 +17737,10 @@ rotation = [0.0,0.07845910,0.0,0.99691733]
 scale = [0.804,0.804,0.804]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [346.65, 8.39402, 346.89]
+shape = "obj/decor/fen-spalls/fan-2-0.glb"
+position = [346.65, 8.38166, 346.89]
 rotation = [0.0,0.77162458,0.0,0.63607822]
-scale = [1.073,1.073,1.073]
+scale = [0.3006,0.3006,0.3006]
 
 [[objects]]
 shape = "obj/decor/thickets/brier.glb"
@@ -17755,10 +17755,10 @@ rotation = [0.0,0.95371695,0.0,0.30070580]
 scale = [1.096,1.096,1.096]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [350.26, 8.23700, 346.02]
+shape = "obj/decor/fen-spalls/fan-1-0.glb"
+position = [350.26, 8.22505, 346.02]
 rotation = [0.0,0.52991926,0.0,-0.84804810]
-scale = [0.801,0.801,0.801]
+scale = [0.2322,0.2322,0.2322]
 
 [[objects]]
 shape = "obj/decor/thickets/berry-mound.glb"
@@ -17773,10 +17773,10 @@ rotation = [0.0,0.99619470,0.0,0.08715574]
 scale = [1.065,1.065,1.065]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [351.22, 8.15933, 344.12]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [351.22, 8.14765, 344.12]
 rotation = [0.0,0.88294759,0.0,-0.46947156]
-scale = [1.315,1.315,1.315]
+scale = [0.3683,0.3683,0.3683]
 
 [[objects]]
 shape = "obj/decor/thickets/bank-hedge.glb"
@@ -17791,10 +17791,10 @@ rotation = [0.0,0.42261826,0.0,-0.90630779]
 scale = [0.958,0.958,0.958]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [354.2, 8.03506, 342.73]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [354.2, 8.02892, 342.73]
 rotation = [0.0,0.93667219,0.0,0.35020738]
-scale = [1.183,1.183,1.183]
+scale = [0.3076,0.3076,0.3076]
 
 [[objects]]
 shape = "obj/decor/thickets/brier.glb"
@@ -17809,34 +17809,34 @@ rotation = [0.0,0.89100652,0.0,0.45399050]
 scale = [1.322,1.322,1.322]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [357.51, 8.04123, 341.81]
+shape = "obj/decor/fen-spalls/fan-3-2.glb"
+position = [357.51, 8.02117, 341.81]
 rotation = [0.0,0.76040597,0.0,0.64944805]
-scale = [0.993,0.993,0.993]
+scale = [0.2583,0.2583,0.2583]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [354.37, 8.17565, 349.7]
+shape = "obj/decor/fen-spalls/fan-0-3.glb"
+position = [354.37, 8.16440, 349.7]
 rotation = [0.0,0.68835458,0.0,0.72537437]
-scale = [0.748,0.748,0.748]
+scale = [0.2319,0.2319,0.2319]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [356.48, 8.09674, 349.33]
+shape = "obj/decor/fen-spalls/fan-1-3.glb"
+position = [356.48, 8.08505, 349.33]
 rotation = [0.0,0.74895572,0.0,0.66262005]
-scale = [0.84,0.84,0.84]
+scale = [0.2437,0.2437,0.2437]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [358.84, 7.99876, 348.02]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [358.84, 7.98747, 348.02]
 rotation = [0.0,0.70710678,0.0,0.70710678]
-scale = [0.731,0.731,0.731]
+scale = [0.2047,0.2047,0.2047]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [360.83, 7.95005, 348.35]
+shape = "obj/decor/fen-spalls/fan-3-0.glb"
+position = [360.83, 7.93861, 348.35]
 rotation = [0.0,0.77714596,0.0,0.62932039]
-scale = [1.013,1.013,1.013]
+scale = [0.2633,0.2633,0.2633]
 
 [[objects]]
 shape = "obj/blocking/roadwork/slatted-case.glb"
@@ -17863,10 +17863,10 @@ rotation = [0.0,0.13917310,0.0,0.99026807]
 scale = [0.854,0.854,0.854]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [335.53, 9.94923, 381.82]
+shape = "obj/decor/fen-spalls/fan-1-3.glb"
+position = [335.53, 9.93889, 381.82]
 rotation = [0.0,0.93969262,0.0,0.34202014]
-scale = [0.995,0.995,0.995]
+scale = [0.2885,0.2885,0.2885]
 
 [[objects]]
 shape = "obj/decor/thickets/ground-rose.glb"
@@ -17881,10 +17881,10 @@ rotation = [0.0,0.99904822,0.0,0.04361939]
 scale = [1.118,1.118,1.118]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [337.14, 9.72551, 378.82]
+shape = "obj/decor/fen-spalls/fan-1-0.glb"
+position = [337.14, 9.71266, 378.82]
 rotation = [0.0,0.69465837,0.0,-0.71933980]
-scale = [0.964,0.964,0.964]
+scale = [0.2796,0.2796,0.2796]
 
 [[objects]]
 shape = "obj/decor/thickets/brook-hedge.glb"
@@ -17899,10 +17899,10 @@ rotation = [0.0,0.52249856,0.0,-0.85264016]
 scale = [1.34,1.34,1.34]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [338.66, 9.61137, 377.02]
+shape = "obj/decor/fen-spalls/fan-2-0.glb"
+position = [338.66, 9.59882, 377.02]
 rotation = [0.0,0.09584575,0.0,0.99539620]
-scale = [1.275,1.275,1.275]
+scale = [0.357,0.357,0.357]
 
 [[objects]]
 shape = "obj/decor/thickets/berry-mound.glb"
@@ -17917,10 +17917,10 @@ rotation = [0.0,0.99965732,0.0,0.02617695]
 scale = [1.209,1.209,1.209]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [335.91, 9.66291, 373.96]
+shape = "obj/decor/fen-spalls/fan-1-3.glb"
+position = [335.91, 9.65097, 373.96]
 rotation = [0.0,0.64278761,0.0,0.76604444]
-scale = [1.093,1.093,1.093]
+scale = [0.3171,0.3171,0.3171]
 
 [[objects]]
 shape = "obj/decor/thickets/bank-hedge.glb"
@@ -17935,34 +17935,34 @@ rotation = [0.0,0.12186934,0.0,0.99254615]
 scale = [1.235,1.235,1.235]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [338.99, 9.40727, 369.91]
+shape = "obj/decor/fen-spalls/fan-3-0.glb"
+position = [338.99, 9.39504, 369.91]
 rotation = [0.0,0.78260816,0.0,-0.62251464]
-scale = [0.875,0.875,0.875]
+scale = [0.2275,0.2275,0.2275]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [334.32, 9.77191, 375.37]
+shape = "obj/decor/fen-spalls/fan-0-3.glb"
+position = [334.32, 9.75976, 375.37]
 rotation = [0.0,0.99756405,0.0,-0.06975647]
-scale = [0.899,0.899,0.899]
+scale = [0.2786,0.2786,0.2786]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [334.71, 9.70180, 373.28]
+shape = "obj/decor/fen-spalls/fan-1-3.glb"
+position = [334.71, 9.68917, 373.28]
 rotation = [0.0,0.98480775,0.0,0.17364818]
-scale = [0.746,0.746,0.746]
+scale = [0.2164,0.2164,0.2164]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [335.19, 9.62418, 371.17]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [335.19, 9.61184, 371.17]
 rotation = [0.0,0.99965732,0.0,-0.02617695]
-scale = [0.795,0.795,0.795]
+scale = [0.2226,0.2226,0.2226]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [335.17, 9.58077, 369.53]
+shape = "obj/decor/fen-spalls/fan-3-0.glb"
+position = [335.17, 9.56840, 369.53]
 rotation = [0.0,1.00000000,0.0,0.00000000]
-scale = [1.12,1.12,1.12]
+scale = [0.2913,0.2913,0.2913]
 
 [[objects]]
 shape = "obj/decor/thickets/berry-mound.glb"
@@ -17977,10 +17977,10 @@ rotation = [0.0,0.96814764,0.0,-0.25038000]
 scale = [1.229,1.229,1.229]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [325.69, 10.61359, 382.52]
+shape = "obj/decor/fen-spalls/fan-2-1.glb"
+position = [325.69, 10.60102, 382.52]
 rotation = [0.0,0.80901699,0.0,0.58778525]
-scale = [1.278,1.278,1.278]
+scale = [0.3578,0.3578,0.3578]
 
 [[objects]]
 shape = "obj/decor/thickets/berry-mound.glb"
@@ -17995,10 +17995,10 @@ rotation = [0.0,0.41469324,0.0,0.90996127]
 scale = [1.287,1.287,1.287]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [326.61, 10.36215, 379.44]
+shape = "obj/decor/fen-spalls/fan-1-1.glb"
+position = [326.61, 10.35096, 379.44]
 rotation = [0.0,0.15643447,0.0,-0.98768834]
-scale = [0.944,0.944,0.944]
+scale = [0.2738,0.2738,0.2738]
 
 [[objects]]
 shape = "obj/decor/thickets/berry-mound.glb"
@@ -18013,10 +18013,10 @@ rotation = [0.0,0.45399050,0.0,-0.89100652]
 scale = [1.307,1.307,1.307]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [326.17, 10.13371, 375.0]
+shape = "obj/decor/fen-spalls/fan-2-1.glb"
+position = [326.17, 10.12668, 375.0]
 rotation = [0.0,0.45399050,0.0,0.89100652]
-scale = [1.253,1.253,1.253]
+scale = [0.3509,0.3509,0.3509]
 
 [[objects]]
 shape = "obj/decor/thickets/brier.glb"
@@ -18031,10 +18031,10 @@ rotation = [0.0,0.74895572,0.0,-0.66262005]
 scale = [1.183,1.183,1.183]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [326.55, 10.03313, 372.14]
+shape = "obj/decor/fen-spalls/fan-2-1.glb"
+position = [326.55, 10.02063, 372.14]
 rotation = [0.0,0.58070296,0.0,-0.81411552]
-scale = [0.866,0.866,0.866]
+scale = [0.2424,0.2424,0.2424]
 
 [[objects]]
 shape = "obj/decor/thickets/billows.glb"
@@ -18049,34 +18049,34 @@ rotation = [0.0,0.92050485,0.0,-0.39073113]
 scale = [1.242,1.242,1.242]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [323.81, 10.06443, 369.14]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [323.81, 10.05604, 369.14]
 rotation = [0.0,0.99539620,0.0,-0.09584575]
-scale = [0.887,0.887,0.887]
+scale = [0.2305,0.2305,0.2305]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [330.52, 9.92055, 374.45]
+shape = "obj/decor/fen-spalls/fan-0-3.glb"
+position = [330.52, 9.90843, 374.45]
 rotation = [0.0,0.99539620,0.0,-0.09584575]
-scale = [0.812,0.812,0.812]
+scale = [0.2518,0.2518,0.2518]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [330.99, 9.86944, 373.19]
+shape = "obj/decor/fen-spalls/fan-1-0.glb"
+position = [330.99, 9.85661, 373.19]
 rotation = [0.0,0.98325491,0.0,-0.18223553]
-scale = [0.895,0.895,0.895]
+scale = [0.2595,0.2595,0.2595]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [330.6, 9.81945, 370.54]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [330.6, 9.80685, 370.54]
 rotation = [0.0,0.99996192,0.0,0.00872654]
-scale = [0.882,0.882,0.882]
+scale = [0.247,0.247,0.247]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [330.65, 9.77569, 368.99]
+shape = "obj/decor/fen-spalls/fan-3-2.glb"
+position = [330.65, 9.76296, 368.99]
 rotation = [0.0,0.99939083,0.0,0.03489950]
-scale = [0.731,0.731,0.731]
+scale = [0.1902,0.1902,0.1902]
 
 [[objects]]
 shape = "obj/blocking/copse/cairn-back.glb"
@@ -18115,10 +18115,10 @@ rotation = [0.0,0.80385686,0.0,-0.59482279]
 scale = [0.965,0.965,0.965]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [462.83, 11.22726, 416.36]
+shape = "obj/decor/fen-spalls/fan-1-3.glb"
+position = [462.83, 11.21461, 416.36]
 rotation = [0.0,0.30901699,0.0,-0.95105652]
-scale = [1.344,1.344,1.344]
+scale = [0.3899,0.3899,0.3899]
 
 [[objects]]
 shape = "obj/decor/thickets/ground-rose.glb"
@@ -18133,10 +18133,10 @@ rotation = [0.0,0.19080900,0.0,-0.98162718]
 scale = [1.144,1.144,1.144]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [465.33, 11.12815, 418.54]
+shape = "obj/decor/fen-spalls/fan-0-3.glb"
+position = [465.33, 11.11556, 418.54]
 rotation = [0.0,0.25038000,0.0,-0.96814764]
-scale = [1.139,1.139,1.139]
+scale = [0.353,0.353,0.353]
 
 [[objects]]
 shape = "obj/decor/thickets/ground-rose.glb"
@@ -18151,10 +18151,10 @@ rotation = [0.0,0.17364818,0.0,0.98480775]
 scale = [1.338,1.338,1.338]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [465.97, 10.97676, 422.38]
+shape = "obj/decor/fen-spalls/fan-2-3.glb"
+position = [465.97, 10.97307, 422.38]
 rotation = [0.0,0.99756405,0.0,0.06975647]
-scale = [1.255,1.255,1.255]
+scale = [0.3514,0.3514,0.3514]
 
 [[objects]]
 shape = "obj/decor/thickets/broom.glb"
@@ -18169,10 +18169,10 @@ rotation = [0.0,0.64944805,0.0,0.76040597]
 scale = [0.938,0.938,0.938]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [470.56, 10.98646, 420.66]
+shape = "obj/decor/fen-spalls/fan-1-2.glb"
+position = [470.56, 10.97368, 420.66]
 rotation = [0.0,0.35020738,0.0,-0.93667219]
-scale = [1.024,1.024,1.024]
+scale = [0.297,0.297,0.297]
 
 [[objects]]
 shape = "obj/decor/thickets/bank-hedge.glb"
@@ -18187,34 +18187,34 @@ rotation = [0.0,0.86602540,0.0,-0.50000000]
 scale = [0.828,0.828,0.828]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [473.15, 10.77315, 425.25]
+shape = "obj/decor/fen-spalls/fan-3-2.glb"
+position = [473.15, 10.76108, 425.25]
 rotation = [0.0,0.23344536,0.0,0.97236992]
-scale = [1.075,1.075,1.075]
+scale = [0.2794,0.2794,0.2794]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [469.93, 11.03562, 419.57]
+shape = "obj/decor/fen-spalls/fan-0-0.glb"
+position = [469.93, 11.02327, 419.57]
 rotation = [0.0,0.58778525,0.0,0.80901699]
-scale = [1.06,1.06,1.06]
+scale = [0.3286,0.3286,0.3286]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [471.11, 11.00618, 419.92]
+shape = "obj/decor/fen-spalls/fan-1-3.glb"
+position = [471.11, 10.99364, 419.92]
 rotation = [0.0,0.40673664,0.0,0.91354546]
-scale = [0.808,0.808,0.808]
+scale = [0.2345,0.2345,0.2345]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [474.06, 10.92146, 421.0]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [474.06, 10.90902, 421.0]
 rotation = [0.0,0.40673664,0.0,0.91354546]
-scale = [0.933,0.933,0.933]
+scale = [0.2613,0.2613,0.2613]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [475.11, 10.89593, 421.23]
+shape = "obj/decor/fen-spalls/fan-3-0.glb"
+position = [475.11, 10.88298, 421.23]
 rotation = [0.0,0.69465837,0.0,0.71933980]
-scale = [0.896,0.896,0.896]
+scale = [0.2329,0.2329,0.2329]
 
 [[objects]]
 shape = "obj/decor/thickets/bank-hedge.glb"
@@ -18229,10 +18229,10 @@ rotation = [0.0,0.85716730,0.0,-0.51503807]
 scale = [1.136,1.136,1.136]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [470.55, 11.37379, 408.89]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [470.55, 11.36052, 408.89]
 rotation = [0.0,0.38268343,0.0,-0.92387953]
-scale = [1.188,1.188,1.188]
+scale = [0.3327,0.3327,0.3327]
 
 [[objects]]
 shape = "obj/decor/thickets/bank-hedge.glb"
@@ -18247,10 +18247,10 @@ rotation = [0.0,0.64278761,0.0,-0.76604444]
 scale = [1.26,1.26,1.26]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [472.54, 11.24183, 412.25]
+shape = "obj/decor/fen-spalls/fan-1-1.glb"
+position = [472.54, 11.22931, 412.25]
 rotation = [0.0,0.98162718,0.0,0.19080900]
-scale = [1.38,1.38,1.38]
+scale = [0.4001,0.4001,0.4001]
 
 [[objects]]
 shape = "obj/decor/thickets/brier.glb"
@@ -18265,10 +18265,10 @@ rotation = [0.0,0.01745241,0.0,-0.99984770]
 scale = [0.812,0.812,0.812]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [476.1, 11.20880, 410.92]
+shape = "obj/decor/fen-spalls/fan-3-2.glb"
+position = [476.1, 11.19625, 410.92]
 rotation = [0.0,0.97437006,0.0,-0.22495105]
-scale = [0.961,0.961,0.961]
+scale = [0.2499,0.2499,0.2499]
 
 [[objects]]
 shape = "obj/decor/thickets/brook-hedge.glb"
@@ -18283,34 +18283,34 @@ rotation = [0.0,0.52991926,0.0,-0.84804810]
 scale = [1.051,1.051,1.051]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [478.09, 11.03591, 415.32]
+shape = "obj/decor/fen-spalls/fan-3-1.glb"
+position = [478.09, 11.02363, 415.32]
 rotation = [0.0,0.99539620,0.0,0.09584575]
-scale = [0.935,0.935,0.935]
+scale = [0.2431,0.2431,0.2431]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [471.6, 11.14131, 415.88]
+shape = "obj/decor/fen-spalls/fan-0-0.glb"
+position = [471.6, 11.12910, 415.88]
 rotation = [0.0,0.48480962,0.0,0.87461971]
-scale = [0.838,0.838,0.838]
+scale = [0.2597,0.2597,0.2597]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [473.88, 11.06262, 417.08]
+shape = "obj/decor/fen-spalls/fan-1-0.glb"
+position = [473.88, 11.05005, 417.08]
 rotation = [0.0,0.64278761,0.0,0.76604444]
-scale = [1.089,1.089,1.089]
+scale = [0.3159,0.3159,0.3159]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [475.45, 10.98724, 418.47]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [475.45, 10.97472, 418.47]
 rotation = [0.0,0.37460659,0.0,0.92718385]
-scale = [0.809,0.809,0.809]
+scale = [0.2264,0.2264,0.2264]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [476.4, 10.96184, 418.7]
+shape = "obj/decor/fen-spalls/fan-3-2.glb"
+position = [476.4, 10.94910, 418.7]
 rotation = [0.0,0.39073113,0.0,0.92050485]
-scale = [0.81,0.81,0.81]
+scale = [0.2105,0.2105,0.2105]
 
 [[objects]]
 shape = "obj/blocking/roadwork/linen-bales.glb"
@@ -18349,10 +18349,10 @@ rotation = [0.0,0.45399050,0.0,0.89100652]
 scale = [1.355,1.355,1.355]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [493.72, 10.71044, 405.07]
+shape = "obj/decor/fen-spalls/fan-1-1.glb"
+position = [493.72, 10.69823, 405.07]
 rotation = [0.0,0.46947156,0.0,-0.88294759]
-scale = [1.147,1.147,1.147]
+scale = [0.3326,0.3326,0.3326]
 
 [[objects]]
 shape = "obj/decor/thickets/gorse-arch.glb"
@@ -18367,10 +18367,10 @@ rotation = [0.0,0.36650123,0.0,-0.93041757]
 scale = [0.935,0.935,0.935]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [497.53, 10.53341, 403.4]
+shape = "obj/decor/fen-spalls/fan-1-1.glb"
+position = [497.53, 10.52044, 403.4]
 rotation = [0.0,0.77714596,0.0,-0.62932039]
-scale = [1.203,1.203,1.203]
+scale = [0.349,0.349,0.349]
 
 [[objects]]
 shape = "obj/decor/thickets/bank-hedge.glb"
@@ -18385,10 +18385,10 @@ rotation = [0.0,0.97629601,0.0,0.21643961]
 scale = [1.09,1.09,1.09]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [497.85, 10.52156, 400.62]
+shape = "obj/decor/fen-spalls/fan-0-3.glb"
+position = [497.85, 10.50943, 400.62]
 rotation = [0.0,0.71933980,0.0,0.69465837]
-scale = [0.984,0.984,0.984]
+scale = [0.3051,0.3051,0.3051]
 
 [[objects]]
 shape = "obj/decor/thickets/brook-hedge.glb"
@@ -18403,10 +18403,10 @@ rotation = [0.0,0.05233596,0.0,-0.99862953]
 scale = [0.83,0.83,0.83]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [500.43, 10.37437, 398.03]
+shape = "obj/decor/fen-spalls/fan-2-0.glb"
+position = [500.43, 10.37803, 398.03]
 rotation = [0.0,0.30070580,0.0,-0.95371695]
-scale = [1.092,1.092,1.092]
+scale = [0.3057,0.3057,0.3057]
 
 [[objects]]
 shape = "obj/decor/thickets/brier.glb"
@@ -18421,34 +18421,34 @@ rotation = [0.0,0.03489950,0.0,0.99939083]
 scale = [0.893,0.893,0.893]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [503.95, 10.33822, 398.54]
+shape = "obj/decor/fen-spalls/fan-3-1.glb"
+position = [503.95, 10.32608, 398.54]
 rotation = [0.0,0.73135370,0.0,0.68199836]
-scale = [1.036,1.036,1.036]
+scale = [0.2694,0.2694,0.2694]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [497.12, 10.56314, 398.73]
+shape = "obj/decor/fen-spalls/fan-0-3.glb"
+position = [497.12, 10.54963, 398.73]
 rotation = [0.0,0.96592583,0.0,0.25881905]
-scale = [0.948,0.948,0.948]
+scale = [0.2938,0.2938,0.2938]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [498.73, 10.46826, 396.92]
+shape = "obj/decor/fen-spalls/fan-1-1.glb"
+position = [498.73, 10.47406, 396.92]
 rotation = [0.0,0.97814760,0.0,0.20791169]
-scale = [0.923,0.923,0.923]
+scale = [0.2677,0.2677,0.2677]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [500.8, 10.45272, 395.41]
+shape = "obj/decor/fen-spalls/fan-2-3.glb"
+position = [500.8, 10.43876, 395.41]
 rotation = [0.0,0.87035570,0.0,0.49242356]
-scale = [0.985,0.985,0.985]
+scale = [0.2758,0.2758,0.2758]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [501.83, 10.50320, 393.31]
+shape = "obj/decor/fen-spalls/fan-3-0.glb"
+position = [501.83, 10.49210, 393.31]
 rotation = [0.0,0.97236992,0.0,0.23344536]
-scale = [0.881,0.881,0.881]
+scale = [0.2291,0.2291,0.2291]
 
 [[objects]]
 shape = "obj/decor/thickets/gorse-arch.glb"
@@ -18463,10 +18463,10 @@ rotation = [0.0,0.99539620,0.0,0.09584575]
 scale = [1.142,1.142,1.142]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [486.42, 11.11230, 397.86]
+shape = "obj/decor/fen-spalls/fan-2-0.glb"
+position = [486.42, 11.09952, 397.86]
 rotation = [0.0,0.90996127,0.0,-0.41469324]
-scale = [1.36,1.36,1.36]
+scale = [0.3808,0.3808,0.3808]
 
 [[objects]]
 shape = "obj/decor/thickets/bank-hedge.glb"
@@ -18481,10 +18481,10 @@ rotation = [0.0,0.98628560,0.0,0.16504761]
 scale = [0.924,0.924,0.924]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [489.23, 10.99940, 394.64]
+shape = "obj/decor/fen-spalls/fan-2-3.glb"
+position = [489.23, 10.98593, 394.64]
 rotation = [0.0,0.99144486,0.0,-0.13052619]
-scale = [1.094,1.094,1.094]
+scale = [0.3064,0.3064,0.3064]
 
 [[objects]]
 shape = "obj/decor/thickets/ground-rose.glb"
@@ -18499,10 +18499,10 @@ rotation = [0.0,0.66262005,0.0,-0.74895572]
 scale = [0.825,0.825,0.825]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [490.2, 10.95544, 391.95]
+shape = "obj/decor/fen-spalls/fan-2-1.glb"
+position = [490.2, 10.94298, 391.95]
 rotation = [0.0,0.05233596,0.0,-0.99862953]
-scale = [1.156,1.156,1.156]
+scale = [0.3238,0.3238,0.3238]
 
 [[objects]]
 shape = "obj/decor/thickets/brier.glb"
@@ -18517,10 +18517,10 @@ rotation = [0.0,0.73727734,0.0,-0.67559021]
 scale = [1.116,1.116,1.116]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [492.9, 10.82021, 390.3]
+shape = "obj/decor/fen-spalls/fan-3-0.glb"
+position = [492.9, 10.82420, 390.3]
 rotation = [0.0,0.92718385,0.0,0.37460659]
-scale = [1.033,1.033,1.033]
+scale = [0.2686,0.2686,0.2686]
 
 [[objects]]
 shape = "obj/decor/thickets/brook-hedge.glb"
@@ -18535,34 +18535,34 @@ rotation = [0.0,0.26723838,0.0,0.96363045]
 scale = [1.272,1.272,1.272]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [495.81, 10.80797, 388.96]
+shape = "obj/decor/fen-spalls/fan-3-1.glb"
+position = [495.81, 10.79532, 388.96]
 rotation = [0.0,0.92387953,0.0,-0.38268343]
-scale = [1.147,1.147,1.147]
+scale = [0.2982,0.2982,0.2982]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [495.51, 10.65511, 395.6]
+shape = "obj/decor/fen-spalls/fan-0-3.glb"
+position = [495.51, 10.64316, 395.6]
 rotation = [0.0,0.83388582,0.0,0.55193699]
-scale = [0.996,0.996,0.996]
+scale = [0.3088,0.3088,0.3088]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [496.65, 10.58645, 394.29]
+shape = "obj/decor/fen-spalls/fan-1-0.glb"
+position = [496.65, 10.58462, 394.29]
 rotation = [0.0,0.93969262,0.0,0.34202014]
-scale = [0.976,0.976,0.976]
+scale = [0.2831,0.2831,0.2831]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [497.44, 10.59224, 392.9]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [497.44, 10.58187, 392.9]
 rotation = [0.0,0.88701083,0.0,0.46174861]
-scale = [0.84,0.84,0.84]
+scale = [0.2351,0.2351,0.2351]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [498.67, 10.63575, 391.26]
+shape = "obj/decor/fen-spalls/fan-3-1.glb"
+position = [498.67, 10.62509, 391.26]
 rotation = [0.0,0.98480775,0.0,0.17364818]
-scale = [0.743,0.743,0.743]
+scale = [0.1932,0.1932,0.1932]
 
 [[objects]]
 shape = "obj/blocking/roadwork/dyers-jars.glb"
@@ -18607,10 +18607,10 @@ rotation = [0.0,0.01745241,0.0,0.99984770]
 scale = [1.075,1.075,1.075]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [479.53, 10.57401, 428.05]
+shape = "obj/decor/fen-spalls/fan-1-0.glb"
+position = [479.53, 10.56172, 428.05]
 rotation = [0.0,0.67559021,0.0,0.73727734]
-scale = [0.973,0.973,0.973]
+scale = [0.2821,0.2821,0.2821]
 
 [[objects]]
 shape = "obj/decor/thickets/brook-hedge.glb"
@@ -18625,10 +18625,10 @@ rotation = [0.0,0.31730466,0.0,-0.94832366]
 scale = [1.032,1.032,1.032]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [477.43, 10.74582, 424.29]
+shape = "obj/decor/fen-spalls/fan-0-2.glb"
+position = [477.43, 10.73373, 424.29]
 rotation = [0.0,0.55193699,0.0,0.83388582]
-scale = [0.857,0.857,0.857]
+scale = [0.2657,0.2657,0.2657]
 
 [[objects]]
 shape = "obj/decor/thickets/berry-mound.glb"
@@ -18643,10 +18643,10 @@ rotation = [0.0,0.44619781,0.0,0.89493436]
 scale = [0.885,0.885,0.885]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [475.86, 10.82473, 422.84]
+shape = "obj/decor/fen-spalls/fan-0-2.glb"
+position = [475.86, 10.81248, 422.84]
 rotation = [0.0,0.18223553,0.0,0.98325491]
-scale = [0.881,0.881,0.881]
+scale = [0.2732,0.2732,0.2732]
 
 [[objects]]
 shape = "obj/decor/thickets/berry-mound.glb"
@@ -18661,10 +18661,10 @@ rotation = [0.0,0.99254615,0.0,-0.12186934]
 scale = [0.912,0.912,0.912]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [476.31, 10.97232, 418.44]
+shape = "obj/decor/fen-spalls/fan-2-3.glb"
+position = [476.31, 10.95975, 418.44]
 rotation = [0.0,0.00872654,0.0,0.99996192]
-scale = [1.089,1.089,1.089]
+scale = [0.305,0.305,0.305]
 
 [[objects]]
 shape = "obj/decor/thickets/ground-rose.glb"
@@ -18679,34 +18679,34 @@ rotation = [0.0,0.71325045,0.0,-0.70090926]
 scale = [1.028,1.028,1.028]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [473.62, 11.10138, 416.06]
+shape = "obj/decor/fen-spalls/fan-3-0.glb"
+position = [473.62, 11.08893, 416.06]
 rotation = [0.0,0.95105652,0.0,0.30901699]
-scale = [1.339,1.339,1.339]
+scale = [0.3481,0.3481,0.3481]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [474.93, 10.90797, 420.98]
+shape = "obj/decor/fen-spalls/fan-0-3.glb"
+position = [474.93, 10.89488, 420.98]
 rotation = [0.0,0.99984770,0.0,0.01745241]
-scale = [1.016,1.016,1.016]
+scale = [0.315,0.315,0.315]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [474.28, 10.97964, 419.28]
+shape = "obj/decor/fen-spalls/fan-1-0.glb"
+position = [474.28, 10.96719, 419.28]
 rotation = [0.0,0.99619470,0.0,-0.08715574]
-scale = [1.106,1.106,1.106]
+scale = [0.3208,0.3208,0.3208]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [473.1, 11.06610, 417.37]
+shape = "obj/decor/fen-spalls/fan-2-1.glb"
+position = [473.1, 11.05361, 417.37]
 rotation = [0.0,0.99904822,0.0,-0.04361939]
-scale = [0.985,0.985,0.985]
+scale = [0.2759,0.2759,0.2759]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [471.68, 11.15444, 415.45]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [471.68, 11.14210, 415.45]
 rotation = [0.0,0.94264149,0.0,-0.33380686]
-scale = [0.757,0.757,0.757]
+scale = [0.1967,0.1967,0.1967]
 
 [[objects]]
 shape = "obj/decor/thickets/billows.glb"
@@ -18721,10 +18721,10 @@ rotation = [0.0,0.99813480,0.0,-0.06104854]
 scale = [1.347,1.347,1.347]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [468.84, 10.90563, 433.14]
+shape = "obj/decor/fen-spalls/fan-3-2.glb"
+position = [468.84, 10.89369, 433.14]
 rotation = [0.0,0.31730466,0.0,0.94832366]
-scale = [0.965,0.965,0.965]
+scale = [0.2508,0.2508,0.2508]
 
 [[objects]]
 shape = "obj/decor/thickets/ground-rose.glb"
@@ -18739,10 +18739,10 @@ rotation = [0.0,0.38268343,0.0,0.92387953]
 scale = [1.044,1.044,1.044]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [469.93, 10.83537, 428.54]
+shape = "obj/decor/fen-spalls/fan-1-3.glb"
+position = [469.93, 10.82311, 428.54]
 rotation = [0.0,0.88701083,0.0,0.46174861]
-scale = [1.195,1.195,1.195]
+scale = [0.3466,0.3466,0.3466]
 
 [[objects]]
 shape = "obj/decor/thickets/berry-mound.glb"
@@ -18757,10 +18757,10 @@ rotation = [0.0,0.93667219,0.0,-0.35020738]
 scale = [1.242,1.242,1.242]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [467.92, 10.97025, 426.73]
+shape = "obj/decor/fen-spalls/fan-1-3.glb"
+position = [467.92, 10.94935, 426.73]
 rotation = [0.0,0.43837115,0.0,0.89879405]
-scale = [1.167,1.167,1.167]
+scale = [0.3383,0.3383,0.3383]
 
 [[objects]]
 shape = "obj/decor/thickets/bank-hedge.glb"
@@ -18775,10 +18775,10 @@ rotation = [0.0,0.98162718,0.0,0.19080900]
 scale = [1.124,1.124,1.124]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [463.77, 11.02854, 423.99]
+shape = "obj/decor/fen-spalls/fan-3-2.glb"
+position = [463.77, 11.01651, 423.99]
 rotation = [0.0,0.99539620,0.0,-0.09584575]
-scale = [1.31,1.31,1.31]
+scale = [0.3407,0.3407,0.3407]
 
 [[objects]]
 shape = "obj/decor/thickets/billows.glb"
@@ -18793,34 +18793,34 @@ rotation = [0.0,0.54463904,0.0,-0.83867057]
 scale = [0.82,0.82,0.82]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [464.9, 11.03839, 421.07]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [464.9, 11.02558, 421.07]
 rotation = [0.0,0.13052619,0.0,0.99144486]
-scale = [0.821,0.821,0.821]
+scale = [0.2135,0.2135,0.2135]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [470.45, 10.88318, 423.39]
+shape = "obj/decor/fen-spalls/fan-0-2.glb"
+position = [470.45, 10.87081, 423.39]
 rotation = [0.0,0.90258528,0.0,-0.43051110]
-scale = [1.036,1.036,1.036]
+scale = [0.3213,0.3213,0.3213]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [470.17, 10.99519, 420.57]
+shape = "obj/decor/fen-spalls/fan-1-0.glb"
+position = [470.17, 10.98270, 420.57]
 rotation = [0.0,0.99619470,0.0,-0.08715574]
-scale = [1.092,1.092,1.092]
+scale = [0.3167,0.3167,0.3167]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [469.25, 11.07767, 418.67]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [469.25, 11.06483, 418.67]
 rotation = [0.0,0.90630779,0.0,-0.42261826]
-scale = [0.91,0.91,0.91]
+scale = [0.2548,0.2548,0.2548]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [468.02, 11.14502, 417.23]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [468.02, 11.13265, 417.23]
 rotation = [0.0,0.98628560,0.0,-0.16504761]
-scale = [1.08,1.08,1.08]
+scale = [0.2807,0.2807,0.2807]
 
 [[objects]]
 shape = "obj/blocking/copse/tooth-and-root.glb"
@@ -18853,10 +18853,10 @@ rotation = [0.0,0.94264149,0.0,0.33380686]
 scale = [0.817,0.817,0.817]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [541.12, 7.71898, 541.0]
+shape = "obj/decor/fen-spalls/fan-1-0.glb"
+position = [541.12, 7.70628, 541.0]
 rotation = [0.0,0.24192190,0.0,0.97029573]
-scale = [1.325,1.325,1.325]
+scale = [0.3843,0.3843,0.3843]
 
 [[objects]]
 shape = "obj/decor/thickets/ground-rose.glb"
@@ -18871,10 +18871,10 @@ rotation = [0.0,0.13917310,0.0,0.99026807]
 scale = [1.083,1.083,1.083]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [544.25, 7.65240, 541.65]
+shape = "obj/decor/fen-spalls/fan-1-0.glb"
+position = [544.25, 7.64028, 541.65]
 rotation = [0.0,0.77714596,0.0,0.62932039]
-scale = [0.992,0.992,0.992]
+scale = [0.2876,0.2876,0.2876]
 
 [[objects]]
 shape = "obj/decor/thickets/ground-rose.glb"
@@ -18889,10 +18889,10 @@ rotation = [0.0,0.15643447,0.0,-0.98768834]
 scale = [1.153,1.153,1.153]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [546.27, 7.69948, 540.81]
+shape = "obj/decor/fen-spalls/fan-0-2.glb"
+position = [546.27, 7.68725, 540.81]
 rotation = [0.0,0.36650123,0.0,0.93041757]
-scale = [0.956,0.956,0.956]
+scale = [0.2962,0.2962,0.2962]
 
 [[objects]]
 shape = "obj/decor/thickets/billows.glb"
@@ -18907,10 +18907,10 @@ rotation = [0.0,0.44619781,0.0,0.89493436]
 scale = [1.303,1.303,1.303]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [549.86, 7.52943, 542.68]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [549.86, 7.51723, 542.68]
 rotation = [0.0,0.81915204,0.0,0.57357644]
-scale = [0.864,0.864,0.864]
+scale = [0.2418,0.2418,0.2418]
 
 [[objects]]
 shape = "obj/decor/thickets/billows.glb"
@@ -18925,34 +18925,34 @@ rotation = [0.0,0.95371695,0.0,0.30070580]
 scale = [0.842,0.842,0.842]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [553.34, 7.65286, 540.54]
+shape = "obj/decor/fen-spalls/fan-3-0.glb"
+position = [553.34, 7.64048, 540.54]
 rotation = [0.0,0.62251464,0.0,-0.78260816]
-scale = [1.087,1.087,1.087]
+scale = [0.2826,0.2826,0.2826]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [548.1, 7.82260, 538.94]
+shape = "obj/decor/fen-spalls/fan-0-0.glb"
+position = [548.1, 7.81025, 538.94]
 rotation = [0.0,0.85264016,0.0,0.52249856]
-scale = [0.809,0.809,0.809]
+scale = [0.2509,0.2509,0.2509]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [549.97, 7.78677, 539.2]
+shape = "obj/decor/fen-spalls/fan-1-1.glb"
+position = [549.97, 7.77471, 539.2]
 rotation = [0.0,0.70090926,0.0,0.71325045]
-scale = [1.044,1.044,1.044]
+scale = [0.3029,0.3029,0.3029]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [552.81, 7.85774, 537.83]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [552.81, 7.84520, 537.83]
 rotation = [0.0,0.74314483,0.0,0.66913061]
-scale = [1.078,1.078,1.078]
+scale = [0.3019,0.3019,0.3019]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [554.0, 7.78329, 538.66]
+shape = "obj/decor/fen-spalls/fan-3-2.glb"
+position = [554.0, 7.77099, 538.66]
 rotation = [0.0,0.78801075,0.0,0.61566148]
-scale = [0.781,0.781,0.781]
+scale = [0.2032,0.2032,0.2032]
 
 [[objects]]
 shape = "obj/decor/thickets/broom.glb"
@@ -18967,10 +18967,10 @@ rotation = [0.0,0.19936793,0.0,0.97992470]
 scale = [1.035,1.035,1.035]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [540.01, 8.51071, 529.62]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [540.01, 8.49844, 529.62]
 rotation = [0.0,0.30070580,0.0,-0.95371695]
-scale = [0.93,0.93,0.93]
+scale = [0.2418,0.2418,0.2418]
 
 [[objects]]
 shape = "obj/decor/thickets/brook-hedge.glb"
@@ -18985,10 +18985,10 @@ rotation = [0.0,0.96363045,0.0,-0.26723838]
 scale = [0.766,0.766,0.766]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [542.82, 8.53580, 529.24]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [542.82, 8.52338, 529.24]
 rotation = [0.0,0.85264016,0.0,0.52249856]
-scale = [1.008,1.008,1.008]
+scale = [0.2823,0.2823,0.2823]
 
 [[objects]]
 shape = "obj/decor/thickets/billows.glb"
@@ -19003,10 +19003,10 @@ rotation = [0.0,0.66262005,0.0,0.74895572]
 scale = [1.263,1.263,1.263]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [547.06, 8.57506, 528.42]
+shape = "obj/decor/fen-spalls/fan-3-0.glb"
+position = [547.06, 8.56240, 528.42]
 rotation = [0.0,0.09584575,0.0,0.99539620]
-scale = [0.931,0.931,0.931]
+scale = [0.242,0.242,0.242]
 
 [[objects]]
 shape = "obj/decor/thickets/bank-hedge.glb"
@@ -19021,10 +19021,10 @@ rotation = [0.0,0.98162718,0.0,0.19080900]
 scale = [1.249,1.249,1.249]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [550.12, 8.56574, 528.2]
+shape = "obj/decor/fen-spalls/fan-3-0.glb"
+position = [550.12, 8.55330, 528.2]
 rotation = [0.0,0.94551858,0.0,-0.32556815]
-scale = [0.817,0.817,0.817]
+scale = [0.2125,0.2125,0.2125]
 
 [[objects]]
 shape = "obj/decor/thickets/gorse-arch.glb"
@@ -19039,34 +19039,34 @@ rotation = [0.0,0.83867057,0.0,-0.54463904]
 scale = [1.06,1.06,1.06]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [553.19, 8.46410, 529.18]
+shape = "obj/decor/fen-spalls/fan-3-1.glb"
+position = [553.19, 8.45123, 529.18]
 rotation = [0.0,0.87881711,0.0,0.47715876]
-scale = [0.943,0.943,0.943]
+scale = [0.2452,0.2452,0.2452]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [548.22, 8.12862, 534.71]
+shape = "obj/decor/fen-spalls/fan-0-3.glb"
+position = [548.22, 8.11638, 534.71]
 rotation = [0.0,0.74895572,0.0,0.66262005]
-scale = [0.723,0.723,0.723]
+scale = [0.2243,0.2243,0.2243]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [550.17, 8.14431, 534.25]
+shape = "obj/decor/fen-spalls/fan-1-0.glb"
+position = [550.17, 8.13201, 534.25]
 rotation = [0.0,0.68199836,0.0,0.73135370]
-scale = [0.728,0.728,0.728]
+scale = [0.2112,0.2112,0.2112]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [552.54, 8.05540, 535.14]
+shape = "obj/decor/fen-spalls/fan-2-0.glb"
+position = [552.54, 8.04277, 535.14]
 rotation = [0.0,0.80385686,0.0,0.59482279]
-scale = [0.96,0.96,0.96]
+scale = [0.2687,0.2687,0.2687]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [554.41, 8.07007, 534.61]
+shape = "obj/decor/fen-spalls/fan-3-0.glb"
+position = [554.41, 8.05778, 534.61]
 rotation = [0.0,0.73135370,0.0,0.68199836]
-scale = [0.871,0.871,0.871]
+scale = [0.2266,0.2266,0.2266]
 
 [[objects]]
 shape = "obj/blocking/roadwork/lamp-crate.glb"
@@ -19093,10 +19093,10 @@ rotation = [0.0,0.09584575,0.0,-0.99539620]
 scale = [1.11,1.11,1.11]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [575.93, 8.07829, 525.68]
+shape = "obj/decor/fen-spalls/fan-2-1.glb"
+position = [575.93, 8.06609, 525.68]
 rotation = [0.0,0.56640624,0.0,-0.82412619]
-scale = [0.911,0.911,0.911]
+scale = [0.2552,0.2552,0.2552]
 
 [[objects]]
 shape = "obj/decor/thickets/billows.glb"
@@ -19111,10 +19111,10 @@ rotation = [0.0,0.87881711,0.0,-0.47715876]
 scale = [0.82,0.82,0.82]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [575.35, 8.23024, 523.06]
+shape = "obj/decor/fen-spalls/fan-1-1.glb"
+position = [575.35, 8.21845, 523.06]
 rotation = [0.0,0.90258528,0.0,0.43051110]
-scale = [0.886,0.886,0.886]
+scale = [0.2569,0.2569,0.2569]
 
 [[objects]]
 shape = "obj/decor/thickets/berry-mound.glb"
@@ -19129,10 +19129,10 @@ rotation = [0.0,0.54463904,0.0,-0.83867057]
 scale = [1.068,1.068,1.068]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [577.0, 8.33350, 519.31]
+shape = "obj/decor/fen-spalls/fan-1-1.glb"
+position = [577.0, 8.31995, 519.31]
 rotation = [0.0,0.95105652,0.0,-0.30901699]
-scale = [1.308,1.308,1.308]
+scale = [0.3792,0.3792,0.3792]
 
 [[objects]]
 shape = "obj/decor/thickets/billows.glb"
@@ -19147,10 +19147,10 @@ rotation = [0.0,0.99619470,0.0,-0.08715574]
 scale = [1.018,1.018,1.018]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [574.95, 8.58145, 515.88]
+shape = "obj/decor/fen-spalls/fan-1-3.glb"
+position = [574.95, 8.56901, 515.88]
 rotation = [0.0,0.26723838,0.0,0.96363045]
-scale = [0.871,0.871,0.871]
+scale = [0.2527,0.2527,0.2527]
 
 [[objects]]
 shape = "obj/decor/thickets/bank-hedge.glb"
@@ -19165,34 +19165,34 @@ rotation = [0.0,0.76604444,0.0,-0.64278761]
 scale = [1.278,1.278,1.278]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [578.61, 8.49928, 513.42]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [578.61, 8.48975, 513.42]
 rotation = [0.0,0.48480962,0.0,0.87461971]
-scale = [1.066,1.066,1.066]
+scale = [0.2771,0.2771,0.2771]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [573.0, 8.58974, 517.65]
+shape = "obj/decor/fen-spalls/fan-0-3.glb"
+position = [573.0, 8.57746, 517.65]
 rotation = [0.0,0.99026807,0.0,0.13917310]
-scale = [1.038,1.038,1.038]
+scale = [0.3216,0.3216,0.3216]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [574.81, 8.60040, 515.6]
+shape = "obj/decor/fen-spalls/fan-1-1.glb"
+position = [574.81, 8.58795, 515.6]
 rotation = [0.0,0.98480775,0.0,0.17364818]
-scale = [0.767,0.767,0.767]
+scale = [0.2225,0.2225,0.2225]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [573.93, 8.71692, 513.89]
+shape = "obj/decor/fen-spalls/fan-2-0.glb"
+position = [573.93, 8.70469, 513.89]
 rotation = [0.0,0.98480775,0.0,0.17364818]
-scale = [0.799,0.799,0.799]
+scale = [0.2238,0.2238,0.2238]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [576.23, 8.72803, 511.15]
+shape = "obj/decor/fen-spalls/fan-3-0.glb"
+position = [576.23, 8.71557, 511.15]
 rotation = [0.0,0.99254615,0.0,0.12186934]
-scale = [0.79,0.79,0.79]
+scale = [0.2054,0.2054,0.2054]
 
 [[objects]]
 shape = "obj/decor/thickets/brier.glb"
@@ -19207,10 +19207,10 @@ rotation = [0.0,0.47715876,0.0,0.87881711]
 scale = [0.885,0.885,0.885]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [563.28, 8.73377, 521.64]
+shape = "obj/decor/fen-spalls/fan-2-0.glb"
+position = [563.28, 8.72081, 521.64]
 rotation = [0.0,0.16504761,0.0,0.98628560]
-scale = [1.308,1.308,1.308]
+scale = [0.3663,0.3663,0.3663]
 
 [[objects]]
 shape = "obj/decor/thickets/bank-hedge.glb"
@@ -19225,10 +19225,10 @@ rotation = [0.0,0.38268343,0.0,-0.92387953]
 scale = [1.286,1.286,1.286]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [562.94, 8.92334, 518.46]
+shape = "obj/decor/fen-spalls/fan-2-0.glb"
+position = [562.94, 8.91063, 518.46]
 rotation = [0.0,0.27563736,0.0,0.96126170]
-scale = [1.101,1.101,1.101]
+scale = [0.3082,0.3082,0.3082]
 
 [[objects]]
 shape = "obj/decor/thickets/ground-rose.glb"
@@ -19243,10 +19243,10 @@ rotation = [0.0,0.95105652,0.0,0.30901699]
 scale = [0.843,0.843,0.843]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [562.69, 9.02599, 516.71]
+shape = "obj/decor/fen-spalls/fan-3-2.glb"
+position = [562.69, 9.01272, 516.71]
 rotation = [0.0,0.22495105,0.0,-0.97437006]
-scale = [1.151,1.151,1.151]
+scale = [0.2992,0.2992,0.2992]
 
 [[objects]]
 shape = "obj/decor/thickets/broom.glb"
@@ -19261,10 +19261,10 @@ rotation = [0.0,0.94264149,0.0,0.33380686]
 scale = [1.113,1.113,1.113]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [566.84, 9.00607, 514.29]
+shape = "obj/decor/fen-spalls/fan-2-3.glb"
+position = [566.84, 8.99320, 514.29]
 rotation = [0.0,0.00000000,0.0,1.00000000]
-scale = [1.184,1.184,1.184]
+scale = [0.3315,0.3315,0.3315]
 
 [[objects]]
 shape = "obj/decor/thickets/berry-mound.glb"
@@ -19279,34 +19279,34 @@ rotation = [0.0,0.47715876,0.0,0.87881711]
 scale = [1.028,1.028,1.028]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [565.12, 9.23855, 510.77]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [565.12, 9.22482, 510.77]
 rotation = [0.0,0.99984770,0.0,-0.01745241]
-scale = [0.997,0.997,0.997]
+scale = [0.2592,0.2592,0.2592]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [569.3, 8.82684, 515.97]
+shape = "obj/decor/fen-spalls/fan-0-1.glb"
+position = [569.3, 8.81414, 515.97]
 rotation = [0.0,0.93041757,0.0,0.36650123]
-scale = [1.077,1.077,1.077]
+scale = [0.3338,0.3338,0.3338]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [570.44, 8.87292, 513.98]
+shape = "obj/decor/fen-spalls/fan-1-2.glb"
+position = [570.44, 8.86058, 513.98]
 rotation = [0.0,0.99619470,0.0,-0.08715574]
-scale = [0.713,0.713,0.713]
+scale = [0.2067,0.2067,0.2067]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [571.04, 8.89872, 512.82]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [571.04, 8.88506, 512.82]
 rotation = [0.0,1.00000000,0.0,0.00000000]
-scale = [0.806,0.806,0.806]
+scale = [0.2257,0.2257,0.2257]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [570.7, 8.99769, 510.91]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [570.7, 8.98499, 510.91]
 rotation = [0.0,0.98162718,0.0,0.19080900]
-scale = [0.957,0.957,0.957]
+scale = [0.2488,0.2488,0.2488]
 
 [[objects]]
 shape = "obj/blocking/roadwork/lamp-crate.glb"
@@ -19351,10 +19351,10 @@ rotation = [0.0,0.85264016,0.0,-0.52249856]
 scale = [0.828,0.828,0.828]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [557.06, 7.33462, 544.27]
+shape = "obj/decor/fen-spalls/fan-1-3.glb"
+position = [557.06, 7.32261, 544.27]
 rotation = [0.0,0.13052619,0.0,0.99144486]
-scale = [1.279,1.279,1.279]
+scale = [0.3709,0.3709,0.3709]
 
 [[objects]]
 shape = "obj/decor/thickets/brook-hedge.glb"
@@ -19369,10 +19369,10 @@ rotation = [0.0,0.33380686,0.0,-0.94264149]
 scale = [1.113,1.113,1.113]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [554.18, 7.33600, 544.68]
+shape = "obj/decor/fen-spalls/fan-0-2.glb"
+position = [554.18, 7.32384, 544.68]
 rotation = [0.0,0.04361939,0.0,-0.99904822]
-scale = [0.861,0.861,0.861]
+scale = [0.2669,0.2669,0.2669]
 
 [[objects]]
 shape = "obj/decor/thickets/billows.glb"
@@ -19387,10 +19387,10 @@ rotation = [0.0,0.08715574,0.0,-0.99619470]
 scale = [1.335,1.335,1.335]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [550.55, 7.60040, 541.64]
+shape = "obj/decor/fen-spalls/fan-0-3.glb"
+position = [550.55, 7.58799, 541.64]
 rotation = [0.0,0.99619470,0.0,0.08715574]
-scale = [1.244,1.244,1.244]
+scale = [0.3855,0.3855,0.3855]
 
 [[objects]]
 shape = "obj/decor/thickets/bank-hedge.glb"
@@ -19405,10 +19405,10 @@ rotation = [0.0,0.64278761,0.0,0.76604444]
 scale = [0.869,0.869,0.869]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [548.88, 7.77834, 539.45]
+shape = "obj/decor/fen-spalls/fan-2-3.glb"
+position = [548.88, 7.76592, 539.45]
 rotation = [0.0,0.19936793,0.0,0.97992470]
-scale = [1.28,1.28,1.28]
+scale = [0.3584,0.3584,0.3584]
 
 [[objects]]
 shape = "obj/decor/thickets/gorse-arch.glb"
@@ -19423,34 +19423,34 @@ rotation = [0.0,0.62932039,0.0,0.77714596]
 scale = [0.928,0.928,0.928]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [546.76, 7.99277, 536.75]
+shape = "obj/decor/fen-spalls/fan-3-1.glb"
+position = [546.76, 7.98030, 536.75]
 rotation = [0.0,0.11320321,0.0,-0.99357186]
-scale = [0.965,0.965,0.965]
+scale = [0.2508,0.2508,0.2508]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [549.82, 7.49540, 543.14]
+shape = "obj/decor/fen-spalls/fan-0-0.glb"
+position = [549.82, 7.48323, 543.14]
 rotation = [0.0,0.87461971,0.0,-0.48480962]
-scale = [1.037,1.037,1.037]
+scale = [0.3215,0.3215,0.3215]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [547.45, 7.66415, 541.16]
+shape = "obj/decor/fen-spalls/fan-1-1.glb"
+position = [547.45, 7.65185, 541.16]
 rotation = [0.0,0.81411552,0.0,-0.58070296]
-scale = [1.076,1.076,1.076]
+scale = [0.3122,0.3122,0.3122]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [545.61, 7.69413, 540.95]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [545.61, 7.68174, 540.95]
 rotation = [0.0,0.89493436,0.0,-0.44619781]
-scale = [1.022,1.022,1.022]
+scale = [0.2861,0.2861,0.2861]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [544.56, 7.80186, 539.58]
+shape = "obj/decor/fen-spalls/fan-3-2.glb"
+position = [544.56, 7.78985, 539.58]
 rotation = [0.0,0.89100652,0.0,-0.45399050]
-scale = [1.054,1.054,1.054]
+scale = [0.2741,0.2741,0.2741]
 
 [[objects]]
 shape = "obj/decor/thickets/broom.glb"
@@ -19465,10 +19465,10 @@ rotation = [0.0,0.29237170,0.0,0.95630476]
 scale = [0.876,0.876,0.876]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [551.48, 6.73993, 552.95]
+shape = "obj/decor/fen-spalls/fan-2-1.glb"
+position = [551.48, 6.72813, 552.95]
 rotation = [0.0,0.26723838,0.0,0.96363045]
-scale = [1.205,1.205,1.205]
+scale = [0.3373,0.3373,0.3373]
 
 [[objects]]
 shape = "obj/decor/thickets/brook-hedge.glb"
@@ -19483,10 +19483,10 @@ rotation = [0.0,0.98901586,0.0,-0.14780941]
 scale = [1.281,1.281,1.281]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [549.22, 6.83851, 551.93]
+shape = "obj/decor/fen-spalls/fan-1-1.glb"
+position = [549.22, 6.82669, 551.93]
 rotation = [0.0,0.16504761,0.0,-0.98628560]
-scale = [1.336,1.336,1.336]
+scale = [0.3873,0.3873,0.3873]
 
 [[objects]]
 shape = "obj/decor/thickets/brook-hedge.glb"
@@ -19501,10 +19501,10 @@ rotation = [0.0,0.06975647,0.0,-0.99756405]
 scale = [0.914,0.914,0.914]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [545.58, 6.86561, 552.06]
+shape = "obj/decor/fen-spalls/fan-2-0.glb"
+position = [545.58, 6.85374, 552.06]
 rotation = [0.0,0.79335334,0.0,0.60876143]
-scale = [1.323,1.323,1.323]
+scale = [0.3704,0.3704,0.3704]
 
 [[objects]]
 shape = "obj/decor/thickets/billows.glb"
@@ -19519,10 +19519,10 @@ rotation = [0.0,0.63607822,0.0,-0.77162458]
 scale = [1.032,1.032,1.032]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [541.57, 7.07233, 549.83]
+shape = "obj/decor/fen-spalls/fan-3-2.glb"
+position = [541.57, 7.06040, 549.83]
 rotation = [0.0,0.09584575,0.0,0.99539620]
-scale = [0.852,0.852,0.852]
+scale = [0.2216,0.2216,0.2216]
 
 [[objects]]
 shape = "obj/decor/thickets/billows.glb"
@@ -19537,34 +19537,34 @@ rotation = [0.0,0.94264149,0.0,-0.33380686]
 scale = [1.318,1.318,1.318]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [540.07, 7.33439, 546.42]
+shape = "obj/decor/fen-spalls/fan-3-1.glb"
+position = [540.07, 7.32243, 546.42]
 rotation = [0.0,0.48480962,0.0,0.87461971]
-scale = [1.231,1.231,1.231]
+scale = [0.32,0.32,0.32]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [547.73, 7.33686, 545.51]
+shape = "obj/decor/fen-spalls/fan-0-2.glb"
+position = [547.73, 7.32476, 545.51]
 rotation = [0.0,0.82412619,0.0,-0.56640624]
-scale = [0.767,0.767,0.767]
+scale = [0.2378,0.2378,0.2378]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [545.33, 7.37519, 545.28]
+shape = "obj/decor/fen-spalls/fan-1-1.glb"
+position = [545.33, 7.36273, 545.28]
 rotation = [0.0,0.93358043,0.0,-0.35836795]
-scale = [0.972,0.972,0.972]
+scale = [0.2819,0.2819,0.2819]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [543.96, 7.43031, 544.69]
+shape = "obj/decor/fen-spalls/fan-2-3.glb"
+position = [543.96, 7.41835, 544.69]
 rotation = [0.0,0.87461971,0.0,-0.48480962]
-scale = [0.796,0.796,0.796]
+scale = [0.2228,0.2228,0.2228]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [542.1, 7.58351, 542.79]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [542.1, 7.57132, 542.79]
 rotation = [0.0,0.75470958,0.0,-0.65605903]
-scale = [0.839,0.839,0.839]
+scale = [0.2183,0.2183,0.2183]
 
 [[objects]]
 shape = "obj/blocking/roadwork/linen-bales.glb"
@@ -19597,10 +19597,10 @@ rotation = [0.0,0.98325491,0.0,-0.18223553]
 scale = [0.798,0.798,0.798]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [660.25, 7.08075, 571.99]
+shape = "obj/decor/fen-spalls/fan-1-2.glb"
+position = [660.25, 7.06847, 571.99]
 rotation = [0.0,0.87461971,0.0,-0.48480962]
-scale = [1.242,1.242,1.242]
+scale = [0.3601,0.3601,0.3601]
 
 [[objects]]
 shape = "obj/decor/thickets/ground-rose.glb"
@@ -19615,10 +19615,10 @@ rotation = [0.0,0.89879405,0.0,0.43837115]
 scale = [1.107,1.107,1.107]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [662.88, 7.05075, 570.4]
+shape = "obj/decor/fen-spalls/fan-0-0.glb"
+position = [662.88, 7.03813, 570.4]
 rotation = [0.0,0.91354546,0.0,0.40673664]
-scale = [1.163,1.163,1.163]
+scale = [0.3605,0.3605,0.3605]
 
 [[objects]]
 shape = "obj/decor/thickets/broom.glb"
@@ -19633,10 +19633,10 @@ rotation = [0.0,0.10452846,0.0,-0.99452190]
 scale = [1.071,1.071,1.071]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [665.67, 7.02480, 568.96]
+shape = "obj/decor/fen-spalls/fan-0-3.glb"
+position = [665.67, 7.01227, 568.96]
 rotation = [0.0,0.96814764,0.0,0.25038000]
-scale = [1.201,1.201,1.201]
+scale = [0.3724,0.3724,0.3724]
 
 [[objects]]
 shape = "obj/decor/thickets/billows.glb"
@@ -19651,10 +19651,10 @@ rotation = [0.0,0.25881905,0.0,-0.96592583]
 scale = [1.033,1.033,1.033]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [670.97, 6.97041, 569.22]
+shape = "obj/decor/fen-spalls/fan-2-3.glb"
+position = [670.97, 6.95935, 569.22]
 rotation = [0.0,0.11320321,0.0,0.99357186]
-scale = [0.838,0.838,0.838]
+scale = [0.2348,0.2348,0.2348]
 
 [[objects]]
 shape = "obj/decor/thickets/ground-rose.glb"
@@ -19669,34 +19669,34 @@ rotation = [0.0,0.89493436,0.0,0.44619781]
 scale = [1.325,1.325,1.325]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [672.59, 6.99445, 565.4]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [672.59, 6.98192, 565.4]
 rotation = [0.0,0.98628560,0.0,-0.16504761]
-scale = [1.016,1.016,1.016]
+scale = [0.2641,0.2641,0.2641]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [665.86, 7.02736, 566.97]
+shape = "obj/decor/fen-spalls/fan-0-1.glb"
+position = [665.86, 7.01539, 566.97]
 rotation = [0.0,0.83867057,0.0,0.54463904]
-scale = [1.037,1.037,1.037]
+scale = [0.3214,0.3214,0.3214]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [668.41, 7.01931, 565.0]
+shape = "obj/decor/fen-spalls/fan-1-1.glb"
+position = [668.41, 7.00660, 565.0]
 rotation = [0.0,0.92387953,0.0,0.38268343]
-scale = [1.024,1.024,1.024]
+scale = [0.2969,0.2969,0.2969]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [670.23, 7.01033, 565.02]
+shape = "obj/decor/fen-spalls/fan-2-1.glb"
+position = [670.23, 6.99860, 565.02]
 rotation = [0.0,0.85264016,0.0,0.52249856]
-scale = [1.04,1.04,1.04]
+scale = [0.2911,0.2911,0.2911]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [672.07, 7.01812, 563.3]
+shape = "obj/decor/fen-spalls/fan-3-1.glb"
+position = [672.07, 7.00612, 563.3]
 rotation = [0.0,0.96592583,0.0,0.25881905]
-scale = [0.708,0.708,0.708]
+scale = [0.1841,0.1841,0.1841]
 
 [[objects]]
 shape = "obj/decor/thickets/billows.glb"
@@ -19711,10 +19711,10 @@ rotation = [0.0,0.96363045,0.0,-0.26723838]
 scale = [1.371,1.371,1.371]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [656.32, 7.06452, 565.37]
+shape = "obj/decor/fen-spalls/fan-2-3.glb"
+position = [656.32, 7.05213, 565.37]
 rotation = [0.0,0.92050485,0.0,0.39073113]
-scale = [0.952,0.952,0.952]
+scale = [0.2667,0.2667,0.2667]
 
 [[objects]]
 shape = "obj/decor/thickets/berry-mound.glb"
@@ -19729,10 +19729,10 @@ rotation = [0.0,0.02617695,0.0,0.99965732]
 scale = [1.098,1.098,1.098]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [656.47, 7.02462, 561.04]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [656.47, 7.01216, 561.04]
 rotation = [0.0,0.20791169,0.0,0.97814760]
-scale = [1.097,1.097,1.097]
+scale = [0.2852,0.2852,0.2852]
 
 [[objects]]
 shape = "obj/decor/thickets/bank-hedge.glb"
@@ -19747,34 +19747,34 @@ rotation = [0.0,0.73135370,0.0,-0.68199836]
 scale = [0.94,0.94,0.94]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [660.92, 7.02384, 559.42]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [660.92, 7.01250, 559.42]
 rotation = [0.0,0.13917310,0.0,0.99026807]
-scale = [0.788,0.788,0.788]
+scale = [0.2206,0.2206,0.2206]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [664.17, 7.03773, 564.11]
+shape = "obj/decor/fen-spalls/fan-0-2.glb"
+position = [664.17, 7.02548, 564.11]
 rotation = [0.0,0.84339145,0.0,0.53729961]
-scale = [1.072,1.072,1.072]
+scale = [0.3323,0.3323,0.3323]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [666.08, 7.03598, 561.57]
+shape = "obj/decor/fen-spalls/fan-1-3.glb"
+position = [666.08, 7.02405, 561.57]
 rotation = [0.0,0.76604444,0.0,0.64278761]
-scale = [0.854,0.854,0.854]
+scale = [0.2476,0.2476,0.2476]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [667.95, 7.03429, 561.95]
+shape = "obj/decor/fen-spalls/fan-2-0.glb"
+position = [667.95, 7.02251, 561.95]
 rotation = [0.0,0.83388582,0.0,0.55193699]
-scale = [0.97,0.97,0.97]
+scale = [0.2715,0.2715,0.2715]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [669.64, 7.04769, 559.59]
+shape = "obj/decor/fen-spalls/fan-3-1.glb"
+position = [669.64, 7.03591, 559.59]
 rotation = [0.0,0.96363045,0.0,0.26723838]
-scale = [1.077,1.077,1.077]
+scale = [0.2801,0.2801,0.2801]
 
 [[objects]]
 shape = "obj/blocking/roadwork/linen-bales.glb"
@@ -19813,10 +19813,10 @@ rotation = [0.0,0.91354546,0.0,0.40673664]
 scale = [0.829,0.829,0.829]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [694.05, 7.43285, 552.77]
+shape = "obj/decor/fen-spalls/fan-1-0.glb"
+position = [694.05, 7.42068, 552.77]
 rotation = [0.0,0.79335334,0.0,-0.60876143]
-scale = [1.356,1.356,1.356]
+scale = [0.3931,0.3931,0.3931]
 
 [[objects]]
 shape = "obj/decor/thickets/bank-hedge.glb"
@@ -19831,10 +19831,10 @@ rotation = [0.0,0.81915204,0.0,-0.57357644]
 scale = [1.044,1.044,1.044]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [693.13, 7.54552, 549.52]
+shape = "obj/decor/fen-spalls/fan-0-1.glb"
+position = [693.13, 7.53290, 549.52]
 rotation = [0.0,0.19936793,0.0,-0.97992470]
-scale = [1.336,1.336,1.336]
+scale = [0.414,0.414,0.414]
 
 [[objects]]
 shape = "obj/decor/thickets/brook-hedge.glb"
@@ -19849,10 +19849,10 @@ rotation = [0.0,0.86602540,0.0,-0.50000000]
 scale = [1.315,1.315,1.315]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [692.78, 7.65638, 546.44]
+shape = "obj/decor/fen-spalls/fan-1-2.glb"
+position = [692.78, 7.64597, 546.44]
 rotation = [0.0,0.89100652,0.0,-0.45399050]
-scale = [0.787,0.787,0.787]
+scale = [0.2283,0.2283,0.2283]
 
 [[objects]]
 shape = "obj/decor/thickets/brier.glb"
@@ -19867,10 +19867,10 @@ rotation = [0.0,0.76604444,0.0,-0.64278761]
 scale = [1.112,1.112,1.112]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [693.27, 7.82495, 542.67]
+shape = "obj/decor/fen-spalls/fan-3-0.glb"
+position = [693.27, 7.81473, 542.67]
 rotation = [0.0,0.70090926,0.0,-0.71325045]
-scale = [0.944,0.944,0.944]
+scale = [0.2454,0.2454,0.2454]
 
 [[objects]]
 shape = "obj/decor/thickets/broom.glb"
@@ -19885,34 +19885,34 @@ rotation = [0.0,0.12186934,0.0,-0.99254615]
 scale = [1.238,1.238,1.238]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [689.93, 7.77068, 541.18]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [689.93, 7.75861, 541.18]
 rotation = [0.0,0.95371695,0.0,-0.30070580]
-scale = [1.306,1.306,1.306]
+scale = [0.3396,0.3396,0.3396]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [690.2, 7.59065, 546.53]
+shape = "obj/decor/fen-spalls/fan-0-3.glb"
+position = [690.2, 7.57832, 546.53]
 rotation = [0.0,0.99254615,0.0,-0.12186934]
-scale = [1.112,1.112,1.112]
+scale = [0.3446,0.3446,0.3446]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [689.43, 7.64939, 544.21]
+shape = "obj/decor/fen-spalls/fan-1-2.glb"
+position = [689.43, 7.63714, 544.21]
 rotation = [0.0,0.99813480,0.0,-0.06104854]
-scale = [0.874,0.874,0.874]
+scale = [0.2534,0.2534,0.2534]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [689.4, 7.69453, 542.81]
+shape = "obj/decor/fen-spalls/fan-2-3.glb"
+position = [689.4, 7.68528, 542.81]
 rotation = [0.0,0.98325491,0.0,-0.18223553]
-scale = [0.755,0.755,0.755]
+scale = [0.2114,0.2114,0.2114]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [688.17, 7.74217, 540.27]
+shape = "obj/decor/fen-spalls/fan-3-2.glb"
+position = [688.17, 7.72964, 540.27]
 rotation = [0.0,0.95630476,0.0,-0.29237170]
-scale = [1.087,1.087,1.087]
+scale = [0.2827,0.2827,0.2827]
 
 [[objects]]
 shape = "obj/decor/thickets/gorse-arch.glb"
@@ -19927,10 +19927,10 @@ rotation = [0.0,0.99904822,0.0,0.04361939]
 scale = [1.158,1.158,1.158]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [684.67, 7.18119, 556.59]
+shape = "obj/decor/fen-spalls/fan-2-0.glb"
+position = [684.67, 7.16816, 556.59]
 rotation = [0.0,0.09584575,0.0,0.99539620]
-scale = [1.065,1.065,1.065]
+scale = [0.2981,0.2981,0.2981]
 
 [[objects]]
 shape = "obj/decor/thickets/brier.glb"
@@ -19945,10 +19945,10 @@ rotation = [0.0,0.58778525,0.0,0.80901699]
 scale = [1.05,1.05,1.05]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [682.13, 7.24663, 552.95]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [682.13, 7.23473, 552.95]
 rotation = [0.0,0.97629601,0.0,0.21643961]
-scale = [0.801,0.801,0.801]
+scale = [0.2243,0.2243,0.2243]
 
 [[objects]]
 shape = "obj/decor/thickets/brier.glb"
@@ -19963,10 +19963,10 @@ rotation = [0.0,0.60876143,0.0,-0.79335334]
 scale = [1.343,1.343,1.343]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [683.39, 7.32602, 550.55]
+shape = "obj/decor/fen-spalls/fan-1-0.glb"
+position = [683.39, 7.31351, 550.55]
 rotation = [0.0,0.94832366,0.0,-0.31730466]
-scale = [0.831,0.831,0.831]
+scale = [0.2409,0.2409,0.2409]
 
 [[objects]]
 shape = "obj/decor/thickets/broom.glb"
@@ -19981,10 +19981,10 @@ rotation = [0.0,0.87461971,0.0,0.48480962]
 scale = [0.998,0.998,0.998]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [681.99, 7.38491, 546.96]
+shape = "obj/decor/fen-spalls/fan-2-3.glb"
+position = [681.99, 7.37286, 546.96]
 rotation = [0.0,0.39073113,0.0,-0.92050485]
-scale = [0.965,0.965,0.965]
+scale = [0.2701,0.2701,0.2701]
 
 [[objects]]
 shape = "obj/decor/thickets/brier.glb"
@@ -19999,34 +19999,34 @@ rotation = [0.0,0.52249856,0.0,-0.85264016]
 scale = [0.776,0.776,0.776]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [679.43, 7.36169, 545.14]
+shape = "obj/decor/fen-spalls/fan-3-1.glb"
+position = [679.43, 7.35037, 545.14]
 rotation = [0.0,0.36650123,0.0,-0.93041757]
-scale = [1.024,1.024,1.024]
+scale = [0.2664,0.2664,0.2664]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [686.58, 7.48078, 547.3]
+shape = "obj/decor/fen-spalls/fan-0-0.glb"
+position = [686.58, 7.46815, 547.3]
 rotation = [0.0,0.98325491,0.0,-0.18223553]
-scale = [1.013,1.013,1.013]
+scale = [0.3142,0.3142,0.3142]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [685.43, 7.48148, 546.34]
+shape = "obj/decor/fen-spalls/fan-1-1.glb"
+position = [685.43, 7.47014, 546.34]
 rotation = [0.0,0.93041757,0.0,-0.36650123]
-scale = [0.732,0.732,0.732]
+scale = [0.2124,0.2124,0.2124]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [684.74, 7.54111, 543.48]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [684.74, 7.52984, 543.48]
 rotation = [0.0,0.99904822,0.0,0.04361939]
-scale = [0.81,0.81,0.81]
+scale = [0.2268,0.2268,0.2268]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [685.03, 7.60894, 541.23]
+shape = "obj/decor/fen-spalls/fan-3-0.glb"
+position = [685.03, 7.59565, 541.23]
 rotation = [0.0,0.95371695,0.0,-0.30070580]
-scale = [0.993,0.993,0.993]
+scale = [0.2581,0.2581,0.2581]
 
 [[objects]]
 shape = "obj/blocking/roadwork/slatted-case.glb"
@@ -20071,10 +20071,10 @@ rotation = [0.0,0.55919290,0.0,0.82903757]
 scale = [0.836,0.836,0.836]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [672.91, 6.93993, 570.07]
+shape = "obj/decor/fen-spalls/fan-2-0.glb"
+position = [672.91, 6.92790, 570.07]
 rotation = [0.0,0.89879405,0.0,0.43837115]
-scale = [1.337,1.337,1.337]
+scale = [0.3744,0.3744,0.3744]
 
 [[objects]]
 shape = "obj/decor/thickets/brier.glb"
@@ -20089,10 +20089,10 @@ rotation = [0.0,0.72537437,0.0,-0.68835458]
 scale = [0.771,0.771,0.771]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [670.43, 6.95961, 571.23]
+shape = "obj/decor/fen-spalls/fan-1-0.glb"
+position = [670.43, 6.94702, 571.23]
 rotation = [0.0,0.13052619,0.0,-0.99144486]
-scale = [0.783,0.783,0.783]
+scale = [0.2269,0.2269,0.2269]
 
 [[objects]]
 shape = "obj/decor/thickets/berry-mound.glb"
@@ -20107,10 +20107,10 @@ rotation = [0.0,0.77714596,0.0,-0.62932039]
 scale = [1.237,1.237,1.237]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [667.68, 6.99310, 571.61]
+shape = "obj/decor/fen-spalls/fan-0-3.glb"
+position = [667.68, 6.98044, 571.61]
 rotation = [0.0,0.04361939,0.0,0.99904822]
-scale = [0.805,0.805,0.805]
+scale = [0.2496,0.2496,0.2496]
 
 [[objects]]
 shape = "obj/decor/thickets/bank-hedge.glb"
@@ -20125,10 +20125,10 @@ rotation = [0.0,0.29237170,0.0,-0.95630476]
 scale = [1.111,1.111,1.111]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [663.59, 7.04351, 571.64]
+shape = "obj/decor/fen-spalls/fan-2-3.glb"
+position = [663.59, 7.03087, 571.64]
 rotation = [0.0,0.58778525,0.0,0.80901699]
-scale = [0.857,0.857,0.857]
+scale = [0.2399,0.2399,0.2399]
 
 [[objects]]
 shape = "obj/decor/thickets/berry-mound.glb"
@@ -20143,34 +20143,34 @@ rotation = [0.0,0.38268343,0.0,0.92387953]
 scale = [1.284,1.284,1.284]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [660.18, 7.08037, 571.66]
+shape = "obj/decor/fen-spalls/fan-3-0.glb"
+position = [660.18, 7.06833, 571.66]
 rotation = [0.0,0.84339145,0.0,0.53729961]
-scale = [1.031,1.031,1.031]
+scale = [0.2681,0.2681,0.2681]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [666.54, 6.99618, 574.61]
+shape = "obj/decor/fen-spalls/fan-0-1.glb"
+position = [666.54, 6.98308, 574.61]
 rotation = [0.0,0.54463904,0.0,-0.83867057]
-scale = [0.857,0.857,0.857]
+scale = [0.2658,0.2658,0.2658]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [663.76, 7.04054, 573.33]
+shape = "obj/decor/fen-spalls/fan-1-3.glb"
+position = [663.76, 7.02866, 573.33]
 rotation = [0.0,0.81411552,0.0,-0.58070296]
-scale = [0.722,0.722,0.722]
+scale = [0.2093,0.2093,0.2093]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [661.82, 7.06583, 573.32]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [661.82, 7.05330, 573.32]
 rotation = [0.0,0.79335334,0.0,-0.60876143]
-scale = [1.067,1.067,1.067]
+scale = [0.2987,0.2987,0.2987]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [659.17, 7.09925, 573.9]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [659.17, 7.08713, 573.9]
 rotation = [0.0,0.64944805,0.0,-0.76040597]
-scale = [0.807,0.807,0.807]
+scale = [0.2097,0.2097,0.2097]
 
 [[objects]]
 shape = "obj/decor/thickets/brook-hedge.glb"
@@ -20185,10 +20185,10 @@ rotation = [0.0,0.37460659,0.0,-0.92718385]
 scale = [0.945,0.945,0.945]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [672.69, 6.78222, 584.0]
+shape = "obj/decor/fen-spalls/fan-3-1.glb"
+position = [672.69, 6.77032, 584.0]
 rotation = [0.0,0.99357186,0.0,0.11320321]
-scale = [0.914,0.914,0.914]
+scale = [0.2378,0.2378,0.2378]
 
 [[objects]]
 shape = "obj/decor/thickets/berry-mound.glb"
@@ -20203,10 +20203,10 @@ rotation = [0.0,0.86602540,0.0,0.50000000]
 scale = [0.893,0.893,0.893]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [669.34, 6.87215, 584.36]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [669.34, 6.85958, 584.36]
 rotation = [0.0,0.83867057,0.0,0.54463904]
-scale = [0.912,0.912,0.912]
+scale = [0.2553,0.2553,0.2553]
 
 [[objects]]
 shape = "obj/decor/thickets/berry-mound.glb"
@@ -20221,10 +20221,10 @@ rotation = [0.0,0.02617695,0.0,0.99965732]
 scale = [1.361,1.361,1.361]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [666.33, 6.95150, 584.59]
+shape = "obj/decor/fen-spalls/fan-3-2.glb"
+position = [666.33, 6.93955, 584.59]
 rotation = [0.0,0.93667219,0.0,0.35020738]
-scale = [1.302,1.302,1.302]
+scale = [0.3385,0.3385,0.3385]
 
 [[objects]]
 shape = "obj/decor/thickets/brook-hedge.glb"
@@ -20239,10 +20239,10 @@ rotation = [0.0,0.34202014,0.0,0.93969262]
 scale = [0.885,0.885,0.885]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [663.64, 7.02235, 583.78]
+shape = "obj/decor/fen-spalls/fan-3-2.glb"
+position = [663.64, 7.00962, 583.78]
 rotation = [0.0,0.87461971,0.0,-0.48480962]
-scale = [1.252,1.252,1.252]
+scale = [0.3255,0.3255,0.3255]
 
 [[objects]]
 shape = "obj/decor/thickets/gorse-arch.glb"
@@ -20257,34 +20257,34 @@ rotation = [0.0,0.58070296,0.0,0.81411552]
 scale = [0.891,0.891,0.891]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [661.29, 7.07513, 584.37]
+shape = "obj/decor/fen-spalls/fan-3-0.glb"
+position = [661.29, 7.06229, 584.37]
 rotation = [0.0,0.74314483,0.0,0.66913061]
-scale = [0.905,0.905,0.905]
+scale = [0.2352,0.2352,0.2352]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [665.89, 6.99659, 577.35]
+shape = "obj/decor/fen-spalls/fan-0-2.glb"
+position = [665.89, 6.98422, 577.35]
 rotation = [0.0,0.80385686,0.0,-0.59482279]
-scale = [1.087,1.087,1.087]
+scale = [0.3369,0.3369,0.3369]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [663.31, 7.04366, 577.24]
+shape = "obj/decor/fen-spalls/fan-1-3.glb"
+position = [663.31, 7.03184, 577.24]
 rotation = [0.0,0.59482279,0.0,-0.80385686]
-scale = [0.99,0.99,0.99]
+scale = [0.2871,0.2871,0.2871]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [661.16, 7.07940, 577.06]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [661.16, 7.06610, 577.06]
 rotation = [0.0,0.83867057,0.0,-0.54463904]
-scale = [1.134,1.134,1.134]
+scale = [0.3175,0.3175,0.3175]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [659.37, 7.10727, 577.32]
+shape = "obj/decor/fen-spalls/fan-3-1.glb"
+position = [659.37, 7.09512, 577.32]
 rotation = [0.0,0.82412619,0.0,-0.56640624]
-scale = [1.123,1.123,1.123]
+scale = [0.2919,0.2919,0.2919]
 
 [[objects]]
 shape = "obj/blocking/roadwork/twine-tubs.glb"
@@ -20323,10 +20323,10 @@ rotation = [0.0,0.30070580,0.0,-0.95371695]
 scale = [1.117,1.117,1.117]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [770.26, 7.97593, 718.75]
+shape = "obj/decor/fen-spalls/fan-2-3.glb"
+position = [770.26, 7.96392, 718.75]
 rotation = [0.0,0.98325491,0.0,-0.18223553]
-scale = [0.815,0.815,0.815]
+scale = [0.2283,0.2283,0.2283]
 
 [[objects]]
 shape = "obj/decor/thickets/billows.glb"
@@ -20341,10 +20341,10 @@ rotation = [0.0,0.99904822,0.0,0.04361939]
 scale = [1.297,1.297,1.297]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [771.66, 7.84234, 714.32]
+shape = "obj/decor/fen-spalls/fan-0-2.glb"
+position = [771.66, 7.83038, 714.32]
 rotation = [0.0,0.95371695,0.0,0.30070580]
-scale = [0.964,0.964,0.964]
+scale = [0.2988,0.2988,0.2988]
 
 [[objects]]
 shape = "obj/decor/thickets/brier.glb"
@@ -20359,10 +20359,10 @@ rotation = [0.0,0.71933980,0.0,-0.69465837]
 scale = [0.985,0.985,0.985]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [772.02, 7.79441, 711.65]
+shape = "obj/decor/fen-spalls/fan-0-1.glb"
+position = [772.02, 7.78244, 711.65]
 rotation = [0.0,0.13052619,0.0,0.99144486]
-scale = [0.824,0.824,0.824]
+scale = [0.2554,0.2554,0.2554]
 
 [[objects]]
 shape = "obj/decor/thickets/gorse-arch.glb"
@@ -20377,10 +20377,10 @@ rotation = [0.0,0.43837115,0.0,-0.89879405]
 scale = [1.148,1.148,1.148]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [775.68, 7.62458, 709.68]
+shape = "obj/decor/fen-spalls/fan-2-0.glb"
+position = [775.68, 7.61288, 709.68]
 rotation = [0.0,0.79863551,0.0,0.60181502]
-scale = [1.132,1.132,1.132]
+scale = [0.3169,0.3169,0.3169]
 
 [[objects]]
 shape = "obj/decor/thickets/bank-hedge.glb"
@@ -20395,34 +20395,34 @@ rotation = [0.0,0.96814764,0.0,0.25038000]
 scale = [0.809,0.809,0.809]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [777.06, 7.56027, 706.55]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [777.06, 7.54941, 706.55]
 rotation = [0.0,0.86162916,0.0,-0.50753836]
-scale = [1.258,1.258,1.258]
+scale = [0.3272,0.3272,0.3272]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [771.0, 7.82847, 710.72]
+shape = "obj/decor/fen-spalls/fan-0-0.glb"
+position = [771.0, 7.81599, 710.72]
 rotation = [0.0,0.92387953,0.0,0.38268343]
-scale = [0.874,0.874,0.874]
+scale = [0.2709,0.2709,0.2709]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [771.2, 7.79484, 708.34]
+shape = "obj/decor/fen-spalls/fan-1-2.glb"
+position = [771.2, 7.78352, 708.34]
 rotation = [0.0,0.97437006,0.0,0.22495105]
-scale = [1.004,1.004,1.004]
+scale = [0.2912,0.2912,0.2912]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [772.57, 7.72443, 706.35]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [772.57, 7.71295, 706.35]
 rotation = [0.0,0.99984770,0.0,-0.01745241]
-scale = [0.725,0.725,0.725]
+scale = [0.2029,0.2029,0.2029]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [774.62, 7.64026, 704.4]
+shape = "obj/decor/fen-spalls/fan-3-2.glb"
+position = [774.62, 7.62899, 704.4]
 rotation = [0.0,0.93969262,0.0,0.34202014]
-scale = [0.965,0.965,0.965]
+scale = [0.2508,0.2508,0.2508]
 
 [[objects]]
 shape = "obj/decor/thickets/brook-hedge.glb"
@@ -20437,10 +20437,10 @@ rotation = [0.0,0.96814764,0.0,-0.25038000]
 scale = [1.186,1.186,1.186]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [759.15, 8.48501, 712.82]
+shape = "obj/decor/fen-spalls/fan-3-1.glb"
+position = [759.15, 8.47409, 712.82]
 rotation = [0.0,0.95630476,0.0,-0.29237170]
-scale = [0.778,0.778,0.778]
+scale = [0.2023,0.2023,0.2023]
 
 [[objects]]
 shape = "obj/decor/thickets/billows.glb"
@@ -20455,10 +20455,10 @@ rotation = [0.0,0.63607822,0.0,0.77162458]
 scale = [0.902,0.902,0.902]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [762.32, 8.24918, 711.54]
+shape = "obj/decor/fen-spalls/fan-1-2.glb"
+position = [762.32, 8.23712, 711.54]
 rotation = [0.0,0.50000000,0.0,-0.86602540]
-scale = [0.96,0.96,0.96]
+scale = [0.2784,0.2784,0.2784]
 
 [[objects]]
 shape = "obj/decor/thickets/billows.glb"
@@ -20473,10 +20473,10 @@ rotation = [0.0,0.87035570,0.0,-0.49242356]
 scale = [0.886,0.886,0.886]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [760.46, 8.20414, 706.91]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [760.46, 8.20022, 706.91]
 rotation = [0.0,0.80901699,0.0,0.58778525]
-scale = [0.87,0.87,0.87]
+scale = [0.2261,0.2261,0.2261]
 
 [[objects]]
 shape = "obj/decor/thickets/bank-hedge.glb"
@@ -20491,10 +20491,10 @@ rotation = [0.0,0.46947156,0.0,-0.88294759]
 scale = [0.998,0.998,0.998]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [764.02, 8.01709, 704.14]
+shape = "obj/decor/fen-spalls/fan-3-0.glb"
+position = [764.02, 8.00489, 704.14]
 rotation = [0.0,0.26723838,0.0,0.96363045]
-scale = [0.984,0.984,0.984]
+scale = [0.2557,0.2557,0.2557]
 
 [[objects]]
 shape = "obj/decor/thickets/ground-rose.glb"
@@ -20509,34 +20509,34 @@ rotation = [0.0,0.90258528,0.0,-0.43051110]
 scale = [1.358,1.358,1.358]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [763.57, 7.97633, 700.73]
+shape = "obj/decor/fen-spalls/fan-3-0.glb"
+position = [763.57, 7.96536, 700.73]
 rotation = [0.0,0.71933980,0.0,-0.69465837]
-scale = [1.069,1.069,1.069]
+scale = [0.2779,0.2779,0.2779]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [768.15, 7.92426, 708.68]
+shape = "obj/decor/fen-spalls/fan-0-3.glb"
+position = [768.15, 7.91236, 708.68]
 rotation = [0.0,0.93358043,0.0,0.35836795]
-scale = [1.006,1.006,1.006]
+scale = [0.3119,0.3119,0.3119]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [768.5, 7.88594, 706.8]
+shape = "obj/decor/fen-spalls/fan-1-2.glb"
+position = [768.5, 7.87481, 706.8]
 rotation = [0.0,0.99619470,0.0,0.08715574]
-scale = [0.898,0.898,0.898]
+scale = [0.2603,0.2603,0.2603]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [769.75, 7.81843, 704.99]
+shape = "obj/decor/fen-spalls/fan-2-0.glb"
+position = [769.75, 7.80651, 704.99]
 rotation = [0.0,0.98628560,0.0,0.16504761]
-scale = [0.898,0.898,0.898]
+scale = [0.2514,0.2514,0.2514]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [769.47, 7.80489, 702.45]
+shape = "obj/decor/fen-spalls/fan-3-2.glb"
+position = [769.47, 7.79386, 702.45]
 rotation = [0.0,0.99619470,0.0,0.08715574]
-scale = [1.081,1.081,1.081]
+scale = [0.281,0.281,0.281]
 
 [[objects]]
 shape = "obj/blocking/roadwork/dyers-jars.glb"
@@ -20587,10 +20587,10 @@ rotation = [0.0,0.38268343,0.0,-0.92387953]
 scale = [1.133,1.133,1.133]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [800.86, 7.27777, 694.69]
+shape = "obj/decor/fen-spalls/fan-2-1.glb"
+position = [800.86, 7.27654, 694.69]
 rotation = [0.0,0.97992470,0.0,0.19936793]
-scale = [1.139,1.139,1.139]
+scale = [0.3189,0.3189,0.3189]
 
 [[objects]]
 shape = "obj/decor/thickets/brook-hedge.glb"
@@ -20605,10 +20605,10 @@ rotation = [0.0,0.38268343,0.0,-0.92387953]
 scale = [1.095,1.095,1.095]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [798.57, 7.33812, 692.88]
+shape = "obj/decor/fen-spalls/fan-1-1.glb"
+position = [798.57, 7.33126, 692.88]
 rotation = [0.0,0.47715876,0.0,-0.87881711]
-scale = [1.223,1.223,1.223]
+scale = [0.3547,0.3547,0.3547]
 
 [[objects]]
 shape = "obj/decor/thickets/ground-rose.glb"
@@ -20623,10 +20623,10 @@ rotation = [0.0,0.95371695,0.0,0.30070580]
 scale = [1.219,1.219,1.219]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [794.25, 7.38657, 692.07]
+shape = "obj/decor/fen-spalls/fan-0-2.glb"
+position = [794.25, 7.37474, 692.07]
 rotation = [0.0,0.97992470,0.0,-0.19936793]
-scale = [1.371,1.371,1.371]
+scale = [0.425,0.425,0.425]
 
 [[objects]]
 shape = "obj/decor/thickets/brook-hedge.glb"
@@ -20641,10 +20641,10 @@ rotation = [0.0,0.67559021,0.0,-0.73727734]
 scale = [0.957,0.957,0.957]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [794.37, 7.51303, 687.74]
+shape = "obj/decor/fen-spalls/fan-2-3.glb"
+position = [794.37, 7.50123, 687.74]
 rotation = [0.0,0.62932039,0.0,-0.77714596]
-scale = [1.29,1.29,1.29]
+scale = [0.3612,0.3612,0.3612]
 
 [[objects]]
 shape = "obj/decor/thickets/brier.glb"
@@ -20659,34 +20659,34 @@ rotation = [0.0,0.65605903,0.0,-0.75470958]
 scale = [0.867,0.867,0.867]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [791.43, 7.54676, 687.03]
+shape = "obj/decor/fen-spalls/fan-2-0.glb"
+position = [791.43, 7.53462, 687.03]
 rotation = [0.0,0.15643447,0.0,0.98768834]
-scale = [1.316,1.316,1.316]
+scale = [0.3684,0.3684,0.3684]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [792.52, 7.42006, 691.32]
+shape = "obj/decor/fen-spalls/fan-0-0.glb"
+position = [792.52, 7.40916, 691.32]
 rotation = [0.0,0.97814760,0.0,-0.20791169]
-scale = [0.977,0.977,0.977]
+scale = [0.3028,0.3028,0.3028]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [791.0, 7.45470, 690.47]
+shape = "obj/decor/fen-spalls/fan-1-1.glb"
+position = [791.0, 7.44289, 690.47]
 rotation = [0.0,0.90996127,0.0,-0.41469324]
-scale = [0.991,0.991,0.991]
+scale = [0.2874,0.2874,0.2874]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [789.37, 7.50832, 688.89]
+shape = "obj/decor/fen-spalls/fan-2-0.glb"
+position = [789.37, 7.49636, 688.89]
 rotation = [0.0,0.97814760,0.0,-0.20791169]
-scale = [1.071,1.071,1.071]
+scale = [0.2999,0.2999,0.2999]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [789.09, 7.56659, 686.74]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [789.09, 7.55589, 686.74]
 rotation = [0.0,0.79863551,0.0,-0.60181502]
-scale = [0.96,0.96,0.96]
+scale = [0.2496,0.2496,0.2496]
 
 [[objects]]
 shape = "obj/decor/thickets/ground-rose.glb"
@@ -20701,10 +20701,10 @@ rotation = [0.0,0.58070296,0.0,-0.81411552]
 scale = [1.04,1.04,1.04]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [792.08, 7.16248, 703.89]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [792.08, 7.15065, 703.89]
 rotation = [0.0,0.39073113,0.0,-0.92050485]
-scale = [0.906,0.906,0.906]
+scale = [0.2356,0.2356,0.2356]
 
 [[objects]]
 shape = "obj/decor/thickets/brook-hedge.glb"
@@ -20719,10 +20719,10 @@ rotation = [0.0,0.21643961,0.0,0.97629601]
 scale = [1.216,1.216,1.216]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [790.56, 7.22592, 701.58]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [790.56, 7.21522, 701.58]
 rotation = [0.0,0.35836795,0.0,0.93358043]
-scale = [1.069,1.069,1.069]
+scale = [0.2994,0.2994,0.2994]
 
 [[objects]]
 shape = "obj/decor/thickets/broom.glb"
@@ -20737,10 +20737,10 @@ rotation = [0.0,0.03489950,0.0,0.99939083]
 scale = [0.8,0.8,0.8]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [787.64, 7.32070, 699.05]
+shape = "obj/decor/fen-spalls/fan-2-3.glb"
+position = [787.64, 7.30918, 699.05]
 rotation = [0.0,0.01745241,0.0,0.99984770]
-scale = [1.26,1.26,1.26]
+scale = [0.3528,0.3528,0.3528]
 
 [[objects]]
 shape = "obj/decor/thickets/berry-mound.glb"
@@ -20755,10 +20755,10 @@ rotation = [0.0,0.80385686,0.0,0.59482279]
 scale = [0.956,0.956,0.956]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [783.76, 7.41884, 697.58]
+shape = "obj/decor/fen-spalls/fan-3-2.glb"
+position = [783.76, 7.40717, 697.58]
 rotation = [0.0,0.20791169,0.0,0.97814760]
-scale = [0.768,0.768,0.768]
+scale = [0.1996,0.1996,0.1996]
 
 [[objects]]
 shape = "obj/decor/thickets/billows.glb"
@@ -20773,34 +20773,34 @@ rotation = [0.0,0.99904822,0.0,-0.04361939]
 scale = [0.837,0.837,0.837]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [784.29, 7.45768, 694.19]
+shape = "obj/decor/fen-spalls/fan-3-2.glb"
+position = [784.29, 7.44604, 694.19]
 rotation = [0.0,0.49242356,0.0,-0.87035570]
-scale = [1.115,1.115,1.115]
+scale = [0.29,0.29,0.29]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [789.96, 7.36167, 694.84]
+shape = "obj/decor/fen-spalls/fan-0-0.glb"
+position = [789.96, 7.35006, 694.84]
 rotation = [0.0,0.93041757,0.0,-0.36650123]
-scale = [1.041,1.041,1.041]
+scale = [0.3228,0.3228,0.3228]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [788.08, 7.42018, 693.23]
+shape = "obj/decor/fen-spalls/fan-1-1.glb"
+position = [788.08, 7.40852, 693.23]
 rotation = [0.0,0.96592583,0.0,-0.25881905]
-scale = [0.965,0.965,0.965]
+scale = [0.2797,0.2797,0.2797]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [786.9, 7.46304, 691.88]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [786.9, 7.45127, 691.88]
 rotation = [0.0,0.79863551,0.0,-0.60181502]
-scale = [0.999,0.999,0.999]
+scale = [0.2796,0.2796,0.2796]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [786.16, 7.52231, 689.47]
+shape = "obj/decor/fen-spalls/fan-3-1.glb"
+position = [786.16, 7.51108, 689.47]
 rotation = [0.0,0.88701083,0.0,-0.46174861]
-scale = [1.09,1.09,1.09]
+scale = [0.2833,0.2833,0.2833]
 
 [[objects]]
 shape = "obj/blocking/roadwork/stake-bundle.glb"
@@ -20833,10 +20833,10 @@ rotation = [0.0,0.97629601,0.0,-0.21643961]
 scale = [1.26,1.26,1.26]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [774.8, 7.69820, 714.3]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [774.8, 7.68631, 714.3]
 rotation = [0.0,0.74314483,0.0,-0.66913061]
-scale = [0.983,0.983,0.983]
+scale = [0.2753,0.2753,0.2753]
 
 [[objects]]
 shape = "obj/decor/thickets/gorse-arch.glb"
@@ -20851,10 +20851,10 @@ rotation = [0.0,0.99756405,0.0,0.06975647]
 scale = [1.183,1.183,1.183]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [772.81, 7.82943, 717.49]
+shape = "obj/decor/fen-spalls/fan-0-0.glb"
+position = [772.81, 7.81761, 717.49]
 rotation = [0.0,0.16504761,0.0,0.98628560]
-scale = [0.861,0.861,0.861]
+scale = [0.267,0.267,0.267]
 
 [[objects]]
 shape = "obj/decor/thickets/brier.glb"
@@ -20869,10 +20869,10 @@ rotation = [0.0,0.66913061,0.0,-0.74314483]
 scale = [0.762,0.762,0.762]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [769.48, 8.00492, 718.11]
+shape = "obj/decor/fen-spalls/fan-1-1.glb"
+position = [769.48, 7.99519, 718.11]
 rotation = [0.0,0.94264149,0.0,0.33380686]
-scale = [1.132,1.132,1.132]
+scale = [0.3283,0.3283,0.3283]
 
 [[objects]]
 shape = "obj/decor/thickets/billows.glb"
@@ -20887,10 +20887,10 @@ rotation = [0.0,0.25038000,0.0,-0.96814764]
 scale = [0.861,0.861,0.861]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [767.07, 8.15521, 718.26]
+shape = "obj/decor/fen-spalls/fan-2-1.glb"
+position = [767.07, 8.14295, 718.26]
 rotation = [0.0,0.11320321,0.0,0.99357186]
-scale = [1.287,1.287,1.287]
+scale = [0.3604,0.3604,0.3604]
 
 [[objects]]
 shape = "obj/decor/thickets/broom.glb"
@@ -20905,34 +20905,34 @@ rotation = [0.0,0.92050485,0.0,0.39073113]
 scale = [0.948,0.948,0.948]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [765.98, 8.36523, 722.04]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [765.98, 8.35349, 722.04]
 rotation = [0.0,0.97236992,0.0,-0.23344536]
-scale = [1.031,1.031,1.031]
+scale = [0.2888,0.2888,0.2888]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [770.69, 7.99238, 721.03]
+shape = "obj/decor/fen-spalls/fan-0-2.glb"
+position = [770.69, 7.98798, 721.03]
 rotation = [0.0,0.31730466,0.0,-0.94832366]
-scale = [1.026,1.026,1.026]
+scale = [0.318,0.318,0.318]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [768.16, 8.17321, 721.25]
+shape = "obj/decor/fen-spalls/fan-1-3.glb"
+position = [768.16, 8.16165, 721.25]
 rotation = [0.0,0.52249856,0.0,-0.85264016]
-scale = [0.819,0.819,0.819]
+scale = [0.2375,0.2375,0.2375]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [766.37, 8.34120, 722.19]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [766.37, 8.32916, 722.19]
 rotation = [0.0,0.62251464,0.0,-0.78260816]
-scale = [0.913,0.913,0.913]
+scale = [0.2557,0.2557,0.2557]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [765.3, 8.46782, 723.38]
+shape = "obj/decor/fen-spalls/fan-3-0.glb"
+position = [765.3, 8.45666, 723.38]
 rotation = [0.0,0.34202014,0.0,-0.93969262]
-scale = [0.804,0.804,0.804]
+scale = [0.2089,0.2089,0.2089]
 
 [[objects]]
 shape = "obj/decor/thickets/billows.glb"
@@ -20947,10 +20947,10 @@ rotation = [0.0,0.07845910,0.0,0.99691733]
 scale = [1.348,1.348,1.348]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [779.65, 7.58595, 724.14]
+shape = "obj/decor/fen-spalls/fan-2-3.glb"
+position = [779.65, 7.57461, 724.14]
 rotation = [0.0,0.73727734,0.0,0.67559021]
-scale = [1.309,1.309,1.309]
+scale = [0.3665,0.3665,0.3665]
 
 [[objects]]
 shape = "obj/decor/thickets/ground-rose.glb"
@@ -20965,10 +20965,10 @@ rotation = [0.0,0.96814764,0.0,-0.25038000]
 scale = [1.337,1.337,1.337]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [778.74, 7.69583, 728.19]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [778.74, 7.68445, 728.19]
 rotation = [0.0,0.44619781,0.0,0.89493436]
-scale = [0.982,0.982,0.982]
+scale = [0.2553,0.2553,0.2553]
 
 [[objects]]
 shape = "obj/decor/thickets/ground-rose.glb"
@@ -20983,10 +20983,10 @@ rotation = [0.0,0.95371695,0.0,0.30070580]
 scale = [1.383,1.383,1.383]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [775.27, 7.87902, 728.27]
+shape = "obj/decor/fen-spalls/fan-2-0.glb"
+position = [775.27, 7.87443, 728.27]
 rotation = [0.0,0.42261826,0.0,-0.90630779]
-scale = [0.872,0.872,0.872]
+scale = [0.2443,0.2443,0.2443]
 
 [[objects]]
 shape = "obj/decor/thickets/bank-hedge.glb"
@@ -21001,10 +21001,10 @@ rotation = [0.0,0.43837115,0.0,-0.89879405]
 scale = [0.983,0.983,0.983]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [772.21, 8.08446, 727.75]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [772.21, 8.07540, 727.75]
 rotation = [0.0,0.84339145,0.0,-0.53729961]
-scale = [0.894,0.894,0.894]
+scale = [0.2502,0.2502,0.2502]
 
 [[objects]]
 shape = "obj/decor/thickets/brier.glb"
@@ -21019,34 +21019,34 @@ rotation = [0.0,0.96592583,0.0,-0.25881905]
 scale = [1.042,1.042,1.042]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [768.96, 8.44954, 730.21]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [768.96, 8.43796, 730.21]
 rotation = [0.0,0.27563736,0.0,-0.96126170]
-scale = [1.087,1.087,1.087]
+scale = [0.2825,0.2825,0.2825]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [772.78, 7.93948, 724.32]
+shape = "obj/decor/fen-spalls/fan-0-2.glb"
+position = [772.78, 7.92771, 724.32]
 rotation = [0.0,0.39874907,0.0,-0.91706007]
-scale = [0.919,0.919,0.919]
+scale = [0.2849,0.2849,0.2849]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [770.17, 8.15226, 725.12]
+shape = "obj/decor/fen-spalls/fan-1-1.glb"
+position = [770.17, 8.14124, 725.12]
 rotation = [0.0,0.63607822,0.0,-0.77162458]
-scale = [1.124,1.124,1.124]
+scale = [0.3258,0.3258,0.3258]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [768.49, 8.32131, 726.08]
+shape = "obj/decor/fen-spalls/fan-2-1.glb"
+position = [768.49, 8.30949, 726.08]
 rotation = [0.0,0.50753836,0.0,-0.86162916]
-scale = [1.015,1.015,1.015]
+scale = [0.2842,0.2842,0.2842]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [767.12, 8.46506, 726.93]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [767.12, 8.45281, 726.93]
 rotation = [0.0,0.34202014,0.0,-0.93969262]
-scale = [1.137,1.137,1.137]
+scale = [0.2956,0.2956,0.2956]
 
 [[objects]]
 shape = "obj/blocking/roadwork/lamp-crate.glb"
@@ -21085,10 +21085,10 @@ rotation = [0.0,0.01745241,0.0,0.99984770]
 scale = [1.143,1.143,1.143]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [870.05, 7.20882, 873.52]
+shape = "obj/decor/fen-spalls/fan-1-1.glb"
+position = [870.05, 7.20040, 873.52]
 rotation = [0.0,0.24192190,0.0,0.97029573]
-scale = [1.367,1.367,1.367]
+scale = [0.3963,0.3963,0.3963]
 
 [[objects]]
 shape = "obj/decor/thickets/gorse-arch.glb"
@@ -21103,10 +21103,10 @@ rotation = [0.0,0.19936793,0.0,-0.97992470]
 scale = [0.986,0.986,0.986]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [869.83, 7.44683, 870.96]
+shape = "obj/decor/fen-spalls/fan-1-3.glb"
+position = [869.83, 7.43612, 870.96]
 rotation = [0.0,0.39073113,0.0,-0.92050485]
-scale = [0.971,0.971,0.971]
+scale = [0.2817,0.2817,0.2817]
 
 [[objects]]
 shape = "obj/decor/thickets/broom.glb"
@@ -21121,10 +21121,10 @@ rotation = [0.0,0.30070580,0.0,-0.95371695]
 scale = [1.244,1.244,1.244]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [869.9, 7.88247, 866.7]
+shape = "obj/decor/fen-spalls/fan-1-0.glb"
+position = [869.9, 7.86603, 866.7]
 rotation = [0.0,0.84339145,0.0,-0.53729961]
-scale = [1.247,1.247,1.247]
+scale = [0.3615,0.3615,0.3615]
 
 [[objects]]
 shape = "obj/decor/thickets/billows.glb"
@@ -21139,10 +21139,10 @@ rotation = [0.0,0.10452846,0.0,-0.99452190]
 scale = [1.118,1.118,1.118]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [869.9, 8.09247, 864.04]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [869.9, 8.07963, 864.04]
 rotation = [0.0,0.06104854,0.0,0.99813480]
-scale = [1.081,1.081,1.081]
+scale = [0.3026,0.3026,0.3026]
 
 [[objects]]
 shape = "obj/decor/thickets/brier.glb"
@@ -21157,34 +21157,34 @@ rotation = [0.0,0.76040597,0.0,-0.64944805]
 scale = [0.775,0.775,0.775]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [866.8, 8.27136, 862.58]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [866.8, 8.25838, 862.58]
 rotation = [0.0,0.97629601,0.0,-0.21643961]
-scale = [1.332,1.332,1.332]
+scale = [0.3731,0.3731,0.3731]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [867.37, 7.92733, 866.21]
+shape = "obj/decor/fen-spalls/fan-0-0.glb"
+position = [867.37, 7.91409, 866.21]
 rotation = [0.0,0.97029573,0.0,-0.24192190]
-scale = [0.971,0.971,0.971]
+scale = [0.301,0.301,0.301]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [866.27, 8.09237, 864.67]
+shape = "obj/decor/fen-spalls/fan-1-0.glb"
+position = [866.27, 8.07398, 864.67]
 rotation = [0.0,0.98628560,0.0,0.16504761]
-scale = [0.86,0.86,0.86]
+scale = [0.2495,0.2495,0.2495]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [865.52, 8.24967, 863.17]
+shape = "obj/decor/fen-spalls/fan-2-3.glb"
+position = [865.52, 8.22606, 863.17]
 rotation = [0.0,0.98325491,0.0,0.18223553]
-scale = [1.073,1.073,1.073]
+scale = [0.3004,0.3004,0.3004]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [866.46, 8.39711, 860.55]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [866.46, 8.37171, 860.55]
 rotation = [0.0,0.99965732,0.0,-0.02617695]
-scale = [0.869,0.869,0.869]
+scale = [0.2258,0.2258,0.2258]
 
 [[objects]]
 shape = "obj/decor/thickets/brook-hedge.glb"
@@ -21199,10 +21199,10 @@ rotation = [0.0,0.98162718,0.0,0.19080900]
 scale = [0.838,0.838,0.838]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [859.14, 6.87924, 875.73]
+shape = "obj/decor/fen-spalls/fan-2-1.glb"
+position = [859.14, 6.83820, 875.73]
 rotation = [0.0,0.74895572,0.0,-0.66262005]
-scale = [1.222,1.222,1.222]
+scale = [0.342,0.342,0.342]
 
 [[objects]]
 shape = "obj/decor/thickets/broom.glb"
@@ -21217,10 +21217,10 @@ rotation = [0.0,0.98768834,0.0,0.15643447]
 scale = [0.958,0.958,0.958]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [856.41, 7.09404, 871.94]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [856.41, 7.08359, 871.94]
 rotation = [0.0,0.87881711,0.0,-0.47715876]
-scale = [1.208,1.208,1.208]
+scale = [0.3142,0.3142,0.3142]
 
 [[objects]]
 shape = "obj/decor/thickets/gorse-arch.glb"
@@ -21235,10 +21235,10 @@ rotation = [0.0,0.59482279,0.0,-0.80385686]
 scale = [1.182,1.182,1.182]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [857.69, 7.36429, 869.58]
+shape = "obj/decor/fen-spalls/fan-2-3.glb"
+position = [857.69, 7.35734, 869.58]
 rotation = [0.0,0.25881905,0.0,-0.96592583]
-scale = [0.761,0.761,0.761]
+scale = [0.2131,0.2131,0.2131]
 
 [[objects]]
 shape = "obj/decor/thickets/brier.glb"
@@ -21253,10 +21253,10 @@ rotation = [0.0,0.14780941,0.0,0.98901586]
 scale = [1.284,1.284,1.284]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [856.58, 7.86391, 866.07]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [856.58, 7.85146, 866.07]
 rotation = [0.0,0.98768834,0.0,-0.15643447]
-scale = [1.355,1.355,1.355]
+scale = [0.3523,0.3523,0.3523]
 
 [[objects]]
 shape = "obj/decor/thickets/ground-rose.glb"
@@ -21271,34 +21271,34 @@ rotation = [0.0,0.90258528,0.0,-0.43051110]
 scale = [0.891,0.891,0.891]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [857.81, 8.34861, 862.8]
+shape = "obj/decor/fen-spalls/fan-3-1.glb"
+position = [857.81, 8.33636, 862.8]
 rotation = [0.0,0.93969262,0.0,-0.34202014]
-scale = [0.816,0.816,0.816]
+scale = [0.2123,0.2123,0.2123]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [863.04, 7.83393, 866.63]
+shape = "obj/decor/fen-spalls/fan-0-1.glb"
+position = [863.04, 7.82407, 866.63]
 rotation = [0.0,0.99904822,0.0,0.04361939]
-scale = [1.099,1.099,1.099]
+scale = [0.3406,0.3406,0.3406]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [862.99, 8.07218, 864.84]
+shape = "obj/decor/fen-spalls/fan-1-3.glb"
+position = [862.99, 8.05152, 864.84]
 rotation = [0.0,0.96126170,0.0,-0.27563736]
-scale = [0.989,0.989,0.989]
+scale = [0.2868,0.2868,0.2868]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [862.43, 8.29700, 863.06]
+shape = "obj/decor/fen-spalls/fan-2-1.glb"
+position = [862.43, 8.28239, 863.06]
 rotation = [0.0,0.97814760,0.0,-0.20791169]
-scale = [0.776,0.776,0.776]
+scale = [0.2172,0.2172,0.2172]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [861.33, 8.55673, 860.89]
+shape = "obj/decor/fen-spalls/fan-3-0.glb"
+position = [861.33, 8.54114, 860.89]
 rotation = [0.0,0.99862953,0.0,-0.05233596]
-scale = [1.079,1.079,1.079]
+scale = [0.2805,0.2805,0.2805]
 
 [[objects]]
 shape = "obj/blocking/roadwork/dyers-jars.glb"
@@ -21349,10 +21349,10 @@ rotation = [0.0,0.16504761,0.0,0.98628560]
 scale = [1.374,1.374,1.374]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [896.72, 7.25495, 850.54]
+shape = "obj/decor/fen-spalls/fan-1-2.glb"
+position = [896.72, 7.25568, 850.54]
 rotation = [0.0,0.94551858,0.0,0.32556815]
-scale = [1.343,1.343,1.343]
+scale = [0.3894,0.3894,0.3894]
 
 [[objects]]
 shape = "obj/decor/thickets/ground-rose.glb"
@@ -21367,10 +21367,10 @@ rotation = [0.0,0.38268343,0.0,0.92387953]
 scale = [0.802,0.802,0.802]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [892.61, 7.29860, 850.8]
+shape = "obj/decor/fen-spalls/fan-0-1.glb"
+position = [892.61, 7.28791, 850.8]
 rotation = [0.0,0.37460659,0.0,-0.92718385]
-scale = [1.193,1.193,1.193]
+scale = [0.3699,0.3699,0.3699]
 
 [[objects]]
 shape = "obj/decor/thickets/brook-hedge.glb"
@@ -21385,10 +21385,10 @@ rotation = [0.0,0.70090926,0.0,0.71325045]
 scale = [0.828,0.828,0.828]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [890.89, 7.35246, 847.23]
+shape = "obj/decor/fen-spalls/fan-1-2.glb"
+position = [890.89, 7.34195, 847.23]
 rotation = [0.0,0.99357186,0.0,-0.11320321]
-scale = [1.101,1.101,1.101]
+scale = [0.3193,0.3193,0.3193]
 
 [[objects]]
 shape = "obj/decor/thickets/gorse-arch.glb"
@@ -21403,10 +21403,10 @@ rotation = [0.0,0.33380686,0.0,-0.94264149]
 scale = [0.779,0.779,0.779]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [887.65, 7.43419, 846.62]
+shape = "obj/decor/fen-spalls/fan-2-3.glb"
+position = [887.65, 7.42323, 846.62]
 rotation = [0.0,0.85264016,0.0,0.52249856]
-scale = [0.79,0.79,0.79]
+scale = [0.2212,0.2212,0.2212]
 
 [[objects]]
 shape = "obj/decor/thickets/berry-mound.glb"
@@ -21421,34 +21421,34 @@ rotation = [0.0,0.95371695,0.0,-0.30070580]
 scale = [1.224,1.224,1.224]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [884.27, 7.53013, 847.76]
+shape = "obj/decor/fen-spalls/fan-3-3.glb"
+position = [884.27, 7.51874, 847.76]
 rotation = [0.0,0.99862953,0.0,0.05233596]
-scale = [0.794,0.794,0.794]
+scale = [0.2065,0.2065,0.2065]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [888.19, 7.39368, 850.25]
+shape = "obj/decor/fen-spalls/fan-0-2.glb"
+position = [888.19, 7.38213, 850.25]
 rotation = [0.0,0.81915204,0.0,-0.57357644]
-scale = [1.131,1.131,1.131]
+scale = [0.3505,0.3505,0.3505]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [886.16, 7.45489, 849.64]
+shape = "obj/decor/fen-spalls/fan-1-0.glb"
+position = [886.16, 7.44348, 849.64]
 rotation = [0.0,0.76040597,0.0,-0.64944805]
-scale = [0.882,0.882,0.882]
+scale = [0.2559,0.2559,0.2559]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [884.46, 7.50774, 850.03]
+shape = "obj/decor/fen-spalls/fan-2-3.glb"
+position = [884.46, 7.49660, 850.03]
 rotation = [0.0,0.88701083,0.0,-0.46174861]
-scale = [0.948,0.948,0.948]
+scale = [0.2656,0.2656,0.2656]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [882.81, 7.57801, 848.48]
+shape = "obj/decor/fen-spalls/fan-3-1.glb"
+position = [882.81, 7.56717, 848.48]
 rotation = [0.0,0.87035570,0.0,-0.49242356]
-scale = [1.059,1.059,1.059]
+scale = [0.2755,0.2755,0.2755]
 
 [[objects]]
 shape = "obj/decor/thickets/brook-hedge.glb"
@@ -21463,10 +21463,10 @@ rotation = [0.0,0.46174861,0.0,0.88701083]
 scale = [0.985,0.985,0.985]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [893.81, 7.26487, 859.48]
+shape = "obj/decor/fen-spalls/fan-2-1.glb"
+position = [893.81, 7.25356, 859.48]
 rotation = [0.0,0.90258528,0.0,-0.43051110]
-scale = [0.818,0.818,0.818]
+scale = [0.229,0.229,0.229]
 
 [[objects]]
 shape = "obj/decor/thickets/ground-rose.glb"
@@ -21481,10 +21481,10 @@ rotation = [0.0,0.06975647,0.0,-0.99756405]
 scale = [1.08,1.08,1.08]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [891.76, 7.29363, 858.38]
+shape = "obj/decor/fen-spalls/fan-1-2.glb"
+position = [891.76, 7.28245, 858.38]
 rotation = [0.0,0.99144486,0.0,-0.13052619]
-scale = [1.309,1.309,1.309]
+scale = [0.3795,0.3795,0.3795]
 
 [[objects]]
 shape = "obj/decor/thickets/billows.glb"
@@ -21499,10 +21499,10 @@ rotation = [0.0,0.16504761,0.0,0.98628560]
 scale = [0.797,0.797,0.797]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [887.01, 7.40137, 860.51]
+shape = "obj/decor/fen-spalls/fan-3-2.glb"
+position = [887.01, 7.39068, 860.51]
 rotation = [0.0,0.89100652,0.0,-0.45399050]
-scale = [1.212,1.212,1.212]
+scale = [0.3152,0.3152,0.3152]
 
 [[objects]]
 shape = "obj/decor/thickets/brier.glb"
@@ -21517,34 +21517,34 @@ rotation = [0.0,0.66913061,0.0,-0.74314483]
 scale = [0.951,0.951,0.951]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [885.24, 7.45463, 857.34]
+shape = "obj/decor/fen-spalls/fan-2-2.glb"
+position = [885.24, 7.44412, 857.34]
 rotation = [0.0,0.81411552,0.0,-0.58070296]
-scale = [0.834,0.834,0.834]
+scale = [0.2336,0.2336,0.2336]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [887.43, 7.39714, 853.86]
+shape = "obj/decor/fen-spalls/fan-0-1.glb"
+position = [887.43, 7.38615, 853.86]
 rotation = [0.0,0.89100652,0.0,-0.45399050]
-scale = [1.027,1.027,1.027]
+scale = [0.3185,0.3185,0.3185]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [885.02, 7.46926, 854.1]
+shape = "obj/decor/fen-spalls/fan-1-0.glb"
+position = [885.02, 7.45835, 854.1]
 rotation = [0.0,0.67559021,0.0,-0.73727734]
-scale = [0.969,0.969,0.969]
+scale = [0.2811,0.2811,0.2811]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [883.34, 7.52882, 853.86]
+shape = "obj/decor/fen-spalls/fan-2-0.glb"
+position = [883.34, 7.51790, 853.86]
 rotation = [0.0,0.63607822,0.0,-0.77162458]
-scale = [0.934,0.934,0.934]
+scale = [0.2616,0.2616,0.2616]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [881.49, 7.60449, 852.95]
+shape = "obj/decor/fen-spalls/fan-3-2.glb"
+position = [881.49, 7.59374, 852.95]
 rotation = [0.0,0.65605903,0.0,-0.75470958]
-scale = [1.136,1.136,1.136]
+scale = [0.2953,0.2953,0.2953]
 
 [[objects]]
 shape = "obj/blocking/roadwork/slatted-case.glb"
@@ -21577,10 +21577,10 @@ rotation = [0.0,0.99539620,0.0,0.09584575]
 scale = [0.941,0.941,0.941]
 
 [[objects]]
-shape = "obj/decor/banks/twin-caps.glb"
-position = [869.35, 7.20934, 873.32]
+shape = "obj/decor/fen-spalls/fan-1-3.glb"
+position = [869.35, 7.20145, 873.32]
 rotation = [0.0,0.60876143,0.0,-0.79335334]
-scale = [1.257,1.257,1.257]
+scale = [0.3646,0.3646,0.3646]
 
 [[objects]]
 shape = "obj/decor/thickets/broom.glb"
@@ -21595,10 +21595,10 @@ rotation = [0.0,0.23344536,0.0,0.97236992]
 scale = [1.087,1.087,1.087]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [868.71, 6.98602, 877.14]
+shape = "obj/decor/fen-spalls/fan-0-1.glb"
+position = [868.71, 6.96738, 877.14]
 rotation = [0.0,0.21643961,0.0,-0.97629601]
-scale = [0.964,0.964,0.964]
+scale = [0.2988,0.2988,0.2988]
 
 [[objects]]
 shape = "obj/decor/thickets/brook-hedge.glb"
@@ -21613,10 +21613,10 @@ rotation = [0.0,0.15643447,0.0,0.98768834]
 scale = [1.109,1.109,1.109]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [868.08, 6.62991, 879.14]
+shape = "obj/decor/fen-spalls/fan-0-2.glb"
+position = [868.08, 6.61426, 879.14]
 rotation = [0.0,0.98325491,0.0,-0.18223553]
-scale = [1.108,1.108,1.108]
+scale = [0.3433,0.3433,0.3433]
 
 [[objects]]
 shape = "obj/decor/thickets/gorse-arch.glb"
@@ -21631,10 +21631,10 @@ rotation = [0.0,0.88701083,0.0,-0.46174861]
 scale = [1.095,1.095,1.095]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [863.53, 5.96990, 880.58]
+shape = "obj/decor/fen-spalls/fan-2-3.glb"
+position = [863.53, 6.05897, 880.58]
 rotation = [0.0,0.45399050,0.0,-0.89100652]
-scale = [1.341,1.341,1.341]
+scale = [0.3756,0.3756,0.3756]
 
 [[objects]]
 shape = "obj/decor/thickets/ground-rose.glb"
@@ -21649,34 +21649,34 @@ rotation = [0.0,0.28401534,0.0,-0.95881973]
 scale = [0.777,0.777,0.777]
 
 [[objects]]
-shape = "obj/decor/banks/broken-toe.glb"
-position = [861.56, 5.91000, 882.48]
+shape = "obj/decor/fen-spalls/fan-3-0.glb"
+position = [861.56, 5.89776, 882.48]
 rotation = [0.0,0.93041757,0.0,0.36650123]
-scale = [1.343,1.343,1.343]
+scale = [0.3491,0.3491,0.3491]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [868.28, 6.15181, 881.08]
+shape = "obj/decor/fen-spalls/fan-0-0.glb"
+position = [868.28, 6.14495, 881.08]
 rotation = [0.0,0.28401534,0.0,-0.95881973]
-scale = [0.993,0.993,0.993]
+scale = [0.3079,0.3079,0.3079]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [866.64, 5.91000, 881.94]
+shape = "obj/decor/fen-spalls/fan-1-2.glb"
+position = [866.64, 5.91263, 881.94]
 rotation = [0.0,0.30901699,0.0,-0.95105652]
-scale = [0.873,0.873,0.873]
+scale = [0.2532,0.2532,0.2532]
 
 [[objects]]
-shape = "obj/decor/banks/vein-chips.glb"
-position = [865.2, 5.91000, 884.37]
+shape = "obj/decor/fen-spalls/fan-2-3.glb"
+position = [865.2, 5.89776, 884.37]
 rotation = [0.0,0.25881905,0.0,-0.96592583]
-scale = [1.095,1.095,1.095]
+scale = [0.3065,0.3065,0.3065]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [864.82, 5.91000, 886.85]
+shape = "obj/decor/fen-spalls/fan-3-1.glb"
+position = [864.82, 5.89776, 886.85]
 rotation = [0.0,0.30070580,0.0,-0.95371695]
-scale = [0.888,0.888,0.888]
+scale = [0.231,0.231,0.231]
 
 [[objects]]
 shape = "obj/decor/thickets/berry-mound.glb"
@@ -21691,10 +21691,10 @@ rotation = [0.0,0.46947156,0.0,0.88294759]
 scale = [0.996,0.996,0.996]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [880.45, 7.05783, 879.48]
+shape = "obj/decor/fen-spalls/fan-3-1.glb"
+position = [880.45, 7.05201, 879.48]
 rotation = [0.0,0.77162458,0.0,0.63607822]
-scale = [0.934,0.934,0.934]
+scale = [0.2429,0.2429,0.2429]
 
 [[objects]]
 shape = "obj/decor/thickets/billows.glb"
@@ -21709,10 +21709,10 @@ rotation = [0.0,0.97437006,0.0,-0.22495105]
 scale = [0.984,0.984,0.984]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [877.52, 6.98007, 881.11]
+shape = "obj/decor/fen-spalls/fan-2-1.glb"
+position = [877.52, 6.89622, 881.11]
 rotation = [0.0,0.05233596,0.0,-0.99862953]
-scale = [1.054,1.054,1.054]
+scale = [0.2951,0.2951,0.2951]
 
 [[objects]]
 shape = "obj/decor/thickets/broom.glb"
@@ -21727,10 +21727,10 @@ rotation = [0.0,0.86602540,0.0,0.50000000]
 scale = [1.062,1.062,1.062]
 
 [[objects]]
-shape = "obj/decor/banks/slate-step.glb"
-position = [877.12, 6.07107, 884.35]
+shape = "obj/decor/fen-spalls/fan-2-1.glb"
+position = [877.12, 6.09826, 884.35]
 rotation = [0.0,0.44619781,0.0,0.89493436]
-scale = [0.91,0.91,0.91]
+scale = [0.2547,0.2547,0.2547]
 
 [[objects]]
 shape = "obj/decor/thickets/ground-rose.glb"
@@ -21745,10 +21745,10 @@ rotation = [0.0,0.61566148,0.0,0.78801075]
 scale = [1.202,1.202,1.202]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [874.17, 5.91000, 886.62]
+shape = "obj/decor/fen-spalls/fan-2-3.glb"
+position = [874.17, 5.89776, 886.62]
 rotation = [0.0,0.65605903,0.0,0.75470958]
-scale = [0.913,0.913,0.913]
+scale = [0.2555,0.2555,0.2555]
 
 [[objects]]
 shape = "obj/decor/thickets/bank-hedge.glb"
@@ -21763,34 +21763,1522 @@ rotation = [0.0,0.58070296,0.0,0.81411552]
 scale = [1.211,1.211,1.211]
 
 [[objects]]
-shape = "obj/decor/banks/stepping-fan.glb"
-position = [874.09, 5.91000, 890.32]
+shape = "obj/decor/fen-spalls/fan-3-1.glb"
+position = [874.09, 5.96194, 890.32]
 rotation = [0.0,0.84804810,0.0,-0.52991926]
-scale = [0.9,0.9,0.9]
+scale = [0.2339,0.2339,0.2339]
 
 [[objects]]
-shape = "obj/decor/banks/buried-fin.glb"
-position = [870.74, 6.06482, 882.16]
+shape = "obj/decor/fen-spalls/fan-0-2.glb"
+position = [870.74, 6.07270, 882.16]
 rotation = [0.0,0.06104854,0.0,-0.99813480]
+scale = [0.2875,0.2875,0.2875]
+
+[[objects]]
+shape = "obj/decor/fen-spalls/fan-1-0.glb"
+position = [869.98, 5.92108, 883.66]
+rotation = [0.0,0.41469324,0.0,-0.90996127]
+scale = [0.2715,0.2715,0.2715]
+
+[[objects]]
+shape = "obj/decor/fen-spalls/fan-2-3.glb"
+position = [868.61, 5.89776, 886.54]
+rotation = [0.0,0.34202014,0.0,-0.93969262]
+scale = [0.2515,0.2515,0.2515]
+
+[[objects]]
+shape = "obj/decor/fen-spalls/fan-3-0.glb"
+position = [868.29, 5.94891, 888.53]
+rotation = [0.0,0.33380686,0.0,-0.94264149]
+scale = [0.2092,0.2092,0.2092]
+
+[[objects]]
+shape = "obj/blocking/strand/flood-comb.glb"
+position = [660.433, 11.76475, 883.459]
+rotation = [0.0,0.67559021,0.0,-0.73727734]
+scale = [1.275,1.275,1.275]
+
+[[objects]]
+shape = "obj/blocking/copse/broken-limb.glb"
+position = [663.3, 9.37707, 889.34]
+rotation = [0.0,0.67559021,0.0,0.73727734]
+scale = [0.902,0.902,0.902]
+
+[[objects]]
+shape = "obj/decor/thickets/ground-rose.glb"
+position = [653.931, 11.61469, 884.583]
+rotation = [0.0,0.50000000,0.0,0.86602540]
+scale = [1.424,1.424,1.424]
+
+[[objects]]
+shape = "obj/decor/marsh/bog-cotton.glb"
+position = [665.251, 7.62219, 894.672]
+rotation = [0.0,0.68199836,0.0,0.73135370]
+scale = [1.286,1.286,1.286]
+
+[[objects]]
+shape = "obj/blocking/woodlot/gale-table.glb"
+position = [549.814, 6.69844, 881.002]
+rotation = [0.0,0.76604444,0.0,-0.64278761]
+scale = [1.427,1.427,1.427]
+
+[[objects]]
+shape = "obj/blocking/woodlot/low-hazel.glb"
+position = [553.691, 6.83348, 886.876]
+rotation = [0.0,0.09584575,0.0,0.99539620]
+scale = [1.028,1.028,1.028]
+
+[[objects]]
+shape = "obj/blocking/woodlot/hollow-stub.glb"
+position = [544.06, 6.52679, 880.932]
+rotation = [0.0,0.55919290,0.0,0.82903757]
+scale = [1.419,1.419,1.419]
+
+[[objects]]
+shape = "obj/decor/thickets/brier.glb"
+position = [559.101, 7.10668, 885.393]
+rotation = [0.0,0.90630779,0.0,0.42261826]
+scale = [0.891,0.891,0.891]
+
+[[objects]]
+shape = "obj/blocking/strand/saw-ridge.glb"
+position = [715.22, 10.64421, 882.326]
+rotation = [0.0,0.39073113,0.0,0.92050485]
+scale = [1.122,1.122,1.122]
+
+[[objects]]
+shape = "obj/blocking/strand/night-roost.glb"
+position = [721.598, 10.00657, 883.923]
+rotation = [0.0,0.33380686,0.0,0.94264149]
+scale = [1.344,1.344,1.344]
+
+[[objects]]
+shape = "obj/decor/thickets/berry-mound.glb"
+position = [712.293, 11.99052, 876.762]
+rotation = [0.0,0.18223553,0.0,-0.98325491]
+scale = [0.924,0.924,0.924]
+
+[[objects]]
+shape = "obj/blocking/copse/tooth-and-root.glb"
+position = [725.287, 9.81453, 884.246]
+rotation = [0.0,0.99904822,0.0,0.04361939]
+scale = [0.845,0.845,0.845]
+
+[[objects]]
+shape = "obj/blocking/woodlot/wind-shear.glb"
+position = [82.653, 9.68905, 309.545]
+rotation = [0.0,0.85264016,0.0,0.52249856]
+scale = [1.11,1.11,1.11]
+
+[[objects]]
+shape = "obj/blocking/woodlot/low-hazel.glb"
+position = [91.598, 9.34546, 309.704]
+rotation = [0.0,0.71325045,0.0,-0.70090926]
+scale = [1.058,1.058,1.058]
+
+[[objects]]
+shape = "obj/decor/banks/round-rush.glb"
+position = [81.077, 9.61737, 303.458]
+rotation = [0.0,0.24192190,0.0,0.97029573]
+scale = [1.268,1.268,1.268]
+
+[[objects]]
+shape = "obj/decor/marsh/bog-cotton.glb"
+position = [90.056, 9.62196, 315.963]
+rotation = [0.0,0.66262005,0.0,-0.74895572]
+scale = [0.888,0.888,0.888]
+
+[[objects]]
+shape = "obj/blocking/strand/punt-shade.glb"
+position = [544.789, 4.55880, 658.415]
+rotation = [0.0,0.87035570,0.0,-0.49242356]
+scale = [1.273,1.273,1.273]
+
+[[objects]]
+shape = "obj/blocking/copse/forkfall.glb"
+position = [550.355, 4.28496, 653.644]
+rotation = [0.0,0.24192190,0.0,0.97029573]
+scale = [0.919,0.919,0.919]
+
+[[objects]]
+shape = "obj/decor/thickets/billows.glb"
+position = [539.225, 4.44425, 653.391]
+rotation = [0.0,0.77162458,0.0,-0.63607822]
+scale = [1.336,1.336,1.336]
+
+[[objects]]
+shape = "obj/decor/marsh/peat-cup.glb"
+position = [555.117, 4.39096, 656.514]
+rotation = [0.0,0.25038000,0.0,-0.96814764]
+scale = [1.013,1.013,1.013]
+
+[[objects]]
+shape = "obj/blocking/woodlot/bell-elm.glb"
+position = [94.165, 6.67884, 626.172]
+rotation = [0.0,0.77714596,0.0,0.62932039]
+scale = [1.337,1.337,1.337]
+
+[[objects]]
+shape = "obj/blocking/woodlot/catkin.glb"
+position = [95.133, 6.88774, 633.272]
+rotation = [0.0,0.91706007,0.0,0.39874907]
+scale = [1.452,1.452,1.452]
+
+[[objects]]
+shape = "obj/blocking/woodlot/wind-shear.glb"
+position = [94.22, 6.55691, 620.747]
+rotation = [0.0,0.21643961,0.0,-0.97629601]
+scale = [1.437,1.437,1.437]
+
+[[objects]]
+shape = "obj/decor/thickets/ground-rose.glb"
+position = [97.42, 7.06653, 636.281]
+rotation = [0.0,0.45399050,0.0,-0.89100652]
+scale = [1.321,1.321,1.321]
+
+[[objects]]
+shape = "obj/blocking/strand/cormorant.glb"
+position = [944.239, 5.80976, 724.344]
+rotation = [0.0,0.98628560,0.0,0.16504761]
+scale = [1.176,1.176,1.176]
+
+[[objects]]
+shape = "obj/blocking/strand/night-roost.glb"
+position = [945.747, 5.67314, 730.055]
+rotation = [0.0,0.09584575,0.0,-0.99539620]
+scale = [1.472,1.472,1.472]
+
+[[objects]]
+shape = "obj/decor/thickets/billows.glb"
+position = [943.099, 5.94336, 718.462]
+rotation = [0.0,0.28401534,0.0,0.95881973]
+scale = [1.175,1.175,1.175]
+
+[[objects]]
+shape = "obj/blocking/copse/fox-stoop.glb"
+position = [949.855, 5.36899, 732.013]
+rotation = [0.0,0.93358043,0.0,0.35836795]
+scale = [1.388,1.388,1.388]
+
+[[objects]]
+shape = "obj/blocking/woodlot/white-limb.glb"
+position = [184.978, 7.49589, 490.87]
+rotation = [0.0,0.65605903,0.0,-0.75470958]
+scale = [1.013,1.013,1.013]
+
+[[objects]]
+shape = "obj/blocking/woodlot/catkin.glb"
+position = [188.314, 7.60838, 496.318]
+rotation = [0.0,0.89100652,0.0,-0.45399050]
+scale = [1.184,1.184,1.184]
+
+[[objects]]
+shape = "obj/decor/banks/ochre-panicle.glb"
+position = [179.983, 7.17248, 488.938]
+rotation = [0.0,0.99939083,0.0,-0.03489950]
+scale = [0.826,0.826,0.826]
+
+[[objects]]
+shape = "obj/decor/marsh/bog-cotton.glb"
+position = [190.471, 7.62897, 501.167]
+rotation = [0.0,0.46947156,0.0,-0.88294759]
+scale = [1.176,1.176,1.176]
+
+[[objects]]
+shape = "obj/blocking/strand/river-braid.glb"
+position = [789.76, 4.61172, 251.923]
+rotation = [0.0,0.99904822,0.0,-0.04361939]
+scale = [1.435,1.435,1.435]
+
+[[objects]]
+shape = "obj/blocking/copse/windthrow.glb"
+position = [793.363, 4.47831, 256.914]
+rotation = [0.0,0.79863551,0.0,-0.60181502]
+scale = [1.194,1.194,1.194]
+
+[[objects]]
+shape = "obj/decor/thickets/brook-hedge.glb"
+position = [783.684, 4.81958, 250.974]
+rotation = [0.0,0.31730466,0.0,0.94832366]
+scale = [0.985,0.985,0.985]
+
+[[objects]]
+shape = "obj/decor/marsh/bog-asphodel.glb"
+position = [800.073, 4.43392, 255.149]
+rotation = [0.0,0.91354546,0.0,-0.40673664]
+scale = [0.91,0.91,0.91]
+
+[[objects]]
+shape = "obj/blocking/woodlot/brook-bow.glb"
+position = [258.503, 10.14259, 401.9]
+rotation = [0.0,0.91354546,0.0,0.40673664]
+scale = [1.22,1.22,1.22]
+
+[[objects]]
+shape = "obj/blocking/woodlot/catkin.glb"
+position = [264.18, 10.52941, 399.963]
+rotation = [0.0,0.55193699,0.0,-0.83388582]
+scale = [1.332,1.332,1.332]
+
+[[objects]]
+shape = "obj/blocking/woodlot/hollow-stub.glb"
+position = [252.399, 9.73689, 403.507]
+rotation = [0.0,0.99254615,0.0,0.12186934]
+scale = [0.864,0.864,0.864]
+
+[[objects]]
+shape = "obj/decor/thickets/brook-hedge.glb"
+position = [263.673, 10.38899, 392.56]
+rotation = [0.0,0.04361939,0.0,0.99904822]
+scale = [1.098,1.098,1.098]
+
+[[objects]]
+shape = "obj/blocking/strand/flat-iron.glb"
+position = [540.518, 12.22414, 112.346]
+rotation = [0.0,0.36650123,0.0,0.93041757]
+scale = [1.25,1.25,1.25]
+
+[[objects]]
+shape = "obj/blocking/strand/night-roost.glb"
+position = [546.132, 12.13080, 114.645]
+rotation = [0.0,0.57357644,0.0,0.81915204]
+scale = [1.104,1.104,1.104]
+
+[[objects]]
+shape = "obj/decor/thickets/broom.glb"
+position = [537.943, 12.34780, 107.142]
+rotation = [0.0,0.87881711,0.0,-0.47715876]
+scale = [1.462,1.462,1.462]
+
+[[objects]]
+shape = "obj/blocking/copse/lichen-table.glb"
+position = [549.112, 12.09545, 116.782]
+rotation = [0.0,0.89100652,0.0,0.45399050]
+scale = [1.053,1.053,1.053]
+
+[[objects]]
+shape = "obj/blocking/woodlot/wind-shear.glb"
+position = [663.097, 12.27211, 152.91]
+rotation = [0.0,0.39073113,0.0,-0.92050485]
+scale = [1.105,1.105,1.105]
+
+[[objects]]
+shape = "obj/blocking/woodlot/catkin.glb"
+position = [669.578, 11.69674, 155.001]
+rotation = [0.0,0.64278761,0.0,-0.76604444]
+scale = [0.882,0.882,0.882]
+
+[[objects]]
+shape = "obj/decor/banks/sickle-reed.glb"
+position = [658.576, 12.57206, 152.861]
+rotation = [0.0,0.99691733,0.0,-0.07845910]
+scale = [0.987,0.987,0.987]
+
+[[objects]]
+shape = "obj/decor/marsh/wick-tail.glb"
+position = [673.534, 11.60231, 151.139]
+rotation = [0.0,0.84804810,0.0,-0.52991926]
+scale = [1.257,1.257,1.257]
+
+[[objects]]
+shape = "obj/blocking/strand/pool-willow.glb"
+position = [604.74, 7.21618, 908.844]
+rotation = [0.0,0.73135370,0.0,-0.68199836]
+scale = [0.997,0.997,0.997]
+
+[[objects]]
+shape = "obj/blocking/copse/windthrow.glb"
+position = [610.633, 7.24287, 907.534]
+rotation = [0.0,0.18223553,0.0,-0.98325491]
+scale = [1.04,1.04,1.04]
+
+[[objects]]
+shape = "obj/decor/thickets/broom.glb"
+position = [599.229, 7.74943, 905.267]
+rotation = [0.0,0.98768834,0.0,-0.15643447]
+scale = [1.133,1.133,1.133]
+
+[[objects]]
+shape = "obj/decor/marsh/bog-cotton.glb"
+position = [614.065, 7.11119, 908.235]
+rotation = [0.0,0.20791169,0.0,-0.97814760]
+scale = [1.374,1.374,1.374]
+
+[[objects]]
+shape = "obj/blocking/woodlot/high-parasol.glb"
+position = [158.237, 8.66731, 920.497]
+rotation = [0.0,0.80385686,0.0,-0.59482279]
+scale = [0.93,0.93,0.93]
+
+[[objects]]
+shape = "obj/blocking/woodlot/spear-holly.glb"
+position = [164.705, 8.76558, 918.115]
+rotation = [0.0,0.24192190,0.0,-0.97029573]
+scale = [1.038,1.038,1.038]
+
+[[objects]]
+shape = "obj/blocking/woodlot/hollow-stub.glb"
+position = [153.508, 8.64093, 918.701]
+rotation = [0.0,0.66913061,0.0,-0.74314483]
+scale = [1.105,1.105,1.105]
+
+[[objects]]
+shape = "obj/decor/thickets/billows.glb"
+position = [167.927, 8.79728, 916.753]
+rotation = [0.0,0.82412619,0.0,-0.56640624]
+scale = [0.887,0.887,0.887]
+
+[[objects]]
+shape = "obj/blocking/strand/flat-iron.glb"
+position = [639.384, 7.06427, 624.403]
+rotation = [0.0,0.98325491,0.0,-0.18223553]
+scale = [1.305,1.305,1.305]
+
+[[objects]]
+shape = "obj/blocking/strand/pool-willow.glb"
+position = [640.082, 6.93255, 630.702]
+rotation = [0.0,0.93358043,0.0,-0.35836795]
+scale = [1.321,1.321,1.321]
+
+[[objects]]
+shape = "obj/decor/thickets/bank-hedge.glb"
+position = [632.617, 7.00706, 622.972]
+rotation = [0.0,0.97437006,0.0,-0.22495105]
+scale = [1.282,1.282,1.282]
+
+[[objects]]
+shape = "obj/blocking/copse/cairn-back.glb"
+position = [642.353, 6.84607, 634.585]
+rotation = [0.0,0.52991926,0.0,-0.84804810]
+scale = [1.026,1.026,1.026]
+
+[[objects]]
+shape = "obj/blocking/woodlot/wind-shear.glb"
+position = [929.491, 7.42742, 668.863]
+rotation = [0.0,0.99144486,0.0,0.13052619]
+scale = [1.278,1.278,1.278]
+
+[[objects]]
+shape = "obj/blocking/woodlot/hedge-arch.glb"
+position = [933.491, 7.26105, 673.69]
+rotation = [0.0,0.01745241,0.0,-0.99984770]
+scale = [0.932,0.932,0.932]
+
+[[objects]]
+shape = "obj/decor/banks/sickle-reed.glb"
+position = [924.701, 7.64084, 665.246]
+rotation = [0.0,0.31730466,0.0,0.94832366]
+scale = [1.331,1.331,1.331]
+
+[[objects]]
+shape = "obj/decor/marsh/wax-rush.glb"
+position = [939.605, 7.28152, 670.309]
+rotation = [0.0,0.28401534,0.0,0.95881973]
+scale = [0.977,0.977,0.977]
+
+[[objects]]
+shape = "obj/blocking/strand/night-roost.glb"
+position = [451.379, 8.23326, 287.929]
+rotation = [0.0,0.13052619,0.0,0.99144486]
+scale = [1.441,1.441,1.441]
+
+[[objects]]
+shape = "obj/blocking/copse/forkfall.glb"
+position = [455.328, 8.51416, 292.374]
+rotation = [0.0,0.99452190,0.0,0.10452846]
+scale = [1.309,1.309,1.309]
+
+[[objects]]
+shape = "obj/decor/thickets/gorse-arch.glb"
+position = [446.087, 8.12261, 285.477]
+rotation = [0.0,0.97629601,0.0,-0.21643961]
+scale = [1.147,1.147,1.147]
+
+[[objects]]
+shape = "obj/decor/marsh/wick-tail.glb"
+position = [456.444, 8.82675, 296.775]
+rotation = [0.0,0.78801075,0.0,-0.61566148]
+scale = [1.081,1.081,1.081]
+
+[[objects]]
+shape = "obj/blocking/woodlot/bell-elm.glb"
+position = [190.481, 5.51217, 608.933]
+rotation = [0.0,0.56640624,0.0,-0.82412619]
+scale = [1.161,1.161,1.161]
+
+[[objects]]
+shape = "obj/blocking/woodlot/catkin.glb"
+position = [197.458, 5.35423, 609.065]
+rotation = [0.0,0.01745241,0.0,-0.99984770]
+scale = [1.154,1.154,1.154]
+
+[[objects]]
+shape = "obj/blocking/woodlot/wind-shear.glb"
+position = [185.858, 5.72025, 611.339]
+rotation = [0.0,0.48480962,0.0,0.87461971]
+scale = [1.095,1.095,1.095]
+
+[[objects]]
+shape = "obj/decor/thickets/gorse-arch.glb"
+position = [201.187, 5.32869, 610.094]
+rotation = [0.0,0.44619781,0.0,0.89493436]
+scale = [1.06,1.06,1.06]
+
+[[objects]]
+shape = "obj/blocking/strand/wedges.glb"
+position = [559.18, 7.43253, 317.095]
+rotation = [0.0,0.63607822,0.0,0.77162458]
+scale = [0.916,0.916,0.916]
+
+[[objects]]
+shape = "obj/blocking/strand/storm-willow.glb"
+position = [563.272, 7.40886, 313.039]
+rotation = [0.0,0.96363045,0.0,0.26723838]
+scale = [1.175,1.175,1.175]
+
+[[objects]]
+shape = "obj/decor/thickets/gorse-arch.glb"
+position = [553.17, 7.60940, 318.01]
+rotation = [0.0,0.39073113,0.0,0.92050485]
+scale = [0.851,0.851,0.851]
+
+[[objects]]
+shape = "obj/blocking/copse/heather-slab.glb"
+position = [567.355, 7.31903, 311.491]
+rotation = [0.0,0.02617695,0.0,0.99965732]
+scale = [0.906,0.906,0.906]
+
+[[objects]]
+shape = "obj/blocking/woodlot/hollow-stub.glb"
+position = [166.61, 11.74920, 817.828]
+rotation = [0.0,0.81411552,0.0,0.58070296]
+scale = [0.83,0.83,0.83]
+
+[[objects]]
+shape = "obj/blocking/woodlot/spindle.glb"
+position = [171.542, 11.62530, 821.061]
+rotation = [0.0,0.19080900,0.0,0.98162718]
+scale = [0.974,0.974,0.974]
+
+[[objects]]
+shape = "obj/decor/banks/wet-dock.glb"
+position = [162.974, 11.79781, 815.585]
+rotation = [0.0,0.93041757,0.0,-0.36650123]
+scale = [1.399,1.399,1.399]
+
+[[objects]]
+shape = "obj/decor/marsh/fen-flag.glb"
+position = [172.958, 11.38501, 826.655]
+rotation = [0.0,0.99144486,0.0,0.13052619]
+scale = [1.142,1.142,1.142]
+
+[[objects]]
+shape = "obj/blocking/strand/storm-willow.glb"
+position = [464.203, 13.21654, 135.719]
+rotation = [0.0,0.70710678,0.0,0.70710678]
+scale = [1.13,1.13,1.13]
+
+[[objects]]
+shape = "obj/blocking/copse/forkfall.glb"
+position = [466.149, 13.51086, 129.219]
+rotation = [0.0,0.99539620,0.0,-0.09584575]
+scale = [1.033,1.033,1.033]
+
+[[objects]]
+shape = "obj/decor/thickets/brook-hedge.glb"
+position = [459.88, 12.88821, 138.527]
+rotation = [0.0,0.88294759,0.0,0.46947156]
+scale = [1.26,1.26,1.26]
+
+[[objects]]
+shape = "obj/decor/marsh/wax-rush.glb"
+position = [472.19, 13.69082, 129.867]
+rotation = [0.0,0.03489950,0.0,-0.99939083]
+scale = [1.263,1.263,1.263]
+
+[[objects]]
+shape = "obj/blocking/woodlot/orchard-dome.glb"
+position = [766.952, 8.92402, 446.002]
+rotation = [0.0,0.04361939,0.0,0.99904822]
+scale = [1.412,1.412,1.412]
+
+[[objects]]
+shape = "obj/blocking/woodlot/spindle.glb"
+position = [773.112, 8.79863, 442.946]
+rotation = [0.0,0.98901586,0.0,0.14780941]
+scale = [1.459,1.459,1.459]
+
+[[objects]]
+shape = "obj/blocking/woodlot/white-limb.glb"
+position = [762.267, 8.84176, 444.384]
+rotation = [0.0,0.20791169,0.0,0.97814760]
+scale = [1.277,1.277,1.277]
+
+[[objects]]
+shape = "obj/decor/thickets/gorse-arch.glb"
+position = [776.612, 9.08018, 449.987]
+rotation = [0.0,0.99939083,0.0,-0.03489950]
+scale = [1.376,1.376,1.376]
+
+[[objects]]
+shape = "obj/blocking/strand/keel.glb"
+position = [515.452, 9.97537, 350.252]
+rotation = [0.0,0.75470958,0.0,0.65605903]
+scale = [0.857,0.857,0.857]
+
+[[objects]]
+shape = "obj/blocking/strand/storm-willow.glb"
+position = [520.809, 9.41885, 346.914]
+rotation = [0.0,0.90996127,0.0,0.41469324]
+scale = [1.048,1.048,1.048]
+
+[[objects]]
+shape = "obj/decor/thickets/berry-mound.glb"
+position = [510.21, 10.35260, 348.008]
+rotation = [0.0,0.10452846,0.0,-0.99452190]
+scale = [1.232,1.232,1.232]
+
+[[objects]]
+shape = "obj/blocking/copse/heather-slab.glb"
+position = [525.609, 9.06294, 348.406]
+rotation = [0.0,0.95881973,0.0,0.28401534]
+scale = [1.269,1.269,1.269]
+
+[[objects]]
+shape = "obj/blocking/woodlot/white-limb.glb"
+position = [64.642, 8.03171, 944.229]
+rotation = [0.0,0.25038000,0.0,0.96814764]
+scale = [1.389,1.389,1.389]
+
+[[objects]]
+shape = "obj/blocking/woodlot/blown-hazel.glb"
+position = [70.734, 8.06660, 945.962]
+rotation = [0.0,0.93041757,0.0,-0.36650123]
+scale = [0.892,0.892,0.892]
+
+[[objects]]
+shape = "obj/decor/banks/wet-dock.glb"
+position = [61.049, 7.81614, 939.252]
+rotation = [0.0,0.95105652,0.0,-0.30901699]
+scale = [1.078,1.078,1.078]
+
+[[objects]]
+shape = "obj/decor/marsh/mire-fern.glb"
+position = [72.847, 8.23261, 948.944]
+rotation = [0.0,0.70090926,0.0,-0.71325045]
+scale = [0.886,0.886,0.886]
+
+[[objects]]
+shape = "obj/blocking/strand/river-braid.glb"
+position = [476.932, 8.48751, 540.795]
+rotation = [0.0,0.99026807,0.0,-0.13917310]
+scale = [1.39,1.39,1.39]
+
+[[objects]]
+shape = "obj/blocking/copse/storm-bole.glb"
+position = [477.053, 8.33006, 546.694]
+rotation = [0.0,0.96363045,0.0,0.26723838]
+scale = [1.06,1.06,1.06]
+
+[[objects]]
+shape = "obj/decor/thickets/brook-hedge.glb"
+position = [473.261, 8.68723, 536.122]
+rotation = [0.0,0.05233596,0.0,0.99862953]
+scale = [1.107,1.107,1.107]
+
+[[objects]]
+shape = "obj/decor/marsh/bog-cotton.glb"
+position = [482.573, 8.14991, 548.359]
+rotation = [0.0,0.94551858,0.0,-0.32556815]
+scale = [0.889,0.889,0.889]
+
+[[objects]]
+shape = "obj/blocking/woodlot/hearth-crook.glb"
+position = [102.598, 9.22656, 408.124]
+rotation = [0.0,0.33380686,0.0,-0.94264149]
+scale = [1.348,1.348,1.348]
+
+[[objects]]
+shape = "obj/blocking/woodlot/spring-shoot.glb"
+position = [103.96, 9.65622, 400.808]
+rotation = [0.0,0.99756405,0.0,-0.06975647]
+scale = [1.063,1.063,1.063]
+
+[[objects]]
+shape = "obj/blocking/woodlot/white-limb.glb"
+position = [97.807, 9.03916, 410.835]
+rotation = [0.0,0.31730466,0.0,0.94832366]
+scale = [1.199,1.199,1.199]
+
+[[objects]]
+shape = "obj/decor/thickets/bank-hedge.glb"
+position = [107.458, 9.79356, 398.846]
+rotation = [0.0,0.52249856,0.0,-0.85264016]
+scale = [1.438,1.438,1.438]
+
+[[objects]]
+shape = "obj/blocking/strand/high-edge.glb"
+position = [809.628, 12.71535, 859.387]
+rotation = [0.0,0.87461971,0.0,0.48480962]
+scale = [0.821,0.821,0.821]
+
+[[objects]]
+shape = "obj/blocking/strand/flood-comb.glb"
+position = [815.944, 11.76129, 859.703]
+rotation = [0.0,0.88701083,0.0,-0.46174861]
+scale = [1.016,1.016,1.016]
+
+[[objects]]
+shape = "obj/decor/thickets/broom.glb"
+position = [805.703, 10.71879, 865.051]
+rotation = [0.0,0.51503807,0.0,-0.85716730]
+scale = [1.165,1.165,1.165]
+
+[[objects]]
+shape = "obj/blocking/copse/cold-flake.glb"
+position = [818.249, 12.87659, 855.426]
+rotation = [0.0,0.96814764,0.0,0.25038000]
+scale = [1.08,1.08,1.08]
+
+[[objects]]
+shape = "obj/blocking/woodlot/split-snag.glb"
+position = [205.072, 7.30381, 393.753]
+rotation = [0.0,0.91354546,0.0,-0.40673664]
+scale = [1.221,1.221,1.221]
+
+[[objects]]
+shape = "obj/blocking/woodlot/spear-holly.glb"
+position = [206.109, 7.51133, 399.602]
+rotation = [0.0,0.99756405,0.0,0.06975647]
+scale = [1.375,1.375,1.375]
+
+[[objects]]
+shape = "obj/decor/banks/round-rush.glb"
+position = [200.518, 7.21933, 390.568]
+rotation = [0.0,0.96814764,0.0,0.25038000]
+scale = [1.221,1.221,1.221]
+
+[[objects]]
+shape = "obj/decor/marsh/wick-tail.glb"
+position = [207.926, 7.68877, 404.089]
+rotation = [0.0,0.14780941,0.0,-0.98901586]
+scale = [1.048,1.048,1.048]
+
+[[objects]]
+shape = "obj/blocking/strand/punt-shade.glb"
+position = [868.759, 8.86132, 803.53]
+rotation = [0.0,0.74314483,0.0,-0.66913061]
+scale = [1.066,1.066,1.066]
+
+[[objects]]
+shape = "obj/blocking/copse/storm-bole.glb"
+position = [873.727, 8.73849, 807.099]
+rotation = [0.0,0.84339145,0.0,0.53729961]
+scale = [0.963,0.963,0.963]
+
+[[objects]]
+shape = "obj/decor/thickets/broom.glb"
+position = [867.352, 9.07300, 796.908]
+rotation = [0.0,0.98325491,0.0,0.18223553]
+scale = [1.242,1.242,1.242]
+
+[[objects]]
+shape = "obj/decor/marsh/bog-cotton.glb"
+position = [877.659, 8.66709, 808.784]
+rotation = [0.0,0.39874907,0.0,0.91706007]
+scale = [1.055,1.055,1.055]
+
+[[objects]]
+shape = "obj/blocking/woodlot/gale-table.glb"
+position = [371.28, 6.90075, 110.74]
+rotation = [0.0,0.73727734,0.0,0.67559021]
+scale = [1.042,1.042,1.042]
+
+[[objects]]
+shape = "obj/blocking/woodlot/moss-pad.glb"
+position = [377.095, 6.94952, 112.045]
+rotation = [0.0,0.85264016,0.0,-0.52249856]
+scale = [1.388,1.388,1.388]
+
+[[objects]]
+shape = "obj/blocking/woodlot/hollow-stub.glb"
+position = [368.547, 7.07103, 105.5]
+rotation = [0.0,0.53729961,0.0,0.84339145]
+scale = [1.187,1.187,1.187]
+
+[[objects]]
+shape = "obj/decor/thickets/broom.glb"
+position = [378.561, 6.84158, 116.641]
+rotation = [0.0,0.39874907,0.0,-0.91706007]
+scale = [1.434,1.434,1.434]
+
+[[objects]]
+shape = "obj/blocking/strand/saw-ridge.glb"
+position = [658.158, 6.07269, 318.916]
+rotation = [0.0,0.75470958,0.0,0.65605903]
+scale = [1.386,1.386,1.386]
+
+[[objects]]
+shape = "obj/blocking/strand/pool-willow.glb"
+position = [662.462, 6.05443, 323.453]
+rotation = [0.0,0.14780941,0.0,0.98901586]
+scale = [0.855,0.855,0.855]
+
+[[objects]]
+shape = "obj/decor/thickets/gorse-arch.glb"
+position = [652.478, 6.20250, 317.837]
+rotation = [0.0,0.71933980,0.0,-0.69465837]
+scale = [1.22,1.22,1.22]
+
+[[objects]]
+shape = "obj/blocking/copse/cairn-back.glb"
+position = [666.124, 5.95915, 325.53]
+rotation = [0.0,0.93969262,0.0,-0.34202014]
+scale = [1.268,1.268,1.268]
+
+[[objects]]
+shape = "obj/blocking/woodlot/split-snag.glb"
+position = [79.6, 6.69456, 868.152]
+rotation = [0.0,0.21643961,0.0,0.97629601]
+scale = [1.301,1.301,1.301]
+
+[[objects]]
+shape = "obj/blocking/woodlot/blown-hazel.glb"
+position = [86.314, 7.24822, 867.767]
+rotation = [0.0,0.38268343,0.0,-0.92387953]
+scale = [1.252,1.252,1.252]
+
+[[objects]]
+shape = "obj/decor/banks/water-flags.glb"
+position = [74.86, 6.32059, 867.036]
+rotation = [0.0,0.68199836,0.0,0.73135370]
+scale = [1.383,1.383,1.383]
+
+[[objects]]
+shape = "obj/decor/marsh/wick-tail.glb"
+position = [89.969, 7.53230, 869.16]
+rotation = [0.0,0.68835458,0.0,-0.72537437]
+scale = [1.323,1.323,1.323]
+
+[[objects]]
+shape = "obj/blocking/strand/flood-comb.glb"
+position = [863.06, 7.13096, 286.183]
+rotation = [0.0,0.99691733,0.0,-0.07845910]
+scale = [1.177,1.177,1.177]
+
+[[objects]]
+shape = "obj/blocking/copse/broken-limb.glb"
+position = [869.198, 7.56949, 281.948]
+rotation = [0.0,0.99452190,0.0,0.10452846]
+scale = [0.848,0.848,0.848]
+
+[[objects]]
+shape = "obj/decor/thickets/broom.glb"
+position = [857.615, 6.96102, 281.951]
+rotation = [0.0,0.20791169,0.0,0.97814760]
+scale = [1.22,1.22,1.22]
+
+[[objects]]
+shape = "obj/decor/marsh/wick-tail.glb"
+position = [873.046, 7.52379, 287.49]
+rotation = [0.0,0.71933980,0.0,-0.69465837]
+scale = [1.058,1.058,1.058]
+
+[[objects]]
+shape = "obj/blocking/woodlot/brook-bow.glb"
+position = [324.558, 5.19650, 964.477]
+rotation = [0.0,0.76604444,0.0,0.64278761]
+scale = [1.116,1.116,1.116]
+
+[[objects]]
+shape = "obj/blocking/woodlot/elder-cup.glb"
+position = [330.172, 5.40482, 962.99]
+rotation = [0.0,0.09584575,0.0,-0.99539620]
+scale = [1.395,1.395,1.395]
+
+[[objects]]
+shape = "obj/blocking/woodlot/wind-shear.glb"
+position = [319.23, 5.08820, 962.005]
+rotation = [0.0,0.90258528,0.0,0.43051110]
+scale = [1.338,1.338,1.338]
+
+[[objects]]
+shape = "obj/decor/thickets/brier.glb"
+position = [334.507, 5.58362, 961.207]
+rotation = [0.0,0.66913061,0.0,-0.74314483]
+scale = [1.257,1.257,1.257]
+
+[[objects]]
+shape = "obj/blocking/strand/tide-pool.glb"
+position = [699.276, 10.74080, 58.851]
+rotation = [0.0,0.41469324,0.0,-0.90996127]
+scale = [1.297,1.297,1.297]
+
+[[objects]]
+shape = "obj/blocking/strand/pool-willow.glb"
+position = [705.075, 10.50076, 59.557]
+rotation = [0.0,0.94264149,0.0,-0.33380686]
+scale = [0.983,0.983,0.983]
+
+[[objects]]
+shape = "obj/decor/thickets/bank-hedge.glb"
+position = [695.39, 10.87283, 54.134]
+rotation = [0.0,0.49242356,0.0,-0.87035570]
+scale = [1.118,1.118,1.118]
+
+[[objects]]
+shape = "obj/blocking/copse/cold-flake.glb"
+position = [708.478, 10.34528, 60.714]
+rotation = [0.0,0.95630476,0.0,-0.29237170]
+scale = [1.113,1.113,1.113]
+
+[[objects]]
+shape = "obj/blocking/woodlot/hollow-stub.glb"
+position = [476.666, 8.93481, 204.674]
+rotation = [0.0,0.64278761,0.0,0.76604444]
+scale = [1.462,1.462,1.462]
+
+[[objects]]
+shape = "obj/blocking/woodlot/elder-cup.glb"
+position = [480.211, 8.76290, 209.545]
+rotation = [0.0,0.32556815,0.0,0.94551858]
+scale = [1.039,1.039,1.039]
+
+[[objects]]
+shape = "obj/decor/banks/round-rush.glb"
+position = [478.772, 9.42736, 198.851]
+rotation = [0.0,0.89879405,0.0,0.43837115]
+scale = [1.26,1.26,1.26]
+
+[[objects]]
+shape = "obj/decor/marsh/bog-cotton.glb"
+position = [484.594, 8.78942, 212.479]
+rotation = [0.0,0.93041757,0.0,0.36650123]
+scale = [1.473,1.473,1.473]
+
+[[objects]]
+shape = "obj/blocking/strand/storm-willow.glb"
+position = [658.526, 5.85975, 708.816]
+rotation = [0.0,0.32556815,0.0,0.94551858]
+scale = [1.234,1.234,1.234]
+
+[[objects]]
+shape = "obj/blocking/copse/forkfall.glb"
+position = [664.966, 6.14404, 704.096]
+rotation = [0.0,0.64278761,0.0,-0.76604444]
+scale = [1.415,1.415,1.415]
+
+[[objects]]
+shape = "obj/decor/thickets/brier.glb"
+position = [653.749, 5.62854, 708.05]
+rotation = [0.0,0.37460659,0.0,0.92718385]
+scale = [1.054,1.054,1.054]
+
+[[objects]]
+shape = "obj/decor/marsh/peat-cup.glb"
+position = [669.115, 6.46529, 709.263]
+rotation = [0.0,0.98768834,0.0,0.15643447]
+scale = [0.895,0.895,0.895]
+
+[[objects]]
+shape = "obj/blocking/woodlot/old-court.glb"
+position = [368.69, 6.67839, 861.091]
+rotation = [0.0,0.10452846,0.0,-0.99452190]
+scale = [1.333,1.333,1.333]
+
+[[objects]]
+shape = "obj/blocking/woodlot/low-hazel.glb"
+position = [374.314, 6.45070, 860.347]
+rotation = [0.0,0.96363045,0.0,-0.26723838]
+scale = [1.309,1.309,1.309]
+
+[[objects]]
+shape = "obj/blocking/woodlot/bare-crook.glb"
+position = [364.114, 6.88469, 862.174]
+rotation = [0.0,0.83388582,0.0,0.55193699]
+scale = [1.137,1.137,1.137]
+
+[[objects]]
+shape = "obj/decor/thickets/brier.glb"
+position = [378.086, 6.42580, 858.462]
+rotation = [0.0,0.58778525,0.0,0.80901699]
+scale = [0.899,0.899,0.899]
+
+[[objects]]
+shape = "obj/blocking/strand/saw-ridge.glb"
+position = [451.218, 8.24570, 607.541]
+rotation = [0.0,0.93358043,0.0,0.35836795]
+scale = [1.388,1.388,1.388]
+
+[[objects]]
+shape = "obj/blocking/strand/storm-willow.glb"
+position = [456.448, 8.28166, 609.658]
+rotation = [0.0,0.58070296,0.0,0.81411552]
+scale = [0.879,0.879,0.879]
+
+[[objects]]
+shape = "obj/decor/thickets/brier.glb"
+position = [446.813, 8.18151, 604.566]
+rotation = [0.0,0.97814760,0.0,-0.20791169]
+scale = [1.099,1.099,1.099]
+
+[[objects]]
+shape = "obj/blocking/copse/tooth-and-root.glb"
+position = [460.851, 8.26199, 611.574]
+rotation = [0.0,0.41469324,0.0,-0.90996127]
+scale = [1.416,1.416,1.416]
+
+[[objects]]
+shape = "obj/blocking/woodlot/hollow-stub.glb"
+position = [136.334, 5.66628, 458.719]
+rotation = [0.0,0.04361939,0.0,0.99904822]
 scale = [0.927,0.927,0.927]
 
 [[objects]]
-shape = "obj/decor/banks/ferry-shingle.glb"
-position = [869.98, 5.91000, 883.66]
-rotation = [0.0,0.41469324,0.0,-0.90996127]
+shape = "obj/blocking/woodlot/hedge-arch.glb"
+position = [142.42, 5.91062, 456.719]
+rotation = [0.0,0.88294759,0.0,-0.46947156]
+scale = [1.336,1.336,1.336]
+
+[[objects]]
+shape = "obj/decor/banks/fan-sedge.glb"
+position = [131.734, 5.59791, 458.785]
+rotation = [0.0,0.83867057,0.0,0.54463904]
+scale = [0.869,0.869,0.869]
+
+[[objects]]
+shape = "obj/decor/marsh/silver-bulrush.glb"
+position = [145.043, 6.18338, 452.816]
+rotation = [0.0,0.50000000,0.0,0.86602540]
+scale = [0.988,0.988,0.988]
+
+[[objects]]
+shape = "obj/blocking/strand/night-roost.glb"
+position = [722.945, 8.49373, 165.22]
+rotation = [0.0,0.88294759,0.0,0.46947156]
+scale = [0.999,0.999,0.999]
+
+[[objects]]
+shape = "obj/blocking/copse/storm-bole.glb"
+position = [728.601, 8.37741, 165.723]
+rotation = [0.0,0.89100652,0.0,-0.45399050]
+scale = [1.085,1.085,1.085]
+
+[[objects]]
+shape = "obj/decor/thickets/broom.glb"
+position = [716.93, 8.65513, 165.848]
+rotation = [0.0,0.96126170,0.0,-0.27563736]
+scale = [1.166,1.166,1.166]
+
+[[objects]]
+shape = "obj/decor/marsh/fen-flag.glb"
+position = [732.625, 8.32141, 165.55]
+rotation = [0.0,0.73135370,0.0,-0.68199836]
+scale = [1.318,1.318,1.318]
+
+[[objects]]
+shape = "obj/blocking/woodlot/brook-bow.glb"
+position = [101.173, 5.82079, 579.92]
+rotation = [0.0,0.77162458,0.0,0.63607822]
+scale = [1.193,1.193,1.193]
+
+[[objects]]
+shape = "obj/blocking/woodlot/catkin.glb"
+position = [108.893, 6.22209, 583.588]
+rotation = [0.0,0.21643961,0.0,-0.97629601]
+scale = [1.19,1.19,1.19]
+
+[[objects]]
+shape = "obj/blocking/woodlot/split-snag.glb"
+position = [100.9, 5.65258, 574.756]
+rotation = [0.0,0.85264016,0.0,0.52249856]
+scale = [0.948,0.948,0.948]
+
+[[objects]]
+shape = "obj/decor/thickets/ground-rose.glb"
+position = [109.245, 6.36604, 587.135]
+rotation = [0.0,0.82903757,0.0,0.55919290]
+scale = [0.975,0.975,0.975]
+
+[[objects]]
+shape = "obj/blocking/strand/wedges.glb"
+position = [294.263, 8.87263, 73.159]
+rotation = [0.0,0.93041757,0.0,-0.36650123]
+scale = [0.978,0.978,0.978]
+
+[[objects]]
+shape = "obj/blocking/strand/flood-comb.glb"
+position = [300.453, 8.83363, 74.006]
+rotation = [0.0,0.99254615,0.0,0.12186934]
 scale = [0.936,0.936,0.936]
 
 [[objects]]
-shape = "obj/decor/banks/low-crown.glb"
-position = [868.61, 5.91000, 886.54]
-rotation = [0.0,0.34202014,0.0,-0.93969262]
-scale = [0.898,0.898,0.898]
+shape = "obj/decor/thickets/ground-rose.glb"
+position = [290.243, 8.93385, 75.353]
+rotation = [0.0,0.85264016,0.0,0.52249856]
+scale = [1.219,1.219,1.219]
 
 [[objects]]
-shape = "obj/decor/banks/split-flake.glb"
-position = [868.29, 5.91000, 888.53]
-rotation = [0.0,0.33380686,0.0,-0.94264149]
-scale = [0.805,0.805,0.805]
+shape = "obj/blocking/copse/heather-slab.glb"
+position = [304.961, 8.82982, 76.47]
+rotation = [0.0,0.38268343,0.0,0.92387953]
+scale = [1.363,1.363,1.363]
+
+[[objects]]
+shape = "obj/blocking/woodlot/bare-crook.glb"
+position = [373.737, 14.60712, 484.733]
+rotation = [0.0,0.32556815,0.0,0.94551858]
+scale = [0.932,0.932,0.932]
+
+[[objects]]
+shape = "obj/blocking/woodlot/ground-ivy.glb"
+position = [379.314, 14.90689, 479.442]
+rotation = [0.0,0.37460659,0.0,-0.92718385]
+scale = [1.009,1.009,1.009]
+
+[[objects]]
+shape = "obj/decor/banks/sickle-reed.glb"
+position = [368.127, 14.42736, 483.246]
+rotation = [0.0,0.96363045,0.0,0.26723838]
+scale = [0.846,0.846,0.846]
+
+[[objects]]
+shape = "obj/decor/marsh/mire-fern.glb"
+position = [383.685, 14.93580, 479.767]
+rotation = [0.0,0.98768834,0.0,-0.15643447]
+scale = [0.86,0.86,0.86]
+
+[[objects]]
+shape = "obj/blocking/strand/river-braid.glb"
+position = [205.995, 15.03000, 735.738]
+rotation = [0.0,0.01745241,0.0,-0.99984770]
+scale = [0.859,0.859,0.859]
+
+[[objects]]
+shape = "obj/blocking/copse/forkfall.glb"
+position = [211.858, 15.16136, 737.832]
+rotation = [0.0,0.85716730,0.0,0.51503807]
+scale = [0.9,0.9,0.9]
+
+[[objects]]
+shape = "obj/decor/thickets/gorse-arch.glb"
+position = [201.518, 14.86600, 733.987]
+rotation = [0.0,0.35020738,0.0,-0.93667219]
+scale = [1.39,1.39,1.39]
+
+[[objects]]
+shape = "obj/decor/marsh/bog-asphodel.glb"
+position = [216.628, 15.17150, 736.589]
+rotation = [0.0,0.55919290,0.0,0.82903757]
+scale = [0.888,0.888,0.888]
+
+[[objects]]
+shape = "obj/blocking/woodlot/riverside-fan.glb"
+position = [280.297, 10.43054, 629.253]
+rotation = [0.0,0.77162458,0.0,0.63607822]
+scale = [1.005,1.005,1.005]
+
+[[objects]]
+shape = "obj/blocking/woodlot/rainberry.glb"
+position = [286.276, 10.72471, 632.325]
+rotation = [0.0,0.63607822,0.0,0.77162458]
+scale = [1.094,1.094,1.094]
+
+[[objects]]
+shape = "obj/blocking/woodlot/bare-crook.glb"
+position = [275.642, 10.26633, 631.403]
+rotation = [0.0,0.99539620,0.0,-0.09584575]
+scale = [0.836,0.836,0.836]
+
+[[objects]]
+shape = "obj/decor/thickets/gorse-arch.glb"
+position = [289.977, 10.82250, 632.6]
+rotation = [0.0,0.41469324,0.0,0.90996127]
+scale = [1.152,1.152,1.152]
+
+[[objects]]
+shape = "obj/blocking/strand/torn-fin.glb"
+position = [159.192, 8.98890, 371.969]
+rotation = [0.0,1.00000000,0.0,0.00000000]
+scale = [1.262,1.262,1.262]
+
+[[objects]]
+shape = "obj/blocking/strand/flood-comb.glb"
+position = [164.392, 8.60992, 370.731]
+rotation = [0.0,0.90996127,0.0,-0.41469324]
+scale = [0.851,0.851,0.851]
+
+[[objects]]
+shape = "obj/decor/thickets/broom.glb"
+position = [154.972, 9.28324, 376.371]
+rotation = [0.0,0.99813480,0.0,0.06104854]
+scale = [1.474,1.474,1.474]
+
+[[objects]]
+shape = "obj/blocking/copse/cairn-back.glb"
+position = [168.501, 8.30168, 369.618]
+rotation = [0.0,0.66262005,0.0,0.74895572]
+scale = [0.895,0.895,0.895]
+
+[[objects]]
+shape = "obj/blocking/woodlot/white-limb.glb"
+position = [346.097, 6.80260, 271.488]
+rotation = [0.0,0.29237170,0.0,-0.95630476]
+scale = [1.289,1.289,1.289]
+
+[[objects]]
+shape = "obj/blocking/woodlot/blown-hazel.glb"
+position = [348.723, 6.90370, 266.051]
+rotation = [0.0,0.77162458,0.0,0.63607822]
+scale = [1.336,1.336,1.336]
+
+[[objects]]
+shape = "obj/decor/banks/round-rush.glb"
+position = [342.969, 6.66661, 274.97]
+rotation = [0.0,0.98162718,0.0,-0.19080900]
+scale = [1.103,1.103,1.103]
+
+[[objects]]
+shape = "obj/decor/marsh/silver-bulrush.glb"
+position = [353.47, 7.19936, 264.142]
+rotation = [0.0,0.47715876,0.0,0.87881711]
+scale = [1.029,1.029,1.029]
+
+[[objects]]
+shape = "obj/blocking/strand/storm-willow.glb"
+position = [102.734, 9.65145, 792.307]
+rotation = [0.0,0.90996127,0.0,0.41469324]
+scale = [0.85,0.85,0.85]
+
+[[objects]]
+shape = "obj/blocking/copse/broken-limb.glb"
+position = [107.424, 9.79233, 787.637]
+rotation = [0.0,0.37460659,0.0,0.92718385]
+scale = [1.447,1.447,1.447]
+
+[[objects]]
+shape = "obj/decor/thickets/broom.glb"
+position = [98.512, 9.47740, 795.163]
+rotation = [0.0,0.31730466,0.0,0.94832366]
+scale = [0.901,0.901,0.901]
+
+[[objects]]
+shape = "obj/decor/marsh/fen-flag.glb"
+position = [110.217, 9.86396, 785.756]
+rotation = [0.0,0.89100652,0.0,-0.45399050]
+scale = [0.866,0.866,0.866]
+
+[[objects]]
+shape = "obj/blocking/woodlot/lyre-beech.glb"
+position = [794.565, 11.83351, 591.996]
+rotation = [0.0,0.99965732,0.0,-0.02617695]
+scale = [1.07,1.07,1.07]
+
+[[objects]]
+shape = "obj/blocking/woodlot/rainberry.glb"
+position = [797.958, 11.92570, 597.199]
+rotation = [0.0,0.96592583,0.0,0.25881905]
+scale = [1.041,1.041,1.041]
+
+[[objects]]
+shape = "obj/blocking/woodlot/hollow-stub.glb"
+position = [787.247, 11.37089, 590.818]
+rotation = [0.0,0.95881973,0.0,-0.28401534]
+scale = [1.166,1.166,1.166]
+
+[[objects]]
+shape = "obj/decor/thickets/berry-mound.glb"
+position = [798.335, 11.85947, 600.996]
+rotation = [0.0,0.99965732,0.0,0.02617695]
+scale = [1.231,1.231,1.231]
+
+[[objects]]
+shape = "obj/blocking/strand/wedges.glb"
+position = [389.13, 9.12645, 56.406]
+rotation = [0.0,0.99996192,0.0,-0.00872654]
+scale = [0.981,0.981,0.981]
+
+[[objects]]
+shape = "obj/blocking/strand/river-braid.glb"
+position = [393.588, 9.14088, 60.429]
+rotation = [0.0,0.99939083,0.0,0.03489950]
+scale = [1.033,1.033,1.033]
+
+[[objects]]
+shape = "obj/decor/thickets/bank-hedge.glb"
+position = [387.152, 9.18874, 50.86]
+rotation = [0.0,0.79335334,0.0,0.60876143]
+scale = [1.214,1.214,1.214]
+
+[[objects]]
+shape = "obj/blocking/copse/heather-slab.glb"
+position = [398.542, 9.24672, 61.091]
+rotation = [0.0,0.89493436,0.0,-0.44619781]
+scale = [1.233,1.233,1.233]
+
+[[objects]]
+shape = "obj/blocking/woodlot/wind-shear.glb"
+position = [264.304, 9.02810, 474.645]
+rotation = [0.0,0.79863551,0.0,-0.60181502]
+scale = [1.306,1.306,1.306]
+
+[[objects]]
+shape = "obj/blocking/woodlot/elder-cup.glb"
+position = [271.695, 8.88564, 477.19]
+rotation = [0.0,0.51503807,0.0,-0.85716730]
+scale = [1.124,1.124,1.124]
+
+[[objects]]
+shape = "obj/decor/banks/sickle-reed.glb"
+position = [260.378, 8.88790, 480.212]
+rotation = [0.0,0.80901699,0.0,0.58778525]
+scale = [0.976,0.976,0.976]
+
+[[objects]]
+shape = "obj/decor/marsh/silver-bulrush.glb"
+position = [274.843, 8.99256, 474.388]
+rotation = [0.0,0.82412619,0.0,0.56640624]
+scale = [1.385,1.385,1.385]
+
+[[objects]]
+shape = "obj/blocking/strand/river-braid.glb"
+position = [381.391, 11.61324, 532.3]
+rotation = [0.0,0.70710678,0.0,0.70710678]
+scale = [1.275,1.275,1.275]
+
+[[objects]]
+shape = "obj/blocking/copse/windthrow.glb"
+position = [387.198, 11.80300, 530.092]
+rotation = [0.0,0.95881973,0.0,-0.28401534]
+scale = [0.911,0.911,0.911]
+
+[[objects]]
+shape = "obj/decor/thickets/berry-mound.glb"
+position = [377.834, 11.15296, 537.276]
+rotation = [0.0,0.86162916,0.0,0.50753836]
+scale = [1.09,1.09,1.09]
+
+[[objects]]
+shape = "obj/decor/marsh/fen-flag.glb"
+position = [390.02, 12.05089, 527.002]
+rotation = [0.0,0.30070580,0.0,0.95371695]
+scale = [0.88,0.88,0.88]
+
+[[objects]]
+shape = "obj/blocking/woodlot/old-court.glb"
+position = [322.639, 9.32337, 552.842]
+rotation = [0.0,0.92050485,0.0,-0.39073113]
+scale = [0.895,0.895,0.895]
+
+[[objects]]
+shape = "obj/blocking/woodlot/moss-pad.glb"
+position = [329.386, 9.42969, 553.87]
+rotation = [0.0,0.59482279,0.0,-0.80385686]
+scale = [1.378,1.378,1.378]
+
+[[objects]]
+shape = "obj/blocking/woodlot/split-snag.glb"
+position = [317.505, 9.21415, 551.976]
+rotation = [0.0,0.96363045,0.0,0.26723838]
+scale = [0.988,0.988,0.988]
+
+[[objects]]
+shape = "obj/decor/thickets/brook-hedge.glb"
+position = [329.423, 9.35941, 560.547]
+rotation = [0.0,0.97814760,0.0,-0.20791169]
+scale = [0.906,0.906,0.906]
+
+[[objects]]
+shape = "obj/blocking/strand/keel.glb"
+position = [818.719, 12.08567, 526.66]
+rotation = [0.0,0.98901586,0.0,0.14780941]
+scale = [0.912,0.912,0.912]
+
+[[objects]]
+shape = "obj/blocking/strand/storm-willow.glb"
+position = [823.25, 12.44826, 532.064]
+rotation = [0.0,0.38268343,0.0,-0.92387953]
+scale = [1.43,1.43,1.43]
+
+[[objects]]
+shape = "obj/decor/thickets/broom.glb"
+position = [813.88, 11.82363, 525.602]
+rotation = [0.0,0.90996127,0.0,-0.41469324]
+scale = [1.133,1.133,1.133]
+
+[[objects]]
+shape = "obj/blocking/copse/fox-stoop.glb"
+position = [825.668, 12.61385, 534.299]
+rotation = [0.0,0.37460659,0.0,0.92718385]
+scale = [1.208,1.208,1.208]
+
+[[objects]]
+shape = "obj/blocking/woodlot/wind-shear.glb"
+position = [708.136, 7.45720, 252.108]
+rotation = [0.0,0.88701083,0.0,0.46174861]
+scale = [1.389,1.389,1.389]
+
+[[objects]]
+shape = "obj/blocking/woodlot/hedge-arch.glb"
+position = [713.209, 7.62008, 249.503]
+rotation = [0.0,0.91706007,0.0,0.39874907]
+scale = [0.879,0.879,0.879]
+
+[[objects]]
+shape = "obj/decor/banks/water-flags.glb"
+position = [703.251, 7.25482, 254.572]
+rotation = [0.0,0.26723838,0.0,0.96363045]
+scale = [1.255,1.255,1.255]
+
+[[objects]]
+shape = "obj/decor/marsh/bog-asphodel.glb"
+position = [716.194, 7.71986, 246.957]
+rotation = [0.0,0.88701083,0.0,-0.46174861]
+scale = [1.306,1.306,1.306]
+
+[[objects]]
+shape = "obj/blocking/strand/punt-shade.glb"
+position = [605.084, 8.46920, 467.307]
+rotation = [0.0,0.35836795,0.0,-0.93358043]
+scale = [0.9,0.9,0.9]
+
+[[objects]]
+shape = "obj/blocking/copse/windthrow.glb"
+position = [610.397, 7.98523, 472.392]
+rotation = [0.0,0.00872654,0.0,0.99996192]
+scale = [0.984,0.984,0.984]
+
+[[objects]]
+shape = "obj/decor/thickets/bank-hedge.glb"
+position = [599.611, 8.91681, 464.826]
+rotation = [0.0,0.33380686,0.0,0.94264149]
+scale = [1.182,1.182,1.182]
+
+[[objects]]
+shape = "obj/decor/marsh/wick-tail.glb"
+position = [614.602, 7.76595, 470.662]
+rotation = [0.0,0.74895572,0.0,0.66262005]
+scale = [0.906,0.906,0.906]
+
+[[objects]]
+shape = "obj/blocking/woodlot/hearth-crook.glb"
+position = [310.18, 10.66215, 868.993]
+rotation = [0.0,0.50753836,0.0,-0.86162916]
+scale = [0.93,0.93,0.93]
+
+[[objects]]
+shape = "obj/blocking/woodlot/river-thorn.glb"
+position = [315.515, 10.04608, 872.873]
+rotation = [0.0,0.86602540,0.0,-0.50000000]
+scale = [1.408,1.408,1.408]
+
+[[objects]]
+shape = "obj/blocking/woodlot/split-snag.glb"
+position = [308.952, 11.10672, 863.887]
+rotation = [0.0,0.92387953,0.0,0.38268343]
+scale = [1.178,1.178,1.178]
+
+[[objects]]
+shape = "obj/decor/thickets/brier.glb"
+position = [314.546, 9.70370, 877.891]
+rotation = [0.0,0.76040597,0.0,0.64944805]
+scale = [0.962,0.962,0.962]
+
+[[objects]]
+shape = "obj/blocking/strand/keel.glb"
+position = [865.298, 8.17458, 959.003]
+rotation = [0.0,0.99965732,0.0,-0.02617695]
+scale = [1.372,1.372,1.372]
+
+[[objects]]
+shape = "obj/blocking/strand/flood-comb.glb"
+position = [871.361, 8.33706, 959.523]
+rotation = [0.0,0.94551858,0.0,0.32556815]
+scale = [0.999,0.999,0.999]
+
+[[objects]]
+shape = "obj/decor/thickets/brook-hedge.glb"
+position = [861.462, 8.33622, 952.818]
+rotation = [0.0,0.98162718,0.0,0.19080900]
+scale = [0.992,0.992,0.992]
+
+[[objects]]
+shape = "obj/blocking/copse/heather-slab.glb"
+position = [874.245, 8.35830, 962.328]
+rotation = [0.0,0.97029573,0.0,-0.24192190]
+scale = [1.477,1.477,1.477]
+
+[[objects]]
+shape = "obj/blocking/woodlot/wind-shear.glb"
+position = [960.862, 10.73547, 400.094]
+rotation = [0.0,0.80901699,0.0,0.58778525]
+scale = [1.066,1.066,1.066]
+
+[[objects]]
+shape = "obj/blocking/woodlot/catkin.glb"
+position = [966.898, 10.97899, 403.434]
+rotation = [0.0,0.81411552,0.0,-0.58070296]
+scale = [0.846,0.846,0.846]
+
+[[objects]]
+shape = "obj/decor/banks/wet-dock.glb"
+position = [957.935, 10.63351, 395.818]
+rotation = [0.0,0.75470958,0.0,-0.65605903]
+scale = [1.124,1.124,1.124]
+
+[[objects]]
+shape = "obj/decor/marsh/mire-fern.glb"
+position = [971.568, 11.39615, 403.068]
+rotation = [0.0,0.06975647,0.0,-0.99756405]
+scale = [1.296,1.296,1.296]
+
+[[objects]]
+shape = "obj/blocking/strand/storm-willow.glb"
+position = [290.055, 7.95556, 323.567]
+rotation = [0.0,0.94832366,0.0,-0.31730466]
+scale = [1.399,1.399,1.399]
+
+[[objects]]
+shape = "obj/blocking/copse/windthrow.glb"
+position = [296.349, 7.92341, 321.809]
+rotation = [0.0,0.52249856,0.0,-0.85264016]
+scale = [1.253,1.253,1.253]
+
+[[objects]]
+shape = "obj/decor/thickets/gorse-arch.glb"
+position = [287.042, 8.21007, 328.143]
+rotation = [0.0,0.99452190,0.0,-0.10452846]
+scale = [0.891,0.891,0.891]
+
+[[objects]]
+shape = "obj/decor/marsh/wick-tail.glb"
+position = [300.63, 8.03463, 322.71]
+rotation = [0.0,0.00000000,0.0,1.00000000]
+scale = [1.307,1.307,1.307]
+
+[[objects]]
+shape = "obj/blocking/woodlot/gate-pollard.glb"
+position = [358.404, 11.61252, 697.979]
+rotation = [0.0,0.36650123,0.0,0.93041757]
+scale = [1.068,1.068,1.068]
+
+[[objects]]
+shape = "obj/blocking/woodlot/moss-pad.glb"
+position = [364.94, 11.84319, 702.921]
+rotation = [0.0,0.00000000,0.0,1.00000000]
+scale = [1.405,1.405,1.405]
+
+[[objects]]
+shape = "obj/blocking/woodlot/hollow-stub.glb"
+position = [352.744, 11.71642, 699.405]
+rotation = [0.0,0.68835458,0.0,-0.72537437]
+scale = [0.825,0.825,0.825]
+
+[[objects]]
+shape = "obj/decor/thickets/brook-hedge.glb"
+position = [368.029, 11.55735, 699.205]
+rotation = [0.0,0.98768834,0.0,-0.15643447]
+scale = [1.307,1.307,1.307]
 
 [[walls]]
 points = [[18, 18], [1006, 18], [1006, 1006], [18, 1006], [18, 18]]
@@ -21804,7 +23292,7 @@ position = [25, 3.80792, 57]
 rotation = [0, 0.70710678, 0, 0.70710678]
 
 [[object_effects]]
-object = 3666
+object = 3914
 effect = "fx/travel/threshold.cseffect"
 offset = [0, 1.65, 0]
 
@@ -21820,7 +23308,7 @@ position = [972, 7.26159, 927]
 rotation = [0, -0.90145512, 0, 0.43287258]
 
 [[object_effects]]
-object = 3667
+object = 3915
 effect = "fx/travel/threshold.cseffect"
 offset = [0, 1.65, 0]
 
