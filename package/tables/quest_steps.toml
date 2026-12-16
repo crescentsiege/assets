@@ -23,7 +23,7 @@ text_active = "vale.q2.active"
 text_ready = "vale.q2.ready"
 text_done = "vale.q2.done"
 rewards = [{ kind = "experience", count = 45, pick = 0 }, { kind = "money", count = 8, pick = 0 }]
-kills = [{ templates = [302], count = 2, label = 302, item = 411 }]
+kills = [{ templates = [302], count = 2, label = 302, item = 4302 }]
 
 [[row]]
 quest = 3

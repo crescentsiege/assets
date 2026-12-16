@@ -311,7 +311,7 @@ area_kind = 0
 [[root.children]]
 kind = "window"
 id = "vale_key"
-rect = [510, 119, 686, 439]
+rect = [510, 119, 686, 479]
 
 [[root.children.children]]
 kind = "text"
@@ -591,6 +591,43 @@ align = "left"
 valign = "middle"
 single_line = true
 
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [2, 321, 40, 359]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [6, 325, 36, 355]
+texture = "ui/twinlight/vale.ktx2"
+uv = [412, 442, 444, 474]
+
+[[root.children.children]]
+kind = "text"
+id = ""
+rect = [49, 320, 175, 342]
+font = { role = "ui", size = 12 }
+text = { literal = "Green cottage" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = ""
+rect = [49, 342, 175, 360]
+font = { role = "ui", size = 10 }
+text = { literal = "Sen · west market" }
+colour = 4290630879
+align = "left"
+valign = "middle"
+single_line = true
+
 [[root.children]]
 kind = "window"
 id = "standing"
@@ -786,13 +823,13 @@ single_line = true
 [[root.children]]
 kind = "window"
 id = "grp_page_list"
-rect = [502, 94, 700, 443]
+rect = [502, 94, 700, 483]
 hidden = true
 
 [[root.children.children]]
 kind = "window"
 id = ""
-rect = [0, 0, 198, 349]
+rect = [0, 0, 198, 389]
 
 [[root.children.children.children]]
 kind = "image"
@@ -818,49 +855,49 @@ uv = [571, 2, 584, 15]
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 13, 13, 336]
+rect = [0, 13, 13, 376]
 texture = "ui/skin/night-brass.ktx2"
 uv = [410, 15, 423, 119]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [13, 13, 185, 336]
+rect = [13, 13, 185, 376]
 texture = "ui/skin/night-brass.ktx2"
 uv = [423, 15, 571, 119]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [185, 13, 198, 336]
+rect = [185, 13, 198, 376]
 texture = "ui/skin/night-brass.ktx2"
 uv = [571, 15, 584, 119]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 336, 13, 349]
+rect = [0, 376, 13, 389]
 texture = "ui/skin/night-brass.ktx2"
 uv = [410, 119, 423, 132]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [13, 336, 185, 349]
+rect = [13, 376, 185, 389]
 texture = "ui/skin/night-brass.ktx2"
 uv = [423, 119, 571, 132]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [185, 336, 198, 349]
+rect = [185, 376, 198, 389]
 texture = "ui/skin/night-brass.ktx2"
 uv = [571, 119, 584, 132]
 
 [[root.children.children]]
 kind = "list"
 id = "list_pages"
-rect = [9, 10, 189, 339]
+rect = [9, 10, 189, 379]
 font = { role = "ui", size = 11 }
 
 [[root.children]]

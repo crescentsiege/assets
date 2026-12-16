@@ -435,7 +435,8 @@ def ferry_story():
     bottom=group("story_bottom",0,0,1024,128,img("panel",0,0,1024,128,id="img_background"),
                  *[control(f"btn_{i}",88+440*i,40,372,46,"") for i in range(2)],
                  *[img("separator",90+440*i,89,368,4,id=f"img_{i}") for i in range(2)],
-                 label("txt_skip",824,2,176,28,"Esc  ·  Return",12,align="right"))
+                 img("header_band",372,113,280,15),
+                 label("txt_skip",312,113,400,15,"Press Esc to return to Bellrest",12,align="centre"))
     return {"story_top":top,"story_middle":middle,"story_bottom":bottom}
 def trim(name, x=0, y=0, width=None, height=None, id="", role=0):
     u,v,w,h = PANES[name]

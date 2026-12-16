@@ -135,7 +135,7 @@ def build():
         asset = looks[actors[actor]["look"]]["character"]
         image = render(actor,asset)
         image.save(DEST/f"{actor}.png")
-        if actor in (301,304,305,306,307):
+        if actor in (301,302,304,305,306,307):
             icons = DEST.parent/'targets'
             icons.mkdir(exist_ok=True)
             image.resize((32,32), Image.Resampling.LANCZOS).save(icons/f'{actor}.png')

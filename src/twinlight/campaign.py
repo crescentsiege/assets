@@ -155,7 +155,7 @@ def compile_vale(source, write, props):
                                          'level_texts':'["guide.board.all", "guide.band0", "guide.band1"]',
                                          'zones':'[{text="guide.board.all"},{zone=1,text="vale.name"}]',
                                          'zone_names':'[{zone=1,text="vale.name"}]'},
-          extra='\n\n[nqp.guide]\nper_page = 1\n\n[nqp.markers]\nbelow = 10\n\n[nqp.complete]\n'
+          extra='\n\n[nqp.viewer]\ndialogue_close = true\n\n[nqp.guide]\nper_page = 1\n\n[nqp.markers]\nbelow = 10\n\n[nqp.complete]\n'
                 'progress = true\ny = 74\nfade_in = 0.12\nhold = 4.0\nfade_out = 0.55')
     progress = read('strings/en/quests.toml')
     progress.update({
@@ -189,11 +189,9 @@ def compile_vale(source, write, props):
     text('tip','Talk to Lio below the bell tower. The guard captain is by the red pennants.')
     text('travel','Glasswater lies west, the Crown Elm east and Split Crown north.')
     table('helper_messages',[dict(rows('helper_messages')[2],text='vale.tip')])
-    # BLC-032 also checks tips on XP gain. Wait for the first field contract
-    # so the lesson never appears underneath the preceding reward window.
-    # Fit the three lines between the left and right HUD
-    # edges at 1024, above Tavi’s progress marker. Keep the lettering
-    # cool against the amber lanterns behind the lesson.
+    # BLC-032 checks XP gains as well as quest changes. Gate each lesson
+    # on its own acceptance. First steps goes straight to ready, while
+    # the moth hunt starts active. Keep both above the resident markers.
     lines('profile/ui/boards.toml',{},extra='''
 [blc.tips]
 role = "ui"
@@ -203,12 +201,19 @@ line_gap = 32
 title_size = 23.0
 line_size = 14.0
 colour = 0xff70faff
-hold = 7.0''')
+hold = 7.0
+
+[blc.story]
+fill = true''')
     table('tips',[dict(id=2,title='vale.q2.title',
                        lines=[text('red_return','Follow red to the tower, then blue west.'),
                               text('moths','Turn right at the last flag. Move close.'),
                               text('select','Press Z. Check for Waxwing moth. Press R.')],
-                       levels=[1,10],experience=[0,4294967295],quest=dict(quest=2,status='active'))])
+                       levels=[1,10],experience=[0,4294967295],quest=dict(quest=2,status='active')),
+                  dict(id=3,title=text('turn','Turn around'),
+                       lines=[text('red_path','Follow the red pennants'),
+                              text('captain','northeast to Captain Tavi.')],
+                       levels=[1,10],experience=[0,4294967295],quest=dict(quest=1,status='ready'))])
     # The short guide and its journal tree share six pages. Keep these keys
     # stable for the existing commands and render each window's line breaks.
     guide = {
@@ -368,7 +373,7 @@ hold = 7.0''')
     models.update(r['plug_model'] for r in rows('clan_cloaks') if r.get('plug_model'))
     # The kill and the dropped item are separate requirements. Give
     # each unillustrated kill its own display row, out of the loot pools.
-    targets = {301: 'skippers', 304: 'boars', 305: 'crawlers', 306: 'rams', 307: 'Hushback'}
+    targets = {301: 'skippers', 302: 'moths', 304: 'boars', 305: 'crawlers', 306: 'rams', 307: 'Hushback'}
     for tid, name in targets.items():
         stock.append(dict(id=4000+tid, name=text(f'target{tid}',f'Defeat {name}'),
                           icon=f'ui/twinlight/targets/{tid}.ktx2', category='other'))
@@ -422,7 +427,7 @@ hold = 7.0''')
     # Each caption describes the marked site, even for a creature with
     # several camps. Give directions from a landmark visible on the map.
     directions = {
-        201: 'Walk west from the well to the market stalls. Look for the stall just north of the road.',
+        201: 'From Sen’s green cottage, walk south to Pella’s stall. From the well, take the west road to the market.',
         202: 'Turn away from the bell tower. Follow the red pennants northeast to Tavi. Turn with A or D and walk with W.',
         203: 'Take the east road out of the square. Look for the forge on your right.',
         204: 'Go southwest from the well to the cottage on the edge of the square.',
@@ -458,9 +463,9 @@ hold = 7.0''')
     # Name the next giver here as well as in the closing conversation.
     handoffs = [
         'Turn away from the bell tower. Follow the red pennants northeast to Tavi. Hand in, then ask Tavi about Wings in the grass.',
-        'Report to Tavi by the red pennants. Then head west past the tower to Sen, north of the market. Ask about Reed silk.',
-        'Give Sen one tuft. Speak to Sen again about Market day before you visit Pella.',
-        'Hand in at Pella’s stall. Then take the east road to Orin at the forge and ask about A good fit.',
+        'Report to Tavi by the red pennants. Go west past the tower. Ask Sen about Reed silk at the green cottage north of the market.',
+        'Give Sen one tuft at the green cottage north of the market. Speak to Sen again about Market day.',
+        'Walk south from Sen to Pella’s stall. Hand in, then go east past the tower to Orin at the forge. Ask about A good fit.',
         'Collect both pieces from Orin. Press I to equip them. Head north between the cottage and the flag. Ask Nara about Shell lesson.',
         'Return to Nara at the northeast awning. Speak to Nara again and choose Orchard patrol.',
         'Report to Nara at the northeast awning. Ask Nara about Two by two. You can continue alone.',
@@ -487,14 +492,8 @@ hold = 7.0''')
                     rewards=[dict(kind='experience',count=xp,pick=0),dict(kind='money',count=q+6,pick=0)])
         if kills:
             tid,count = kills
-            kill = dict(templates=[tid],count=count,label=tid)
-            if tid == 302:
-                # Display the scale beside the moth name. Progress counts kills.
-                kill['item'] = 411
-            else:
-                assert tid in targets
-                kill['item'] = 4000+tid
-            step['kills'] = [kill]
+            assert tid in targets
+            step['kills'] = [dict(templates=[tid],count=count,label=tid,item=4000+tid)]
         if needs:
             step['needs'] = needs
         steps.append(step)
@@ -509,12 +508,12 @@ hold = 7.0''')
            'Take the west road past the tower. Meet Sen by the green cottage north of the market and ask about Reed silk.',45,kills=(302,2))
     lesson('Reed silk',207,207,
            'Head south to Pella, then west to the tall lantern. Turn south and defeat two reed skippers. Bring me one tuft to mend the rope.',
-           'Defeat two reed skippers southwest of Sen. Bring Sen one tuft from a ground bundle.',
+           'Defeat two reed skippers south of the west lantern. Give Sen one tuft from a ground bundle.',
            'I can splice the rope with one tuft. Talk to me again about Market day before you head to Pella.',36,
            kills=(301,2),needs=[dict(kind='item',item=410,count=1,consume=True,source=301)])
     lesson('Market day',207,201,
-           'Visit Pella at the west stall for Market day. If you have spare silk, choose Other business, then Buy or sell.',
-           'Visit Pella at the west stall for Market day. Selling spare silk is optional.',
+           'Walk south to Pella’s stall. If you have spare silk, choose Other business, then Buy or sell.',
+           'Walk south from Sen to Pella’s stall. Selling spare silk is optional.',
            'Welcome to the market. Ask Orin at the east forge about A good fit.',55)
     lesson('A good fit',203,203,
            'Two brass buckles and a stitch of reed silk. Leave two spaces in your pack and try this suit on.',
@@ -552,7 +551,7 @@ hold = 7.0''')
            kills=(307,1),needs=[dict(kind='item',item=416,count=1,consume=True,source=307)])
     # Keep the next destination in local chat after the reward panel
     # replaces the hand-in. Only the traveller gets the reminder.
-    directions = {207:'north of the west market', 203:'at the east forge', 217:'north of the forge'}
+    directions = {207:'west market’s green cottage', 203:'at the east forge', 217:'north of the forge'}
     recipients = {step['quest']:step['npc'] for step in steps}
     events = ['format = 1']
     scripts = []
@@ -590,7 +589,7 @@ hold = 7.0''')
     second = text('ridge','The second comes back from Split Crown. Bellrest wakes.')
     table('story_scenes',[dict(id=21,music=2420,music_volume=.72,music_fade=1.6,
           captions=[dict(text=first,start=.8,end=4.3),dict(text=second,start=4.8,end=11.2)],
-          top_visible=12)])
+          top_visible=12,close_after=2.5)])
     table('quests',quests)
     table('quest_steps',steps)
     write('strings/en/vale.toml','\n'.join(json.dumps(k)+' = '+json.dumps(v,ensure_ascii=False) for k,v in sorted(strings.items())))

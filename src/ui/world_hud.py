@@ -94,11 +94,13 @@ def field_notice(style, mark):
 
 
 def event_content():
-    return group("event_content", 0, 0, 296, 164,
-                 panel("frame", 0, 0, 296, 164), inset(12, 12, 250, 140),
-                 dict(label("text_content", 23, 20, 228, 122, "", 14),
+    # Five lines leave room for the pickup after the landmark in Reed silk.
+    height = 194
+    return group("event_content", 0, 0, 296, height,
+                 panel("frame", 0, 0, 296, height), inset(12, 12, 250, height-24),
+                 dict(label("text_content", 23, 20, 228, height-42, "", 14),
                       single_line=False, valign="top"),
-                 scroll("scroll", 265, 14, 18, 136, True))
+                 scroll("scroll", 265, 14, 18, height-28, True))
 
 
 def windows():

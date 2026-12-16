@@ -81,6 +81,21 @@ def separate(boxes, context):
             context, a, first, b, second)
 
 
+def check_contract_actions(root):
+    viewer = read(PACKAGE / "profile/ui/quests_party.toml")["nqp"]["viewer"]
+    assert viewer["dialogue_close"] is True
+    groups = {c["id"]:c for c in root["children"]}
+    middle = groups["group_middle"]
+    assert middle["rect"][3] == groups["group_0"]["rect"][1]
+    separate([(c["id"],c["rect"]) for c in middle["children"]], "contract headings")
+    actions = {c["id"]:c for c in groups["group_bottom"]["children"] if c["kind"]=="button"}
+    # NQP-044 swaps the journal actions for one or two dialogue choices.
+    for modes in (("accept","giveup","close"), ("menu_0","close"), ("menu_0","menu_1")):
+        visible = [actions["btn_"+key] for key in modes]
+        assert all(c["hidden"] for c in visible)
+        separate([(c["id"],c["rect"]) for c in visible], "contract actions")
+
+
 def check_menu(root):
     # CSC-101 subtracts one image height per missing row.
     children = {n["id"]: n for n in root["children"]}
@@ -114,11 +129,16 @@ def check_label(node, width, roles, path):
     assert advance <= width, (path, literal, advance, width)
 
 
-def check_wrapped(label, roles, text, key):
+def check_wrapped(label, roles, text, key, *, word_margin=False):
     """Check runtime text against the space visible before scrolling."""
     left, top, right, bottom = label["rect"]
     style = label["font"]
     face = font(roles[style["role"]]["regular"], style["size"])
+    width = right-left
+    if word_margin:
+        # A line can wrap earlier in the client than in a shaped Pillow run.
+        # Reserve one space for the strip, where Reed silk filled a fifth line.
+        width -= face.getlength(" ")
     lines = 0
     for paragraph in text.split("<br>"):
         lines += 1
@@ -126,7 +146,7 @@ def check_wrapped(label, roles, text, key):
         for word in paragraph.split():
             assert face.getlength(word) <= right-left, (key, word)
             candidate = (line + " " + word).strip()
-            if face.getlength(candidate) > right-left:
+            if face.getlength(candidate) > width:
                 lines += 1
                 line = word
             else:
@@ -148,15 +168,14 @@ def check_summaries(root, roles):
     strings = read(PACKAGE / "strings/en/vale.toml")
     for quest in read(PACKAGE / "tables/quests.toml")["row"]:
         key = quest["summary"]
-        check_wrapped(label, roles, strings[key], key)
+        check_wrapped(label, roles, strings[key], key, word_margin=True)
 
 
-def tip_boxes(width, roles):
+def tip_boxes(width, roles, tip):
     # BLC-033 centres each line independently. Check the longest one
     # against the map and the tracker's full occupied area.
     style = read(PACKAGE / "profile/ui/boards.toml")["blc"]["tips"]
     strings = read(PACKAGE / "strings/en/vale.toml")
-    tip, = read(PACKAGE / "tables/tips.toml")["row"]
     y = style["y"]
     boxes = []
     for i, key in enumerate([tip["title"], *tip["lines"]]):
@@ -255,6 +274,7 @@ def check():
     assert positions["egg"] == positions["img_upgrade"]
     assert positions["a_result"] == positions["img_result"]
     check_menu(layouts[registry["player_menu"]["layout"]])
+    check_contract_actions(layouts[registry["quest_viewer"]["layout"]])
     check_summaries(layouts[registry["event_content"]["layout"]], roles)
     check_finder(layouts[registry["world_map"]["layout"]], roles)
     check_by_level(layouts[registry["helper"]["layout"]], roles)
@@ -340,7 +360,10 @@ def check():
         strip = frames["event_strip_quest"]
         assert strip[3]-strip[1] <= mini[1]
         field = [(name,box) for name,box in active if name!="inventory"]
-        separate(field + tip_boxes(width, roles) + [("minimap",mini),("tracker",(width-306,track_top,width,track_top+112))],width)
+        # BLC-033 displays one queued tip at a time.
+        for tip in read(PACKAGE / "tables/tips.toml")["row"]:
+            boxes = tip_boxes(width, roles, tip)
+            separate(field + boxes + [("minimap",mini),("tracker",(width-306,track_top,width,track_top+112))],width)
         left, top, edge, low = frames["chat"]
         assert left == 0 and low == int(696*height/768) and low <= y
         assert frames["info_box"] == (edge, top, frames["info_box"][2], low)

@@ -5,3 +5,11 @@ lines = ["vale.red_return", "vale.moths", "vale.select"]
 levels = [1, 10]
 experience = [0, 4294967295]
 quest = { quest = 2, status = "active" }
+
+[[row]]
+id = 3
+title = "vale.turn"
+lines = ["vale.red_path", "vale.captain"]
+levels = [1, 10]
+experience = [0, 4294967295]
+quest = { quest = 1, status = "ready" }

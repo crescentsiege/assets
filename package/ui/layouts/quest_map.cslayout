@@ -103,17 +103,17 @@ uv = [0, 0, 1024, 1024]
 [[root.children]]
 kind = "image"
 id = "img_point"
-rect = [0, 0, 32, 56]
+rect = [0, 0, 64, 64]
 texture = "ui/twinlight/waymark.ktx2"
-uv = [0, 0, 64, 112]
+uv = [0, 0, 128, 128]
 hidden = true
 
 [[root.children]]
 kind = "image"
 id = "destination_key"
-rect = [82, 479, 114, 511]
+rect = [77, 477, 113, 513]
 texture = "ui/twinlight/waymark.ktx2"
-uv = [0, 0, 64, 64]
+uv = [0, 0, 72, 72]
 
 [[root.children]]
 kind = "text"
@@ -131,7 +131,7 @@ kind = "image"
 id = "player_key"
 rect = [260, 483, 284, 507]
 texture = "ui/twinlight/waymark.ktx2"
-uv = [72, 0, 120, 48]
+uv = [136, 0, 184, 48]
 
 [[root.children]]
 kind = "text"

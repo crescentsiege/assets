@@ -9,7 +9,7 @@ rect = [0, 0, 682, 534]
 [[root.children]]
 kind = "window"
 id = "frame"
-rect = [0, 0, 682, 258]
+rect = [0, 0, 682, 274]
 
 [[root.children.children]]
 kind = "image"
@@ -35,21 +35,21 @@ uv = [362, 2, 406, 46]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 44, 44, 258]
+rect = [0, 44, 44, 274]
 texture = "ui/skin/night-brass.ktx2"
 uv = [214, 46, 258, 118]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [44, 44, 638, 258]
+rect = [44, 44, 638, 274]
 texture = "ui/skin/night-brass.ktx2"
 uv = [258, 46, 362, 118]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [638, 44, 682, 258]
+rect = [638, 44, 682, 274]
 texture = "ui/skin/night-brass.ktx2"
 uv = [362, 46, 406, 118]
 
@@ -277,12 +277,34 @@ uv = [420, 440, 435, 458]
 [[root.children]]
 kind = "window"
 id = "group_middle"
-rect = [0, 258, 682, 259]
+rect = [0, 237, 682, 274]
+
+[[root.children.children]]
+kind = "text"
+id = "objectives"
+rect = [29, 1, 324, 33]
+font = { role = "title", size = 14 }
+text = { literal = "Objectives" }
+colour = 4294956683
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "rewards"
+rect = [348, 1, 648, 33]
+font = { role = "title", size = 14 }
+text = { literal = "Rewards" }
+colour = 4294956683
+align = "left"
+valign = "middle"
+single_line = true
 
 [[root.children]]
 kind = "window"
 id = "group_0"
-rect = [0, 258, 682, 307]
+rect = [0, 274, 682, 323]
 
 [[root.children.children]]
 kind = "image"
@@ -462,7 +484,7 @@ single_line = true
 [[root.children]]
 kind = "image"
 id = "img_tag_1"
-rect = [31, 252, 48, 269]
+rect = [31, 268, 48, 285]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [270, 214, 328, 272]
@@ -471,7 +493,7 @@ hidden = true
 [[root.children]]
 kind = "image"
 id = "img_shade_1"
-rect = [31, 252, 48, 269]
+rect = [31, 268, 48, 285]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [394, 214, 554, 262]
@@ -480,7 +502,7 @@ hidden = true
 [[root.children]]
 kind = "window"
 id = "group_1"
-rect = [0, 307, 682, 356]
+rect = [0, 323, 682, 372]
 
 [[root.children.children]]
 kind = "image"
@@ -660,7 +682,7 @@ single_line = true
 [[root.children]]
 kind = "image"
 id = "img_tag_2"
-rect = [31, 301, 48, 318]
+rect = [31, 317, 48, 334]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [270, 214, 328, 272]
@@ -669,7 +691,7 @@ hidden = true
 [[root.children]]
 kind = "image"
 id = "img_shade_2"
-rect = [31, 301, 48, 318]
+rect = [31, 317, 48, 334]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [394, 214, 554, 262]
@@ -678,7 +700,7 @@ hidden = true
 [[root.children]]
 kind = "window"
 id = "group_2"
-rect = [0, 356, 682, 405]
+rect = [0, 372, 682, 421]
 
 [[root.children.children]]
 kind = "image"
@@ -858,7 +880,7 @@ single_line = true
 [[root.children]]
 kind = "image"
 id = "img_tag_3"
-rect = [31, 350, 48, 367]
+rect = [31, 366, 48, 383]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [270, 214, 328, 272]
@@ -867,7 +889,7 @@ hidden = true
 [[root.children]]
 kind = "image"
 id = "img_shade_3"
-rect = [31, 350, 48, 367]
+rect = [31, 366, 48, 383]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [394, 214, 554, 262]
@@ -876,7 +898,7 @@ hidden = true
 [[root.children]]
 kind = "window"
 id = "group_3"
-rect = [0, 405, 682, 454]
+rect = [0, 421, 682, 470]
 
 [[root.children.children]]
 kind = "image"
@@ -1056,7 +1078,7 @@ single_line = true
 [[root.children]]
 kind = "image"
 id = "img_tag_4"
-rect = [31, 399, 48, 416]
+rect = [31, 415, 48, 432]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [270, 214, 328, 272]
@@ -1065,7 +1087,7 @@ hidden = true
 [[root.children]]
 kind = "image"
 id = "img_shade_4"
-rect = [31, 399, 48, 416]
+rect = [31, 415, 48, 432]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [394, 214, 554, 262]
@@ -1074,47 +1096,47 @@ hidden = true
 [[root.children]]
 kind = "window"
 id = "group_bottom"
-rect = [0, 454, 682, 534]
+rect = [0, 470, 682, 534]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 44, 36]
+rect = [0, 0, 44, 20]
 texture = "ui/skin/night-brass.ktx2"
 uv = [214, 46, 258, 118]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [44, 0, 638, 36]
+rect = [44, 0, 638, 20]
 texture = "ui/skin/night-brass.ktx2"
 uv = [258, 46, 362, 118]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [638, 0, 682, 36]
+rect = [638, 0, 682, 20]
 texture = "ui/skin/night-brass.ktx2"
 uv = [362, 46, 406, 118]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 36, 44, 80]
+rect = [0, 20, 44, 64]
 texture = "ui/skin/night-brass.ktx2"
 uv = [214, 118, 258, 162]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [44, 36, 638, 80]
+rect = [44, 20, 638, 64]
 texture = "ui/skin/night-brass.ktx2"
 uv = [258, 118, 362, 162]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [638, 36, 682, 80]
+rect = [638, 20, 682, 64]
 texture = "ui/skin/night-brass.ktx2"
 uv = [362, 118, 406, 162]
 
@@ -1123,6 +1145,7 @@ kind = "button"
 id = "btn_menu_0"
 rect = [26, 7, 336, 38]
 mode = "push"
+hidden = true
 
 [[root.children.children.children]]
 kind = "image"
@@ -1172,6 +1195,7 @@ kind = "button"
 id = "btn_menu_1"
 rect = [342, 7, 652, 38]
 mode = "push"
+hidden = true
 
 [[root.children.children.children]]
 kind = "image"
@@ -1219,8 +1243,9 @@ single_line = true
 [[root.children.children]]
 kind = "button"
 id = "btn_accept"
-rect = [26, 42, 230, 73]
+rect = [26, 7, 230, 38]
 mode = "push"
+hidden = true
 
 [[root.children.children.children]]
 kind = "image"
@@ -1268,8 +1293,9 @@ single_line = true
 [[root.children.children]]
 kind = "button"
 id = "btn_giveup"
-rect = [236, 42, 440, 73]
+rect = [236, 7, 440, 38]
 mode = "push"
+hidden = true
 
 [[root.children.children.children]]
 kind = "image"
@@ -1317,8 +1343,9 @@ single_line = true
 [[root.children.children]]
 kind = "button"
 id = "btn_close"
-rect = [446, 42, 650, 73]
+rect = [446, 7, 650, 38]
 mode = "push"
+hidden = true
 
 [[root.children.children.children]]
 kind = "image"
@@ -1366,13 +1393,13 @@ single_line = true
 [[root.children]]
 kind = "button"
 id = "btn_hide"
-rect = [552, 12, 655, 43]
+rect = [594, 12, 646, 43]
 mode = "push"
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 103, 31]
+rect = [0, 0, 52, 31]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [90, 288, 228, 324]
@@ -1380,7 +1407,7 @@ uv = [90, 288, 228, 324]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 103, 31]
+rect = [0, 0, 52, 31]
 role = 1
 texture = "ui/skin/night-brass.ktx2"
 uv = [232, 288, 370, 324]
@@ -1388,7 +1415,7 @@ uv = [232, 288, 370, 324]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 103, 31]
+rect = [0, 0, 52, 31]
 role = 2
 texture = "ui/skin/night-brass.ktx2"
 uv = [374, 288, 512, 324]
@@ -1396,7 +1423,7 @@ uv = [374, 288, 512, 324]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 103, 31]
+rect = [0, 0, 52, 31]
 role = 3
 texture = "ui/skin/night-brass.ktx2"
 uv = [516, 288, 654, 324]
@@ -1404,9 +1431,9 @@ uv = [516, 288, 654, 324]
 [[root.children.children]]
 kind = "text"
 id = "label"
-rect = [1, 0, 102, 31]
-font = { role = "ui", size = 11 }
-text = { literal = "Minimize" }
+rect = [1, 0, 51, 31]
+font = { role = "ui", size = 16 }
+text = { literal = "×" }
 colour = 4294966254
 align = "centre"
 valign = "middle"

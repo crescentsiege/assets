@@ -64,6 +64,7 @@ def vale_key():
         ('Residents', 'Point for a name', None),
         ('Red pennants', 'Tavi · one light', (0,0,64,64)),
         ('Blue pennants', 'Moths · two lights', (64,0,128,64)),
+        ('Green cottage', 'Sen · west market', (428,458,16)),
     ]
     rows = [label("",0,0,176,30,"Map key",15,"title",GOLD,align="centre"),
             img("separator",6,31,164,6)]
@@ -80,7 +81,7 @@ def vale_key():
         rows.extend((img("slot.normal",2,top+1,38,38),mark,
                      label("",49,top,126,22,name,12),
                      label("",49,top+22,126,18,hint,10,color=MUTED)))
-    return group("vale_key",510,119,176,320,*rows)
+    return group("vale_key",510,119,176,40+40*len(entries),*rows)
 
 
 def world_map():
@@ -109,8 +110,8 @@ def world_map():
                                node("image","chart",0,top,size,height,texture=texture,uv=uv),
                                area("ground",0,top,size,height),hidden=True))
     world=group("index",20,56,size,size,*cards,hidden=True)
-    listing=group("grp_page_list",502,94,198,349,panel("",0,0,198,349),
-                  node("list","list_pages",9,10,180,329,font={"role":"ui","size":11}),hidden=True)
+    listing=group("grp_page_list",502,94,198,389,panel("",0,0,198,389),
+                  node("list","list_pages",9,10,180,369,font={"role":"ui","size":11}),hidden=True)
     # HLP-067 scrolls by the number of row controls. The fifteen Vale
     # entries fit on one page with room for a full-height click target.
     finder=group("grp_finder",502,117,198,406,panel("",0,0,198,406),

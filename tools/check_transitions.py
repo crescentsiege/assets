@@ -167,7 +167,15 @@ def main(zone="reach"):
         assert np.any(east_road & paving & dirt) and np.any(east_road & grass & dirt)
         assert not np.any(east_road & grass & paving & ~dirt), "gap in a toll-road shoulder"
     mixed = np.ptp(patterns, axis=2) != 0
-    assert np.array_equal(mixed, cells[..., 1] != 65535)
+    rim = np.zeros_like(mixed)
+    if zone == "twinlight":
+        # Only the outermost course can carry a second layer of road dust.
+        paved = np.isin(cells[...,0], [i for i,t in enumerate(tiles) if '--setts-' in t.stem])
+        p = np.pad(paved,1)
+        interior = np.logical_and.reduce([p[z:z+n-1,x:x+n-1] for z,x in np.ndindex(3,3)])
+        rim = paved & ~interior
+        assert rim.sum() > 100 and not (mixed & rim).any()
+    assert np.array_equal(mixed | rim, cells[..., 1] != 65535)
     assert set(np.unique(cells[..., 3][mixed])) == set(range(8))
     assert set(np.unique(kinds)) == set(range(len(names)))
     pairs = set()
@@ -178,7 +186,16 @@ def main(zone="reach"):
         ground_name=tiles[local[0]].stem
         if "--setts-" in ground_name:
             assert zone == "twinlight" and len(set(pattern)) == 1
-            assert names[min(pattern)] == "pale-road" and local[1:3] == (65535, 0)
+            assert names[min(pattern)] == "pale-road" and local[2] == 0
+            if rim[j,i]:
+                assert tiles[local[1]].stem.startswith("pale-road--sett-dust-")
+                # Each corner on the outside of the square must resolve to
+                # road. Check the rotated alpha even where the RGB matches.
+                alpha = pixels(local[1])[...,3]
+                for k,(z,x) in enumerate(np.ndindex(2,2)):
+                    u,v = CORNERS[int(UV[local[3]][k])]
+                    stone = p[j+z:j+z+2,i+x:i+x+2].all()
+                    assert alpha[v,u] == (0 if stone else 255)
             assert ground_name == f"pale-road--setts-{j%4}-{i%4}"
         else:
             if "--clover-" in ground_name:

@@ -17,3 +17,6 @@ title_size = 23.0
 line_size = 14.0
 colour = 0xff70faff
 hold = 7.0
+
+[blc.story]
+fill = true

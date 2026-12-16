@@ -2,6 +2,7 @@
 import numpy as np
 from PIL import Image
 from meadow import clover_tile
+from transitions import MOTIFS, orientations, weights
 
 
 def setts():
@@ -29,6 +30,36 @@ def setts():
     base = np.stack((159+warm,157+warm*.4,153-warm*.7),axis=-1)+face[...,None]
     mortar = np.array([63,58,54])+grain[...,None]
     return np.uint8(np.clip(base+(mortar-base)*joint[...,None],0,255))
+
+
+def paving_edges(package, folder, cells, textures, paved, road):
+    # A vertex carries stone only where all four adjoining cells are paved.
+    # Fade the outer course into the road without disturbing the mixed grass
+    # cells beyond it. Rotate the dust alone so the masonry stays aligned.
+    p = np.pad(paved, 1)
+    dust = ~(p[:-1,:-1] & p[1:,:-1] & p[:-1,1:] & p[1:,1:])
+    rim = paved & (dust[:-1,:-1] | dust[1:,:-1] | dust[:-1,1:] | dust[1:,1:])
+    masks = {}
+    for j,i in zip(*np.nonzero(rim)):
+        corners = dust[j:j+2,i:i+2].ravel()
+        for name, pattern in MOTIFS.items():
+            turns = orientations(pattern, corners)
+            if turns:
+                break
+        else:
+            raise ValueError(f"Isolated paving at {i}, {j}")
+        variant = (i+3*j+j//3) % 2
+        key = name, variant
+        if key not in masks:
+            path = folder/f"pale-road--sett-dust-{name}-{variant+1}.png"
+            alpha = weights(pattern, 43042+271*variant, road)[1]
+            layer = Image.fromarray(road)
+            layer.putalpha(Image.fromarray(np.uint8(np.rint(alpha*255))))
+            layer.save(path)
+            masks[key] = len(textures)
+            textures.append(path.relative_to(package).with_suffix(".ktx2").as_posix())
+        cells[j,i,1] = masks[key]
+        cells[j,i,3] = turns[(i+j) % len(turns)]
 
 
 def dress(package, folder, cells, materials, textures, names):
@@ -66,3 +97,5 @@ def dress(package, folder, cells, materials, textures, names):
             mass = drift & (cells[:,:,0]==kind) & (variant==i)
             art = clover_tile(materials[kind],43042+kind*3+i)
             tile(f"{names[kind]}--clover-{i}",np.asarray(art),mass)
+
+    paving_edges(package, folder, cells, textures, paved, materials[4])

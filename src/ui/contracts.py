@@ -86,7 +86,7 @@ def interactions():
 def contracts():
     # NQP-044 sizes the viewer to its used rows. Keep each piece of
     # the frame inside the group whose height it contributes.
-    w,top,line,foot = 682,258,49,80
+    w,top,line,foot = 682,274,49,64
     header = group("frame",0,0,w,top,*sliced("folio",w,top+44,44)[:6],
                    img("separator",28,54,w-56,7),img("separator",28,230,w-56,7))
     content = [header,window_heading("Contract",w),
@@ -95,7 +95,9 @@ def contracts():
                button("btn_npc",26,180,83,"Location"),
                label("txt_title",118,69,509,33,"",18,"title",GOLD),
                multiline("txt_note",118,109,496,104),scroll("scroll",633,89,18,111,True),
-               group("group_middle",0,top,w,1)]
+               group("group_middle",0,237,w,top-237,
+                     label("objectives",29,1,295,32,"Objectives",14,"title",GOLD),
+                     label("rewards",348,1,300,32,"Rewards",14,"title",GOLD))]
     for i in range(4):
         y = top + i*line
         row = folio_band(w,line)
@@ -112,19 +114,23 @@ def contracts():
         content.append(group(f"group_{i}",0,y,w,line,*row))
         content.extend([dict(img("emblem.lunar",31,y-6,17,17,id=f"img_tag_{i+1}"),hidden=True),
                         dict(img("header_band",31,y-6,17,17,id=f"img_shade_{i+1}"),hidden=True)])
-    # Keep journal actions on their own line below dialogue choices.
+    # NQP-044 shows either the journal actions or dialogue choices.
+    # A dialogue with one choice also gets the journal's Close button.
+    actions = buttons((("accept","Accept"),("giveup","Abandon"),("close","Close")),26,7,632)
+    choices = buttons((("menu_0"," "),("menu_1"," ")),26,7,632)
+    for action in actions + choices:
+        action["hidden"] = True
     content.append(group("group_bottom",0,top+4*line,w,foot,*folio_band(w,foot,bottom=True),
-                         *buttons((("menu_0"," "),("menu_1"," ")),26,7,632),
-                         *buttons((("accept","Accept"),("giveup","Abandon"),("close","Close")),26,42,632)))
-    content.append(button("btn_hide",552,12,103,"Minimize"))
+                         *choices,*actions))
+    content.append(control("btn_hide",594,12,52,31,"×",caption_size=16))
     viewer=group("quest_viewer",0,0,w,top+4*line+foot,*content)
     marks = "ui/twinlight/waymark.ktx2"
     map_view=sheet("quest_map","Contract map",801,550,[
         node("image","img_map",26,75,385,385,texture="ui/twinlight/vale.ktx2",uv=[0,0,1024,1024]),
-        node("image","img_point",0,0,32,56,texture=marks,uv=[0,0,64,112],hidden=True),
-        node("image","destination_key",82,479,32,32,texture=marks,uv=[0,0,64,64]),
+        node("image","img_point",0,0,64,64,texture=marks,uv=[0,0,128,128],hidden=True),
+        node("image","destination_key",77,477,36,36,texture=marks,uv=[0,0,72,72]),
         label("",119,479,129,32,"Destination",14),
-        node("image","player_key",260,483,24,24,texture=marks,uv=[72,0,120,48]),
+        node("image","player_key",260,483,24,24,texture=marks,uv=[136,0,184,48]),
         label("",290,479,84,32,"You",14),
         portrait(532,83,128),
         dict(multiline("txt_talk",440,231,302,55),align="centre",colour=GOLD),

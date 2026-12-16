@@ -5,3 +5,4 @@ music_volume = 0.72
 music_fade = 1.6
 captions = [{ text = "vale.lake", start = 0.8, end = 4.3 }, { text = "vale.ridge", start = 4.8, end = 11.2 }]
 top_visible = 12
+close_after = 2.5

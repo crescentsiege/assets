@@ -44,6 +44,9 @@ class_icons = [
     { classes = [4, 8], image = "ui/icons/priest.ktx2" },
 ]
 
+[nqp.viewer]
+dialogue_close = true
+
 [nqp.guide]
 per_page = 1
 

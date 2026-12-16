@@ -2090,6 +2090,12 @@ icon = "ui/twinlight/targets/301.ktx2"
 category = "other"
 
 [[row]]
+id = 4302
+name = "vale.target302"
+icon = "ui/twinlight/targets/302.ktx2"
+category = "other"
+
+[[row]]
 id = 4304
 name = "vale.target304"
 icon = "ui/twinlight/targets/304.ktx2"

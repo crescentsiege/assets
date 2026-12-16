@@ -147,7 +147,11 @@ def atlas(spawns, walk):
             assert 'turn right' in line
     lesson = labels["vale.select"]
     assert lesson.index("Press Z") < lesson.index("Waxwing moth") < lesson.index("Press R")
-    assert 'Sen' in labels['vale.q2.done'] and 'market' in labels['vale.q2.done']
+    # The private chat reminder outlasts the hand-in and the reward panel.
+    for key in ('ready','done','next'):
+        line = labels['vale.q2.' + key]
+        assert 'Sen' in line and 'green cottage' in line and 'market' in line
+        assert 'west' in line
     # Reed silk counts creatures and inventory separately. Market day
     # remains available even if Sen takes the only tuft.
     silk, market = (next(s for s in rows('quest_steps') if s['quest'] == n) for n in (3, 4))
@@ -158,7 +162,25 @@ def atlas(spawns, walk):
     for key in ('offer', 'description', 'active', 'summary'):
         line = labels['vale.q3.' + key]
         assert 'two reed skippers' in line and 'one tuft' in line
+        if key in ('active', 'summary'):
+            assert 'south of the west lantern' in line and 'ground bundle' in line
     assert not market.get('needs') and 'optional' in labels['vale.q4.summary']
+
+    # Market day is ready as soon as the traveller accepts it at Sen.
+    # Keep the turn in the ready text as well as in the offer.
+    sx, sz = residents[207][::2]
+    # Tavi points west past the tower. Keep both the direct approach
+    # and the diagonal across the market from Lio walkable.
+    for actor in (202,205):
+        u,v = np.linspace(residents[actor][::2], (sx,sz), 1001).astype(int).T
+        assert walk[v,u].all(), ('market lane to Sen', actor)
+    px, pz = residents[201][::2]
+    assert abs(px-sx) < 4 and sz < pz
+    assert walk[sz:pz+1, min(sx,px):max(sx,px)+1].all()
+    for key in ('offer', 'summary', 'ready'):
+        line = labels['vale.q4.' + key]
+        assert 'south' in line and 'Pella' in line
+    assert 'green cottage' in labels['vale.q3.ready']
 
     objects = read('zones/twinlight.zone.toml')['objects']
     # The forge and the scout are nearly due north/south of each other.
@@ -191,12 +213,31 @@ def atlas(spawns, walk):
     for tree in (o for o in objects if '/lakewood/' in o['shape']):
         x, z = tree['position'][::2]
         assert not (217 < x < 228 and 239 <= z <= 252), (x,z)
-    assert walk[239:253, 222:225].all()
+    # Follow the west road past Pella, turn beside the tall lantern
+    # and cross the green to the skipper pin. Check both directions
+    # on the shared walk grid.
+    light, = (o for o in objects if o['shape'].endswith('/lake-light.glb')
+              and 200 < o['position'][0] < 210 and 260 < o['position'][2] < 265)
+    mx, mz = finds[301]['x'], finds[301]['z']
+    lane = 207
+    assert mx < light['position'][0] < lane < px
+    assert pz < 256 < light['position'][2] < mz
+    assert walk[pz:257, px].all() and walk[256, lane:px+1].all()
+    assert walk[256:mz+1, lane].all() and walk[mz, mx:lane+1].all()
 
-    # The default camera sweeps these crowns on the way to the moths
-    # and when the player turns to speak to Tavi.
+    # Keep the meadow plants on the soil around Bellrest’s paving.
+    for plant in objects:
+        if plant['shape'].startswith('obj/decor/banks/'):
+            x,_,z = plant['position']
+            assert np.hypot(x-256,z-256) >= 14.5, plant
+
+    # Keep the camera clear on the west road, on the walk across the
+    # square and when turning to Tavi. Reserve both market trunks.
     from check_budgets import glb, render_primitives
-    for x,z in ((238,250), (238,262), (273,232)):
+    market_pears = ((250.5,236.5), (264.5,236.5))
+    for x,z in market_pears:
+        assert not walk[int(z),int(x)] and walk[237:245,int(x)].all()
+    for x,z in ((238,250), (238,262), (273,232), *market_pears):
         tree, = (o for o in objects if o['position'][::2] == [x, z])
         model = glb(tree['shape'])
         tips = (model['accessors'][prim['attributes']['POSITION']]['max'][1]
@@ -232,10 +273,12 @@ def atlas(spawns, walk):
     view = {n['id']: n for n in read('ui/layouts/quest_map.cslayout')['root']['children']}
     pin = view['img_point']
     assert pin['texture'] == view['destination_key']['texture'] == view['player_key']['texture']
-    assert pin['rect'] == [0,0,32,56] and pin['uv'] == [0,0,64,112]
-    assert view['destination_key']['uv'] == [0,0,64,64]
+    assert pin['rect'] == [0,0,64,64] and pin['uv'] == [0,0,128,128]
+    assert view['destination_key']['uv'] == [0,0,72,72]
+    assert view['player_key']['uv'] == [136,0,184,48]
     with Image.open((P/pin['texture']).with_suffix('.png')) as marks:
-        assert marks.size == (128,128) and marks.getpixel((32,56))[3] > 240
+        assert marks.size == (256,128) and marks.getpixel((64,64))[3] > 240
+        assert min(marks.getpixel((30,30))) > 210
     x0,z0,x1,z1 = guide['area']
     l,t,r,b = view['img_map']['rect']
     for location in locations:
@@ -243,7 +286,14 @@ def atlas(spawns, walk):
         assert location['show_point'] and point['nation'] == 0
         x = l + round((point['x']-x0)*(r-l)/(x1-x0))
         z = t + round((point['z']-z0)*(b-t)/(z1-z0))
-        assert l+16 <= x <= r-16 and t+28 <= z <= b-28, location['id']
+        assert l+32 <= x <= r-32 and t+32 <= z <= b-32, location['id']
+        if location['template'] == 201:
+            # The star sits 17 px northwest of the tip. Allow 7 px
+            # for its points and 7 px for the rotating player arrow.
+            sx, sz = residents[207][::2]
+            player_x = l + round((sx-x0)*(r-l)/(x1-x0))
+            player_z = t + round((sz-z0)*(b-t)/(z1-z0))
+            assert ((x-17-player_x)**2 + (z-17-player_z)**2) > 14**2
 
     with Image.open((P/art['texture']).with_suffix('.png')) as image:
         assert art['uv'] == [0,0,*image.size]
@@ -259,10 +309,19 @@ def atlas(spawns, walk):
         l,t,r,b = box['rect']
         assert l <= left < right <= r and t <= top < bottom <= b
     chips = [c for c in key['children'] if c.get('texture') == art['texture']]
-    assert len({tuple(c['uv']) for c in chips}) == 4
+    assert len({tuple(c['uv']) for c in chips}) == 5
+    # Sen stands southeast of the cottage. Check that its key swatch
+    # samples the roof above the market, clear of the resident's marker.
+    house, = (o['position'][::2] for o in objects if o['shape'].endswith('/sen-cottage.glb'))
+    hx,hz = (2*n-8 for n in house)
+    assert [hx-16,hz-16,hx+16,hz+16] in [c['uv'] for c in chips]
+    width = area['rect'][2] - area['rect'][0]
+    assert (sx*2-hx-11)*width/1024 > style['size']/2
+    assert (sz*2-hz-12)*width/1024 > style['size']/2
     assert any(c.get('texture') == style['image'] for c in key['children'])
     # Every light on the chart must coincide with a lantern post in the world.
     with Image.open((P/art['texture']).with_suffix('.png')) as image:
+        assert image.getpixel((hx,hz-4)) == (68,237,172)
         for shape in ('pennant','west-pennant'):
             for x,z in posts(shape):
                 assert image.getpixel((2*x,2*z)) == (255,245,191)
@@ -296,7 +355,7 @@ def progression(race,job,quests,combat):
         for kill in step.get('kills',[]):
             target, = kill['templates']
             if target == 302:
-                assert kill['item']==411 and items[411]['icon']=='ui/icons/waxwing-scale.ktx2'
+                assert kill['item']==4302 and items[411]['icon']=='ui/icons/waxwing-scale.ktx2'
                 assert kill['count']==2 and not step.get('needs')
             npc = combat[target]
             xp += kill['count']*npc['experience']
@@ -377,9 +436,15 @@ def feedback():
     assert all(r["colour"] >> 24 == 255 for r in palette)
     assert {r["value"] for r in rows("drop_entries")} == {410,411,413,414,415,416,417}
 
-    tip, = rows("tips")
+    labels = read("strings/en/vale.toml")
+    tip, turn = rows("tips")
     assert tip["quest"] == {"quest": 2, "status": "active"}
     assert tip["title"] == by_id("quests")[2]["title"]
+    assert tip["id"] == 2 and turn["id"] == 3
+    assert turn["quest"] == {"quest": 1, "status": "ready"}
+    assert labels[turn["title"]] == "Turn around"
+    directions = " ".join(labels[key] for key in turn["lines"])
+    assert "red pennants" in directions and "northeast" in directions and "Tavi" in directions
     events = read("profile/effects.toml")["events"]
     effects = by_id("effects")
     def event(name):
@@ -456,13 +521,13 @@ def check_catalogue():
     feedback()
     stock = rows('items')
     # A kill display item must never mask a pickup on the following row.
-    # The moth scale is the original icon for the first field lesson.
     kills = {k['templates'][0]: k['item'] for step in rows('quest_steps') for k in step.get('kills',[])}
-    assert kills.pop(302) == 411
-    assert set(kills) == {301,304,305,306,307}
+    assert set(kills) == {301,302,304,305,306,307}
     assert not set(kills.values()) & {r['value'] for r in rows('drop_entries')}
     targets = {item['id']:item for item in stock if item['id'] in kills.values()}
+    labels = read('strings/en/vale.toml')
     for actor, item in kills.items():
+        assert labels[targets[item]['name']].startswith('Defeat ')
         assert targets[item]['icon'] == f'ui/twinlight/targets/{actor}.ktx2'
         with Image.open((P/targets[item]['icon']).with_suffix('.png')) as icon:
             assert icon.size == (32,32) and icon.getpixel((16,16))[3] == 255
@@ -579,6 +644,27 @@ def check():
     scene = by_id('story_scenes')[action['scene']]
     assert by_id('sound')[scene['music']]['asset']=='music/twinlight/two-pulls.opus'
     assert len(scene['captions'])==2
+    # BLC-042 measures the closing delay from the end of the last caption.
+    assert read('profile/ui/boards.toml')['blc']['story']['fill'] is True
+    assert scene['close_after']==2.5
+    # BLC-042 scales the two visible windows as a single centred frame.
+    # Keep them adjacent so the whole picture and the Escape hint fit.
+    picture = read('ui/layouts/story_top.cslayout')
+    banner = read('ui/layouts/story_bottom.cslayout')
+    assert picture['design_size'] == banner['design_size'] == [1024,768]
+    strip = banner['root']
+    assert strip['rect'] == [0,0,1024,128]
+    assert picture['root']['rect'] == [0,128,1024,768]
+    x0,y0,x1,y1 = strip['rect']
+    hint, = (node for node in strip['children'] if node['id']=='txt_skip')
+    left,top,right,bottom = hint['rect']
+    assert 0<=left<right<=x1-x0 and top<bottom<=y1-y0
+    # Also preserve the hint in the cropped strip if fill is switched off.
+    for quarters in range(4,13):
+        height = ((y1-y0)*quarters+2)//4
+        visible = height*scene['top_visible']//100
+        assert height-visible<=(top*quarters+2)//4, quarters/4
+    assert hint['kind']=='text' and 'Esc' in hint['text']['literal']
     assert not read('profile/world/helper.toml')['town']['points']
     war = read('profile/war.toml')
     assert not any(war.get(k) for k in ('war','castle','duel','arena','clan_battle'))

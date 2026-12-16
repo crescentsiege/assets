@@ -29,6 +29,8 @@ def checkpoints(server):
 
     follow([tuple(server['bind'][0]['position'][::2]), SQUARE], 'village')
     camps = defaultdict(list)
+    sen, = (s for s in server['spawn'] if s['template'] == 207)
+    sx, _, sz = sen['position']
     for spawn in server['spawn']:
         actor = spawn['template']
         if 'confine' in spawn:
@@ -38,6 +40,10 @@ def checkpoints(server):
             x, _, z = spawn['position']
             via = LANES.get(actor, [])
             follow(via + [(x-1, z)], actor)
+            # Try both ways to the green cottage after Wings in the grass.
+            if actor in (202, 205):
+                follow([(sx-1, sz)], 'sen_from_tavi' if actor == 202 else 'sen_from_lio')
+                follow([(x-1, z)], 'back_to_tavi' if actor == 202 else 'back_to_lio')
             follow(via[::-1] + [SQUARE], 'square')
 
     follow([INNER[0]], 'inner_gate')

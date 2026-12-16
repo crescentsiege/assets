@@ -47,6 +47,11 @@ def hull(shape):
     return verts.min(axis=0), verts.max(axis=0)
 
 
+def market_crossing(x, z):
+    # Leave bare ground between the north stalls and the walk to the tower.
+    return 238 <= x < 243 and 240 <= z < 245
+
+
 def build():
     landmarks.build()
     orchard.models()
@@ -58,7 +63,9 @@ def build():
     close_band(walk,56)
     objects = []
     # Leave room for the camera at the west market and beside Tavi.
-    young_pears = {(238,250): .49, (238,262): .47, (273,232): .5}
+    # Centre the two on the north side of the square on single trunk cells.
+    young_pears = {(238,250): .49, (238,262): .47, (273,232): .5,
+                   (250.5,236.5): .49, (264.5,236.5): .38}
     def add(name,x,z,scale=1,yaw=0,sink=0):
         if name.startswith("blocking/lakewood/"):
             scale = young_pears.get((x,z),scale)
@@ -76,8 +83,9 @@ def build():
         zz,xx = np.mgrid[patch]+.5
         u = (xx-x)*math.cos(a)-(zz-z)*math.sin(a)
         v = (xx-x)*math.sin(a)+(zz-z)*math.cos(a)
-        # Sample narrow posts and young trees nearly to the cell edge.
-        margin = .49 if name.endswith("pennant") or (x,z) in young_pears else .25
+        # Only trunks on a corner need the extra reach to the cell edge.
+        corner_tree = (x,z) in young_pears and x == int(x) and z == int(z)
+        margin = .49 if name.endswith("pennant") or corner_tree else .25
         walk[patch] &= ~((u>=lo[0]*scale-margin)&(u<=hi[0]*scale+margin)&
                          (v>=lo[2]*scale-margin)&(v<=hi[2]*scale+margin))
 
@@ -90,12 +98,12 @@ def build():
         ("stillmere/forge",296,266,180), ("stillmere/bank",283,286,-142),
         ("village/ridge-cottage",226,284,141), ("reeds/sen-cottage",218,233,38),
         ("village/slate-cottage",283,230,-35), ("stillmere/awning",299,218,-50),
-        ("stillmere-streets/bread-canopy",233,247,60), ("stillmere-streets/fruit-twins",241,242,45),
+        ("stillmere-streets/bread-canopy",233,247,60), ("stillmere-streets/fruit-twins",235,233,45),
         ("stillmere-streets/blue-kiosk",267,233,-45), ("stillmere-streets/tea-gables",281,269,-130),
         ("village/green-cottage",241,227,27), ("village/ridge-cottage",269,220,-22),
         ("village/slate-cottage",236,267,130), ("village/green-cottage",269,293,-145),
         ("village/ridge-cottage",293,244,-68), ("village/slate-cottage",219,269,110),
-        ("stillmere-streets/bale-stall",246,236,15), ("village/dyers-stall",278,250,-60),
+        ("stillmere-streets/bale-stall",248,232,15), ("village/dyers-stall",278,250,-60),
     ]:
         add("blocking/"+name,x,z,1,yaw)
     for x,z in [(266,251),(272,246),(277,241),(283,236)]:
@@ -106,7 +114,7 @@ def build():
         add("blocking/twinlight/west-pennant",x,z,1,64)
     pear = ['blocking/lakewood/'+k for k in ('fan-pear','late-bloom','white-crook','foam-tree',
                                                'arched-bough','snow-flower','lantern-pear')]
-    for x,z in [(238,250),(250,237),(264,237),(276,262),(238,262),(239,279),
+    for x,z in [(238,250),(250.5,236.5),(264.5,236.5),(276,262),(238,262),(239,279),
                 (269,282),(231,228),(288,268),(269,230),(214,244),(286,251)]:
         name,scale,yaw = rng.choice(pear),rng.uniform(.8,1.2),rng.randrange(360)
         add(name,x,z,scale,yaw)
@@ -205,7 +213,17 @@ def build():
                   (246,289),(263,287),(233,275),(229,247),(263,297),(266,252),(240,247)]:
         for _ in range(8):
             x,z = cx+rng.uniform(-3,3),cz+rng.uniform(-3,3)
+            if market_crossing(x,z):
+                continue
             if walk[int(z),int(x)] and min(abs(z-256),abs(x-256))>5:
+                # Tuck the two beds into the verge where they meet the stone.
+                # Keep the northeast bed below the walk to Tavi.
+                if math.hypot(x-256,z-256) < 14.5:
+                    if (cx,cz) == (266,252):
+                        x,z = 271.5 + (x-cx)*.5, z-.5
+                    elif (cx,cz) == (248,271):
+                        x,z = x-2, z+3
+                    assert walk[int(z),int(x)]
                 add(rng.choice(blooms),x,z,rng.uniform(.7,1.35),rng.randrange(360),.02)
     orchard.scatter(add,walk,pear,blooms,CAMPS)
     headlands.build(add,ground)
@@ -237,7 +255,7 @@ def verge(add, walk, blooms):
             bloom = rng.choice(blooms)
             for j in range(rng.randrange(2,5)):
                 a,b = u+rng.uniform(-1.5,1.5),v+rng.uniform(-1.5,1.5)
-                if not walk[int(b),int(a)] or forbidden[round(b),round(a)]:
+                if market_crossing(a,b) or not walk[int(b),int(a)] or forbidden[round(b),round(a)]:
                     continue
                 if any(math.hypot(a-p,b-q)<2 for p,q in places):
                     continue
@@ -337,6 +355,18 @@ def landmarks_on_chart(d):
         d.arc((106+i*3,486+i*9,134-i*3,494+i*9),0,180,light,3)
 
 
+def cottage_on_chart(d, x, z):
+    # At atlas scale the gable is fourteen pixels across. Keep a continuous
+    # dark edge around the mint roof and a lit door on the market side.
+    ink, mint, cream = '#112536', '#44edac', '#fff2bd'
+    d.rectangle((x-11,z-2,x+11,z+12),cream,ink,3)
+    d.rectangle((x-4,z+3,x+4,z+12),ink)
+    d.rectangle((x-1,z+6,x+1,z+9),'#ffb947')
+    roof = [(x-15,z+2),(x,z-13),(x+15,z+2)]
+    d.polygon(roof,mint,ink,3)
+    d.line((x-5,z-4,x,z-9),cream,2)
+
+
 def pennant_routes(draw, objects):
     """Join only the lantern posts on the two marked approaches to Bellrest."""
     # The same colours and lamp counts identify these paths in the atlas key.
@@ -400,9 +430,13 @@ def minimap(soil,objects):
         if any(k in obj['shape'] for k in ('wood','forest','aspen','crown-elm')):
             r = obj['scale'][0]*4
             d.ellipse((x-r,z-r,x+r,z+r),'#396b50')
-        elif obj['shape'].split('/')[2] in {'village','stillmere','stillmere-streets','reeds'}:
+        elif obj['shape'].split('/')[2] in {'village','stillmere','stillmere-streets'}:
             d.rectangle((x-4,z-4,x+4,z+4),'#a25539','#653f30')
     landmarks_on_chart(d)
+    # Leave room southeast of the doorway for Sen's hover target.
+    house, = (o for o in objects if o['shape'].endswith('/sen-cottage.glb'))
+    x,_,z = house['position']
+    cottage_on_chart(d, round(2*x)-8, round(2*z)-8)
     (P/"ui/twinlight").mkdir(exist_ok=True)
     pennant_routes(d,objects)
     im.save(P/"ui/twinlight/vale.png")

@@ -39,7 +39,7 @@ Assets #3, comment 8329 supersedes the zone passes and level extensions below. T
 - [x] **ART-040** · Archive the twelve earlier map images and two story illustrations. Check the HUD, contract map and atlas against the same Vale image.
 - [x] **ART-041** · Give all fifteen contract map locations their own directions. At Tavi, explain how to move and turn with the default bindings.
 - [x] **Assets #3, comment 8822** · Give every ancestry three faces and three hair choices. Keep the original starter parts at zero and check each option against all fitted outfits at all four detail levels.
-- [x] **ART-041** · Use the atlas sidebar to identify the four landmarks and the resident markers. Check Charts and Find over the key.
+- [x] **ART-041** · Use the atlas sidebar to identify the five landmarks and the resident markers. Match Sen’s green roof to Tavi’s hand-in reminder. Check Charts and Find over the key.
 - [x] **ART-041** · Match the contract map portrait to each of the fifteen destinations. Render portraits from the same meshes and textures used in the field.
 - [x] **ART-041** · Put the hand-in portrait above Location on the contract. The recipient can differ from the person offering the task. Check all seventeen step variants.
 - [x] **Assets #3, comment 8822** · Tell the player to turn away from the bell. Follow red pennants with one light to Tavi and blue pennants with two lights west to the moths. Keep available markers in range through level ten. The tracker has no travel line in NQP-049, as reported in comment 8831.
@@ -61,7 +61,14 @@ Assets #3, comment 8329 supersedes the zone passes and level extensions below. T
 - [x] **NQP-024, NQP-027** · Use the full 128 px portrait when the client replaces an image. Give Pella, Orin and Nara their own portraits on the contract list. Check the recipient and map portrait after opening a contract.
 - [x] **ART-041** · Keep the moth lesson above the marker at Tavi. Show the turn and the keys for seven seconds and check all three lines against the minimap and tracker.
 - [x] **ART-041** · Set out from Sen via Pella and turn south at the tall lantern on the west road. Check that both Details buttons in *Reed silk* show the same skipper camp and the same turn.
-- [ ] **ART-041** · Check the route from Sen through the west market to the skippers and back.
+- [x] **NQP-044** · Separate objectives from rewards with headings. Show Close beside a single dialogue choice and check that closing leaves offers and hand-ins unchanged.
+- [x] **ART-041** · Point back to Sen’s green cottage after *Reed silk*. Show the south turn to Pella in the offer, map and ready text for *Market day*. Check the walk between them and the hand-in with no silk left.
+- [x] **ART-041** · Walk from Sen through the west market to the marked skipper camp and back. Each class in each nation passed Pella, the road, the turn and the lantern in both directions, then handed in at Sen. Check the route against the walk grid with `tools/check_twinlight.py`.
+- [x] **BLC-032** · Show the turn to Tavi as soon as *First steps* is ready. With the strip still closed, check the red pennants and Tavi’s name above Lio at both playtest sizes.
+- [x] **NQP-045** · Keep the destination star clear of the player arrow on the short walk south from Sen. Centre the pin tip on the contract point and check all fifteen locations against the map edges.
+- [x] **ART-041** · Keep the west lantern and the turn south in the *Reed silk* summary. Give the open strip five lines so both counts, the ground bundle and Sen’s name fit without scrolling.
+- [x] **ART-041** · Name Sen’s green cottage in the hand-in at Tavi and in the reminder that stays in local chat. Check the whole line beside the XP gain at both playtest sizes.
+- [x] **NQP-044** · Show a moth and “Defeat moths” in *Wings in the grass*. Keep Waxwing Scale as a separate drop. Check the offer, map and hand-in with no scales in the pack.
 
 ### Features left off in Twinlight
 
