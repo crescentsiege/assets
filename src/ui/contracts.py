@@ -73,11 +73,12 @@ def contracts():
         dict(img("emblem.lunar",0,0,17,17,id="img_point"),hidden=True),portrait(441,77,63),
         multiline("txt_talk",436,160,302,186),scroll("scroll_bar",751,163,18,174,True),
         multiline("txt_map_desc",436,362,321,94),*buttons((("back","Back"),("close","Close")),469,486,304)])
+    # Leave the character and the level-up effect visible during a hand-in.
     reward=[]
     for i in range(4):
-        reward.append(group(f"group_{i}",27,71+54*i,447,51,cell(f"area_{i}",0,0,"icon",43),
-                            label(f"txt_first_{i}",57,3,304,25,""),label(f"txt_second_{i}",57,25,346,20,"")))
-    reward.append(group("group_bottom",28,300,444,39,button("btn_close",313,0,127,"Close")))
+        reward.append(group(f"group_{i}",24,71+54*i,314,51,cell(f"area_{i}",0,0,"icon",43),
+                            label(f"txt_first_{i}",54,3,257,25,""),label(f"txt_second_{i}",54,25,257,20,"")))
+    reward.append(group("group_bottom",24,300,314,39,button("btn_close",187,0,127,"Close")))
     # The client hides unused rows and moves the foot to the last visible
     # one. Paint each row separately so a single update occupies only 60 px.
     completed=[group("group_top",0,0,352,32,img("header_band",0,0,352,32),
@@ -87,15 +88,21 @@ def contracts():
         completed.append(group(f"group_{i}",0,32+i*22,352,22,img("inset",0,0,352,22),
                                img("emblem.lunar",9,3,16,16,id=f"img_msg_{i}"),
                                label(f"txt_msg_{i}",31,0,311,22,"",13)))
-    tracker=group("quest_tracker",689,224,324,252,
-                  group("bar_title",0,0,324,39,img("header_band",0,0,324,39),
-                        label("str_title",13,3,138,31,"Contracts",16,"title",GOLD),
-                        button("btn_mini",185,3,37,"−"),dict(button("btn_max",185,3,37,"+"),hidden=True),
-                        button("btn_close",232,3,78,"Close")),
-                  group("bar_list",0,39,324,212,img("inset",0,0,324,202,id="img_middle"),
-                        button("btn_line_title",6,7,307," "),label("txt_line",13,44,297,25,""),
-                        img("separator",4,201,316,6,id="img_bottom")))
-    return [viewer,map_view,sheet("quest_reward","Received",499,364,reward),
+    # NQP-049 uses the authored root height to position the tracker.
+    # The client grows the list with a copy of each tracked title and line.
+    tracker=group("quest_tracker",718,164,306,112,
+                  group("bar_title",0,0,306,36,img("header_band",0,0,306,36),
+                        label("",10,2,101,31,"Contracts",13,"title",GOLD),
+                        label("str_title",117,2,43,31,"",12),
+                        button("btn_mini",173,2,36,"−"),dict(button("btn_max",173,2,36,"+"),hidden=True),
+                        button("btn_close",215,2,82,"Close")),
+                  group("bar_list",0,36,306,76,img("inset",0,0,306,72,id="img_middle"),
+                        # The runtime draws the fold button after the title.
+                        dict(control("btn_line_title",4,1,20,17,">",caption_size=10),
+                             tooltip={"literal":"Show or hide progress"},hidden=True),
+                        dict(label("txt_line",28,0,274,19,"",11),hidden=True),
+                        img("separator",4,70,298,6,id="img_bottom")))
+    return [viewer,map_view,sheet("quest_reward","Received",362,364,reward),
             group("quest_complete",0,0,352,258,*completed),tracker]
 
 

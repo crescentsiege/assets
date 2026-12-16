@@ -1,0 +1,126 @@
+format = 1
+design_size = [1024, 768]
+
+[root]
+kind = "window"
+id = "check_button"
+rect = [0, 0, 17, 17]
+
+[[root.children]]
+kind = "button"
+id = "btn_check"
+rect = [0, 0, 17, 17]
+mode = "toggle"
+tooltip = { literal = "Track this contract" }
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 17, 17]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [90, 288, 228, 324]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 17, 17]
+role = 1
+texture = "ui/skin/night-brass.ktx2"
+uv = [232, 288, 370, 324]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [3, 8, 5, 10]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [658, 288, 796, 324]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [4, 9, 6, 11]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [658, 288, 796, 324]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [5, 10, 7, 12]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [658, 288, 796, 324]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [6, 11, 8, 13]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [658, 288, 796, 324]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [7, 10, 9, 12]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [658, 288, 796, 324]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [8, 9, 10, 11]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [658, 288, 796, 324]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [9, 8, 11, 10]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [658, 288, 796, 324]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [10, 7, 12, 9]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [658, 288, 796, 324]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [11, 6, 13, 8]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [658, 288, 796, 324]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [12, 5, 14, 7]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [658, 288, 796, 324]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 17, 17]
+role = 2
+texture = "ui/skin/night-brass.ktx2"
+uv = [374, 288, 512, 324]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 17, 17]
+role = 3
+texture = "ui/skin/night-brass.ktx2"
+uv = [516, 288, 654, 324]

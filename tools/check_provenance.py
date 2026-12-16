@@ -15,6 +15,7 @@ import tempfile
 import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
+WARDROBE = ROOT / "archive/wardrobe"
 LICENCES = {"CC0-1.0", "CC-BY-4.0"}
 METHODS = {"script", "tool", "generated-image", "generated-audio", "hand", "third-party"}
 FONT_SUFFIXES = {".otf", ".ttf"}
@@ -177,16 +178,25 @@ def replay(command, outputs):
                    "fen", "copper", "terrace", "weir", "front", "zones"}
         if (copy / "archive/package").is_dir() and any(
                 arg.startswith("src/") and arg.split("/")[1] in retired for arg in command):
-            # Earlier signs use the destination names as lettering in their atlas.
+            # Town scenes use the Reach sky and paint destination names on signs.
             for folder in ("terrain", "obj", "npc", "music", "sound", "zones", "events", "tables",
-                           "profile", "strings"):
+                           "profile", "strings", "environment"):
                 shutil.copytree(copy / "archive/package" / folder,
                                 copy / "package" / folder, dirs_exist_ok=True)
+        # Tailors budget a coat against every compatible pair of leggings.
+        # Put the later outfits back in their original locations, then
+        # remove and regenerate this recipe's outputs from both catalogues.
+        targets = {}
+        if any(output.is_relative_to(WARDROBE) for output in outputs):
+            shutil.copytree(WARDROBE, copy / "package", dirs_exist_ok=True)
         for output in outputs:
-            (copy / output.relative_to(ROOT)).unlink()
+            if output.is_relative_to(WARDROBE):
+                targets[output] = copy / "package" / output.relative_to(WARDROBE)
+            else:
+                targets[output] = copy / output.relative_to(ROOT)
+            targets[output].unlink()
         subprocess.run(command, cwd=copy, check=True, timeout=600)
-        for output in sorted(outputs):
-            regenerated = copy / output.relative_to(ROOT)
+        for output, regenerated in sorted(targets.items()):
             require(regenerated.is_file() and regenerated.read_bytes() == output.read_bytes(),
                     f"{output.relative_to(ROOT)}: generator did not reproduce the file")
 
@@ -232,8 +242,13 @@ def main():
     # Include original paintings even if a manifest is accidentally removed.
     source_images = {path for path in src.rglob("*") if path.is_file()
                      and path.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}}
-    all_files = assets | source_images | staged_fonts
-    for manifest in sorted([*package.rglob("provenance.toml"), *src.rglob("provenance.toml")]):
+    outfits = {p for p in WARDROBE.rglob("*") if p.is_file() and p.name != "provenance.toml"}
+    for p in outfits:
+        if (package / p.relative_to(WARDROBE)).exists():
+            errors.append(f"{p.relative_to(ROOT)}: archived outfit also present in live package")
+    all_files = assets | source_images | staged_fonts | outfits
+    for manifest in sorted(p for tree in (package, src, WARDROBE)
+                           for p in tree.rglob("provenance.toml")):
         try:
             entries = tomllib.loads(manifest.read_text())["file"]
             require(isinstance(entries, list), "file must be an array of tables")
@@ -243,6 +258,8 @@ def main():
         for entry in entries:
             try:
                 root = staged if manifest.is_relative_to(staged) else package
+                if manifest.is_relative_to(WARDROBE):
+                    root = WARDROBE
                 matches, command = verify_entry(entry, manifest, all_files, credits, licences, kinds, root)
                 require(not covered & matches, f"{entry['path']}: overlapping provenance entries")
                 covered.update(matches)
@@ -260,7 +277,7 @@ def main():
         print(error, file=sys.stderr)
     if not errors:
         mode = "metadata only" if args.metadata_only else f"{len(generators)} generator invocation(s) verified"
-        print(f"T-ART-02: {len(assets)} package asset(s), {len(source_images)} source image(s), {len(staged_fonts)} staged font/notice file(s), {mode}")
+        print(f"T-ART-02: {len(assets)} package asset(s), {len(source_images)} source image(s), {len(staged_fonts)} staged font/notice file(s), {len(outfits)} archived outfit file(s), {mode}")
     return bool(errors)
 
 

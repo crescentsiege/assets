@@ -15,7 +15,7 @@ place = "full_viewport"
 
 [inventory]
 layout = "ui/layouts/inventory.cslayout"
-place = "centre"
+place = { by_width = [{ min_width = 1536, layout = "ui/layouts/twinlight.inventory.cslayout" }] }
 
 [hud]
 styles = ["never_focus", "keep_on_hide_all"]
@@ -188,7 +188,7 @@ place = "centre"
 [hotkeys]
 styles = ["never_focus", "keep_on_hide_all"]
 layout = "ui/layouts/hotkeys.cslayout"
-place = { anchor = { edge = "bottom-right", offset = [-4, 0] } }
+place = { anchor = { edge = "bottom", offset = [0, -21] } }
 
 [castle_guard]
 layout = "ui/layouts/castle_guard.cslayout"
@@ -213,11 +213,16 @@ place = "centre"
 [minimap]
 styles = ["never_focus", "keep_on_hide_all"]
 layout = "ui/layouts/minimap.cslayout"
-place = { anchor = { edge = "top-right", offset = [-12, 12] } }
+place = { anchor = { edge = "top-right", offset = [-6, 42] } }
 
 [world_map]
 layout = "ui/layouts/world_map.cslayout"
 place = "centre"
+
+[check_button]
+layout = "ui/layouts/twinlight.check.cslayout"
+place = "file"
+template = true
 
 [helper]
 layout = "ui/layouts/helper.cslayout"
@@ -344,7 +349,7 @@ place = "centre"
 
 [quest_reward]
 layout = "ui/layouts/quest_reward.cslayout"
-place = "centre"
+place = { anchor = { edge = "top-left", offset = [12, 140] } }
 
 [quest_complete]
 styles = ["never_focus", "keep_on_hide_all"]
@@ -570,7 +575,7 @@ place = { scaled = { fonts = false } }
 [buff_bar]
 styles = ["never_focus", "keep_on_hide_all"]
 layout = "ui/layouts/buff_bar.cslayout"
-place = { anchor = { edge = "top-right", offset = [-12, 12] } }
+place = { anchor = { edge = "top-right", offset = [-314, 95] } }
 
 [top_notice]
 styles = ["never_focus", "keep_on_hide_all"]

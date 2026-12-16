@@ -118,17 +118,17 @@ effect = "fx/starter/priest/quiet-ward-crown.cseffect"
 [[row]]
 id = 1301
 label = "quest-available"
-effect = "fx/sedge/available.cseffect"
+effect = "fx/twinlight/available.cseffect"
 
 [[row]]
 id = 1302
 label = "quest-active"
-effect = "fx/sedge/active.cseffect"
+effect = "fx/twinlight/active.cseffect"
 
 [[row]]
 id = 1303
 label = "quest-ready"
-effect = "fx/sedge/ready.cseffect"
+effect = "fx/twinlight/ready.cseffect"
 
 [[row]]
 id = 1001
@@ -685,3 +685,9 @@ effect = "fx/road/mage/deep-upwelling-release.cseffect"
 id = 2244
 label = "clear-the-vent-release"
 effect = "fx/road/priest/clear-the-vent-release.cseffect"
+
+[[row]]
+id = 1304
+label = "vale-level"
+effect = "fx/twinlight/level.cseffect"
+sound = 2421

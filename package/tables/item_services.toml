@@ -18,36 +18,3 @@ preview = true
 text = "optional"
 inputs = [{ role = 0, key = "egg", slots = 1, required = 1, accept = "number in [700, 701, 709, 710, 711]", one_per_place = true, count = 1 }, { role = 1, key = "nursery_supply", slots = 1, required = 0, accept = "number in [707, 708]", one_per_place = true, count = 1 }]
 outcomes = [{ id = 1, key = "hatched", text = "quay.hatch.done", animation = "success", sound = 682 }, { id = 2, key = "renamed", text = "quay.rename.done", animation = "success", sound = 682 }, { id = 3, key = "transformed", text = "quay.transform.done", animation = "success", sound = 682 }]
-
-[[row]]
-id = 3
-help = 3
-key = "outlet_proof"
-window = "item_service"
-preview = true
-confirm = "terrace.proof.confirm"
-currency = 0
-inputs = [{ role = 0, key = "target", slots = 1, required = 1, accept = "number in [1600, 1601, 1602, 1603, 1604, 1605, 1606, 1607, 1608, 1609, 1610, 1611, 1612, 1613, 1614, 1615]", one_per_place = true, count = 1 }, { role = 1, key = "proof", slots = 1, required = 1, accept = "number = 1133", one_per_place = true, count = 1 }]
-outcomes = [{ id = 1, key = "proofed", text = "terrace.proof.done", animation = "success", sound = 604 }, { id = 2, key = "kept", text = "terrace.proof.kept", animation = "failure" }]
-
-[[row]]
-id = 4
-help = 16
-key = "scute_binding"
-window = "item_service"
-preview = true
-confirm = "terrace.signal.confirm"
-currency = 0
-inputs = [{ role = 0, key = "target", slots = 1, required = 1, accept = "number in [1700, 1701, 1702, 1703, 1704, 1705, 1706, 1707, 1708, 1709, 1710, 1711, 1712, 1713, 1714, 1715]", one_per_place = true, count = 1 }, { role = 1, key = "scute", slots = 1, required = 1, accept = "number = 1140", one_per_place = true, count = 1 }]
-outcomes = [{ id = 1, key = "proofed", text = "terrace.signal.proofed", animation = "success", sound = 604 }, { id = 2, key = "kept", text = "terrace.signal.kept", animation = "failure" }]
-
-[[row]]
-id = 5
-help = 17
-key = "choir_inlay"
-window = "item_service"
-preview = true
-confirm = "hushsalt.issue.confirm"
-currency = 0
-inputs = [{ role = 0, key = "target", slots = 1, required = 1, accept = "number in [2100, 2101, 2102, 2103, 2104, 2105, 2106, 2107, 2108, 2109, 2110, 2111, 2112, 2113, 2114, 2115]", one_per_place = true, count = 1 }, { role = 1, key = "bead", slots = 1, required = 1, accept = "number = 1151", one_per_place = true, count = 1 }]
-outcomes = [{ id = 1, key = "proofed", text = "hushsalt.issue.proofed", animation = "success", sound = 604 }, { id = 2, key = "kept", text = "hushsalt.issue.kept", animation = "failure" }]

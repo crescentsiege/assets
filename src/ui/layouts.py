@@ -4,6 +4,7 @@ import json
 import sys
 import tomllib
 from night_brass import ROOT,regions
+from field_trim import PANES
 
 R=regions()
 GOLD=0xffffd68b;WHITE=0xfffffbee;MUTED=0xffbdd4df
@@ -198,48 +199,88 @@ def counted_cell(id, x, y, kind, size, count):
     return [cell(id, x, y, kind, size),
             label(f"s_count_{count}", x+2, y+size-19, size-5, 17, "", 11, align="right")]
 
-def inventory_discard():
+def inventory_discard(x, y):
     width, height = 329, 106
     parts = [inset(0, 0, width, height),
              window_label("", 12, 30, width-24, 45, "Drop an item here to discard", align="centre", color=MUTED)]
     left, top, right, bottom = R["dialog"]
-    for name, y, h, v1, v2 in (("top", 0, 13, top, top+13),
+    for name, dy, h, v1, v2 in (("top", 0, 13, top, top+13),
                                ("middle", 13, height-26, top+13, bottom-13),
                                ("bottom", height-13, 13, bottom-13, bottom)):
-        parts.append(node("image", "img_Destroy_"+name, 0, y, width, h, hidden=True,
+        parts.append(node("image", "img_Destroy_"+name, 0, dy, width, h, hidden=True,
                           texture="ui/skin/night-brass.ktx2", uv=[left, v1, right, v2]))
     parts.extend([dict(window_label("string_Destroy", 12, 10, width-24, 35, align="centre"), hidden=True),
                   dict(window_button("btn_Destroy_cancel", 15, 53, 145, 38, "Keep item"), hidden=True),
                   dict(window_button("btn_Destroy_ok", 169, 53, 145, 38, "Destroy"), hidden=True)])
-    return node("area", "area_samma", 119, 582, width, height, parts, area_kind="trash")
+    return node("area", "area_samma", x, y, width, height, parts, area_kind="trash")
 
-def inventory():
-    out=[img("veil",0,0,1024,768),panel("frame",92,51,840,666),
-         label("title",372,74,280,59,"Inventory",30,"title",GOLD,"centre"),
-         img("separator",141,101,220,7),img("separator",636,101,66,7),img("separator",125,141,772,7)]
-    out += [inset(119,215,329,360),inset(477,223,369,301),
-            label("",128,166,284,33,"Equipped",19,"title",GOLD),label("",491,166,368,33,"Travel pack",19,"title",GOLD),
-            img("dial",181,282),
-            node("area","area_char",183,215,204,351,area_kind="portrait"),img("separator",485,211,373,5),
-            label("text_weight",491,545,356,28,"Pack weight",12,color=MUTED),label("text_gold",491,582,350,28,"Copper",12,color=GOLD),
-            control("btn_close",735,633,127,36,"Close","primary",caption_size=14),control("btn_gold",491,633,168,36,"Coin pouch",caption_size=14)]
-    for i in range(10):out.extend(counted_cell(f"worn_{i}",131+262*(i//5),229+(i%5)*65,"worn",46,32+i))
-    for i in range(32):out.extend(counted_cell(f"a_slot_{i}",487+i%8*45,245+i//8*68,"bag",40,i))
-    # Crescent's additional storage is at a banker or in the familiar harness.
-    out.extend([
-        group("base_cos", 123, 65, 308, 69, inset(0, 0, 308, 69),
-              dict(img("inset", 0, 0, 308, 69, id="img_hide"), hidden=True),
-              label("", 12, 6, 284, 27, "Visit a banker to store spare gear."),
-              label("", 12, 34, 284, 27, "Open the harness for the pannier."), hidden=True),
-        window_button("btn_open_cos", 721, 79, 146, 39, "Storage guide"),
-        dict(window_button("btn_close_cos", 721, 79, 146, 39, "Hide guide"), hidden=True),
-        inventory_discard(),
-        group("base_bag", 119, 582, 329, 106, panel("", 0, 0, 329, 106),
-              window_label("string_Bag", 12, 10, 305, 35, align="centre"),
-              window_button("btn_bag_cancel", 15, 53, 145, 38, "Cancel"),
-              window_button("btn_bag_ok", 169, 53, 145, 38, "Equip bag"), hidden=True),
-    ])
-    return group("inventory",0,0,1024,768,*out)
+def inventory(wide=False):
+    # Keep all interaction inside the gap between the field HUD and the logs.
+    # On narrow screens put the actions beside the pack instead of below it.
+    if wide:
+        frame = (92, 24, 840, 500)
+        left, pack, top, equip_w, equip_h = 119, 477, 128, 329, 274
+        pack_h, pitch = 244, 56
+        trash = (119, 409)
+        weight_x, weight_y, weight_w = 491, 375, 356
+        gold, close = (491, 473), (735, 473)
+        help_x, help_y, help_w = 721, 45, 146
+        guide = group("base_cos", 124, 34, 248, 53, inset(0, 0, 248, 53),
+                      dict(img("inset", 0, 0, 248, 53, id="img_hide"), hidden=True),
+                      label("", 9, 3, 230, 23, "Store spare gear at a bank.", 11),
+                      label("", 9, 26, 230, 23, "Find the pannier in the harness.", 11), hidden=True)
+        headings = [label("title", 372, 30, 280, 54, "Inventory", 26, "title", GOLD, "centre"),
+                    img("separator", 125, 86, 772, 7)]
+    else:
+        frame = (47, 148, 930, 358)
+        left, pack, top, equip_w, equip_h = 67, 365, 198, 282, 295
+        pack_h, pitch = 186, 46
+        trash = (385, 387)
+        weight_x, weight_y, weight_w = 751, 209, 200
+        gold, close = (767, 276), (767, 458)
+        help_x, help_y, help_w = 767, 323, 168
+        guide = group("base_cos", 750, 369, 202, 84, inset(0, 0, 202, 84),
+                      dict(img("inset", 0, 0, 202, 84, id="img_hide"), hidden=True),
+                      *[label("", 8, 4+i*19, 186, 19, line, 11, align="centre")
+                        for i, line in enumerate(("Visit a banker to", "store spare gear.",
+                                                  "Open the harness", "for the pannier."))], hidden=True)
+        headings = [label("title", 750, 158, 202, 43, "Inventory", 18, "title", GOLD, "centre"),
+                    img("separator", 79, 193, 866, 4)]
+    dial = 188 if wide else 158
+    middle = left + equip_w//2
+    out = [panel("frame", *frame), *headings,
+           inset(left, top, equip_w, equip_h), inset(pack, top, 369, pack_h),
+           label("", left, top-43, equip_w, 40, "Equipped", 16, "title", GOLD, "centre"),
+           label("", pack, top-43, 369, 40, "Travel pack", 16, "title", GOLD, "centre"),
+           img("dial", middle-dial//2, top+(equip_h-dial)//2, dial, dial),
+           node("area", "area_char", left+59, top+5, equip_w-118, equip_h-10, area_kind="portrait"),
+           label("text_weight", weight_x, weight_y, weight_w, 28, "Pack weight", 12, align="centre"),
+           label("text_gold", weight_x, weight_y+32, weight_w, 28, "Copper", 12, color=GOLD, align="centre"),
+           control("btn_close", *close, 168 if not wide else 127, 36, "Close", "primary", caption_size=14),
+           control("btn_gold", *gold, 168, 36, "Coin pouch", caption_size=14)]
+    for i in range(10):
+        x = left + 9 + (equip_w-64)*(i//5)
+        y = top + (equip_h-262)//2 + (i%5)*54
+        out.extend(counted_cell(f"worn_{i}", x, y, "worn", 46, 32+i))
+    for i in range(32):
+        y = top + (pack_h-3*pitch-40)//2 + (i//8)*pitch
+        out.extend(counted_cell(f"a_slot_{i}", pack+7+i%8*45, y, "bag", 40, i))
+    out.extend([guide, window_button("btn_open_cos", help_x, help_y, help_w, 39, "Storage guide"),
+                dict(window_button("btn_close_cos", help_x, help_y, help_w, 39, "Hide guide"), hidden=True),
+                inventory_discard(*trash),
+                group("base_bag", *trash, 329, 106, panel("", 0, 0, 329, 106),
+                      window_label("string_Bag", 12, 10, 305, 35, align="centre"),
+                      window_button("btn_bag_cancel", 15, 53, 145, 38, "Cancel"),
+                      window_button("btn_bag_ok", 169, 53, 145, 38, "Equip bag"), hidden=True)])
+    # A by-width layout is centred. Trim the spare space symmetrically
+    # around the design centre so the controls keep their screen positions.
+    x, y, width, height = frame
+    for child in out:
+        l, t, r, b = child["rect"]
+        child["rect"] = [l-x, t-y, r-x, b-y]
+    return group("inventory", 0, 0, width, 768-2*y, *out)
+
+
 def bar(id,x,y,w,h,kind):
     return node("progress",id,x,y,w,h,[img("bar.empty",0,0,w,h),img("bar."+kind,0,0,w,h,1)],direction="right")
 def scroll(id,x,y,w,h,vertical):
@@ -394,16 +435,23 @@ def ferry_story():
                  *[img("separator",90+440*i,89,368,4,id=f"img_{i}") for i in range(2)],
                  label("txt_skip",824,2,176,28,"Esc  ·  Return",12,align="right"))
     return {"story_top":top,"story_middle":middle,"story_bottom":bottom}
+def trim(name, x=0, y=0, width=None, height=None, id="", role=0):
+    u,v,w,h = PANES[name]
+    return node("image",id,x,y,width or w,height or h,role=role,
+                texture="ui/twinlight/field-trim.ktx2",uv=[u,v,u+w,v+h])
+
+
 def hotkeys():
-    children = [panel("", 0, 0, 354, 73), label("page", 325, 7, 25, 45, "1", align="centre")]
+    children = [trim("page", 325, 1), label("page", 325, 0, 25, 40, "1", align="centre")]
     for i in range(8):
         x = 5+i*40
-        children.extend([cell(f"hotkey_{i}", x, 6, "hotkey", 38),
-                         dict(img("slot.normal", x+3, 9, 32, 32, id=f"icon_{i}"), hidden=True),
-                         dict(label(f"name_{i}", x, 7, 38, 35, ""), hidden=True),
-                         label(f"count_{i}", x+2, 27, 34, 18, "", 10, align="right"),
-                         label(f"key_{i}", x, 47, 38, 19, str(i+1), 12, color=GOLD, align="centre")])
-    return group("hotkeys", 306, 673, 354, 73, group("bar", 0, 0, 354, 73, *children))
+        children.extend([node("area", f"hotkey_{i}", x, 1, 38, 38, [trim("key")], area_kind="hotkey"),
+                         dict(img("slot.normal", x+3, 4, 32, 32, id=f"icon_{i}"), hidden=True),
+                         dict(label(f"name_{i}", x, 2, 38, 35, ""), hidden=True),
+                         label(f"count_{i}", x+2, 20, 34, 18, "", 10, align="right"),
+                         label(f"key_{i}", x+3, 1, 16, 16, str(i+1), 10, color=GOLD)])
+    return group("hotkeys", 335, 707, 354, 40, group("bar", 0, 0, 354, 40, *children))
+
 
 def count_dialog():
     field = entry("edit_trade", 94, 85, 190)
@@ -427,7 +475,7 @@ def layouts():
     from town_services import storage, repair_tip, exchange_windows
     from front_maps import minimap, world_map
     from market_windows import windows as market_windows
-    return {**exchange_windows(),**charter_windows(),**contract_windows(),**quay_windows(),**guide_windows(),"minimap":minimap(),"world_map":world_map(),"storage":storage(),"repair_tip":repair_tip(),"hotkeys":hotkeys(),"count_dialog":count_dialog(),"vote_board":standings(),**register_windows(),**council_windows(),**match_windows(),**market_windows(),**ferry_story(),"login":login(),**{f"login-{w}": login(w) for w in (1280, 1920, 2560, 3840, 7680, 16384)},"skills":skill_book(),"class_change":class_change(),"character_create":creation(),"character_create_solar":creation(True),"inventory":inventory(),"hud":hud(),**hud_windows(),"nation_select":nation_screen(1024),**{f"nation-select-{w}":nation_screen(w) for w in (1280,1920,2560,3840,7680,16384)},"character_select":traveller_select(),"cursor":cursor(),"tooltip":tooltip(),"message_box":message_box(),**{k:other(k) for k in ("npc_menu","bank","quest","settings","map")}}
+    return {**exchange_windows(),**charter_windows(),**contract_windows(),**quay_windows(),**guide_windows(),"minimap":minimap(),"world_map":world_map(),"storage":storage(),"repair_tip":repair_tip(),"hotkeys":hotkeys(),"count_dialog":count_dialog(),"vote_board":standings(),**register_windows(),**council_windows(),**match_windows(),**market_windows(),**ferry_story(),"login":login(),**{f"login-{w}": login(w) for w in (1280, 1920, 2560, 3840, 7680, 16384)},"skills":skill_book(),"class_change":class_change(),"character_create":creation(),"character_create_solar":creation(True),"inventory":inventory(),"twinlight.inventory":inventory(wide=True),"hud":hud(),**hud_windows(),"nation_select":nation_screen(1024),**{f"nation-select-{w}":nation_screen(w) for w in (1280,1920,2560,3840,7680,16384)},"character_select":traveller_select(),"cursor":cursor(),"tooltip":tooltip(),"message_box":message_box(),**{k:other(k) for k in ("npc_menu","bank","quest","settings","map")}}
 def literal(v):
     if isinstance(v,dict):return "{ "+", ".join(k+" = "+literal(val) for k,val in v.items())+" }"
     if isinstance(v,list):return "["+", ".join(map(literal,v))+"]"

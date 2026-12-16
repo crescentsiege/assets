@@ -4,6 +4,12 @@ tips = ["vale.tip","vale.travel"]
 [relation]
 neutral_types = [{ zones = [1], nations = [0], uses = ["name","target"], min_type = 200 }]
 
+[target]
+marker = "ui/twinlight/focus.glb"
+ring_part = 0
+marker_classes = [{ width = 3.1, height = 0.65, lift = 0.06 }]
+colours = [{ when = "npc_enemy", colour = 0xffffaaa0 }, { when = "npc_neutral", colour = 0xff83efb0 }, { when = "player_ally", colour = 0xff89dfff }, { when = "player_enemy", colour = 0xffffaaa0 }]
+
 [plate]
 npc_colours = [{ when = "npc_enemy", colour = 0xffff8080 }, { when = "npc_neutral", colour = 0xff83efb0 }]
 
@@ -90,28 +96,48 @@ category = 2
 tooltip = "guide.cmd.follow"
 arg = "stance:protect"
 
-[windows.task_bar.ids]
-base_right = ""
-btn_00 = "base_menu/btn_menu"
+[taskbar]
+exp_overlap = 0
 
 [[taskbar.buttons]]
-control = "btn_menu"
+control = "btn_00"
+action = "window_open"
+arg = "status"
+
+[[taskbar.buttons]]
+control = "btn_01"
 action = "window"
-arg = "task_bar_sub"
+arg = "inventory"
 
 [[taskbar.buttons]]
-control = "btn_helper_0"
+control = "btn_02"
+action = "window"
+arg = "skills"
+
+[[taskbar.buttons]]
+control = "btn_03"
 action = "window"
 arg = "helper"
 
 [[taskbar.buttons]]
-control = "btn_question_0"
+control = "btn_04"
 action = "window"
-arg = "command_list"
+arg = "world_map"
+
+[[taskbar.buttons]]
+control = "btn_05"
+action = "server"
+arg = "board"
+
+[[taskbar.buttons]]
+control = "btn_06"
+action = "window"
+arg = "settings"
 
 [minimap]
 attached = false
-zoom = 2.5
+zoom = 4.0
+start_visible = true
 
 [chat]
 entry_controls = ["edit0"]

@@ -238,3 +238,28 @@ keys = ["KeyM"]
 [[bind]]
 action = "window:settings"
 keys = ["KeyO"]
+
+
+[[bind]]
+action = "window:helper"
+keys = ["KeyJ"]
+
+[[bind]]
+action = "window:party_board"
+keys = ["KeyP"]
+
+[[bind]]
+action = "window:command_list"
+keys = ["KeyL"]
+
+[[bind]]
+action = "window:task_bar_sub"
+keys = ["KeyV"]
+
+[[bind]]
+action = "window:exit_menu"
+keys = ["F10"]
+
+[[bind]]
+action = "hud.minimap"
+keys = ["KeyN"]

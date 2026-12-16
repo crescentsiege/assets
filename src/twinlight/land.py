@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 P = ROOT / "package"
 sys.path[:0] = [str(ROOT/"src/reach"), str(ROOT/"src"), str(ROOT/"tools")]
 from transitions import overlay_cells, png16
+from surfaces import dress
 
 
 def curve(start, *legs):
@@ -148,11 +149,18 @@ def build():
     z,x = np.mgrid[:513,:513]
     h = ground(x,z)
     Image.fromarray(np.uint16(np.rint(h*65535/64))).save(data/"height.png")
+    # Haze starts gradually among the trees, well within the far clipping plane.
+    base = (ROOT/"src/reach/reach.csenv").read_text()
+    atmosphere = base.replace("start = 0.52",'mode = "exp2"\ndensity = 0.0053')
+    assert atmosphere != base
+    atmosphere = atmosphere.replace("#CCD4C8FF","#A9BFCAFF")
+    (P/"environment/twinlight.csenv").write_text(atmosphere)
     names = NAMES
     soil,field = materials(x,z,h)
     refs = [f'terrain/reach-ground/{name}.ktx2' for name in names]
     mats = [np.array(Image.open((P/path).with_suffix('.png')).convert("RGB")) for path in refs]
     cells = overlay_cells(P,edges,names,mats,soil,refs)
+    dress(P,edges,cells,mats,refs,names)
     used = {(P/ref).with_suffix('.png') for ref in refs}
     for prior in edges.glob('*.png'):
         if prior not in used:
@@ -222,17 +230,23 @@ def wash(objects):
         u,v = 2*x+.3*r,2*z+.2*r
         d.ellipse((u-r,v-.7*r,u+r,v+.7*r),130)
     shadow = np.asarray(shade.filter(ImageFilter.GaussianBlur(3)))
-    rut = np.asarray(roads(-3).filter(ImageFilter.GaussianBlur(1)).resize((1026,1026)))/255.
+    rut = np.asarray(roads(-2).filter(ImageFilter.GaussianBlur(1.75)).resize((1026,1026)))/255.
     pixels = np.empty((1026,1026,4),dtype=np.uint8)
     for j in range(0,1026,100):
         x,z = np.meshgrid((np.arange(1026)-.5)/2,(np.arange(j,min(j+100,1026))-.5)/2)
         grass = .5+.23*np.sin(x/7+z/16)+.16*np.sin(z/4-x/8)+.11*np.sin(2*x-3*z)
         grain = .5+.5*np.sin(5.5*x+7.3*z)*np.cos(11.3*x-1.2*z)
         road = rut[j:j+100]
-        overlay = np.maximum(road*.55,.06+.21*grass+.1*grain)
+        loam = .53*np.cos(.41*x+.71*z+np.sin(z/3))+.42*np.sin(.91*x-.33*z)+.27*np.cos(1.4*z+x)
+        road = smooth((road+.14*loam-.03)*1.15)
+        overlay = .15+.26*grass+.09*grain+.17*np.abs(loam)
         tint = np.stack((77+110*grass,114+55*grass,56+18*grass),-1)
-        tint += road[...,None]*([220,166,91]-tint)
-        # Broken radial setts and paired bronze rings around the two-nation square.
+        tint += smooth(-loam*1.25)[...,None]*([35,76,60]-tint)
+        tint += smooth(loam*1.18)[...,None]*([181,150,78]-tint)
+        trail = np.array([193,140,72])+(grain*23+loam*14)[...,None]
+        tint += road[...,None]*(trail-tint)
+        overlay += road*(.38+.13*grain-overlay)
+        # Thin wash over the fitted setts keeps the stone joints visible.
         dx,dz = x-256,z-256
         radius = np.hypot(dx,dz)
         a = np.arctan2(dz,dx)
@@ -242,7 +256,7 @@ def wash(objects):
         stone = (1+.09*np.cos(np.floor(radius/1.25)*12)+.15*grain-.35*joint)
         flags = stone[...,None]*np.where(brass[...,None],[243,168,67],[146,147,151])
         tint = np.where(paved[...,None],flags,tint)
-        overlay = np.where(paved,.71,overlay)
+        overlay = np.where(paved,np.where(brass,.83,.18+.11*grain),overlay)
         dark = shadow[j:j+100]/255.
         alpha = dark+overlay*(1-dark)
         col = (tint*(overlay*(1-dark))[...,None]+[27,30,47]*dark[...,None])/alpha[...,None]

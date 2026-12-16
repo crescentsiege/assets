@@ -4,17 +4,295 @@ design_size = [1024, 768]
 [root]
 kind = "window"
 id = "task_bar"
-rect = [0, 616, 1024, 688]
+rect = [0, 698, 1024, 768]
 
 [[root.children]]
 kind = "window"
 id = "base_task00"
-rect = [743, 0, 1017, 25]
+rect = [0, 0, 1024, 70]
+
+[[root.children.children]]
+kind = "window"
+id = "base_right"
+rect = [744, 6, 1024, 56]
+
+[[root.children.children.children]]
+kind = "button"
+id = "btn_00"
+rect = [6, 5, 40, 45]
+mode = "push"
+tooltip = { literal = "Character  [U]" }
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 0
+texture = "ui/twinlight/medallions.ktx2"
+uv = [0, 0, 40, 40]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 1
+texture = "ui/twinlight/medallions.ktx2"
+uv = [0, 40, 40, 80]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 2
+texture = "ui/twinlight/medallions.ktx2"
+uv = [0, 80, 40, 120]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 3
+texture = "ui/twinlight/medallions.ktx2"
+uv = [0, 120, 40, 160]
+
+[[root.children.children.children]]
+kind = "button"
+id = "btn_01"
+rect = [45, 5, 79, 45]
+mode = "push"
+tooltip = { literal = "Inventory  [I]" }
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 0
+texture = "ui/twinlight/medallions.ktx2"
+uv = [40, 0, 80, 40]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 1
+texture = "ui/twinlight/medallions.ktx2"
+uv = [40, 40, 80, 80]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 2
+texture = "ui/twinlight/medallions.ktx2"
+uv = [40, 80, 80, 120]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 3
+texture = "ui/twinlight/medallions.ktx2"
+uv = [40, 120, 80, 160]
+
+[[root.children.children.children]]
+kind = "button"
+id = "btn_02"
+rect = [84, 5, 118, 45]
+mode = "push"
+tooltip = { literal = "Skills  [K]" }
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 0
+texture = "ui/twinlight/medallions.ktx2"
+uv = [80, 0, 120, 40]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 1
+texture = "ui/twinlight/medallions.ktx2"
+uv = [80, 40, 120, 80]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 2
+texture = "ui/twinlight/medallions.ktx2"
+uv = [80, 80, 120, 120]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 3
+texture = "ui/twinlight/medallions.ktx2"
+uv = [80, 120, 120, 160]
+
+[[root.children.children.children]]
+kind = "button"
+id = "btn_03"
+rect = [123, 5, 157, 45]
+mode = "push"
+tooltip = { literal = "Journal  [J]" }
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 0
+texture = "ui/twinlight/medallions.ktx2"
+uv = [120, 0, 160, 40]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 1
+texture = "ui/twinlight/medallions.ktx2"
+uv = [120, 40, 160, 80]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 2
+texture = "ui/twinlight/medallions.ktx2"
+uv = [120, 80, 160, 120]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 3
+texture = "ui/twinlight/medallions.ktx2"
+uv = [120, 120, 160, 160]
+
+[[root.children.children.children]]
+kind = "button"
+id = "btn_04"
+rect = [162, 5, 196, 45]
+mode = "push"
+tooltip = { literal = "Map  [M]" }
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 0
+texture = "ui/twinlight/medallions.ktx2"
+uv = [160, 0, 200, 40]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 1
+texture = "ui/twinlight/medallions.ktx2"
+uv = [160, 40, 200, 80]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 2
+texture = "ui/twinlight/medallions.ktx2"
+uv = [160, 80, 200, 120]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 3
+texture = "ui/twinlight/medallions.ktx2"
+uv = [160, 120, 200, 160]
+
+[[root.children.children.children]]
+kind = "button"
+id = "btn_05"
+rect = [201, 5, 235, 45]
+mode = "push"
+tooltip = { literal = "Party  [P]" }
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 0
+texture = "ui/twinlight/medallions.ktx2"
+uv = [200, 0, 240, 40]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 1
+texture = "ui/twinlight/medallions.ktx2"
+uv = [200, 40, 240, 80]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 2
+texture = "ui/twinlight/medallions.ktx2"
+uv = [200, 80, 240, 120]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 3
+texture = "ui/twinlight/medallions.ktx2"
+uv = [200, 120, 240, 160]
+
+[[root.children.children.children]]
+kind = "button"
+id = "btn_06"
+rect = [240, 5, 274, 45]
+mode = "push"
+tooltip = { literal = "Options  [O]" }
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 0
+texture = "ui/twinlight/medallions.ktx2"
+uv = [240, 0, 280, 40]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 1
+texture = "ui/twinlight/medallions.ktx2"
+uv = [240, 40, 280, 80]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 2
+texture = "ui/twinlight/medallions.ktx2"
+uv = [240, 80, 280, 120]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 3
+texture = "ui/twinlight/medallions.ktx2"
+uv = [240, 120, 280, 160]
 
 [[root.children.children]]
 kind = "image"
 id = "img_bg"
-rect = [0, 0, 274, 25]
+rect = [280, 56, 744, 70]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [394, 214, 554, 262]
@@ -22,13 +300,13 @@ uv = [394, 214, 554, 262]
 [[root.children.children]]
 kind = "progress"
 id = "progress_exp"
-rect = [8, 8, 67, 17]
+rect = [280, 56, 744, 70]
 direction = "right"
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 59, 9]
+rect = [0, 0, 464, 14]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [879, 440, 991, 452]
@@ -36,7 +314,7 @@ uv = [879, 440, 991, 452]
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 59, 9]
+rect = [0, 0, 464, 14]
 role = 1
 texture = "ui/skin/night-brass.ktx2"
 uv = [763, 440, 875, 452]
@@ -44,373 +322,9 @@ uv = [763, 440, 875, 452]
 [[root.children.children]]
 kind = "text"
 id = "str_exp"
-rect = [74, 1, 162, 24]
-font = { role = "ui", size = 12 }
+rect = [455, 55, 569, 70]
+font = { role = "ui", size = 10 }
 text = { literal = "" }
-colour = 4294966254
-align = "right"
-valign = "middle"
-single_line = true
-
-[[root.children.children]]
-kind = "button"
-id = "btn_change"
-rect = [241, 0, 266, 23]
-mode = "push"
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 25, 23]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [90, 288, 228, 324]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 25, 23]
-role = 1
-texture = "ui/skin/night-brass.ktx2"
-uv = [232, 288, 370, 324]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 25, 23]
-role = 2
-texture = "ui/skin/night-brass.ktx2"
-uv = [374, 288, 512, 324]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 25, 23]
-role = 3
-texture = "ui/skin/night-brass.ktx2"
-uv = [516, 288, 654, 324]
-
-[[root.children.children.children]]
-kind = "text"
-id = "label"
-rect = [1, 0, 24, 23]
-font = { role = "ui", size = 14 }
-text = { literal = "↔" }
-colour = 4294966254
-align = "centre"
-valign = "middle"
-single_line = true
-
-[[root.children]]
-kind = "window"
-id = "base_task01"
-rect = [743, 0, 1017, 25]
-
-[[root.children.children]]
-kind = "image"
-id = "img_bg"
-rect = [0, 0, 274, 25]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [394, 214, 554, 262]
-
-[[root.children.children]]
-kind = "progress"
-id = "progress_exp"
-rect = [8, 8, 140, 17]
-direction = "right"
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 132, 9]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [879, 440, 991, 452]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 132, 9]
-role = 1
-texture = "ui/skin/night-brass.ktx2"
-uv = [763, 440, 875, 452]
-
-[[root.children.children]]
-kind = "text"
-id = "str_exp"
-rect = [147, 1, 235, 24]
-font = { role = "ui", size = 12 }
-text = { literal = "" }
-colour = 4294966254
-align = "right"
-valign = "middle"
-single_line = true
-
-[[root.children.children]]
-kind = "button"
-id = "btn_change"
-rect = [241, 0, 266, 23]
-mode = "push"
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 25, 23]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [90, 288, 228, 324]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 25, 23]
-role = 1
-texture = "ui/skin/night-brass.ktx2"
-uv = [232, 288, 370, 324]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 25, 23]
-role = 2
-texture = "ui/skin/night-brass.ktx2"
-uv = [374, 288, 512, 324]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 25, 23]
-role = 3
-texture = "ui/skin/night-brass.ktx2"
-uv = [516, 288, 654, 324]
-
-[[root.children.children.children]]
-kind = "text"
-id = "label"
-rect = [1, 0, 24, 23]
-font = { role = "ui", size = 14 }
-text = { literal = "↔" }
-colour = 4294966254
-align = "centre"
-valign = "middle"
-single_line = true
-
-[[root.children]]
-kind = "window"
-id = "base_menu"
-rect = [743, 25, 1017, 72]
-
-[[root.children.children]]
-kind = "window"
-id = ""
-rect = [0, 0, 274, 35]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 13, 13]
-texture = "ui/skin/night-brass.ktx2"
-uv = [410, 2, 423, 15]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [13, 0, 261, 13]
-texture = "ui/skin/night-brass.ktx2"
-uv = [423, 2, 571, 15]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [261, 0, 274, 13]
-texture = "ui/skin/night-brass.ktx2"
-uv = [571, 2, 584, 15]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 13, 13, 22]
-texture = "ui/skin/night-brass.ktx2"
-uv = [410, 15, 423, 119]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [13, 13, 261, 22]
-texture = "ui/skin/night-brass.ktx2"
-uv = [423, 15, 571, 119]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [261, 13, 274, 22]
-texture = "ui/skin/night-brass.ktx2"
-uv = [571, 15, 584, 119]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 22, 13, 35]
-texture = "ui/skin/night-brass.ktx2"
-uv = [410, 119, 423, 132]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [13, 22, 261, 35]
-texture = "ui/skin/night-brass.ktx2"
-uv = [423, 119, 571, 132]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [261, 22, 274, 35]
-texture = "ui/skin/night-brass.ktx2"
-uv = [571, 119, 584, 132]
-
-[[root.children.children]]
-kind = "button"
-id = "btn_menu"
-rect = [8, 4, 74, 31]
-mode = "push"
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 66, 27]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [90, 288, 228, 324]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 66, 27]
-role = 1
-texture = "ui/skin/night-brass.ktx2"
-uv = [232, 288, 370, 324]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 66, 27]
-role = 2
-texture = "ui/skin/night-brass.ktx2"
-uv = [374, 288, 512, 324]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 66, 27]
-role = 3
-texture = "ui/skin/night-brass.ktx2"
-uv = [516, 288, 654, 324]
-
-[[root.children.children.children]]
-kind = "text"
-id = "label"
-rect = [1, 0, 65, 27]
-font = { role = "ui", size = 12 }
-text = { literal = "Travel" }
-colour = 4294966254
-align = "centre"
-valign = "middle"
-single_line = true
-
-[[root.children.children]]
-kind = "button"
-id = "btn_helper_0"
-rect = [80, 4, 158, 31]
-mode = "push"
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 78, 27]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [90, 288, 228, 324]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 78, 27]
-role = 1
-texture = "ui/skin/night-brass.ktx2"
-uv = [232, 288, 370, 324]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 78, 27]
-role = 2
-texture = "ui/skin/night-brass.ktx2"
-uv = [374, 288, 512, 324]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 78, 27]
-role = 3
-texture = "ui/skin/night-brass.ktx2"
-uv = [516, 288, 654, 324]
-
-[[root.children.children.children]]
-kind = "text"
-id = "label"
-rect = [1, 0, 77, 27]
-font = { role = "ui", size = 12 }
-text = { literal = "Journal" }
-colour = 4294966254
-align = "centre"
-valign = "middle"
-single_line = true
-
-[[root.children.children]]
-kind = "button"
-id = "btn_question_0"
-rect = [164, 4, 266, 31]
-mode = "push"
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 102, 27]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [90, 288, 228, 324]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 102, 27]
-role = 1
-texture = "ui/skin/night-brass.ktx2"
-uv = [232, 288, 370, 324]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 102, 27]
-role = 2
-texture = "ui/skin/night-brass.ktx2"
-uv = [374, 288, 512, 324]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 102, 27]
-role = 3
-texture = "ui/skin/night-brass.ktx2"
-uv = [516, 288, 654, 324]
-
-[[root.children.children.children]]
-kind = "text"
-id = "label"
-rect = [1, 0, 101, 27]
-font = { role = "ui", size = 12 }
-text = { literal = "Commands" }
 colour = 4294966254
 align = "centre"
 valign = "middle"
@@ -419,10 +333,467 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = "str_usernotice"
-rect = [8, 35, 266, 47]
+rect = [8, 0, 744, 9]
 font = { role = "ui", size = 9 }
 text = { literal = "" }
 colour = 4294966254
 align = "left"
 valign = "middle"
 single_line = true
+
+[[root.children.children]]
+kind = "button"
+id = "btn_change"
+rect = [250, 50, 273, 68]
+mode = "push"
+hidden = true
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 23, 18]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [90, 288, 228, 324]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 23, 18]
+role = 1
+texture = "ui/skin/night-brass.ktx2"
+uv = [232, 288, 370, 324]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 23, 18]
+role = 2
+texture = "ui/skin/night-brass.ktx2"
+uv = [374, 288, 512, 324]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 23, 18]
+role = 3
+texture = "ui/skin/night-brass.ktx2"
+uv = [516, 288, 654, 324]
+
+[[root.children]]
+kind = "window"
+id = "base_task01"
+rect = [0, 0, 1024, 70]
+
+[[root.children.children]]
+kind = "window"
+id = "base_right"
+rect = [744, 6, 1024, 56]
+
+[[root.children.children.children]]
+kind = "button"
+id = "btn_00"
+rect = [6, 5, 40, 45]
+mode = "push"
+tooltip = { literal = "Character  [U]" }
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 0
+texture = "ui/twinlight/medallions.ktx2"
+uv = [0, 0, 40, 40]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 1
+texture = "ui/twinlight/medallions.ktx2"
+uv = [0, 40, 40, 80]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 2
+texture = "ui/twinlight/medallions.ktx2"
+uv = [0, 80, 40, 120]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 3
+texture = "ui/twinlight/medallions.ktx2"
+uv = [0, 120, 40, 160]
+
+[[root.children.children.children]]
+kind = "button"
+id = "btn_01"
+rect = [45, 5, 79, 45]
+mode = "push"
+tooltip = { literal = "Inventory  [I]" }
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 0
+texture = "ui/twinlight/medallions.ktx2"
+uv = [40, 0, 80, 40]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 1
+texture = "ui/twinlight/medallions.ktx2"
+uv = [40, 40, 80, 80]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 2
+texture = "ui/twinlight/medallions.ktx2"
+uv = [40, 80, 80, 120]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 3
+texture = "ui/twinlight/medallions.ktx2"
+uv = [40, 120, 80, 160]
+
+[[root.children.children.children]]
+kind = "button"
+id = "btn_02"
+rect = [84, 5, 118, 45]
+mode = "push"
+tooltip = { literal = "Skills  [K]" }
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 0
+texture = "ui/twinlight/medallions.ktx2"
+uv = [80, 0, 120, 40]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 1
+texture = "ui/twinlight/medallions.ktx2"
+uv = [80, 40, 120, 80]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 2
+texture = "ui/twinlight/medallions.ktx2"
+uv = [80, 80, 120, 120]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 3
+texture = "ui/twinlight/medallions.ktx2"
+uv = [80, 120, 120, 160]
+
+[[root.children.children.children]]
+kind = "button"
+id = "btn_03"
+rect = [123, 5, 157, 45]
+mode = "push"
+tooltip = { literal = "Journal  [J]" }
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 0
+texture = "ui/twinlight/medallions.ktx2"
+uv = [120, 0, 160, 40]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 1
+texture = "ui/twinlight/medallions.ktx2"
+uv = [120, 40, 160, 80]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 2
+texture = "ui/twinlight/medallions.ktx2"
+uv = [120, 80, 160, 120]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 3
+texture = "ui/twinlight/medallions.ktx2"
+uv = [120, 120, 160, 160]
+
+[[root.children.children.children]]
+kind = "button"
+id = "btn_04"
+rect = [162, 5, 196, 45]
+mode = "push"
+tooltip = { literal = "Map  [M]" }
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 0
+texture = "ui/twinlight/medallions.ktx2"
+uv = [160, 0, 200, 40]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 1
+texture = "ui/twinlight/medallions.ktx2"
+uv = [160, 40, 200, 80]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 2
+texture = "ui/twinlight/medallions.ktx2"
+uv = [160, 80, 200, 120]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 3
+texture = "ui/twinlight/medallions.ktx2"
+uv = [160, 120, 200, 160]
+
+[[root.children.children.children]]
+kind = "button"
+id = "btn_05"
+rect = [201, 5, 235, 45]
+mode = "push"
+tooltip = { literal = "Party  [P]" }
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 0
+texture = "ui/twinlight/medallions.ktx2"
+uv = [200, 0, 240, 40]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 1
+texture = "ui/twinlight/medallions.ktx2"
+uv = [200, 40, 240, 80]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 2
+texture = "ui/twinlight/medallions.ktx2"
+uv = [200, 80, 240, 120]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 3
+texture = "ui/twinlight/medallions.ktx2"
+uv = [200, 120, 240, 160]
+
+[[root.children.children.children]]
+kind = "button"
+id = "btn_06"
+rect = [240, 5, 274, 45]
+mode = "push"
+tooltip = { literal = "Options  [O]" }
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 0
+texture = "ui/twinlight/medallions.ktx2"
+uv = [240, 0, 280, 40]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 1
+texture = "ui/twinlight/medallions.ktx2"
+uv = [240, 40, 280, 80]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 2
+texture = "ui/twinlight/medallions.ktx2"
+uv = [240, 80, 280, 120]
+
+[[root.children.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 34, 40]
+role = 3
+texture = "ui/twinlight/medallions.ktx2"
+uv = [240, 120, 280, 160]
+
+[[root.children.children]]
+kind = "image"
+id = "img_bg"
+rect = [280, 56, 744, 70]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [394, 214, 554, 262]
+
+[[root.children.children]]
+kind = "progress"
+id = "progress_exp"
+rect = [280, 56, 744, 70]
+direction = "right"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 464, 14]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [879, 440, 991, 452]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 464, 14]
+role = 1
+texture = "ui/skin/night-brass.ktx2"
+uv = [763, 440, 875, 452]
+
+[[root.children.children]]
+kind = "text"
+id = "str_exp"
+rect = [455, 55, 569, 70]
+font = { role = "ui", size = 10 }
+text = { literal = "" }
+colour = 4294966254
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "str_usernotice"
+rect = [8, 0, 744, 9]
+font = { role = "ui", size = 9 }
+text = { literal = "" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "button"
+id = "btn_change"
+rect = [250, 50, 273, 68]
+mode = "push"
+hidden = true
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 23, 18]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [90, 288, 228, 324]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 23, 18]
+role = 1
+texture = "ui/skin/night-brass.ktx2"
+uv = [232, 288, 370, 324]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 23, 18]
+role = 2
+texture = "ui/skin/night-brass.ktx2"
+uv = [374, 288, 512, 324]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 23, 18]
+role = 3
+texture = "ui/skin/night-brass.ktx2"
+uv = [516, 288, 654, 324]
+
+[[root.children]]
+kind = "window"
+id = "base_menu"
+rect = [0, 12, 40, 52]
+hidden = true
+
+[[root.children.children]]
+kind = "button"
+id = "btn_menu"
+rect = [0, 0, 40, 40]
+mode = "push"
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [90, 288, 228, 324]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 1
+texture = "ui/skin/night-brass.ktx2"
+uv = [232, 288, 370, 324]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 2
+texture = "ui/skin/night-brass.ktx2"
+uv = [374, 288, 512, 324]
+
+[[root.children.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 40, 40]
+role = 3
+texture = "ui/skin/night-brass.ktx2"
+uv = [516, 288, 654, 324]

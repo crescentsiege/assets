@@ -34,12 +34,26 @@ def handbook():
     return sheet("help", "Counter handbook", 590, 615, [page, listing], styles=["hide_on_move"])
 
 
+def track_button():
+    # NQP-048 copies this control next to each quest. The pressed face
+    # carries a brass check drawn in the button's local coordinates.
+    toggle = compact_button("btn_check", 0, 0, 17, 17, "", toggle=True)
+    toggle["tooltip"] = {"literal": "Track this contract"}
+    tick = [(3,8),(4,9),(5,10),(6,11),(7,10),(8,9),(9,8),(10,7),(11,6),(12,5)]
+    toggle["children"][1]["children"] = [img("primary.normal", x, y, 2, 2) for x,y in tick]
+    return group("check_button", 0, 0, 17, 17, toggle)
+
+
 def journal():
     quests = group("grp_quests", 29, 126, 631, 310, inset(0, 0, 625, 264),
-                   node("tree", "tree_list", 12, 10, 564, 243),
+                   node("tree", "tree_list", 12, 10, 564, 243, [
+                       node("tree_node", "template", 0, 0, 564, 23, [
+                           dict(compact_button("expand", 0, 0, 23, 23, "+"), role=0),
+                           dict(compact_button("collapse", 0, 0, 23, 23, "−"), role=1)],
+                            hidden=True)]),
                    scroll("scroll", 595, 10, 18, 237, True),
                    label("txt_quest_count", 13, 274, 530, 29, ""),
-                   dict(label("txt_default", 14, 4, 553, 24, ""), hidden=True))
+                   dict(label("txt_default", 14, 4, 540, 24, ""), hidden=True))
     rows = [entry("edit_level", 11, 11, 83), control("btn_check", 106, 11, 156, 36, "Find contracts")]
     for index in range(3):
         y = 62+67*index
@@ -99,15 +113,19 @@ def windows():
                 node("image", "img_farewell", 0, 0, 1024, 768, texture="ui/skin/bellwater.ktx2", uv=[0,0,1024,768]),
                 img("seal",476,595))
     result = [handbook(), journal(), browser, prompt, notice, end, exit_menu()]
-    return {tree["id"]:tree for tree in result} | taskbars()
+    return {tree["id"]:tree for tree in result} | taskbars() | {"twinlight.check":track_button()}
 
 
 def taskbars():
-    menu = group("base_menu", 0, 0, 274, 47, panel("", 0, 0, 274, 35),
-                 compact_button("btn_menu", 8, 4, 66, 27, "Travel", caption_size=12),
-                 compact_button("btn_helper_0", 80, 4, 78, 27, "Journal", caption_size=12),
-                 compact_button("btn_question_0", 164, 4, 102, 27, "Commands", caption_size=12),
-                 label("str_usernotice", 8, 35, 258, 12, "", 9))
+    actions = (("Character","U"), ("Inventory","I"), ("Skills","K"), ("Journal","J"),
+               ("Map","M"), ("Party","P"), ("Options","O"))
+
+    def shortcut(i, title, key):
+        faces = [node("image", "", 0, 0, 34, 40, role=face, texture="ui/twinlight/medallions.ktx2",
+                      uv=[40*i, 40*face, 40*i+40, 40*face+40]) for face in range(4)]
+        return node("button", f"btn_{i:02d}", 6+39*i, 5, 34, 40, faces, mode="push",
+                    tooltip={"literal": f"{title}  [{key}]"})
+
     secondary = group("base_head", 0, 0, 427, 94,
                       label("", 21, 7, 245, 29, "Travel desk", 13, "title", GOLD),
                       control("btn_atlas", 9, 46, 96, 34, "Vale atlas"),
@@ -116,17 +134,19 @@ def taskbars():
                       exit_button("btn_leave", 334, 46, 82, 34, "open"))
     variants = []
     for i in range(2):
-        width = 162 if i == 0 else 235
-        variants.append(group(f"base_task0{i}", 0, 0, 274, 25,
-                              img("header_band", 0, 0, 274, 25, id="img_bg"),
-                              bar("progress_exp", 8, 8, width-103, 9, "experience"),
-                              label("str_exp", width-88, 1, 88, 23, "", 12, align="right"),
-                              control("btn_change", 241, 0, 25, 23, "↔")))
-    # The client extends the task bar to the viewport and pins its origin at x=0.
-    for variant in variants:
-        variant["rect"] = [743, 0, 1017, 25]
-    menu["rect"] = [743, 25, 1017, 72]
-    return {"task_bar":group("task_bar", 0, 616, 1024, 72, *variants, menu),
+        # HUD-031 keeps the right-hand block at the screen edge. Leave the
+        # same amount of space on the left to centre XP under the hotkeys.
+        variants.append(group(f"base_task0{i}", 0, 0, 1024, 70,
+                              group("base_right", 744, 6, 280, 50,
+                                    *[shortcut(n, *pair) for n, pair in enumerate(actions)]),
+                              img("header_band", 280, 56, 464, 14, id="img_bg"),
+                              bar("progress_exp", 280, 56, 464, 14, "experience"),
+                              label("str_exp", 455, 55, 114, 15, "", 10, align="centre"),
+                              label("str_usernotice", 8, 0, 736, 9, "", 9),
+                              dict(compact_button("btn_change", 250, 50, 23, 18, ""), hidden=True)))
+    # HLP-001 still expects these handles for the keyboard-only travel desk.
+    desk = group("base_menu", 0, 12, 40, 40, compact_button("btn_menu", 0, 0, 40, 40, ""), hidden=True)
+    return {"task_bar":group("task_bar", 0, 698, 1024, 70, *variants, desk),
             "task_bar_sub":group("task_bar_sub", 18, 430, 427, 94,
                                  panel("", 0, 0, 427, 94), img("header_band", 8, 8, 411, 27, id="img_head_strip"),
                                  secondary, styles=["hide_on_move"])}

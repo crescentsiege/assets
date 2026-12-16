@@ -12058,6 +12058,5346 @@ position=[16.9215, 22.9282, 373.0739]
 rotation=[0, 0.4771588, 0, 0.8788171]
 scale=[1.373, 1.373, 1.373]
 
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[260.9639, 12.1517, 174.0859]
+rotation=[0, 0.6819984, 0, -0.7313537]
+scale=[0.7107, 0.7107, 0.7107]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[261.0512, 12.1892, 172.3926]
+rotation=[0, 0.9781476, 0, 0.2079117]
+scale=[1.1231, 1.1231, 1.1231]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[268.4196, 11.6879, 177.1272]
+rotation=[0, 0.976296, 0, 0.2164396]
+scale=[0.6591, 0.6591, 0.6591]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[265.5831, 11.853, 174.354]
+rotation=[0, 0.544639, 0, 0.8386706]
+scale=[1.031, 1.031, 1.031]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[275.7767, 11.479, 175.9293]
+rotation=[0, 0.7716246, 0, 0.6360782]
+scale=[1.1374, 1.1374, 1.1374]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[274.5561, 11.5012, 176.3773]
+rotation=[0, 0.9271839, 0, -0.3746066]
+scale=[0.8089, 0.8089, 0.8089]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[274.3548, 11.4938, 175.2097]
+rotation=[0, 0.9612617, 0, -0.2756374]
+scale=[1.1119, 1.1119, 1.1119]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[277.9499, 11.7329, 188.6875]
+rotation=[0, 0.4848096, 0, 0.8746197]
+scale=[0.6796, 0.6796, 0.6796]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[276.8938, 11.6892, 186.3431]
+rotation=[0, 0.0436194, 0, 0.9990482]
+scale=[0.8849, 0.8849, 0.8849]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[275.9715, 11.7069, 186.687]
+rotation=[0, 0.9990482, 0, -0.0436194]
+scale=[0.8704, 0.8704, 0.8704]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[276.0277, 11.7111, 186.8843]
+rotation=[0, 0.1650476, 0, -0.9862856]
+scale=[0.7432, 0.7432, 0.7432]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[285.0989, 11.4502, 178.0696]
+rotation=[0, 0.9953962, 0, 0.0958458]
+scale=[0.6635, 0.6635, 0.6635]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[285.8997, 11.4576, 175.9869]
+rotation=[0, 0.7660444, 0, -0.6427876]
+scale=[0.7522, 0.7522, 0.7522]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[295.9656, 11.0272, 181.0185]
+rotation=[0, 0.551937, 0, -0.8338858]
+scale=[0.9284, 0.9284, 0.9284]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[294.5018, 11.0912, 182.378]
+rotation=[0, 0.777146, 0, -0.6293204]
+scale=[0.7074, 0.7074, 0.7074]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[294.4492, 11.0966, 182.0685]
+rotation=[0, 0.1478094, 0, 0.9890159]
+scale=[1.0742, 1.0742, 1.0742]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[297.1774, 10.9398, 182.851]
+rotation=[0, 0.0697565, 0, -0.9975641]
+scale=[0.6505, 0.6505, 0.6505]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[298.0815, 10.8898, 183.0168]
+rotation=[0, 0.0087265, 0, -0.9999619]
+scale=[0.7729, 0.7729, 0.7729]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[303.1941, 10.7032, 187.6418]
+rotation=[0, 0.9986295, 0, 0.052336]
+scale=[1.1077, 1.1077, 1.1077]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[304.5476, 11.2966, 202.6692]
+rotation=[0, 0.9396926, 0, -0.3420201]
+scale=[0.833, 0.833, 0.833]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[302.6901, 11.249, 200.6718]
+rotation=[0, 0.9816272, 0, -0.190809]
+scale=[0.8843, 0.8843, 0.8843]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[303.3763, 11.3223, 202.5175]
+rotation=[0, 0.3007058, 0, -0.953717]
+scale=[0.9474, 0.9474, 0.9474]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[307.2478, 11.3948, 206.2548]
+rotation=[0, 0.0871557, 0, 0.9961947]
+scale=[0.9144, 0.9144, 0.9144]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[309.4795, 11.2943, 205.3391]
+rotation=[0, 0.898794, 0, -0.4383711]
+scale=[0.7535, 0.7535, 0.7535]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[308.2633, 11.403, 207.0917]
+rotation=[0, 0.7193398, 0, -0.6946584]
+scale=[0.7235, 0.7235, 0.7235]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[307.1889, 11.3946, 206.2136]
+rotation=[0, 0.6755902, 0, -0.7372773]
+scale=[0.8111, 0.8111, 0.8111]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[322.4115, 10.8314, 205.184]
+rotation=[0, 0.1218693, 0, -0.9925462]
+scale=[0.7246, 0.7246, 0.7246]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[323.6884, 10.7814, 204.9317]
+rotation=[0, 0.9723699, 0, 0.2334454]
+scale=[0.8168, 0.8168, 0.8168]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[323.4181, 10.7842, 204.4654]
+rotation=[0, 0.66262, 0, -0.7489557]
+scale=[0.9751, 0.9751, 0.9751]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[328.8604, 10.8306, 211.7]
+rotation=[0, 0.4924236, 0, -0.8703557]
+scale=[1.0218, 1.0218, 1.0218]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[328.0048, 10.8659, 212.9259]
+rotation=[0, 0.5664062, 0, 0.8241262]
+scale=[0.674, 0.674, 0.674]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[319.9797, 11.3557, 222.1635]
+rotation=[0, 0.258819, 0, 0.9659258]
+scale=[0.8539, 0.8539, 0.8539]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[319.3204, 11.3415, 220.4495]
+rotation=[0, 0.9588197, 0, 0.2840153]
+scale=[1.0616, 1.0616, 1.0616]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[319.4475, 11.3138, 219.5551]
+rotation=[0, 0.9455186, 0, 0.3255682]
+scale=[0.63, 0.63, 0.63]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[319.5964, 11.3561, 221.5374]
+rotation=[0, 0.0784591, 0, 0.9969173]
+scale=[0.6532, 0.6532, 0.6532]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[335.1981, 11.5601, 222.2734]
+rotation=[0, 0.3987491, 0, -0.9170601]
+scale=[1.0543, 1.0543, 1.0543]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[335.0279, 11.5781, 222.9521]
+rotation=[0, 0.7372773, 0, 0.6755902]
+scale=[1.0923, 1.0923, 1.0923]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[334.807, 11.6529, 225.0168]
+rotation=[0, 0.7071068, 0, -0.7071068]
+scale=[1.1062, 1.1062, 1.1062]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[323.6541, 11.5221, 231.974]
+rotation=[0, 0.4924236, 0, -0.8703557]
+scale=[1.132, 1.132, 1.132]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[323.6986, 11.5417, 232.7429]
+rotation=[0, 0.9981348, 0, 0.0610485]
+scale=[1.0113, 1.0113, 1.0113]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[325.5188, 11.5519, 233.0176]
+rotation=[0, 0.9781476, 0, -0.2079117]
+scale=[1.0891, 1.0891, 1.0891]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[324.6559, 11.5576, 233.4082]
+rotation=[0, 0.8480481, 0, 0.5299193]
+scale=[0.7163, 0.7163, 0.7163]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[337.1415, 12.0741, 239.5102]
+rotation=[0, 0.1045285, 0, -0.9945219]
+scale=[1.0466, 1.0466, 1.0466]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[337.0284, 12.0635, 240.3206]
+rotation=[0, 0.9636305, 0, 0.2672384]
+scale=[1.1304, 1.1304, 1.1304]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[335.784, 12.0191, 238.0186]
+rotation=[0, 0.5591929, 0, 0.8290376]
+scale=[1.0131, 1.0131, 1.0131]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[325.7143, 11.7778, 243.8467]
+rotation=[0, 0.9816272, 0, -0.190809]
+scale=[0.9368, 0.9368, 0.9368]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[326.4078, 11.7902, 244.2675]
+rotation=[0, 0.3907311, 0, 0.9205049]
+scale=[0.8707, 0.8707, 0.8707]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[326.7771, 11.8756, 252.4593]
+rotation=[0, 0.9025853, 0, 0.4305111]
+scale=[1.053, 1.053, 1.053]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[326.2336, 11.8578, 250.4474]
+rotation=[0, 0.0958458, 0, -0.9953962]
+scale=[1.1155, 1.1155, 1.1155]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[325.5663, 11.8647, 251.4663]
+rotation=[0, 0.6946584, 0, -0.7193398]
+scale=[0.7643, 0.7643, 0.7643]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[327.2825, 11.8647, 250.7453]
+rotation=[0, 0.777146, 0, 0.6293204]
+scale=[1.062, 1.062, 1.062]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[335.8361, 11.9152, 262.207]
+rotation=[0, 0.5948228, 0, -0.8038569]
+scale=[1.0494, 1.0494, 1.0494]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[335.9609, 11.9227, 262.9349]
+rotation=[0, 0.2840153, 0, -0.9588197]
+scale=[0.9318, 0.9318, 0.9318]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[323.2522, 11.9385, 266.1233]
+rotation=[0, 0.1822355, 0, 0.9832549]
+scale=[0.8081, 0.8081, 0.8081]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[323.1722, 11.9383, 265.984]
+rotation=[0, 0.9025853, 0, 0.4305111]
+scale=[0.6986, 0.6986, 0.6986]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[324.9225, 11.9333, 264.6394]
+rotation=[0, 0.9396926, 0, 0.3420201]
+scale=[1.0095, 1.0095, 1.0095]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[335.511, 12.0326, 277.8832]
+rotation=[0, 0.3665012, 0, -0.9304176]
+scale=[1.1066, 1.1066, 1.1066]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[334.9496, 12.0133, 278.3304]
+rotation=[0, 0.8241262, 0, 0.5664062]
+scale=[0.7262, 0.7262, 0.7262]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[333.8729, 11.9774, 276.2284]
+rotation=[0, 0.9998477, 0, 0.0174524]
+scale=[0.6381, 0.6381, 0.6381]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[331.7378, 11.9398, 283.7815]
+rotation=[0, 0.0697565, 0, 0.9975641]
+scale=[0.7481, 0.7481, 0.7481]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[329.5942, 11.9269, 286.1304]
+rotation=[0, 0.6946584, 0, 0.7193398]
+scale=[0.6657, 0.6657, 0.6657]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[331.7264, 11.9463, 286.2486]
+rotation=[0, 0.0958458, 0, -0.9953962]
+scale=[1.0096, 1.0096, 1.0096]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[320.9399, 11.9958, 283.8562]
+rotation=[0, 0.5150381, 0, 0.8571673]
+scale=[0.8479, 0.8479, 0.8479]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[320.1386, 11.9893, 281.5289]
+rotation=[0, 0.9563048, 0, 0.2923717]
+scale=[0.8801, 0.8801, 0.8801]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[321.0838, 11.985, 281.8707]
+rotation=[0, 0.9890159, 0, 0.1478094]
+scale=[0.9049, 0.9049, 0.9049]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[325.4049, 12.0429, 297.4382]
+rotation=[0, 0.9945219, 0, -0.1045285]
+scale=[0.7244, 0.7244, 0.7244]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[323.4503, 12.0489, 297.1351]
+rotation=[0, 0.0174524, 0, 0.9998477]
+scale=[1.019, 1.019, 1.019]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[324.8613, 12.0547, 298.1846]
+rotation=[0, 0.3826834, 0, -0.9238795]
+scale=[0.7432, 0.7432, 0.7432]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[324.1183, 12.0619, 298.5631]
+rotation=[0, 0.190809, 0, 0.9816272]
+scale=[0.9214, 0.9214, 0.9214]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[322.0393, 12.1619, 305.2109]
+rotation=[0, 0.4848096, 0, -0.8746197]
+scale=[0.7914, 0.7914, 0.7914]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[321.9909, 12.1267, 302.9789]
+rotation=[0, 0.9953962, 0, 0.0958458]
+scale=[0.7502, 0.7502, 0.7502]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[321.3774, 12.1257, 302.8067]
+rotation=[0, 0.7431448, 0, -0.6691306]
+scale=[0.7009, 0.7009, 0.7009]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[319.5966, 12.1373, 302.8451]
+rotation=[0, 0.7826082, 0, -0.6225146]
+scale=[1.0752, 1.0752, 1.0752]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[306.1257, 12.1752, 300.8769]
+rotation=[0, 0.4461978, 0, 0.8949344]
+scale=[0.662, 0.662, 0.662]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[307.7269, 12.1865, 300.602]
+rotation=[0, 0.9925462, 0, -0.1218693]
+scale=[0.6218, 0.6218, 0.6218]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[307.6029, 12.5975, 316.39]
+rotation=[0, 0.9969173, 0, 0.0784591]
+scale=[0.8675, 0.8675, 0.8675]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[308.8507, 12.5089, 314.696]
+rotation=[0, 0.9426415, 0, 0.3338069]
+scale=[0.6375, 0.6375, 0.6375]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[306.3009, 12.6303, 316.5486]
+rotation=[0, 0.9998477, 0, 0.0174524]
+scale=[1.0221, 1.0221, 1.0221]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[308.692, 12.5177, 314.857]
+rotation=[0, 0.5877853, 0, 0.809017]
+scale=[1.0203, 1.0203, 1.0203]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[300.2972, 12.3031, 308.2028]
+rotation=[0, 0.9723699, 0, -0.2334454]
+scale=[0.8637, 0.8637, 0.8637]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[298.0453, 12.267, 308.359]
+rotation=[0, 0.7986355, 0, -0.601815]
+scale=[0.9397, 0.9397, 0.9397]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[299.9173, 12.2895, 308.0158]
+rotation=[0, 0.190809, 0, -0.9816272]
+scale=[0.8304, 0.8304, 0.8304]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[298.3694, 12.2162, 306.8413]
+rotation=[0, 0.1650476, 0, -0.9862856]
+scale=[0.6162, 0.6162, 0.6162]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[289.7109, 12.3737, 314.9331]
+rotation=[0, 0.5591929, 0, -0.8290376]
+scale=[0.8696, 0.8696, 0.8696]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[287.594, 12.2428, 313.5451]
+rotation=[0, 0.5877853, 0, 0.809017]
+scale=[0.7138, 0.7138, 0.7138]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[288.3334, 13.1952, 327.08]
+rotation=[0, 0.9914449, 0, -0.1305262]
+scale=[0.9865, 0.9865, 0.9865]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[287.7971, 13.156, 326.8388]
+rotation=[0, 0.9510565, 0, 0.309017]
+scale=[0.9905, 0.9905, 0.9905]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[287.8977, 13.0783, 325.8666]
+rotation=[0, 0.8703557, 0, -0.4924236]
+scale=[1.0416, 1.0416, 1.0416]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[285.7349, 13.123, 327.3916]
+rotation=[0, 0.9271839, 0, 0.3746066]
+scale=[0.9387, 0.9387, 0.9387]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[278.7316, 12.2995, 319.4863]
+rotation=[0, 0.8746197, 0, 0.4848096]
+scale=[1.1265, 1.1265, 1.1265]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[279.3028, 12.2979, 319.1641]
+rotation=[0, 0.052336, 0, 0.9986295]
+scale=[1.0356, 1.0356, 1.0356]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[277.9823, 12.3709, 321.2504]
+rotation=[0, 0.3255682, 0, 0.9455186]
+scale=[1.0695, 1.0695, 1.0695]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[273.1179, 12.2474, 320.8057]
+rotation=[0, 0.5150381, 0, 0.8571673]
+scale=[0.8718, 0.8718, 0.8718]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[271.7729, 12.2425, 321.1493]
+rotation=[0, 0.3907311, 0, -0.9205049]
+scale=[0.9905, 0.9905, 0.9905]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[269.1112, 12.8259, 332.3668]
+rotation=[0, 0.9612617, 0, -0.2756374]
+scale=[0.6387, 0.6387, 0.6387]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[267.8223, 12.8923, 333.8983]
+rotation=[0, 0.2334454, 0, 0.9723699]
+scale=[0.7112, 0.7112, 0.7112]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[269.1407, 12.8243, 332.3317]
+rotation=[0, 0.8949344, 0, -0.4461978]
+scale=[0.8573, 0.8573, 0.8573]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[262.652, 12.2421, 322.9912]
+rotation=[0, 0.9238795, 0, -0.3826834]
+scale=[0.669, 0.669, 0.669]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[261.5116, 12.1481, 320.6167]
+rotation=[0, 0.8746197, 0, 0.4848096]
+scale=[0.9766, 0.9766, 0.9766]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[262.1361, 12.2542, 323.3518]
+rotation=[0, 0.7431448, 0, 0.6691306]
+scale=[0.9588, 0.9588, 0.9588]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[262.334, 12.1557, 320.7298]
+rotation=[0, 0.7547096, 0, -0.656059]
+scale=[0.7718, 0.7718, 0.7718]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[251.5821, 12.6489, 334.6883]
+rotation=[0, 0.3746066, 0, 0.9271839]
+scale=[0.7738, 0.7738, 0.7738]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[249.587, 12.6589, 336.4856]
+rotation=[0, 0.9990482, 0, 0.0436194]
+scale=[1.0447, 1.0447, 1.0447]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[244.1696, 12.356, 335.0585]
+rotation=[0, 0.0958458, 0, -0.9953962]
+scale=[0.8168, 0.8168, 0.8168]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[246.1945, 12.4369, 334.243]
+rotation=[0, 0.976296, 0, -0.2164396]
+scale=[1.0201, 1.0201, 1.0201]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[246.1247, 12.4867, 335.6475]
+rotation=[0, 0.8829476, 0, 0.4694716]
+scale=[0.9831, 0.9831, 0.9831]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[238.9637, 11.9848, 335.3357]
+rotation=[0, 0.5150381, 0, -0.8571673]
+scale=[0.9236, 0.9236, 0.9236]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[239.7198, 11.9974, 333.493]
+rotation=[0, 0.5299193, 0, 0.8480481]
+scale=[0.8685, 0.8685, 0.8685]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[238.4185, 11.8987, 333.5868]
+rotation=[0, 0.601815, 0, -0.7986355]
+scale=[0.9742, 0.9742, 0.9742]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[233.1561, 11.4729, 335.0075]
+rotation=[0, 0.9135455, 0, 0.4067366]
+scale=[0.9806, 0.9806, 0.9806]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[233.9593, 11.5433, 335.0863]
+rotation=[0, 0.9816272, 0, -0.190809]
+scale=[0.7266, 0.7266, 0.7266]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[226.1338, 11.5541, 321.6983]
+rotation=[0, 0.5948228, 0, 0.8038569]
+scale=[0.8368, 0.8368, 0.8368]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[226.1761, 11.6335, 319.8965]
+rotation=[0, 0.1822355, 0, 0.9832549]
+scale=[0.8988, 0.8988, 0.8988]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[227.295, 11.567, 322.0475]
+rotation=[0, 0.8829476, 0, -0.4694716]
+scale=[0.9449, 0.9449, 0.9449]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[224.4132, 11.5087, 321.7419]
+rotation=[0, 0.2756374, 0, -0.9612617]
+scale=[0.6425, 0.6425, 0.6425]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[226.9313, 11.6522, 319.8329]
+rotation=[0, 0.777146, 0, -0.6293204]
+scale=[1.0, 1.0, 1.0]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[218.0842, 11.4925, 317.5187]
+rotation=[0, 0.1736482, 0, -0.9848078]
+scale=[1.1037, 1.1037, 1.1037]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[212.3048, 11.2322, 315.8794]
+rotation=[0, 0.25038, 0, 0.9681476]
+scale=[0.9957, 0.9957, 0.9957]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[212.3074, 11.3007, 314.3276]
+rotation=[0, 0.8526402, 0, 0.5224986]
+scale=[1.0982, 1.0982, 1.0982]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[213.7507, 11.3062, 316.4291]
+rotation=[0, 0.6946584, 0, 0.7193398]
+scale=[0.8222, 0.8222, 0.8222]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[208.6392, 11.2625, 309.7424]
+rotation=[0, 0.2672384, 0, -0.9636305]
+scale=[1.0303, 1.0303, 1.0303]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[207.8954, 11.219, 309.5904]
+rotation=[0, 0.6225146, 0, -0.7826082]
+scale=[0.9864, 0.9864, 0.9864]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[208.3536, 11.2891, 308.8658]
+rotation=[0, 0.4146932, 0, 0.9099613]
+scale=[0.8338, 0.8338, 0.8338]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[207.4734, 11.2358, 308.7588]
+rotation=[0, 0.8480481, 0, -0.5299193]
+scale=[1.1336, 1.1336, 1.1336]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[201.5559, 11.064, 305.7292]
+rotation=[0, 0.4771588, 0, -0.8788171]
+scale=[0.7906, 0.7906, 0.7906]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[202.0701, 11.1537, 304.8248]
+rotation=[0, 0.3255682, 0, -0.9455186]
+scale=[0.892, 0.892, 0.892]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[200.2636, 11.1794, 303.2166]
+rotation=[0, 0.3665012, 0, -0.9304176]
+scale=[0.9137, 0.9137, 0.9137]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[202.8935, 11.3106, 303.0252]
+rotation=[0, 0.3826834, 0, -0.9238795]
+scale=[0.6815, 0.6815, 0.6815]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[186.4434, 10.773, 303.1582]
+rotation=[0, 0.052336, 0, 0.9986295]
+scale=[0.8289, 0.8289, 0.8289]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[185.7782, 10.8358, 301.5189]
+rotation=[0, 0.0261769, 0, 0.9996573]
+scale=[0.6805, 0.6805, 0.6805]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[182.8482, 10.927, 295.5771]
+rotation=[0, 0.9702957, 0, -0.2419219]
+scale=[0.6287, 0.6287, 0.6287]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[182.1289, 10.792, 298.3526]
+rotation=[0, 0.760406, 0, 0.649448]
+scale=[0.6881, 0.6881, 0.6881]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[183.1972, 10.9275, 296.1502]
+rotation=[0, 0.9271839, 0, 0.3746066]
+scale=[0.6827, 0.6827, 0.6827]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[182.7213, 10.9208, 295.539]
+rotation=[0, 0.0087265, 0, -0.9999619]
+scale=[1.1037, 1.1037, 1.1037]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[190.8737, 11.4828, 291.3394]
+rotation=[0, 0.3665012, 0, 0.9304176]
+scale=[0.92, 0.92, 0.92]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[191.8392, 11.5689, 289.6115]
+rotation=[0, 0.4461978, 0, 0.8949344]
+scale=[0.7724, 0.7724, 0.7724]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[192.394, 11.557, 290.7302]
+rotation=[0, 0.9304176, 0, -0.3665012]
+scale=[0.8285, 0.8285, 0.8285]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[192.3622, 11.5324, 291.501]
+rotation=[0, 0.9975641, 0, 0.0697565]
+scale=[1.1107, 1.1107, 1.1107]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[190.3066, 11.6376, 283.6616]
+rotation=[0, 0.9304176, 0, -0.3665012]
+scale=[0.9866, 0.9866, 0.9866]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[192.6416, 11.7167, 283.7786]
+rotation=[0, 0.601815, 0, 0.7986355]
+scale=[1.0155, 1.0155, 1.0155]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[191.8214, 11.6749, 284.6749]
+rotation=[0, 0.2164396, 0, 0.976296]
+scale=[0.7635, 0.7635, 0.7635]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[191.1571, 11.647, 284.9227]
+rotation=[0, 0.4771588, 0, 0.8788171]
+scale=[1.0045, 1.0045, 1.0045]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[189.7634, 11.7, 278.3919]
+rotation=[0, 0.9455186, 0, 0.3255682]
+scale=[0.7697, 0.7697, 0.7697]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[189.5403, 11.7053, 277.5123]
+rotation=[0, 0.258819, 0, -0.9659258]
+scale=[0.7792, 0.7792, 0.7792]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[189.6397, 11.6992, 278.1606]
+rotation=[0, 0.9981348, 0, 0.0610485]
+scale=[0.6587, 0.6587, 0.6587]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[186.0306, 11.7288, 270.3605]
+rotation=[0, 0.5224986, 0, 0.8526402]
+scale=[0.8974, 0.8974, 0.8974]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[185.8513, 11.7224, 270.5306]
+rotation=[0, 0.551937, 0, -0.8338858]
+scale=[0.8306, 0.8306, 0.8306]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[188.216, 11.7635, 270.9973]
+rotation=[0, 0.9304176, 0, 0.3665012]
+scale=[1.0588, 1.0588, 1.0588]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[187.4651, 11.7439, 271.152]
+rotation=[0, 0.9455186, 0, -0.3255682]
+scale=[1.1257, 1.1257, 1.1257]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[188.1773, 11.8116, 267.7267]
+rotation=[0, 0.953717, 0, -0.3007058]
+scale=[0.7652, 0.7652, 0.7652]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[186.0032, 11.7854, 267.323]
+rotation=[0, 0.2249511, 0, 0.9743701]
+scale=[0.8777, 0.8777, 0.8777]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[186.0485, 11.7642, 268.4973]
+rotation=[0, 0.7372773, 0, 0.6755902]
+scale=[0.8776, 0.8776, 0.8776]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[185.2749, 11.7573, 268.3351]
+rotation=[0, 0.6293204, 0, 0.777146]
+scale=[0.699, 0.699, 0.699]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[186.4118, 11.8955, 261.2209]
+rotation=[0, 0.9945219, 0, 0.1045285]
+scale=[0.8797, 0.8797, 0.8797]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[188.0456, 11.8983, 261.5147]
+rotation=[0, 0.9205049, 0, 0.3907311]
+scale=[0.6275, 0.6275, 0.6275]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[187.9386, 11.9003, 261.3194]
+rotation=[0, 0.1993679, 0, -0.9799247]
+scale=[1.1337, 1.1337, 1.1337]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[185.5898, 11.9225, 259.6663]
+rotation=[0, 0.4146932, 0, -0.9099613]
+scale=[1.0138, 1.0138, 1.0138]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[174.1313, 12.4056, 241.9459]
+rotation=[0, 0.9135455, 0, 0.4067366]
+scale=[1.0571, 1.0571, 1.0571]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[174.5495, 12.4036, 242.7604]
+rotation=[0, 0.4694716, 0, -0.8829476]
+scale=[1.0692, 1.0692, 1.0692]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[174.807, 12.4015, 243.1935]
+rotation=[0, 0.1993679, 0, -0.9799247]
+scale=[0.849, 0.849, 0.849]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[187.1117, 12.3086, 236.4755]
+rotation=[0, 0.8526402, 0, 0.5224986]
+scale=[0.7159, 0.7159, 0.7159]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[187.8925, 12.2627, 237.3121]
+rotation=[0, 0.3173047, 0, 0.9483237]
+scale=[1.1257, 1.1257, 1.1257]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[177.0672, 12.4556, 226.6742]
+rotation=[0, 0.8910065, 0, 0.4539905]
+scale=[0.8973, 0.8973, 0.8973]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[177.5831, 12.492, 228.1402]
+rotation=[0, 0.0697565, 0, -0.9975641]
+scale=[0.621, 0.621, 0.621]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[177.6715, 12.4895, 227.4374]
+rotation=[0, 0.9170601, 0, 0.3987491]
+scale=[0.8281, 0.8281, 0.8281]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[177.148, 12.4543, 226.2454]
+rotation=[0, 0.5591929, 0, -0.8290376]
+scale=[0.6834, 0.6834, 0.6834]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[178.6922, 12.4792, 220.0759]
+rotation=[0, 0.1564345, 0, -0.9876883]
+scale=[0.7065, 0.7065, 0.7065]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[179.4311, 12.5209, 219.5203]
+rotation=[0, 0.1993679, 0, -0.9799247]
+scale=[0.9669, 0.9669, 0.9669]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[180.4634, 12.5806, 221.2801]
+rotation=[0, 0.7132504, 0, 0.7009093]
+scale=[0.8329, 0.8329, 0.8329]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[179.6684, 12.5285, 216.6735]
+rotation=[0, 0.9612617, 0, -0.2756374]
+scale=[0.7287, 0.7287, 0.7287]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[180.3471, 12.5736, 214.4637]
+rotation=[0, 0.5299193, 0, 0.8480481]
+scale=[1.0585, 1.0585, 1.0585]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[181.5913, 12.6514, 214.4914]
+rotation=[0, 0.5664062, 0, -0.8241262]
+scale=[0.9501, 0.9501, 0.9501]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[179.0263, 12.4864, 216.6791]
+rotation=[0, 0.6755902, 0, -0.7372773]
+scale=[0.7465, 0.7465, 0.7465]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[186.0517, 12.9166, 208.4464]
+rotation=[0, 0.9612617, 0, -0.2756374]
+scale=[0.8483, 0.8483, 0.8483]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[187.1587, 12.9623, 208.287]
+rotation=[0, 0.5735764, 0, 0.819152]
+scale=[1.1382, 1.1382, 1.1382]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[188.8336, 13.0586, 202.5388]
+rotation=[0, 0.9426415, 0, 0.3338069]
+scale=[0.9275, 0.9275, 0.9275]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[189.0065, 13.071, 201.2341]
+rotation=[0, 0.4617486, 0, 0.8870108]
+scale=[0.7981, 0.7981, 0.7981]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[203.3085, 12.761, 205.719]
+rotation=[0, 0.6883546, 0, -0.7253744]
+scale=[0.9831, 0.9831, 0.9831]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[203.0766, 12.8791, 203.7563]
+rotation=[0, 0.9366722, 0, -0.3502074]
+scale=[0.6292, 0.6292, 0.6292]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[203.8343, 12.7054, 206.2306]
+rotation=[0, 0.6819984, 0, -0.7313537]
+scale=[0.7619, 0.7619, 0.7619]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[205.0964, 12.7553, 204.0475]
+rotation=[0, 0.649448, 0, 0.760406]
+scale=[0.7888, 0.7888, 0.7888]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[201.5059, 13.6727, 190.047]
+rotation=[0, 0.777146, 0, 0.6293204]
+scale=[0.935, 0.935, 0.935]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[203.1408, 13.6497, 190.4089]
+rotation=[0, 0.4539905, 0, -0.8910065]
+scale=[0.8307, 0.8307, 0.8307]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[200.745, 13.6382, 190.6749]
+rotation=[0, 0.9990482, 0, 0.0436194]
+scale=[1.0539, 1.0539, 1.0539]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[202.9277, 13.6421, 190.5873]
+rotation=[0, 0.3665012, 0, -0.9304176]
+scale=[0.8402, 0.8402, 0.8402]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[216.6234, 12.6297, 196.1675]
+rotation=[0, 0.976296, 0, -0.2164396]
+scale=[0.8159, 0.8159, 0.8159]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[215.801, 12.6168, 197.0478]
+rotation=[0, 0.8616292, 0, 0.5075384]
+scale=[0.6286, 0.6286, 0.6286]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[216.6737, 13.4901, 182.5938]
+rotation=[0, 0.6755902, 0, 0.7372773]
+scale=[1.1038, 1.1038, 1.1038]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[216.9385, 13.4752, 182.5111]
+rotation=[0, 0.1132032, 0, -0.9935719]
+scale=[0.69, 0.69, 0.69]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[217.4805, 13.4762, 181.8209]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.8124, 0.8124, 0.8124]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[224.2759, 13.1804, 177.8797]
+rotation=[0, 0.6293204, 0, 0.777146]
+scale=[0.9716, 0.9716, 0.9716]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[223.7908, 13.2191, 177.817]
+rotation=[0, 0.9483237, 0, 0.3173047]
+scale=[1.0388, 1.0388, 1.0388]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[223.0486, 13.1854, 179.4834]
+rotation=[0, 0.2334454, 0, -0.9723699]
+scale=[0.9136, 0.9136, 0.9136]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[231.16, 12.4274, 190.0771]
+rotation=[0, 0.9945219, 0, -0.1045285]
+scale=[0.7507, 0.7507, 0.7507]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[230.0055, 12.4626, 189.769]
+rotation=[0, 0.8338858, 0, -0.551937]
+scale=[0.8734, 0.8734, 0.8734]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[234.8285, 12.4998, 185.9994]
+rotation=[0, 0.9743701, 0, 0.2249511]
+scale=[1.0251, 1.0251, 1.0251]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[234.9957, 12.4475, 187.5279]
+rotation=[0, 0.9998477, 0, 0.0174524]
+scale=[0.9358, 0.9358, 0.9358]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[236.9545, 12.4063, 187.8746]
+rotation=[0, 0.0871557, 0, 0.9961947]
+scale=[1.0461, 1.0461, 1.0461]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[241.5704, 12.7126, 175.4384]
+rotation=[0, 0.25038, 0, -0.9681476]
+scale=[1.0337, 1.0337, 1.0337]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[243.4272, 12.7108, 175.3161]
+rotation=[0, 0.5224986, 0, 0.8526402]
+scale=[0.9604, 0.9604, 0.9604]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[246.8668, 12.2298, 188.009]
+rotation=[0, 0.8703557, 0, -0.4924236]
+scale=[0.7894, 0.7894, 0.7894]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[246.6074, 12.2411, 187.8508]
+rotation=[0, 0.190809, 0, 0.9816272]
+scale=[1.1304, 1.1304, 1.1304]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[247.829, 12.1796, 188.86]
+rotation=[0, 0.3826834, 0, 0.9238795]
+scale=[0.8891, 0.8891, 0.8891]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[246.5103, 12.2505, 187.6559]
+rotation=[0, 0.8433914, 0, -0.5372996]
+scale=[0.7039, 0.7039, 0.7039]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[261.3868, 15.4897, 136.0592]
+rotation=[0, 0.5948228, 0, -0.8038569]
+scale=[0.7254, 0.7254, 0.7254]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[261.6521, 15.8475, 133.6989]
+rotation=[0, 0.2164396, 0, -0.976296]
+scale=[0.7984, 0.7984, 0.7984]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[265.1315, 16.0575, 133.9927]
+rotation=[0, 0.7431448, 0, -0.6691306]
+scale=[0.9029, 0.9029, 0.9029]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[265.1813, 16.2958, 132.5812]
+rotation=[0, 0.7071068, 0, -0.7071068]
+scale=[0.7244, 0.7244, 0.7244]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[266.0478, 16.3045, 132.9268]
+rotation=[0, 0.3338069, 0, -0.9426415]
+scale=[0.9712, 0.9712, 0.9712]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[272.8727, 18.9948, 122.971]
+rotation=[0, 0.4226183, 0, 0.9063078]
+scale=[1.0551, 1.0551, 1.0551]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[272.4053, 18.7453, 123.8618]
+rotation=[0, 0.9981348, 0, -0.0610485]
+scale=[1.0014, 1.0014, 1.0014]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[280.8167, 16.2024, 133.8282]
+rotation=[0, 0.551937, 0, -0.8338858]
+scale=[0.7223, 0.7223, 0.7223]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[281.9688, 16.5845, 132.4214]
+rotation=[0, 0.190809, 0, 0.9816272]
+scale=[1.0575, 1.0575, 1.0575]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[289.881, 16.186, 133.0244]
+rotation=[0, 0.309017, 0, -0.9510565]
+scale=[1.0598, 1.0598, 1.0598]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[292.7248, 15.991, 134.046]
+rotation=[0, 0.9238795, 0, 0.3826834]
+scale=[0.643, 0.643, 0.643]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[294.6893, 16.2338, 133.563]
+rotation=[0, 0.2840153, 0, -0.9588197]
+scale=[0.9962, 0.9962, 0.9962]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[293.6702, 15.9831, 134.2897]
+rotation=[0, 0.9099613, 0, 0.4146932]
+scale=[0.9242, 0.9242, 0.9242]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[301.7059, 19.5553, 122.391]
+rotation=[0, 0.6087614, 0, -0.7933533]
+scale=[0.9136, 0.9136, 0.9136]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[301.7793, 19.3585, 123.1522]
+rotation=[0, 0.0784591, 0, 0.9969173]
+scale=[0.9041, 0.9041, 0.9041]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[310.3535, 19.6815, 124.4476]
+rotation=[0, 0.2923717, 0, 0.9563048]
+scale=[0.6463, 0.6463, 0.6463]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[308.832, 19.9244, 123.1266]
+rotation=[0, 0.9816272, 0, 0.190809]
+scale=[0.9227, 0.9227, 0.9227]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[317.7646, 15.0436, 140.8327]
+rotation=[0, 0.5075384, 0, 0.8616292]
+scale=[1.0551, 1.0551, 1.0551]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[316.5703, 15.4257, 139.8178]
+rotation=[0, 0.5948228, 0, 0.8038569]
+scale=[0.7362, 0.7362, 0.7362]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[326.1632, 17.4597, 130.0793]
+rotation=[0, 0.3907311, 0, 0.9205049]
+scale=[0.9754, 0.9754, 0.9754]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[324.9541, 17.3874, 130.5853]
+rotation=[0, 0.9743701, 0, -0.2249511]
+scale=[0.6525, 0.6525, 0.6525]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[329.8151, 13.6626, 145.0437]
+rotation=[0, 0.25038, 0, 0.9681476]
+scale=[0.9239, 0.9239, 0.9239]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[329.429, 13.6444, 145.0929]
+rotation=[0, 0.0958458, 0, 0.9953962]
+scale=[0.667, 0.667, 0.667]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[334.0379, 13.5557, 146.8487]
+rotation=[0, 0.3007058, 0, 0.953717]
+scale=[1.062, 1.062, 1.062]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[334.0311, 13.5248, 147.091]
+rotation=[0, 0.1736482, 0, -0.9848078]
+scale=[0.9582, 0.9582, 0.9582]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[336.263, 13.4717, 148.0141]
+rotation=[0, 0.2840153, 0, 0.9588197]
+scale=[0.8571, 0.8571, 0.8571]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[334.1116, 13.3158, 148.9086]
+rotation=[0, 0.9862856, 0, 0.1650476]
+scale=[1.0926, 1.0926, 1.0926]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[339.9093, 13.3256, 149.0669]
+rotation=[0, 0.2249511, 0, -0.9743701]
+scale=[0.7744, 0.7744, 0.7744]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[340.1369, 13.2656, 149.4876]
+rotation=[0, 0.4924236, 0, 0.8703557]
+scale=[1.1008, 1.1008, 1.1008]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[339.1908, 13.2667, 149.7039]
+rotation=[0, 0.8660254, 0, 0.5]
+scale=[0.6391, 0.6391, 0.6391]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[347.663, 12.2154, 152.751]
+rotation=[0, 0.8829476, 0, 0.4694716]
+scale=[0.7697, 0.7697, 0.7697]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[345.7221, 12.2426, 154.3173]
+rotation=[0, 0.8526402, 0, 0.5224986]
+scale=[1.0471, 1.0471, 1.0471]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[345.9398, 12.3414, 153.281]
+rotation=[0, 0.9205049, 0, 0.3907311]
+scale=[0.6353, 0.6353, 0.6353]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[346.5184, 12.2141, 153.7953]
+rotation=[0, 0.2334454, 0, 0.9723699]
+scale=[0.979, 0.979, 0.979]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[366.1283, 11.1817, 155.792]
+rotation=[0, 0.8241262, 0, 0.5664062]
+scale=[0.6239, 0.6239, 0.6239]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[364.7464, 11.096, 156.8459]
+rotation=[0, 0.8870108, 0, -0.4617486]
+scale=[0.7034, 0.7034, 0.7034]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[367.3844, 11.203, 156.3072]
+rotation=[0, 0.5735764, 0, -0.819152]
+scale=[1.0975, 1.0975, 1.0975]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[365.72, 11.1555, 156.0797]
+rotation=[0, 0.777146, 0, 0.6293204]
+scale=[1.0754, 1.0754, 1.0754]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[371.6871, 11.2147, 162.3752]
+rotation=[0, 0.3583679, 0, -0.9335804]
+scale=[0.7774, 0.7774, 0.7774]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[370.0523, 11.3083, 163.7815]
+rotation=[0, 0.9993908, 0, -0.0348995]
+scale=[0.6127, 0.6127, 0.6127]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[371.8805, 11.276, 164.1351]
+rotation=[0, 0.309017, 0, -0.9510565]
+scale=[0.8566, 0.8566, 0.8566]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[370.6119, 11.3092, 164.0095]
+rotation=[0, 0.9659258, 0, 0.258819]
+scale=[0.7946, 0.7946, 0.7946]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[373.7282, 11.4757, 168.9197]
+rotation=[0, 0.760406, 0, 0.649448]
+scale=[0.7453, 0.7453, 0.7453]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[375.9734, 11.384, 170.5133]
+rotation=[0, 0.2756374, 0, 0.9612617]
+scale=[0.9206, 0.9206, 0.9206]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[375.511, 11.2975, 168.4207]
+rotation=[0, 0.66262, 0, -0.7489557]
+scale=[0.7824, 0.7824, 0.7824]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[368.5303, 12.5463, 182.2933]
+rotation=[0, 0.8571673, 0, -0.5150381]
+scale=[0.9357, 0.9357, 0.9357]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[368.2229, 12.5216, 180.7253]
+rotation=[0, 0.0871557, 0, 0.9961947]
+scale=[0.681, 0.681, 0.681]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[381.2177, 11.6825, 180.0123]
+rotation=[0, 0.580703, 0, 0.8141155]
+scale=[0.8372, 0.8372, 0.8372]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[381.5365, 11.8848, 182.127]
+rotation=[0, 0.7933533, 0, 0.6087614]
+scale=[0.7956, 0.7956, 0.7956]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[382.5685, 11.83, 181.5937]
+rotation=[0, 0.309017, 0, -0.9510565]
+scale=[0.6132, 0.6132, 0.6132]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[388.3916, 13.3988, 190.859]
+rotation=[0, 0.2923717, 0, 0.9563048]
+scale=[0.8443, 0.8443, 0.8443]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[388.9194, 13.272, 189.7686]
+rotation=[0, 0.4226183, 0, 0.9063078]
+scale=[0.9828, 0.9828, 0.9828]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[387.7849, 13.3522, 190.8157]
+rotation=[0, 0.7986355, 0, -0.601815]
+scale=[0.6803, 0.6803, 0.6803]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[389.0535, 13.6067, 192.0424]
+rotation=[0, 0.5591929, 0, 0.8290376]
+scale=[0.7555, 0.7555, 0.7555]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[389.9284, 13.9635, 194.4626]
+rotation=[0, 0.6883546, 0, 0.7253744]
+scale=[0.7236, 0.7236, 0.7236]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[390.4939, 13.8975, 193.7653]
+rotation=[0, 0.2334454, 0, -0.9723699]
+scale=[1.0093, 1.0093, 1.0093]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[389.4508, 13.875, 193.9066]
+rotation=[0, 0.9848078, 0, -0.1736482]
+scale=[0.7122, 0.7122, 0.7122]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[389.0218, 14.1337, 196.2215]
+rotation=[0, 0.551937, 0, -0.8338858]
+scale=[0.6788, 0.6788, 0.6788]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[383.2455, 15.194, 210.9374]
+rotation=[0, 0.0958458, 0, -0.9953962]
+scale=[0.7986, 0.7986, 0.7986]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[383.4198, 15.1788, 210.6874]
+rotation=[0, 0.9025853, 0, -0.4305111]
+scale=[0.7438, 0.7438, 0.7438]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[382.244, 15.0257, 209.1852]
+rotation=[0, 0.5150381, 0, 0.8571673]
+scale=[0.6348, 0.6348, 0.6348]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[395.7604, 14.4011, 214.2418]
+rotation=[0, 0.9612617, 0, 0.2756374]
+scale=[0.7957, 0.7957, 0.7957]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[395.7485, 14.4073, 214.7101]
+rotation=[0, 0.6883546, 0, -0.7253744]
+scale=[0.8338, 0.8338, 0.8338]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[396.5463, 14.3241, 214.2516]
+rotation=[0, 0.3826834, 0, -0.9238795]
+scale=[0.8309, 0.8309, 0.8309]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[396.265, 14.564, 221.6381]
+rotation=[0, 0.0610485, 0, 0.9981348]
+scale=[1.0059, 1.0059, 1.0059]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[397.4706, 14.5108, 222.0771]
+rotation=[0, 0.1993679, 0, -0.9799247]
+scale=[0.6731, 0.6731, 0.6731]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[396.5556, 14.5536, 221.8324]
+rotation=[0, 0.7132504, 0, 0.7009093]
+scale=[0.7102, 0.7102, 0.7102]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[397.1421, 14.5365, 222.2095]
+rotation=[0, 0.9816272, 0, -0.190809]
+scale=[0.8724, 0.8724, 0.8724]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[386.0657, 15.5872, 227.4316]
+rotation=[0, 0.9170601, 0, -0.3987491]
+scale=[0.7377, 0.7377, 0.7377]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[384.9637, 15.6638, 226.2334]
+rotation=[0, 0.0261769, 0, -0.9996573]
+scale=[0.6834, 0.6834, 0.6834]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[385.1347, 15.6544, 226.7506]
+rotation=[0, 0.2334454, 0, -0.9723699]
+scale=[0.6563, 0.6563, 0.6563]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[386.9635, 15.5201, 232.652]
+rotation=[0, 0.8949344, 0, -0.4461978]
+scale=[0.7216, 0.7216, 0.7216]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[386.5647, 15.5502, 231.8334]
+rotation=[0, 0.9832549, 0, 0.1822355]
+scale=[0.6977, 0.6977, 0.6977]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[387.7726, 15.3468, 240.6062]
+rotation=[0, 0.953717, 0, 0.3007058]
+scale=[1.0444, 1.0444, 1.0444]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[388.3693, 15.3174, 241.3062]
+rotation=[0, 0.7132504, 0, 0.7009093]
+scale=[0.8183, 0.8183, 0.8183]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[387.7819, 15.307, 242.0687]
+rotation=[0, 0.7431448, 0, 0.6691306]
+scale=[0.9653, 0.9653, 0.9653]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[388.7861, 15.2265, 244.6747]
+rotation=[0, 0.6225146, 0, -0.7826082]
+scale=[0.6914, 0.6914, 0.6914]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[390.0592, 15.203, 245.8337]
+rotation=[0, 0.9743701, 0, -0.2249511]
+scale=[0.8726, 0.8726, 0.8726]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[390.3778, 15.2509, 243.7287]
+rotation=[0, 0.7372773, 0, 0.6755902]
+scale=[0.6166, 0.6166, 0.6166]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[401.775, 14.9897, 251.5759]
+rotation=[0, 0.1478094, 0, -0.9890159]
+scale=[0.8323, 0.8323, 0.8323]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[401.6913, 14.9766, 252.0074]
+rotation=[0, 0.2756374, 0, -0.9612617]
+scale=[0.6735, 0.6735, 0.6735]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[402.5778, 14.8992, 252.148]
+rotation=[0, 0.819152, 0, -0.5735764]
+scale=[0.9685, 0.9685, 0.9685]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[402.131, 14.6619, 257.7254]
+rotation=[0, 0.4461978, 0, 0.8949344]
+scale=[0.7918, 0.7918, 0.7918]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[404.6653, 14.4348, 256.2811]
+rotation=[0, 0.8241262, 0, 0.5664062]
+scale=[0.7465, 0.7465, 0.7465]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[390.2263, 15.0602, 264.1321]
+rotation=[0, 0.7933533, 0, 0.6087614]
+scale=[0.8723, 0.8723, 0.8723]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[391.1003, 15.081, 263.426]
+rotation=[0, 0.9781476, 0, 0.2079117]
+scale=[0.9489, 0.9489, 0.9489]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[390.6315, 14.9579, 269.1924]
+rotation=[0, 0.2672384, 0, -0.9636305]
+scale=[0.836, 0.836, 0.836]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[389.6884, 14.9628, 268.731]
+rotation=[0, 0.2249511, 0, 0.9743701]
+scale=[0.7785, 0.7785, 0.7785]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[390.3349, 14.9296, 269.86]
+rotation=[0, 0.8433914, 0, -0.5372996]
+scale=[0.7179, 0.7179, 0.7179]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[388.7305, 14.5289, 276.0903]
+rotation=[0, 0.9925462, 0, 0.1218693]
+scale=[0.6767, 0.6767, 0.6767]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[389.5787, 14.6543, 274.5008]
+rotation=[0, 0.551937, 0, -0.8338858]
+scale=[0.8342, 0.8342, 0.8342]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[388.4324, 14.6382, 274.6371]
+rotation=[0, 0.5591929, 0, -0.8290376]
+scale=[0.7058, 0.7058, 0.7058]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[389.1148, 14.558, 275.7343]
+rotation=[0, 0.3746066, 0, -0.9271839]
+scale=[0.9388, 0.9388, 0.9388]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[389.1545, 14.0962, 280.3866]
+rotation=[0, 0.9636305, 0, 0.2672384]
+scale=[0.7081, 0.7081, 0.7081]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[388.5819, 13.8897, 282.3517]
+rotation=[0, 0.6360782, 0, -0.7716246]
+scale=[1.0146, 1.0146, 1.0146]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[388.8933, 13.9532, 281.7062]
+rotation=[0, 0.0, 0, 1.0]
+scale=[0.6799, 0.6799, 0.6799]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[388.9136, 13.4741, 285.5481]
+rotation=[0, 0.2756374, 0, -0.9612617]
+scale=[1.1221, 1.1221, 1.1221]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[388.2908, 13.7976, 283.2297]
+rotation=[0, 0.4771588, 0, -0.8788171]
+scale=[0.7917, 0.7917, 0.7917]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[389.4124, 13.4799, 285.2419]
+rotation=[0, 0.1305262, 0, 0.9914449]
+scale=[0.7052, 0.7052, 0.7052]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[385.6261, 12.7356, 293.4637]
+rotation=[0, 0.7313537, 0, 0.6819984]
+scale=[0.9873, 0.9873, 0.9873]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[386.7578, 12.6901, 293.1337]
+rotation=[0, 0.3173047, 0, 0.9483237]
+scale=[0.7738, 0.7738, 0.7738]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[384.8575, 12.2066, 298.4914]
+rotation=[0, 0.7826082, 0, 0.6225146]
+scale=[0.6721, 0.6721, 0.6721]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[383.7091, 12.2607, 298.663]
+rotation=[0, 0.258819, 0, -0.9659258]
+scale=[0.862, 0.862, 0.862]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[395.2705, 11.0466, 309.0887]
+rotation=[0, 0.9961947, 0, -0.0871557]
+scale=[0.6126, 0.6126, 0.6126]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[393.8244, 10.9925, 308.6823]
+rotation=[0, 0.601815, 0, -0.7986355]
+scale=[1.0074, 1.0074, 1.0074]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[394.6822, 11.0268, 308.7952]
+rotation=[0, 0.9483237, 0, -0.3173047]
+scale=[0.7595, 0.7595, 0.7595]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[393.9237, 10.9718, 309.1777]
+rotation=[0, 0.25038, 0, 0.9681476]
+scale=[1.0691, 1.0691, 1.0691]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[380.0744, 11.3779, 307.1601]
+rotation=[0, 0.7431448, 0, 0.6691306]
+scale=[0.8134, 0.8134, 0.8134]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[380.0641, 11.2184, 308.4127]
+rotation=[0, 0.9510565, 0, -0.309017]
+scale=[1.1019, 1.1019, 1.1019]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[380.7629, 11.3448, 307.2322]
+rotation=[0, 0.2164396, 0, 0.976296]
+scale=[1.0048, 1.0048, 1.0048]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[391.0671, 10.1185, 319.6491]
+rotation=[0, 0.9998477, 0, 0.0174524]
+scale=[1.0326, 1.0326, 1.0326]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[389.8459, 10.006, 319.7918]
+rotation=[0, 0.8571673, 0, -0.5150381]
+scale=[0.8443, 0.8443, 0.8443]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[374.9032, 10.1852, 319.1161]
+rotation=[0, 0.9636305, 0, -0.2672384]
+scale=[0.926, 0.926, 0.926]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[377.2789, 9.7875, 321.7639]
+rotation=[0, 0.9238795, 0, -0.3826834]
+scale=[0.699, 0.699, 0.699]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[383.3532, 8.894, 333.069]
+rotation=[0, 0.7313537, 0, 0.6819984]
+scale=[0.7256, 0.7256, 0.7256]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[381.3449, 8.8148, 332.4389]
+rotation=[0, 0.760406, 0, 0.649448]
+scale=[0.8179, 0.8179, 0.8179]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[383.8144, 8.9345, 332.7823]
+rotation=[0, 0.7372773, 0, -0.6755902]
+scale=[0.75, 0.75, 0.75]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[367.6627, 9.3183, 333.2157]
+rotation=[0, 0.6755902, 0, -0.7372773]
+scale=[0.901, 0.901, 0.901]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[366.1885, 9.6042, 331.3821]
+rotation=[0, 0.1993679, 0, 0.9799247]
+scale=[0.9332, 0.9332, 0.9332]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[368.2307, 9.4738, 331.376]
+rotation=[0, 0.2079117, 0, 0.9781476]
+scale=[0.8297, 0.8297, 0.8297]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[368.1364, 9.5404, 330.7862]
+rotation=[0, 0.3583679, 0, -0.9335804]
+scale=[1.0431, 1.0431, 1.0431]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[374.1967, 7.9539, 344.0159]
+rotation=[0, 0.6691306, 0, 0.7431448]
+scale=[0.798, 0.798, 0.798]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[373.5041, 7.9211, 344.3278]
+rotation=[0, 0.7431448, 0, -0.6691306]
+scale=[0.6706, 0.6706, 0.6706]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[373.318, 8.0071, 342.8964]
+rotation=[0, 0.2923717, 0, 0.9563048]
+scale=[0.7137, 0.7137, 0.7137]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[374.4032, 7.9178, 344.9293]
+rotation=[0, 0.3665012, 0, 0.9304176]
+scale=[0.6204, 0.6204, 0.6204]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[361.7454, 8.8078, 342.5218]
+rotation=[0, 0.544639, 0, 0.8386706]
+scale=[1.03, 1.03, 1.03]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[359.6151, 8.9238, 343.5589]
+rotation=[0, 0.8788171, 0, -0.4771588]
+scale=[0.6509, 0.6509, 0.6509]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[360.6351, 8.8343, 343.4579]
+rotation=[0, 0.0958458, 0, 0.9953962]
+scale=[1.1054, 1.1054, 1.1054]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[360.3331, 9.0429, 341.248]
+rotation=[0, 0.9271839, 0, 0.3746066]
+scale=[0.6963, 0.6963, 0.6963]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[356.6031, 9.1218, 344.7054]
+rotation=[0, 0.6883546, 0, 0.7253744]
+scale=[1.0415, 1.0415, 1.0415]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[354.8542, 9.2201, 345.7509]
+rotation=[0, 0.8038569, 0, -0.5948228]
+scale=[0.9272, 0.9272, 0.9272]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[356.188, 9.0344, 347.3398]
+rotation=[0, 0.3907311, 0, -0.9205049]
+scale=[0.6415, 0.6415, 0.6415]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[357.8638, 8.3532, 360.5512]
+rotation=[0, 0.2923717, 0, -0.9563048]
+scale=[0.8379, 0.8379, 0.8379]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[359.1443, 8.2276, 359.913]
+rotation=[0, 0.0261769, 0, 0.9996573]
+scale=[1.0021, 1.0021, 1.0021]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[358.0419, 8.3213, 361.1625]
+rotation=[0, 0.3907311, 0, 0.9205049]
+scale=[1.0241, 1.0241, 1.0241]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[357.743, 8.3774, 360.0736]
+rotation=[0, 0.1305262, 0, -0.9914449]
+scale=[1.1319, 1.1319, 1.1319]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[345.7835, 9.7073, 353.4974]
+rotation=[0, 0.6755902, 0, 0.7372773]
+scale=[0.8073, 0.8073, 0.8073]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[347.2673, 9.6078, 354.8835]
+rotation=[0, 0.9304176, 0, -0.3665012]
+scale=[0.9309, 0.9309, 0.9309]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[344.4581, 9.7602, 354.7104]
+rotation=[0, 0.9681476, 0, -0.25038]
+scale=[0.7529, 0.7529, 0.7529]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[346.5844, 9.447, 370.5853]
+rotation=[0, 0.8338858, 0, 0.551937]
+scale=[1.0628, 1.0628, 1.0628]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[346.4343, 9.4623, 369.8945]
+rotation=[0, 0.9025853, 0, -0.4305111]
+scale=[0.8032, 0.8032, 0.8032]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[347.7292, 9.3168, 369.6765]
+rotation=[0, 0.9986295, 0, -0.052336]
+scale=[0.6737, 0.6737, 0.6737]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[346.789, 9.428, 371.8643]
+rotation=[0, 0.4305111, 0, -0.9025853]
+scale=[0.7051, 0.7051, 0.7051]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[332.5053, 10.2875, 364.8946]
+rotation=[0, 0.8038569, 0, -0.5948228]
+scale=[0.6446, 0.6446, 0.6446]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[331.3327, 10.3747, 364.5893]
+rotation=[0, 0.6883546, 0, -0.7253744]
+scale=[1.0962, 1.0962, 1.0962]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[333.8729, 10.6847, 376.3095]
+rotation=[0, 0.8746197, 0, 0.4848096]
+scale=[1.0754, 1.0754, 1.0754]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[335.0372, 10.7834, 378.828]
+rotation=[0, 0.9816272, 0, 0.190809]
+scale=[0.7358, 0.7358, 0.7358]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[332.9736, 10.7763, 377.2874]
+rotation=[0, 0.0871557, 0, 0.9961947]
+scale=[0.8332, 0.8332, 0.8332]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[329.0283, 11.0036, 379.8259]
+rotation=[0, 0.7313537, 0, 0.6819984]
+scale=[0.7918, 0.7918, 0.7918]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[328.3881, 11.0427, 380.5224]
+rotation=[0, 0.9723699, 0, -0.2334454]
+scale=[1.1049, 1.1049, 1.1049]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[326.822, 11.0465, 380.2494]
+rotation=[0, 0.7009093, 0, 0.7132504]
+scale=[0.6199, 0.6199, 0.6199]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[320.1901, 11.2045, 384.3462]
+rotation=[0, 0.6360782, 0, -0.7716246]
+scale=[0.8082, 0.8082, 0.8082]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[320.6446, 11.1973, 383.2147]
+rotation=[0, 0.6946584, 0, 0.7193398]
+scale=[0.8275, 0.8275, 0.8275]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[321.1529, 11.1853, 384.1101]
+rotation=[0, 0.0436194, 0, 0.9990482]
+scale=[0.6767, 0.6767, 0.6767]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[320.3376, 11.2019, 384.0406]
+rotation=[0, 0.7071068, 0, -0.7071068]
+scale=[1.1328, 1.1328, 1.1328]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[314.6204, 11.5245, 384.2816]
+rotation=[0, 0.777146, 0, -0.6293204]
+scale=[0.9019, 0.9019, 0.9019]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[316.1039, 11.3798, 384.8337]
+rotation=[0, 0.0261769, 0, 0.9996573]
+scale=[0.8175, 0.8175, 0.8175]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[316.249, 11.3868, 384.3893]
+rotation=[0, 0.9702957, 0, 0.2419219]
+scale=[0.6933, 0.6933, 0.6933]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[316.1241, 11.3986, 384.32]
+rotation=[0, 0.9366722, 0, -0.3502074]
+scale=[0.7057, 0.7057, 0.7057]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[307.7497, 13.1638, 376.9302]
+rotation=[0, 0.7986355, 0, 0.601815]
+scale=[0.6612, 0.6612, 0.6612]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[306.9881, 13.4316, 375.3965]
+rotation=[0, 0.1478094, 0, 0.9890159]
+scale=[1.0197, 1.0197, 1.0197]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[306.4051, 13.3165, 377.1941]
+rotation=[0, 0.8910065, 0, -0.4539905]
+scale=[0.6468, 0.6468, 0.6468]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[299.5983, 13.7197, 379.6735]
+rotation=[0, 0.9914449, 0, -0.1305262]
+scale=[0.9921, 0.9921, 0.9921]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[300.635, 13.7054, 379.0528]
+rotation=[0, 0.2249511, 0, 0.9743701]
+scale=[0.7614, 0.7614, 0.7614]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[301.9594, 13.5905, 379.2561]
+rotation=[0, 0.2079117, 0, -0.9781476]
+scale=[0.7514, 0.7514, 0.7514]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[295.7239, 13.7873, 380.4024]
+rotation=[0, 0.7193398, 0, 0.6946584]
+scale=[0.8067, 0.8067, 0.8067]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[295.3754, 13.7606, 380.9979]
+rotation=[0, 0.9914449, 0, -0.1305262]
+scale=[0.9515, 0.9515, 0.9515]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[295.3049, 13.7805, 380.577]
+rotation=[0, 0.9483237, 0, 0.3173047]
+scale=[0.7874, 0.7874, 0.7874]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[291.4886, 13.1085, 391.6918]
+rotation=[0, 0.8616292, 0, 0.5075384]
+scale=[0.8711, 0.8711, 0.8711]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[290.9426, 13.1014, 391.7017]
+rotation=[0, 0.6819984, 0, 0.7313537]
+scale=[1.0668, 1.0668, 1.0668]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[292.523, 13.0295, 392.6281]
+rotation=[0, 0.190809, 0, 0.9816272]
+scale=[0.856, 0.856, 0.856]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[290.5186, 13.0524, 392.2129]
+rotation=[0, 0.7193398, 0, 0.6946584]
+scale=[0.6525, 0.6525, 0.6525]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[283.9488, 12.4902, 394.8825]
+rotation=[0, 0.9483237, 0, -0.3173047]
+scale=[0.993, 0.993, 0.993]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[285.6948, 12.6835, 394.045]
+rotation=[0, 0.9969173, 0, -0.0784591]
+scale=[0.7374, 0.7374, 0.7374]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[278.7512, 12.0784, 395.3213]
+rotation=[0, 0.8480481, 0, 0.5299193]
+scale=[0.6761, 0.6761, 0.6761]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[279.8154, 12.3296, 393.4038]
+rotation=[0, 0.1391731, 0, 0.9902681]
+scale=[0.676, 0.676, 0.676]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[273.4977, 11.8351, 395.7463]
+rotation=[0, 0.3420201, 0, 0.9396926]
+scale=[0.8196, 0.8196, 0.8196]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[274.6047, 11.6752, 397.406]
+rotation=[0, 0.9832549, 0, 0.1822355]
+scale=[1.135, 1.135, 1.135]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[273.4985, 11.5925, 397.9579]
+rotation=[0, 0.4694716, 0, 0.8829476]
+scale=[0.8826, 0.8826, 0.8826]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[273.357, 11.8136, 395.9253]
+rotation=[0, 0.3420201, 0, 0.9396926]
+scale=[0.8796, 0.8796, 0.8796]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[265.5809, 11.9536, 396.8865]
+rotation=[0, 0.898794, 0, -0.4383711]
+scale=[0.8124, 0.8124, 0.8124]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[266.2764, 11.9744, 396.3431]
+rotation=[0, 0.25038, 0, 0.9681476]
+scale=[0.7232, 0.7232, 0.7232]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[265.2129, 12.0807, 396.0062]
+rotation=[0, 0.7660444, 0, 0.6427876]
+scale=[0.9038, 0.9038, 0.9038]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[260.1958, 11.9964, 400.1604]
+rotation=[0, 0.2164396, 0, -0.976296]
+scale=[0.8635, 0.8635, 0.8635]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[259.438, 12.3, 397.5983]
+rotation=[0, 0.8433914, 0, 0.5372996]
+scale=[1.0771, 1.0771, 1.0771]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[258.8405, 12.1883, 399.2439]
+rotation=[0, 0.8241262, 0, 0.5664062]
+scale=[1.0006, 1.0006, 1.0006]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[259.8049, 12.0566, 399.8744]
+rotation=[0, 0.7431448, 0, 0.6691306]
+scale=[0.9879, 0.9879, 0.9879]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[254.0291, 12.5239, 397.0624]
+rotation=[0, 0.8870108, 0, -0.4617486]
+scale=[0.986, 0.986, 0.986]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[251.6901, 12.4902, 397.4019]
+rotation=[0, 0.976296, 0, 0.2164396]
+scale=[0.6595, 0.6595, 0.6595]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[254.2381, 12.5074, 397.3914]
+rotation=[0, 0.8910065, 0, -0.4539905]
+scale=[0.9045, 0.9045, 0.9045]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[246.4729, 12.2505, 398.9322]
+rotation=[0, 0.601815, 0, -0.7986355]
+scale=[1.0977, 1.0977, 1.0977]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[248.269, 12.3594, 397.4544]
+rotation=[0, 0.9799247, 0, 0.1993679]
+scale=[0.9802, 0.9802, 0.9802]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[242.3595, 12.0552, 386.4021]
+rotation=[0, 0.5877853, 0, -0.809017]
+scale=[0.7349, 0.7349, 0.7349]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[241.8984, 12.0422, 386.5703]
+rotation=[0, 0.9961947, 0, -0.0871557]
+scale=[0.6616, 0.6616, 0.6616]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[240.1046, 12.043, 385.9835]
+rotation=[0, 0.5372996, 0, -0.8433914]
+scale=[1.123, 1.123, 1.123]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[241.547, 12.0566, 385.5596]
+rotation=[0, 0.4848096, 0, 0.8746197]
+scale=[0.8922, 0.8922, 0.8922]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[235.3997, 11.7852, 397.6426]
+rotation=[0, 0.9981348, 0, -0.0610485]
+scale=[0.9304, 0.9304, 0.9304]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[234.3205, 11.7722, 398.5927]
+rotation=[0, 0.9426415, 0, 0.3338069]
+scale=[0.8711, 0.8711, 0.8711]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[228.3643, 12.6953, 384.601]
+rotation=[0, 0.7253744, 0, 0.6883546]
+scale=[1.0353, 1.0353, 1.0353]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[228.9085, 12.655, 385.6334]
+rotation=[0, 0.8703557, 0, 0.4924236]
+scale=[1.064, 1.064, 1.064]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[227.5843, 12.7349, 384.682]
+rotation=[0, 0.9996573, 0, -0.0261769]
+scale=[0.6153, 0.6153, 0.6153]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[222.9043, 12.7973, 396.3636]
+rotation=[0, 0.7716246, 0, -0.6360782]
+scale=[0.8186, 0.8186, 0.8186]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[223.9068, 12.6981, 396.3809]
+rotation=[0, 0.9935719, 0, 0.1132032]
+scale=[0.7602, 0.7602, 0.7602]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[216.9999, 13.2076, 395.7785]
+rotation=[0, 0.8870108, 0, -0.4617486]
+scale=[0.8081, 0.8081, 0.8081]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[217.2546, 13.1927, 395.5278]
+rotation=[0, 0.0610485, 0, -0.9981348]
+scale=[1.1057, 1.1057, 1.1057]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[211.1808, 11.7524, 381.388]
+rotation=[0, 0.9702957, 0, -0.2419219]
+scale=[0.8783, 0.8783, 0.8783]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[210.9348, 11.5973, 380.0228]
+rotation=[0, 0.3173047, 0, -0.9483237]
+scale=[0.6403, 0.6403, 0.6403]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[210.105, 11.8019, 382.6913]
+rotation=[0, 0.258819, 0, 0.9659258]
+scale=[1.0305, 1.0305, 1.0305]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[210.0186, 11.743, 382.1621]
+rotation=[0, 0.9483237, 0, -0.3173047]
+scale=[0.8042, 0.8042, 0.8042]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[205.1168, 12.4181, 391.2589]
+rotation=[0, 0.8616292, 0, -0.5075384]
+scale=[0.7617, 0.7617, 0.7617]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[203.5318, 12.2071, 389.891]
+rotation=[0, 0.7253744, 0, -0.6883546]
+scale=[1.1188, 1.1188, 1.1188]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[203.5671, 12.3762, 391.3631]
+rotation=[0, 0.9925462, 0, 0.1218693]
+scale=[0.8977, 0.8977, 0.8977]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[198.2783, 12.1792, 388.8828]
+rotation=[0, 0.7547096, 0, 0.656059]
+scale=[0.9189, 0.9189, 0.9189]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[199.7296, 12.3021, 390.7797]
+rotation=[0, 0.8386706, 0, -0.544639]
+scale=[0.9116, 0.9116, 0.9116]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[193.6549, 12.5048, 388.6893]
+rotation=[0, 0.4924236, 0, 0.8703557]
+scale=[1.0793, 1.0793, 1.0793]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[193.6399, 12.6057, 390.0698]
+rotation=[0, 0.190809, 0, -0.9816272]
+scale=[0.7431, 0.7431, 0.7431]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[191.1472, 11.887, 374.5811]
+rotation=[0, 0.8038569, 0, -0.5948228]
+scale=[0.9812, 0.9812, 0.9812]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[190.2335, 11.7444, 372.658]
+rotation=[0, 0.9238795, 0, -0.3826834]
+scale=[0.6584, 0.6584, 0.6584]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[177.4189, 11.9921, 379.4771]
+rotation=[0, 0.9799247, 0, 0.1993679]
+scale=[0.6321, 0.6321, 0.6321]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[179.7376, 10.5188, 367.2562]
+rotation=[0, 0.760406, 0, 0.649448]
+scale=[1.0655, 1.0655, 1.0655]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[167.5468, 11.0394, 372.3718]
+rotation=[0, 0.3420201, 0, -0.9396926]
+scale=[0.9202, 0.9202, 0.9202]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[167.7044, 11.0638, 372.9145]
+rotation=[0, 0.9563048, 0, 0.2923717]
+scale=[0.7204, 0.7204, 0.7204]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[163.4701, 11.2931, 369.7366]
+rotation=[0, 0.2249511, 0, -0.9743701]
+scale=[0.9898, 0.9898, 0.9898]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[162.7018, 11.3366, 367.3779]
+rotation=[0, 0.9702957, 0, 0.2419219]
+scale=[0.9787, 0.9787, 0.9787]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[162.6235, 11.369, 369.1704]
+rotation=[0, 0.9781476, 0, -0.2079117]
+scale=[0.7325, 0.7325, 0.7325]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[163.0583, 11.3237, 369.1421]
+rotation=[0, 0.9832549, 0, -0.1822355]
+scale=[1.0522, 1.0522, 1.0522]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[160.9007, 11.4178, 353.5741]
+rotation=[0, 0.8241262, 0, -0.5664062]
+scale=[0.9172, 0.9172, 0.9172]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[160.0627, 11.4298, 353.0929]
+rotation=[0, 0.9025853, 0, -0.4305111]
+scale=[0.9528, 0.9528, 0.9528]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[161.3705, 11.3934, 353.1019]
+rotation=[0, 0.5299193, 0, -0.8480481]
+scale=[1.1148, 1.1148, 1.1148]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[161.5413, 11.3687, 352.1013]
+rotation=[0, 0.4694716, 0, -0.8829476]
+scale=[1.0158, 1.0158, 1.0158]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[150.8287, 11.4637, 356.917]
+rotation=[0, 0.9455186, 0, -0.3255682]
+scale=[0.8697, 0.8697, 0.8697]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[149.6456, 11.3691, 355.3887]
+rotation=[0, 0.6225146, 0, -0.7826082]
+scale=[1.1218, 1.1218, 1.1218]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[149.1477, 11.4105, 356.6956]
+rotation=[0, 0.7826082, 0, 0.6225146]
+scale=[0.6103, 0.6103, 0.6103]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[149.3034, 11.4184, 356.797]
+rotation=[0, 0.9969173, 0, -0.0784591]
+scale=[0.66, 0.66, 0.66]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[142.9838, 11.5125, 350.4326]
+rotation=[0, 0.7431448, 0, 0.6691306]
+scale=[0.8675, 0.8675, 0.8675]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[142.6497, 11.5421, 350.4069]
+rotation=[0, 0.8910065, 0, -0.4539905]
+scale=[0.8873, 0.8873, 0.8873]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[143.8838, 11.3899, 352.6188]
+rotation=[0, 0.1564345, 0, 0.9876883]
+scale=[0.7703, 0.7703, 0.7703]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[141.6909, 11.6586, 349.8885]
+rotation=[0, 0.0958458, 0, -0.9953962]
+scale=[0.8175, 0.8175, 0.8175]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[137.6792, 12.3869, 347.0413]
+rotation=[0, 0.8616292, 0, -0.5075384]
+scale=[0.7192, 0.7192, 0.7192]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[137.6425, 12.5205, 345.7394]
+rotation=[0, 1.0, 0, 0.0]
+scale=[1.1341, 1.1341, 1.1341]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[138.137, 13.1915, 338.9375]
+rotation=[0, 0.8386706, 0, 0.544639]
+scale=[1.0546, 1.0546, 1.0546]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[137.4823, 13.2058, 339.6318]
+rotation=[0, 0.8290376, 0, 0.5591929]
+scale=[0.8052, 0.8052, 0.8052]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[137.7409, 13.1952, 339.4053]
+rotation=[0, 0.656059, 0, 0.7547096]
+scale=[0.9828, 0.9828, 0.9828]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[136.1008, 13.2706, 340.7111]
+rotation=[0, 0.5299193, 0, -0.8480481]
+scale=[0.7926, 0.7926, 0.7926]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[142.6981, 13.5157, 327.3242]
+rotation=[0, 0.190809, 0, -0.9816272]
+scale=[0.7332, 0.7332, 0.7332]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[142.4084, 13.5508, 327.5409]
+rotation=[0, 0.6087614, 0, -0.7933533]
+scale=[0.7061, 0.7061, 0.7061]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[141.5299, 13.718, 326.9158]
+rotation=[0, 0.8660254, 0, -0.5]
+scale=[1.027, 1.027, 1.027]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[143.5203, 13.3941, 327.0171]
+rotation=[0, 0.7933533, 0, 0.6087614]
+scale=[0.7212, 0.7212, 0.7212]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[129.5075, 14.3831, 326.291]
+rotation=[0, 0.3746066, 0, -0.9271839]
+scale=[0.8376, 0.8376, 0.8376]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[129.3696, 14.4042, 324.2698]
+rotation=[0, 0.7660444, 0, 0.6427876]
+scale=[1.0098, 1.0098, 1.0098]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[128.6667, 14.3731, 325.4172]
+rotation=[0, 0.7880108, 0, 0.6156615]
+scale=[0.7296, 0.7296, 0.7296]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[129.306, 14.4064, 323.9693]
+rotation=[0, 0.9848078, 0, 0.1736482]
+scale=[0.8137, 0.8137, 0.8137]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[125.3736, 14.3825, 320.8349]
+rotation=[0, 0.656059, 0, -0.7547096]
+scale=[0.6983, 0.6983, 0.6983]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[127.5588, 14.4452, 320.556]
+rotation=[0, 0.5664062, 0, -0.8241262]
+scale=[0.6166, 0.6166, 0.6166]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[125.7674, 14.3958, 320.8981]
+rotation=[0, 0.9636305, 0, -0.2672384]
+scale=[1.0421, 1.0421, 1.0421]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[126.7624, 14.4381, 320.5658]
+rotation=[0, 0.0697565, 0, -0.9975641]
+scale=[0.8074, 0.8074, 0.8074]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[123.5672, 14.7166, 315.1441]
+rotation=[0, 0.9681476, 0, 0.25038]
+scale=[0.686, 0.686, 0.686]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[122.3537, 14.7535, 314.5875]
+rotation=[0, 0.9238795, 0, 0.3826834]
+scale=[0.7774, 0.7774, 0.7774]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[120.6943, 14.9787, 310.0641]
+rotation=[0, 0.9799247, 0, -0.1993679]
+scale=[0.7568, 0.7568, 0.7568]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[121.2309, 15.0094, 309.4747]
+rotation=[0, 0.1650476, 0, 0.9862856]
+scale=[0.6353, 0.6353, 0.6353]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[121.363, 14.9551, 311.1493]
+rotation=[0, 0.9969173, 0, -0.0784591]
+scale=[0.7251, 0.7251, 0.7251]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[121.0119, 14.9639, 310.7703]
+rotation=[0, 1.0, 0, 0.0]
+scale=[0.798, 0.798, 0.798]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[119.8598, 14.7782, 304.0468]
+rotation=[0, 0.3502074, 0, 0.9366722]
+scale=[0.8973, 0.8973, 0.8973]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[120.3312, 14.695, 302.4412]
+rotation=[0, 0.7431448, 0, 0.6691306]
+scale=[0.6785, 0.6785, 0.6785]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[120.2686, 14.772, 303.3893]
+rotation=[0, 0.3665012, 0, -0.9304176]
+scale=[0.6215, 0.6215, 0.6215]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[127.7533, 14.7513, 294.2898]
+rotation=[0, 0.551937, 0, -0.8338858]
+scale=[0.8701, 0.8701, 0.8701]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[128.9138, 14.7677, 294.3904]
+rotation=[0, 0.898794, 0, -0.4383711]
+scale=[1.073, 1.073, 1.073]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[128.8268, 14.7248, 286.6975]
+rotation=[0, 0.7826082, 0, -0.6225146]
+scale=[1.133, 1.133, 1.133]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[126.8988, 14.6078, 287.5411]
+rotation=[0, 0.7132504, 0, -0.7009093]
+scale=[0.8938, 0.8938, 0.8938]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[114.3132, 11.1842, 282.8862]
+rotation=[0, 0.3583679, 0, 0.9335804]
+scale=[0.6412, 0.6412, 0.6412]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[114.9602, 11.433, 283.5121]
+rotation=[0, 0.3420201, 0, -0.9396926]
+scale=[0.943, 0.943, 0.943]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[116.0754, 11.8468, 283.7975]
+rotation=[0, 0.9876883, 0, 0.1564345]
+scale=[0.9287, 0.9287, 0.9287]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[114.926, 11.4023, 282.3339]
+rotation=[0, 0.0436194, 0, -0.9990482]
+scale=[1.1057, 1.1057, 1.1057]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[126.6889, 14.4175, 276.3823]
+rotation=[0, 0.3502074, 0, -0.9366722]
+scale=[0.677, 0.677, 0.677]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[125.3092, 14.1896, 276.0701]
+rotation=[0, 0.8660254, 0, 0.5]
+scale=[0.8676, 0.8676, 0.8676]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[125.3378, 14.1608, 275.6507]
+rotation=[0, 0.9999619, 0, -0.0087265]
+scale=[0.8927, 0.8927, 0.8927]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[126.8266, 14.4836, 277.2463]
+rotation=[0, 0.9969173, 0, 0.0784591]
+scale=[0.785, 0.785, 0.785]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[125.9546, 13.6929, 270.8096]
+rotation=[0, 0.2756374, 0, 0.9612617]
+scale=[0.9497, 0.9497, 0.9497]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[125.7556, 13.8231, 271.9535]
+rotation=[0, 0.9063078, 0, -0.4226183]
+scale=[0.8084, 0.8084, 0.8084]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[124.049, 12.3013, 266.1313]
+rotation=[0, 0.601815, 0, 0.7986355]
+scale=[0.9263, 0.9263, 0.9263]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[123.9983, 11.8457, 264.1906]
+rotation=[0, 0.0087265, 0, 0.9999619]
+scale=[0.612, 0.612, 0.612]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[123.5689, 12.1332, 266.0067]
+rotation=[0, 0.3338069, 0, 0.9426415]
+scale=[1.0084, 1.0084, 1.0084]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[115.0037, 8.0809, 256.905]
+rotation=[0, 0.3255682, 0, 0.9455186]
+scale=[1.0121, 1.0121, 1.0121]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[114.1829, 7.7392, 252.3353]
+rotation=[0, 0.8526402, 0, 0.5224986]
+scale=[0.623, 0.623, 0.623]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[114.129, 7.748, 254.1118]
+rotation=[0, 0.5372996, 0, 0.8433914]
+scale=[0.6721, 0.6721, 0.6721]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[114.7159, 7.8796, 254.4665]
+rotation=[0, 0.7313537, 0, 0.6819984]
+scale=[1.103, 1.103, 1.103]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[112.2872, 7.3756, 253.308]
+rotation=[0, 0.9914449, 0, -0.1305262]
+scale=[1.024, 1.024, 1.024]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[115.3871, 8.1562, 247.3132]
+rotation=[0, 0.9996573, 0, -0.0261769]
+scale=[1.1259, 1.1259, 1.1259]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[114.5603, 7.9936, 247.3798]
+rotation=[0, 0.9816272, 0, -0.190809]
+scale=[1.0355, 1.0355, 1.0355]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[114.9821, 8.0502, 247.768]
+rotation=[0, 0.1132032, 0, -0.9935719]
+scale=[0.885, 0.885, 0.885]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[125.7377, 10.279, 240.2557]
+rotation=[0, 0.9961947, 0, 0.0871557]
+scale=[1.098, 1.098, 1.098]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[126.263, 10.3971, 242.0353]
+rotation=[0, 0.3173047, 0, -0.9483237]
+scale=[0.9847, 0.9847, 0.9847]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[115.7277, 8.9011, 233.7776]
+rotation=[0, 0.052336, 0, -0.9986295]
+scale=[1.1304, 1.1304, 1.1304]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[116.4324, 9.0187, 234.8181]
+rotation=[0, 0.8480481, 0, 0.5299193]
+scale=[0.8395, 0.8395, 0.8395]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[115.7885, 8.9091, 236.0941]
+rotation=[0, 0.8746197, 0, -0.4848096]
+scale=[1.0811, 1.0811, 1.0811]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[117.4175, 9.1599, 236.135]
+rotation=[0, 0.0087265, 0, 0.9999619]
+scale=[0.8017, 0.8017, 0.8017]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[118.6929, 9.1679, 229.8571]
+rotation=[0, 0.1218693, 0, 0.9925462]
+scale=[0.6664, 0.6664, 0.6664]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[117.8653, 9.0291, 229.2152]
+rotation=[0, 0.5075384, 0, -0.8616292]
+scale=[0.6573, 0.6573, 0.6573]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[117.3408, 8.8619, 227.6079]
+rotation=[0, 0.309017, 0, -0.9510565]
+scale=[1.0963, 1.0963, 1.0963]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[117.5518, 8.9802, 229.0759]
+rotation=[0, 0.898794, 0, 0.4383711]
+scale=[0.6836, 0.6836, 0.6836]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[132.8368, 9.7846, 223.756]
+rotation=[0, 0.9025853, 0, -0.4305111]
+scale=[1.0137, 1.0137, 1.0137]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[132.4727, 9.7538, 223.6323]
+rotation=[0, 0.551937, 0, -0.8338858]
+scale=[1.0784, 1.0784, 1.0784]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[132.0309, 9.7087, 223.3453]
+rotation=[0, 0.0261769, 0, 0.9996573]
+scale=[0.6973, 0.6973, 0.6973]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[131.7202, 9.4754, 219.4003]
+rotation=[0, 0.1478094, 0, 0.9890159]
+scale=[1.0293, 1.0293, 1.0293]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[134.2134, 9.5339, 218.5016]
+rotation=[0, 0.8703557, 0, -0.4924236]
+scale=[0.6949, 0.6949, 0.6949]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[134.0817, 9.5466, 218.8175]
+rotation=[0, 0.4461978, 0, 0.8949344]
+scale=[0.7576, 0.7576, 0.7576]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[124.4714, 9.1206, 208.1911]
+rotation=[0, 0.9935719, 0, 0.1132032]
+scale=[1.1368, 1.1368, 1.1368]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[124.1772, 9.0945, 210.059]
+rotation=[0, 0.8910065, 0, 0.4539905]
+scale=[0.9933, 0.9933, 0.9933]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[122.9679, 9.0178, 210.3292]
+rotation=[0, 0.8338858, 0, 0.551937]
+scale=[1.0207, 1.0207, 1.0207]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[124.3054, 9.1153, 207.583]
+rotation=[0, 0.9986295, 0, 0.052336]
+scale=[0.9379, 0.9379, 0.9379]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[137.0433, 8.8769, 207.8241]
+rotation=[0, 0.4924236, 0, 0.8703557]
+scale=[0.9811, 0.9811, 0.9811]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[136.5247, 8.8332, 207.0281]
+rotation=[0, 0.9862856, 0, -0.1650476]
+scale=[1.056, 1.056, 1.056]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[128.7389, 8.851, 196.8803]
+rotation=[0, 1.0, 0, 0.0]
+scale=[1.0946, 1.0946, 1.0946]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[128.4553, 8.818, 195.6639]
+rotation=[0, 0.9816272, 0, -0.190809]
+scale=[1.1157, 1.1157, 1.1157]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[127.0826, 8.8158, 195.406]
+rotation=[0, 0.6293204, 0, -0.777146]
+scale=[1.0778, 1.0778, 1.0778]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[139.0143, 8.4425, 196.4235]
+rotation=[0, 0.9925462, 0, -0.1218693]
+scale=[0.9431, 0.9431, 0.9431]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[139.8321, 8.444, 194.6286]
+rotation=[0, 0.5299193, 0, 0.8480481]
+scale=[0.9281, 0.9281, 0.9281]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[138.6986, 8.4596, 195.3463]
+rotation=[0, 0.9636305, 0, -0.2672384]
+scale=[0.804, 0.804, 0.804]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[131.6507, 8.6619, 185.3219]
+rotation=[0, 0.8338858, 0, 0.551937]
+scale=[0.7833, 0.7833, 0.7833]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[133.1702, 8.7262, 184.5581]
+rotation=[0, 0.6225146, 0, 0.7826082]
+scale=[0.8469, 0.8469, 0.8469]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[135.9339, 8.8643, 176.8106]
+rotation=[0, 0.6293204, 0, -0.777146]
+scale=[0.6696, 0.6696, 0.6696]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[134.4598, 8.7708, 177.5306]
+rotation=[0, 0.5150381, 0, 0.8571673]
+scale=[1.0743, 1.0743, 1.0743]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[135.1963, 8.8159, 176.9204]
+rotation=[0, 0.4848096, 0, 0.8746197]
+scale=[0.9801, 0.9801, 0.9801]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[136.3752, 8.8967, 179.2018]
+rotation=[0, 0.9025853, 0, -0.4305111]
+scale=[0.8336, 0.8336, 0.8336]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[140.7729, 9.0893, 173.655]
+rotation=[0, 0.5948228, 0, -0.8038569]
+scale=[0.8408, 0.8408, 0.8408]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[139.9024, 9.0489, 172.4671]
+rotation=[0, 0.8526402, 0, -0.5224986]
+scale=[1.0885, 1.0885, 1.0885]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[156.8613, 9.4472, 170.8784]
+rotation=[0, 0.1218693, 0, 0.9925462]
+scale=[0.7175, 0.7175, 0.7175]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[156.379, 9.3981, 171.6817]
+rotation=[0, 0.9170601, 0, -0.3987491]
+scale=[0.6108, 0.6108, 0.6108]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[160.5394, 9.8992, 165.084]
+rotation=[0, 0.5150381, 0, -0.8571673]
+scale=[0.8188, 0.8188, 0.8188]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[161.2447, 9.9318, 166.2972]
+rotation=[0, 0.4226183, 0, -0.9063078]
+scale=[1.0663, 1.0663, 1.0663]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[165.0241, 10.4219, 161.6206]
+rotation=[0, 0.4305111, 0, -0.9025853]
+scale=[0.6505, 0.6505, 0.6505]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[165.8962, 10.5236, 160.4062]
+rotation=[0, 0.66262, 0, -0.7489557]
+scale=[1.1061, 1.1061, 1.1061]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[170.6754, 11.1989, 161.2007]
+rotation=[0, 0.7716246, 0, -0.6360782]
+scale=[0.7462, 0.7462, 0.7462]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[169.5766, 10.9764, 158.8327]
+rotation=[0, 0.544639, 0, -0.8386706]
+scale=[1.084, 1.084, 1.084]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[171.3827, 11.2358, 158.625]
+rotation=[0, 0.9205049, 0, 0.3907311]
+scale=[0.8043, 0.8043, 0.8043]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[169.1384, 11.7628, 146.0766]
+rotation=[0, 0.1822355, 0, -0.9832549]
+scale=[0.7075, 0.7075, 0.7075]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[166.8709, 11.5427, 146.9282]
+rotation=[0, 0.7372773, 0, 0.6755902]
+scale=[1.0994, 1.0994, 1.0994]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[167.1063, 11.6224, 146.4693]
+rotation=[0, 0.9659258, 0, -0.258819]
+scale=[1.0049, 1.0049, 1.0049]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[169.3918, 11.6593, 146.8728]
+rotation=[0, 0.9945219, 0, 0.1045285]
+scale=[0.816, 0.816, 0.816]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[175.3521, 12.9334, 141.8545]
+rotation=[0, 0.8703557, 0, 0.4924236]
+scale=[0.9748, 0.9748, 0.9748]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[175.4843, 13.3171, 139.8834]
+rotation=[0, 0.9945219, 0, 0.1045285]
+scale=[0.9911, 0.9911, 0.9911]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[174.2572, 13.23, 139.8294]
+rotation=[0, 0.0261769, 0, -0.9996573]
+scale=[0.7568, 0.7568, 0.7568]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[174.8202, 13.0774, 140.7987]
+rotation=[0, 0.7986355, 0, -0.601815]
+scale=[0.9815, 0.9815, 0.9815]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[179.4708, 14.1008, 138.0278]
+rotation=[0, 0.5735764, 0, 0.819152]
+scale=[0.9846, 0.9846, 0.9846]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[182.1462, 14.2168, 139.4894]
+rotation=[0, 0.2672384, 0, -0.9636305]
+scale=[0.9962, 0.9962, 0.9962]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[181.2781, 14.1861, 138.888]
+rotation=[0, 0.3420201, 0, -0.9396926]
+scale=[0.7762, 0.7762, 0.7762]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[189.5289, 15.9652, 134.7579]
+rotation=[0, 0.8571673, 0, -0.5150381]
+scale=[0.6656, 0.6656, 0.6656]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[188.5706, 15.9008, 134.4139]
+rotation=[0, 0.8386706, 0, -0.544639]
+scale=[0.8918, 0.8918, 0.8918]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[205.8334, 16.8841, 131.4077]
+rotation=[0, 0.4924236, 0, 0.8703557]
+scale=[0.7468, 0.7468, 0.7468]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[204.3783, 17.2717, 129.7747]
+rotation=[0, 0.9335804, 0, 0.3583679]
+scale=[0.7701, 0.7701, 0.7701]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[213.3893, 14.995, 140.4177]
+rotation=[0, 0.5, 0, -0.8660254]
+scale=[0.8364, 0.8364, 0.8364]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[213.7328, 14.9693, 140.6241]
+rotation=[0, 0.3826834, 0, -0.9238795]
+scale=[0.6777, 0.6777, 0.6777]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[214.8435, 14.9426, 140.9264]
+rotation=[0, 0.8829476, 0, 0.4694716]
+scale=[0.9014, 0.9014, 0.9014]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[220.7241, 15.4242, 138.2892]
+rotation=[0, 0.5150381, 0, 0.8571673]
+scale=[0.8655, 0.8655, 0.8655]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[219.3143, 15.3136, 138.7031]
+rotation=[0, 0.66262, 0, -0.7489557]
+scale=[0.9321, 0.9321, 0.9321]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[221.032, 15.2385, 140.2388]
+rotation=[0, 0.7547096, 0, -0.656059]
+scale=[0.883, 0.883, 0.883]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[227.1934, 15.7616, 138.2557]
+rotation=[0, 0.3502074, 0, 0.9366722]
+scale=[0.9169, 0.9169, 0.9169]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[224.5653, 15.6015, 138.5456]
+rotation=[0, 0.9563048, 0, 0.2923717]
+scale=[1.0352, 1.0352, 1.0352]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[231.5325, 16.0141, 137.1983]
+rotation=[0, 0.7826082, 0, -0.6225146]
+scale=[0.9494, 0.9494, 0.9494]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[233.0489, 15.9952, 137.3014]
+rotation=[0, 0.9925462, 0, -0.1218693]
+scale=[0.9588, 0.9588, 0.9588]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[231.7916, 16.0349, 137.0683]
+rotation=[0, 0.2840153, 0, -0.9588197]
+scale=[1.0106, 1.0106, 1.0106]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[235.4495, 18.1534, 124.2789]
+rotation=[0, 0.2079117, 0, 0.9781476]
+scale=[1.1267, 1.1267, 1.1267]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[233.5475, 17.9719, 125.1123]
+rotation=[0, 0.9335804, 0, -0.3583679]
+scale=[0.6712, 0.6712, 0.6712]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[233.5636, 18.0706, 124.4576]
+rotation=[0, 0.0261769, 0, 0.9996573]
+scale=[0.8572, 0.8572, 0.8572]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[234.1587, 18.0415, 124.7863]
+rotation=[0, 0.580703, 0, -0.8141155]
+scale=[0.7819, 0.7819, 0.7819]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[244.4206, 17.8156, 124.7432]
+rotation=[0, 0.9975641, 0, 0.0697565]
+scale=[1.123, 1.123, 1.123]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[244.9624, 18.1144, 123.1521]
+rotation=[0, 0.9335804, 0, 0.3583679]
+scale=[0.8033, 0.8033, 0.8033]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[248.5211, 15.0487, 137.4646]
+rotation=[0, 0.5372996, 0, -0.8433914]
+scale=[0.8279, 0.8279, 0.8279]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[200.4764, 15.207, 142.503]
+rotation=[0, 0.0958458, 0, -0.9953962]
+scale=[1.117, 1.117, 1.117]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[201.9263, 15.198, 142.1822]
+rotation=[0, 0.649448, 0, 0.760406]
+scale=[0.7846, 0.7846, 0.7846]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[192.4314, 17.2718, 128.0572]
+rotation=[0, 0.6819984, 0, -0.7313537]
+scale=[0.804, 0.804, 0.804]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[192.0601, 17.5452, 126.2151]
+rotation=[0, 0.9723699, 0, -0.2334454]
+scale=[0.8844, 0.8844, 0.8844]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[206.1445, 18.0869, 125.2433]
+rotation=[0, 0.7986355, 0, -0.601815]
+scale=[0.6567, 0.6567, 0.6567]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[206.9746, 17.6039, 127.3972]
+rotation=[0, 0.1478094, 0, 0.9890159]
+scale=[1.0363, 1.0363, 1.0363]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[205.7912, 17.8013, 126.7221]
+rotation=[0, 0.5591929, 0, 0.8290376]
+scale=[0.9529, 0.9529, 0.9529]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[213.0487, 19.8813, 114.9883]
+rotation=[0, 0.9304176, 0, 0.3665012]
+scale=[0.9884, 0.9884, 0.9884]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[213.4939, 19.795, 115.2181]
+rotation=[0, 0.2419219, 0, -0.9702957]
+scale=[0.6297, 0.6297, 0.6297]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[212.082, 19.7936, 115.773]
+rotation=[0, 0.9170601, 0, 0.3987491]
+scale=[1.0873, 1.0873, 1.0873]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[212.8288, 20.0423, 114.3096]
+rotation=[0, 0.66262, 0, 0.7489557]
+scale=[0.8812, 0.8812, 0.8812]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[207.757, 22.0785, 105.0397]
+rotation=[0, 0.2672384, 0, 0.9636305]
+scale=[0.9635, 0.9635, 0.9635]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[207.5962, 22.1023, 104.9078]
+rotation=[0, 0.4461978, 0, -0.8949344]
+scale=[1.0558, 1.0558, 1.0558]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[209.9422, 22.2683, 103.3138]
+rotation=[0, 0.9702957, 0, 0.2419219]
+scale=[0.8471, 0.8471, 0.8471]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[207.8033, 22.7048, 100.4059]
+rotation=[0, 0.9990482, 0, 0.0436194]
+scale=[0.7379, 0.7379, 0.7379]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[208.3773, 22.7389, 100.0503]
+rotation=[0, 0.9914449, 0, -0.1305262]
+scale=[0.9107, 0.9107, 0.9107]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[209.1148, 22.6023, 101.0662]
+rotation=[0, 0.9636305, 0, -0.2672384]
+scale=[1.1116, 1.1116, 1.1116]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[209.4016, 22.5843, 101.1526]
+rotation=[0, 0.3255682, 0, 0.9455186]
+scale=[0.7828, 0.7828, 0.7828]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[224.0542, 20.2114, 107.6814]
+rotation=[0, 0.9396926, 0, 0.3420201]
+scale=[0.7894, 0.7894, 0.7894]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[224.0134, 20.2728, 107.3341]
+rotation=[0, 0.8480481, 0, 0.5299193]
+scale=[1.008, 1.008, 1.008]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[223.7169, 20.5975, 105.588]
+rotation=[0, 0.3987491, 0, -0.9170601]
+scale=[1.0448, 1.0448, 1.0448]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[222.035, 20.4907, 107.0875]
+rotation=[0, 0.5664062, 0, 0.8241262]
+scale=[1.057, 1.057, 1.057]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[220.6718, 22.7471, 95.2922]
+rotation=[0, 0.4067366, 0, -0.9135455]
+scale=[0.8524, 0.8524, 0.8524]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[219.4107, 23.0009, 94.2717]
+rotation=[0, 0.1736482, 0, -0.9848078]
+scale=[0.7215, 0.7215, 0.7215]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[220.902, 22.7345, 95.2477]
+rotation=[0, 0.656059, 0, 0.7547096]
+scale=[0.8785, 0.8785, 0.8785]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[233.6047, 21.3776, 98.5789]
+rotation=[0, 0.777146, 0, -0.6293204]
+scale=[0.963, 0.963, 0.963]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[234.63, 21.3335, 99.1247]
+rotation=[0, 0.9981348, 0, 0.0610485]
+scale=[0.7013, 0.7013, 0.7013]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[236.1602, 21.5985, 97.6277]
+rotation=[0, 0.9636305, 0, 0.2672384]
+scale=[0.882, 0.882, 0.882]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[236.186, 23.4715, 82.6123]
+rotation=[0, 0.5735764, 0, -0.819152]
+scale=[1.087, 1.087, 1.087]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[236.7139, 23.4234, 82.7863]
+rotation=[0, 0.8949344, 0, -0.4461978]
+scale=[1.1212, 1.1212, 1.1212]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[236.6179, 23.4556, 82.6015]
+rotation=[0, 0.9914449, 0, -0.1305262]
+scale=[0.6205, 0.6205, 0.6205]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[234.8235, 23.0933, 85.4904]
+rotation=[0, 0.1736482, 0, 0.9848078]
+scale=[1.0004, 1.0004, 1.0004]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[240.9329, 23.1874, 84.3152]
+rotation=[0, 0.0261769, 0, 0.9996573]
+scale=[0.6475, 0.6475, 0.6475]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[241.2048, 23.2152, 84.1727]
+rotation=[0, 0.9063078, 0, 0.4226183]
+scale=[0.7216, 0.7216, 0.7216]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[238.5973, 23.021, 85.2947]
+rotation=[0, 0.4848096, 0, 0.8746197]
+scale=[1.1369, 1.1369, 1.1369]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[252.2835, 23.8583, 90.7307]
+rotation=[0, 0.2419219, 0, -0.9702957]
+scale=[0.9113, 0.9113, 0.9113]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[252.4058, 23.8931, 90.3848]
+rotation=[0, 0.9483237, 0, -0.3173047]
+scale=[0.6477, 0.6477, 0.6477]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[258.7128, 24.4176, 91.0372]
+rotation=[0, 0.9612617, 0, -0.2756374]
+scale=[1.09, 1.09, 1.09]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[258.9201, 24.6653, 88.915]
+rotation=[0, 0.2334454, 0, -0.9723699]
+scale=[0.8579, 0.8579, 0.8579]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[259.6276, 26.136, 79.8806]
+rotation=[0, 0.3255682, 0, 0.9455186]
+scale=[0.8632, 0.8632, 0.8632]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[259.0855, 26.1392, 79.4072]
+rotation=[0, 0.4146932, 0, -0.9099613]
+scale=[1.0351, 1.0351, 1.0351]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[261.4424, 26.3679, 79.9056]
+rotation=[0, 0.0958458, 0, -0.9953962]
+scale=[0.782, 0.782, 0.782]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[259.6768, 26.3779, 78.5032]
+rotation=[0, 0.7372773, 0, -0.6755902]
+scale=[0.991, 0.991, 0.991]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[265.0577, 24.506, 92.1823]
+rotation=[0, 0.0697565, 0, 0.9975641]
+scale=[0.9043, 0.9043, 0.9043]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[265.9823, 24.5785, 91.9046]
+rotation=[0, 0.9981348, 0, -0.0610485]
+scale=[0.6479, 0.6479, 0.6479]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[267.258, 24.5596, 92.2667]
+rotation=[0, 0.4226183, 0, 0.9063078]
+scale=[0.8426, 0.8426, 0.8426]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[276.0977, 26.9992, 82.1466]
+rotation=[0, 0.5591929, 0, 0.8290376]
+scale=[0.9571, 0.9571, 0.9571]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[274.0177, 27.099, 80.8944]
+rotation=[0, 0.7193398, 0, -0.6946584]
+scale=[0.7948, 0.7948, 0.7948]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[273.9001, 24.752, 93.593]
+rotation=[0, 0.1132032, 0, -0.9935719]
+scale=[0.9994, 0.9994, 0.9994]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[275.2441, 25.2331, 91.5984]
+rotation=[0, 0.9953962, 0, -0.0958458]
+scale=[1.0461, 1.0461, 1.0461]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[273.5848, 24.8702, 92.7327]
+rotation=[0, 0.9205049, 0, -0.3907311]
+scale=[0.6276, 0.6276, 0.6276]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[274.8722, 24.8622, 93.5563]
+rotation=[0, 0.5948228, 0, 0.8038569]
+scale=[0.8459, 0.8459, 0.8459]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[284.3847, 27.1413, 87.681]
+rotation=[0, 0.7431448, 0, 0.6691306]
+scale=[0.6414, 0.6414, 0.6414]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[282.8445, 27.2128, 85.6026]
+rotation=[0, 0.9681476, 0, -0.25038]
+scale=[1.1346, 1.1346, 1.1346]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[283.3108, 27.1753, 86.3115]
+rotation=[0, 0.9723699, 0, -0.2334454]
+scale=[1.1125, 1.1125, 1.1125]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[294.6185, 27.9775, 90.4448]
+rotation=[0, 0.5, 0, 0.8660254]
+scale=[0.92, 0.92, 0.92]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[294.4873, 28.2327, 88.8566]
+rotation=[0, 0.0697565, 0, 0.9975641]
+scale=[0.7036, 0.7036, 0.7036]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[293.9091, 28.0927, 89.4744]
+rotation=[0, 0.4305111, 0, -0.9025853]
+scale=[0.7139, 0.7139, 0.7139]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[296.0135, 24.2499, 106.0751]
+rotation=[0, 0.7431448, 0, 0.6691306]
+scale=[1.0623, 1.0623, 1.0623]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[295.1404, 24.8323, 104.0257]
+rotation=[0, 0.9998477, 0, -0.0174524]
+scale=[0.6459, 0.6459, 0.6459]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[295.3692, 24.5445, 105.0475]
+rotation=[0, 0.9723699, 0, 0.2334454]
+scale=[0.9322, 0.9322, 0.9322]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[306.1265, 26.7031, 96.6121]
+rotation=[0, 0.3255682, 0, 0.9455186]
+scale=[0.7761, 0.7761, 0.7761]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[306.0001, 26.6513, 96.86]
+rotation=[0, 0.309017, 0, 0.9510565]
+scale=[1.107, 1.107, 1.107]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[307.2744, 26.2544, 98.7902]
+rotation=[0, 0.9816272, 0, -0.190809]
+scale=[1.0182, 1.0182, 1.0182]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[304.8228, 26.2379, 98.7337]
+rotation=[0, 0.1045285, 0, -0.9945219]
+scale=[0.8756, 0.8756, 0.8756]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[302.313, 23.1427, 110.0571]
+rotation=[0, 0.9135455, 0, 0.4067366]
+scale=[0.9015, 0.9015, 0.9015]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[303.272, 22.6594, 111.8371]
+rotation=[0, 0.1132032, 0, 0.9935719]
+scale=[0.8029, 0.8029, 0.8029]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[303.6326, 23.0918, 110.4264]
+rotation=[0, 0.580703, 0, 0.8141155]
+scale=[0.7989, 0.7989, 0.7989]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[301.2484, 23.1896, 109.7852]
+rotation=[0, 0.9999619, 0, -0.0087265]
+scale=[1.1256, 1.1256, 1.1256]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[309.4817, 22.28, 114.8092]
+rotation=[0, 0.0174524, 0, -0.9998477]
+scale=[0.7655, 0.7655, 0.7655]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[308.6757, 21.7865, 116.2895]
+rotation=[0, 0.2840153, 0, 0.9588197]
+scale=[1.0215, 1.0215, 1.0215]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[310.2112, 21.2242, 118.7548]
+rotation=[0, 0.5948228, 0, 0.8038569]
+scale=[0.8566, 0.8566, 0.8566]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[308.5479, 21.1009, 118.6886]
+rotation=[0, 0.258819, 0, -0.9659258]
+scale=[0.9816, 0.9816, 0.9816]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[310.5388, 21.056, 119.4476]
+rotation=[0, 0.9935719, 0, -0.1132032]
+scale=[0.723, 0.723, 0.723]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[322.3362, 21.5407, 118.5835]
+rotation=[0, 0.2840153, 0, 0.9588197]
+scale=[0.863, 0.863, 0.863]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[321.2404, 21.1175, 120.0167]
+rotation=[0, 0.3826834, 0, -0.9238795]
+scale=[0.7831, 0.7831, 0.7831]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[258.2915, 14.3294, 143.1957]
+rotation=[0, 0.9304176, 0, -0.3665012]
+scale=[0.8836, 0.8836, 0.8836]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[259.2527, 14.5891, 141.6858]
+rotation=[0, 0.1391731, 0, -0.9902681]
+scale=[0.9187, 0.9187, 0.9187]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[260.2219, 14.4113, 143.2196]
+rotation=[0, 0.9170601, 0, -0.3987491]
+scale=[0.7402, 0.7402, 0.7402]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[245.746, 14.3164, 142.5498]
+rotation=[0, 0.7071068, 0, -0.7071068]
+scale=[0.6586, 0.6586, 0.6586]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[245.315, 14.0949, 143.9947]
+rotation=[0, 0.1218693, 0, 0.9925462]
+scale=[0.6538, 0.6538, 0.6538]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[245.0642, 14.0718, 144.2141]
+rotation=[0, 0.4461978, 0, 0.8949344]
+scale=[0.6279, 0.6279, 0.6279]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[254.6685, 13.5308, 147.9623]
+rotation=[0, 0.9335804, 0, 0.3583679]
+scale=[1.1157, 1.1157, 1.1157]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[255.1795, 13.5571, 147.9072]
+rotation=[0, 0.9990482, 0, -0.0436194]
+scale=[0.6573, 0.6573, 0.6573]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[244.7423, 12.8417, 154.0946]
+rotation=[0, 0.8746197, 0, 0.4848096]
+scale=[0.7811, 0.7811, 0.7811]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[244.1068, 12.9557, 153.0111]
+rotation=[0, 0.8616292, 0, 0.5075384]
+scale=[1.0429, 1.0429, 1.0429]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[246.3715, 12.7372, 155.0503]
+rotation=[0, 0.7253744, 0, 0.6883546]
+scale=[1.0363, 1.0363, 1.0363]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[245.4608, 12.5883, 159.3726]
+rotation=[0, 0.9304176, 0, -0.3665012]
+scale=[0.7576, 0.7576, 0.7576]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[243.9307, 12.5961, 161.3208]
+rotation=[0, 0.8660254, 0, 0.5]
+scale=[1.0056, 1.0056, 1.0056]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[256.4803, 12.6194, 159.8586]
+rotation=[0, 0.9986295, 0, 0.052336]
+scale=[0.6139, 0.6139, 0.6139]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[255.9391, 12.5821, 162.2515]
+rotation=[0, 0.7547096, 0, 0.656059]
+scale=[0.7677, 0.7677, 0.7677]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[257.5696, 12.4249, 171.5654]
+rotation=[0, 0.9099613, 0, 0.4146932]
+scale=[0.6384, 0.6384, 0.6384]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[260.2088, 12.2259, 173.0989]
+rotation=[0, 0.8829476, 0, 0.4694716]
+scale=[0.7656, 0.7656, 0.7656]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[259.1139, 12.2858, 173.4371]
+rotation=[0, 0.7132504, 0, -0.7009093]
+scale=[0.8842, 0.8842, 0.8842]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[261.7326, 11.9051, 187.1375]
+rotation=[0, 0.3665012, 0, -0.9304176]
+scale=[0.6345, 0.6345, 0.6345]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[262.6049, 11.8916, 189.0431]
+rotation=[0, 0.6946584, 0, -0.7193398]
+scale=[1.0457, 1.0457, 1.0457]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[260.9352, 11.9226, 187.0321]
+rotation=[0, 0.2840153, 0, 0.9588197]
+scale=[0.7752, 0.7752, 0.7752]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[261.1827, 11.9132, 188.9439]
+rotation=[0, 0.4694716, 0, 0.8829476]
+scale=[0.7783, 0.7783, 0.7783]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[251.4428, 11.9986, 194.4047]
+rotation=[0, 0.5664062, 0, 0.8241262]
+scale=[0.7729, 0.7729, 0.7729]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[251.244, 12.0172, 193.1387]
+rotation=[0, 0.2923717, 0, -0.9563048]
+scale=[1.139, 1.139, 1.139]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[249.6999, 12.0089, 194.8054]
+rotation=[0, 0.8616292, 0, -0.5075384]
+scale=[1.0468, 1.0468, 1.0468]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[261.4511, 11.9613, 200.21]
+rotation=[0, 0.6360782, 0, 0.7716246]
+scale=[0.6409, 0.6409, 0.6409]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[263.9532, 11.9594, 200.0872]
+rotation=[0, 0.9025853, 0, -0.4305111]
+scale=[0.7264, 0.7264, 0.7264]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[261.3858, 11.964, 207.2055]
+rotation=[0, 0.9914449, 0, -0.1305262]
+scale=[0.8688, 0.8688, 0.8688]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[262.2981, 11.964, 205.8528]
+rotation=[0, 0.9205049, 0, 0.3907311]
+scale=[0.789, 0.789, 0.789]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[262.2562, 11.964, 205.3516]
+rotation=[0, 0.8290376, 0, -0.5591929]
+scale=[0.8636, 0.8636, 0.8636]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[260.9159, 11.964, 205.7599]
+rotation=[0, 0.7547096, 0, -0.656059]
+scale=[0.9834, 0.9834, 0.9834]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[251.2024, 11.964, 211.2958]
+rotation=[0, 0.8949344, 0, 0.4461978]
+scale=[0.9392, 0.9392, 0.9392]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[249.8931, 11.964, 212.1311]
+rotation=[0, 0.7986355, 0, -0.601815]
+scale=[0.6782, 0.6782, 0.6782]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[249.5834, 11.964, 218.7138]
+rotation=[0, 0.649448, 0, -0.760406]
+scale=[0.6417, 0.6417, 0.6417]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[250.3032, 11.964, 218.5016]
+rotation=[0, 0.9902681, 0, 0.1391731]
+scale=[0.9746, 0.9746, 0.9746]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[260.6141, 11.964, 222.9678]
+rotation=[0, 0.7372773, 0, 0.6755902]
+scale=[0.8463, 0.8463, 0.8463]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[261.0245, 11.964, 224.9949]
+rotation=[0, 0.6755902, 0, -0.7372773]
+scale=[0.9072, 0.9072, 0.9072]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[261.2163, 11.964, 223.2498]
+rotation=[0, 0.8746197, 0, -0.4848096]
+scale=[0.8368, 0.8368, 0.8368]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[262.2974, 11.964, 223.0967]
+rotation=[0, 0.9953962, 0, 0.0958458]
+scale=[1.0941, 1.0941, 1.0941]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[261.4223, 11.964, 230.8688]
+rotation=[0, 0.3746066, 0, 0.9271839]
+scale=[0.7034, 0.7034, 0.7034]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[260.0036, 11.964, 231.1655]
+rotation=[0, 0.8526402, 0, -0.5224986]
+scale=[0.8267, 0.8267, 0.8267]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[261.9405, 11.964, 235.3696]
+rotation=[0, 0.5591929, 0, -0.8290376]
+scale=[0.9997, 0.9997, 0.9997]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[262.1139, 11.964, 234.9533]
+rotation=[0, 0.8241262, 0, -0.5664062]
+scale=[0.7327, 0.7327, 0.7327]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[260.6816, 11.964, 240.535]
+rotation=[0, 0.258819, 0, 0.9659258]
+scale=[0.7722, 0.7722, 0.7722]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[250.2562, 11.964, 273.2079]
+rotation=[0, 0.8703557, 0, -0.4924236]
+scale=[0.8242, 0.8242, 0.8242]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[251.0285, 11.964, 271.1398]
+rotation=[0, 0.9170601, 0, -0.3987491]
+scale=[0.9562, 0.9562, 0.9562]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[248.6578, 11.964, 272.485]
+rotation=[0, 0.1478094, 0, 0.9890159]
+scale=[0.8916, 0.8916, 0.8916]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[262.1842, 11.964, 278.1278]
+rotation=[0, 0.953717, 0, 0.3007058]
+scale=[0.8382, 0.8382, 0.8382]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[261.3419, 11.964, 277.4822]
+rotation=[0, 0.2840153, 0, 0.9588197]
+scale=[0.9309, 0.9309, 0.9309]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[251.2212, 11.964, 284.8602]
+rotation=[0, 0.2249511, 0, 0.9743701]
+scale=[0.7626, 0.7626, 0.7626]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[248.9592, 11.964, 284.8827]
+rotation=[0, 0.2840153, 0, -0.9588197]
+scale=[0.7306, 0.7306, 0.7306]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[250.2613, 11.964, 284.8029]
+rotation=[0, 0.8910065, 0, 0.4539905]
+scale=[0.7773, 0.7773, 0.7773]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[261.8816, 11.964, 291.1761]
+rotation=[0, 0.052336, 0, -0.9986295]
+scale=[0.9615, 0.9615, 0.9615]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[259.5451, 11.964, 290.3276]
+rotation=[0, 0.8141155, 0, 0.580703]
+scale=[1.0084, 1.0084, 1.0084]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[248.8038, 11.964, 297.0249]
+rotation=[0, 0.8571673, 0, -0.5150381]
+scale=[0.7952, 0.7952, 0.7952]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[247.4919, 11.964, 295.2656]
+rotation=[0, 0.5150381, 0, -0.8571673]
+scale=[0.9026, 0.9026, 0.9026]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[248.777, 11.964, 295.0585]
+rotation=[0, 0.9981348, 0, -0.0610485]
+scale=[0.6599, 0.6599, 0.6599]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[261.6578, 11.964, 301.2007]
+rotation=[0, 0.4461978, 0, -0.8949344]
+scale=[1.0825, 1.0825, 1.0825]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[263.4757, 11.964, 300.7542]
+rotation=[0, 0.9975641, 0, -0.0697565]
+scale=[0.8892, 0.8892, 0.8892]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[262.0311, 11.964, 300.7259]
+rotation=[0, 0.809017, 0, 0.5877853]
+scale=[0.6667, 0.6667, 0.6667]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[251.7111, 11.964, 307.1821]
+rotation=[0, 0.9876883, 0, -0.1564345]
+scale=[0.718, 0.718, 0.718]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[251.0954, 11.964, 306.8905]
+rotation=[0, 0.9890159, 0, 0.1478094]
+scale=[0.7895, 0.7895, 0.7895]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[249.5731, 11.964, 308.0941]
+rotation=[0, 0.9659258, 0, 0.258819]
+scale=[0.9627, 0.9627, 0.9627]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[250.3223, 11.964, 309.1269]
+rotation=[0, 0.9996573, 0, -0.0261769]
+scale=[1.0981, 1.0981, 1.0981]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[249.977, 11.9718, 313.6771]
+rotation=[0, 0.4539905, 0, -0.8910065]
+scale=[1.1313, 1.1313, 1.1313]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[249.0108, 11.9689, 313.2983]
+rotation=[0, 0.7313537, 0, 0.6819984]
+scale=[0.7025, 0.7025, 0.7025]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[249.2635, 12.0737, 321.352]
+rotation=[0, 0.4146932, 0, 0.9099613]
+scale=[0.9685, 0.9685, 0.9685]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[264.2423, 12.7723, 333.4343]
+rotation=[0, 0.0784591, 0, 0.9969173]
+scale=[0.8072, 0.8072, 0.8072]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[262.9222, 12.7757, 333.9281]
+rotation=[0, 0.0436194, 0, 0.9990482]
+scale=[0.6245, 0.6245, 0.6245]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[253.6398, 12.9142, 343.4004]
+rotation=[0, 0.8571673, 0, 0.5150381]
+scale=[0.9964, 0.9964, 0.9964]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[253.6827, 12.9164, 343.4899]
+rotation=[0, 0.4461978, 0, -0.8949344]
+scale=[0.854, 0.854, 0.854]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[252.4172, 12.899, 343.9741]
+rotation=[0, 0.7716246, 0, 0.6360782]
+scale=[0.8502, 0.8502, 0.8502]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[252.6781, 12.9094, 344.3695]
+rotation=[0, 0.66262, 0, -0.7489557]
+scale=[1.1088, 1.1088, 1.1088]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[253.214, 12.9147, 344.0044]
+rotation=[0, 0.6691306, 0, 0.7431448]
+scale=[1.0563, 1.0563, 1.0563]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[263.3604, 13.6806, 349.8782]
+rotation=[0, 0.6156615, 0, 0.7880108]
+scale=[0.9168, 0.9168, 0.9168]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[263.4539, 13.67, 349.5674]
+rotation=[0, 0.9483237, 0, -0.3173047]
+scale=[0.7059, 0.7059, 0.7059]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[264.8207, 13.8662, 350.2591]
+rotation=[0, 0.5224986, 0, -0.8526402]
+scale=[0.6487, 0.6487, 0.6487]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[264.3517, 13.8261, 350.4365]
+rotation=[0, 0.9799247, 0, -0.1993679]
+scale=[0.8071, 0.8071, 0.8071]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[265.611, 14.367, 355.8865]
+rotation=[0, 0.9799247, 0, -0.1993679]
+scale=[0.969, 0.969, 0.969]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[263.9092, 14.2096, 356.641]
+rotation=[0, 0.3502074, 0, -0.9366722]
+scale=[0.6576, 0.6576, 0.6576]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[264.8291, 14.3241, 356.6638]
+rotation=[0, 0.4694716, 0, -0.8829476]
+scale=[0.812, 0.812, 0.812]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[265.2563, 14.4519, 357.8505]
+rotation=[0, 0.9969173, 0, -0.0784591]
+scale=[1.0473, 1.0473, 1.0473]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[266.5927, 14.8346, 363.9058]
+rotation=[0, 0.25038, 0, -0.9681476]
+scale=[0.8422, 0.8422, 0.8422]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[266.1997, 14.7506, 361.8419]
+rotation=[0, 0.3907311, 0, 0.9205049]
+scale=[0.8607, 0.8607, 0.8607]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[267.0117, 14.8182, 361.6559]
+rotation=[0, 0.1564345, 0, -0.9876883]
+scale=[0.7846, 0.7846, 0.7846]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[265.8041, 14.7507, 363.0411]
+rotation=[0, 0.4539905, 0, -0.8910065]
+scale=[0.957, 0.957, 0.957]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[252.4409, 13.3011, 370.3281]
+rotation=[0, 0.9935719, 0, -0.1132032]
+scale=[0.7996, 0.7996, 0.7996]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[253.1976, 13.4087, 368.3867]
+rotation=[0, 0.2923717, 0, -0.9563048]
+scale=[0.7773, 0.7773, 0.7773]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[253.2087, 13.398, 369.8038]
+rotation=[0, 0.9953962, 0, 0.0958458]
+scale=[0.9057, 0.9057, 0.9057]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[253.1628, 13.2601, 374.7456]
+rotation=[0, 0.9862856, 0, 0.1650476]
+scale=[0.9947, 0.9947, 0.9947]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[251.0855, 13.0231, 374.5478]
+rotation=[0, 0.3420201, 0, -0.9396926]
+scale=[1.0459, 1.0459, 1.0459]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[263.1118, 13.8011, 380.793]
+rotation=[0, 0.7193398, 0, 0.6946584]
+scale=[0.9075, 0.9075, 0.9075]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[261.9036, 13.7367, 381.0451]
+rotation=[0, 0.9455186, 0, -0.3255682]
+scale=[1.0158, 1.0158, 1.0158]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[263.8757, 13.841, 380.5643]
+rotation=[0, 0.4146932, 0, 0.9099613]
+scale=[0.6619, 0.6619, 0.6619]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[262.0532, 13.6522, 382.042]
+rotation=[0, 0.1132032, 0, -0.9935719]
+scale=[0.6212, 0.6212, 0.6212]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[261.8784, 13.2962, 385.7951]
+rotation=[0, 0.9612617, 0, 0.2756374]
+scale=[0.8059, 0.8059, 0.8059]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[262.2683, 13.2503, 386.2956]
+rotation=[0, 0.9986295, 0, 0.052336]
+scale=[0.9352, 0.9352, 0.9352]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[127.615, 12.7079, 263.5545]
+rotation=[0, 0.8949344, 0, 0.4461978]
+scale=[0.7869, 0.7869, 0.7869]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[127.9138, 12.5308, 262.278]
+rotation=[0, 0.0174524, 0, -0.9998477]
+scale=[1.12, 1.12, 1.12]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[127.0641, 12.3396, 262.4391]
+rotation=[0, 0.1822355, 0, 0.9832549]
+scale=[0.6723, 0.6723, 0.6723]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[134.0366, 13.5542, 261.6031]
+rotation=[0, 0.9914449, 0, -0.1305262]
+scale=[1.0715, 1.0715, 1.0715]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[132.5091, 13.6129, 263.5116]
+rotation=[0, 0.8241262, 0, 0.5664062]
+scale=[0.6551, 0.6551, 0.6551]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[138.5663, 13.6234, 261.1333]
+rotation=[0, 0.8870108, 0, -0.4617486]
+scale=[0.8571, 0.8571, 0.8571]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[138.2673, 13.6566, 261.8125]
+rotation=[0, 0.9135455, 0, -0.4067366]
+scale=[0.8521, 0.8521, 0.8521]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[139.4953, 13.5574, 261.2059]
+rotation=[0, 0.4146932, 0, 0.9099613]
+scale=[0.6287, 0.6287, 0.6287]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[140.3727, 13.467, 261.1467]
+rotation=[0, 0.9025853, 0, -0.4305111]
+scale=[1.1299, 1.1299, 1.1299]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[144.311, 12.9885, 261.6696]
+rotation=[0, 0.9986295, 0, -0.052336]
+scale=[0.7829, 0.7829, 0.7829]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[143.6448, 13.031, 264.0796]
+rotation=[0, 0.7660444, 0, 0.6427876]
+scale=[1.0841, 1.0841, 1.0841]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[151.2533, 12.2092, 250.1931]
+rotation=[0, 0.8141155, 0, -0.580703]
+scale=[0.794, 0.794, 0.794]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[152.4339, 12.1161, 249.9125]
+rotation=[0, 0.3420201, 0, -0.9396926]
+scale=[0.8363, 0.8363, 0.8363]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[149.9265, 12.3254, 250.3702]
+rotation=[0, 0.9996573, 0, -0.0261769]
+scale=[0.7848, 0.7848, 0.7848]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[157.0831, 11.8944, 248.6426]
+rotation=[0, 0.6360782, 0, 0.7716246]
+scale=[1.006, 1.006, 1.006]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[156.6021, 11.9211, 250.1747]
+rotation=[0, 0.6360782, 0, 0.7716246]
+scale=[0.8466, 0.8466, 0.8466]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[157.5788, 11.8988, 249.7695]
+rotation=[0, 0.9170601, 0, -0.3987491]
+scale=[1.1268, 1.1268, 1.1268]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[156.6808, 11.9153, 249.8405]
+rotation=[0, 0.1564345, 0, -0.9876883]
+scale=[0.9154, 0.9154, 0.9154]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[164.0604, 12.3206, 264.1919]
+rotation=[0, 0.4617486, 0, 0.8870108]
+scale=[0.6576, 0.6576, 0.6576]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[162.1528, 12.2751, 262.9091]
+rotation=[0, 0.66262, 0, -0.7489557]
+scale=[0.785, 0.785, 0.785]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[164.1001, 12.2468, 261.3654]
+rotation=[0, 0.0958458, 0, -0.9953962]
+scale=[1.0235, 1.0235, 1.0235]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[170.1194, 12.232, 249.488]
+rotation=[0, 0.4848096, 0, -0.8746197]
+scale=[0.9836, 0.9836, 0.9836]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[169.6351, 12.2153, 250.1328]
+rotation=[0, 0.7489557, 0, 0.66262]
+scale=[0.9249, 0.9249, 0.9249]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[173.7768, 12.1336, 260.4886]
+rotation=[0, 0.9063078, 0, 0.4226183]
+scale=[0.8515, 0.8515, 0.8515]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[173.5826, 12.1292, 261.1803]
+rotation=[0, 0.6293204, 0, -0.777146]
+scale=[1.0295, 1.0295, 1.0295]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[174.313, 12.0914, 262.1432]
+rotation=[0, 0.9702957, 0, -0.2419219]
+scale=[0.6525, 0.6525, 0.6525]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[175.5902, 12.0824, 260.5017]
+rotation=[0, 0.649448, 0, -0.760406]
+scale=[0.7801, 0.7801, 0.7801]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[187.2858, 12.0758, 249.0142]
+rotation=[0, 0.5664062, 0, 0.8241262]
+scale=[0.8937, 0.8937, 0.8937]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[185.5108, 12.1018, 249.5932]
+rotation=[0, 0.9636305, 0, -0.2672384]
+scale=[0.9554, 0.9554, 0.9554]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[185.5837, 12.1013, 249.5398]
+rotation=[0, 0.2249511, 0, -0.9743701]
+scale=[1.1295, 1.1295, 1.1295]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[192.2343, 12.0062, 249.2984]
+rotation=[0, 0.7431448, 0, 0.6691306]
+scale=[0.6611, 0.6611, 0.6611]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[192.3309, 12.0046, 249.421]
+rotation=[0, 0.9961947, 0, -0.0871557]
+scale=[0.8398, 0.8398, 0.8398]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[193.6834, 11.9919, 250.0362]
+rotation=[0, 0.25038, 0, -0.9681476]
+scale=[0.9683, 0.9683, 0.9683]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[193.0117, 11.9961, 250.0286]
+rotation=[0, 0.656059, 0, 0.7547096]
+scale=[1.0677, 1.0677, 1.0677]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[198.9693, 11.964, 260.8467]
+rotation=[0, 0.9681476, 0, -0.25038]
+scale=[1.0549, 1.0549, 1.0549]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[197.8033, 11.9616, 261.7901]
+rotation=[0, 0.953717, 0, 0.3007058]
+scale=[0.861, 0.861, 0.861]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[198.7899, 11.963, 261.9406]
+rotation=[0, 0.8433914, 0, -0.5372996]
+scale=[0.9956, 0.9956, 0.9956]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[199.8992, 11.9641, 261.4117]
+rotation=[0, 0.9832549, 0, -0.1822355]
+scale=[1.1126, 1.1126, 1.1126]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[206.1305, 11.964, 261.4894]
+rotation=[0, 0.6946584, 0, -0.7193398]
+scale=[1.015, 1.015, 1.015]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[206.234, 11.964, 262.596]
+rotation=[0, 0.1564345, 0, -0.9876883]
+scale=[0.7283, 0.7283, 0.7283]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[205.0273, 11.964, 263.195]
+rotation=[0, 0.551937, 0, 0.8338858]
+scale=[0.9316, 0.9316, 0.9316]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[209.9453, 11.964, 261.4164]
+rotation=[0, 0.4771588, 0, -0.8788171]
+scale=[0.651, 0.651, 0.651]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[211.5946, 11.964, 261.4474]
+rotation=[0, 0.9935719, 0, -0.1132032]
+scale=[0.7136, 0.7136, 0.7136]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[212.3697, 11.964, 261.2964]
+rotation=[0, 0.9890159, 0, 0.1478094]
+scale=[0.8203, 0.8203, 0.8203]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[210.5347, 11.964, 262.3618]
+rotation=[0, 0.9925462, 0, 0.1218693]
+scale=[0.7288, 0.7288, 0.7288]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[218.4396, 11.964, 251.3405]
+rotation=[0, 0.8660254, 0, 0.5]
+scale=[0.7642, 0.7642, 0.7642]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[221.8703, 11.964, 248.218]
+rotation=[0, 0.25038, 0, -0.9681476]
+scale=[0.9034, 0.9034, 0.9034]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[223.4665, 11.964, 249.1712]
+rotation=[0, 0.8386706, 0, -0.544639]
+scale=[0.7136, 0.7136, 0.7136]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[222.7739, 11.964, 249.8008]
+rotation=[0, 0.9975641, 0, 0.0697565]
+scale=[0.8839, 0.8839, 0.8839]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[223.5662, 11.964, 249.5258]
+rotation=[0, 0.4067366, 0, -0.9135455]
+scale=[0.6774, 0.6774, 0.6774]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[228.2495, 11.964, 261.179]
+rotation=[0, 0.9702957, 0, 0.2419219]
+scale=[0.8887, 0.8887, 0.8887]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[229.5314, 11.964, 263.1709]
+rotation=[0, 0.1391731, 0, 0.9902681]
+scale=[0.985, 0.985, 0.985]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[229.6476, 11.964, 262.5784]
+rotation=[0, 0.0174524, 0, 0.9998477]
+scale=[0.8496, 0.8496, 0.8496]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[236.0936, 11.964, 249.5394]
+rotation=[0, 0.809017, 0, -0.5877853]
+scale=[0.9602, 0.9602, 0.9602]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[234.3117, 11.964, 250.2166]
+rotation=[0, 0.2672384, 0, -0.9636305]
+scale=[0.9865, 0.9865, 0.9865]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[241.1689, 11.964, 251.9956]
+rotation=[0, 0.9999619, 0, 0.0087265]
+scale=[0.9641, 0.9641, 0.9641]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[241.25, 11.964, 250.4432]
+rotation=[0, 0.9612617, 0, -0.2756374]
+scale=[0.973, 0.973, 0.973]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[240.177, 11.964, 249.3913]
+rotation=[0, 0.9563048, 0, -0.2923717]
+scale=[0.9727, 0.9727, 0.9727]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[276.8474, 11.964, 251.214]
+rotation=[0, 0.9304176, 0, 0.3665012]
+scale=[0.8321, 0.8321, 0.8321]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[283.6117, 11.964, 248.0849]
+rotation=[0, 0.544639, 0, -0.8386706]
+scale=[0.944, 0.944, 0.944]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[282.1523, 11.964, 248.9749]
+rotation=[0, 0.6691306, 0, 0.7431448]
+scale=[0.8649, 0.8649, 0.8649]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[283.9825, 11.964, 248.6962]
+rotation=[0, 0.7880108, 0, -0.6156615]
+scale=[0.8334, 0.8334, 0.8334]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[283.1688, 11.964, 249.408]
+rotation=[0, 0.0958458, 0, 0.9953962]
+scale=[0.7656, 0.7656, 0.7656]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[290.247, 11.964, 248.8668]
+rotation=[0, 0.7009093, 0, 0.7132504]
+scale=[1.1152, 1.1152, 1.1152]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[289.9129, 11.964, 249.3584]
+rotation=[0, 0.601815, 0, 0.7986355]
+scale=[0.8098, 0.8098, 0.8098]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[300.3203, 11.964, 249.3702]
+rotation=[0, 0.5150381, 0, -0.8571673]
+scale=[1.001, 1.001, 1.001]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[307.7823, 11.964, 262.8321]
+rotation=[0, 0.9781476, 0, -0.2079117]
+scale=[0.8689, 0.8689, 0.8689]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[305.7499, 11.964, 261.4951]
+rotation=[0, 0.3338069, 0, 0.9426415]
+scale=[0.9887, 0.9887, 0.9887]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[305.5432, 11.964, 261.9946]
+rotation=[0, 0.9304176, 0, 0.3665012]
+scale=[0.6754, 0.6754, 0.6754]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[305.8208, 11.964, 262.7019]
+rotation=[0, 0.8290376, 0, -0.5591929]
+scale=[0.8241, 0.8241, 0.8241]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[312.9349, 11.9449, 249.267]
+rotation=[0, 0.9366722, 0, -0.3502074]
+scale=[0.6621, 0.6621, 0.6621]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[313.5037, 11.9428, 251.0503]
+rotation=[0, 0.0784591, 0, -0.9969173]
+scale=[1.0512, 1.0512, 1.0512]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[319.2703, 11.9234, 259.7429]
+rotation=[0, 0.6427876, 0, 0.7660444]
+scale=[0.9064, 0.9064, 0.9064]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[317.9119, 11.9308, 260.8427]
+rotation=[0, 0.8746197, 0, -0.4848096]
+scale=[1.1155, 1.1155, 1.1155]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[320.4921, 11.9269, 261.5251]
+rotation=[0, 0.3338069, 0, 0.9426415]
+scale=[0.783, 0.783, 0.783]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[324.0851, 11.8502, 250.1551]
+rotation=[0, 0.8949344, 0, -0.4461978]
+scale=[0.7729, 0.7729, 0.7729]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[323.868, 11.8422, 249.3973]
+rotation=[0, 0.4617486, 0, 0.8870108]
+scale=[1.0792, 1.0792, 1.0792]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[338.1618, 11.9655, 262.9101]
+rotation=[0, 0.9993908, 0, 0.0348995]
+scale=[1.1022, 1.1022, 1.1022]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[337.0811, 11.9315, 262.1136]
+rotation=[0, 0.0871557, 0, 0.9961947]
+scale=[1.1122, 1.1122, 1.1122]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[342.7536, 12.0967, 249.8326]
+rotation=[0, 0.6087614, 0, -0.7933533]
+scale=[1.1091, 1.1091, 1.1091]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[341.9577, 12.0602, 249.9277]
+rotation=[0, 0.809017, 0, 0.5877853]
+scale=[0.7151, 0.7151, 0.7151]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[344.18, 12.1604, 252.1943]
+rotation=[0, 0.8870108, 0, -0.4617486]
+scale=[0.7726, 0.7726, 0.7726]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[348.3307, 12.5436, 249.292]
+rotation=[0, 0.4226183, 0, 0.9063078]
+scale=[0.9978, 0.9978, 0.9978]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[350.358, 12.8261, 251.0769]
+rotation=[0, 0.4924236, 0, 0.8703557]
+scale=[0.6211, 0.6211, 0.6211]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[348.8828, 12.6104, 249.5698]
+rotation=[0, 0.0958458, 0, -0.9953962]
+scale=[1.0398, 1.0398, 1.0398]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[353.9597, 13.3969, 249.5514]
+rotation=[0, 0.9799247, 0, -0.1993679]
+scale=[0.9466, 0.9466, 0.9466]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[354.4264, 13.4558, 248.5272]
+rotation=[0, 0.9953962, 0, 0.0958458]
+scale=[1.1045, 1.1045, 1.1045]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[360.5915, 14.5123, 261.0048]
+rotation=[0, 0.9563048, 0, -0.2923717]
+scale=[1.1191, 1.1191, 1.1191]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[361.6237, 14.6398, 260.4979]
+rotation=[0, 0.4067366, 0, 0.9135455]
+scale=[0.855, 0.855, 0.855]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[361.1964, 14.6126, 260.2418]
+rotation=[0, 0.9998477, 0, -0.0174524]
+scale=[1.0775, 1.0775, 1.0775]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[367.3609, 15.5456, 249.3932]
+rotation=[0, 0.1736482, 0, -0.9848078]
+scale=[1.017, 1.017, 1.017]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[365.9003, 15.4142, 250.6821]
+rotation=[0, 0.8910065, 0, 0.4539905]
+scale=[0.8371, 0.8371, 0.8371]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[367.714, 15.5513, 250.5857]
+rotation=[0, 0.9588197, 0, 0.2840153]
+scale=[0.715, 0.715, 0.715]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[367.9236, 15.5747, 249.9648]
+rotation=[0, 0.6755902, 0, -0.7372773]
+scale=[1.0028, 1.0028, 1.0028]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[371.6369, 15.5822, 251.6213]
+rotation=[0, 0.9563048, 0, -0.2923717]
+scale=[0.6284, 0.6284, 0.6284]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[372.9569, 15.5842, 250.8383]
+rotation=[0, 0.8870108, 0, -0.4617486]
+scale=[1.125, 1.125, 1.125]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[372.5883, 15.6351, 249.9493]
+rotation=[0, 0.3665012, 0, 0.9304176]
+scale=[0.7026, 0.7026, 0.7026]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[378.3139, 14.6984, 261.1174]
+rotation=[0, 0.9483237, 0, -0.3173047]
+scale=[1.0304, 1.0304, 1.0304]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[380.1457, 14.7277, 260.9001]
+rotation=[0, 0.9681476, 0, -0.25038]
+scale=[0.6325, 0.6325, 0.6325]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[386.0689, 15.085, 250.2196]
+rotation=[0, 0.8746197, 0, 0.4848096]
+scale=[1.1258, 1.1258, 1.1258]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[385.9912, 15.1358, 248.4638]
+rotation=[0, 0.3255682, 0, 0.9455186]
+scale=[1.0739, 1.0739, 1.0739]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[386.2437, 15.0721, 250.7001]
+rotation=[0, 0.1736482, 0, 0.9848078]
+scale=[0.8191, 0.8191, 0.8191]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[385.3197, 15.0917, 250.184]
+rotation=[0, 0.6819984, 0, -0.7313537]
+scale=[0.8109, 0.8109, 0.8109]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[392.123, 15.1574, 250.1791]
+rotation=[0, 0.9563048, 0, -0.2923717]
+scale=[0.6594, 0.6594, 0.6594]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[391.1253, 15.1507, 249.319]
+rotation=[0, 0.9914449, 0, -0.1305262]
+scale=[0.8655, 0.8655, 0.8655]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[391.9516, 15.1602, 249.7481]
+rotation=[0, 0.5591929, 0, -0.8290376]
+scale=[1.0885, 1.0885, 1.0885]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[270.071, 11.964, 239.6883]
+rotation=[0, 0.8788171, 0, -0.4771588]
+scale=[0.8888, 0.8888, 0.8888]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[267.8052, 11.964, 241.2181]
+rotation=[0, 0.9135455, 0, 0.4067366]
+scale=[1.0456, 1.0456, 1.0456]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[274.4389, 11.964, 235.646]
+rotation=[0, 0.898794, 0, -0.4383711]
+scale=[0.7569, 0.7569, 0.7569]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[274.1278, 11.964, 245.5429]
+rotation=[0, 0.551937, 0, -0.8338858]
+scale=[0.8737, 0.8737, 0.8737]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[274.4037, 11.964, 245.263]
+rotation=[0, 0.8038569, 0, 0.5948228]
+scale=[1.1067, 1.1067, 1.1067]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[279.3754, 11.964, 241.6878]
+rotation=[0, 0.6087614, 0, -0.7933533]
+scale=[0.9417, 0.9417, 0.9417]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[281.1947, 11.964, 241.6292]
+rotation=[0, 0.9832549, 0, -0.1822355]
+scale=[1.1297, 1.1297, 1.1297]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[280.1653, 11.964, 241.0414]
+rotation=[0, 0.1993679, 0, -0.9799247]
+scale=[0.6497, 0.6497, 0.6497]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[280.1829, 11.964, 227.0683]
+rotation=[0, 0.9925462, 0, 0.1218693]
+scale=[0.8815, 0.8815, 0.8815]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[280.3887, 11.964, 227.7471]
+rotation=[0, 0.9483237, 0, 0.3173047]
+scale=[0.7266, 0.7266, 0.7266]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[280.0323, 11.964, 226.9929]
+rotation=[0, 0.9969173, 0, -0.0784591]
+scale=[1.1353, 1.1353, 1.1353]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[292.8021, 11.964, 229.1301]
+rotation=[0, 0.9862856, 0, 0.1650476]
+scale=[0.8028, 0.8028, 0.8028]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[291.98, 11.964, 228.7698]
+rotation=[0, 0.7132504, 0, -0.7009093]
+scale=[0.8258, 0.8258, 0.8258]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[290.8793, 11.964, 229.7343]
+rotation=[0, 0.5075384, 0, 0.8616292]
+scale=[0.9454, 0.9454, 0.9454]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[290.8252, 11.964, 229.8301]
+rotation=[0, 0.3907311, 0, 0.9205049]
+scale=[1.0734, 1.0734, 1.0734]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[243.7276, 11.964, 244.7776]
+rotation=[0, 0.8788171, 0, -0.4771588]
+scale=[1.0911, 1.0911, 1.0911]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[244.3803, 11.964, 243.5144]
+rotation=[0, 0.7372773, 0, 0.6755902]
+scale=[0.8761, 0.8761, 0.8761]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[244.7836, 11.964, 244.0018]
+rotation=[0, 0.4226183, 0, -0.9063078]
+scale=[0.7653, 0.7653, 0.7653]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[243.9144, 11.964, 244.1008]
+rotation=[0, 0.7253744, 0, -0.6883546]
+scale=[0.8581, 0.8581, 0.8581]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[237.522, 11.964, 241.6547]
+rotation=[0, 0.1822355, 0, 0.9832549]
+scale=[1.0992, 1.0992, 1.0992]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[237.8518, 11.964, 240.572]
+rotation=[0, 0.6691306, 0, 0.7431448]
+scale=[0.7806, 0.7806, 0.7806]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[232.6122, 11.964, 237.6906]
+rotation=[0, 0.9366722, 0, -0.3502074]
+scale=[1.0867, 1.0867, 1.0867]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[232.4883, 11.964, 239.6627]
+rotation=[0, 0.9271839, 0, 0.3746066]
+scale=[0.9936, 0.9936, 0.9936]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[239.9146, 11.964, 264.1548]
+rotation=[0, 0.7826082, 0, 0.6225146]
+scale=[0.9983, 0.9983, 0.9983]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[240.5902, 11.964, 264.6594]
+rotation=[0, 0.9990482, 0, -0.0436194]
+scale=[0.6257, 0.6257, 0.6257]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[240.4382, 11.964, 266.4647]
+rotation=[0, 0.9455186, 0, -0.3255682]
+scale=[0.7532, 0.7532, 0.7532]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[240.9092, 11.964, 266.113]
+rotation=[0, 0.1305262, 0, 0.9914449]
+scale=[0.9314, 0.9314, 0.9314]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[238.9995, 11.964, 275.6434]
+rotation=[0, 0.649448, 0, -0.760406]
+scale=[1.0954, 1.0954, 1.0954]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[238.3309, 11.964, 274.7625]
+rotation=[0, 0.9238795, 0, 0.3826834]
+scale=[0.9897, 0.9897, 0.9897]
+
+[[objects]]
+shape="obj/decor/banks/field-oats.glb"
+position=[239.1804, 11.964, 276.3096]
+rotation=[0, 0.7313537, 0, 0.6819984]
+scale=[0.9642, 0.9642, 0.9642]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[240.6504, 11.964, 249.6601]
+rotation=[0, 0.2923717, 0, -0.9563048]
+scale=[1.1181, 1.1181, 1.1181]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[234.1915, 11.964, 249.9867]
+rotation=[0, 0.5224986, 0, 0.8526402]
+scale=[0.8143, 0.8143, 0.8143]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[234.6037, 11.964, 251.3355]
+rotation=[0, 0.9969173, 0, 0.0784591]
+scale=[0.9662, 0.9662, 0.9662]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[232.9799, 11.964, 251.0777]
+rotation=[0, 0.4383711, 0, -0.898794]
+scale=[1.0724, 1.0724, 1.0724]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[275.536, 11.964, 260.2531]
+rotation=[0, 0.1993679, 0, 0.9799247]
+scale=[0.9465, 0.9465, 0.9465]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[281.0332, 11.964, 261.9968]
+rotation=[0, 0.1305262, 0, -0.9914449]
+scale=[1.0522, 1.0522, 1.0522]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[280.5334, 11.964, 261.4979]
+rotation=[0, 0.9205049, 0, -0.3907311]
+scale=[0.9989, 0.9989, 0.9989]
+
+[[objects]]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[282.7215, 11.964, 260.5362]
+rotation=[0, 0.5, 0, -0.8660254]
+scale=[0.6798, 0.6798, 0.6798]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[289.3629, 11.964, 252.0318]
+rotation=[0, 0.9961947, 0, -0.0871557]
+scale=[0.888, 0.888, 0.888]
+
 [[sound_sets]]
 loops=[{sound="sound/ambience/reach/lake-margin.opus"},{},{},{}]
 

@@ -4,91 +4,31 @@ design_size = [1024, 768]
 [root]
 kind = "window"
 id = "hp_bar"
-rect = [0, 0, 324, 129]
+rect = [0, 0, 324, 121]
 
 [[root.children]]
 kind = "window"
 id = "area_HPBar"
-rect = [0, 0, 276, 94]
+rect = [0, 0, 276, 80]
 
 [[root.children]]
 kind = "window"
 id = "familiar_anchor"
-rect = [323, 128, 324, 129]
+rect = [323, 114, 324, 115]
 hidden = true
 
 [[root.children]]
-kind = "window"
+kind = "image"
 id = "frame"
-rect = [0, 0, 276, 94]
-
-[[root.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 13, 13]
-texture = "ui/skin/night-brass.ktx2"
-uv = [410, 2, 423, 15]
-
-[[root.children.children]]
-kind = "image"
-id = ""
-rect = [13, 0, 263, 13]
-texture = "ui/skin/night-brass.ktx2"
-uv = [423, 2, 571, 15]
-
-[[root.children.children]]
-kind = "image"
-id = ""
-rect = [263, 0, 276, 13]
-texture = "ui/skin/night-brass.ktx2"
-uv = [571, 2, 584, 15]
-
-[[root.children.children]]
-kind = "image"
-id = ""
-rect = [0, 13, 13, 81]
-texture = "ui/skin/night-brass.ktx2"
-uv = [410, 15, 423, 119]
-
-[[root.children.children]]
-kind = "image"
-id = ""
-rect = [13, 13, 263, 81]
-texture = "ui/skin/night-brass.ktx2"
-uv = [423, 15, 571, 119]
-
-[[root.children.children]]
-kind = "image"
-id = ""
-rect = [263, 13, 276, 81]
-texture = "ui/skin/night-brass.ktx2"
-uv = [571, 15, 584, 119]
-
-[[root.children.children]]
-kind = "image"
-id = ""
-rect = [0, 81, 13, 94]
-texture = "ui/skin/night-brass.ktx2"
-uv = [410, 119, 423, 132]
-
-[[root.children.children]]
-kind = "image"
-id = ""
-rect = [13, 81, 263, 94]
-texture = "ui/skin/night-brass.ktx2"
-uv = [423, 119, 571, 132]
-
-[[root.children.children]]
-kind = "image"
-id = ""
-rect = [263, 81, 276, 94]
-texture = "ui/skin/night-brass.ktx2"
-uv = [571, 119, 584, 132]
+rect = [0, 0, 276, 80]
+role = 0
+texture = "ui/twinlight/field-trim.ktx2"
+uv = [4, 4, 280, 84]
 
 [[root.children]]
 kind = "text"
 id = "text_id"
-rect = [23, 7, 188, 29]
+rect = [13, 2, 188, 24]
 font = { role = "title", size = 16 }
 text = { literal = "" }
 colour = 4294956683
@@ -99,7 +39,7 @@ single_line = true
 [[root.children]]
 kind = "text"
 id = ""
-rect = [193, 7, 240, 29]
+rect = [193, 2, 240, 24]
 font = { role = "ui", size = 12 }
 text = { literal = "Level" }
 colour = 4290630879
@@ -110,7 +50,7 @@ single_line = true
 [[root.children]]
 kind = "text"
 id = "text_level"
-rect = [238, 7, 265, 29]
+rect = [238, 2, 265, 24]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
 colour = 4294966254
@@ -121,7 +61,7 @@ single_line = true
 [[root.children]]
 kind = "progress"
 id = "Progress_HP_lasting"
-rect = [41, 38, 187, 51]
+rect = [41, 32, 187, 45]
 direction = "right"
 
 [[root.children.children]]
@@ -143,7 +83,7 @@ uv = [531, 440, 643, 452]
 [[root.children]]
 kind = "progress"
 id = "Progress_HP_drop"
-rect = [41, 38, 187, 51]
+rect = [41, 32, 187, 45]
 direction = "right"
 
 [[root.children.children]]
@@ -165,7 +105,7 @@ uv = [531, 440, 643, 452]
 [[root.children]]
 kind = "progress"
 id = "Progress_HP_slow"
-rect = [41, 38, 187, 51]
+rect = [41, 32, 187, 45]
 direction = "right"
 
 [[root.children.children]]
@@ -187,7 +127,7 @@ uv = [531, 440, 643, 452]
 [[root.children]]
 kind = "progress"
 id = "Progress_HP"
-rect = [41, 38, 187, 51]
+rect = [41, 32, 187, 45]
 direction = "right"
 
 [[root.children.children]]
@@ -209,7 +149,7 @@ uv = [531, 440, 643, 452]
 [[root.children]]
 kind = "progress"
 id = "Progress_MSP"
-rect = [41, 64, 187, 77]
+rect = [41, 56, 187, 69]
 direction = "right"
 
 [[root.children.children]]
@@ -231,7 +171,7 @@ uv = [647, 440, 759, 452]
 [[root.children]]
 kind = "text"
 id = ""
-rect = [13, 32, 40, 56]
+rect = [13, 26, 40, 50]
 font = { role = "ui", size = 12 }
 text = { literal = "HP" }
 colour = 4294966254
@@ -242,7 +182,7 @@ single_line = true
 [[root.children]]
 kind = "text"
 id = ""
-rect = [13, 58, 40, 82]
+rect = [13, 50, 40, 74]
 font = { role = "ui", size = 12 }
 text = { literal = "MP" }
 colour = 4294966254
@@ -253,7 +193,7 @@ single_line = true
 [[root.children]]
 kind = "text"
 id = "Text_HP"
-rect = [191, 31, 266, 56]
+rect = [191, 25, 266, 50]
 font = { role = "ui", size = 13 }
 text = { literal = "" }
 colour = 4294966254
@@ -264,7 +204,7 @@ single_line = true
 [[root.children]]
 kind = "text"
 id = "Text_MSP"
-rect = [191, 57, 266, 82]
+rect = [191, 49, 266, 74]
 font = { role = "ui", size = 13 }
 text = { literal = "" }
 colour = 4294966254
@@ -293,75 +233,15 @@ hidden = true
 [[root.children]]
 kind = "window"
 id = "group_minimap"
-rect = [0, 94, 324, 129]
+rect = [0, 80, 324, 115]
 
 [[root.children.children]]
-kind = "window"
+kind = "image"
 id = ""
 rect = [0, 0, 324, 35]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 3, 3]
-texture = "ui/skin/night-brass.ktx2"
-uv = [138, 214, 141, 217]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [3, 0, 321, 3]
-texture = "ui/skin/night-brass.ktx2"
-uv = [141, 214, 263, 217]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [321, 0, 324, 3]
-texture = "ui/skin/night-brass.ktx2"
-uv = [263, 214, 266, 217]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 3, 3, 32]
-texture = "ui/skin/night-brass.ktx2"
-uv = [138, 217, 141, 275]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [3, 3, 321, 32]
-texture = "ui/skin/night-brass.ktx2"
-uv = [141, 217, 263, 275]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [321, 3, 324, 32]
-texture = "ui/skin/night-brass.ktx2"
-uv = [263, 217, 266, 275]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 32, 3, 35]
-texture = "ui/skin/night-brass.ktx2"
-uv = [138, 275, 141, 278]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [3, 32, 321, 35]
-texture = "ui/skin/night-brass.ktx2"
-uv = [141, 275, 263, 278]
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [321, 32, 324, 35]
-texture = "ui/skin/night-brass.ktx2"
-uv = [263, 275, 266, 278]
+role = 0
+texture = "ui/twinlight/field-trim.ktx2"
+uv = [4, 284, 328, 319]
 
 [[root.children.children]]
 kind = "text"
@@ -390,6 +270,7 @@ kind = "button"
 id = "btn_maximize"
 rect = [261, 4, 318, 30]
 mode = "push"
+tooltip = { literal = "Minimap  [N]" }
 
 [[root.children.children.children]]
 kind = "image"
@@ -428,7 +309,7 @@ kind = "text"
 id = "label"
 rect = [1, 0, 56, 26]
 font = { role = "ui", size = 11 }
-text = { literal = "Map" }
+text = { literal = "Mini" }
 colour = 4294966254
 align = "centre"
 valign = "middle"
@@ -437,4 +318,4 @@ single_line = true
 [[root.children]]
 kind = "window"
 id = "war_clock_anchor"
-rect = [0, 128, 1, 135]
+rect = [0, 114, 1, 121]

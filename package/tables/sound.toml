@@ -1533,3 +1533,9 @@ id = 2420
 asset = "music/twinlight/two-pulls.opus"
 kind = "music"
 max_instances = 0
+
+[[row]]
+id = 2421
+asset = "sound/twinlight/level.opus"
+kind = "positional"
+max_instances = 3

@@ -53,6 +53,20 @@ def check():
     def window(role):
         return read(registry[role]["layout"])["root"]
 
+    glass = "ui/twinlight/field-trim.ktx2"
+    with Image.open(PACKAGE/"ui/twinlight/field-trim.png") as atlas:
+        assert atlas.mode == "RGBA" and atlas.size == (512,384)
+        for key in ("hp_bar", "target_bar", "minimap"):
+            frame, = [n for n in window(key)["children"] if n.get("texture") == glass]
+            x,y,r,b = frame["uv"]
+            assert [0,0,r-x,b-y] == frame["rect"]
+            assert 160 <= atlas.getpixel(((x+r)//2,(y+b)//2))[3] < 225
+    hot = child(window("hotkeys"), "bar", "window")
+    for i in range(8):
+        assert child(hot,f"hotkey_{i}","area")["children"][0]["texture"] == glass
+    for key in ("chat","info_box"):
+        base = child(window(key),"base_chat" if key=="chat" else "base_msgwnd","window")
+        assert child(base,"handle","image")["texture"] == glass
     vital = window("hp_bar")
     for name in ("Progress_HP", "Progress_MSP", "Progress_HP_slow", "Progress_HP_drop", "Progress_HP_lasting"):
         child(vital, name, "progress")
@@ -63,10 +77,33 @@ def check():
     for name in ("text_zoneid", "text_position"):
         child(location, name, "text")
 
+    assert registry["check_button"]["template"]
+    check = child(window("check_button"), "btn_check", "button")
+    assert check["mode"] == "toggle" and check["rect"] == [0,0,17,17]
+    journal = child(window("helper"), "grp_quests", "window")
+    tree = child(journal, "tree_list", "tree")
+    heading = child(tree, "template", "tree_node")
+    assert [b["role"] for b in heading["children"]] == [0,1]
+    text = child(journal, "txt_default", "text")["rect"]
+    assert text[2]-text[0]+20 <= tree["rect"][2]-tree["rect"][0]
+
+    rows = child(window("quest_tracker"), "bar_list", "window")
+    fold = child(rows, "btn_line_title", "button")
+    line = child(rows, "txt_line", "text")
+    assert fold["hidden"] and line["hidden"]
+    assert fold["rect"][2] < line["rect"][0] and fold["rect"][3] <= line["rect"][3]
+
     minimap = window("minimap")
     picture = child(minimap, "Group_MiniMap", "window")
     child(picture, "Img_MiniMap", "image")
     child(picture, "Img_MiniMapBackground", "image")
+    assert picture["rect"] == [5,5,105,105]
+    for key in ("Text_Position","str_zoneid"):
+        child(minimap,key,"text")
+    controls = child(minimap,"Group_Toggle","window")
+    for key in ("Btn_ZoomIn","Btn_ZoomOut","btn_minimize","btn_globalmap"):
+        child(controls,key,"button")
+    assert read("profile/hud.toml")["minimap"] == {"attached": False, "zoom": 4.0, "start_visible": True}
     for zone in read("tables/zones.toml")["row"]:
         with Image.open((PACKAGE / zone["minimap"]).with_suffix(".png")) as chart:
             assert chart.width == chart.height and chart.width >= 512, zone["name"]
@@ -101,7 +138,7 @@ def check():
         output = child(view, name, "text")
         assert output["font"] == {"role": "chat", "size": 7.5, "bold": True}
         assert output["valign"] == "bottom" and not output["single_line"]
-        assert output["rect"][3] - output["rect"][1] >= 180
+        assert output["rect"][3] - output["rect"][1] >= 150
         child(child(view, "base_option", "window"), "btn_option", "button")
     profile = read("profile/hud.toml")
     assert profile["chat"]["entry_controls"] == ["edit0"]
@@ -114,11 +151,25 @@ def check():
         assert section["drag_handles"] == [{"control": output, "views": [0, 1]}]
         assert section["snap"] == 10
         assert output in profile["chat"]["stretch"]
-    menu = child(window("task_bar"), "base_menu", "window")
-    panel = child(menu, "", "window")["rect"]
-    for key in ("btn_menu", "btn_helper_0", "btn_question_0"):
-        _, top, _, bottom = child(menu, key, "button")["rect"]
-        assert top - panel[1] == panel[3] - bottom
+    desk = child(window("task_bar"), "base_menu", "window")
+    assert desk["hidden"]
+    child(desk, "btn_menu", "button")
+    actions = profile["taskbar"]["buttons"]
+    assert profile["taskbar"]["exp_overlap"] == 0
+    names = ("status", "inventory", "skills", "helper", "world_map", "board", "settings")
+    assert [row["arg"] for row in actions] == list(names)
+    bindings = read("profile/controls/bindings.toml")["bind"]
+    keys = {key: row["action"] for row in bindings for key in row["keys"]}
+    assert len(keys) == sum(len(row["keys"]) for row in bindings)
+    for i, (action, key) in enumerate(zip(actions, "UIKJMPO")):
+        assert action["arg"] in registry or action["arg"] == "board"
+        assert action["control"] == f"btn_{i:02d}"
+        assert action["action"] == ("window_open" if i == 0 else "server" if key == "P" else "window")
+        assert keys["Key"+key] == ("hud.world_map" if key == "M" else "window:party_board" if key == "P" else "window:"+names[i])
+    assert keys["F10"] == "window:exit_menu" and keys["KeyL"] == "window:command_list"
+    assert keys["KeyN"] == "hud.minimap"
+    with Image.open(PACKAGE/"ui/twinlight/medallions.png") as atlas:
+        assert atlas.size == (280,160) and atlas.mode == "RGBA"
     tabs = [c for c in window("skills")["children"] if c["id"].startswith("tab_")]
     assert tabs and all(c["mode"] == "push" for c in tabs)
     viewer = window("quest_viewer")
@@ -140,12 +191,12 @@ def check():
     child(window("top_notice"), "text_notice", "text")
     task = window("task_bar")["rect"]
     hotkeys = window("hotkeys")["rect"]
-    for name in ("task_bar", "chat", "info_box"):
+    for name in ("chat", "info_box"):
         assert registry[name]["place"] == {"scaled": {"fonts": False}}
     anchor = registry["hotkeys"]["place"]["anchor"]
-    assert anchor["edge"] == "bottom-right"
-    bar_top = 768 + anchor["offset"][1] - (hotkeys[3] - hotkeys[1])
-    assert task[3] <= bar_top, "The travel controls overlap the hotkeys"
+    assert anchor == {"edge": "bottom", "offset": [0, -21]}
+    assert registry["task_bar"]["place"] == {"scaled": {"fonts": False}}
+    assert task[3] == 768 and hotkeys[3]-hotkeys[1] == 40
     desk = window("task_bar_sub")
     for button in read("profile/ui/helper.toml")["hlp"]["subbar"]["buttons"]:
         group, control = button["control"].split("/")
@@ -158,6 +209,15 @@ def check():
         variant = child(window("task_bar"), name, "window")
         child(variant, "progress_exp", "progress")
         child(variant, "str_exp", "text")
+        menu = child(variant, "base_right", "window")
+        for i, (action,key) in enumerate(zip(actions,"UIKJMPO")):
+            button = child(menu,action["control"],"button")
+            assert button["tooltip"]["literal"].endswith(f"[{key}]")
+            assert [face["role"] for face in button["children"]] == list(range(4))
+            for face in button["children"]:
+                n = face["role"]
+                assert face["texture"] == "ui/twinlight/medallions.ktx2"
+                assert face["uv"] == [40*i,40*n,40*i+40,40*n+40]
 
     for row in read("profile/skills.toml")["hotkeys"]["window"]["layouts"]:
         group = child(window("hotkeys"), row["group"], "window")

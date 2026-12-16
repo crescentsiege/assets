@@ -20,7 +20,7 @@ def variants(row):
     paths = row["layout"]
     place = row["place"]
     if isinstance(place, dict) and "by_width" in place:
-        # Only the scenery varies with width. Check the controls of every
+        # Check the controls and textures of every
         # variant at every size, including the fallback layout.
         return [paths, *(choice["layout"] for choice in place["by_width"])]
     return [paths] if isinstance(paths, str) else paths.values()
@@ -136,6 +136,28 @@ def check_histories(root, roles):
         assert not label["single_line"] and lines * sum(face.getmetrics()) <= b-t, nation["history"]
 
 
+def inventory_frame(registry, layouts, width, height):
+    # Use the live variant at each width and protect its visible foreground.
+    row = registry["inventory"]
+    options = [v for v in row["place"]["by_width"] if width >= v["min_width"]]
+    path = max(options, key=lambda v: v["min_width"])["layout"] if options else row["layout"]
+    root = layouts[path]
+    position = place_root(root["rect"], row["place"], {}, width, height)
+    children = list(descendants(root, *position[:2]))
+    frame = next(box for node, box, _ in children if node["id"] == "frame")
+    left, top, right, bottom = frame
+    slots = []
+    for node, box, hidden in children:
+        if node["kind"] in ("area", "button", "text", "image"):
+            l, t, r, b = box
+            assert left <= l <= r <= right and top <= t <= b <= bottom, (width, path, node["id"], box)
+        if node["kind"] == "area" and not hidden:
+            slots.append((node["id"], box))
+    assert len(slots) == 44  # portrait, ten worn, 32 pack and discard
+    separate(slots, (width, path))
+    return frame
+
+
 def check():
     settings = read(PACKAGE / "profile/ui/settings.toml")
     assert settings == read(ROOT / "src/profile/a8/settings.toml")
@@ -190,23 +212,54 @@ def check():
                         continue
                     if (name, key) in {("quest", "collapse"), ("class_change", "accept")}:
                         continue
-                    if name == "task_bar" and key == "btn_change" and (key, box) in targets:
+                    if name == "task_bar" and (key, box) in targets:
                         continue
                     targets.append((key, box))
                 separate(targets, (width, path))
         assert checked == layouts.keys(), layouts.keys() - checked
-        # Persistent windows on entering the world. HUD-150 starts the map closed.
+        # Persistent windows on entering the world. Check the minimap with the tracker below.
         baseline = ("hp_bar", "chat", "task_bar", "hotkeys", "info_box", "buff_bar", "target_bar")
-        # HUD stretches the task bar root across the viewport. Its two XP
-        # variants and the menu occupy just the region above the hotkeys.
+        # HUD-031 moves base_right, grows the variants and stretches XP.
+        # Only the visible children occupy screen space, not the empty root.
         bar = layouts[registry["task_bar"]["layout"]]
-        rects = [scaled_box(node["rect"], width, height) for node in bar["children"]]
         _, y, _, bottom = frames["task_bar"]
-        frames["task_bar"] = (min(r[0] for r in rects), y, max(r[2] for r in rects), bottom)
-        separate([(name, frames[name]) for name in baseline], width)
+        left, top, right, low = frames["hotkeys"]
+        assert left + right == width
+        for variant in bar["children"]:
+            if variant["id"] == "base_menu":
+                assert variant["hidden"]
+                continue
+            rects = {n["id"]: scaled_box(n["rect"], width, height) for n in variant["children"]}
+            menu = rects["base_right"]
+            edge = menu[0]
+            start, first, end, last = rects["progress_exp"]
+            assert first+y >= low and last+y <= height
+            assert abs(start + edge - width) <= 1 and start <= left and edge >= right
+            assert end == edge and rects["img_bg"] == rects["progress_exp"]
+            assert rects["str_usernotice"][3]+y <= top
+            assert right < edge
+        frames["task_bar"] = (start, y+first, edge, bottom)
+        active = [(name, frames[name]) for name in baseline]
+        active.append(("shortcuts", (edge,y+menu[1],width,y+menu[3])))
+        active.append(("inventory", inventory_frame(registry, layouts, width, height)))
+        separate(active, width)
+        # A hand-in may level the player. Keep the receipt beside the effect.
+        receipt = frames["quest_reward"]
+        assert receipt[2] <= width//2-128 and receipt[1] > frames["hp_bar"][3]
+        assert receipt[3] < frames["chat"][1]
+        # WKC-050 stacks the available quest at y=0. NQP-049 places the
+        # tracker from its authored height, regardless of its current rows.
+        mini = frames["minimap"]
+        track = frames["quest_tracker"]
+        track_top = (height - (track[3]-track[1]))//4
+        assert mini[2] == width-6 and mini[3] <= track_top
+        strip = frames["event_strip_quest"]
+        assert strip[3]-strip[1] <= mini[1]
+        field = [(name,box) for name,box in active if name!="inventory"]
+        separate(field + [("minimap",mini),("tracker",(width-306,track_top,width,track_top+112))],width)
         left, top, edge, low = frames["chat"]
-        assert left == 0 and low == height
-        assert frames["info_box"] == (edge, top, frames["info_box"][2], height)
+        assert left == 0 and low == int(696*height/768) and low <= y
+        assert frames["info_box"] == (edge, top, frames["info_box"][2], low)
         for name in ("chat", "info_box"):
             layout = registry[name]["layout"]
             assert read(PACKAGE / layout)["design_size"] == [1024, 768]
@@ -214,7 +267,7 @@ def check():
             text = next(box for node, box, _ in descendants(root, *root["rect"][:2])
                         if node["id"] in ("text0", "text_message"))
             _, y, _, bottom = scaled_box(text, width, height)
-            assert bottom - y >= {1024: 180, 1600: 214, 1920: 258}[width]
+            assert bottom - y >= {1024: 152, 1600: 177, 1920: 213}[width]
         print(f"{width} x {height} at scale 1, {len(frames)} windows, {len(checked)} layouts, {count} control bounds checked")
 
 

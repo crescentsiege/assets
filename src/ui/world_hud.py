@@ -1,5 +1,5 @@
 """Live HUD windows bound by spec 29. Values are supplied by the world session."""
-from layouts import GOLD, MUTED, bar, control, entry, group, img, inset, label, node, panel, scroll
+from layouts import GOLD, MUTED, bar, control, entry, group, img, inset, label, node, panel, scroll, trim
 
 
 def health_layers(x, y, width, height):
@@ -8,29 +8,37 @@ def health_layers(x, y, width, height):
 
 
 def vitals():
-    location = group("group_minimap", 0, 94, 324, 35, inset(0, 0, 324, 35),
+    location = group("group_minimap", 0, 80, 324, 35, trim("location"),
                      label("text_zoneid", 10, 3, 172, 28, "", 13),
                      label("text_position", 186, 3, 72, 28, "", 12, color=MUTED),
-                     control("btn_maximize", 261, 4, 57, 26, "Map"))
-    return group("hp_bar", 0, 0, 324, 129, group("area_HPBar", 0, 0, 276, 94),
-                 group("familiar_anchor", 323, 128, 1, 1, hidden=True),
-                 panel("frame", 0, 0, 276, 94, 26),
-                 label("text_id", 23, 7, 165, 22, "", 16, "title", GOLD),
-                 label("", 193, 7, 47, 22, "Level", 12, color=MUTED),
-                 label("text_level", 238, 7, 27, 22, "", 14),
-                 *health_layers(41, 38, 146, 13), bar("Progress_HP", 41, 38, 146, 13, "health"),
-                 bar("Progress_MSP", 41, 64, 146, 13, "mana"),
-                 label("", 13, 32, 27, 24, "HP", 12), label("", 13, 58, 27, 24, "MP", 12),
-                 label("Text_HP", 191, 31, 75, 25, "", 13, align="centre"),
-                 label("Text_MSP", 191, 57, 75, 25, "", 13, align="centre"),
+                     dict(control("btn_maximize", 261, 4, 57, 26, "Mini"), tooltip={"literal":"Minimap  [N]"}))
+    return group("hp_bar", 0, 0, 324, 121, group("area_HPBar", 0, 0, 276, 80),
+                 group("familiar_anchor", 323, 114, 1, 1, hidden=True),
+                 trim("vitals", id="frame"),
+                 label("text_id", 13, 2, 175, 22, "", 16, "title", GOLD),
+                 label("", 193, 2, 47, 22, "Level", 12, color=MUTED),
+                 label("text_level", 238, 2, 27, 22, "", 14),
+                 *health_layers(41, 32, 146, 13), bar("Progress_HP", 41, 32, 146, 13, "health"),
+                 bar("Progress_MSP", 41, 56, 146, 13, "mana"),
+                 label("", 13, 26, 27, 24, "HP", 12), label("", 13, 50, 27, 24, "MP", 12),
+                 label("Text_HP", 191, 25, 75, 25, "", 13, align="centre"),
+                 label("Text_MSP", 191, 49, 75, 25, "", 13, align="centre"),
                  dict(img("header_band", 0, 0, 14, 14, id="img_mail_normal"), hidden=True),
                  dict(img("header_band", 0, 0, 14, 14, id="img_mail_on"), hidden=True), location,
-                 group("war_clock_anchor", 0, 128, 1, 7))
+                 group("war_clock_anchor", 0, 114, 1, 7))
+
+
+def log_button(id, x, y, w, h, text, toggle=False):
+    button = control(id, x, y, w, h, text, toggle=toggle, caption_size=10)
+    # Keep the raised hover and disabled faces for feedback.
+    button["children"][:2] = [trim("tab", width=w, height=h),
+                              trim("chosen", width=w, height=h, role=1)]
+    return button
 
 
 def messages(chat):
-    # One pair along the bottom of the 1024 px play area, clear of the travel bar.
-    w, h = (404 if chat else 258), 216
+    # Keep the two logs together above the centred hotkeys and XP gauge.
+    w, h = (404 if chat else 258), 184
     base = "base_chat" if chat else "base_msgwnd"
     lock = "btn_chat_lock" if chat else "btn_msgwnd_lock"
     output = label("text0" if chat else "text_message", 24 if chat else 6, 4, w-30, h-32, "", 7.5, "chat")  # 10 px at 96 dpi
@@ -39,20 +47,20 @@ def messages(chat):
     strip = h-24
     controls = [group("base_area", 0, 0, w, strip, img("veil", 0, 0, w, strip, id="glass")), output,
                 scroll("scroll", 2 if chat else w-20, 4, 18, h-32, True),
-                group(base, 0, strip, w, 24, img("header_band", 0, 0, w, 24, id="handle")),
+                group(base, 0, strip, w, 24, trim("strip", width=w, id="handle")),
                 img("separator", w-17 if chat else 0, 0, 17, 11, id="img_sizechange")]
     if chat:
         x = 3
         for key, caption, width in (("all", "All", 38), ("say", "Local", 49), ("shout", "Shout", 53),
                                     ("whisper", "Whisper", 59), ("nation", "Nation", 55)):
-            controls.append(control("tab_"+key, x, strip+2, width, 20, caption, toggle=True, caption_size=10))
+            controls.append(log_button("tab_"+key, x, strip+2, width, 20, caption, toggle=True))
             x += width+1
-        controls.append(control("btn_filter", 265, strip+2, 48, 20, "Filter", caption_size=10))
+        controls.append(log_button("btn_filter", 265, strip+2, 48, 20, "Filter"))
     else:
         controls.append(label("activity", 9, strip, 105, 24, "Activity", 11, "ui", GOLD))
     controls.append(group("base_option", w-88, strip, 88, 24,
-                          control(lock, 0, 2, 42, 20, "Lock", toggle=True, caption_size=10),
-                          control("btn_option", 43, 2, 42, 20, "View", caption_size=10)))
+                          log_button(lock, 0, 2, 42, 20, "Lock", toggle=True),
+                          log_button("btn_option", 43, 2, 42, 20, "View")))
     if chat:
         # HUD-108 shows the editor only on focus. Cover the channel strip while typing.
         controls.extend([node("entry", "edit0", 1, strip, w-2, 24,
@@ -63,7 +71,7 @@ def messages(chat):
                                  for i,key in enumerate(("say","shout","whisper","nation","gm","system"))], hidden=True)])
     # LAY-041 scales these adjacent windows with the screen, preserving
     # the font size so larger viewports fit more history.
-    return group("chat" if chat else "info_box", 0 if chat else 404, 768-h, w, h, *controls)
+    return group("chat" if chat else "info_box", 0 if chat else 404, 696-h, w, h, *controls)
 
 
 def field_notice(style, mark):
@@ -94,9 +102,9 @@ def event_content():
 
 
 def windows():
-    target = group("target_bar", 0, 0, 344, 66, panel("frame", 0, 0, 344, 66, 24),
-                   label("text_target", 22, 7, 268, 25, "", 14, "title", GOLD),
-                   label("text_level", 295, 7, 33, 25, "", 13, align="right"),
+    target = group("target_bar", 0, 0, 344, 66, trim("target", id="frame"),
+                   label("text_target", 18, 7, 308, 25, "", 14, "title", GOLD, "centre"),
+                   dict(label("text_level", 295, 7, 33, 25, "", 13, align="right"), hidden=True),
                    *health_layers(18, 40, 308, 11), bar("pro_target", 18, 40, 308, 11, "health"))
     notice = group("top_notice", 0, 0, 480, 38, img("separator", 0, 32, 236, 4, id="img_left"),
                    img("separator", 236, 32, 244, 4, id="img_right"),

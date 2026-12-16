@@ -10,6 +10,26 @@ def publish(source, write, props):
     # after applying the Vale's replacements to its tables and profile.
     outputs = {}
     compile_vale(source,outputs.__setitem__,props)
+    # The raised orbit is the entry view. Keep the usual zoom and pitch ranges.
+    outputs['profile/controls/controls.toml'] += (
+        '\n\n[camera.orbit]\ndistance_start = 8.5\npitch_start = 0.53')
+    # The compact field has direct shortcuts. Retain the travel desk, commands
+    # and exit menu on the keyboard when their three labels leave the HUD.
+    actions = (('window_open','status'), ('window','inventory'), ('window','skills'),
+               ('window','helper'), ('window','world_map'), ('server','board'),
+               ('window','settings'))
+    buttons = ['[taskbar]\nexp_overlap = 0']
+    for i,(action,window) in enumerate(actions):
+        buttons.append('[[taskbar.buttons]]\n'+props(dict(control=f'btn_{i:02d}',action=action,arg=window)))
+    hud = outputs['profile/hud.toml'].replace('zoom = 2.5','zoom = 4.0\nstart_visible = true')
+    start, end = hud.index('[windows.task_bar.ids]'), hud.index('[minimap]')
+    outputs['profile/hud.toml'] = hud[:start]+'\n\n'.join(buttons)+'\n\n'+hud[end:]
+    for name,key in (('helper','KeyJ'), ('party_board','KeyP'), ('command_list','KeyL'),
+                     ('task_bar_sub','KeyV'), ('exit_menu','F10')):
+        outputs['profile/controls/bindings.toml'] += (
+            '\n\n[[bind]]\n'+props(dict(action='window:'+name, keys=[key])))
+    outputs['profile/controls/bindings.toml'] += (
+        '\n\n[[bind]]\n'+props(dict(action='hud.minimap',keys=['KeyN'])))
     story = {
         'banks', 'canyon', 'chalk', 'commission', 'copper', 'fen', 'ferry',
         'hushsalt', 'mere', 'npc', 'quay', 'quest', 'terrace', 'travel', 'weir', 'zone',
@@ -58,8 +78,8 @@ def compile_vale(source, write, props):
     def table(name,records):
         write(f'tables/{name}.toml','\n\n'.join('[[row]]\n'+props(r) for r in records))
 
-    def edit(path, replacements):
-        text = (source/path).read_text()
+    def edit(path, replacements, *, body=None):
+        text = (source/path).read_text() if body is None else body
         for before,after in replacements.items():
             assert before in text, (path,before)
             text = text.replace(before,after)
@@ -91,7 +111,7 @@ def compile_vale(source, write, props):
     zone = text('name','Twinlight Vale')
     chart = 'ui/twinlight/vale.ktx2'
     table('zones',[dict(id=1,name=zone,label=zone,minimap=chart,zone='zones/twinlight.cszone',
-                        environment='environment/reach.csenv',server='zones/twinlight.cszsrv',
+                        environment='environment/twinlight.csenv',server='zones/twinlight.cszsrv',
                         hostility=1,talk_other_nations=True,music_town=5)])
     lines('strings/en/nation.toml',{
         '"nation.n1.history"':'"The lake towns keep the watch for the Lunar Accord. In Bellrest they share the guard with their highland neighbours."',
@@ -134,13 +154,26 @@ def compile_vale(source, write, props):
         '["vale.tip","vale.travel"]\n\n'
         '[relation]\n'
         'neutral_types = [{ zones = [1], nations = [0], uses = ["name","target"], min_type = 200 }]\n\n'
+        '[target]\n'
+        'marker = "ui/twinlight/focus.glb"\n'
+        'ring_part = 0\n'
+        'marker_classes = [{ width = 3.1, height = 0.65, lift = 0.06 }]\n'
+        'colours = [{ when = "npc_enemy", colour = 0xffffaaa0 }, '
+        '{ when = "npc_neutral", colour = 0xff83efb0 }, '
+        '{ when = "player_ally", colour = 0xff89dfff }, '
+        '{ when = "player_enemy", colour = 0xffffaaa0 }]\n\n'
         '[plate]\n'
         'npc_colours = [{ when = "npc_enemy", colour = 0xffff8080 }, '
         '{ when = "npc_neutral", colour = 0xff83efb0 }]')})
     text('tip','Talk to Lio below the bell tower. The guard captain is by the red pennants.')
     text('travel','Glasswater lies west, the Crown Elm east and Split Crown north.')
     table('helper_messages',[dict(rows('helper_messages')[2],text='vale.tip')])
-    table('tips',[dict(id=1,title=zone,lines=['vale.tip','vale.travel'],levels=[1,10],experience=[0,4294967295])])
+    # BLC-032 also checks tips on XP gain. Wait for the first field contract
+    # so the lesson never appears underneath the preceding reward window.
+    table('tips',[dict(id=2,title='vale.q2.title',
+                       lines=[text('moths','Find the moths northwest of Bellrest.'),
+                              text('select','Press Z to select one and R to start combat.')],
+                       levels=[1,10],experience=[0,4294967295],quest=dict(quest=2,status='active'))])
     # The short guide and its journal tree share six pages. Keep these keys
     # stable for the existing commands and render each window's line breaks.
     guide = {
@@ -178,7 +211,7 @@ def compile_vale(source, write, props):
         body.append('[[moves]]\n'+props(dict(move,path=tracks[move['to']])))
     write('profile/front/scenes/twinlight.toml','\n\n'.join(body))
 
-    labels = {i:f"{name}, {job.lower()}" for i,(name,job,_,_) in RESIDENTS.items()}
+    labels = {i:f"[{job.title()}] {name}" for i,(name,job,_,_) in RESIDENTS.items()}
     labels.update({302:'Waxwing moth',301:'Reed skipper',305:'Bellcap crawler',304:'Reedbank boar',
                    306:'Scree ram',307:'Hushback',308:'Pool drake'})
     # Service choices do not require a particular nation or quest state.
@@ -197,6 +230,8 @@ def compile_vale(source, write, props):
     table('shops',rows('shops')[:2])
     table('shop_items',[r for r in rows('shop_items') if r['shop'] in (1,2) and r['item']==400])
     levels = {302:1,301:2,305:5,304:6,306:8,307:10,308:9}
+    for i,level in levels.items():
+        labels[i] += f" ({level})"
     companions = {r['template'] for r in rows('companion_kinds')}
     templates = [r for r in rows('npc_templates') if r['id'] in companions]
     templates.extend(dict(r,name=text(f'actor{i}',labels[i]),level=levels.get(i,1))
@@ -259,16 +294,85 @@ def compile_vale(source, write, props):
             piece = ('coat','leggings')[part%2]
             item.update(name=text(f'kit{i}',f'{name} {piece}'),level_min=5,grade=1,
                         defence=9-(job!=0)-part%2,price=17-part%2,durability_max=60)
-    table('items',goods)
+    # Apply Orin's level-five conversion before selecting the Vale stock.
+    # The retired services upgrade equipment from the later campaigns.
+    stock = [r for r in goods if r.get('level_min',0)<=10]
+    models = {r['model'] for r in stock if r.get('model')}
+    models.update(r['plug_model'] for r in rows('clan_cloaks') if r.get('plug_model'))
+    table('items',stock)
+    table('item_looks',[r for r in rows('item_looks') if r['model'] in models])
+    services = [r for r in rows('item_services') if r['key'] in ('temper','hatch')]
+    keep = {r['id'] for r in services}
+    table('item_services',services)
+    table('service_recipes',[r for r in rows('service_recipes') if r['service'] in keep])
+    # Vale uses direct item numbers, so its seven finds have explicit rarity
+    # bands. A crafted outfit carries its grade. The same title is used in
+    # the bag, bundle, merchant and equipment views.
+    colours = (
+        ('number = 416',0xffffce68),                 # the final encounter
+        ('number in [415,417] | grade >= 3',0xff81caff),
+        ('number in [410,413,414] | grade >= 1',0xff86edb0),
+        ('default',0xfffffbee),
+    )
+    palette = ', '.join('{ when = "' + key + '", colour = ' + hex(rgb) + ' }' for key,rgb in colours)
+    title = '{ text = "{name}", style = "title" }'
+    # Filter the matching window sections along with the service rows.
+    keep_sections = {f"[iwn.services.{r['key']}]" for r in services}
+    path = 'profile/ui/items.toml'
+    sections = (source/path).read_text().strip().split('\n\n')
+    sections = [part for part in sections if not part.startswith('[iwn.services.')
+                or part.splitlines()[0] in keep_sections]
+    edit(path,{
+        title:title[:-2]+', colours = ['+palette+'] }',
+        '[iwn.shop]':'[iwn.loot]\nnotice_item_colour = true\n\n[iwn.shop]',
+    }, body='\n\n'.join(sections))
+    # Server pickup events use fixed string IDs, including the solo receiver.
+    messages = read('strings/en/items.toml')
+    messages.update({
+        'items.loot.self':'Picked up {item} × {count}.',
+        'items.loot.notice':'{taker} collected {item} × {count} for {receiver}.',
+        'items.loot.notice_money':'{receiver} gained {count:int:grouped} copper.',
+    })
+    write('strings/en/items.toml','\n'.join(
+        json.dumps(k)+' = '+json.dumps(v,ensure_ascii=False) for k,v in sorted(messages.items())))
+    effects = rows('effects')
+    for effect in effects:
+        if effect['id'] in (1301,1302,1303):
+            effect['effect'] = effect['effect'].replace('/sedge/','/twinlight/')
+    effects.append(dict(id=1304,label='vale-level',effect='fx/twinlight/level.cseffect',sound=2421))
+    table('effects',effects)
+    write('profile/effects.toml',(source/'profile/effects.toml').read_text().rstrip()
+          +'\n\n[events.level_up]\nids = [1304]\nchoice = "first"')
     sites = {i:(x,z) for i,(_,_,x,z) in RESIDENTS.items()}
     sites.update({i:v[0] for i,v in CAMPS.items()})
     sites[305],sites[306] = CAMPS[305][2],CAMPS[306][1]
+    # Each caption describes the marked site, even for a creature with
+    # several camps. Give directions from a landmark visible on the map.
+    directions = {
+        201: 'Walk west from the well to the market stalls. Look for the stall just north of the road.',
+        202: 'Follow the red pennants northeast from the bell tower. Hold W to move and turn with A or D.',
+        203: 'Take the east road out of the square. Look for the forge on your right.',
+        204: 'Go southwest from the well to the cottage on the edge of the square.',
+        205: 'Look just north of the bell tower, near the middle of the square. Right-click Lio to talk.',
+        206: 'Head southeast from the bell tower to the inn. Enna can store your spare items.',
+        207: 'Cross the market to the northwest corner of Bellrest. Look for the green cottage.',
+        217: 'Follow the red pennants past Tavi. Continue northeast to the awning by the path.',
+        301: 'Take the west road toward Glasswater. Turn south at the edge of Bellrest.',
+        302: 'Leave Bellrest by the west road. Look for moths on the green north of the road.',
+        304: 'Look between the two loops southeast of Bellrest for the white pear blossoms.',
+        305: 'Take the east road toward the Crown Elm. Cross the inner loop and look north of the road.',
+        306: 'Take the outer loop northwest. Look for the clearing above the bend, west of Split Crown.',
+        307: 'Follow the north road past both loops to the gap in the ridge at Split Crown.',
+        308: 'Take the outer loop northeast and look for the clearing beyond the bend.',
+    }
+    assert directions.keys() == sites.keys()
     finds,locations = [],[]
     for tid,(x,z) in sites.items():
         kind = 'npc' if tid in RESIDENTS else 'monster'
         title = f'vale.actor{tid}'
         finds.append(dict(id=tid,page=2,kind=kind,name=title,x=x,z=z))
-        locations.append(dict(id=tid,template=tid,kind=kind,name=title,description=title,caption=title,
+        locations.append(dict(id=tid,template=tid,kind=kind,name=title,description=title,
+                              caption=text(f'directions{tid}',directions[tid]),
                               portrait=0,zone=1,map_mark=kind=='npc',points=[dict(nation=0,x=x,z=z)],show_point=True))
     table('world_map_finds',finds)
     table('quest_locations',locations)
@@ -364,6 +468,7 @@ def compile_vale(source, write, props):
             continue
         sounds.append(sound)
     sounds.append(dict(id=2420,asset='music/twinlight/two-pulls.opus',kind='music',max_instances=0))
+    sounds.append(dict(id=2421,asset='sound/twinlight/level.opus',kind='positional',max_instances=3))
     table('sound',sounds)
     first = text('lake','The first note drifts over Glasswater.')
     second = text('ridge','The second comes back from Split Crown. Bellrest wakes.')

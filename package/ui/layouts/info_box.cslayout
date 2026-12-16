@@ -4,17 +4,17 @@ design_size = [1024, 768]
 [root]
 kind = "window"
 id = "info_box"
-rect = [404, 552, 662, 768]
+rect = [404, 512, 662, 696]
 
 [[root.children]]
 kind = "window"
 id = "base_area"
-rect = [0, 0, 258, 192]
+rect = [0, 0, 258, 160]
 
 [[root.children.children]]
 kind = "image"
 id = "glass"
-rect = [0, 0, 258, 192]
+rect = [0, 0, 258, 160]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [98, 462, 106, 470]
@@ -22,7 +22,7 @@ uv = [98, 462, 106, 470]
 [[root.children]]
 kind = "text"
 id = "text_message"
-rect = [6, 4, 234, 188]
+rect = [6, 4, 234, 156]
 font = { role = "chat", size = 7.5, bold = true }
 text = { literal = "" }
 colour = 4294966254
@@ -33,7 +33,7 @@ single_line = false
 [[root.children]]
 kind = "scrollbar"
 id = "scroll"
-rect = [238, 4, 256, 188]
+rect = [238, 4, 256, 156]
 vertical = true
 
 [[root.children.children]]
@@ -77,7 +77,7 @@ uv = [134, 440, 152, 458]
 [[root.children.children]]
 kind = "button"
 id = "end"
-rect = [0, 166, 18, 184]
+rect = [0, 134, 18, 152]
 mode = "push"
 role = 1
 
@@ -116,13 +116,13 @@ uv = [222, 440, 240, 458]
 [[root.children.children]]
 kind = "slider"
 id = "position"
-rect = [0, 18, 18, 166]
+rect = [0, 18, 18, 134]
 vertical = true
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 18, 148]
+rect = [0, 0, 18, 116]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [742, 2, 750, 94]
@@ -138,15 +138,15 @@ uv = [420, 440, 435, 458]
 [[root.children]]
 kind = "window"
 id = "base_msgwnd"
-rect = [0, 192, 258, 216]
+rect = [0, 160, 258, 184]
 
 [[root.children.children]]
 kind = "image"
 id = "handle"
 rect = [0, 0, 258, 24]
 role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [394, 214, 554, 262]
+texture = "ui/twinlight/field-trim.ktx2"
+uv = [4, 326, 206, 350]
 
 [[root.children]]
 kind = "image"
@@ -159,7 +159,7 @@ uv = [110, 462, 262, 469]
 [[root.children]]
 kind = "text"
 id = "activity"
-rect = [9, 192, 114, 216]
+rect = [9, 160, 114, 184]
 font = { role = "ui", size = 11 }
 text = { literal = "Activity" }
 colour = 4294956683
@@ -170,7 +170,7 @@ single_line = true
 [[root.children]]
 kind = "window"
 id = "base_option"
-rect = [170, 192, 258, 216]
+rect = [170, 160, 258, 184]
 
 [[root.children.children]]
 kind = "button"
@@ -183,16 +183,16 @@ kind = "image"
 id = ""
 rect = [0, 0, 42, 20]
 role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [90, 288, 228, 324]
+texture = "ui/twinlight/field-trim.ktx2"
+uv = [294, 326, 342, 346]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 42, 20]
 role = 1
-texture = "ui/skin/night-brass.ktx2"
-uv = [232, 288, 370, 324]
+texture = "ui/twinlight/field-trim.ktx2"
+uv = [350, 326, 398, 346]
 
 [[root.children.children.children]]
 kind = "image"
@@ -232,16 +232,16 @@ kind = "image"
 id = ""
 rect = [0, 0, 42, 20]
 role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [90, 288, 228, 324]
+texture = "ui/twinlight/field-trim.ktx2"
+uv = [294, 326, 342, 346]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
 rect = [0, 0, 42, 20]
 role = 1
-texture = "ui/skin/night-brass.ktx2"
-uv = [232, 288, 370, 324]
+texture = "ui/twinlight/field-trim.ktx2"
+uv = [350, 326, 398, 346]
 
 [[root.children.children.children]]
 kind = "image"

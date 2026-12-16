@@ -73,7 +73,17 @@ def atlas(residents):
     for key in ('image','hover_image'):
         with Image.open((P/style[key]).with_suffix('.png')) as art:
             assert art.mode=='RGBA' and art.size==(16,16) and art.getbbox()
-    marked = {r['template']:r for r in rows('quest_locations') if r.get('map_mark')}
+    locations = rows('quest_locations')
+    labels = read('strings/en/vale.toml')
+    # A name identifies the destination. The second text box gives directions.
+    for r in locations:
+        hint = labels[r['caption']].strip()
+        assert hint and hint != labels[r['description']] and hint != labels[r['name']], r
+    assert len({labels[r['caption']] for r in locations}) == len(locations)
+    bindings = {r['action']: r['keys'] for r in read('profile/controls/bindings.toml')['bind']}
+    for action, key in [('move_forward','KeyW'), ('turn_left','KeyA'), ('turn_right','KeyD')]:
+        assert key in bindings[action], 'Check the movement instructions for Tavi'
+    marked = {r['template']:r for r in locations if r.get('map_mark')}
     assert marked.keys()==residents.keys()
     restored = read('profile/ui.toml')['hide_all']['restore']
     assert not any(row['window']=='war_timer' for row in restored)
@@ -82,6 +92,15 @@ def atlas(residents):
     chart = read('ui/layouts/world_map.cslayout')['root']
     field, = (r for r in chart['children'] if r['id']=='field')
     area, = (r for r in field['children'] if r['id']=='ground')
+    # HUD, contract directions and the full atlas must use the same artwork.
+    zone, = rows('zones')
+    guide, = rows('quest_maps')
+    art, = (r for r in field['children'] if r['id']=='chart')
+    assert guide['zones'] == page['minimap_zones'] == [zone['id']]
+    assert guide['area'] == page['world']
+    assert guide['image'] == zone['minimap'] == art['texture']
+    with Image.open((P/art['texture']).with_suffix('.png')) as image:
+        assert art['uv'] == [0,0,*image.size]
     x0,z0,x1,z1 = area['rect']
     # Ensure the hit areas are disjoint at design size, before scaling.
     centres = []
@@ -139,7 +158,121 @@ def progression(race,job,quests,combat):
             assert xp<thresholds[q] and bag[415]==bag[416]==0
 
 
+def targeting():
+    from world import RESIDENTS
+    import json
+
+    labels = read("strings/en/vale.toml")
+    templates = by_id("npc_templates")
+    for i,(name,job,_,_) in RESIDENTS.items():
+        assert labels[templates[i]["name"]] == f"[{job.title()}] {name}"
+    for i in (301,302,304,305,306,307,308):
+        actor = templates[i]
+        assert labels[actor["name"]].endswith(f" ({actor['level']})")
+
+    # HUD-060 projects precisely four vertices. A second primitive or a
+    # tessellated disk would leave part of the mark floating over slopes.
+    target = read("profile/hud.toml")["target"]
+    raw = (P/target["marker"]).read_bytes()
+    size, = struct.unpack_from("<I",raw,12)
+    doc = json.loads(raw[20:20+size])
+    root, = doc["scenes"][doc["scene"]]["nodes"]
+    node = doc["nodes"][root]
+    assert "CS_shape" in node["extensions"]
+    index = node["children"][target["ring_part"]]
+    primitive, = doc["meshes"][doc["nodes"][index]["mesh"]]["primitives"]
+    assert doc["accessors"][primitive["attributes"]["POSITION"]]["count"] == 4
+    paint = doc["materials"][primitive["material"]]["extensions"]["CS_material"]
+    assert not paint["depth_write"] and paint["blend"]["src"] == "src_alpha"
+    with Image.open((P/paint["texture"]).with_suffix(".png")) as art:
+        assert art.mode == "RGBA" and art.size == (256,256)
+        assert art.getpixel((128,128))[3] == art.getpixel((0,0))[3] == 0
+        assert art.getpixel((128,22))[3] == 255
+
+
+def feedback():
+    import wave
+
+    titles = [line for line in read("profile/ui/items.toml")["tooltip"]["lines"]
+              if line.get("style") == "title"]
+    assert read("profile/ui/items.toml")["iwn"]["loot"]["notice_item_colour"]
+    messages = read("strings/en/items.toml")
+    for key in ("self", "notice", "notice_money"):
+        line = messages["items.loot." + key]
+        assert "{count" in line and ("{item}" in line) == (key != "notice_money")
+        if key != "self":
+            assert "{receiver}" in line
+    title, = titles
+    assert title["text"] == "{name}" and "when" not in title
+    palette = title["colours"]
+    assert palette[-1]["when"] == "default"
+    assert len({r["colour"] for r in palette}) == 4
+    assert all(r["colour"] >> 24 == 255 for r in palette)
+    assert {r["value"] for r in rows("drop_entries")} == {410,411,413,414,415,416,417}
+
+    tip, = rows("tips")
+    assert tip["quest"] == {"quest": 2, "status": "active"}
+    assert tip["title"] == by_id("quests")[2]["title"]
+    events = read("profile/effects.toml")["events"]
+    effects = by_id("effects")
+    def event(name):
+        key, = events[name]["ids"]
+        row = effects[key]
+        return row, read(row["effect"].removesuffix(".cseffect")+".effect.toml")
+
+    signs = set()
+    for state in ("available", "ready", "active"):
+        _,fx = event("quest_"+state)
+        part, = fx["part"]
+        assert fx["life"] == part["life"] == 0
+        assert part["kind"] == "billboard"
+        height = part["billboard"]["height"]
+        assert height >= .60 and part["offset"][1]-height/2 > 2.75
+        signs.add(part["frames"][0])
+    assert len(signs) == 3
+
+    row,fx = event("level_up")
+    assert {p["kind"] for p in fx["part"]} == {"billboard", "ground"}
+    assert all(p["start_time"]+p["life"] <= fx["life"] for p in fx["part"])
+    ring = next(p for p in fx["part"] if p["kind"] == "ground")
+    with Image.open((P/ring["frames"][0]).with_suffix(".png")) as image:
+        coverage = np.count_nonzero(np.asarray(image.getchannel("A"))) / (image.width*image.height)
+        assert .10 < coverage < .50, "Keep the expanding ring hollow"
+    sample = by_id("sound")[row["sound"]]
+    assert sample["kind"] == "positional"
+    with wave.open(str((P/sample["asset"]).with_suffix(".wav"))) as w:
+        assert (w.getframerate(), w.getnchannels(), w.getsampwidth()) == (48000, 1, 2)
+        pcm = np.frombuffer(w.readframes(w.getnframes()),"<i2").astype(float)
+        assert pcm[0] == pcm[-1] == 0 and 16000 < abs(pcm).max() < 31000
+        assert 1 < len(pcm)/48000 <= fx["life"]
+
+
 def check_catalogue():
+    targeting()
+    feedback()
+    stock = rows('items')
+    assert all(r.get('level_min',0)<=10 for r in stock)
+    services = by_id('item_services')
+    assert {r['key'] for r in services.values()} == {'temper','hatch'}
+    assert set(read('profile/ui/items.toml')['iwn']['services']) == {r['key'] for r in services.values()}
+    assert {r['service'] for r in rows('service_recipes')} == set(services)
+    models = {r['model'] for r in stock if r.get('model')}
+    models.update(r['plug_model'] for r in rows('clan_cloaks') if r.get('plug_model'))
+    appearances = rows('item_looks')
+    assert models == {r['model'] for r in appearances}
+    # Each upper and lower garment has a wearable preview for its body.
+    garments = {r['part'] for r in appearances if 'part' in r}
+    previews = set()
+    for view in (P/'chr').rglob('worn.cschr'):
+        parts = read(view)['parts']
+        for slot in ('upper','lower'):
+            path = view.parent / (slot + '.part.glb')
+            assert path.is_file() and P/parts[slot] == path, view
+            previews.add(parts[slot])
+    assert garments == previews, garments ^ previews
+    for r in stock:
+        if 'icon' in r:
+            assert (P/Path(r['icon']).with_suffix('.png')).is_file()
     looks = by_id('looks')
     template_looks = {r['look'] for r in rows('npc_templates')+rows('forms')}
     assert set(looks)==template_looks|{r['looks'] for r in rows('races')}
@@ -151,6 +284,19 @@ def check_catalogue():
     assert required=={f.relative_to(P).as_posix() for f in (P/'npc').rglob('*.cschr')}
     scene = read('zones/twinlight.zone.toml')
     soundscape(scene)
+    # Check the active sky, weather and water against the source catalogue.
+    zone, = rows('zones')
+    env = read(zone['environment'])
+    sky, weather = env['sky'], env['weather']
+    textures = {sky[k] for k in ('sun_disc','sun_glow','sun_flare','moon')}
+    textures.update(sky['clouds'], weather['petal_textures'])
+    textures.add(weather['snow_texture'])
+    terrain = read(Path(scene['terrain']).with_suffix('.terrain.toml'))
+    textures.update(pool['texture'] for pool in terrain['water'])
+    expected = {Path(zone['environment'])} | {Path(t).with_suffix('.png') for t in textures}
+    actual = {f.relative_to(P) for f in (P/'environment').rglob('*')
+              if f.is_file() and f.name!='provenance.toml'}
+    assert expected == actual, sorted(actual ^ expected)
     placed = {o['shape'] for o in scene['objects']}
     # Runtime bundles and player stalls can appear anywhere on the walk.
     spawned = {read('profile/items.toml')['ground']['model']}

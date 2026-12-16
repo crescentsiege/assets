@@ -21,6 +21,9 @@ area_kinds = [
 [iwn.count_dialog]
 above = 80
 
+[iwn.loot]
+notice_item_colour = true
+
 [iwn.shop]
 buy_count_start = 1
 
@@ -34,9 +37,6 @@ needs_target = [{ role = 1, text = "quay.stage_familiar" }]
 level_from = { role = 1, column = "level_min", text = "quay.transform.level" }
 confirms = [{ when = "number = 708", text = "quay.transform.confirm" }, { when = "number = 707", text = "quay.rename.confirm" }, { when = "number = 700", text = "quay.hatch.confirm" }]
 final_name = true
-
-[iwn.services.outlet_proof]
-cells = [{ role = 0, controls = ["target_0"] }, { role = 1, controls = ["ferrule_0"] }]
 
 [iwn.status]
 tabs = [{ control = "btn_page", window = "status_page" }, { control = "btn_clan", window = "clan" }, { control = "btn_friends", window = "friends" }]
@@ -63,7 +63,7 @@ raise = [
 
 [tooltip]
 lines = [
-  { text = "{name}", style = "title" },
+  { text = "{name}", style = "title", colours = [{ when = "number = 416", colour = 0xffffce68 }, { when = "number in [415,417] | grade >= 3", colour = 0xff81caff }, { when = "number in [410,413,414] | grade >= 1", colour = 0xff86edb0 }, { when = "default", colour = 0xfffffbee }] },
   { when = "attack > 0", text = "Attack   {attack}", align = "left" },
   { when = "defence > 0", text = "Defence   {defence}", align = "left" },
   { when = "weight > 0", text = "Weight   {weight}", align = "left" },
@@ -78,9 +78,3 @@ bold = true
 [tooltip.styles.body]
 size = 14
 bold = false
-
-[iwn.services.scute_binding]
-cells = [{ role = 0, controls = ["target_0"] }, { role = 1, controls = ["ferrule_0"] }]
-
-[iwn.services.choir_inlay]
-cells = [{ role = 0, controls = ["target_0"] }, { role = 1, controls = ["ferrule_0"] }]

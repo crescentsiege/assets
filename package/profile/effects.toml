@@ -12,3 +12,7 @@ choice = "first"
 [events.quest_ready]
 ids = [1303]
 choice = "first"
+
+[events.level_up]
+ids = [1304]
+choice = "first"

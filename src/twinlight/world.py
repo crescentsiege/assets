@@ -198,7 +198,40 @@ def build():
                 add(rng.choice(blooms),x,z,rng.uniform(.7,1.35),rng.randrange(360),.02)
     orchard.scatter(add,walk,pear,blooms,CAMPS)
     headlands.build(add,ground)
+    verge(add,walk,blooms)
     finish(objects,walk,soil)
+
+
+def verge(add, walk, blooms):
+    # Follow both shoulders in clumps, leaving every lane and stopping
+    # place clear. Only decorative meshes, so the walk grid stays identical.
+    rng = random.Random(SEED+29)
+    grasses = ["decor/banks/"+name for name in ("broom-grass","field-oats","fan-sedge",
+                                                "ochre-panicle","hare-foot")]
+    forbidden = np.asarray(land.roads(-1))>0
+    places = [(x,z) for _,_,x,z in RESIDENTS.values()]
+    for path in land.ROADS + land.LANES:
+        points = []
+        for (x,z),(u,v) in zip(path,path[1:]):
+            n = max(abs(x-u),abs(z-v))
+            points.extend((x+(u-x)*i/n,z+(v-z)*i/n) for i in range(n))
+        for i in range(rng.randrange(6),len(points)-1,6):
+            x,z = points[i]
+            dx,dz = points[i+1][0]-x,points[i+1][1]-z
+            distance = math.hypot(dx,dz)
+            side = rng.choice((-1,1))*rng.uniform(4.7,7.4)
+            if path in land.LANES:
+                side *= .68
+            u,v = x-dz*side/distance,z+dx*side/distance
+            bloom = rng.choice(blooms)
+            for j in range(rng.randrange(2,5)):
+                a,b = u+rng.uniform(-1.5,1.5),v+rng.uniform(-1.5,1.5)
+                if not walk[int(b),int(a)] or forbidden[round(b),round(a)]:
+                    continue
+                if any(math.hypot(a-p,b-q)<2 for p,q in places):
+                    continue
+                shape = bloom if j==1 else rng.choice(grasses)
+                add(shape,a,b,rng.uniform(.61,1.14),rng.randrange(360),.036)
 
 
 def finish(objects,walk,soil):

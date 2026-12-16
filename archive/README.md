@@ -23,9 +23,17 @@ The two instances used one `match-court` map and walk mask. The twelve server re
 
 ## Reuse and checks
 
+The maps and story illustrations for the former campaign live in `package/ui/` here. Find them by the minimap in each zone row, the image in each quest map and the backdrop in each story scene. Shared folders still have live item icons or map controls. Where one wildcard covers both halves, the live provenance file applies to the combined folder.
+
+The original item, appearance and upgrade tables remain under `package/tables/` here. The icons for equipment above level ten are in `package/ui/icons/`. The river patrol set shares its manifest with the Vale because Orin still gives out its fitted clothing.
+
+The nine original environment files, the three standards and 23 water textures are in `package/environment/` here. The archive overlay uses the live package’s shared sky textures, transparent weather tile and lake water. The archived water provenance covers that combined directory.
+
 Start with `package/tables/zones.toml` here. Each row links the scene, server record and environment. The terrain descriptor points to the elevation samples, painted material transitions and distant colour. The server record specifies the walk grid, arrivals, events and spawns. Follow the template IDs into the NPC, quest and shop tables. The old profile retains nation starts, camera cuts, contest settings and campaign rules.
 
 The earlier maps’ dedicated prop and terrain folders live under `archive/package/obj/` and `archive/package/terrain/` with their original provenance. Shared models, eight prop texture sheets, sound, fonts and tiles remain in the live package. The music folder holds the earlier scores. The former field recordings and loops are in `archive/package/sound/ambience/`. The Vale uses the four Reach loops and the weather pair. In shared folders the original provenance may cover files on both sides of the move. Reconstruct the two halves together to run their original generators. The Vale samples object families in their original order to keep placements stable.
+
+The 160 later outfits are in `wardrobe/chr/` here. Each folder keeps its textures, meshes, previews and provenance together. For the Vale viewing distances, copy the contents of `wardrobe/` over the live package in a separate checkout. For the former campaign, overlay the archived `package/` last. Its original character descriptors restore the earlier viewing distances. The archive check compares all 240 pairs of descriptors and checks the reconstructed campaign.
 
 The unused resident and creature looks are in `archive/package/npc/`. The former quest text, destination names and guide entries remain under `archive/package/strings/en/`. The overlay restores their tables, animation bindings and NPC budgets together.
 

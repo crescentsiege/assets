@@ -1,6 +1,6 @@
 """The field atlas and minimap share the same three objective indices."""
 CHARTS = ((2, 1, "Twinlight Vale", 1024),)
-from layouts import group, panel, label, img, node, control, inset, entry, scroll, GOLD
+from layouts import group, panel, label, img, node, control, inset, entry, scroll, GOLD, trim
 
 CHART = "ui/twinlight/vale.ktx2"
 FORTS = ((5,"Reedcut",132),(0,"Crown",256),(6,"Kiln",380))
@@ -32,19 +32,25 @@ def totals(x,y,width):
 
 
 def minimap():
-    size=204
-    map_group=group("Group_MiniMap",12,43,size,size,
-                    node("image","Img_MiniMap",0,0,size,size,texture=CHART,uv=[0,0,1024,1024]),
-                    node("image","Img_MiniMapBackground",0,0,size,size,texture="ui/front/owners.ktx2",uv=[0,0,1,1]),
-                    node("image","war_view",0,0,size,size,texture=CHART,uv=[0,0,1024,1024],hidden=True),
-                    overlay(size))
-    actions=group("Group_Toggle",0,0,228,378,control("btn_minimize",194,9,24,24,"−"),
-                  control("Btn_ZoomOut",12,249,27,25,"−"),control("Btn_ZoomIn",41,249,27,25,"+"),
-                  control("btn_globalmap",71,249,68,25,"Atlas") )
-    alpha=node("slider","scroll_alpha",132,276,79,17,[img("track_h",0,5,79,7),img("thumb_h",0,0,15,17,1)],vertical=False)
-    return group("minimap",782,14,228,378,panel("frame",0,0,228,378,28),
-                 label("str_zoneid",18,7,173,25,"",12,"title",GOLD),map_group,area("area_notes",12,43,size,size),actions,
-                 label("Text_Position",13,275,112,20,"",10),alpha,totals(17,298,194),notes_tip())
+    # Leave the first 38 pixels for the available-contract strip (WKC-050).
+    # A square inset and a side strip fit above the tracker even at 768 px.
+    size, w, h = 100, 302, 110
+    chart = group("Group_MiniMap", 5, 5, size, size,
+                  node("image", "Img_MiniMap", 0, 0, size, size, texture=CHART, uv=[0,0,1024,1024]),
+                  node("image", "Img_MiniMapBackground", 0, 0, size, size,
+                       texture="ui/front/owners.ktx2", uv=[0,0,1,1]))
+    actions = group("Group_Toggle", 0, 0, w, h,
+                    dict(control("btn_minimize", 269, 5, 26, 24, "−"), tooltip={"literal":"Hide minimap  [N]"}),
+                    control("Btn_ZoomOut", 114, 76, 32, 28, "−"),
+                    control("Btn_ZoomIn", 149, 76, 32, 28, "+"),
+                    dict(control("btn_globalmap", 187, 76, 108, 28, "Map  [M]"),
+                         tooltip={"literal":"Full map  [M]"}))
+    alpha = node("slider", "scroll_alpha", 208, 42, 86, 17,
+                 [img("track_h",0,5,86,7),img("thumb_h",0,0,15,17,1)],vertical=False)
+    return group("minimap", 716, 42, w, h, trim("map"),
+                 label("str_zoneid", 114, 5, 153, 25, "", 13, "title", GOLD),
+                 chart, area("area_notes", 5, 5, size, size), actions,
+                 label("Text_Position", 114, 35, 90, 28, "", 12), alpha, notes_tip())
 
 
 def world_map():

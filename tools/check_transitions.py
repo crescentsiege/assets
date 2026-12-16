@@ -176,9 +176,14 @@ def main(zone="reach"):
         local = tuple(map(int, cells[j, i]))
         pairs.update(combinations(sorted(set(pattern)), 2))
         ground_name=tiles[local[0]].stem
-        if "--clover-" in ground_name:
-            assert len(set(pattern)) == 1 and local[1] == 65535
-        assert ground_name.split("--clover-")[0] == names[min(pattern)]
+        if "--setts-" in ground_name:
+            assert zone == "twinlight" and len(set(pattern)) == 1
+            assert names[min(pattern)] == "pale-road" and local[1:3] == (65535, 0)
+            assert ground_name == f"pale-road--setts-{j%4}-{i%4}"
+        else:
+            if "--clover-" in ground_name:
+                assert len(set(pattern)) == 1 and local[1] == 65535
+            assert ground_name.split("--clover-")[0] == names[min(pattern)]
         for side in (0, 1):
             ends = border(*local, side)[[0, -1]]
             expected = np.stack(

@@ -4,12 +4,12 @@ design_size = [1024, 768]
 [root]
 kind = "window"
 id = "quest_reward"
-rect = [0, 0, 499, 364]
+rect = [0, 0, 362, 364]
 
 [[root.children]]
 kind = "window"
 id = "frame"
-rect = [0, 0, 499, 364]
+rect = [0, 0, 362, 364]
 
 [[root.children.children]]
 kind = "image"
@@ -21,14 +21,14 @@ uv = [214, 2, 258, 46]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [44, 0, 455, 44]
+rect = [44, 0, 318, 44]
 texture = "ui/skin/night-brass.ktx2"
 uv = [258, 2, 362, 46]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [455, 0, 499, 44]
+rect = [318, 0, 362, 44]
 texture = "ui/skin/night-brass.ktx2"
 uv = [362, 2, 406, 46]
 
@@ -42,14 +42,14 @@ uv = [214, 46, 258, 118]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [44, 44, 455, 320]
+rect = [44, 44, 318, 320]
 texture = "ui/skin/night-brass.ktx2"
 uv = [258, 46, 362, 118]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [455, 44, 499, 320]
+rect = [318, 44, 362, 320]
 texture = "ui/skin/night-brass.ktx2"
 uv = [362, 46, 406, 118]
 
@@ -63,21 +63,21 @@ uv = [214, 118, 258, 162]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [44, 320, 455, 364]
+rect = [44, 320, 318, 364]
 texture = "ui/skin/night-brass.ktx2"
 uv = [258, 118, 362, 162]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [455, 320, 499, 364]
+rect = [318, 320, 362, 364]
 texture = "ui/skin/night-brass.ktx2"
 uv = [362, 118, 406, 162]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [28, 54, 471, 61]
+rect = [28, 54, 334, 61]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [110, 462, 262, 469]
@@ -85,7 +85,7 @@ uv = [110, 462, 262, 469]
 [[root.children]]
 kind = "text"
 id = "heading"
-rect = [48, 11, 451, 44]
+rect = [48, 11, 314, 44]
 font = { role = "title", size = 20 }
 text = { literal = "Received" }
 colour = 4294956683
@@ -96,7 +96,7 @@ single_line = true
 [[root.children]]
 kind = "window"
 id = "group_0"
-rect = [27, 71, 474, 122]
+rect = [24, 71, 338, 122]
 
 [[root.children.children]]
 kind = "area"
@@ -115,7 +115,7 @@ uv = [654, 214, 696, 256]
 [[root.children.children]]
 kind = "text"
 id = "txt_first_0"
-rect = [57, 3, 361, 28]
+rect = [54, 3, 311, 28]
 font = { role = "ui", size = 12 }
 text = { literal = "" }
 colour = 4294966254
@@ -126,7 +126,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = "txt_second_0"
-rect = [57, 25, 403, 45]
+rect = [54, 25, 311, 45]
 font = { role = "ui", size = 12 }
 text = { literal = "" }
 colour = 4294966254
@@ -137,7 +137,7 @@ single_line = true
 [[root.children]]
 kind = "window"
 id = "group_1"
-rect = [27, 125, 474, 176]
+rect = [24, 125, 338, 176]
 
 [[root.children.children]]
 kind = "area"
@@ -156,7 +156,7 @@ uv = [654, 214, 696, 256]
 [[root.children.children]]
 kind = "text"
 id = "txt_first_1"
-rect = [57, 3, 361, 28]
+rect = [54, 3, 311, 28]
 font = { role = "ui", size = 12 }
 text = { literal = "" }
 colour = 4294966254
@@ -167,7 +167,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = "txt_second_1"
-rect = [57, 25, 403, 45]
+rect = [54, 25, 311, 45]
 font = { role = "ui", size = 12 }
 text = { literal = "" }
 colour = 4294966254
@@ -178,7 +178,7 @@ single_line = true
 [[root.children]]
 kind = "window"
 id = "group_2"
-rect = [27, 179, 474, 230]
+rect = [24, 179, 338, 230]
 
 [[root.children.children]]
 kind = "area"
@@ -197,7 +197,7 @@ uv = [654, 214, 696, 256]
 [[root.children.children]]
 kind = "text"
 id = "txt_first_2"
-rect = [57, 3, 361, 28]
+rect = [54, 3, 311, 28]
 font = { role = "ui", size = 12 }
 text = { literal = "" }
 colour = 4294966254
@@ -208,7 +208,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = "txt_second_2"
-rect = [57, 25, 403, 45]
+rect = [54, 25, 311, 45]
 font = { role = "ui", size = 12 }
 text = { literal = "" }
 colour = 4294966254
@@ -219,7 +219,7 @@ single_line = true
 [[root.children]]
 kind = "window"
 id = "group_3"
-rect = [27, 233, 474, 284]
+rect = [24, 233, 338, 284]
 
 [[root.children.children]]
 kind = "area"
@@ -238,7 +238,7 @@ uv = [654, 214, 696, 256]
 [[root.children.children]]
 kind = "text"
 id = "txt_first_3"
-rect = [57, 3, 361, 28]
+rect = [54, 3, 311, 28]
 font = { role = "ui", size = 12 }
 text = { literal = "" }
 colour = 4294966254
@@ -249,7 +249,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = "txt_second_3"
-rect = [57, 25, 403, 45]
+rect = [54, 25, 311, 45]
 font = { role = "ui", size = 12 }
 text = { literal = "" }
 colour = 4294966254
@@ -260,12 +260,12 @@ single_line = true
 [[root.children]]
 kind = "window"
 id = "group_bottom"
-rect = [28, 300, 472, 339]
+rect = [24, 300, 338, 339]
 
 [[root.children.children]]
 kind = "button"
 id = "btn_close"
-rect = [313, 0, 440, 31]
+rect = [187, 0, 314, 31]
 mode = "push"
 
 [[root.children.children.children]]

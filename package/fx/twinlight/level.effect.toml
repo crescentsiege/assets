@@ -1,0 +1,285 @@
+life = 2.15
+
+[[part]]
+kind = "ground"
+frames = ["fx/twinlight/peal.ktx2"]
+blend = ["src_alpha","one"]
+address = "clamp"
+start_time = 0
+life = 1.36
+fade_in = 0.1
+fade_out = 0.87
+[part.ground]
+size = [0.72,0.72]
+grow = [2.85,2.85]
+lift = 0.055
+
+[[part]]
+kind = "ground"
+frames = ["fx/twinlight/peal.ktx2"]
+blend = ["src_alpha","one"]
+address = "clamp"
+start_time = 0.36
+life = 1.36
+fade_in = 0.1
+fade_out = 0.87
+[part.ground]
+size = [0.72,0.72]
+grow = [2.85,2.85]
+lift = 0.055
+
+[[part]]
+kind = "billboard"
+frames = ["fx/twinlight/mote.ktx2"]
+blend = ["src_alpha","one"]
+address = "clamp"
+offset = [0.4400,0.16,0.0000]
+velocity = [0.3200,1.430,0.0000]
+start_time = 0.00
+life = 1.42
+fade_in = 0.12
+fade_out = 0.48
+[part.billboard]
+width = 0.55
+height = 0.78
+board_count = 1
+
+[[part]]
+kind = "billboard"
+frames = ["fx/twinlight/mote.ktx2"]
+blend = ["src_alpha","one"]
+address = "clamp"
+offset = [0.5451,0.16,0.2258]
+velocity = [0.2956,1.690,0.1225]
+start_time = 0.04
+life = 1.42
+fade_in = 0.12
+fade_out = 0.48
+[part.billboard]
+width = 0.55
+height = 0.78
+board_count = 1
+
+[[part]]
+kind = "billboard"
+frames = ["fx/twinlight/mote.ktx2"]
+blend = ["src_alpha","one"]
+address = "clamp"
+offset = [0.5233,0.16,0.5233]
+velocity = [0.2263,1.950,0.2263]
+start_time = 0.08
+life = 1.42
+fade_in = 0.12
+fade_out = 0.48
+[part.billboard]
+width = 0.55
+height = 0.78
+board_count = 1
+
+[[part]]
+kind = "billboard"
+frames = ["fx/twinlight/mote.ktx2"]
+blend = ["src_alpha","one"]
+address = "clamp"
+offset = [0.1684,0.16,0.4065]
+velocity = [0.1225,2.210,0.2956]
+start_time = 0.12
+life = 1.42
+fade_in = 0.12
+fade_out = 0.48
+[part.billboard]
+width = 0.55
+height = 0.78
+board_count = 1
+
+[[part]]
+kind = "billboard"
+frames = ["fx/twinlight/mote.ktx2"]
+blend = ["src_alpha","one"]
+address = "clamp"
+offset = [0.0000,0.16,0.5900]
+velocity = [0.0000,1.430,0.3200]
+start_time = 0.16
+life = 1.42
+fade_in = 0.12
+fade_out = 0.48
+[part.billboard]
+width = 0.55
+height = 0.78
+board_count = 1
+
+[[part]]
+kind = "billboard"
+frames = ["fx/twinlight/mote.ktx2"]
+blend = ["src_alpha","one"]
+address = "clamp"
+offset = [-0.2832,0.16,0.6837]
+velocity = [-0.1225,1.690,0.2956]
+start_time = 0.20
+life = 1.42
+fade_in = 0.12
+fade_out = 0.48
+[part.billboard]
+width = 0.55
+height = 0.78
+board_count = 1
+
+[[part]]
+kind = "billboard"
+frames = ["fx/twinlight/mote.ktx2"]
+blend = ["src_alpha","one"]
+address = "clamp"
+offset = [-0.3111,0.16,0.3111]
+velocity = [-0.2263,1.950,0.2263]
+start_time = 0.24
+life = 1.42
+fade_in = 0.12
+fade_out = 0.48
+[part.billboard]
+width = 0.55
+height = 0.78
+board_count = 1
+
+[[part]]
+kind = "billboard"
+frames = ["fx/twinlight/mote.ktx2"]
+blend = ["src_alpha","one"]
+address = "clamp"
+offset = [-0.5451,0.16,0.2258]
+velocity = [-0.2956,2.210,0.1225]
+start_time = 0.28
+life = 1.42
+fade_in = 0.12
+fade_out = 0.48
+[part.billboard]
+width = 0.55
+height = 0.78
+board_count = 1
+
+[[part]]
+kind = "billboard"
+frames = ["fx/twinlight/mote.ktx2"]
+blend = ["src_alpha","one"]
+address = "clamp"
+offset = [-0.7400,0.16,0.0000]
+velocity = [-0.3200,1.430,0.0000]
+start_time = 0.32
+life = 1.42
+fade_in = 0.12
+fade_out = 0.48
+[part.billboard]
+width = 0.55
+height = 0.78
+board_count = 1
+
+[[part]]
+kind = "billboard"
+frames = ["fx/twinlight/mote.ktx2"]
+blend = ["src_alpha","one"]
+address = "clamp"
+offset = [-0.4065,0.16,-0.1684]
+velocity = [-0.2956,1.690,-0.1225]
+start_time = 0.36
+life = 1.42
+fade_in = 0.12
+fade_out = 0.48
+[part.billboard]
+width = 0.55
+height = 0.78
+board_count = 1
+
+[[part]]
+kind = "billboard"
+frames = ["fx/twinlight/mote.ktx2"]
+blend = ["src_alpha","one"]
+address = "clamp"
+offset = [-0.4172,0.16,-0.4172]
+velocity = [-0.2263,1.950,-0.2263]
+start_time = 0.40
+life = 1.42
+fade_in = 0.12
+fade_out = 0.48
+[part.billboard]
+width = 0.55
+height = 0.78
+board_count = 1
+
+[[part]]
+kind = "billboard"
+frames = ["fx/twinlight/mote.ktx2"]
+blend = ["src_alpha","one"]
+address = "clamp"
+offset = [-0.2832,0.16,-0.6837]
+velocity = [-0.1225,2.210,-0.2956]
+start_time = 0.44
+life = 1.42
+fade_in = 0.12
+fade_out = 0.48
+[part.billboard]
+width = 0.55
+height = 0.78
+board_count = 1
+
+[[part]]
+kind = "billboard"
+frames = ["fx/twinlight/mote.ktx2"]
+blend = ["src_alpha","one"]
+address = "clamp"
+offset = [-0.0000,0.16,-0.4400]
+velocity = [-0.0000,1.430,-0.3200]
+start_time = 0.48
+life = 1.42
+fade_in = 0.12
+fade_out = 0.48
+[part.billboard]
+width = 0.55
+height = 0.78
+board_count = 1
+
+[[part]]
+kind = "billboard"
+frames = ["fx/twinlight/mote.ktx2"]
+blend = ["src_alpha","one"]
+address = "clamp"
+offset = [0.2258,0.16,-0.5451]
+velocity = [0.1225,1.690,-0.2956]
+start_time = 0.52
+life = 1.42
+fade_in = 0.12
+fade_out = 0.48
+[part.billboard]
+width = 0.55
+height = 0.78
+board_count = 1
+
+[[part]]
+kind = "billboard"
+frames = ["fx/twinlight/mote.ktx2"]
+blend = ["src_alpha","one"]
+address = "clamp"
+offset = [0.5233,0.16,-0.5233]
+velocity = [0.2263,1.950,-0.2263]
+start_time = 0.56
+life = 1.42
+fade_in = 0.12
+fade_out = 0.48
+[part.billboard]
+width = 0.55
+height = 0.78
+board_count = 1
+
+[[part]]
+kind = "billboard"
+frames = ["fx/twinlight/mote.ktx2"]
+blend = ["src_alpha","one"]
+address = "clamp"
+offset = [0.4065,0.16,-0.1684]
+velocity = [0.2956,2.210,-0.1225]
+start_time = 0.60
+life = 1.42
+fade_in = 0.12
+fade_out = 0.48
+[part.billboard]
+width = 0.55
+height = 0.78
+board_count = 1

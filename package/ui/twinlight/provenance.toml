@@ -69,3 +69,51 @@ prompt = ""
 sources = []
 author = "Crescent Siege"
 licence = "CC-BY-4.0"
+
+[[file]]
+path = "medallions.png"
+made_by = "script"
+script = "src/ui/medallions.py"
+command = ["python3", "src/ui/medallions.py"]
+tools = ["Python 3.14.8", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "focus.glb"
+made_by = "script"
+script = "src/twinlight/target_bell.py"
+command = ["python3", "src/twinlight/target_bell.py"]
+tools = ["Python 3.14.8", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "focus.png"
+made_by = "script"
+script = "src/twinlight/target_bell.py"
+command = ["python3", "src/twinlight/target_bell.py"]
+tools = ["Python 3.14.8", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "field-trim.png"
+made_by = "script"
+script = "src/ui/field_trim.py"
+command = ["python3", "src/ui/field_trim.py"]
+tools = ["Python 3.14.8", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
