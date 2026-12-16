@@ -87,7 +87,7 @@ kind = "text"
 id = "heading"
 rect = [48, 11, 422, 44]
 font = { role = "title", size = 20 }
-text = { literal = "Crew board entry" }
+text = { literal = "Party board entry" }
 colour = 4294956683
 align = "left"
 valign = "middle"

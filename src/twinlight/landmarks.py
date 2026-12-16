@@ -10,6 +10,31 @@ import numpy as np
 LIME, TILE, BRONZE, TIMBER, RED, BLUE, GILT, SHADE, GLOW = range(9)
 
 
+def waxwing(d):
+    # Bellrest's west tower panel and the two-lamp pennants share this cloth.
+    # Broad upper wings should read from the road, with eyespots up close.
+    silk, trim, ink = "#fff1bd", "#ffbf4b", "#12345a"
+    for side in (-1,1):
+        def at(x,y):
+            return 128+side*x, y
+
+        def wing(points, colour):
+            d.polygon([at(x,y) for x,y in points], colour)
+
+        wing([(2,133),(72,120),(80,151),(63,166),(37,169),(26,189),(10,157)],trim)
+        wing([(11,137),(58,136),(41,147),(29,165)],silk)
+        wing([(0,114),(48,87),(101,73),(94,109),(81,125),(59,133),(7,139)],silk)
+        wing([(21,121),(79,92),(52,118)],trim)
+        x,y = at(68,109)
+        d.ellipse((x-13,y-8,x+13,y+8),ink)
+        d.ellipse((x-5,y-3,x+5,y+3),silk)
+        d.line([at(0,107),at(12,88),at(30,79)],silk,5)
+    d.ellipse((118,94,138,111),silk)
+    d.polygon([(128,103),(141,122),(128,174),(115,122)],silk)
+    for y in (43,213):
+        d.polygon([(128,y-13),(144,y),(128,y+13),(112,y)],trim)
+
+
 def pigments():
     rng = np.random.default_rng(43042)
     atlas = Image.new("RGB",(768,768))
@@ -29,10 +54,27 @@ def pigments():
         if i in (RED,BLUE):
             d = ImageDraw.Draw(piece)
             d.rectangle((12,10,242,245),outline="#f8c669",width=6)
+            if i == BLUE:
+                route = piece.copy()
+                waxwing(ImageDraw.Draw(route))
             d.polygon([(128,34),(164,112),(208,128),(166,146),(128,220),(90,146),(48,128),(92,110)],"#ffdd7b")
             d.polygon([(128,77),(149,128),(128,179),(107,128)],"#ffeac1")
+            if i == BLUE:
+                # Two narrower swatches suit the tall hangings. The four
+                # gate lights retain the star on the left half.
+                for offset, cloth in ((0,piece),(128,route)):
+                    piece.paste(cloth.resize((128,256),Image.Resampling.LANCZOS),(offset,0))
         atlas.paste(piece,(256*(i%3),256*(i//3)))
     atlas.resize((512,512),Image.Resampling.LANCZOS).save(P/"obj/blocking/twinlight/chimes.png")
+
+
+def cloth_panel(m, x, y, z, w, h, depth, cloth, *, west_route=False):
+    first = len(m.uv)
+    m.box(x,y,z,w,h,depth,cloth)
+    if cloth == BLUE:
+        # In the 3 by 3 sheet the blue tile spans u = 2/3 to 1.
+        left = 5/6 if west_route else 2/3
+        m.uv[first:] = [(left+(u-2/3)/2,v) for u,v in m.uv[first:]]
 
 
 def tower(m):
@@ -65,7 +107,7 @@ def tower(m):
             m.box(k,8.25,side*3.08,.36,3.4,.08,GLOW)
             m.box(side*3.08,8.25,k,.08,3.4,.36,GLOW)
         m.box(0,1,side*3,2.14,4.45,.32,TIMBER)
-        m.box(side*3,2,0,.16,3.9,1.86,RED if side==1 else BLUE)
+        cloth_panel(m,side*3,2,0,.16,3.9,1.86,RED if side==1 else BLUE,west_route=side<0)
     for y,r in ((16.12,2.15),(18.65,1.37),(19,1.3),(20.8,5.91),(24,2.4),(29.8,.38)):
         m.loft([(y,0,0,r,r),(y+.13,0,0,r,r)],20 if y<20 else 8,GILT)
     m.box(0,19.73,0,.54,.65,.54,TIMBER)
@@ -75,7 +117,7 @@ def tower(m):
 def pennant(m, cloth):
     m.box(0,-.2,0,.15,3.8,.15,TIMBER)
     m.box(0,0,0,.52,.45,.52,LIME)
-    m.box(.51,1.42,0,.94,1.74,.095,cloth)
+    cloth_panel(m,.51,1.42,0,.94,1.74,.095,cloth,west_route=cloth==BLUE)
     yield
     m.box(.46,3.2,0,1.32,.12,.12,BRONZE)
     if cloth in (RED,BLUE):

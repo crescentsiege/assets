@@ -97,9 +97,7 @@ single_line = true
 kind = "image"
 id = "img_npc"
 rect = [24, 77, 90, 143]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [754, 2, 834, 82]
+uv = [0, 0, 128, 128]
 hidden = true
 
 [[root.children]]

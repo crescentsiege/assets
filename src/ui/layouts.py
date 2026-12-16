@@ -357,15 +357,13 @@ def class_change():
 
 
 def service_menu():
-    # Each visible choice needs a separate caption for NpcMenu updates.
-    w,h = 436,216
+    # The service caption is filled from the current resident's menu.
+    w,h = 436,173
     out = [panel("frame",0,0,w,h,45),
-           label("Text_Title",44,11,w-88,33,"",20,"title",GOLD)]
-    for i,y in enumerate((68,111),1):
-        key = f"choice_{i}"
-        out.append(dict(control(key,30,y,w-60,36,"","tab",True),hidden=True))
-        out.append(dict(label(key+"_label",31,y,w-62,36,"",14,align="centre"),hidden=True))
-    out.append(window_button("btn_close",276,164,130,31,"Close"))
+           label("Text_Title",44,11,w-88,33,"",20,"title",GOLD),
+           dict(control("choice_1",30,68,w-60,36,"","tab",True),hidden=True),
+           dict(label("choice_1_label",31,68,w-62,36,"",14,align="centre"),hidden=True),
+           window_button("btn_close",276,121,130,31,"Close")]
     return group("npc_menu",0,0,w,h,*out)
 
 

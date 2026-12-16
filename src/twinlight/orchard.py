@@ -2,7 +2,7 @@
 import math
 import random
 
-from landmarks import LIME, TILE, BRONZE, TIMBER, RED, BLUE, GILT, SHADE, GLOW
+from landmarks import LIME, TILE, BRONZE, TIMBER, RED, BLUE, GILT, SHADE, GLOW, cloth_panel
 from shapes import export
 
 
@@ -32,7 +32,7 @@ def light(mesh,cloth):
     mesh.box(0,1.23,0,.4,2.6,.4,TIMBER)
     mesh.box(0,3.5,0,.8,1,.8,GLOW)
     mesh.loft([(4.5,0,0,.93,.93),(5.16,0,0,.16,.16)],8,TILE)
-    mesh.box(.75,1.64,0,1.06,1.55,.08,cloth)
+    cloth_panel(mesh,.75,1.64,0,1.06,1.55,.08,cloth)
     yield
     mesh.box(.6,3.22,0,1.82,.14,.14,BRONZE)
     for y,w in [(.16,1.03),(1.13,1.01),(3.41,1.04),(4.39,1.02)]:

@@ -52,6 +52,7 @@ aggression = "peaceful"
 flags = ["invulnerable"]
 talk = "auto"
 menu = 201
+quest_portrait = 201
 quest_text = "vale.greeting201"
 
 [[row]]
@@ -74,6 +75,7 @@ aggression = "peaceful"
 flags = ["invulnerable"]
 talk = "auto"
 menu = 203
+quest_portrait = 203
 quest_text = "vale.greeting203"
 
 [[row]]
@@ -237,4 +239,5 @@ aggression = "peaceful"
 flags = ["invulnerable"]
 talk = "auto"
 menu = 217
+quest_portrait = 217
 quest_text = "vale.greeting217"

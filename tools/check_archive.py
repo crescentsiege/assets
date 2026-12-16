@@ -26,6 +26,16 @@ def check_wardrobe(old):
         assert tomllib.loads(path.read_text()) == original, relative
 
 
+def live_only(directory, names):
+    # Sen’s cottage belongs to the Vale, alongside its generator in src/twinlight.
+    skip = shutil.ignore_patterns(
+        "__pycache__","twinlight","twinlight.*","twinlight-?.toml","twinlight-edges",
+        "hushback","dawn.csevt","vale.toml","choices","portraits.toml")(directory,names)
+    if Path(directory) == ROOT/"package/obj/blocking":
+        skip.add("reeds")
+    return skip
+
+
 def check():
     old = ROOT/"archive"
     check_wardrobe(old)
@@ -52,9 +62,7 @@ def check():
         for part in ("src","package","tools"):
             # Start with the shared assets and overlay the retired profile,
             # front end, quests and maps. No writes into the live package.
-            shutil.copytree(ROOT/part,tree/part,ignore=shutil.ignore_patterns(
-                "__pycache__","twinlight","twinlight.*","twinlight-?.toml","twinlight-edges",
-                "hushback","dawn.csevt","vale.toml","choices","portraits.toml"))
+            shutil.copytree(ROOT/part,tree/part,ignore=live_only)
             if part == "package":
                 # Restore the cloth and its provenance before applying the old LODs.
                 shutil.copytree(old/"wardrobe",tree/part,dirs_exist_ok=True)

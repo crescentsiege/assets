@@ -59,7 +59,7 @@ def publish(source, write, props):
                     local = group in story or key.startswith((
                         'guide.charter', 'guide.errand', 'guide.signal.', 'guide.tip.',
                         'guide.dispatch', 'guide.route', 'guide.recruit', 'guide.landing',
-                        'guide.otter', 'guide.page', 'guide.topic'))
+                        'guide.otter', 'guide.section', 'guide.page', 'guide.topic', 'guide.band', 'guide.register'))
                     if not local or key in used:
                         lines.append(json.dumps(key)+' = '+json.dumps(value,ensure_ascii=False))
                 if not lines:
@@ -148,9 +148,14 @@ def compile_vale(source, write, props):
                                     'links':'[{area="index/weir",highlight="index/highlight",page=2}]'})
     # All ten contracts open by prerequisite and use level one as their
     # lower bound. Keep the next marker visible through the Vale level cap.
-    lines('profile/ui/quests_party.toml',{'zones':'[{text="guide.board.all"},{zone=1,text="vale.name"}]',
+    # One contract at a time can be offered. Use one full summary per page.
+    # Keep the board query and the labels in step with the Vale's level cap.
+    lines('profile/quests_party.toml',{'level_bands':'[[1, 5], [6, 10]]'})
+    lines('profile/ui/quests_party.toml',{'fit':'true',
+                                         'level_texts':'["guide.board.all", "guide.band0", "guide.band1"]',
+                                         'zones':'[{text="guide.board.all"},{zone=1,text="vale.name"}]',
                                          'zone_names':'[{zone=1,text="vale.name"}]'},
-          extra='\n\n[nqp.markers]\nbelow = 10\n\n[nqp.complete]\n'
+          extra='\n\n[nqp.guide]\nper_page = 1\n\n[nqp.markers]\nbelow = 10\n\n[nqp.complete]\n'
                 'progress = true\ny = 74\nfade_in = 0.12\nhold = 4.0\nfade_out = 0.55')
     progress = read('strings/en/quests.toml')
     progress.update({
@@ -186,20 +191,37 @@ def compile_vale(source, write, props):
     table('helper_messages',[dict(rows('helper_messages')[2],text='vale.tip')])
     # BLC-032 also checks tips on XP gain. Wait for the first field contract
     # so the lesson never appears underneath the preceding reward window.
+    # Fit the three lines between the left and right HUD
+    # edges at 1024, above Tavi’s progress marker. Keep the lettering
+    # cool against the amber lanterns behind the lesson.
+    lines('profile/ui/boards.toml',{},extra='''
+[blc.tips]
+role = "ui"
+y = 86
+first_gap = 49
+line_gap = 32
+title_size = 23.0
+line_size = 14.0
+colour = 0xff70faff
+hold = 7.0''')
     table('tips',[dict(id=2,title='vale.q2.title',
-                       lines=[text('moths','Follow the blue pennants west. Look north of the road.'),
-                              text('select','Press Z to select one and R to start combat.')],
+                       lines=[text('red_return','Follow red to the tower, then blue west.'),
+                              text('moths','Turn right at the last flag. Move close.'),
+                              text('select','Press Z. Check for Waxwing moth. Press R.')],
                        levels=[1,10],experience=[0,4294967295],quest=dict(quest=2,status='active'))])
     # The short guide and its journal tree share six pages. Keep these keys
     # stable for the existing commands and render each window's line breaks.
     guide = {
+        '"guide.board.parties"':'"Parties"',
+        '"guide.menu.crew"':'"Invite to party"',
         '"guide.cat2"':'"Market"',
         '"guide.cmd.atlas"':'"Open the Vale atlas."',
-        '"guide.section1"':'"In Bellrest"',
-        '"guide.section2"':'"Beyond the village"',
+        '"guide.section1"':'"Field guide"',
     }
     pages = [
-        ('First steps','Right-click Lio under the bell tower. Press M and point at a pale dot to see who is there.|Follow the red pennants northeast to Captain Tavi.'),
+        ('First steps','Right-click Lio under the bell tower. Turn around and follow the red pennants northeast to Captain Tavi.'
+                       '|Tavi sends you west. Follow the blue pennants past the tower to the moths north of the road.'
+                       '|Press M, choose Find and click a name to mark it on the map. Point at a pale dot to see who is there.'),
         ('Merchant and inn','Pella buys goods at the west stall. Choose Other business if you see a quest list, then Buy or sell.|Enna stores spare items at the inn southeast of the square.'),
         ('Healer and smith','Look for Ves southwest of the tower to buy field dressings.|Orin repairs gear at the east forge. Leave two spaces in your pack for his fitted clothes. Press I for inventory.'),
         ('Two road loops','Both loops meet the north and south roads. Follow the spokes back to the bell tower.|Glasswater is west. The Crown Elm stands east. For Split Crown take the north road to the ridge.'),
@@ -212,7 +234,10 @@ def compile_vale(source, write, props):
         guide[f'"guide.topic{i}.body"'] = json.dumps(body.replace('|','<br>'),ensure_ascii=False)
     lines('strings/en/guide.toml',guide)
     table('help_pages',[r for r in rows('help_pages') if r['id']<=6])
-    table('help_topics',[r for r in rows('help_topics') if r['id'] in (1,2) or 11<=r['id']<=16])
+    # The journal has no chapter buttons. Only the first root opens.
+    topics = [dict(id=1,kind='menu',title='guide.section1',order=1)]
+    topics.extend(dict(r,parent=1) for r in rows('help_topics') if 11<=r['id']<=16)
+    table('help_topics',topics)
     scene = read('profile/front/scenes/stillmere.toml')
     marks = scene.pop('slots')
     moves = scene.pop('moves')
@@ -230,11 +255,11 @@ def compile_vale(source, write, props):
     labels = {i:f"[{job.title()}] {name}" for i,(name,job,_,_) in RESIDENTS.items()}
     labels.update({302:'Waxwing moth',301:'Reed skipper',305:'Bellcap crawler',304:'Reedbank boar',
                    306:'Scree ram',307:'Hushback',308:'Pool drake'})
-    # Service choices do not require a particular nation or quest state.
-    services = {201:[('Buy or sell','shop',1),('Market day','quests',0)],
-                203:[('Repair gear','repair',0),('A good fit','quests',0)],
-                204:[('Field dressings','shop',2)],206:[('Store items','storage',0)],
-                217:[('Scout reports','quests',0),('Party board','party_board',0)]}
+    # NQS-005 lists relevant contracts first. A permanent quest button
+    # in the service window would also show up when that list is empty.
+    services = {201:('Buy or sell','shop',1), 203:('Repair gear','repair',0),
+                204:('Field dressings','shop',2), 206:('Store items','storage',0),
+                217:('Party board','party_board',0)}
     # Only these three residents offer both a contract and a service.
     # The contract list hides the service behind Other business.
     greetings = {
@@ -243,12 +268,10 @@ def compile_vale(source, write, props):
         217: 'Looking for company? Choose Other business, then Party board.',
     }
     menus = []
-    for tid,options in services.items():
-        choices = []
-        for i,(caption,action,arg) in enumerate(options,1):
-            choices.append(dict(control=f'choice_{i}',label_control=f'choice_{i}_label',
-                                label=text(f'choice{tid}_{i}',caption),action=action,arg=arg))
-        menus.append(dict(id=tid,window='npc_menu',title=f'vale.actor{tid}',choices=choices))
+    for tid,(caption,action,arg) in services.items():
+        choice = dict(control='choice_1',label_control='choice_1_label',
+                      label=text(f'choice{tid}_1',caption),action=action,arg=arg)
+        menus.append(dict(id=tid,window='npc_menu',title=f'vale.actor{tid}',choices=[choice]))
     table('npc_menus',menus)
     table('shops',rows('shops')[:2])
     table('shop_items',[r for r in rows('shop_items') if r['shop'] in (1,2) and r['item']==400])
@@ -308,6 +331,7 @@ def compile_vale(source, write, props):
             if tid in services:
                 row.update(talk='auto',menu=tid)
                 if tid in greetings:
+                    row['quest_portrait'] = tid
                     row['quest_text'] = text(f'greeting{tid}',greetings[tid])
         else:
             level = levels[tid]
@@ -406,7 +430,7 @@ def compile_vale(source, write, props):
         206: 'Head southeast from the bell tower to the inn. Enna can store your spare items.',
         207: 'Cross the market to the northwest corner of Bellrest. Look for the green cottage.',
         217: 'Follow the red pennants past Tavi. Continue northeast to the awning by the path.',
-        301: 'Take the west road toward Glasswater. Turn south at the edge of Bellrest.',
+        301: 'Go west from Pella. At the tall lantern with a gold star on blue, turn south onto the green.',
         302: 'Follow the blue pennants on the west road. Look for moths on the green north of the last pennant.',
         304: 'Look between the two loops southeast of Bellrest for the white pear blossoms.',
         305: 'Take the east road toward the Crown Elm. Cross the inner loop and look north of the road.',
@@ -480,12 +504,12 @@ def compile_vale(source, write, props):
            'Turn away from the bell tower. Follow the red pennants northeast to Tavi.',
            'A torn wing caught in the rope. Speak to me again about Wings in the grass.',36)
     lesson('Wings in the grass',202,202,
-           'Follow the blue pennants west past the tower. Defeat two waxwing moths on the green just north of the road. Then come back to me.',
-           'Follow the blue pennants west. Defeat two waxwing moths north of the road and return to Tavi.',
+           'Follow the red pennants back to the tower. Take the blue pennants west. Turn right at the last one, defeat two waxwing moths and return to me.',
+           'Red to the tower, blue pennants west. Hunt two waxwing moths north of the road. Return to Tavi.',
            'Take the west road past the tower. Meet Sen by the green cottage north of the market and ask about Reed silk.',45,kills=(302,2))
     lesson('Reed silk',207,207,
-           'Skippers spin the strongest line in the Vale. Defeat two reed skippers on the green southwest of here. Bring me one tuft.',
-           'Defeat two reed skippers southwest of Sen. Take one tuft from a ground bundle and bring it to Sen.',
+           'Head south to Pella, then west to the tall lantern. Turn south and defeat two reed skippers. Bring me one tuft to mend the rope.',
+           'Defeat two reed skippers southwest of Sen. Bring Sen one tuft from a ground bundle.',
            'I can splice the rope with one tuft. Talk to me again about Market day before you head to Pella.',36,
            kills=(301,2),needs=[dict(kind='item',item=410,count=1,consume=True,source=301)])
     lesson('Market day',207,201,
@@ -518,12 +542,12 @@ def compile_vale(source, write, props):
            'Each traveller needs a bell pin. Ask me about The broken ring before you set out.',180)
     lesson('The broken ring',217,217,
            'A ram snagged the bell ring on its horn. Take the outer road northwest to the rams above the bend.',
-           'Defeat a scree ram, pick up a bell pin and bring it back to Nara.',
+           'Defeat a scree ram at the northwest bend. Bring its bell pin to Nara.',
            'The pin fits! Ask me about First light. Hushback guards the road between the two spires at Split Crown.',257,
            kills=(306,1),needs=[dict(kind='item',item=415,count=1,consume=True,source=306)])
     lesson('First light',217,205,
-           'Bring the clapper back to Lio. Take field dressings from Ves in the southwest cottage before you climb.',
-           'Defeat Hushback at Split Crown, take the dawn clapper and return to Lio below the tower.',
+           'Hushback waits at Split Crown. Follow the north road past both loops. Need dressings? Ves sells them southwest of the tower.',
+           'Follow the north road to Split Crown. Defeat Hushback and take the dawn clapper to Lio.',
            'One pull for the lake towns. One for the highlands. Listen to them answer each other across the Vale!',100,
            kills=(307,1),needs=[dict(kind='item',item=416,count=1,consume=True,source=307)])
     # Keep the next destination in local chat after the reward panel

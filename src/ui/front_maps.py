@@ -62,20 +62,25 @@ def vale_key():
         ('Crown Elm', 'East road', (838,464,20)),
         ('Split Crown', 'North road', (512,206,20)),
         ('Residents', 'Point for a name', None),
+        ('Red pennants', 'Tavi · one light', (0,0,64,64)),
+        ('Blue pennants', 'Moths · two lights', (64,0,128,64)),
     ]
     rows = [label("",0,0,176,30,"Map key",15,"title",GOLD,align="centre"),
             img("separator",6,31,164,6)]
     for i,(name,hint,symbol) in enumerate(entries):
-        top = 49+i*52
-        if symbol:
+        top = 40+i*40
+        if symbol is None:
+            mark = node("image","",13,top+12,16,16,texture="ui/twinlight/resident.ktx2",uv=[0,0,16,16])
+        elif len(symbol) == 4:
+            mark = node("image","",5,top+4,32,32,
+                        texture="ui/twinlight/pennants.ktx2",uv=list(symbol))
+        else:
             x,z,r = symbol
             mark = node("image","",6,top+5,30,30,texture=CHART,uv=[x-r,z-r,x+r,z+r])
-        else:
-            mark = node("image","",13,top+12,16,16,texture="ui/twinlight/resident.ktx2",uv=[0,0,16,16])
         rows.extend((img("slot.normal",2,top+1,38,38),mark,
                      label("",49,top,126,22,name,12),
                      label("",49,top+22,126,18,hint,10,color=MUTED)))
-    return group("vale_key",510,130,176,304,*rows)
+    return group("vale_key",510,119,176,320,*rows)
 
 
 def world_map():
@@ -106,8 +111,10 @@ def world_map():
     world=group("index",20,56,size,size,*cards,hidden=True)
     listing=group("grp_page_list",502,94,198,349,panel("",0,0,198,349),
                   node("list","list_pages",9,10,180,329,font={"role":"ui","size":11}),hidden=True)
+    # HLP-067 scrolls by the number of row controls. The fifteen Vale
+    # entries fit on one page with room for a full-height click target.
     finder=group("grp_finder",502,117,198,406,panel("",0,0,198,406),
-                 *(label(f"txt_find_{i}",10,10+12*i,158,12,"",8) for i in range(32)),
+                 *(label(f"txt_find_{i}",10,10+24*i,158,24,"",11) for i in range(16)),
                  scroll("scroll",171,8,18,390,True),hidden=True)
     editor=group("grp_note_edit",140,168,380,126,panel("",0,0,380,126),
                  entry("edit_note",14,15,288),control("btn_kind",306,16,60,30,"Kind"),
@@ -120,5 +127,5 @@ def world_map():
                  label("txt_page",48,9,550,34,"",21,"title",GOLD),control("btn_close",654,9,43,30,"×"),
                  world,field,*pages,area("area_notes",20,56,size,size),vale_key(),totals(517,332,160),
                  control("btn_page_list",506,56,92,32,"Charts"),control("btn_finder",603,56,92,32,"Find"),
-                 label("txt_finder",508,89,185,26,"",10,align="centre"),
+                 label("txt_finder",508,89,185,26,"",11,align="centre"),
                  listing,finder,notes_tip(),editor,kind,message)

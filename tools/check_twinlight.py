@@ -99,17 +99,19 @@ def atlas(spawns, walk):
     assert set(faces) == {r['template'] for r in locations} == {r['portrait'] for r in locations}
     artwork = {f.relative_to(P) for f in (P/'ui/twinlight/portraits').glob('*.png')}
     assert artwork == {Path(r['first']).with_suffix('.png') for r in faces.values()}
-    frame, = (c for c in read('ui/layouts/quest_map.cslayout')['root']['children']
-              if c['id'] == 'img_npc')
-    recipient, = (c for c in read('ui/layouts/quest_viewer.cslayout')['root']['children']
+    for name in ('npc_dialogue', 'npc_dialogue_menu', 'quest_popup', 'quest_viewer', 'quest_map'):
+        image, = (c for c in read(f'ui/layouts/{name}.cslayout')['root']['children']
                   if c['id'] == 'img_npc')
-    assert recipient['uv'] == frame['uv']
+        assert image['hidden'] and 'texture' not in image and image['uv'] == [0,0,128,128]
+    combat = by_id('npc_combat')
+    for actor in (201,203,217):
+        assert combat[actor]['quest_portrait'] == actor and actor in faces
     for step in rows('quest_steps'):
         assert step['portrait'] == step['npc'] == step['location'] and step['npc'] in faces
     for r in locations:
         assert r['template'] == r['portrait']
         with Image.open((P/faces[r['portrait']]['first']).with_suffix('.png')) as face:
-            assert face.mode == 'RGBA' and frame['uv'] == [0,0,*face.size]
+            assert face.mode == 'RGBA' and face.size == (128,128)
             assert face.getpixel((0,0))[3] == 0 and face.getpixel((64,64))[3] == 255
     labels = read('strings/en/vale.toml')
     # NQP-047 compares each minimum level with the traveller's current
@@ -135,9 +137,16 @@ def atlas(spawns, walk):
     for key in ('offer','summary','ready'):
         line = labels['vale.q1.' + key]
         assert 'Turn ' in line and 'red pennants' in line and 'Tavi' in line
-    for key in ('offer','summary','active'):
-        line = labels['vale.q2.' + key]
-        assert 'blue pennants' in line and 'west' in line and 'moths' in line
+    for key in ('offer','description','summary','active'):
+        line = labels['vale.q2.' + key].lower()
+        assert line.index('red') < line.index('tower') < line.index('blue pennants west')
+        assert 'two waxwing moths' in line
+        if key in ('summary','active'):
+            assert 'north of the road' in line and 'tavi' in line
+        else:
+            assert 'turn right' in line
+    lesson = labels["vale.select"]
+    assert lesson.index("Press Z") < lesson.index("Waxwing moth") < lesson.index("Press R")
     assert 'Sen' in labels['vale.q2.done'] and 'market' in labels['vale.q2.done']
     # Reed silk counts creatures and inventory separately. Market day
     # remains available even if Sen takes the only tuft.
@@ -176,6 +185,13 @@ def atlas(spawns, walk):
 
     assert posts('pennant') == {(266,251),(272,246),(277,241),(283,236)}
     assert posts('west-pennant') == {(245,252),(230,252),(220,252),(211,251)}
+
+    # Pella faces the market path from Sen. Leave the approach clear
+    # of both trunks and crowns when looking down the lane.
+    for tree in (o for o in objects if '/lakewood/' in o['shape']):
+        x, z = tree['position'][::2]
+        assert not (217 < x < 228 and 239 <= z <= 252), (x,z)
+    assert walk[239:253, 222:225].all()
 
     # The default camera sweeps these crowns on the way to the moths
     # and when the player turns to speak to Tavi.
@@ -245,6 +261,13 @@ def atlas(spawns, walk):
     chips = [c for c in key['children'] if c.get('texture') == art['texture']]
     assert len({tuple(c['uv']) for c in chips}) == 4
     assert any(c.get('texture') == style['image'] for c in key['children'])
+    # Every light on the chart must coincide with a lantern post in the world.
+    with Image.open((P/art['texture']).with_suffix('.png')) as image:
+        for shape in ('pennant','west-pennant'):
+            for x,z in posts(shape):
+                assert image.getpixel((2*x,2*z)) == (255,245,191)
+    icons = [c['uv'] for c in key['children'] if c.get('texture') == 'ui/twinlight/pennants.ktx2']
+    assert icons == [[0,0,64,64],[64,0,128,64]]
     x0,z0,x1,z1 = area['rect']
     # Ensure the hit areas are disjoint at design size, before scaling.
     centres = []
@@ -504,8 +527,11 @@ def check_catalogue():
     pages = by_id('help_pages')
     topics = by_id('help_topics')
     assert set(pages)==set(range(1,7))
+    root, = (r for r in topics.values() if 'parent' not in r)
+    assert root['kind']=='menu' and len(topics)==1+len(pages)
     for i,page in pages.items():
         topic = topics[10+i]
+        assert topic['kind']=='page' and topic['parent']==root['id'] and topic['order']==i
         assert guide[topic['title']]==guide[page['title']]
         assert guide[topic['body']]==guide[page['body']].replace('|','<br>')
     assert not any(k.startswith(('guide.route','guide.recruit','guide.dispatch')) for k in guide)
@@ -632,24 +658,45 @@ def check():
     # A resident with both talk paths should name the two actual buttons
     # leading from the contract list to the service.
     captions = read('strings/en/vale.toml')
-    more = read('profile/ui/quests_party.toml')['nqp']['quests']['more']
+    nqp = read('profile/ui/quests_party.toml')['nqp']
+    guide = read('strings/en/guide.toml')
+    board = read('profile/quests_party.toml')['board']
+    assert board['page_size'] == nqp['board']['rows']
+    assert board['level_bands'] == [[1,5],[6,10]]
+    assert [guide[k] for k in nqp['board']['level_texts']] == [
+        guide['guide.board.all'], *(f"Lv {lo}–{hi}" for lo,hi in board['level_bands'])]
+    board_window = read('ui/layouts/party_board.cslayout')['root']
+    parts = {c['id']:c for c in board_window['children']}
+    for kind in ('kind','zone','level'):
+        popup = parts['filter_'+kind]
+        assert popup['hidden'] and popup['rect'][::2] == parts['btn_'+kind]['rect'][::2]
+        assert popup['rect'][2] < parts['btn_search']['rect'][0]
+        assert any(c['id']=='list_'+kind and c['kind']=='list' for c in popup['children'])
+    heading = parts['heading']
+    choice, = [c for c in menus[combat[217]['menu']]['choices'] if c['action']=='party_board']
+    assert heading['text']['literal'] == captions[choice['label']]
+    more = nqp['quests']['more']
     business = read('strings/en/quests.toml')[more]
     panel = read('ui/layouts/npc_menu.cslayout')['root']
     controls = {c['id']:c for c in panel['children']}
     assert controls['Text_Title']['kind']=='text' and controls['btn_close']['kind']=='button'
     for actor,menu in menus.items():
         assert menu['window']==panel['id']
-        for option in menu['choices']:
-            button = controls[option['control']]
-            caption = controls[option['label_control']]
-            assert button['kind']=='button' and caption['kind']=='text'
-            assert button['hidden'] and caption['hidden']
-            assert button['rect'][1::2]==caption['rect'][1::2]
-        if any(c['action']=='quests' for c in menu['choices']):
-            service, = (c for c in menu['choices'] if c['action']!='quests')
+        service, = menu['choices']
+        button = controls[service['control']]
+        caption = controls[service['label_control']]
+        assert button['kind']=='button' and caption['kind']=='text'
+        assert button['hidden'] and caption['hidden']
+        assert button['rect'][1::2]==caption['rect'][1::2]
+        if actor in (201,203,217):
+            assert combat[actor]['talk']=='auto'
             greeting = captions[combat[actor]['quest_text']]
             assert business in greeting and captions[service['label']] in greeting
-    assert read('profile/world/quests_party.toml')['quests']['npc_list_done'] is False
+    # Contract access must work before entering a service menu.
+    dispatch = read('profile/world/quests_party.toml')['quests']
+    assert dispatch.get('npc_first','always')=='always'
+    assert dispatch.get('npc_more', True) is True
+    assert dispatch['npc_list_done'] is False
     quests = by_id('quests')
     for n in starts:
         done = set()

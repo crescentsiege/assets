@@ -117,7 +117,7 @@ kind = "text"
 id = "label"
 rect = [1, 0, 178, 31]
 font = { role = "ui", size = 11 }
-text = { literal = "Crew roster" }
+text = { literal = "Party roster" }
 colour = 4294966254
 align = "centre"
 valign = "middle"

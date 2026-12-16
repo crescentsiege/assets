@@ -47,7 +47,7 @@ rotation=[0, 0.9426415, 0, 0.3338069]
 scale=[1, 1, 1]
 
 [[objects]]
-shape="obj/blocking/village/green-cottage.glb"
+shape="obj/blocking/reeds/sen-cottage.glb"
 position=[218, 12.0, 233]
 rotation=[0, 0.3255682, 0, 0.9455186]
 scale=[1, 1, 1]
@@ -264,7 +264,7 @@ scale=[0.8122, 0.8122, 0.8122]
 
 [[objects]]
 shape="obj/blocking/lakewood/foam-tree.glb"
-position=[223, 12.0, 246]
+position=[214, 12.0, 244]
 rotation=[0, 0.9975641, 0, 0.0697565]
 scale=[1.1814, 1.1814, 1.1814]
 

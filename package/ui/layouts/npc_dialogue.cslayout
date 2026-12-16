@@ -4,12 +4,12 @@ design_size = [1024, 768]
 [root]
 kind = "window"
 id = "npc_dialogue"
-rect = [0, 0, 620, 391]
+rect = [0, 0, 620, 325]
 
 [[root.children]]
 kind = "window"
 id = "frame"
-rect = [0, 0, 620, 391]
+rect = [0, 0, 620, 189]
 
 [[root.children.children]]
 kind = "image"
@@ -35,44 +35,23 @@ uv = [362, 2, 406, 46]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 44, 44, 347]
+rect = [0, 44, 44, 189]
 texture = "ui/skin/night-brass.ktx2"
 uv = [214, 46, 258, 118]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [44, 44, 576, 347]
+rect = [44, 44, 576, 189]
 texture = "ui/skin/night-brass.ktx2"
 uv = [258, 46, 362, 118]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [576, 44, 620, 347]
+rect = [576, 44, 620, 189]
 texture = "ui/skin/night-brass.ktx2"
 uv = [362, 46, 406, 118]
-
-[[root.children.children]]
-kind = "image"
-id = ""
-rect = [0, 347, 44, 391]
-texture = "ui/skin/night-brass.ktx2"
-uv = [214, 118, 258, 162]
-
-[[root.children.children]]
-kind = "image"
-id = ""
-rect = [44, 347, 576, 391]
-texture = "ui/skin/night-brass.ktx2"
-uv = [258, 118, 362, 162]
-
-[[root.children.children]]
-kind = "image"
-id = ""
-rect = [576, 347, 620, 391]
-texture = "ui/skin/night-brass.ktx2"
-uv = [362, 118, 406, 162]
 
 [[root.children.children]]
 kind = "image"
@@ -85,11 +64,60 @@ uv = [110, 462, 262, 469]
 [[root.children]]
 kind = "text"
 id = "heading"
-rect = [48, 11, 572, 44]
+rect = [48, 11, 394, 44]
 font = { role = "title", size = 20 }
 text = { literal = "Conversation" }
 colour = 4294956683
 align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "button"
+id = "btn_close"
+rect = [461, 14, 579, 45]
+mode = "push"
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 118, 31]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [90, 288, 228, 324]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 118, 31]
+role = 1
+texture = "ui/skin/night-brass.ktx2"
+uv = [232, 288, 370, 324]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 118, 31]
+role = 2
+texture = "ui/skin/night-brass.ktx2"
+uv = [374, 288, 512, 324]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 118, 31]
+role = 3
+texture = "ui/skin/night-brass.ktx2"
+uv = [516, 288, 654, 324]
+
+[[root.children.children]]
+kind = "text"
+id = "label"
+rect = [1, 0, 117, 31]
+font = { role = "ui", size = 11 }
+text = { literal = "Close" }
+colour = 4294966254
+align = "centre"
 valign = "middle"
 single_line = true
 
@@ -105,15 +133,13 @@ uv = [838, 2, 910, 74]
 kind = "image"
 id = "img_npc"
 rect = [34, 76, 104, 146]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [754, 2, 834, 82]
+uv = [0, 0, 128, 128]
 hidden = true
 
 [[root.children]]
 kind = "text"
 id = "txt_title"
-rect = [122, 66, 592, 104]
+rect = [122, 66, 557, 104]
 font = { role = "title", size = 17 }
 text = { literal = "" }
 colour = 4294956683
@@ -135,7 +161,7 @@ single_line = false
 [[root.children]]
 kind = "scrollbar"
 id = "scroll_bar"
-rect = [572, 99, 590, 192]
+rect = [572, 96, 590, 189]
 vertical = true
 
 [[root.children.children]]
@@ -240,12 +266,33 @@ uv = [420, 440, 435, 458]
 [[root.children]]
 kind = "window"
 id = "group_0"
-rect = [28, 207, 589, 242]
+rect = [0, 189, 620, 235]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 44, 46]
+texture = "ui/skin/night-brass.ktx2"
+uv = [214, 46, 258, 118]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [44, 0, 576, 46]
+texture = "ui/skin/night-brass.ktx2"
+uv = [258, 46, 362, 118]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [576, 0, 620, 46]
+texture = "ui/skin/night-brass.ktx2"
+uv = [362, 46, 406, 118]
 
 [[root.children.children]]
 kind = "button"
 id = "btn_normal_0"
-rect = [0, 0, 561, 35]
+rect = [28, 6, 589, 41]
 mode = "push"
 
 [[root.children.children.children]]
@@ -294,12 +341,33 @@ single_line = true
 [[root.children]]
 kind = "window"
 id = "group_1"
-rect = [28, 253, 589, 288]
+rect = [0, 235, 620, 281]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [0, 0, 44, 46]
+texture = "ui/skin/night-brass.ktx2"
+uv = [214, 46, 258, 118]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [44, 0, 576, 46]
+texture = "ui/skin/night-brass.ktx2"
+uv = [258, 46, 362, 118]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [576, 0, 620, 46]
+texture = "ui/skin/night-brass.ktx2"
+uv = [362, 46, 406, 118]
 
 [[root.children.children]]
 kind = "button"
 id = "btn_normal_1"
-rect = [0, 0, 561, 35]
+rect = [28, 6, 589, 41]
 mode = "push"
 
 [[root.children.children.children]]
@@ -348,56 +416,6 @@ single_line = true
 [[root.children]]
 kind = "image"
 id = "img_bottom"
-rect = [29, 304, 589, 310]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [110, 462, 262, 469]
-
-[[root.children]]
-kind = "button"
-id = "btn_close"
-rect = [462, 329, 588, 360]
-mode = "push"
-
-[[root.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 126, 31]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [90, 288, 228, 324]
-
-[[root.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 126, 31]
-role = 1
-texture = "ui/skin/night-brass.ktx2"
-uv = [232, 288, 370, 324]
-
-[[root.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 126, 31]
-role = 2
-texture = "ui/skin/night-brass.ktx2"
-uv = [374, 288, 512, 324]
-
-[[root.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 126, 31]
-role = 3
-texture = "ui/skin/night-brass.ktx2"
-uv = [516, 288, 654, 324]
-
-[[root.children.children]]
-kind = "text"
-id = "label"
-rect = [1, 0, 125, 31]
-font = { role = "ui", size = 11 }
-text = { literal = "Close" }
-colour = 4294966254
-align = "centre"
-valign = "middle"
-single_line = true
+rect = [0, 281, 620, 325]
+texture = "ui/twinlight/dialogue-edge.ktx2"
+uv = [0, 0, 620, 44]

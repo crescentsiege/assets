@@ -114,26 +114,106 @@ def check_label(node, width, roles, path):
     assert advance <= width, (path, literal, advance, width)
 
 
-def check_histories(root, roles):
-    # Nation text is filled at runtime and can overflow even when the frame fits.
-    labels = {child["id"]: child for child in root["children"]}
-    strings = read(PACKAGE / "strings/en/nation.toml")
-    for nation in read(PACKAGE / "tables/nations.toml")["row"]:
-        label = labels[f"text_{nation['id']}"]
-        l, t, r, b = label["rect"]
-        style = label["font"]
-        face = font(roles[style["role"]]["regular"], style["size"])
-        lines = 1
+def check_wrapped(label, roles, text, key):
+    """Check runtime text against the space visible before scrolling."""
+    left, top, right, bottom = label["rect"]
+    style = label["font"]
+    face = font(roles[style["role"]]["regular"], style["size"])
+    lines = 0
+    for paragraph in text.split("<br>"):
+        lines += 1
         line = ""
-        for word in strings[nation["history"]].split():
-            assert face.getlength(word) <= r-l
+        for word in paragraph.split():
+            assert face.getlength(word) <= right-left, (key, word)
             candidate = (line + " " + word).strip()
-            if face.getlength(candidate) > r-l:
+            if face.getlength(candidate) > right-left:
                 lines += 1
                 line = word
             else:
                 line = candidate
-        assert not label["single_line"] and lines * sum(face.getmetrics()) <= b-t, nation["history"]
+    assert not label["single_line"] and lines * sum(face.getmetrics()) <= bottom-top, (key, lines)
+
+
+def check_histories(root, roles):
+    labels = {child["id"]: child for child in root["children"]}
+    strings = read(PACKAGE / "strings/en/nation.toml")
+    for nation in read(PACKAGE / "tables/nations.toml")["row"]:
+        key = nation["history"]
+        check_wrapped(labels[f"text_{nation['id']}"], roles, strings[key], key)
+
+
+def check_summaries(root, roles):
+    # Opening the strip should reveal the hand-in name on the first page.
+    label, = (c for c in root["children"] if c["id"] == "text_content")
+    strings = read(PACKAGE / "strings/en/vale.toml")
+    for quest in read(PACKAGE / "tables/quests.toml")["row"]:
+        key = quest["summary"]
+        check_wrapped(label, roles, strings[key], key)
+
+
+def tip_boxes(width, roles):
+    # BLC-033 centres each line independently. Check the longest one
+    # against the map and the tracker's full occupied area.
+    style = read(PACKAGE / "profile/ui/boards.toml")["blc"]["tips"]
+    strings = read(PACKAGE / "strings/en/vale.toml")
+    tip, = read(PACKAGE / "tables/tips.toml")["row"]
+    y = style["y"]
+    boxes = []
+    for i, key in enumerate([tip["title"], *tip["lines"]]):
+        points = style["title_size"] if i == 0 else style["line_size"]
+        face = font(roles[style["role"]]["regular"], points)
+        half = int(face.getlength(strings[key]) / 2) + 2
+        boxes.append((key, (width//2-half, y, width//2+half, y+sum(face.getmetrics()))))
+        y += style["first_gap"] if i == 0 else style["line_gap"]
+    return boxes
+
+
+def check_by_level(root, roles):
+    tab, = (c for c in root["children"] if c["id"] == "grp_guide")
+    controls = {c["id"]: c for c in tab["children"] if c["id"]}
+    separate([(name, c["rect"]) for name, c in controls.items()], "By level")
+    assert read(PACKAGE / "profile/ui/quests_party.toml")["nqp"]["guide"]["per_page"] == 1
+    strings = read(PACKAGE / "strings/en/vale.toml")
+    # The client supplies the title through the button's text child.
+    caption, = (c for c in controls["btn_title0"]["children"] if c["id"] == "label")
+    width = caption["rect"][2] - caption["rect"][0]
+    for quest in read(PACKAGE / "tables/quests.toml")["row"]:
+        title = quest["title"]
+        check_label(dict(caption, text={"literal": strings[title]}), width, roles, title)
+        key = quest["summary"]
+        check_wrapped(controls["text_guide0"], roles, strings[key], key)
+
+
+def check_field_guide(root, roles):
+    tab, = (c for c in root["children"] if c["id"] == "grp_help")
+    labels = {c["id"]: c for c in tab["children"]}
+    body = labels["txt_help"]
+    assert body["rect"][3] < labels["txt_back"]["rect"][1]
+    strings = read(PACKAGE / "strings/en/guide.toml")
+    for topic in read(PACKAGE / "tables/help_topics.toml")["row"]:
+        if topic["kind"] == "page":
+            key = topic["body"]
+            check_wrapped(body, roles, strings[key], key)
+
+
+def check_finder(root, roles):
+    # Verify every dynamically assigned name against every visible row.
+    finder, = (c for c in root["children"] if c["id"] == "grp_finder")
+    slots = [c for c in finder["children"] if c["id"].startswith("txt_find_")]
+    strings = read(PACKAGE / "strings/en/vale.toml")
+    names = {strings[r["name"]] for r in read(PACKAGE / "tables/world_map_finds.toml")["row"]}
+    assert len(names) <= len(slots)
+    bottom = 0
+    for i, slot in enumerate(slots):
+        assert slot["id"] == f"txt_find_{i}"
+        l,t,r,b = slot["rect"]
+        assert t >= bottom and b-t >= 24
+        bottom = b
+        style = slot["font"]
+        face = font(roles[style["role"]]["regular"], style["size"])
+        assert sum(face.getmetrics()) <= b-t
+        for name in names:
+            assert face.getlength(name) <= r-l, name
 
 
 def inventory_frame(registry, layouts, width, height):
@@ -175,6 +255,10 @@ def check():
     assert positions["egg"] == positions["img_upgrade"]
     assert positions["a_result"] == positions["img_result"]
     check_menu(layouts[registry["player_menu"]["layout"]])
+    check_summaries(layouts[registry["event_content"]["layout"]], roles)
+    check_finder(layouts[registry["world_map"]["layout"]], roles)
+    check_by_level(layouts[registry["helper"]["layout"]], roles)
+    check_field_guide(layouts[registry["helper"]["layout"]], roles)
     for width, height in SIZES:
         frames = {}
         checked = set()
@@ -256,7 +340,7 @@ def check():
         strip = frames["event_strip_quest"]
         assert strip[3]-strip[1] <= mini[1]
         field = [(name,box) for name,box in active if name!="inventory"]
-        separate(field + [("minimap",mini),("tracker",(width-306,track_top,width,track_top+112))],width)
+        separate(field + tip_boxes(width, roles) + [("minimap",mini),("tracker",(width-306,track_top,width,track_top+112))],width)
         left, top, edge, low = frames["chat"]
         assert left == 0 and low == int(696*height/768) and low <= y
         assert frames["info_box"] == (edge, top, frames["info_box"][2], low)

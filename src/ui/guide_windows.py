@@ -54,21 +54,26 @@ def journal():
                    scroll("scroll", 595, 10, 18, 237, True),
                    label("txt_quest_count", 13, 274, 530, 29, ""),
                    dict(label("txt_default", 14, 4, 540, 24, ""), hidden=True))
-    rows = [entry("edit_level", 11, 11, 83), control("btn_check", 106, 11, 156, 36, "Find contracts")]
-    for index in range(3):
-        y = 62+67*index
-        rows.extend([control(f"btn_title{index}", 9, y, 187, 38, ""),
-                     label(f"text_guide{index}", 205, y, 283, 36, ""),
-                     label(f"text_lvexp_{index}", 205, y+33, 283, 24, "", 10),
-                     control(f"btn_select_{index}", 514, y, 91, 37, "Map")])
-    guide = group("grp_guide", 29, 126, 631, 310, *rows,
-                  control("btn_up", 11, 273, 99, 30, "Previous"),
-                  label("text_page", 122, 273, 106, 30, "", align="centre"),
-                  control("btn_down", 243, 273, 99, 30, "Next"), hidden=True)
+    # NQP-048 opens the giver on Map and the contract on its title.
+    # Keep a caption node for the runtime title. btn_up advances a page.
+    guide = group("grp_guide", 29, 126, 631, 310,
+                  entry("edit_level", 11, 11, 83),
+                  control("btn_check", 106, 11, 156, 36, "Find contracts"),
+                  label("hint", 283, 11, 330, 36, "Map shows where to start.", color=GOLD),
+                  inset(0, 57, 621, 196),
+                  control("btn_title0", 18, 71, 255, 40, "Contract"),
+                  label("text_lvexp_0", 293, 72, 192, 38, "", 12, color=GOLD),
+                  control("btn_select_0", 501, 71, 101, 40, "Map"),
+                  multiline("text_guide0", 23, 126, 575, 111),
+                  control("btn_down", 11, 270, 112, 35, "Previous"),
+                  label("text_page", 130, 270, 83, 35, "", align="centre"),
+                  control("btn_up", 220, 270, 112, 35, "Next"), hidden=True)
+    # NQP-048 shows the children of a topic or the page itself. The
+    # body can use the menu width, leaving a clear row for Contents.
     help_tab = group("grp_help", 29, 126, 631, 310, inset(0, 0, 621, 304),
                      node("tree", "tree_help", 15, 12, 203, 236),
-                     multiline("txt_help", 234, 13, 370, 272), entry("edit_find", 14, 251, 204),
-                     label("txt_back", 235, 265, 137, 28, "‹ Contents"), hidden=True)
+                     multiline("txt_help", 23, 13, 575, 239), entry("edit_find", 14, 251, 204),
+                     label("txt_back", 235, 261, 137, 32, "‹ Contents", 14, color=GOLD, align="centre"), hidden=True)
     body = [control("btn_tab_"+key, 29+i*157, 72, 147, 34, title, "tab", True)
             for i, (key, title) in enumerate((("quests", "Contracts"), ("guide", "By level"), ("help", "Field guide")))]
     return sheet("helper", "Traveller’s journal", 683, 560, body+[quests, guide, help_tab,

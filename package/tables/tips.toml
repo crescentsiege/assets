@@ -1,7 +1,7 @@
 [[row]]
 id = 2
 title = "vale.q2.title"
-lines = ["vale.moths", "vale.select"]
+lines = ["vale.red_return", "vale.moths", "vale.select"]
 levels = [1, 10]
 experience = [0, 4294967295]
 quest = { quest = 2, status = "active" }

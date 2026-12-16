@@ -1,5 +1,5 @@
 [nqp.dialogue]
-fit = false
+fit = true
 
 [nqp.notice]
 style = 0
@@ -33,7 +33,7 @@ columns = [{ content = "kind", first = 0 }, { content = "name", first = 12 }, { 
 kinds = ["guide.board.all", "guide.board.seekers", "guide.board.parties"]
 zones = [{text="guide.board.all"},{zone=1,text="vale.name"}]
 zone_names = [{zone=1,text="vale.name"}]
-level_texts = ["guide.board.all", "guide.band0", "guide.band1", "guide.band2", "guide.band3", "guide.band4", "guide.band5", "guide.band6", "guide.band7", "guide.band8", "guide.band9"]
+level_texts = ["guide.board.all", "guide.band0", "guide.band1"]
 
 [nqp.party]
 leader_symbol = "ui/plates/party-pennant.ktx2"
@@ -43,6 +43,9 @@ class_icons = [
     { classes = [3, 7], image = "ui/icons/mage.ktx2" },
     { classes = [4, 8], image = "ui/icons/priest.ktx2" },
 ]
+
+[nqp.guide]
+per_page = 1
 
 [nqp.markers]
 below = 10

@@ -2,13 +2,13 @@
 id = 201
 window = "npc_menu"
 title = "vale.actor201"
-choices = [{ control = "choice_1", label_control = "choice_1_label", label = "vale.choice201_1", action = "shop", arg = 1 }, { control = "choice_2", label_control = "choice_2_label", label = "vale.choice201_2", action = "quests", arg = 0 }]
+choices = [{ control = "choice_1", label_control = "choice_1_label", label = "vale.choice201_1", action = "shop", arg = 1 }]
 
 [[row]]
 id = 203
 window = "npc_menu"
 title = "vale.actor203"
-choices = [{ control = "choice_1", label_control = "choice_1_label", label = "vale.choice203_1", action = "repair", arg = 0 }, { control = "choice_2", label_control = "choice_2_label", label = "vale.choice203_2", action = "quests", arg = 0 }]
+choices = [{ control = "choice_1", label_control = "choice_1_label", label = "vale.choice203_1", action = "repair", arg = 0 }]
 
 [[row]]
 id = 204
@@ -26,4 +26,4 @@ choices = [{ control = "choice_1", label_control = "choice_1_label", label = "va
 id = 217
 window = "npc_menu"
 title = "vale.actor217"
-choices = [{ control = "choice_1", label_control = "choice_1_label", label = "vale.choice217_1", action = "quests", arg = 0 }, { control = "choice_2", label_control = "choice_2_label", label = "vale.choice217_2", action = "party_board", arg = 0 }]
+choices = [{ control = "choice_1", label_control = "choice_1_label", label = "vale.choice217_1", action = "party_board", arg = 0 }]

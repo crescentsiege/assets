@@ -129,3 +129,27 @@ prompt = ""
 sources = []
 author = "Crescent Siege"
 licence = "CC-BY-4.0"
+
+[[file]]
+path = "dialogue-edge.png"
+made_by = "script"
+script = "src/ui/dialogue_edge.py"
+command = ["python3", "src/ui/dialogue_edge.py"]
+tools = ["Python 3.14.8", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "pennants.png"
+made_by = "script"
+script = "src/twinlight/world.py"
+command = ["python3", "src/twinlight/world.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 43042
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

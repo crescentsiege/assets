@@ -148,8 +148,6 @@ single_line = true
 kind = "image"
 id = "img_npc"
 rect = [532, 83, 660, 211]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
 uv = [0, 0, 128, 128]
 hidden = true
 

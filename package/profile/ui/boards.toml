@@ -8,3 +8,12 @@ hold = 1.0
 
 [[blc.end_screen.sets]]
 img_farewell = "ui/skin/bellwater.ktx2"
+[blc.tips]
+role = "ui"
+y = 86
+first_gap = 49
+line_gap = 32
+title_size = 23.0
+line_size = 14.0
+colour = 0xff70faff
+hold = 7.0

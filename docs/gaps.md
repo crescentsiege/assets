@@ -48,6 +48,20 @@ Assets #3, comment 8329 supersedes the zone passes and level extensions below. T
 - [x] **Assets #3, comments 8822 and 8841** · Use soft shadows under the feet and clear the two circles at the start. Give the skipper and four other creatures distinct objective icons. Show counts as they change and a teal check when the contract is ready. Name the next contract and giver at each hand-in.
 - [x] **T-ART-05** · For playtest 8965, walk the ten contracts with each of four classes in both nations. All eight characters reached level ten and handed in all ten contracts without administrator travel or healing. Reopen the extracted game at all three supported test sizes.
 - [x] **ART-041** · Distinguish the destination from the player on the contract map. Compare both sizes at Lio and both Details buttons at Sen in `out/quality/twinlight-contract-destination-pairs.jpg` and its proof archive. Check the route from the east forge to Nara around the cottage.
+- [x] **Assets #3, comments 8822 and 8841** · Keep the next contract and giver in local chat after each of the first nine hand-ins. Verify the private reminder on all eight class and nation routes. Keep the final bell scene after the tenth hand-in.
+- [x] **ART-041** · Clear the view when turning beside Tavi and walking from Sen to Pella. Check the cottage ladder, the market approach and the eight on-foot routes in the revised walk grid.
+- [x] **ART-041** · Show the path through Other business at Orin, Pella and Nara. Keep a single service button for each resident. Check that the contract list still comes first when a contract is available and that no empty contract button remains after hand-in. Keep the Party board filters within levels 1–10. Its labels match Nara’s menu.
+- [x] **ART-041** · Fit the contract frame to the two or four rewards. Keep Details on requirements that open a map. Direct players to the northwest bend and the north road at Split Crown. Check that all ten summaries fit above the minimap without scrolling.
+- [x] **ART-041** · Draw the eight lantern posts on the shared map and explain the one-light and two-light routes in the atlas key. Find fits all fifteen names on one page. The sixteen unused optional rows 16–31 account for sixteen warnings in TST-041.
+- [x] **ART-041** · Open all six topics from one Field guide menu. First steps covers the turn from Lio, the red and blue routes and Find. Check the text above Contents at all three sizes.
+- [x] **ART-041** · Show a named button and full directions on the journal’s By level tab. Check title and Map separately at both field sizes. The title opens the contract and Map identifies the giver.
+- [x] **ART-041** · Distinguish the two routes by emblem. Keep the star on red and use a waxwing on the blue pennants, the tower’s west panel and the atlas key. The four blue gate lights keep their stars.
+- [x] **ART-041** · From Tavi, follow the red pennants back to the tower, then take blue west. The offer names the right turn at the last blue pennant. Check the selected name after pressing Z before starting combat. The strip shows the route, both moths and the return to Tavi.
+- [x] **ART-041** · Match Sen’s green cottage to Tavi’s directions and the map. Check the market approach and the gable from Sen’s side of the lane.
+- [x] **NQP-024, NQP-027** · Use the full 128 px portrait when the client replaces an image. Give Pella, Orin and Nara their own portraits on the contract list. Check the recipient and map portrait after opening a contract.
+- [x] **ART-041** · Keep the moth lesson above the marker at Tavi. Show the turn and the keys for seven seconds and check all three lines against the minimap and tracker.
+- [x] **ART-041** · Set out from Sen via Pella and turn south at the tall lantern on the west road. Check that both Details buttons in *Reed silk* show the same skipper camp and the same turn.
+- [ ] **ART-041** · Check the route from Sen through the west market to the skippers and back.
 
 ### Features left off in Twinlight
 
@@ -55,9 +69,9 @@ Paths below are relative to `package/`. Start a separate playtest database. Prev
 
 | Feature | Effective setting |
 |---|---|
-| Other towns and exits | Both `profile/characters.toml` starts and all homes and respawns use zone 1. The only server record, `zones/twinlight.cszsrv`, has no warps or exit events. Its event file only plays the dawn bell scene. In `profile/world/helper.toml`, `town.points = []`. |
+| Other towns and exits | Both `profile/characters.toml` starts and all homes and respawns use zone 1. The only server record, `zones/twinlight.cszsrv`, has no warps or exit events. Its events give contract directions and play the dawn bell scene. In `profile/world/helper.toml`, `town.points = []`. |
 | Player combat | `tables/zones.toml` selects `hostility = 1`. That row in `tables/hostility.toml` sets `players = "never"`. |
-| Wars, sieges and waves | In `profile/war.toml`, `war = []` and `castle = []`. The schedules, war objectives and wave tables are absent. The only quest script starts a private story scene after quest 10. `profile/wkc.toml` omits `war_map`, `objective_flags` and `objective_sound`. |
+| Wars, sieges and waves | In `profile/war.toml`, `war = []` and `castle = []`. The schedules, war objectives and wave tables are absent. The ten completion scripts send nine private directions and start a private story scene after quest 10. `profile/wkc.toml` omits `war_map`, `objective_flags` and `objective_sound`. |
 | Clan matches, duels and arena | `profile/war.toml` omits `clan_battle`, `duel` and `arena`. The zone table contains no match field or instance. |
 
 ## Earlier quality review

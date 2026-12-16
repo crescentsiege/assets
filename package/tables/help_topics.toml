@@ -5,12 +5,6 @@ title = "guide.section1"
 order = 1
 
 [[row]]
-id = 2
-kind = "menu"
-title = "guide.section2"
-order = 2
-
-[[row]]
 id = 11
 title = "guide.page1.title"
 body = "guide.topic1.body"
@@ -38,7 +32,7 @@ order = 3
 id = 14
 title = "guide.page4.title"
 body = "guide.topic4.body"
-parent = 2
+parent = 1
 kind = "page"
 order = 4
 
@@ -46,7 +40,7 @@ order = 4
 id = 15
 title = "guide.page5.title"
 body = "guide.topic5.body"
-parent = 2
+parent = 1
 kind = "page"
 order = 5
 
@@ -54,6 +48,6 @@ order = 5
 id = 16
 title = "guide.page6.title"
 body = "guide.topic6.body"
-parent = 2
+parent = 1
 kind = "page"
 order = 6

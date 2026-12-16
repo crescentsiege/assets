@@ -11,6 +11,7 @@ import land
 from land import P, ground
 import landmarks
 import orchard
+import reeds
 import headlands
 from zones.boundaries import close_band, wall
 from check_reach import collision_mesh
@@ -49,6 +50,7 @@ def hull(shape):
 def build():
     landmarks.build()
     orchard.models()
+    reeds.build()
     soil = land.build()
     rng = random.Random(SEED)
     z,x = np.mgrid[.5:512,.5:512]
@@ -86,7 +88,7 @@ def build():
     for name,x,z,yaw in [
         ("village/covered-well",246,264,20), ("village/dyers-stall",218,249,38),
         ("stillmere/forge",296,266,180), ("stillmere/bank",283,286,-142),
-        ("village/ridge-cottage",226,284,141), ("village/green-cottage",218,233,38),
+        ("village/ridge-cottage",226,284,141), ("reeds/sen-cottage",218,233,38),
         ("village/slate-cottage",283,230,-35), ("stillmere/awning",299,218,-50),
         ("stillmere-streets/bread-canopy",233,247,60), ("stillmere-streets/fruit-twins",241,242,45),
         ("stillmere-streets/blue-kiosk",267,233,-45), ("stillmere-streets/tea-gables",281,269,-130),
@@ -105,7 +107,7 @@ def build():
     pear = ['blocking/lakewood/'+k for k in ('fan-pear','late-bloom','white-crook','foam-tree',
                                                'arched-bough','snow-flower','lantern-pear')]
     for x,z in [(238,250),(250,237),(264,237),(276,262),(238,262),(239,279),
-                (269,282),(231,228),(288,268),(269,230),(223,246),(286,251)]:
+                (269,282),(231,228),(288,268),(269,230),(214,244),(286,251)]:
         name,scale,yaw = rng.choice(pear),rng.uniform(.8,1.2),rng.randrange(360)
         add(name,x,z,scale,yaw)
     fir = ["blocking/woodlot/"+k for k in FIR]+['blocking/forest/silver-fir']
@@ -335,6 +337,49 @@ def landmarks_on_chart(d):
         d.arc((106+i*3,486+i*9,134-i*3,494+i*9),0,180,light,3)
 
 
+def pennant_routes(draw, objects):
+    """Join only the lantern posts on the two marked approaches to Bellrest."""
+    # The same colours and lamp counts identify these paths in the atlas key.
+    key = Image.new('RGBA',(256,128))
+    brush = ImageDraw.Draw(key)
+    ink, gold, glow = '#132337', '#f4b654', '#fff5bf'
+    for index,(shape,colour) in enumerate([('pennant','#f0523c'), ('west-pennant','#308ff2')]):
+        points = sorted((round(2*x),round(2*z)) for obj in objects
+                        if obj['shape'].endswith('/'+shape+'.glb')
+                        for x,_,z in [obj['position']])
+        assert len(points) == 4
+        for width,paint in [(10,ink),(6,colour)]:
+            draw.line(points,paint,width,joint='curve')
+            radius = width//2
+            for x,z in points:
+                draw.ellipse((x-radius,z-radius,x+radius,z+radius),paint)
+        # Gold lights sit on the posts, leaving the centre of each road clear.
+        for x,z in points:
+            draw.ellipse((x-2,z-2,x+2,z+2),glow)
+        x = 64 + 128*index
+        cloth = [(x-25,25),(x+25,25),(x+25,112),(x,95),(x-25,112)]
+        brush.polygon(cloth,colour,ink,4)
+        brush.line([(x-19,29),(x-19,99),(x,86),(x+19,99),(x+19,29)],glow,3)
+        if shape == 'west-pennant':
+            # At icon size retain the wide wings and the split lower tips.
+            for side in (-1,1):
+                brush.polygon([(x,59),(x+side*16,45),(x+side*15,62),
+                               (x+side*8,63),(x+side*11,75),(x,67)],glow)
+            brush.line((x,49,x,77),gold,4)
+        else:
+            brush.polygon([(x,43),(x+12,63),(x,79),(x-12,63)],glow)
+        brush.rounded_rectangle((x-52,15,x+52,30),6,ink)
+        brush.line((x-46,21,x+46,21),gold,6)
+        for offset in ([-41,41] if index else [-41]):
+            u = x + offset
+            y = 60 if offset>0 else 44
+            brush.line((u,22,u,y),gold,4)
+            brush.polygon([(u,y-10),(u+13,y+4),(u+9,y+25),(u,y+32),
+                           (u-9,y+25),(u-13,y+4)],gold,ink,3)
+            brush.ellipse((u-7,y+4,u+7,y+22),glow)
+    key.resize((128,64),Image.Resampling.LANCZOS).save(P/'ui/twinlight/pennants.png')
+
+
 def minimap(soil,objects):
     z,x = np.mgrid[:513,:513]
     h = ground(x,z)
@@ -355,10 +400,11 @@ def minimap(soil,objects):
         if any(k in obj['shape'] for k in ('wood','forest','aspen','crown-elm')):
             r = obj['scale'][0]*4
             d.ellipse((x-r,z-r,x+r,z+r),'#396b50')
-        elif obj['shape'].split('/')[2] in {'village','stillmere','stillmere-streets'}:
+        elif obj['shape'].split('/')[2] in {'village','stillmere','stillmere-streets','reeds'}:
             d.rectangle((x-4,z-4,x+4,z+4),'#a25539','#653f30')
     landmarks_on_chart(d)
     (P/"ui/twinlight").mkdir(exist_ok=True)
+    pennant_routes(d,objects)
     im.save(P/"ui/twinlight/vale.png")
     resident_pins(P/"ui/twinlight")
 

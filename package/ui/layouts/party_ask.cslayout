@@ -87,7 +87,7 @@ kind = "text"
 id = "heading"
 rect = [48, 11, 367, 44]
 font = { role = "title", size = 20 }
-text = { literal = "Crew invitation" }
+text = { literal = "Party invitation" }
 colour = 4294956683
 align = "left"
 valign = "middle"
