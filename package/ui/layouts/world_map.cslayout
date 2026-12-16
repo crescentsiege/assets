@@ -310,27 +310,49 @@ area_kind = 0
 
 [[root.children]]
 kind = "window"
-id = "legend"
-rect = [517, 166, 680, 311]
-hidden = true
+id = "vale_key"
+rect = [510, 130, 686, 434]
 
 [[root.children.children]]
 kind = "text"
 id = ""
-rect = [0, 0, 163, 30]
+rect = [0, 0, 176, 30]
 font = { role = "title", size = 15 }
-text = { literal = "Crossings" }
+text = { literal = "Map key" }
 colour = 4294956683
-align = "left"
+align = "centre"
 valign = "middle"
 single_line = true
 
 [[root.children.children]]
+kind = "image"
+id = ""
+rect = [6, 31, 170, 37]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [110, 462, 262, 469]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [2, 50, 40, 88]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [6, 54, 36, 84]
+texture = "ui/twinlight/vale.ktx2"
+uv = [515, 515, 545, 545]
+
+[[root.children.children]]
 kind = "text"
 id = ""
-rect = [0, 40, 163, 65]
-font = { role = "ui", size = 13 }
-text = { literal = "Reedcut" }
+rect = [49, 49, 175, 71]
+font = { role = "ui", size = 12 }
+text = { literal = "Bellrest" }
 colour = 4294966254
 align = "left"
 valign = "middle"
@@ -339,9 +361,35 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = ""
-rect = [0, 71, 163, 96]
-font = { role = "ui", size = 13 }
-text = { literal = "Crown" }
+rect = [49, 71, 175, 89]
+font = { role = "ui", size = 10 }
+text = { literal = "Village centre" }
+colour = 4290630879
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [2, 102, 40, 140]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [6, 106, 36, 136]
+texture = "ui/twinlight/vale.ktx2"
+uv = [99, 477, 141, 519]
+
+[[root.children.children]]
+kind = "text"
+id = ""
+rect = [49, 101, 175, 123]
+font = { role = "ui", size = 12 }
+text = { literal = "Glasswater" }
 colour = 4294966254
 align = "left"
 valign = "middle"
@@ -350,10 +398,121 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = ""
-rect = [0, 102, 163, 127]
-font = { role = "ui", size = 13 }
-text = { literal = "Kiln" }
+rect = [49, 123, 175, 141]
+font = { role = "ui", size = 10 }
+text = { literal = "West road" }
+colour = 4290630879
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [2, 154, 40, 192]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [6, 158, 36, 188]
+texture = "ui/twinlight/vale.ktx2"
+uv = [818, 444, 858, 484]
+
+[[root.children.children]]
+kind = "text"
+id = ""
+rect = [49, 153, 175, 175]
+font = { role = "ui", size = 12 }
+text = { literal = "Crown Elm" }
 colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = ""
+rect = [49, 175, 175, 193]
+font = { role = "ui", size = 10 }
+text = { literal = "East road" }
+colour = 4290630879
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [2, 206, 40, 244]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [6, 210, 36, 240]
+texture = "ui/twinlight/vale.ktx2"
+uv = [492, 186, 532, 226]
+
+[[root.children.children]]
+kind = "text"
+id = ""
+rect = [49, 205, 175, 227]
+font = { role = "ui", size = 12 }
+text = { literal = "Split Crown" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = ""
+rect = [49, 227, 175, 245]
+font = { role = "ui", size = 10 }
+text = { literal = "North road" }
+colour = 4290630879
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [2, 258, 40, 296]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [13, 269, 29, 285]
+texture = "ui/twinlight/resident.ktx2"
+uv = [0, 0, 16, 16]
+
+[[root.children.children]]
+kind = "text"
+id = ""
+rect = [49, 257, 175, 279]
+font = { role = "ui", size = 12 }
+text = { literal = "Residents" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = ""
+rect = [49, 279, 175, 297]
+font = { role = "ui", size = 10 }
+text = { literal = "Point for a name" }
+colour = 4290630879
 align = "left"
 valign = "middle"
 single_line = true

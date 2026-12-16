@@ -55,7 +55,11 @@ def build():
     walk = land.shore(x,z) > 0
     close_band(walk,56)
     objects = []
+    # Leave room for the camera at the west market and beside Tavi.
+    young_pears = {(238,250): .49, (238,262): .47, (273,232): .5}
     def add(name,x,z,scale=1,yaw=0,sink=0):
+        if name.startswith("blocking/lakewood/"):
+            scale = young_pears.get((x,z),scale)
         a = math.radians(yaw)
         y = float(ground(x,z))-sink
         shape = f"obj/{name}.glb"
@@ -70,9 +74,8 @@ def build():
         zz,xx = np.mgrid[patch]+.5
         u = (xx-x)*math.cos(a)-(zz-z)*math.sin(a)
         v = (xx-x)*math.sin(a)+(zz-z)*math.cos(a)
-        # A pennant centred on a grid corner must still block the cells
-        # touched by its narrow post.
-        margin = .49 if name.endswith("/pennant") else .25
+        # Sample narrow posts and young trees nearly to the cell edge.
+        margin = .49 if name.endswith("pennant") or (x,z) in young_pears else .25
         walk[patch] &= ~((u>=lo[0]*scale-margin)&(u<=hi[0]*scale+margin)&
                          (v>=lo[2]*scale-margin)&(v<=hi[2]*scale+margin))
 
@@ -93,13 +96,18 @@ def build():
         ("stillmere-streets/bale-stall",246,236,15), ("village/dyers-stall",278,250,-60),
     ]:
         add("blocking/"+name,x,z,1,yaw)
-    for x,z in [(266,251),(272,246),(277,241),(283,236),(250,211),(262,303),(211,251),(300,251)]:
+    for x,z in [(266,251),(272,246),(277,241),(283,236)]:
         add("blocking/twinlight/pennant",x,z,1,-24)
+    for x,z in [(250,211),(262,303),(300,251)]:
+        add("blocking/twinlight/road-pennant",x,z,1,-24)
+    for x,z in [(245,252),(230,252),(220,252),(211,251)]:
+        add("blocking/twinlight/west-pennant",x,z,1,64)
     pear = ['blocking/lakewood/'+k for k in ('fan-pear','late-bloom','white-crook','foam-tree',
                                                'arched-bough','snow-flower','lantern-pear')]
     for x,z in [(238,250),(250,237),(264,237),(276,262),(238,262),(239,279),
                 (269,282),(231,228),(288,268),(269,230),(223,246),(286,251)]:
-        add(rng.choice(pear),x,z,rng.uniform(.8,1.2),rng.randrange(360))
+        name,scale,yaw = rng.choice(pear),rng.uniform(.8,1.2),rng.randrange(360)
+        add(name,x,z,scale,yaw)
     fir = ["blocking/woodlot/"+k for k in FIR]+['blocking/forest/silver-fir']
     leaf = ["blocking/woodlot/"+k for k in BEECH]+family("blocking/aspen")+family("blocking/fenwood")
     brush = ["blocking/woodlot/"+k for k in COPSE]+family("decor/thickets")
@@ -183,7 +191,8 @@ def build():
         ("lakewood/lantern-pear",247,287,1.23,25),("woodlot/bell-elm",264,292,1.35,-12),
         ("woodlot/gate-pollard",248,300,1.4,60),("roadwork/loft-house",270,302,1.1,-104),
         ("village/slate-cottage",242,295,1.08,92),("stillmere/awning",239,289,1,76),
-        ("yards/orchard-ladder",276,232,.93,120),("yards/kindling",281,235,.86,10),
+        # Rest both rails against the slate cottage, left of the window.
+        ("yards/orchard-ladder",279.88,230.69,.93,-35),("yards/kindling",281,235,.86,10),
         ("yards/winter-store",274,235,.93,34),("lakewood/white-crook",273,232,1.03,52),
         ("lakewood/fan-pear",286,237,1.14,79),("woodlot/orchard-dome",288,222,1.16,63),
     ]:

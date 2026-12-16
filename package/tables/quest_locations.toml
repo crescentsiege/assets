@@ -5,7 +5,7 @@ kind = "npc"
 name = "vale.actor205"
 description = "vale.actor205"
 caption = "vale.directions205"
-portrait = 0
+portrait = 205
 zone = 1
 map_mark = true
 points = [{ nation = 0, x = 259, z = 250 }]
@@ -18,7 +18,7 @@ kind = "npc"
 name = "vale.actor202"
 description = "vale.actor202"
 caption = "vale.directions202"
-portrait = 0
+portrait = 202
 zone = 1
 map_mark = true
 points = [{ nation = 0, x = 279, z = 237 }]
@@ -31,7 +31,7 @@ kind = "npc"
 name = "vale.actor201"
 description = "vale.actor201"
 caption = "vale.directions201"
-portrait = 0
+portrait = 201
 zone = 1
 map_mark = true
 points = [{ nation = 0, x = 222, z = 252 }]
@@ -44,7 +44,7 @@ kind = "npc"
 name = "vale.actor203"
 description = "vale.actor203"
 caption = "vale.directions203"
-portrait = 0
+portrait = 203
 zone = 1
 map_mark = true
 points = [{ nation = 0, x = 295, z = 258 }]
@@ -57,7 +57,7 @@ kind = "npc"
 name = "vale.actor204"
 description = "vale.actor204"
 caption = "vale.directions204"
-portrait = 0
+portrait = 204
 zone = 1
 map_mark = true
 points = [{ nation = 0, x = 231, z = 277 }]
@@ -70,7 +70,7 @@ kind = "npc"
 name = "vale.actor206"
 description = "vale.actor206"
 caption = "vale.directions206"
-portrait = 0
+portrait = 206
 zone = 1
 map_mark = true
 points = [{ nation = 0, x = 278, z = 279 }]
@@ -83,7 +83,7 @@ kind = "npc"
 name = "vale.actor207"
 description = "vale.actor207"
 caption = "vale.directions207"
-portrait = 0
+portrait = 207
 zone = 1
 map_mark = true
 points = [{ nation = 0, x = 224, z = 239 }]
@@ -96,7 +96,7 @@ kind = "npc"
 name = "vale.actor217"
 description = "vale.actor217"
 caption = "vale.directions217"
-portrait = 0
+portrait = 217
 zone = 1
 map_mark = true
 points = [{ nation = 0, x = 293, z = 222 }]
@@ -109,7 +109,7 @@ kind = "monster"
 name = "vale.actor302"
 description = "vale.actor302"
 caption = "vale.directions302"
-portrait = 0
+portrait = 302
 zone = 1
 map_mark = false
 points = [{ nation = 0, x = 198, z = 238 }]
@@ -122,7 +122,7 @@ kind = "monster"
 name = "vale.actor301"
 description = "vale.actor301"
 caption = "vale.directions301"
-portrait = 0
+portrait = 301
 zone = 1
 map_mark = false
 points = [{ nation = 0, x = 201, z = 280 }]
@@ -135,7 +135,7 @@ kind = "monster"
 name = "vale.actor305"
 description = "vale.actor305"
 caption = "vale.directions305"
-portrait = 0
+portrait = 305
 zone = 1
 map_mark = false
 points = [{ nation = 0, x = 370, z = 229 }]
@@ -148,7 +148,7 @@ kind = "monster"
 name = "vale.actor304"
 description = "vale.actor304"
 caption = "vale.directions304"
-portrait = 0
+portrait = 304
 zone = 1
 map_mark = false
 points = [{ nation = 0, x = 339, z = 335 }]
@@ -161,7 +161,7 @@ kind = "monster"
 name = "vale.actor306"
 description = "vale.actor306"
 caption = "vale.directions306"
-portrait = 0
+portrait = 306
 zone = 1
 map_mark = false
 points = [{ nation = 0, x = 183, z = 103 }]
@@ -174,7 +174,7 @@ kind = "monster"
 name = "vale.actor307"
 description = "vale.actor307"
 caption = "vale.directions307"
-portrait = 0
+portrait = 307
 zone = 1
 map_mark = false
 points = [{ nation = 0, x = 256, z = 103 }]
@@ -187,7 +187,7 @@ kind = "monster"
 name = "vale.actor308"
 description = "vale.actor308"
 caption = "vale.directions308"
-portrait = 0
+portrait = 308
 zone = 1
 map_mark = false
 points = [{ nation = 0, x = 390, z = 141 }]

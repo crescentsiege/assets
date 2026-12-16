@@ -1,0 +1,11 @@
+[[file]]
+path = "*.png"
+made_by = "script"
+script = "src/twinlight/miniatures.py"
+command = ["python3", "src/twinlight/miniatures.py"]
+tools = ["Python 3.14.10", "NumPy 2.5.5", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

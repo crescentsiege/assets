@@ -52,6 +52,7 @@ aggression = "peaceful"
 flags = ["invulnerable"]
 talk = "auto"
 menu = 201
+quest_text = "vale.greeting201"
 
 [[row]]
 id = 202
@@ -73,6 +74,7 @@ aggression = "peaceful"
 flags = ["invulnerable"]
 talk = "auto"
 menu = 203
+quest_text = "vale.greeting203"
 
 [[row]]
 id = 204
@@ -235,3 +237,4 @@ aggression = "peaceful"
 flags = ["invulnerable"]
 talk = "auto"
 menu = 217
+quest_text = "vale.greeting217"

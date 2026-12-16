@@ -38,8 +38,16 @@ Assets #3, comment 8329 supersedes the zone passes and level extensions below. T
 - [x] **ART-040** · Archive 160 unused outfits and their previews. Match all 208 active garment parts to the 104 retained outfits across eight bodies. Preserve both sets of viewing distances for the archived outfits.
 - [x] **ART-040** · Archive the twelve earlier map images and two story illustrations. Check the HUD, contract map and atlas against the same Vale image.
 - [x] **ART-041** · Give all fifteen contract map locations their own directions. At Tavi, explain how to move and turn with the default bindings.
+- [x] **Assets #3, comment 8822** · Give every ancestry three faces and three hair choices. Keep the original starter parts at zero and check each option against all fitted outfits at all four detail levels.
+- [x] **ART-041** · Use the atlas sidebar to identify the four landmarks and the resident markers. Check Charts and Find over the key.
+- [x] **ART-041** · Match the contract map portrait to each of the fifteen destinations. Render portraits from the same meshes and textures used in the field.
+- [x] **ART-041** · Put the hand-in portrait above Location on the contract. The recipient can differ from the person offering the task. Check all seventeen step variants.
+- [x] **Assets #3, comment 8822** · Tell the player to turn away from the bell. Follow red pennants with one light to Tavi and blue pennants with two lights west to the moths. Keep available markers in range through level ten. The tracker has no travel line in NQP-049, as reported in comment 8831.
 - [x] **T-ART-05** · Verify the single zone and all eight starts, the connected walk, closed edges and both nations’ quest and service dependencies. Two ordinary players walked both loops, every resident, each encounter band and Split Crown. Separate runs with administrator travel and pre-fight healing completed all ten hand-ins for all four classes in each nation.
 - [x] **T-ART-05** · Boot the extracted build at 1600 × 900 with fresh settings. Check login, character selection, HUD, inventory and the storage guide there and at 1024 × 768 and 1920 × 1080. Compare all three sizes in `out/quality/twinlight-inventory-pairs.jpg`. The 1024-wide inventory uses side actions. From 1536 px up, the actions sit below the pack. The overlay comparison is `out/quality/twinlight-inventory-shade-pairs.jpg`.
+- [x] **Assets #3, comments 8822 and 8841** · Use soft shadows under the feet and clear the two circles at the start. Give the skipper and four other creatures distinct objective icons. Show counts as they change and a teal check when the contract is ready. Name the next contract and giver at each hand-in.
+- [x] **T-ART-05** · For playtest 8965, walk the ten contracts with each of four classes in both nations. All eight characters reached level ten and handed in all ten contracts without administrator travel or healing. Reopen the extracted game at all three supported test sizes.
+- [x] **ART-041** · Distinguish the destination from the player on the contract map. Compare both sizes at Lio and both Details buttons at Sen in `out/quality/twinlight-contract-destination-pairs.jpg` and its proof archive. Check the route from the east forge to Nara around the cottage.
 
 ### Features left off in Twinlight
 

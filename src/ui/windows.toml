@@ -548,7 +548,7 @@ place = { anchor = { edge = "top-left", offset = [12, 12] } }
 [event_content]
 layout = "ui/layouts/event_content.cslayout"
 place = "file"
-styles = ["never_focus", "keep_on_hide_all"]
+styles = ["always_on_top", "never_focus", "keep_on_hide_all"]
 
 [event_strip_quest]
 layout = "ui/layouts/event_strip_quest.cslayout"

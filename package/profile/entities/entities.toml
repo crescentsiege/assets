@@ -127,3 +127,13 @@ action = "chorus_fold"
 id = 1112
 kinds = ["npc"]
 action = "sift_reeds"
+
+[shadow]
+texture_size = 19
+quad_size = 4.6
+alpha = 0.6
+scale = 0.48
+elevation = [1.55, 1.59]
+lift = 0.025
+lod_offset = 1
+lod_max = 3

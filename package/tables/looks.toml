@@ -11,6 +11,8 @@ sound_struck = 357
 sound_attack = 341
 sound_death_a = 359
 sound_death_b = 360
+face_pattern = "chr/human_f/starter/choices/head{nn}.part.glb"
+hair_pattern = "chr/human_f/starter/choices/hair{nn}.part.glb"
 
 [[row]]
 id = 102
@@ -25,6 +27,8 @@ sound_struck = 357
 sound_attack = 341
 sound_death_a = 359
 sound_death_b = 360
+face_pattern = "chr/lunar_human_m/choices/head{nn}.part.glb"
+hair_pattern = "chr/lunar_human_m/choices/hair{nn}.part.glb"
 
 [[row]]
 id = 103
@@ -39,6 +43,8 @@ sound_struck = 357
 sound_attack = 341
 sound_death_a = 359
 sound_death_b = 360
+face_pattern = "chr/lunar_elf_f/choices/head{nn}.part.glb"
+hair_pattern = "chr/lunar_elf_f/choices/hair{nn}.part.glb"
 
 [[row]]
 id = 104
@@ -53,6 +59,8 @@ sound_struck = 357
 sound_attack = 341
 sound_death_a = 359
 sound_death_b = 360
+face_pattern = "chr/lunar_elf_m/choices/head{nn}.part.glb"
+hair_pattern = "chr/lunar_elf_m/choices/hair{nn}.part.glb"
 
 [[row]]
 id = 105
@@ -67,6 +75,8 @@ sound_struck = 357
 sound_attack = 341
 sound_death_a = 359
 sound_death_b = 360
+face_pattern = "chr/solar_human_f/choices/head{nn}.part.glb"
+hair_pattern = "chr/solar_human_f/choices/hair{nn}.part.glb"
 
 [[row]]
 id = 106
@@ -81,6 +91,8 @@ sound_struck = 357
 sound_attack = 341
 sound_death_a = 359
 sound_death_b = 360
+face_pattern = "chr/solar_human_m/choices/head{nn}.part.glb"
+hair_pattern = "chr/solar_human_m/choices/hair{nn}.part.glb"
 
 [[row]]
 id = 107
@@ -95,6 +107,8 @@ sound_struck = 357
 sound_attack = 341
 sound_death_a = 359
 sound_death_b = 360
+face_pattern = "chr/solar_beast_f/choices/head{nn}.part.glb"
+hair_pattern = "chr/solar_beast_f/choices/hair{nn}.part.glb"
 
 [[row]]
 id = 108
@@ -109,6 +123,8 @@ sound_struck = 357
 sound_attack = 341
 sound_death_a = 359
 sound_death_b = 360
+face_pattern = "chr/solar_beast_m/choices/head{nn}.part.glb"
+hair_pattern = "chr/solar_beast_m/choices/hair{nn}.part.glb"
 
 [[row]]
 id = 201

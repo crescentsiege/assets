@@ -129,6 +129,9 @@ def check():
     target = window("target_bar")["rect"]
     notice = window("event_strip_quest")["rect"]
     assert (1024+target[2]-target[0])//2 < 1024-(notice[2]-notice[0]), "quest strip covers target"
+    # The open summary shares the top right corner with the minimap.
+    assert "always_on_top" in registry["event_content"]["styles"]
+    assert "always_on_top" not in registry["minimap"]["styles"]
     assert not child(window("event_content"), "text_content", "text")["single_line"]
     child(window("event_content"), "scroll", "scrollbar")
 
@@ -183,7 +186,16 @@ def check():
     first = [child(progress, "group_"+k, "window")["rect"] for k in ("top", "0", "base")]
     assert sum(r[3] - r[1] for r in first) <= 64
     child(chat, "scroll", "scrollbar")
-    assert read("profile/hud.toml")["banner"]["y"] == 150
+    notice = read("profile/ui/quests_party.toml")["nqp"]["complete"]
+    assert notice["progress"] and notice["hold"] >= 4 and notice["fade_in"] <= .15
+    assert notice["y"] > window("target_bar")["rect"][3]
+    two_lines = sum(r[3] - r[1] for r in first) + first[1][3] - first[1][1]
+    assert notice["y"] + two_lines < read("profile/hud.toml")["banner"]["y"]
+    strings = read("strings/en/quests.toml")
+    for kind in ("kill","item"):
+        assert strings["quests.progress."+kind] == "{name} : {done} / {count}"
+        assert "Completed" in strings["quests.progress."+kind+"s_done"]
+    assert strings["quests.progress.title"] == "{title}"
     for channel in read("profile/hud.toml")["chat"]["channels"]:
         child(child(chat, "base_filter", "window"), channel["filter_toggle"], "button")
     child(window("target_bar"), "pro_target", "progress")

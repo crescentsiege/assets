@@ -117,3 +117,15 @@ prompt = ""
 sources = []
 author = "Crescent Siege"
 licence = "CC-BY-4.0"
+
+[[file]]
+path = "waymark.png"
+made_by = "script"
+script = "src/ui/waymark.py"
+command = ["python3", "src/ui/waymark.py"]
+tools = ["Python 3.14.8", "Pillow 13.0.0"]
+seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"

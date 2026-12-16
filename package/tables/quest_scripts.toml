@@ -1,3 +1,39 @@
 [[row]]
+quest = 1
+complete_event = 2111
+
+[[row]]
+quest = 2
+complete_event = 2112
+
+[[row]]
+quest = 3
+complete_event = 2113
+
+[[row]]
+quest = 4
+complete_event = 2114
+
+[[row]]
+quest = 5
+complete_event = 2115
+
+[[row]]
+quest = 6
+complete_event = 2116
+
+[[row]]
+quest = 7
+complete_event = 2117
+
+[[row]]
+quest = 8
+complete_event = 2118
+
+[[row]]
+quest = 9
+complete_event = 2119
+
+[[row]]
 quest = 10
 complete_event = 2104

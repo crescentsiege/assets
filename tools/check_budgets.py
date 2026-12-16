@@ -97,6 +97,25 @@ def check_material(material, low, high):
                 f"{texture}: expected a square {low}–{high} px texture, got {dimensions}")
 
 
+def part_triangles(part, player):
+    document = glb(part)
+    lods = {}
+    for node in document["nodes"]:
+        if node.get("name") in {"lod0", "lod1", "lod2", "lod3"} and "mesh" in node:
+            lod = int(node["name"][-1])
+            require(lod not in lods, f"{part}: duplicate {node['name']}")
+            lods[lod] = primitives(document, node["mesh"])
+    counts = [0] * 4
+    for lod, items in lods.items():
+        counts[lod] = sum(triangle_count(document, item) for item in items)
+        if player:
+            for item in items:
+                material = document["materials"][item["material"]]["extensions"]["CS_material"]
+                check_material(material, 256, 512)
+    require(lods.get(0), f"{part}: missing LOD 0 geometry")
+    return counts
+
+
 def character(path, npc_sizes, covered, part_counts=None):
     entry = load_toml(source(path))
     player = path.startswith("chr/")
@@ -140,22 +159,8 @@ def character(path, npc_sizes, covered, part_counts=None):
     totals = [0] * 4
     for part in entry["parts"].values():
         covered.add(part)
-        document = glb(part)
-        lods = {}
-        for node in document["nodes"]:
-            if node.get("name") in {"lod0", "lod1", "lod2", "lod3"} and "mesh" in node:
-                lod = int(node["name"][-1])
-                require(lod not in lods, f"{part}: duplicate {node['name']}")
-                lods[lod] = primitives(document, node["mesh"])
-        counts = [0] * 4
-        for lod, items in lods.items():
-            counts[lod] = sum(triangle_count(document, item) for item in items)
-            totals[lod] += counts[lod]
-            if player:
-                for item in items:
-                    material = document["materials"][item["material"]]["extensions"]["CS_material"]
-                    check_material(material, 256, 512)
-        require(lods.get(0), f"{part}: missing LOD 0 geometry")
+        counts = part_triangles(part, player)
+        totals = [a+b for a,b in zip(totals, counts, strict=True)]
         if player and part_counts is not None:
             part_counts[part] = tuple(counts)
     check_totals(totals, minimum, maximum)
@@ -192,7 +197,32 @@ def outfit_pairs(items, looks, defaults):
     return sorted(pairs)
 
 
-def check_outfit_budgets(part_counts):
+def appearance_parts(defaults, part_counts, covered):
+    """Expand the active face and hair patterns before checking equipment."""
+    races = load_toml(source("tables/races.toml"))["row"]
+    looks = {r["id"]: r for r in load_toml(source("tables/looks.toml"))["row"]}
+    choices = {}
+    for race in races:
+        look = looks[race["looks"]]
+        body = look["body"]
+        alternatives = []
+        for field, slot in (("face", "head"), ("hair", "hair")):
+            pattern = look.get(field + "_pattern")
+            if not pattern:
+                alternatives.append([defaults[body][slot]])
+                continue
+            count = race[field + "_count"]
+            require(pattern.count("{nn}") == 1 and 1 <= count <= 100, f"Invalid {field} options")
+            parts = [pattern.replace("{nn}", f"{i:02d}") for i in range(count)]
+            for part in parts:
+                part_counts[part] = tuple(part_triangles(part, True))
+                covered.add(part)
+            alternatives.append(parts)
+        choices[body] = list(product(*alternatives))
+    return choices
+
+
+def check_outfit_budgets(part_counts, covered):
     items = load_toml(source("tables/items.toml"))["row"]
     looks = load_toml(source("tables/item_looks.toml"))["row"]
     folders = {}
@@ -203,14 +233,19 @@ def check_outfit_budgets(part_counts):
     defaults = {body: load_toml(source((folder / "base.cschr").as_posix()))["parts"]
                 for body, folder in folders.items()}
     pairs = outfit_pairs(items, looks, defaults)
+    choices = appearance_parts(defaults, part_counts, covered)
+    combinations = 0
     for body, upper, lower in pairs:
-        parts = dict(defaults[body], upper=upper, lower=lower)
-        counts = [part_counts[part] for part in parts.values()]
-        try:
-            check_totals([sum(level) for level in zip(*counts, strict=True)], 1500, 3000)
-        except ValueError as error:
-            raise ValueError(f"{upper} with {lower}: {error}") from error
-    print(f"ART-001: {len(pairs)} compatible outfit combinations checked at four mesh levels.")
+        for head, hair in choices[body]:
+            parts = dict(defaults[body], upper=upper, lower=lower, head=head, hair=hair)
+            counts = [part_counts[part] for part in parts.values()]
+            try:
+                check_totals([sum(level) for level in zip(*counts, strict=True)], 1500, 3000)
+            except ValueError as error:
+                raise ValueError(f"{upper} with {lower}, {head} and {hair}: {error}") from error
+            combinations += 1
+    print(f"ART-001: {len(pairs)} compatible outfit combinations checked at four mesh levels."
+          f" {combinations} fits including face and hair choices.")
 
 
 def rigid(path, covered, descriptor=None):
@@ -406,7 +441,7 @@ def main():
     for path in sorted(characters):
         check(path, character, path, npc_sizes, covered, part_counts)
     if {"tables/items.toml", "tables/item_looks.toml"} <= files:
-        check("ART-001", check_outfit_budgets, part_counts)
+        check("ART-001", check_outfit_budgets, part_counts, covered)
 
     def plug(path):
         data = load_toml(source(path))

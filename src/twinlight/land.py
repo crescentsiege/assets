@@ -247,16 +247,10 @@ def wash(objects):
         tint += road[...,None]*(trail-tint)
         overlay += road*(.38+.13*grain-overlay)
         # Thin wash over the fitted setts keeps the stone joints visible.
-        dx,dz = x-256,z-256
-        radius = np.hypot(dx,dz)
-        a = np.arctan2(dz,dx)
-        paved = radius<14.5
-        joint = (radius%1.25<.17)|(((a*radius+np.floor(radius/1.25)*.6)%1.55)<.18)
-        brass = (abs(radius-10.5)<.4)|(abs(radius-12)<.3)
-        stone = (1+.09*np.cos(np.floor(radius/1.25)*12)+.15*grain-.35*joint)
-        flags = stone[...,None]*np.where(brass[...,None],[243,168,67],[146,147,151])
+        paved = np.hypot(x-256,z-256)<14.5
+        flags = (1+.15*grain)[...,None]*[146,147,151]
         tint = np.where(paved[...,None],flags,tint)
-        overlay = np.where(paved,np.where(brass,.83,.18+.11*grain),overlay)
+        overlay = np.where(paved,.18+.11*grain,overlay)
         dark = shadow[j:j+100]/255.
         alpha = dark+overlay*(1-dark)
         col = (tint*(overlay*(1-dark))[...,None]+[27,30,47]*dark[...,None])/alpha[...,None]

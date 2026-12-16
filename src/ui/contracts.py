@@ -50,7 +50,10 @@ def interactions():
 
 
 def contracts():
-    content = [img("seal",34,70,66,66),portrait(34,70,66),button("btn_npc",26,146,83,"Location"),label("txt_title",118,69,509,33,"",18,"title",GOLD),
+    content = [label("recipient",23,66,89,22,"Report to",13,"ui",GOLD,"centre"),
+               dict(portrait(27,91,80),uv=[0,0,128,128]),
+               button("btn_npc",26,180,83,"Location"),
+               label("txt_title",118,69,509,33,"",18,"title",GOLD),
                multiline("txt_note",118,109,496,104),scroll("scroll",633,89,18,111,True),
                group("group_middle",26,224,628,25,label("",5,0,289,24,"Required",14,"title",GOLD),
                      label("",320,0,287,24,"Reward",14,"title",GOLD))]
@@ -68,11 +71,19 @@ def contracts():
                          *buttons((("accept","Accept"),("giveup","Abandon"),("close","Close")),0,42,632)))
     content.append(button("btn_hide",552,12,103,"Minimize"))
     viewer=sheet("quest_viewer","Contract",682,574,content)
+    marks = "ui/twinlight/waymark.ktx2"
     map_view=sheet("quest_map","Contract map",801,550,[
         node("image","img_map",26,75,385,385,texture="ui/twinlight/vale.ktx2",uv=[0,0,1024,1024]),
-        dict(img("emblem.lunar",0,0,17,17,id="img_point"),hidden=True),portrait(441,77,63),
-        multiline("txt_talk",436,160,302,186),scroll("scroll_bar",751,163,18,174,True),
-        multiline("txt_map_desc",436,362,321,94),*buttons((("back","Back"),("close","Close")),469,486,304)])
+        node("image","img_point",0,0,32,56,texture=marks,uv=[0,0,64,112],hidden=True),
+        node("image","destination_key",82,479,32,32,texture=marks,uv=[0,0,64,64]),
+        label("",119,479,129,32,"Destination",14),
+        node("image","player_key",260,483,24,24,texture=marks,uv=[72,0,120,48]),
+        label("",290,479,84,32,"You",14),
+        dict(portrait(532,83,128),uv=[0,0,128,128]),
+        dict(multiline("txt_talk",440,231,302,55),align="centre",colour=GOLD),
+        scroll("scroll_bar",751,220,18,66,True),
+        img("separator",457,291,276,6),
+        multiline("txt_map_desc",436,318,321,138),*buttons((("back","Back"),("close","Close")),469,486,304)])
     # Leave the character and the level-up effect visible during a hand-in.
     reward=[]
     for i in range(4):
@@ -80,14 +91,15 @@ def contracts():
                             label(f"txt_first_{i}",54,3,257,25,""),label(f"txt_second_{i}",54,25,257,20,"")))
     reward.append(group("group_bottom",24,300,314,39,button("btn_close",187,0,127,"Close")))
     # The client hides unused rows and moves the foot to the last visible
-    # one. Paint each row separately so a single update occupies only 60 px.
+    # one. Leave enough space for the two counts in Reed silk.
     completed=[group("group_top",0,0,352,32,img("header_band",0,0,352,32),
-                     label("txt_title",12,0,328,32,"",14,"title",GOLD)),
-               group("group_base",0,252,352,6,img("separator",0,0,352,6))]
+                     label("txt_title",12,0,328,32,"",16,"title",GOLD,"centre")),
+               group("group_base",0,292,352,6,img("separator",0,0,352,6))]
     for i in range(10):
-        completed.append(group(f"group_{i}",0,32+i*22,352,22,img("inset",0,0,352,22),
-                               img("emblem.lunar",9,3,16,16,id=f"img_msg_{i}"),
-                               label(f"txt_msg_{i}",31,0,311,22,"",13)))
+        completed.append(group(f"group_{i}",0,32+i*26,352,26,img("inset",0,0,352,26),
+                               node("image",f"img_msg_{i}",12,1,24,24,
+                                    texture="fx/twinlight/ready.ktx2",uv=[0,0,128,128]),
+                               label(f"txt_msg_{i}",37,0,278,26,"",15,"ui",0xffebfffa,"centre")))
     # NQP-049 uses the authored root height to position the tracker.
     # The client grows the list with a copy of each tracked title and line.
     tracker=group("quest_tracker",718,164,306,112,
@@ -103,7 +115,7 @@ def contracts():
                         dict(label("txt_line",28,0,274,19,"",11),hidden=True),
                         img("separator",4,70,298,6,id="img_bottom")))
     return [viewer,map_view,sheet("quest_reward","Received",362,364,reward),
-            group("quest_complete",0,0,352,258,*completed),tracker]
+            group("quest_complete",0,0,352,298,*completed),tracker]
 
 
 def crews():

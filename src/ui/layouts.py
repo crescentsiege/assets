@@ -356,20 +356,30 @@ def class_change():
                  window_button("accept", 354, 212, 130, 36, "Accept"), drag=[16, 8, 504, 54])
 
 
+def service_menu():
+    # Each visible choice needs a separate caption for NpcMenu updates.
+    w,h = 436,216
+    out = [panel("frame",0,0,w,h,45),
+           label("Text_Title",44,11,w-88,33,"",20,"title",GOLD)]
+    for i,y in enumerate((68,111),1):
+        key = f"choice_{i}"
+        out.append(dict(control(key,30,y,w-60,36,"","tab",True),hidden=True))
+        out.append(dict(label(key+"_label",31,y,w-62,36,"",14,align="centre"),hidden=True))
+    out.append(window_button("btn_close",276,164,130,31,"Close"))
+    return group("npc_menu",0,0,w,h,*out)
+
+
 def other(key):
     title,rows,action={
-        "npc_menu":("Conversation",["Trade supplies","Ask about Bellrest","Leave","Fittings","Charters"],"Speak"),
         "bank":("Counting house",["Deposit","Withdraw","Coin ledger"],"Confirm"),
         "quest":("Quest journal",["The silent bell","First steps","Report to Captain Tavi"],"Track quest"),
         "settings":("Settings",["Interface scale","Sound volume","Music volume"],"Apply"),
         "message_box":("Confirm",["Return to Bellrest?"],"Continue"),
         "map":("Vale map",["Bellrest","Glasswater","Crown Elm","Split Crown"],"Set marker")
     }[key]
-    transparent=key in {"settings","message_box","npc_menu"}
+    transparent=key in {"settings","message_box"}
     out=framed(title)
     if transparent:out=out[1:]
-    if key=="npc_menu":
-        next(n for n in out if n["id"]=="title")["id"]="Text_Title"
     if key=="settings":
         out.append(inset(125,166,688,302))
     else:
@@ -387,11 +397,6 @@ def other(key):
                         control("scale_up", 731, y, 60, 34, "+")])
         elif key=="settings":
             out.extend([label("",138,y,250,34,name),node("slider","slider_"+str(i),427,y+4,364,22,[img("track_h",0,6,364,9),img("thumb_h",0,0,21,22,1)],vertical=False)])
-        elif key=="npc_menu":
-            button_id = f"choice_{i+1}"
-            button = control(button_id,146,y,358,39,"","tab",True)
-            caption = label(button_id+"_label",147,y,356,39,"",11,align="centre")
-            out.extend([dict(button,hidden=True),dict(caption,hidden=True)])
         else:
             out.append(control("choice_"+str(i+1),146,y,358,39,name,"tab",True))
     if key=="bank":
@@ -407,8 +412,7 @@ def other(key):
     if key=="quest":out.append(node("tree","objectives",535,180,293,312,[node("tree_node","ridge",0,0,279,29,
              [dict(control("expand",0,4,18,18,"","expander"),role=0),dict(control("collapse",0,4,18,18,"","expander"),role=1),label("",26,0,238,29,"The western ridge")])]))
     if key=="quest":out.append(scroll("scroll",871,185,18,373,True))
-    if key!="npc_menu":
-        out.append(control("btn_ok",574,634,160,38,action))
+    out.append(control("btn_ok",574,634,160,38,action))
     out.append(control("btn_close",749,634,108,38,"Close"))
     return group(key,0,0,1024,768,*out)
 def cursor():
@@ -475,7 +479,7 @@ def layouts():
     from town_services import storage, repair_tip, exchange_windows
     from front_maps import minimap, world_map
     from market_windows import windows as market_windows
-    return {**exchange_windows(),**charter_windows(),**contract_windows(),**quay_windows(),**guide_windows(),"minimap":minimap(),"world_map":world_map(),"storage":storage(),"repair_tip":repair_tip(),"hotkeys":hotkeys(),"count_dialog":count_dialog(),"vote_board":standings(),**register_windows(),**council_windows(),**match_windows(),**market_windows(),**ferry_story(),"login":login(),**{f"login-{w}": login(w) for w in (1280, 1920, 2560, 3840, 7680, 16384)},"skills":skill_book(),"class_change":class_change(),"character_create":creation(),"character_create_solar":creation(True),"inventory":inventory(),"twinlight.inventory":inventory(wide=True),"hud":hud(),**hud_windows(),"nation_select":nation_screen(1024),**{f"nation-select-{w}":nation_screen(w) for w in (1280,1920,2560,3840,7680,16384)},"character_select":traveller_select(),"cursor":cursor(),"tooltip":tooltip(),"message_box":message_box(),**{k:other(k) for k in ("npc_menu","bank","quest","settings","map")}}
+    return {**exchange_windows(),**charter_windows(),**contract_windows(),**quay_windows(),**guide_windows(),"minimap":minimap(),"world_map":world_map(),"storage":storage(),"repair_tip":repair_tip(),"hotkeys":hotkeys(),"count_dialog":count_dialog(),"vote_board":standings(),**register_windows(),**council_windows(),**match_windows(),**market_windows(),**ferry_story(),"login":login(),**{f"login-{w}": login(w) for w in (1280, 1920, 2560, 3840, 7680, 16384)},"skills":skill_book(),"class_change":class_change(),"character_create":creation(),"character_create_solar":creation(True),"inventory":inventory(),"twinlight.inventory":inventory(wide=True),"hud":hud(),**hud_windows(),"nation_select":nation_screen(1024),**{f"nation-select-{w}":nation_screen(w) for w in (1280,1920,2560,3840,7680,16384)},"character_select":traveller_select(),"cursor":cursor(),"tooltip":tooltip(),"message_box":message_box(),"npc_menu":service_menu(),**{k:other(k) for k in ("bank","quest","settings","map")}}
 def literal(v):
     if isinstance(v,dict):return "{ "+", ".join(k+" = "+literal(val) for k,val in v.items())+" }"
     if isinstance(v,list):return "["+", ".join(map(literal,v))+"]"

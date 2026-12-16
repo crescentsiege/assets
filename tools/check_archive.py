@@ -54,7 +54,7 @@ def check():
             # front end, quests and maps. No writes into the live package.
             shutil.copytree(ROOT/part,tree/part,ignore=shutil.ignore_patterns(
                 "__pycache__","twinlight","twinlight.*","twinlight-?.toml","twinlight-edges",
-                "hushback","dawn.csevt","vale.toml"))
+                "hushback","dawn.csevt","vale.toml","choices","portraits.toml"))
             if part == "package":
                 # Restore the cloth and its provenance before applying the old LODs.
                 shutil.copytree(old/"wardrobe",tree/part,dirs_exist_ok=True)

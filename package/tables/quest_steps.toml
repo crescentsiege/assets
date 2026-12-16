@@ -4,6 +4,7 @@ step = 1
 variant = 0
 npc = 202
 location = 202
+portrait = 202
 text_offer = "vale.q1.offer"
 text_active = "vale.q1.active"
 text_ready = "vale.q1.ready"
@@ -16,6 +17,7 @@ step = 1
 variant = 0
 npc = 202
 location = 202
+portrait = 202
 text_offer = "vale.q2.offer"
 text_active = "vale.q2.active"
 text_ready = "vale.q2.ready"
@@ -29,12 +31,13 @@ step = 1
 variant = 0
 npc = 207
 location = 207
+portrait = 207
 text_offer = "vale.q3.offer"
 text_active = "vale.q3.active"
 text_ready = "vale.q3.ready"
 text_done = "vale.q3.done"
 rewards = [{ kind = "experience", count = 36, pick = 0 }, { kind = "money", count = 9, pick = 0 }]
-kills = [{ templates = [301], count = 2, label = 301 }]
+kills = [{ templates = [301], count = 2, label = 301, item = 4301 }]
 needs = [{ kind = "item", item = 410, count = 1, consume = true, source = 301 }]
 
 [[row]]
@@ -43,6 +46,7 @@ step = 1
 variant = 0
 npc = 201
 location = 201
+portrait = 201
 text_offer = "vale.q4.offer"
 text_active = "vale.q4.active"
 text_ready = "vale.q4.ready"
@@ -55,6 +59,7 @@ step = 1
 variant = 0
 npc = 203
 location = 203
+portrait = 203
 text_offer = "vale.q5.offer"
 text_active = "vale.q5.active"
 text_ready = "vale.q5.ready"
@@ -69,6 +74,7 @@ step = 1
 variant = 1
 npc = 203
 location = 203
+portrait = 203
 text_offer = "vale.q5.offer"
 text_active = "vale.q5.active"
 text_ready = "vale.q5.ready"
@@ -83,6 +89,7 @@ step = 1
 variant = 2
 npc = 203
 location = 203
+portrait = 203
 text_offer = "vale.q5.offer"
 text_active = "vale.q5.active"
 text_ready = "vale.q5.ready"
@@ -97,6 +104,7 @@ step = 1
 variant = 3
 npc = 203
 location = 203
+portrait = 203
 text_offer = "vale.q5.offer"
 text_active = "vale.q5.active"
 text_ready = "vale.q5.ready"
@@ -111,6 +119,7 @@ step = 1
 variant = 4
 npc = 203
 location = 203
+portrait = 203
 text_offer = "vale.q5.offer"
 text_active = "vale.q5.active"
 text_ready = "vale.q5.ready"
@@ -125,6 +134,7 @@ step = 1
 variant = 5
 npc = 203
 location = 203
+portrait = 203
 text_offer = "vale.q5.offer"
 text_active = "vale.q5.active"
 text_ready = "vale.q5.ready"
@@ -139,6 +149,7 @@ step = 1
 variant = 6
 npc = 203
 location = 203
+portrait = 203
 text_offer = "vale.q5.offer"
 text_active = "vale.q5.active"
 text_ready = "vale.q5.ready"
@@ -153,6 +164,7 @@ step = 1
 variant = 7
 npc = 203
 location = 203
+portrait = 203
 text_offer = "vale.q5.offer"
 text_active = "vale.q5.active"
 text_ready = "vale.q5.ready"
@@ -167,12 +179,13 @@ step = 1
 variant = 0
 npc = 217
 location = 217
+portrait = 217
 text_offer = "vale.q6.offer"
 text_active = "vale.q6.active"
 text_ready = "vale.q6.ready"
 text_done = "vale.q6.done"
 rewards = [{ kind = "experience", count = 62, pick = 0 }, { kind = "money", count = 12, pick = 0 }]
-kills = [{ templates = [305], count = 3, label = 305 }]
+kills = [{ templates = [305], count = 3, label = 305, item = 4305 }]
 
 [[row]]
 quest = 7
@@ -180,12 +193,13 @@ step = 1
 variant = 0
 npc = 217
 location = 217
+portrait = 217
 text_offer = "vale.q7.offer"
 text_active = "vale.q7.active"
 text_ready = "vale.q7.ready"
 text_done = "vale.q7.done"
 rewards = [{ kind = "experience", count = 150, pick = 0 }, { kind = "money", count = 13, pick = 0 }]
-kills = [{ templates = [304], count = 3, label = 304 }]
+kills = [{ templates = [304], count = 3, label = 304, item = 4304 }]
 
 [[row]]
 quest = 8
@@ -193,6 +207,7 @@ step = 1
 variant = 0
 npc = 217
 location = 217
+portrait = 217
 text_offer = "vale.q8.offer"
 text_active = "vale.q8.active"
 text_ready = "vale.q8.ready"
@@ -205,12 +220,13 @@ step = 1
 variant = 0
 npc = 217
 location = 217
+portrait = 217
 text_offer = "vale.q9.offer"
 text_active = "vale.q9.active"
 text_ready = "vale.q9.ready"
 text_done = "vale.q9.done"
 rewards = [{ kind = "experience", count = 257, pick = 0 }, { kind = "money", count = 15, pick = 0 }]
-kills = [{ templates = [306], count = 1, label = 306 }]
+kills = [{ templates = [306], count = 1, label = 306, item = 4306 }]
 needs = [{ kind = "item", item = 415, count = 1, consume = true, source = 306 }]
 
 [[row]]
@@ -219,10 +235,11 @@ step = 1
 variant = 0
 npc = 205
 location = 205
+portrait = 205
 text_offer = "vale.q10.offer"
 text_active = "vale.q10.active"
 text_ready = "vale.q10.ready"
 text_done = "vale.q10.done"
 rewards = [{ kind = "experience", count = 100, pick = 0 }, { kind = "money", count = 16, pick = 0 }]
-kills = [{ templates = [307], count = 1, label = 307 }]
+kills = [{ templates = [307], count = 1, label = 307, item = 4307 }]
 needs = [{ kind = "item", item = 416, count = 1, consume = true, source = 307 }]

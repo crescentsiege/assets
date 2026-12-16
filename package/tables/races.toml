@@ -6,6 +6,8 @@ help = "race.n1.human.help"
 default_class = 1
 looks = 101
 select_character = "chr/human_f/starter/player.cschr"
+face_count = 3
+hair_count = 3
 
 [[row]]
 id = 2
@@ -15,6 +17,8 @@ help = "race.n1.human.help"
 default_class = 1
 looks = 102
 select_character = "chr/lunar_human_m/player.cschr"
+face_count = 3
+hair_count = 3
 
 [[row]]
 id = 3
@@ -24,6 +28,8 @@ help = "race.n1.elf.help"
 default_class = 1
 looks = 103
 select_character = "chr/lunar_elf_f/player.cschr"
+face_count = 3
+hair_count = 3
 
 [[row]]
 id = 4
@@ -33,6 +39,8 @@ help = "race.n1.elf.help"
 default_class = 1
 looks = 104
 select_character = "chr/lunar_elf_m/player.cschr"
+face_count = 3
+hair_count = 3
 
 [[row]]
 id = 5
@@ -42,6 +50,8 @@ help = "race.n2.human.help"
 default_class = 1
 looks = 105
 select_character = "chr/solar_human_f/player.cschr"
+face_count = 3
+hair_count = 3
 
 [[row]]
 id = 6
@@ -51,6 +61,8 @@ help = "race.n2.human.help"
 default_class = 1
 looks = 106
 select_character = "chr/solar_human_m/player.cschr"
+face_count = 3
+hair_count = 3
 
 [[row]]
 id = 7
@@ -60,6 +72,8 @@ help = "race.n2.beastfolk.help"
 default_class = 1
 looks = 107
 select_character = "chr/solar_beast_f/player.cschr"
+face_count = 3
+hair_count = 3
 
 [[row]]
 id = 8
@@ -69,3 +83,5 @@ help = "race.n2.beastfolk.help"
 default_class = 1
 looks = 108
 select_character = "chr/solar_beast_m/player.cschr"
+face_count = 3
+hair_count = 3

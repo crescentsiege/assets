@@ -1,6 +1,51 @@
 format = 1
 
 [[event]]
+id = 2111
+when = []
+do = [{ op = "notice", kind = "next_contract", text = "vale.q1.next", to = "self" }]
+
+[[event]]
+id = 2112
+when = []
+do = [{ op = "notice", kind = "next_contract", text = "vale.q2.next", to = "self" }]
+
+[[event]]
+id = 2113
+when = []
+do = [{ op = "notice", kind = "next_contract", text = "vale.q3.next", to = "self" }]
+
+[[event]]
+id = 2114
+when = []
+do = [{ op = "notice", kind = "next_contract", text = "vale.q4.next", to = "self" }]
+
+[[event]]
+id = 2115
+when = []
+do = [{ op = "notice", kind = "next_contract", text = "vale.q5.next", to = "self" }]
+
+[[event]]
+id = 2116
+when = []
+do = [{ op = "notice", kind = "next_contract", text = "vale.q6.next", to = "self" }]
+
+[[event]]
+id = 2117
+when = []
+do = [{ op = "notice", kind = "next_contract", text = "vale.q7.next", to = "self" }]
+
+[[event]]
+id = 2118
+when = []
+do = [{ op = "notice", kind = "next_contract", text = "vale.q8.next", to = "self" }]
+
+[[event]]
+id = 2119
+when = []
+do = [{ op = "notice", kind = "next_contract", text = "vale.q9.next", to = "self" }]
+
+[[event]]
 id = 2104
 when = []
 do = [{ op = "story_scene", scene = 21, to = "self" }]

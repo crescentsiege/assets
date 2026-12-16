@@ -2082,3 +2082,33 @@ stack_max = 1
 familiar = "familiar"
 familiar_kind = 4
 slots = [8]
+
+[[row]]
+id = 4301
+name = "vale.target301"
+icon = "ui/twinlight/targets/301.ktx2"
+category = "other"
+
+[[row]]
+id = 4304
+name = "vale.target304"
+icon = "ui/twinlight/targets/304.ktx2"
+category = "other"
+
+[[row]]
+id = 4305
+name = "vale.target305"
+icon = "ui/twinlight/targets/305.ktx2"
+category = "other"
+
+[[row]]
+id = 4306
+name = "vale.target306"
+icon = "ui/twinlight/targets/306.ktx2"
+category = "other"
+
+[[row]]
+id = 4307
+name = "vale.target307"
+icon = "ui/twinlight/targets/307.ktx2"
+category = "other"

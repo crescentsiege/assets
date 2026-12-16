@@ -43,3 +43,13 @@ class_icons = [
     { classes = [3, 7], image = "ui/icons/mage.ktx2" },
     { classes = [4, 8], image = "ui/icons/priest.ktx2" },
 ]
+
+[nqp.markers]
+below = 10
+
+[nqp.complete]
+progress = true
+y = 74
+fade_in = 0.12
+hold = 4.0
+fade_out = 0.55

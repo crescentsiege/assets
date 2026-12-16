@@ -1,6 +1,6 @@
 """The field atlas and minimap share the same three objective indices."""
 CHARTS = ((2, 1, "Twinlight Vale", 1024),)
-from layouts import group, panel, label, img, node, control, inset, entry, scroll, GOLD, trim
+from layouts import group, panel, label, img, node, control, inset, entry, scroll, GOLD, MUTED, trim
 
 CHART = "ui/twinlight/vale.ktx2"
 FORTS = ((5,"Reedcut",132),(0,"Crown",256),(6,"Kiln",380))
@@ -53,6 +53,31 @@ def minimap():
                  label("Text_Position", 114, 35, 90, 28, "", 12), alpha, notes_tip())
 
 
+def vale_key():
+    # Sample the actual atlas symbols, so the key shows the same silhouettes
+    # and colours as the map. The bottom edge clears both pop-up lists.
+    entries = [
+        ('Bellrest', 'Village centre', (530,530,15)),
+        ('Glasswater', 'West road', (120,498,21)),
+        ('Crown Elm', 'East road', (838,464,20)),
+        ('Split Crown', 'North road', (512,206,20)),
+        ('Residents', 'Point for a name', None),
+    ]
+    rows = [label("",0,0,176,30,"Map key",15,"title",GOLD,align="centre"),
+            img("separator",6,31,164,6)]
+    for i,(name,hint,symbol) in enumerate(entries):
+        top = 49+i*52
+        if symbol:
+            x,z,r = symbol
+            mark = node("image","",6,top+5,30,30,texture=CHART,uv=[x-r,z-r,x+r,z+r])
+        else:
+            mark = node("image","",13,top+12,16,16,texture="ui/twinlight/resident.ktx2",uv=[0,0,16,16])
+        rows.extend((img("slot.normal",2,top+1,38,38),mark,
+                     label("",49,top,126,22,name,12),
+                     label("",49,top+22,126,18,hint,10,color=MUTED)))
+    return group("vale_key",510,130,176,304,*rows)
+
+
 def world_map():
     size=480
     field=group("field",20,56,size,size,node("image","chart",0,0,size,size,texture=CHART,uv=[0,0,1024,1024]),
@@ -91,11 +116,9 @@ def world_map():
     kind=group("grp_kind",150,298,126,40,control("btn_kind_0",4,4,116,32,"Field note"),hidden=True)
     message=group("grp_msg",170,210,316,96,panel("",0,0,316,96),label("txt_msg",12,6,292,42,""),
                   control("btn_msg_ok",106,56,104,29,"OK"),hidden=True)
-    guide=group("legend",517,166,163,145,label("",0,0,163,30,"Crossings",15,"title",GOLD),
-                *(label("",0,40+31*i,163,25,name,13) for i,(_,name,_) in enumerate(FORTS)),hidden=True)
     return group("world_map",157,92,710,577,panel("frame",0,0,710,577,37),
                  label("txt_page",48,9,550,34,"",21,"title",GOLD),control("btn_close",654,9,43,30,"×"),
-                 world,field,*pages,area("area_notes",20,56,size,size),guide,totals(517,332,160),
+                 world,field,*pages,area("area_notes",20,56,size,size),vale_key(),totals(517,332,160),
                  control("btn_page_list",506,56,92,32,"Charts"),control("btn_finder",603,56,92,32,"Find"),
                  label("txt_finder",508,89,185,26,"",10,align="centre"),
                  listing,finder,notes_tip(),editor,kind,message)

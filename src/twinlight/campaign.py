@@ -85,7 +85,7 @@ def compile_vale(source, write, props):
             text = text.replace(before,after)
         write(path,text)
 
-    def lines(path,changes):
+    def lines(path,changes,extra=''):
         body = []
         for line in (source/path).read_text().splitlines():
             key = line.partition(' = ')[0]
@@ -94,7 +94,7 @@ def compile_vale(source, write, props):
                     body.append(key+' = '+changes[key])
             else:
                 body.append(line)
-        write(path,'\n'.join(body))
+        write(path,'\n'.join(body)+extra)
 
     strings = {}
     def text(key,value):
@@ -146,12 +146,28 @@ def compile_vale(source, write, props):
                                             'npc_mark = { image = "ui/twinlight/resident.ktx2", '
                                             'hover_image = "ui/twinlight/resident-hover.ktx2", size = 7 }'),
                                     'links':'[{area="index/weir",highlight="index/highlight",page=2}]'})
+    # All ten contracts open by prerequisite and use level one as their
+    # lower bound. Keep the next marker visible through the Vale level cap.
     lines('profile/ui/quests_party.toml',{'zones':'[{text="guide.board.all"},{zone=1,text="vale.name"}]',
-                                         'zone_names':'[{zone=1,text="vale.name"}]'})
+                                         'zone_names':'[{zone=1,text="vale.name"}]'},
+          extra='\n\n[nqp.markers]\nbelow = 10\n\n[nqp.complete]\n'
+                'progress = true\ny = 74\nfade_in = 0.12\nhold = 4.0\nfade_out = 0.55')
+    progress = read('strings/en/quests.toml')
+    progress.update({
+        'quests.progress.title': '{title}',
+        'quests.progress.kill': '{name} : {done} / {count}',
+        'quests.progress.item': '{name} : {done} / {count}',
+        'quests.progress.kills_done': 'Completed · Ready to hand in',
+        'quests.progress.items_done': 'Completed · Ready to hand in',
+    })
+    write('strings/en/quests.toml','\n'.join(json.dumps(k)+' = '+json.dumps(v,ensure_ascii=False)
+                                               for k,v in sorted(progress.items())))
     # Nation zero alone is not an alliance. Mark only village residents
     # as neutral for the target, name plate and minimap in the Vale.
-    lines('profile/hud.toml',{'tips':(
+    lines('profile/hud.toml',{'y':'176', 'tips':(
         '["vale.tip","vale.travel"]\n\n'
+        '[notices.next_contract]\n'
+        'show = "chat"\nchannel = "say"\n\n'
         '[relation]\n'
         'neutral_types = [{ zones = [1], nations = [0], uses = ["name","target"], min_type = 200 }]\n\n'
         '[target]\n'
@@ -171,7 +187,7 @@ def compile_vale(source, write, props):
     # BLC-032 also checks tips on XP gain. Wait for the first field contract
     # so the lesson never appears underneath the preceding reward window.
     table('tips',[dict(id=2,title='vale.q2.title',
-                       lines=[text('moths','Find the moths northwest of Bellrest.'),
+                       lines=[text('moths','Follow the blue pennants west. Look north of the road.'),
                               text('select','Press Z to select one and R to start combat.')],
                        levels=[1,10],experience=[0,4294967295],quest=dict(quest=2,status='active'))])
     # The short guide and its journal tree share six pages. Keep these keys
@@ -219,6 +235,13 @@ def compile_vale(source, write, props):
                 203:[('Repair gear','repair',0),('A good fit','quests',0)],
                 204:[('Field dressings','shop',2)],206:[('Store items','storage',0)],
                 217:[('Scout reports','quests',0),('Party board','party_board',0)]}
+    # Only these three residents offer both a contract and a service.
+    # The contract list hides the service behind Other business.
+    greetings = {
+        201: 'Selling spare silk? Choose Other business, then Buy or sell.',
+        203: 'Need repairs? Choose Other business, then Repair gear.',
+        217: 'Looking for company? Choose Other business, then Party board.',
+    }
     menus = []
     for tid,options in services.items():
         choices = []
@@ -240,18 +263,36 @@ def compile_vale(source, write, props):
         if row['id'] in RESIDENTS:
             row.update(type=200,nation=0)
     table('npc_templates',templates)
-    looks = {r['looks'] for r in rows('races')}
-    looks.update(r['look'] for r in templates+rows('forms'))
-    table('looks',[dict(r,label='hushback',character='npc/hushback/creature.cschr')
-                   if r['id']==307 else r for r in rows('looks') if r['id'] in looks])
+    races = rows('races')
+    table('races',[dict(r,face_count=3,hair_count=3) for r in races])
+    players = {r['looks'] for r in races}
+    active = players | {r['look'] for r in templates+rows('forms')}
+    looks = []
+    for row in rows('looks'):
+        if row['id'] not in active:
+            continue
+        if row['id'] in players:
+            folder = row['character'].rsplit('/',1)[0] + '/choices/'
+            row.update(face_pattern=folder+'head{nn}.part.glb',
+                       hair_pattern=folder+'hair{nn}.part.glb')
+        elif row['id'] == 307:
+            row.update(label='hushback',character='npc/hushback/creature.cschr')
+        looks.append(row)
+    table('looks',looks)
+    # Project nearly straight down. An odd mask puts a filtered sample
+    # under the actor's centre even when only a few texels cover the feet.
+    path = 'profile/entities/entities.toml'
+    contact = dict(texture_size=19, quad_size=4.6, alpha=0.60, scale=0.48,
+                   elevation=[1.55,1.59], lift=0.025, lod_offset=1, lod_max=3)
+    write(path,(source/path).read_text().rstrip()+'\n\n[shadow]\n'+props(contact))
     controls = 'profile/controls/controls.toml'
     no_collision = read(controls)['move']['npc_never_collide']
-    lines(controls,{'npc_never_collide':json.dumps([i for i in no_collision if i in looks])})
+    lines(controls,{'npc_never_collide':json.dumps([i for i in no_collision if i in active])})
     # An empty filter would bind a retired action to every actor of that kind.
     bindings = []
     for binding in read('profile/entities/bindings.toml')['binding']:
         if 'looks' in binding:
-            binding['looks'] = [i for i in binding['looks'] if i in looks]
+            binding['looks'] = [i for i in binding['looks'] if i in active]
             if not binding['looks']:
                 continue
         bindings.append('[[binding]]\n'+props(binding))
@@ -266,6 +307,8 @@ def compile_vale(source, write, props):
                        flags=['invulnerable'],talk='quests')
             if tid in services:
                 row.update(talk='auto',menu=tid)
+                if tid in greetings:
+                    row['quest_text'] = text(f'greeting{tid}',greetings[tid])
         else:
             level = levels[tid]
             if tid == 302:
@@ -299,6 +342,12 @@ def compile_vale(source, write, props):
     stock = [r for r in goods if r.get('level_min',0)<=10]
     models = {r['model'] for r in stock if r.get('model')}
     models.update(r['plug_model'] for r in rows('clan_cloaks') if r.get('plug_model'))
+    # The kill and the dropped item are separate requirements. Give
+    # each unillustrated kill its own display row, out of the loot pools.
+    targets = {301: 'skippers', 304: 'boars', 305: 'crawlers', 306: 'rams', 307: 'Hushback'}
+    for tid, name in targets.items():
+        stock.append(dict(id=4000+tid, name=text(f'target{tid}',f'Defeat {name}'),
+                          icon=f'ui/twinlight/targets/{tid}.ktx2', category='other'))
     table('items',stock)
     table('item_looks',[r for r in rows('item_looks') if r['model'] in models])
     services = [r for r in rows('item_services') if r['key'] in ('temper','hatch')]
@@ -350,7 +399,7 @@ def compile_vale(source, write, props):
     # several camps. Give directions from a landmark visible on the map.
     directions = {
         201: 'Walk west from the well to the market stalls. Look for the stall just north of the road.',
-        202: 'Follow the red pennants northeast from the bell tower. Hold W to move and turn with A or D.',
+        202: 'Turn away from the bell tower. Follow the red pennants northeast to Tavi. Turn with A or D and walk with W.',
         203: 'Take the east road out of the square. Look for the forge on your right.',
         204: 'Go southwest from the well to the cottage on the edge of the square.',
         205: 'Look just north of the bell tower, near the middle of the square. Right-click Lio to talk.',
@@ -358,7 +407,7 @@ def compile_vale(source, write, props):
         207: 'Cross the market to the northwest corner of Bellrest. Look for the green cottage.',
         217: 'Follow the red pennants past Tavi. Continue northeast to the awning by the path.',
         301: 'Take the west road toward Glasswater. Turn south at the edge of Bellrest.',
-        302: 'Leave Bellrest by the west road. Look for moths on the green north of the road.',
+        302: 'Follow the blue pennants on the west road. Look for moths on the green north of the last pennant.',
         304: 'Look between the two loops southeast of Bellrest for the white pear blossoms.',
         305: 'Take the east road toward the Crown Elm. Cross the inner loop and look north of the road.',
         306: 'Take the outer loop northwest. Look for the clearing above the bend, west of Split Crown.',
@@ -373,11 +422,28 @@ def compile_vale(source, write, props):
         finds.append(dict(id=tid,page=2,kind=kind,name=title,x=x,z=z))
         locations.append(dict(id=tid,template=tid,kind=kind,name=title,description=title,
                               caption=text(f'directions{tid}',directions[tid]),
-                              portrait=0,zone=1,map_mark=kind=='npc',points=[dict(nation=0,x=x,z=z)],show_point=True))
+                              portrait=tid,zone=1,map_mark=kind=='npc',points=[dict(nation=0,x=x,z=z)],show_point=True))
     table('world_map_finds',finds)
     table('quest_locations',locations)
+    table('portraits',[dict(id=tid,first=f'ui/twinlight/portraits/{tid}.ktx2')
+                       for tid in sorted(sites)])
     table('quest_headings',[dict(id=1,title=text('heading','The silent bell'),order=1)])
     quests,steps = [],[]
+    # The ready text is visible before the player presses Hand in. Done
+    # records leave the tracker, and the reward window only lists rewards.
+    # Name the next giver here as well as in the closing conversation.
+    handoffs = [
+        'Turn away from the bell tower. Follow the red pennants northeast to Tavi. Hand in, then ask Tavi about Wings in the grass.',
+        'Report to Tavi by the red pennants. Then head west past the tower to Sen, north of the market. Ask about Reed silk.',
+        'Give Sen one tuft. Speak to Sen again about Market day before you visit Pella.',
+        'Hand in at Pella’s stall. Then take the east road to Orin at the forge and ask about A good fit.',
+        'Collect both pieces from Orin. Press I to equip them. Head north between the cottage and the flag. Ask Nara about Shell lesson.',
+        'Return to Nara at the northeast awning. Speak to Nara again and choose Orchard patrol.',
+        'Report to Nara at the northeast awning. Ask Nara about Two by two. You can continue alone.',
+        'At Nara, choose Other business, then Party board. Hand in Two by two. Ask Nara about The broken ring.',
+        'Take the bell pin to Nara at the northeast awning. Speak to Nara again and choose First light.',
+        'Bring the clapper back to Lio at the bell tower in Bellrest. Hand in to hear the dawn bell and finish the Vale story.',
+    ]
     def lesson(title,giver,npc,offer,task,done,xp,*,kills=None,needs=None):
         q = len(quests)+1
         def string(k,s):
@@ -388,8 +454,12 @@ def compile_vale(source, write, props):
         if q>1:
             row['requires'] = [q-1]
         quests.append(row)
-        step = dict(quest=q,step=1,variant=0,npc=npc,location=npc,text_offer=string('offer',offer),
-                    text_active=string('active',task),text_ready=string('ready',task),text_done=string('done',done),
+        # The viewer’s Location button points to the hand-in, which may
+        # differ from the speaker offering the task.
+        step = dict(quest=q,step=1,variant=0,npc=npc,location=npc,portrait=npc,
+                    text_offer=string('offer',offer),
+                    text_active=string('active',task),text_ready=string('ready',handoffs[q-1]),
+                    text_done=string('done',done),
                     rewards=[dict(kind='experience',count=xp,pick=0),dict(kind='money',count=q+6,pick=0)])
         if kills:
             tid,count = kills
@@ -397,32 +467,35 @@ def compile_vale(source, write, props):
             if tid == 302:
                 # Display the scale beside the moth name. Progress counts kills.
                 kill['item'] = 411
+            else:
+                assert tid in targets
+                kill['item'] = 4000+tid
             step['kills'] = [kill]
         if needs:
             step['needs'] = needs
         steps.append(step)
 
     lesson('First steps',205,202,
-           'Our bell has lost its voice. Someone cut the rope at dawn and took the clapper. Tell Captain Tavi.',
-           'Follow the red pennants northeast to Tavi.',
-           'A torn wing caught in the rope. Could you check the green?',36)
+           'Turn around and follow the red pennants northeast to Captain Tavi. Someone cut the bell rope at dawn and stole the clapper.',
+           'Turn away from the bell tower. Follow the red pennants northeast to Tavi.',
+           'A torn wing caught in the rope. Speak to me again about Wings in the grass.',36)
     lesson('Wings in the grass',202,202,
-           'Waxwings cloud the western green. Pick one at a time, then come back and tell me what stirred them.',
-           'Defeat two waxwing moths northwest of Bellrest and return to Tavi.',
-           'Reed silk on their wings! Find Sen at the green cottage west of the tower.',45,kills=(302,2))
+           'Follow the blue pennants west past the tower. Defeat two waxwing moths on the green just north of the road. Then come back to me.',
+           'Follow the blue pennants west. Defeat two waxwing moths north of the road and return to Tavi.',
+           'Take the west road past the tower. Meet Sen by the green cottage north of the market and ask about Reed silk.',45,kills=(302,2))
     lesson('Reed silk',207,207,
-           'Skippers spin the strongest line in the Vale. Bring two tufts from the green southwest of here. One is yours to keep.',
-           'Collect two reed silk tufts from reed skippers and return to Sen.',
-           'I can splice the rope with one tuft. Take the other to Pella by the market.',36,
+           'Skippers spin the strongest line in the Vale. Defeat two reed skippers on the green southwest of here. Bring me one tuft.',
+           'Defeat two reed skippers southwest of Sen. Take one tuft from a ground bundle and bring it to Sen.',
+           'I can splice the rope with one tuft. Talk to me again about Market day before you head to Pella.',36,
            kills=(301,2),needs=[dict(kind='item',item=410,count=1,consume=True,source=301)])
     lesson('Market day',207,201,
-           'At the west stall, choose Other business, then Buy or sell. Sell Pella the spare tuft and ask her about Market day.',
-           'Visit Pella west of the tower. Choose Other business, then Buy or sell to sell your spare silk.',
-           'Every spool helps. Orin at the east forge has been looking for you.',55)
+           'Visit Pella at the west stall for Market day. If you have spare silk, choose Other business, then Buy or sell.',
+           'Visit Pella at the west stall for Market day. Selling spare silk is optional.',
+           'Welcome to the market. Ask Orin at the east forge about A good fit.',55)
     lesson('A good fit',203,203,
            'Two brass buckles and a stitch of reed silk. Leave two spaces in your pack and try this suit on.',
            'Speak to Orin at the east forge to collect your fitted clothes.',
-           'Open your inventory with I and equip both pieces. See Nara by the northeast path for your first patrol.',84)
+           'Press I to equip both pieces. Head north between the cottage and the flag. Ask Nara about Shell lesson.',84)
     base = steps.pop()
     for job in range(4):
         for side in range(2):
@@ -434,30 +507,49 @@ def compile_vale(source, write, props):
     lesson('Shell lesson',217,217,
            'Bellcaps have taken the east path. Press K to open your skills. Try one when a crawler turns to face you.',
            'Defeat three bellcap crawlers east of the inner loop, then report to Nara.',
-           'There are hoofprints across those shell chips. Something ran straight for the orchard.',62,kills=(305,3))
+           'There are hoofprints across those shell chips. Speak to me again about Orchard patrol.',62,kills=(305,3))
     lesson('Orchard patrol',217,217,
            'Three boars broke through our pear trees. Circle southeast to the white blossoms and drive them out.',
            'Defeat three reedbank boars in the southeast orchard. Return to Nara.',
-           'Bronze scraps in the mud! Hushback came through with the clapper. The boars were running from him.',150,kills=(304,3))
+           'Bronze scraps in the mud! Hushback came through with the clapper. Ask me about Two by two.',150,kills=(304,3))
     lesson('Two by two',217,217,
            'Try my Party board. Invite a friend and agree who takes the drops before you set out. You can go alone too.',
            'At Nara, choose Other business, then Party board. Return to her and choose Two by two.',
-           'Each traveller needs a bell pin. Stay together on the ridge and check your packs before you leave.',180)
+           'Each traveller needs a bell pin. Ask me about The broken ring before you set out.',180)
     lesson('The broken ring',217,217,
            'A ram snagged the bell ring on its horn. Take the outer road northwest to the rams above the bend.',
            'Defeat a scree ram, pick up a bell pin and bring it back to Nara.',
-           'The pin fits! Hushback guards the road between the two spires at Split Crown.',257,
+           'The pin fits! Ask me about First light. Hushback guards the road between the two spires at Split Crown.',257,
            kills=(306,1),needs=[dict(kind='item',item=415,count=1,consume=True,source=306)])
     lesson('First light',217,205,
            'Bring the clapper back to Lio. Take field dressings from Ves in the southwest cottage before you climb.',
            'Defeat Hushback at Split Crown, take the dawn clapper and return to Lio below the tower.',
            'One pull for the lake towns. One for the highlands. Listen to them answer each other across the Vale!',100,
            kills=(307,1),needs=[dict(kind='item',item=416,count=1,consume=True,source=307)])
-    # A private story scene for the traveller returning the clapper. No map
-    # movement or other player's quest state changes on the bell pull.
-    write('events/dawn.csevt','format = 1\n\n[[event]]\nid = 2104\nwhen = []\n'
-          'do = [{ op = "story_scene", scene = 21, to = "self" }]')
-    table('quest_scripts',[dict(quest=10,complete_event=2104)])
+    # Keep the next destination in local chat after the reward panel
+    # replaces the hand-in. Only the traveller gets the reminder.
+    directions = {207:'north of the west market', 203:'at the east forge', 217:'north of the forge'}
+    recipients = {step['quest']:step['npc'] for step in steps}
+    events = ['format = 1']
+    scripts = []
+    def completion(quest, event, action):
+        scripts.append(dict(quest=quest,complete_event=event))
+        events.append(f'[[event]]\nid = {event}\nwhen = []\ndo = [{{ {action} }}]')
+    for previous,following in enumerate(quests[1:],1):
+        title = strings[following['title']]
+        giver, = following['giver']
+        actor = giver['template']
+        name = RESIDENTS[actor][0]
+        if recipients[previous] == actor:
+            hint = f'Speak to {name} again'
+        else:
+            hint = f'{name}, {directions[actor]}'
+        line = text(f'q{previous}.next',f'Next · {title} · {hint}')
+        completion(previous,2110+previous,
+                   f'op = "notice", kind = "next_contract", text = "{line}", to = "self"')
+    completion(10,2104,'op = "story_scene", scene = 21, to = "self"')
+    write('events/dawn.csevt','\n\n'.join(events))
+    table('quest_scripts',scripts)
     sounds = []
     for sound in rows('sound'):
         if sound['kind']=='music' and sound['id']!=5:

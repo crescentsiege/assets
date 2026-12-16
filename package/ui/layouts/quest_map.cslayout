@@ -103,36 +103,71 @@ uv = [0, 0, 1024, 1024]
 [[root.children]]
 kind = "image"
 id = "img_point"
-rect = [0, 0, 17, 17]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [270, 214, 328, 272]
+rect = [0, 0, 32, 56]
+texture = "ui/twinlight/waymark.ktx2"
+uv = [0, 0, 64, 112]
 hidden = true
 
 [[root.children]]
 kind = "image"
+id = "destination_key"
+rect = [82, 479, 114, 511]
+texture = "ui/twinlight/waymark.ktx2"
+uv = [0, 0, 64, 64]
+
+[[root.children]]
+kind = "text"
+id = ""
+rect = [119, 479, 248, 511]
+font = { role = "ui", size = 14 }
+text = { literal = "Destination" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "image"
+id = "player_key"
+rect = [260, 483, 284, 507]
+texture = "ui/twinlight/waymark.ktx2"
+uv = [72, 0, 120, 48]
+
+[[root.children]]
+kind = "text"
+id = ""
+rect = [290, 479, 374, 511]
+font = { role = "ui", size = 14 }
+text = { literal = "You" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "image"
 id = "img_npc"
-rect = [441, 77, 504, 140]
+rect = [532, 83, 660, 211]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
-uv = [754, 2, 834, 82]
+uv = [0, 0, 128, 128]
 hidden = true
 
 [[root.children]]
 kind = "text"
 id = "txt_talk"
-rect = [436, 160, 738, 346]
+rect = [440, 231, 742, 286]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
-colour = 4294966254
-align = "left"
+colour = 4294956683
+align = "centre"
 valign = "top"
 single_line = false
 
 [[root.children]]
 kind = "scrollbar"
 id = "scroll_bar"
-rect = [751, 163, 769, 337]
+rect = [751, 220, 769, 286]
 vertical = true
 
 [[root.children.children]]
@@ -176,7 +211,7 @@ uv = [134, 440, 152, 458]
 [[root.children.children]]
 kind = "button"
 id = "end"
-rect = [0, 156, 18, 174]
+rect = [0, 48, 18, 66]
 mode = "push"
 role = 1
 
@@ -215,13 +250,13 @@ uv = [222, 440, 240, 458]
 [[root.children.children]]
 kind = "slider"
 id = "position"
-rect = [0, 18, 18, 156]
+rect = [0, 18, 18, 48]
 vertical = true
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 18, 138]
+rect = [0, 0, 18, 30]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [742, 2, 750, 94]
@@ -235,9 +270,17 @@ texture = "ui/skin/night-brass.ktx2"
 uv = [420, 440, 435, 458]
 
 [[root.children]]
+kind = "image"
+id = ""
+rect = [457, 291, 733, 297]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [110, 462, 262, 469]
+
+[[root.children]]
 kind = "text"
 id = "txt_map_desc"
-rect = [436, 362, 757, 456]
+rect = [436, 318, 757, 456]
 font = { role = "ui", size = 14 }
 text = { literal = "" }
 colour = 4294966254

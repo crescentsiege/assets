@@ -65,7 +65,13 @@ def soundscape(scene):
     assert loop(256,167)=='beech-canopy' and loop(256,103)=='hollow-stone'
 
 
-def atlas(residents):
+def atlas(spawns, walk):
+    residents = {s['template']: s['position'] for s in spawns if 'confine' not in s}
+    camps = set()
+    for spawn in spawns:
+        if 'confine' in spawn:
+            left, top, right, bottom = spawn['confine']
+            camps.add((spawn['template'], (left+right)//2, (top+bottom)//2))
     page, = (r for r in rows('world_map_pages') if r['kind']=='zone')
     assert page['npc_marks'] and page['zones']==[1] and page['world']==[0,0,512,512]
     style = read('profile/ui/helper.toml')['hlp']['world_map']['npc_mark']
@@ -74,7 +80,113 @@ def atlas(residents):
         with Image.open((P/style[key]).with_suffix('.png')) as art:
             assert art.mode=='RGBA' and art.size==(16,16) and art.getbbox()
     locations = rows('quest_locations')
+    # Find and the contract map must send both nations to the same site.
+    # A creature may have several camps, only one of which is marked.
+    finds = by_id('world_map_finds')
+    assert len(locations) == len(finds) and set(finds) == {s['template'] for s in spawns}
+    for location in locations:
+        actor = location['template']
+        assert actor == location['id']
+        target = finds[actor]
+        point, = location['points']
+        assert location['show_point'] and location['zone'] == 1 and point['nation'] == 0
+        assert target['page'] == page['id'] and target['name'] == location['name']
+        assert target['kind'] == location['kind']
+        assert (point['x'], point['z']) == (target['x'], target['z']), actor
+        if actor not in residents:
+            assert (actor, point['x'], point['z']) in camps, actor
+    faces = by_id('portraits')
+    assert set(faces) == {r['template'] for r in locations} == {r['portrait'] for r in locations}
+    artwork = {f.relative_to(P) for f in (P/'ui/twinlight/portraits').glob('*.png')}
+    assert artwork == {Path(r['first']).with_suffix('.png') for r in faces.values()}
+    frame, = (c for c in read('ui/layouts/quest_map.cslayout')['root']['children']
+              if c['id'] == 'img_npc')
+    recipient, = (c for c in read('ui/layouts/quest_viewer.cslayout')['root']['children']
+                  if c['id'] == 'img_npc')
+    assert recipient['uv'] == frame['uv']
+    for step in rows('quest_steps'):
+        assert step['portrait'] == step['npc'] == step['location'] and step['npc'] in faces
+    for r in locations:
+        assert r['template'] == r['portrait']
+        with Image.open((P/faces[r['portrait']]['first']).with_suffix('.png')) as face:
+            assert face.mode == 'RGBA' and frame['uv'] == [0,0,*face.size]
+            assert face.getpixel((0,0))[3] == 0 and face.getpixel((64,64))[3] == 255
     labels = read('strings/en/vale.toml')
+    # NQP-047 compares each minimum level with the traveller's current
+    # level, even when prerequisites unlock the contract much later.
+    below = read('profile/ui/quests_party.toml')['nqp']['markers']['below']
+    for quest in rows('quests'):
+        assert quest['notice'] and quest['level_min'] >= 10-below
+        assert all(g['template'] in residents for g in quest['giver'])
+    from world import RESIDENTS
+    chain = by_id('quests')
+    for step in rows('quest_steps'):
+        number = step['quest']
+        ready = labels[step['text_ready']]
+        assert RESIDENTS[step['npc']][0] in ready and len(ready) <= 140
+        if number < len(chain):
+            following = chain[number+1]
+            giver, = following['giver']
+            assert RESIDENTS[giver['template']][0] in ready
+            assert labels[following['title']] in ready
+            assert labels[following['title']] in labels[step['text_done']]
+        else:
+            assert 'finish the Vale story' in ready
+    for key in ('offer','summary','ready'):
+        line = labels['vale.q1.' + key]
+        assert 'Turn ' in line and 'red pennants' in line and 'Tavi' in line
+    for key in ('offer','summary','active'):
+        line = labels['vale.q2.' + key]
+        assert 'blue pennants' in line and 'west' in line and 'moths' in line
+    assert 'Sen' in labels['vale.q2.done'] and 'market' in labels['vale.q2.done']
+    # Reed silk counts creatures and inventory separately. Market day
+    # remains available even if Sen takes the only tuft.
+    silk, market = (next(s for s in rows('quest_steps') if s['quest'] == n) for n in (3, 4))
+    kill, = silk['kills']
+    need, = silk['needs']
+    assert kill['templates'] == [301] and kill['count'] == 2
+    assert need['item'] == 410 and need['count'] == 1 and need['consume']
+    for key in ('offer', 'description', 'active', 'summary'):
+        line = labels['vale.q3.' + key]
+        assert 'two reed skippers' in line and 'one tuft' in line
+    assert not market.get('needs') and 'optional' in labels['vale.q4.summary']
+
+    objects = read('zones/twinlight.zone.toml')['objects']
+    # The forge and the scout are nearly due north/south of each other.
+    # Check the walk along the east side of the cottage between them.
+    smith, scout = (residents[i][::2] for i in (203, 217))
+    x, z = smith
+    u, v = scout
+    assert abs(x-u) < 4 and v < z
+    cottage, = (o for o in objects if o['shape'].endswith('/ridge-cottage.glb')
+                and v < o['position'][2] < z and abs(o['position'][0]-x) < 5)
+    flag, = (o for o in objects if o['shape'].endswith('/road-pennant.glb')
+             and v < o['position'][2] < z and abs(o['position'][0]-x) < 8)
+    lane = 298
+    assert cottage['position'][0] < lane < flag['position'][0]
+    assert walk[v:z+1, lane-1:lane+1].all()
+    assert walk[z, x:lane+1].all() and walk[v, u:lane+1].all()
+    for key in ('ready', 'done'):
+        line = labels['vale.q5.' + key]
+        assert 'north between the cottage and the flag' in line and 'Nara' in line
+
+    def posts(name):
+        return {tuple(o['position'][::2]) for o in objects
+                if o['shape'] == 'obj/blocking/twinlight/' + name + '.glb'}
+
+    assert posts('pennant') == {(266,251),(272,246),(277,241),(283,236)}
+    assert posts('west-pennant') == {(245,252),(230,252),(220,252),(211,251)}
+
+    # The default camera sweeps these crowns on the way to the moths
+    # and when the player turns to speak to Tavi.
+    from check_budgets import glb, render_primitives
+    for x,z in ((238,250), (238,262), (273,232)):
+        tree, = (o for o in objects if o['position'][::2] == [x, z])
+        model = glb(tree['shape'])
+        tips = (model['accessors'][prim['attributes']['POSITION']]['max'][1]
+                for prim in render_primitives(model))
+        assert max(tips) * tree['scale'][1] <= 3.5, tree['shape']
+
     # A name identifies the destination. The second text box gives directions.
     for r in locations:
         hint = labels[r['caption']].strip()
@@ -99,8 +211,40 @@ def atlas(residents):
     assert guide['zones'] == page['minimap_zones'] == [zone['id']]
     assert guide['area'] == page['world']
     assert guide['image'] == zone['minimap'] == art['texture']
+    # NQP-045 centres img_point on the projected location. Its tip and
+    # the key must agree even when the marker overlaps a road or roof.
+    view = {n['id']: n for n in read('ui/layouts/quest_map.cslayout')['root']['children']}
+    pin = view['img_point']
+    assert pin['texture'] == view['destination_key']['texture'] == view['player_key']['texture']
+    assert pin['rect'] == [0,0,32,56] and pin['uv'] == [0,0,64,112]
+    assert view['destination_key']['uv'] == [0,0,64,64]
+    with Image.open((P/pin['texture']).with_suffix('.png')) as marks:
+        assert marks.size == (128,128) and marks.getpixel((32,56))[3] > 240
+    x0,z0,x1,z1 = guide['area']
+    l,t,r,b = view['img_map']['rect']
+    for location in locations:
+        point, = location['points']
+        assert location['show_point'] and point['nation'] == 0
+        x = l + round((point['x']-x0)*(r-l)/(x1-x0))
+        z = t + round((point['z']-z0)*(b-t)/(z1-z0))
+        assert l+16 <= x <= r-16 and t+28 <= z <= b-28, location['id']
+
     with Image.open((P/art['texture']).with_suffix('.png')) as image:
         assert art['uv'] == [0,0,*image.size]
+    # The key is painted behind the two atlas menus. They must cover it
+    # completely without touching the plotted field.
+    layers = {child['id']: child for child in chart['children']}
+    key = layers['vale_key']
+    left,top,right,bottom = key['rect']
+    assert left > field['rect'][2]
+    for menu in ('grp_finder','grp_page_list'):
+        box = layers[menu]
+        assert chart['children'].index(box) > chart['children'].index(key)
+        l,t,r,b = box['rect']
+        assert l <= left < right <= r and t <= top < bottom <= b
+    chips = [c for c in key['children'] if c.get('texture') == art['texture']]
+    assert len({tuple(c['uv']) for c in chips}) == 4
+    assert any(c.get('texture') == style['image'] for c in key['children'])
     x0,z0,x1,z1 = area['rect']
     # Ensure the hit areas are disjoint at design size, before scaling.
     centres = []
@@ -247,10 +391,60 @@ def feedback():
         assert 1 < len(pcm)/48000 <= fx["life"]
 
 
+def creation_choices(looks):
+    import json
+
+    profile = read('profile/looks.toml')
+    assert profile['face_slot'] == 'head' and profile['hair_slot'] == 'hair'
+    options = set()
+    for race in rows('races'):
+        look = looks[race['looks']]
+        assert look['character'] == race['select_character']
+        parts = read(look['character'])['parts']
+        classes = [r for r in rows('creation') if r['race'] == race['id']]
+        assert len(classes) == 4
+        assert all(r['looks'] == race['looks'] and not any(r['parts'][2:4]) for r in classes)
+        for slot, field in [('head', 'face'), ('hair', 'hair')]:
+            count = race[field + '_count']
+            pattern = look[field + '_pattern']
+            assert count == 3 and pattern.count('{nn}') == 1
+            meshes, skins = set(), set()
+            for number in range(count):
+                path = P/pattern.replace('{nn}', f'{number:02d}')
+                assert path.parent == (P/parts[slot]).parent/'choices'
+                data = path.read_bytes()
+                if number == 0:
+                    assert data == (P/parts[slot]).read_bytes()
+                # Compare the binary mesh payload, excluding the material
+                # path in the JSON. Renaming a part is not a new hairstyle.
+                size = int.from_bytes(data[12:16], 'little')
+                glb = json.loads(data[20:20+size])
+                meshes.add(data[28+size:])
+                material, = glb['materials']
+                image = (P/material['extensions']['CS_material']['texture']).with_suffix('.png')
+                skins.add(image.read_bytes())
+                options.add(path)
+            assert len(meshes) == len(skins) == count, (race['id'], slot)
+    assert options == set((P/'chr').glob('**/choices/*.part.glb')) and len(options) == 48
+
+
 def check_catalogue():
     targeting()
     feedback()
     stock = rows('items')
+    # A kill display item must never mask a pickup on the following row.
+    # The moth scale is the original icon for the first field lesson.
+    kills = {k['templates'][0]: k['item'] for step in rows('quest_steps') for k in step.get('kills',[])}
+    assert kills.pop(302) == 411
+    assert set(kills) == {301,304,305,306,307}
+    assert not set(kills.values()) & {r['value'] for r in rows('drop_entries')}
+    targets = {item['id']:item for item in stock if item['id'] in kills.values()}
+    for actor, item in kills.items():
+        assert targets[item]['icon'] == f'ui/twinlight/targets/{actor}.ktx2'
+        with Image.open((P/targets[item]['icon']).with_suffix('.png')) as icon:
+            assert icon.size == (32,32) and icon.getpixel((16,16))[3] == 255
+    for step in rows('quest_steps'):
+        assert not any(r.get('item') in targets for r in step.get('needs',[]) + step['rewards'])
     assert all(r.get('level_min',0)<=10 for r in stock)
     services = by_id('item_services')
     assert {r['key'] for r in services.values()} == {'temper','hatch'}
@@ -274,6 +468,7 @@ def check_catalogue():
         if 'icon' in r:
             assert (P/Path(r['icon']).with_suffix('.png')).is_file()
     looks = by_id('looks')
+    creation_choices(looks)
     template_looks = {r['look'] for r in rows('npc_templates')+rows('forms')}
     assert set(looks)==template_looks|{r['looks'] for r in rows('races')}
     assert set(read('profile/controls/controls.toml')['move']['npc_never_collide'])<=set(looks)
@@ -332,9 +527,27 @@ def check():
     assert len(list((P/'zones').glob('*.cszsrv')))==1
     server = read(zone['server'])
     assert not any(server.get(k) for k in ('warp','object','exit'))
-    event, = read(server['events'])['event']
-    script, = rows('quest_scripts')
-    assert script==dict(quest=10,complete_event=event['id'])
+    events = {e['id']:e for e in read(server['events'])['event']}
+    scripts = {s['quest']:s['complete_event'] for s in rows('quest_scripts')}
+    chain = by_id('quests')
+    assert scripts.keys() == chain.keys()
+    assert len(scripts) == len(events) and set(scripts.values()) == events.keys()
+    # Completion messages belong to the player who handed in. They
+    # should match the next actual giver and title in the chain.
+    from world import RESIDENTS
+    labels = read('strings/en/vale.toml')
+    notice = read('profile/hud.toml')['notices']['next_contract']
+    assert notice['show']=='chat' and notice['channel']=='say'
+    for i in range(1, 10):
+        event = events[scripts[i]]
+        action, = event['do']
+        assert not event['when'] and action['op']=='notice'
+        assert action['kind']=='next_contract' and action['to']=='self'
+        hint = labels[action['text']]
+        giver, = chain[i+1]['giver']
+        assert RESIDENTS[giver['template']][0] in hint
+        assert labels[chain[i+1]['title']] in hint and len(hint)<=54
+    event = events[scripts[10]]
     action, = event['do']
     assert action==dict(op='story_scene',scene=21,to='self') and not event['when']
     scene = by_id('story_scenes')[action['scene']]
@@ -411,12 +624,31 @@ def check():
             dz = max(t-276,0,274-b)
             assert dx*dx+dz*dz > 40**2, (tid,l,t)
             assert not pathmask[t:b+1,l:r+1].any(),(tid,l,t)
-    atlas({s['template']:s['position'] for s in server['spawn']
-           if templates[s['template']]['kind']=='npc'})
+    atlas(server['spawn'], walk)
     menus = by_id('npc_menus')
     combat = by_id('npc_combat')
     for tid,action in ((201,'shop'),(203,'repair'),(204,'shop'),(206,'storage'),(217,'party_board')):
         assert tid in actors and any(c['action']==action for c in menus[combat[tid]['menu']]['choices'])
+    # A resident with both talk paths should name the two actual buttons
+    # leading from the contract list to the service.
+    captions = read('strings/en/vale.toml')
+    more = read('profile/ui/quests_party.toml')['nqp']['quests']['more']
+    business = read('strings/en/quests.toml')[more]
+    panel = read('ui/layouts/npc_menu.cslayout')['root']
+    controls = {c['id']:c for c in panel['children']}
+    assert controls['Text_Title']['kind']=='text' and controls['btn_close']['kind']=='button'
+    for actor,menu in menus.items():
+        assert menu['window']==panel['id']
+        for option in menu['choices']:
+            button = controls[option['control']]
+            caption = controls[option['label_control']]
+            assert button['kind']=='button' and caption['kind']=='text'
+            assert button['hidden'] and caption['hidden']
+            assert button['rect'][1::2]==caption['rect'][1::2]
+        if any(c['action']=='quests' for c in menu['choices']):
+            service, = (c for c in menu['choices'] if c['action']!='quests')
+            greeting = captions[combat[actor]['quest_text']]
+            assert business in greeting and captions[service['label']] in greeting
     assert read('profile/world/quests_party.toml')['quests']['npc_list_done'] is False
     quests = by_id('quests')
     for n in starts:

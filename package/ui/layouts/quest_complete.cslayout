@@ -4,7 +4,7 @@ design_size = [1024, 768]
 [root]
 kind = "window"
 id = "quest_complete"
-rect = [0, 0, 352, 258]
+rect = [0, 0, 352, 298]
 
 [[root.children]]
 kind = "window"
@@ -23,17 +23,17 @@ uv = [394, 214, 554, 262]
 kind = "text"
 id = "txt_title"
 rect = [12, 0, 340, 32]
-font = { role = "title", size = 14 }
+font = { role = "title", size = 16 }
 text = { literal = "" }
 colour = 4294956683
-align = "left"
+align = "centre"
 valign = "middle"
 single_line = true
 
 [[root.children]]
 kind = "window"
 id = "group_base"
-rect = [0, 252, 352, 258]
+rect = [0, 292, 352, 298]
 
 [[root.children.children]]
 kind = "image"
@@ -46,12 +46,12 @@ uv = [110, 462, 262, 469]
 [[root.children]]
 kind = "window"
 id = "group_0"
-rect = [0, 32, 352, 54]
+rect = [0, 32, 352, 58]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 352, 22]
+rect = [0, 0, 352, 26]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [138, 214, 266, 278]
@@ -59,31 +59,30 @@ uv = [138, 214, 266, 278]
 [[root.children.children]]
 kind = "image"
 id = "img_msg_0"
-rect = [9, 3, 25, 19]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [270, 214, 328, 272]
+rect = [12, 1, 36, 25]
+texture = "fx/twinlight/ready.ktx2"
+uv = [0, 0, 128, 128]
 
 [[root.children.children]]
 kind = "text"
 id = "txt_msg_0"
-rect = [31, 0, 342, 22]
-font = { role = "ui", size = 13 }
+rect = [37, 0, 315, 26]
+font = { role = "ui", size = 15 }
 text = { literal = "" }
-colour = 4294966254
-align = "left"
+colour = 4293656570
+align = "centre"
 valign = "middle"
 single_line = true
 
 [[root.children]]
 kind = "window"
 id = "group_1"
-rect = [0, 54, 352, 76]
+rect = [0, 58, 352, 84]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 352, 22]
+rect = [0, 0, 352, 26]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [138, 214, 266, 278]
@@ -91,31 +90,30 @@ uv = [138, 214, 266, 278]
 [[root.children.children]]
 kind = "image"
 id = "img_msg_1"
-rect = [9, 3, 25, 19]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [270, 214, 328, 272]
+rect = [12, 1, 36, 25]
+texture = "fx/twinlight/ready.ktx2"
+uv = [0, 0, 128, 128]
 
 [[root.children.children]]
 kind = "text"
 id = "txt_msg_1"
-rect = [31, 0, 342, 22]
-font = { role = "ui", size = 13 }
+rect = [37, 0, 315, 26]
+font = { role = "ui", size = 15 }
 text = { literal = "" }
-colour = 4294966254
-align = "left"
+colour = 4293656570
+align = "centre"
 valign = "middle"
 single_line = true
 
 [[root.children]]
 kind = "window"
 id = "group_2"
-rect = [0, 76, 352, 98]
+rect = [0, 84, 352, 110]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 352, 22]
+rect = [0, 0, 352, 26]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [138, 214, 266, 278]
@@ -123,31 +121,30 @@ uv = [138, 214, 266, 278]
 [[root.children.children]]
 kind = "image"
 id = "img_msg_2"
-rect = [9, 3, 25, 19]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [270, 214, 328, 272]
+rect = [12, 1, 36, 25]
+texture = "fx/twinlight/ready.ktx2"
+uv = [0, 0, 128, 128]
 
 [[root.children.children]]
 kind = "text"
 id = "txt_msg_2"
-rect = [31, 0, 342, 22]
-font = { role = "ui", size = 13 }
+rect = [37, 0, 315, 26]
+font = { role = "ui", size = 15 }
 text = { literal = "" }
-colour = 4294966254
-align = "left"
+colour = 4293656570
+align = "centre"
 valign = "middle"
 single_line = true
 
 [[root.children]]
 kind = "window"
 id = "group_3"
-rect = [0, 98, 352, 120]
+rect = [0, 110, 352, 136]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 352, 22]
+rect = [0, 0, 352, 26]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [138, 214, 266, 278]
@@ -155,31 +152,30 @@ uv = [138, 214, 266, 278]
 [[root.children.children]]
 kind = "image"
 id = "img_msg_3"
-rect = [9, 3, 25, 19]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [270, 214, 328, 272]
+rect = [12, 1, 36, 25]
+texture = "fx/twinlight/ready.ktx2"
+uv = [0, 0, 128, 128]
 
 [[root.children.children]]
 kind = "text"
 id = "txt_msg_3"
-rect = [31, 0, 342, 22]
-font = { role = "ui", size = 13 }
+rect = [37, 0, 315, 26]
+font = { role = "ui", size = 15 }
 text = { literal = "" }
-colour = 4294966254
-align = "left"
+colour = 4293656570
+align = "centre"
 valign = "middle"
 single_line = true
 
 [[root.children]]
 kind = "window"
 id = "group_4"
-rect = [0, 120, 352, 142]
+rect = [0, 136, 352, 162]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 352, 22]
+rect = [0, 0, 352, 26]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [138, 214, 266, 278]
@@ -187,31 +183,30 @@ uv = [138, 214, 266, 278]
 [[root.children.children]]
 kind = "image"
 id = "img_msg_4"
-rect = [9, 3, 25, 19]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [270, 214, 328, 272]
+rect = [12, 1, 36, 25]
+texture = "fx/twinlight/ready.ktx2"
+uv = [0, 0, 128, 128]
 
 [[root.children.children]]
 kind = "text"
 id = "txt_msg_4"
-rect = [31, 0, 342, 22]
-font = { role = "ui", size = 13 }
+rect = [37, 0, 315, 26]
+font = { role = "ui", size = 15 }
 text = { literal = "" }
-colour = 4294966254
-align = "left"
+colour = 4293656570
+align = "centre"
 valign = "middle"
 single_line = true
 
 [[root.children]]
 kind = "window"
 id = "group_5"
-rect = [0, 142, 352, 164]
+rect = [0, 162, 352, 188]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 352, 22]
+rect = [0, 0, 352, 26]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [138, 214, 266, 278]
@@ -219,31 +214,30 @@ uv = [138, 214, 266, 278]
 [[root.children.children]]
 kind = "image"
 id = "img_msg_5"
-rect = [9, 3, 25, 19]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [270, 214, 328, 272]
+rect = [12, 1, 36, 25]
+texture = "fx/twinlight/ready.ktx2"
+uv = [0, 0, 128, 128]
 
 [[root.children.children]]
 kind = "text"
 id = "txt_msg_5"
-rect = [31, 0, 342, 22]
-font = { role = "ui", size = 13 }
+rect = [37, 0, 315, 26]
+font = { role = "ui", size = 15 }
 text = { literal = "" }
-colour = 4294966254
-align = "left"
+colour = 4293656570
+align = "centre"
 valign = "middle"
 single_line = true
 
 [[root.children]]
 kind = "window"
 id = "group_6"
-rect = [0, 164, 352, 186]
+rect = [0, 188, 352, 214]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 352, 22]
+rect = [0, 0, 352, 26]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [138, 214, 266, 278]
@@ -251,31 +245,30 @@ uv = [138, 214, 266, 278]
 [[root.children.children]]
 kind = "image"
 id = "img_msg_6"
-rect = [9, 3, 25, 19]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [270, 214, 328, 272]
+rect = [12, 1, 36, 25]
+texture = "fx/twinlight/ready.ktx2"
+uv = [0, 0, 128, 128]
 
 [[root.children.children]]
 kind = "text"
 id = "txt_msg_6"
-rect = [31, 0, 342, 22]
-font = { role = "ui", size = 13 }
+rect = [37, 0, 315, 26]
+font = { role = "ui", size = 15 }
 text = { literal = "" }
-colour = 4294966254
-align = "left"
+colour = 4293656570
+align = "centre"
 valign = "middle"
 single_line = true
 
 [[root.children]]
 kind = "window"
 id = "group_7"
-rect = [0, 186, 352, 208]
+rect = [0, 214, 352, 240]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 352, 22]
+rect = [0, 0, 352, 26]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [138, 214, 266, 278]
@@ -283,31 +276,30 @@ uv = [138, 214, 266, 278]
 [[root.children.children]]
 kind = "image"
 id = "img_msg_7"
-rect = [9, 3, 25, 19]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [270, 214, 328, 272]
+rect = [12, 1, 36, 25]
+texture = "fx/twinlight/ready.ktx2"
+uv = [0, 0, 128, 128]
 
 [[root.children.children]]
 kind = "text"
 id = "txt_msg_7"
-rect = [31, 0, 342, 22]
-font = { role = "ui", size = 13 }
+rect = [37, 0, 315, 26]
+font = { role = "ui", size = 15 }
 text = { literal = "" }
-colour = 4294966254
-align = "left"
+colour = 4293656570
+align = "centre"
 valign = "middle"
 single_line = true
 
 [[root.children]]
 kind = "window"
 id = "group_8"
-rect = [0, 208, 352, 230]
+rect = [0, 240, 352, 266]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 352, 22]
+rect = [0, 0, 352, 26]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [138, 214, 266, 278]
@@ -315,31 +307,30 @@ uv = [138, 214, 266, 278]
 [[root.children.children]]
 kind = "image"
 id = "img_msg_8"
-rect = [9, 3, 25, 19]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [270, 214, 328, 272]
+rect = [12, 1, 36, 25]
+texture = "fx/twinlight/ready.ktx2"
+uv = [0, 0, 128, 128]
 
 [[root.children.children]]
 kind = "text"
 id = "txt_msg_8"
-rect = [31, 0, 342, 22]
-font = { role = "ui", size = 13 }
+rect = [37, 0, 315, 26]
+font = { role = "ui", size = 15 }
 text = { literal = "" }
-colour = 4294966254
-align = "left"
+colour = 4293656570
+align = "centre"
 valign = "middle"
 single_line = true
 
 [[root.children]]
 kind = "window"
 id = "group_9"
-rect = [0, 230, 352, 252]
+rect = [0, 266, 352, 292]
 
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 352, 22]
+rect = [0, 0, 352, 26]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [138, 214, 266, 278]
@@ -347,18 +338,17 @@ uv = [138, 214, 266, 278]
 [[root.children.children]]
 kind = "image"
 id = "img_msg_9"
-rect = [9, 3, 25, 19]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [270, 214, 328, 272]
+rect = [12, 1, 36, 25]
+texture = "fx/twinlight/ready.ktx2"
+uv = [0, 0, 128, 128]
 
 [[root.children.children]]
 kind = "text"
 id = "txt_msg_9"
-rect = [31, 0, 342, 22]
-font = { role = "ui", size = 13 }
+rect = [37, 0, 315, 26]
+font = { role = "ui", size = 15 }
 text = { literal = "" }
-colour = 4294966254
-align = "left"
+colour = 4293656570
+align = "centre"
 valign = "middle"
 single_line = true

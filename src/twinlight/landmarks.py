@@ -72,12 +72,22 @@ def tower(m):
     yield
 
 
-def pennant(m):
+def pennant(m, cloth):
     m.box(0,-.2,0,.15,3.8,.15,TIMBER)
     m.box(0,0,0,.52,.45,.52,LIME)
-    m.box(.51,1.42,0,.94,1.74,.095,RED)
+    m.box(.51,1.42,0,.94,1.74,.095,cloth)
     yield
     m.box(.46,3.2,0,1.32,.12,.12,BRONZE)
+    if cloth in (RED,BLUE):
+        # The red route has one high light. The blue route has two
+        # lights at different heights, also legible without colour.
+        for x,y in [(-.44,2.57)] + ([(1.48,2.28)] if cloth == BLUE else []):
+            m.box(x/2,3.19,0,abs(x)+.18,.12,.13,BRONZE)
+            m.box(x,y+.46,0,.048,3.2-y-.46,.048,TIMBER)
+            m.loft([(y,x,0,.08,.08),(y+.24,x,0,.26,.26),
+                    (y+.44,x,0,.18,.18)],6,GLOW)
+            m.loft([(y+.44,x,0,.28,.28),(y+.56,x,0,.07,.07)],6,BRONZE)
+            m.box(x,y-.1,0,.075,.14,.075,GILT)
     m.loft([(3.51,0,0,.07,.07),(3.64,0,0,.17,.17),(3.95,0,0,.012,.012)],8,GILT)
     yield
 
@@ -93,6 +103,8 @@ def build():
     pigments()
     swatch = "obj/blocking/twinlight/chimes.ktx2"
     export("twinlight","dawn-bell",tower,lambda m:m.box(0,-.3,0,7.4,21,7.4,LIME),swatch)
-    export("twinlight","pennant",pennant,lambda m:m.box(0,-.2,0,.46,3.8,.46,LIME),swatch)
+    for name,cloth in (("pennant",RED),("west-pennant",BLUE),("road-pennant",TILE)):
+        export("twinlight",name,lambda m:pennant(m,cloth),
+               lambda m:m.box(0,-.2,0,.46,3.8,.46,LIME),swatch)
     export("twinlight","crown-elm",crown,
            lambda m:m.loft([(-.4,0,0,.5,.48),(5,-.21,0,.27,.27)],10,BARK),ATLAS,Tree())

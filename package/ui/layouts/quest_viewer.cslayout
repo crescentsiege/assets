@@ -94,26 +94,29 @@ valign = "middle"
 single_line = true
 
 [[root.children]]
-kind = "image"
-id = ""
-rect = [34, 70, 100, 136]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [838, 2, 910, 74]
+kind = "text"
+id = "recipient"
+rect = [23, 66, 112, 88]
+font = { role = "ui", size = 13 }
+text = { literal = "Report to" }
+colour = 4294956683
+align = "centre"
+valign = "middle"
+single_line = true
 
 [[root.children]]
 kind = "image"
 id = "img_npc"
-rect = [34, 70, 100, 136]
+rect = [27, 91, 107, 171]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
-uv = [754, 2, 834, 82]
+uv = [0, 0, 128, 128]
 hidden = true
 
 [[root.children]]
 kind = "button"
 id = "btn_npc"
-rect = [26, 146, 109, 177]
+rect = [26, 180, 109, 211]
 mode = "push"
 
 [[root.children.children]]
