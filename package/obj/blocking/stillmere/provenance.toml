@@ -1,11 +1,23 @@
 
 [[file]]
-path = "*"
+path = "[!f]*"
 made_by = "script"
 script = "src/homelands/towns.py"
 command = ["python3", "src/homelands/towns.py", "stillmere"]
 tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
 seed = 0
+prompt = ""
+sources = []
+author = "Crescent Siege"
+licence = "CC-BY-4.0"
+
+[[file]]
+path = "forge.*"
+made_by = "script"
+script = "src/twinlight/forge.py"
+command = ["python3", "src/twinlight/forge.py"]
+tools = ["Python 3.14.8", "NumPy 2.5.4", "Pillow 13.0.0"]
+seed = 448
 prompt = ""
 sources = []
 author = "Crescent Siege"

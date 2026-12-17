@@ -7,7 +7,7 @@ import sys
 import tomllib
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src/twinlight"))
-from land import INNER, OUTER, P, RIDGE, SPOKES
+from land import INNER, OUTER, P, RIDGE, SCOUT_LANE, SPOKES
 
 # Pass the kiosk, covered well, bell tower and orchard trunks on foot.
 LANES = {
@@ -15,8 +15,9 @@ LANES = {
     204: [(244, 273)],
     206: [(260, 279), (274, 279)],
     207: [(226, 253), (225, 246)],
-    217: [(263, 248), (272, 244), (286, 244), (291, 237)],
+    217: SCOUT_LANE[1:-1],
 }
+LAMP = [(287,217),(279,215),(271,215),(265,212),(256,208)]
 SQUARE = (256, 256)
 
 
@@ -44,6 +45,48 @@ def checkpoints(server):
             if actor in (202, 205):
                 follow([(sx-1, sz)], 'sen_from_tavi' if actor == 202 else 'sen_from_lio')
                 follow([(x-1, z)], 'back_to_tavi' if actor == 202 else 'back_to_lio')
+            if actor == 202:
+                # Follow the red pennants to the square, take blue west
+                # to the moths, then reverse both legs before reporting.
+                moths = [(272,241),(263,248),(256,249),(253,256),
+                         (229,256),(207,256),(207,244),(198,238)]
+                follow(moths, 'moths_from_tavi')
+                follow(moths[-2:1:-1], 'blue_to_tower')
+                follow(moths[1::-1] + [(x-1,z)], 'red_to_tavi')
+            if actor == 207:
+                # Retrace the west market route with a tuft for Sen.
+                silk = [(222,252),(222,256),(207,256),(207,280),(201,280)]
+                follow(silk, 'silk_green')
+                follow(silk[-2::-1] + [(x-1,z)], 'tuft_to_sen')
+            if actor == 203:
+                # A good fit sends the traveller from Orin to Nara.
+                # The flag narrows the east side of the approach.
+                path = [(296,256), (297,251), (298,248), (298,244),
+                        (297,238), (296,229)]
+                follow(path[:4], 'east_cottage')
+                follow(path[4:] + [(293,223)], 'scout_from_forge')
+                follow(path[::-1] + [(x-1,z)], 'back_to_forge')
+            if actor == 217:
+                # Cross the inner loop from Nara's awning to the camp
+                # shown for Shell lesson, then retrace the same approach.
+                meadow = [(x,z+1), (299,223), (304,222), (311,222), (319,225), (326,225)]
+                follow(meadow, 'scout_crossing')
+                woods = [(334,227), (339,228), (346,226), (350,226), (355,228)]
+                follow(woods, 'bellcap_flowers')
+                follow([(370,229)], 'bellcaps_from_scout')
+                follow(woods[::-1] + meadow[::-1] + [(x-1,z)], 'back_to_scout')
+                # Orchard patrol turns south at that same crossing.
+                approach = meadow + [(332,256)]
+                pears = [(328,312), (335,323)]
+                follow(approach, 'east_junction')
+                follow(pears, 'pear_gap')
+                follow([(339,335)], 'orchard_from_scout')
+                follow(pears[::-1] + approach[::-1] + [(x-1,z)], 'orchard_return')
+                # Join the north road beside the lamp, turn right
+                # to the inner loop, then follow the same path home.
+                follow(LAMP, 'north_lamp')
+                follow([INNER[0]], 'north_from_scout')
+                follow(LAMP[::-1] + [(x-1,z)], 'lamp_return')
             follow(via[::-1] + [SQUARE], 'square')
 
     follow([INNER[0]], 'inner_gate')
@@ -63,11 +106,18 @@ def checkpoints(server):
     follow(west[1:fork+1], 'ring_fork')
     follow([(191,129),(194,117),(183,113),target], 'ring_pin')
     follow([(183,113),(194,117),(191,129),*west[fork:0:-1],OUTER[0]], 'ring_return')
+    # Turn south after the ram hunt, then east at the lamp for Nara.
+    follow(SPOKES[0] + [LAMP[-1]], 'pin_lamp')
+    follow(LAMP[-2::-1] + [(292,222)], 'pin_to_scout')
+    follow(LAMP + SPOKES[0][::-1], 'back_to_ridge')
     # Follow First light straight through the gap from the crossing.
     # The nearest point on the circuit is on the ridge behind the camp.
     crown, = camps.pop(307)
     follow([crown], 307)
     follow([OUTER[0]], 'crown_return')
+    # Return with the clapper all the way to Lio before checking the ramps.
+    follow(SPOKES[0] + [(256,246),(259,246)], 'clapper_to_lio')
+    follow([(256,246)] + SPOKES[0][::-1], 'back_to_crossing')
     ramp = min(range(len(OUTER)), key=lambda i: math.dist(OUTER[i], RIDGE[-1]))
     follow(OUTER[:ramp+1], 'east_ramp')
     follow(RIDGE[::-1], 'west_ramp')
@@ -76,6 +126,8 @@ def checkpoints(server):
     follow(SPOKES[0], 'return')
     follow([SQUARE], 'Bellrest')
 
+    # Also visit a second boar clearing on the loop as before.
+    camps[304].remove((339,335))
     # Visit one clearing per creature kind, then rejoin the circuit.
     stops = defaultdict(list)
     for actor, points in sorted(camps.items()):

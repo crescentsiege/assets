@@ -453,8 +453,9 @@ def hotkeys():
         children.extend([trim("key", x, 1, id=f"icon_{i}"),
                          node("area", f"hotkey_{i}", x, 1, 38, 38, area_kind="hotkey"),
                          label(f"count_{i}", x+2, 20, 34, 18, "", 10, align="right"),
-                         img("slot.normal", x+1, 2, 11, 13),
-                         label(f"key_{i}", x+1, 2, 11, 13, str(i+1), 10, color=GOLD, align="centre")])
+                         # Keep the key below the tooltip when hovering over the icon centre.
+                         img("slot.normal", x+1, 16, 11, 13),
+                         label(f"key_{i}", x+1, 16, 11, 13, str(i+1), 10, color=GOLD, align="centre")])
     return group("hotkeys", 335, 707, 354, 40, trim("page", 325, 1),
                  group("bar", 0, 0, 354, 40, *children, label("page", 325, 0, 25, 40, "1", align="centre")))
 

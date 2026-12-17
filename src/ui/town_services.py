@@ -33,8 +33,8 @@ def merchant():
     width,height = 802,392
     parts = [panel("frame",0,0,width,height,46),window_heading("Roadside provisions",width)]
     for heading,hint,kind,prefix,x,columns,count,offset in [
-            ("Your pack","Drag here to buy","bag","bag",31,8,32,24),
-            ("Stock","Drag here to sell to Pella","shop","a_slot",461,6,24,0)]:
+            ("Your pack","Buy · right-click or drag","bag","bag",31,8,32,24),
+            ("Stock","Drag to sell (Pella only)","shop","a_slot",461,6,24,0)]:
         # IWN-063. Keep the drop instructions above their destination grids.
         parts.extend([window_label("",x,60,columns*49-234,26,heading,color=GOLD),
                       window_label("",x+columns*49-226,60,232,26,hint,color=MUTED,align="right"),

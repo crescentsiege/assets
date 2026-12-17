@@ -137,7 +137,11 @@ def atlas(spawns, walk):
     for key in ('offer','summary','ready'):
         line = labels['vale.q1.' + key]
         assert 'Turn ' in line and 'red pennants' in line and 'Tavi' in line
-    for key in ('offer','description','summary','active'):
+    # The first hunt introduces the two map buttons, one for the
+    # objective and one for the person who takes the report.
+    journal = labels[chain[2]['description']]
+    assert journal.index('Details') < journal.index('moths') < journal.index('Location') < journal.index('Tavi')
+    for key in ('offer','summary','active'):
         line = labels['vale.q2.' + key].lower()
         assert line.index('red') < line.index('tower') < line.index('blue pennants west')
         assert 'two waxwing moths' in line
@@ -152,6 +156,19 @@ def atlas(spawns, walk):
         line = labels['vale.q2.' + key]
         assert 'Sen' in line and 'green cottage' in line and 'market' in line
         assert 'west' in line
+    # The same map opens beside Lio and from the moth meadow. Return
+    # east to the tower before following the first set of pennants.
+    route = labels[by_id('quest_locations')[202]['caption']]
+    assert route.index('red pennants') < route.index('northeast') < route.index('Tavi')
+    assert route.index('moths') < route.index('blue east') < route.rindex('tower')
+    # Only the first instruction fits below the count. The westward
+    # trip to Sen starts on the next line, after the report to Tavi.
+    report, next_trip = labels['vale.q2.ready'].split('<br>')
+    assert 'Tavi' in report and 'red pennants' in report and 'west' not in report
+    assert next_trip.index('west') < next_trip.index('tower') < next_trip.index('Sen')
+    outbound, objective = labels['vale.q2.active'].split('<br>')
+    assert 'blue pennants west' in outbound and 'waxwing moths' in objective
+    assert labels['vale.q2.summary'] == outbound + ' ' + objective
     # Reed silk counts creatures and inventory separately. Market day
     # remains available even if Sen takes the only tuft.
     silk, market = (next(s for s in rows('quest_steps') if s['quest'] == n) for n in (3, 4))
@@ -159,13 +176,22 @@ def atlas(spawns, walk):
     need, = silk['needs']
     assert kill['templates'] == [301] and kill['count'] == 2
     assert need['item'] == 410 and need['count'] == 1 and need['consume']
-    for key in ('offer', 'description', 'active', 'summary'):
+    # A single journal line leaves the other two for kills and silk.
+    journal = labels[chain[3]['description']]
+    assert 'Sen' in journal and 'one tuft' in journal and 'green cottage' in journal
+    for key in ('offer', 'active', 'summary'):
         line = labels['vale.q3.' + key]
         assert 'two reed skippers' in line and 'one tuft' in line
         assert 'Right-click a ground bundle' in line
         if key in ('active', 'summary'):
             assert 'south of the west lantern' in line
     field_help = read('strings/en/guide.toml')['guide.page5.body']
+    # The attack lesson should still be available after the timed tip fades.
+    keys = {b['action']: b['keys'] for b in read('profile/controls/bindings.toml')['bind']}
+    assert 'KeyZ' in keys['target_nearest_enemy'] and 'KeyR' in keys['auto_attack']
+    for key in ('summary','active'):
+        assert 'Z targets. R attacks.' in labels['vale.q2.' + key]
+    assert field_help.index('Z targets the nearest enemy') < field_help.index('R to attack')
     take, = (c for c in read('ui/layouts/loot.cslayout')['root']['children'] if c['id']=='btn_take_all')
     caption, = (c['text']['literal'] for c in take['children'] if c['kind']=='text')
     assert caption and 'right-click the ground bundle and choose '+caption in field_help
@@ -194,6 +220,16 @@ def atlas(spawns, walk):
     x, z = smith
     u, v = scout
     assert abs(x-u) < 4 and v < z
+    # The orbit swings west of Nara when turning to face the meadow.
+    # Clear the full camera sweep behind the scout along the east path.
+    assert walk[v-2:v+3,u-9:u+1].all()
+    # Turning back to the square puts the camera northeast of Nara.
+    # Keep the awning and its fringe beyond the starting orbit.
+    awning, = (o for o in objects if o['shape'].endswith('/awning.glb')
+               and o['position'][0] > u and o['position'][2] < v)
+    ax, _, az = awning['position']
+    assert 12 <= np.hypot(ax-u,az-v) <= 14
+    assert walk[v-5:v+1,u:u+8].all()
     cottage, = (o for o in objects if o['shape'].endswith('/ridge-cottage.glb')
                 and v < o['position'][2] < z and abs(o['position'][0]-x) < 5)
     flag, = (o for o in objects if o['shape'].endswith('/road-pennant.glb')
@@ -212,6 +248,30 @@ def atlas(spawns, walk):
         line = labels['vale.q6.' + key]
         assert line.index('Press K') < line.index('drag') < line.index('numbered slot')
         assert 'north of the east road' in line
+        assert 'east from my awning' in line
+    # The marked clearing is directly across the meadow from Nara.
+    # Keep the crossing passable without a detour to the east road.
+    camp, = by_id('quest_locations')[305]['points']
+    assert u < camp['x'] and abs(v-camp['z']) < 10 and camp['z'] < 256
+    east, south = np.linspace((u,v+1),(camp['x'],camp['z']),501).astype(int).T
+    assert all(walk[south+i,east].all() for i in (-1,0,1))
+    for key in ('q6.summary','q6.active','directions305'):
+        line = labels['vale.' + key]
+        assert line.index('east from Nara’s awning') < line.index('inner loop')
+
+    # Turn south at the previous crossing. Check the gap through the
+    # white pear rows and the approach to the marked boar clearing.
+    for key in ('q7.offer','q7.description','q7.summary','q7.active','directions304'):
+        line = labels['vale.' + key].lower()
+        assert line.index('go east') < line.index('south at the inner loop') < line.index('cross the east road')
+    target, = by_id('quest_locations')[304]['points']
+    assert (target['x'],target['z']) == (339,335)
+    path = [(u,v+1),(326,225),(332,256),(328,312),(335,323),(target['x'],target['z'])]
+    for start,end in zip(path,path[1:]):
+        east,south = np.linspace(start,end,200).astype(int).T
+        assert all(walk[south+j,east+i].all() for i in (-1,0,1) for j in (-1,0,1))
+
+
 
     def posts(name):
         return {tuple(o['position'][::2]) for o in objects
@@ -322,7 +382,7 @@ def atlas(spawns, walk):
         l,t,r,b = box['rect']
         assert l <= left < right <= r and t <= top < bottom <= b
     chips = [c for c in key['children'] if c.get('texture') == art['texture']]
-    assert len({tuple(c['uv']) for c in chips}) == 5
+    assert len({tuple(c['uv']) for c in chips}) == 7
     # Sen stands southeast of the cottage. Check that its key swatch
     # samples the roof above the market, clear of the resident's marker.
     house, = (o['position'][::2] for o in objects if o['shape'].endswith('/sen-cottage.glb'))
@@ -331,10 +391,22 @@ def atlas(spawns, walk):
     width = area['rect'][2] - area['rect'][0]
     assert (sx*2-hx-11)*width/1024 > style['size']/2
     assert (sz*2-hz-12)*width/1024 > style['size']/2
+    # Leave the north edge of the forge clear for Orin's name on hover.
+    forge, = (o['position'][::2] for o in objects if o['shape'].endswith('/forge.glb'))
+    fx,fz = (2*n+8 for n in forge)
+    assert [fx-16,fz-16,fx+16,fz+16] in [c['uv'] for c in chips]
+    assert (fz-13-2*smith[1])*width/1024 > style['size']/2
     assert any(c.get('texture') == style['image'] for c in key['children'])
     # Every light on the chart must coincide with a lantern post in the world.
     with Image.open((P/art['texture']).with_suffix('.png')) as image:
         assert image.getpixel((hx,hz-4)) == (68,237,172)
+        assert image.getpixel((fx+2,fz-4)) == (255,145,72)
+        # Turn lamps are fixed to the two posts named in directions.
+        assert [484,399,514,429] in [c['uv'] for c in chips]
+        assert {(203,262.5),(249.5,207)} <= posts('lake-light')
+        for x,z in posts('lake-light'):
+            marked_turn = (x,z) in {(203,262.5),(249.5,207)}
+            assert (image.getpixel((round(2*x),round(2*z))) == (255,248,191)) == marked_turn
         for shape in ('pennant','west-pennant'):
             for x,z in posts(shape):
                 assert image.getpixel((2*x,2*z)) == (255,245,191)
@@ -583,7 +655,15 @@ def check_catalogue():
         for need in step.get('needs',[]):
             if need['kind'] != 'item':
                 continue
-            title,handoff = labels[goods[need['item']]['description']].split('|')
+            title,handoff,first,turn = labels[goods[need['item']]['description']].split('|')
+            # Both legs of the return fit on the item card.
+            assert max(len(first),len(turn)) <= 42
+            if need['item'] == 410:
+                assert 'west road' in first and turn.index('Pella') < turn.index('north to Sen')
+            elif need['item'] == 415:
+                assert 'north road' in first and turn.index('lamp') < turn.index('east to Nara')
+            else:
+                assert 'south past both loops' in first and 'Bellrest square' in turn
             assert title == labels[f"vale.q{step['quest']}.title"]
             name = labels[f"vale.actor{step['npc']}"].split('] ')[-1]
             assert need['count'] == 1 and need['consume']
@@ -779,6 +859,20 @@ def check():
     assert point['x'] < fork[0] < crossing[0] and point['z'] < fork[1]
     assert heights[point['z'],point['x']] > heights[fork[1],fork[0]]
     words = read('strings/en/vale.toml')
+    # Both ridge hunts leave the scout by the lamp. They split at
+    # the outer loop, where the first turns west and the last goes on.
+    for quest,place in ((9,306),(10,307)):
+        # First light starts at Nara but the clapper goes to Lio.
+        journal = words[chain[quest]['description']]
+        recipient = 'Nara' if quest==9 else 'Lio'
+        landmark = 'northeast awning' if quest==9 else 'bell tower'
+        assert recipient in journal and landmark in journal
+        keys = [f'q{quest}.{part}' for part in ('offer','summary','active')]
+        for key in [*keys,f'directions{place}']:
+            line = words['vale.'+key].lower()
+            assert line.index('west') < line.index('lamp') < line.index('north road')
+            if quest == 10:
+                assert line.index('north road') < line.index('split crown')
     for key in ('q9.offer','q9.summary','directions306'):
         line = words['vale.'+key].lower()
         assert line.index('north road') < line.index('west at the outer loop') < line.index('fork')
@@ -794,6 +888,47 @@ def check():
     trail = soil==NAMES.index('pale-road')
     assert trail[edge+2:131,cx].all()
     assert not trail[top:edge+1,left:right+1].any()
+    # Follow the worn lane from Orin, past the east wall of the
+    # cottage and up to Nara. Leave a clear step to either side.
+    steps = [(296,256),(297,251),(298,248),(298,244),(297,238),(296,229),(293,222)]
+    for a,b in zip(steps,steps[1:]):
+        u,v = np.rint(np.linspace(a,b,40)).astype(int).T
+        assert trail[v,u].all()
+        assert all(walk[v,u+i].all() for i in (-1,0,1))
+    # Keep the worn route to Nara clear of the slate cottage and ladder.
+    from land import SCOUT_LANE
+    for a,b in zip(SCOUT_LANE,SCOUT_LANE[1:]):
+        u,v = np.rint(np.linspace(a,b,60)).astype(int).T
+        assert trail[v,u].all(), (a,b)
+        assert all(walk[v+j,u+i].all() for i in (-1,0,1) for j in (-1,0,1))
+    # The next two hunts share the first stretch across the meadow.
+    steps = [(293,222),(299,223),(304,222),(311,222),(319,225),(326,225)]
+    for a,b in zip(steps,steps[1:]):
+        u,v = np.rint(np.linspace(a,b,40)).astype(int).T
+        assert trail[v,u].all()
+        assert all(walk[v+i,u].all() for i in (-1,0,1))
+    # Shell lesson continues into the woods across the inner loop.
+    # Stop before the flowers and leave the Bellcap camp unpaved.
+    camp, = by_id('quest_locations')[305]['points']
+    cx,cz = camp['x'],camp['z']
+    left,top,right,edge = next(s['confine'] for s in server['spawn']
+                               if s['template']==305 and s['confine'][0]<=cx<=s['confine'][2]
+                               and s['confine'][1]<=cz<=s['confine'][3])
+    assert not trail[top:edge+1,left:right+1].any()
+    steps = [(326,225),(334,227),(339,228),(346,226),(350,226),(355,228)]
+    for a,b in zip(steps,steps[1:]):
+        u,v = np.rint(np.linspace(a,b,40)).astype(int).T
+        assert trail[v,u].all(), (a,b)
+        assert all(walk[v+i,u].all() for i in (-1,0,1))
+    # Approach the north road from the east, just south of the moths.
+    lamps = [o['position'][::2] for o in read('zones/twinlight.zone.toml')['objects']
+             if o['shape'].endswith('/lake-light.glb')]
+    assert (249.5,207) in map(tuple,lamps)
+    steps = [(292,222),(287,217),(279,215),(271,215),(265,212),(256,208),(256,181)]
+    for a,b in zip(steps,steps[1:]):
+        u,v = np.rint(np.linspace(a,b,60)).astype(int).T
+        assert trail[v,u].all(), (a,b)
+        assert all(walk[v+j,u+i].all() for i in (-1,0,1) for j in (-1,0,1))
     # The broken ring turns off the ridge road at the western fork.
     # Keep a continuous strip to the camp edge and the clearing unpaved.
     ram, = (s for s in server['spawn'] if s['template']==306 and s['confine'][0]==175)
@@ -843,8 +978,13 @@ def check():
     buyers = [captions[menu['title']] for menu in menus.values()
               for c in menu['choices'] if c['action']=='shop' and shops[c['arg']]['buys']]
     assert buyers == ['[Merchant] Pella']
+    messages = read('strings/en/items.toml')
+    assert 'copper' in messages['items.code.not_enough_money']
+    assert read('profile/ui/items.toml')['iwn']['shop'].get('right_click_buy', True)
+    refusal = messages['items.code.shop_sell.wrong_state']
+    assert 'Pella' in refusal and 'west market' in refusal
     shop = read('ui/layouts/shop.cslayout')['root']['children']
-    for prefix,hint in (('bag','Drag here to buy'),('a_slot','Drag here to sell to Pella')):
+    for prefix,hint in (('bag','Buy · right-click or drag'),('a_slot','Drag to sell (Pella only)')):
         cue, = [n['rect'] for n in shop if n.get('text',{}).get('literal')==hint]
         cells = [n['rect'] for n in shop if n['id'].startswith(prefix+'_')]
         assert min(c[0] for c in cells) <= cue[0] < max(c[2] for c in cells) <= cue[2]

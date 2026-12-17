@@ -110,7 +110,7 @@ kind = "text"
 id = ""
 rect = [197, 60, 429, 86]
 font = { role = "ui", size = 14 }
-text = { literal = "Drag here to buy" }
+text = { literal = "Buy · right-click or drag" }
 colour = 4290630879
 align = "right"
 valign = "middle"
@@ -1000,7 +1000,7 @@ kind = "text"
 id = ""
 rect = [529, 60, 761, 86]
 font = { role = "ui", size = 14 }
-text = { literal = "Drag here to sell to Pella" }
+text = { literal = "Drag to sell (Pella only)" }
 colour = 4290630879
 align = "right"
 valign = "middle"

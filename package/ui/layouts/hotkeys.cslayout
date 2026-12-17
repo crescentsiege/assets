@@ -47,7 +47,7 @@ single_line = true
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [6, 2, 17, 15]
+rect = [6, 16, 17, 29]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [654, 214, 696, 256]
@@ -55,7 +55,7 @@ uv = [654, 214, 696, 256]
 [[root.children.children]]
 kind = "text"
 id = "key_0"
-rect = [6, 2, 17, 15]
+rect = [6, 16, 17, 29]
 font = { role = "ui", size = 10 }
 text = { literal = "1" }
 colour = 4294956683
@@ -91,7 +91,7 @@ single_line = true
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [46, 2, 57, 15]
+rect = [46, 16, 57, 29]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [654, 214, 696, 256]
@@ -99,7 +99,7 @@ uv = [654, 214, 696, 256]
 [[root.children.children]]
 kind = "text"
 id = "key_1"
-rect = [46, 2, 57, 15]
+rect = [46, 16, 57, 29]
 font = { role = "ui", size = 10 }
 text = { literal = "2" }
 colour = 4294956683
@@ -135,7 +135,7 @@ single_line = true
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [86, 2, 97, 15]
+rect = [86, 16, 97, 29]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [654, 214, 696, 256]
@@ -143,7 +143,7 @@ uv = [654, 214, 696, 256]
 [[root.children.children]]
 kind = "text"
 id = "key_2"
-rect = [86, 2, 97, 15]
+rect = [86, 16, 97, 29]
 font = { role = "ui", size = 10 }
 text = { literal = "3" }
 colour = 4294956683
@@ -179,7 +179,7 @@ single_line = true
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [126, 2, 137, 15]
+rect = [126, 16, 137, 29]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [654, 214, 696, 256]
@@ -187,7 +187,7 @@ uv = [654, 214, 696, 256]
 [[root.children.children]]
 kind = "text"
 id = "key_3"
-rect = [126, 2, 137, 15]
+rect = [126, 16, 137, 29]
 font = { role = "ui", size = 10 }
 text = { literal = "4" }
 colour = 4294956683
@@ -223,7 +223,7 @@ single_line = true
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [166, 2, 177, 15]
+rect = [166, 16, 177, 29]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [654, 214, 696, 256]
@@ -231,7 +231,7 @@ uv = [654, 214, 696, 256]
 [[root.children.children]]
 kind = "text"
 id = "key_4"
-rect = [166, 2, 177, 15]
+rect = [166, 16, 177, 29]
 font = { role = "ui", size = 10 }
 text = { literal = "5" }
 colour = 4294956683
@@ -267,7 +267,7 @@ single_line = true
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [206, 2, 217, 15]
+rect = [206, 16, 217, 29]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [654, 214, 696, 256]
@@ -275,7 +275,7 @@ uv = [654, 214, 696, 256]
 [[root.children.children]]
 kind = "text"
 id = "key_5"
-rect = [206, 2, 217, 15]
+rect = [206, 16, 217, 29]
 font = { role = "ui", size = 10 }
 text = { literal = "6" }
 colour = 4294956683
@@ -311,7 +311,7 @@ single_line = true
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [246, 2, 257, 15]
+rect = [246, 16, 257, 29]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [654, 214, 696, 256]
@@ -319,7 +319,7 @@ uv = [654, 214, 696, 256]
 [[root.children.children]]
 kind = "text"
 id = "key_6"
-rect = [246, 2, 257, 15]
+rect = [246, 16, 257, 29]
 font = { role = "ui", size = 10 }
 text = { literal = "7" }
 colour = 4294956683
@@ -355,7 +355,7 @@ single_line = true
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [286, 2, 297, 15]
+rect = [286, 16, 297, 29]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [654, 214, 696, 256]
@@ -363,7 +363,7 @@ uv = [654, 214, 696, 256]
 [[root.children.children]]
 kind = "text"
 id = "key_7"
-rect = [286, 2, 297, 15]
+rect = [286, 16, 297, 29]
 font = { role = "ui", size = 10 }
 text = { literal = "8" }
 colour = 4294956683

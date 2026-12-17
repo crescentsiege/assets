@@ -169,6 +169,23 @@ def check_histories(root, roles):
         check_wrapped(labels[f"text_{nation['id']}"], roles, strings[key], key)
 
 
+def check_journal(root, roles):
+    # Leave space under the first line for the live count and either
+    # the required item or the first line of the current instructions.
+    label, = (c for c in root["children"] if c["id"] == "txt_note")
+    left, _, right, _ = label["rect"]
+    style = label["font"]
+    face = font(roles[style["role"]]["regular"], style["size"])
+    strings = read(PACKAGE / "strings/en/vale.toml")
+    short = {s["quest"] for s in read(PACKAGE / "tables/quest_steps.toml")["row"]
+             if s.get("kills") and (s.get("needs") or s["quest"] == 2)}
+    for quest in read(PACKAGE / "tables/quests.toml")["row"]:
+        if quest["id"] in short:
+            text = strings[quest["description"]]
+            assert not any(br in text for br in ("|", "<br>", "\n"))
+            assert face.getlength(text) <= right-left, text
+
+
 def check_summaries(root, roles):
     # Opening the strip should reveal the hand-in name on the first page.
     label, = (c for c in root["children"] if c["id"] == "text_content")
@@ -282,6 +299,7 @@ def check():
     assert positions["a_result"] == positions["img_result"]
     check_menu(layouts[registry["player_menu"]["layout"]])
     check_contract_actions(layouts[registry["quest_viewer"]["layout"]])
+    check_journal(layouts[registry["quest_viewer"]["layout"]], roles)
     check_summaries(layouts[registry["event_content"]["layout"]], roles)
     check_finder(layouts[registry["world_map"]["layout"]], roles)
     check_by_level(layouts[registry["helper"]["layout"]], roles)

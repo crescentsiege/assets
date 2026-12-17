@@ -5,6 +5,10 @@ tips = ["vale.tip","vale.travel"]
 show = "chat"
 channel = "say"
 
+[vitals]
+gain_colour = 0xff97dfff
+loss_colour = 0xffffb5a5
+
 [relation]
 neutral_types = [{ zones = [1], nations = [0], uses = ["name","target"], min_type = 200 }]
 

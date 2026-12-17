@@ -39,7 +39,7 @@ Assets #3, comment 8329 supersedes the zone passes and level extensions below. T
 - [x] **ART-040** · Archive the twelve earlier map images and two story illustrations. Check the HUD, contract map and atlas against the same Vale image.
 - [x] **ART-041** · Give all fifteen contract map locations their own directions. At Tavi, explain how to move and turn with the default bindings.
 - [x] **Assets #3, comment 8822** · Give every ancestry three faces and three hair choices. Keep the original starter parts at zero and check each option against all fitted outfits at all four detail levels.
-- [x] **ART-041** · Use the atlas sidebar to identify the five landmarks and the resident markers. Match Sen’s green roof to Tavi’s hand-in reminder. Check Charts and Find over the key.
+- [x] **ART-041** · Use the atlas sidebar to identify six landmarks and the resident markers. Match Sen’s green roof to Tavi’s hand-in reminder and Orin’s anvil to Pella’s directions. Check Charts and Find over the key.
 - [x] **ART-041** · Match the contract map portrait to each of the fifteen destinations. Render portraits from the same meshes and textures used in the field.
 - [x] **ART-041** · Put the hand-in portrait above Location on the contract. The recipient can differ from the person offering the task. Check all seventeen step variants.
 - [x] **Assets #3, comment 8822** · Tell the player to turn away from the bell. Follow red pennants with one light to Tavi and blue pennants with two lights west to the moths. Keep available markers in range through level ten. The tracker has no travel line in NQP-049, as reported in comment 8831.
@@ -52,6 +52,7 @@ Assets #3, comment 8329 supersedes the zone passes and level extensions below. T
 - [x] **ART-041** · Clear the view when turning beside Tavi and walking from Sen to Pella. Check the cottage ladder, the market approach and the eight on-foot routes in the revised walk grid.
 - [x] **ART-041** · Show the path through Other business at Orin, Pella and Nara. Keep a single service button for each resident. Check that the contract list still comes first when a contract is available and that no empty contract button remains after hand-in. Keep the Party board filters within levels 1–10. Its labels match Nara’s menu.
 - [x] **ART-041** · Fit the contract frame to the two or four rewards. Keep Details on requirements that open a map. Direct players to the northwest bend and the north road at Split Crown. Check that all ten summaries fit above the minimap without scrolling.
+- [x] **ART-041** · Show the two turns at the west and north lamps on the shared map. Match their blue cloth and gold star in the key. Check the full key and both menus at 1024 × 768 and 1600 × 900.
 - [x] **ART-041** · Draw the eight lantern posts on the shared map and explain the one-light and two-light routes in the atlas key. Find fits all fifteen names on one page. The sixteen unused optional rows 16–31 account for sixteen warnings in TST-041.
 - [x] **ART-041** · Open all six topics from one Field guide menu. First steps covers the turn from Lio, the red and blue routes and Find. Check the text above Contents at all three sizes.
 - [x] **ART-041** · Show a named button and full directions on the journal’s By level tab. Check title and Map separately at both field sizes. The title opens the contract and Map identifies the giver.

@@ -104,9 +104,9 @@ def build():
     # character selection marks clear of the spokes.
     for name,x,z,yaw in [
         ("village/covered-well",246,264,20), ("village/dyers-stall",218,249,38),
-        ("stillmere/forge",296,266,180), ("stillmere/bank",283,286,-142),
+        ("stillmere/forge",296,272,180), ("stillmere/bank",283,286,-142),
         ("village/ridge-cottage",226,284,141), ("reeds/sen-cottage",218,233,38),
-        ("village/slate-cottage",283,230,-35), ("stillmere/awning",299,218,-50),
+        ("village/slate-cottage",283,230,-35), ("stillmere/awning",303,214,-50),
         ("stillmere-streets/bread-canopy",233,247,60), ("stillmere-streets/fruit-twins",235,233,45),
         ("stillmere-streets/blue-kiosk",267,233,-45), ("stillmere-streets/tea-gables",281,269,-130),
         ("village/green-cottage",241,227,27), ("village/ridge-cottage",269,220,-22),
@@ -219,7 +219,9 @@ def build():
         # Rest both rails against the slate cottage, left of the window.
         ("yards/orchard-ladder",279.88,230.69,.93,-35),("yards/kindling",281,235,.86,10),
         ("yards/winter-store",274,235,.93,34),("lakewood/white-crook",273,232,1.03,52),
-        ("lakewood/fan-pear",286,237,1.14,79),("woodlot/orchard-dome",288,222,1.16,63),
+        ("lakewood/fan-pear",286,237,1.14,79),
+        # Keep the trunk behind the camera on the turn east at Nara.
+        ("woodlot/orchard-dome",281,220,1.16,63),
     ]:
         add("blocking/"+name,x,z,scale,yaw)
     blooms = ["decor/banks/"+k for k in ("brook-aster","bee-balm","crown-fern","white-spray",
@@ -273,7 +275,7 @@ def verge(add, walk, blooms):
     rng = random.Random(SEED+29)
     grasses = ["decor/banks/"+name for name in ("broom-grass","field-oats","fan-sedge",
                                                 "ochre-panicle","hare-foot")]
-    forbidden = np.asarray(land.roads(-1))>0
+    forbidden = np.asarray(land.roads(-1,planting=True))>0
     places = [(x,z) for _,_,x,z in RESIDENTS.values()]
     for path in land.ROADS + land.LANES:
         points = []
@@ -403,6 +405,36 @@ def cottage_on_chart(d, x, z):
     d.line((x-5,z-4,x,z-9),cream,2)
 
 
+def forge_on_chart(d, x, z):
+    # A broad face, tapering horn and flared foot stay distinct at 15 px.
+    ink, iron, heat = '#112536', '#fff1bd', '#ff9148'
+    outline = [(-16,-9), (-6,-9), (-6,-13), (14,-13), (14,-2),
+               (8,1), (8,4), (14,7), (14,12), (-9,12), (-9,7),
+               (-3,4), (-3,1), (-10,-1)]
+    d.polygon([(x+u,z+v) for u,v in outline], ink)
+    d.rectangle((x-3,z-10,x+10,z-7), iron)
+    d.polygon([(x-10,z-6),(x+10,z-6),(x+10,z-4),(x+5,z-1),
+               (x+5,z+5),(x,z+5),(x,z-1),(x-7,z-3)], heat)
+    d.polygon([(x-6,z+9),(x,z+5),(x+5,z+5),(x+11,z+9)], iron)
+
+
+def turn_lamps(draw, objects):
+    # The two directions that name a lamp use the west and north
+    # gates. Match their four-point stars and blue cloth at atlas size.
+    for obj in objects:
+        if not obj['shape'].endswith('/lake-light.glb'):
+            continue
+        x,_,z = obj['position']
+        if not (x < 210 or z < 210):
+            continue
+        x,z = round(2*x),round(2*z)
+        ink = '#111e34'
+        draw.rounded_rectangle((x-12,z-12,x+12,z+12),5,'#1366ae',ink,3)
+        draw.polygon([(x,z-10),(x+4,z-3),(x+9,z),(x+4,z+3),
+                      (x,z+10),(x-4,z+3),(x-9,z),(x-4,z-3)],'#ffdc6b')
+        draw.polygon([(x,z-6),(x+2,z),(x,z+6),(x-2,z)],'#fff8bf')
+
+
 def pennant_routes(draw, objects):
     """Join only the lantern posts on the two marked approaches to Bellrest."""
     # The same colours and lamp counts identify these paths in the atlas key.
@@ -473,8 +505,13 @@ def minimap(soil,objects):
     house, = (o for o in objects if o['shape'].endswith('/sen-cottage.glb'))
     x,_,z = house['position']
     cottage_on_chart(d, round(2*x)-8, round(2*z)-8)
+    # Orin stands on the north side of the forge, close to the east road.
+    forge, = (o for o in objects if o['shape'].endswith('/forge.glb'))
+    x,_,z = forge['position']
+    forge_on_chart(d, round(2*x)+8, round(2*z)+8)
     (P/"ui/twinlight").mkdir(exist_ok=True)
     pennant_routes(d,objects)
+    turn_lamps(d,objects)
     im.save(P/"ui/twinlight/vale.png")
     resident_pins(P/"ui/twinlight")
 

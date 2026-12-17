@@ -37,11 +37,20 @@ LANES = [[(256,256),end] for end in [(279,237),(293,222),(224,239),(231,277),(27
                                      (222,252),(295,258)]]
 
 
-def roads(extra=0):
+# The garden beds follow the radial lanes. Take the walk to Nara
+# round the outside of the slate cottage and past the ladder.
+SCOUT_LANE = [(256,256),(263,248),(270,243),(277,236),
+              (277,228),(280,225),(285,224),(293,222)]
+
+
+def roads(extra=0, *, planting=False):
     im = Image.new("L",(513,513))
     draw = ImageDraw.Draw(im)
     for path in ROADS+LANES:
-        draw.line(path,255,max(1,(5 if path in LANES else 9)+extra*2),joint="curve")
+        width = 5 if path in LANES else 9
+        if not planting and path[-1] == SCOUT_LANE[-1]:
+            path = SCOUT_LANE
+        draw.line(path,255,max(1,width+extra*2),joint="curve")
     r = 16+extra
     draw.ellipse((256-r,256-r,256+r,256+r),255)
     return im
@@ -125,6 +134,38 @@ def ram_trail_distance(x,z):
     # then turn across the slope to the slate below the western rams.
     bends = [(197,140,2.3),(193,133,1.8),(191.55,129,1.4),
              (193.85,121,1.55),(194,118,1.45),(192,116,1.3),(183,113,1.1)]
+    return trail_distance(x,z,bends)
+
+
+def scout_trail_distance(x,z):
+    # From Orin go through the gap between the last cottage and the
+    # pennant. Stay east of the flowers, then join Nara's lane.
+    bends = [(296,256,1.8),(297.55,251,1.3),(298,244,1.15),
+             (297,238,1.3),(296.2,229,1.45),(293,222,1.25)]
+    return trail_distance(x,z,bends)
+
+
+def meadow_trail_distance(x,z):
+    # Both hunts leave Nara by the same path. Round the awning post,
+    # skirt the moth meadow and widen at the turn onto the inner loop.
+    bends = [(293,222,1.3),(298.8,223.4,1.3),(304,222.4,1.12),
+             (311,222,1.1),(319,224.8,1.35),(326,225,1.75),
+             # Shell lesson crosses the loop. Slip south of the sedge,
+             # then taper into the oxeyes before the Bellcap clearing.
+             (334,227,1.48),(339,227.5,1.2),(346,225.65,1.32),
+             (350,226,1.14),(355,228,1.08)]
+    return trail_distance(x,z,bends)
+
+
+def lamp_trail_distance(x,z):
+    # Walk west from Nara between the cottage and the moth meadow.
+    # Meet the north road opposite the lamp at the end of the wall.
+    bends = [(292,222,1.45),(287,217,1.22),(279,215.35,1.12),
+             (271,215,1.22),(265,212,1.34),(256,208,1.65)]
+    return trail_distance(x,z,bends)
+
+
+def trail_distance(x,z,bends):
     distance = np.inf
     for (a,b,r),(u,v,s) in zip(bends,bends[1:]):
         dx,dz = u-a,v-b
@@ -160,6 +201,9 @@ def materials(x,z,h):
     soil[core | (middle & (fringe>-.68)) | (route & (fringe>.72))] = 4
     soil[crown_trail_distance(x,z)<=0] = 4
     soil[ram_trail_distance(x,z)<=0] = 4
+    soil[scout_trail_distance(x,z)<=0] = 4
+    soil[meadow_trail_distance(x,z)<=0] = 4
+    soil[lamp_trail_distance(x,z)<=0] = 4
     packed = (np.hypot(x-256,z-256)<35) & (field+.5*fringe>.45)
     soil[packed & (soil!=4)] = 9
     assert set(np.unique(soil))==set(range(len(NAMES)))
@@ -266,6 +310,9 @@ def wash(objects):
         road = smooth((road+.14*loam-.03)*1.15)
         road = np.maximum(road,smooth((.85-crown_trail_distance(x,z)+.45*loam)/2.3))
         road = np.maximum(road,smooth((.85-ram_trail_distance(x,z)+.45*loam)/2.3))
+        road = np.maximum(road,smooth((.85-scout_trail_distance(x,z)+.45*loam)/2.3))
+        road = np.maximum(road,smooth((.85-meadow_trail_distance(x,z)+.45*loam)/2.3))
+        road = np.maximum(road,smooth((.85-lamp_trail_distance(x,z)+.45*loam)/2.3))
         overlay = .15+.26*grass+.09*grain+.17*np.abs(loam)
         tint = np.stack((77+110*grass,114+55*grass,56+18*grass),-1)
         tint += smooth(-loam*1.25)[...,None]*([35,76,60]-tint)

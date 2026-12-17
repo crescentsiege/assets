@@ -1,6 +1,8 @@
 "items.bag_confirm" = "Equip this bag?"
 "items.cannot_destroy" = "This item cannot be discarded."
 "items.cannot_equip" = "You do not meet this item's requirements."
+"items.code.not_enough_money" = "Not enough copper."
+"items.code.shop_sell.wrong_state" = "Sale failed. Visit Pella at the west market."
 "items.count.amount" = "Amount of copper"
 "items.count.quantity" = "Number of items"
 "items.destroy_confirm" = "Destroy this item?"

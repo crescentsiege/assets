@@ -1,4 +1,5 @@
 [iwn]
+fail_colour = 0xffffb5a5
 area_kinds = [
   { kind = "bag", role = "inv", area = "bag", window = "trade" },
   { kind = "trade_own", role = "trade_own", area = "bag", window = "trade", count_offset = 32 },

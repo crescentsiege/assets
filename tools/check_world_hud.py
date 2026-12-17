@@ -149,6 +149,30 @@ def check():
         assert output["rect"][3] - output["rect"][1] >= 150
         child(child(view, "base_option", "window"), "btn_option", "button")
     profile = read("profile/hud.toml")
+    # Test the ten-pixel Activity text over its glass on a mid-grey
+    # field. Check the actual views separately for lighter backgrounds.
+    vitals = profile["vitals"]
+    gain, loss = vitals["gain_colour"], vitals["loss_colour"]
+    assert read("profile/ui/items.toml")["iwn"]["fail_colour"] == loss
+    assert gain != loss
+    pane = child(window("info_box"), "base_area", "window")
+    veil = child(pane, "glass", "image")
+    with Image.open((PACKAGE / veil["texture"]).with_suffix(".png")) as atlas:
+        x,y,r,b = veil["uv"]
+        *rgb, alpha = atlas.getpixel(((x+r)//2, (y+b)//2))
+    backing = [128 + (c-128)*alpha/255 for c in rgb]
+
+    def luminance(channels):
+        def linear(c):
+            v = c / 255
+            return v/12.92 if v <= .04045 else ((v+.055)/1.055)**2.4
+        return sum(k*linear(c) for k,c in zip((.2126,.7152,.0722), channels))
+
+    for ink in (gain, loss):
+        assert ink >> 24 == 255
+        letters = [(ink >> shift) & 255 for shift in (16,8,0)]
+        assert (luminance(letters)+.05)/(luminance(backing)+.05) >= 4.5
+
     assert profile["chat"]["entry_controls"] == ["edit0"]
     assert child(chat, "edit0", "entry")["hidden"]
     for tab in profile["chat"]["tabs"]:
@@ -245,7 +269,14 @@ def check():
             for name in row[key]:
                 child(group, name, kind)
         for slot in range(8):
-            assert child(group, f"key_{slot}", "text")["text"]["literal"] == str(slot + 1)
+            key = child(group, f"key_{slot}", "text")
+            assert key["text"]["literal"] == str(slot + 1)
+            left, top, right, bottom = child(group, row["slots"][slot], "area")["rect"]
+            # UIS-040 places the tooltip ten pixels above the pointer.
+            x, y, r, b = key["rect"]
+            assert left <= x < r <= (left + right) // 2
+            assert (top + bottom) // 2 - 10 < y < b <= bottom
+            assert any(n["kind"] == "image" and n["rect"] == key["rect"] for n in group["children"])
         child(group, row["page"], "text")
     print("Twinlight HUD: live vitals, target, buffs, XP, chat, information, minimap and eight hotkeys resolved.")
 

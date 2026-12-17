@@ -65,23 +65,25 @@ def vale_key():
         ('Red pennants', 'Tavi · one light', (0,0,64,64)),
         ('Blue pennants', 'Moths · two lights', (64,0,128,64)),
         ('Green cottage', 'Sen · west market', (428,458,16)),
+        ('East forge', 'Orin · east road', (600,552,16)),
+        ('Turn lamps', 'West and north', (499,414,15)),
     ]
     rows = [label("",0,0,176,30,"Map key",15,"title",GOLD,align="centre"),
             img("separator",6,31,164,6)]
     for i,(name,hint,symbol) in enumerate(entries):
-        top = 40+i*40
+        top = 40+i*36
         if symbol is None:
-            mark = node("image","",13,top+12,16,16,texture="ui/twinlight/resident.ktx2",uv=[0,0,16,16])
+            mark = node("image","",13,top+10,16,16,texture="ui/twinlight/resident.ktx2",uv=[0,0,16,16])
         elif len(symbol) == 4:
-            mark = node("image","",5,top+4,32,32,
+            mark = node("image","",5,top+2,32,32,
                         texture="ui/twinlight/pennants.ktx2",uv=list(symbol))
         else:
             x,z,r = symbol
-            mark = node("image","",6,top+5,30,30,texture=CHART,uv=[x-r,z-r,x+r,z+r])
-        rows.extend((img("slot.normal",2,top+1,38,38),mark,
-                     label("",49,top,126,22,name,12),
-                     label("",49,top+22,126,18,hint,10,color=MUTED)))
-    return group("vale_key",510,119,176,40+40*len(entries),*rows)
+            mark = node("image","",6,top+3,30,30,texture=CHART,uv=[x-r,z-r,x+r,z+r])
+        rows.extend((img("slot.normal",4,top+1,34,34),mark,
+                     label("",49,top,126,20,name,12),
+                     label("",49,top+20,126,16,hint,10,color=MUTED)))
+    return group("vale_key",510,119,176,40+36*len(entries),*rows)
 
 
 def world_map():
@@ -110,8 +112,8 @@ def world_map():
                                node("image","chart",0,top,size,height,texture=texture,uv=uv),
                                area("ground",0,top,size,height),hidden=True))
     world=group("index",20,56,size,size,*cards,hidden=True)
-    listing=group("grp_page_list",502,94,198,389,panel("",0,0,198,389),
-                  node("list","list_pages",9,10,180,369,font={"role":"ui","size":11}),hidden=True)
+    listing=group("grp_page_list",502,94,198,429,panel("",0,0,198,429),
+                  node("list","list_pages",9,10,180,409,font={"role":"ui","size":11}),hidden=True)
     # HLP-067 scrolls by the number of row controls. The fifteen Vale
     # entries fit on one page with room for a full-height click target.
     finder=group("grp_finder",502,117,198,406,panel("",0,0,198,406),
