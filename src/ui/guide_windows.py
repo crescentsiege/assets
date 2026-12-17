@@ -52,7 +52,9 @@ def journal():
                            dict(compact_button("collapse", 0, 0, 23, 23, "−"), role=1)],
                             hidden=True)]),
                    scroll("scroll", 595, 10, 18, 237, True),
-                   label("txt_quest_count", 13, 274, 530, 29, ""),
+                   label("txt_quest_count", 13, 274, 132, 29, ""),
+                   label("contract_hint", 164, 274, 451, 29,
+                         "Double-click a title for maps. Tick the box to track it.", color=GOLD),
                    dict(label("txt_default", 14, 4, 540, 24, ""), hidden=True))
     # NQP-048 opens the giver on Map and the contract on its title.
     # Keep a caption node for the runtime title. btn_up advances a page.

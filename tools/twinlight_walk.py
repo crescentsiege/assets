@@ -49,15 +49,21 @@ def checkpoints(server):
                 # Follow the red pennants to the square, take blue west
                 # to the moths, then reverse both legs before reporting.
                 moths = [(272,241),(263,248),(256,249),(253,256),
-                         (229,256),(207,256),(207,244),(198,238)]
-                follow(moths, 'moths_from_tavi')
+                         (229,256),(210,256),(208,251),(208,248),
+                         (208,245),(208,243),(198,238)]
+                follow(moths[:-1], 'moth_pennant')
+                follow(moths[-1:], 'moths_from_tavi')
                 follow(moths[-2:1:-1], 'blue_to_tower')
                 follow(moths[1::-1] + [(x-1,z)], 'red_to_tavi')
             if actor == 207:
                 # Retrace the west market route with a tuft for Sen.
-                silk = [(222,252),(222,256),(207,256),(207,280),(201,280)]
-                follow(silk, 'silk_green')
-                follow(silk[-2::-1] + [(x-1,z)], 'tuft_to_sen')
+                market = [(224,240),(224,243),(225,247),(225,250),(224,252)]
+                follow(market, 'pella_from_sen')
+                silk = [(223,255),(206,256),(208,261),(208,265),
+                        (207,269),(205,270),(201,280)]
+                follow(silk[:-1], 'skipper_lamp')
+                follow(silk[-1:], 'silk_green')
+                follow(silk[-2::-1] + market[::-1] + [(x-1,z)], 'tuft_to_sen')
             if actor == 203:
                 # A good fit sends the traveller from Orin to Nara.
                 # The flag narrows the east side of the approach.

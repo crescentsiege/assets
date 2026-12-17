@@ -41,7 +41,7 @@ rotation=[0, -0.9455186, 0, 0.3255682]
 scale=[1, 1, 1]
 
 [[objects]]
-shape="obj/blocking/village/ridge-cottage.glb"
+shape="obj/blocking/dressings/ves-cottage.glb"
 position=[226, 12.0, 284]
 rotation=[0, 0.9426415, 0, 0.3338069]
 scale=[1, 1, 1]
@@ -222,7 +222,7 @@ scale=[0.38, 0.38, 0.38]
 
 [[objects]]
 shape="obj/blocking/lakewood/snow-flower.glb"
-position=[276, 12.0, 262]
+position=[275, 12.0, 268]
 rotation=[0, 0.9990482, 0, -0.0436194]
 scale=[1.057, 1.057, 1.057]
 
@@ -17370,33 +17370,63 @@ scale=[1.0724, 1.0724, 1.0724]
 
 [[objects]]
 shape="obj/decor/banks/ochre-panicle.glb"
-position=[275.536, 11.964, 260.2531]
+position=[275.6185, 11.964, 262.0411]
+rotation=[0, 0.9681476, 0, -0.25038]
+scale=[0.9537, 0.9537, 0.9537]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[274.3153, 11.964, 261.6039]
 rotation=[0, 0.1993679, 0, 0.9799247]
 scale=[0.9465, 0.9465, 0.9465]
 
 [[objects]]
-shape="obj/decor/banks/broom-grass.glb"
-position=[281.0332, 11.964, 261.9968]
-rotation=[0, 0.1305262, 0, -0.9914449]
-scale=[1.0522, 1.0522, 1.0522]
-
-[[objects]]
-shape="obj/decor/banks/sun-cups.glb"
-position=[280.5334, 11.964, 261.4979]
-rotation=[0, 0.9205049, 0, -0.3907311]
-scale=[0.9989, 0.9989, 0.9989]
-
-[[objects]]
-shape="obj/decor/banks/fan-sedge.glb"
-position=[282.7215, 11.964, 260.5362]
-rotation=[0, 0.5, 0, -0.8660254]
-scale=[0.6798, 0.6798, 0.6798]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[276.3011, 11.964, 260.6411]
+rotation=[0, 0.8910065, 0, 0.4539905]
+scale=[1.078, 1.078, 1.078]
 
 [[objects]]
 shape="obj/decor/banks/hare-foot.glb"
-position=[289.3629, 11.964, 252.0318]
-rotation=[0, 0.9961947, 0, -0.0871557]
-scale=[0.888, 0.888, 0.888]
+position=[283.2326, 11.964, 260.5538]
+rotation=[0, 0.9135455, 0, -0.4067366]
+scale=[0.9488, 0.9488, 0.9488]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[281.5946, 11.964, 260.4063]
+rotation=[0, 0.9925462, 0, 0.1218693]
+scale=[0.9894, 0.9894, 0.9894]
+
+[[objects]]
+shape="obj/decor/banks/broom-grass.glb"
+position=[280.6654, 11.964, 262.0711]
+rotation=[0, 0.7547096, 0, -0.656059]
+scale=[0.9071, 0.9071, 0.9071]
+
+[[objects]]
+shape="obj/decor/banks/hare-foot.glb"
+position=[286.3612, 11.964, 262.5468]
+rotation=[0, 0.9335804, 0, -0.3583679]
+scale=[0.8072, 0.8072, 0.8072]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[288.8509, 11.964, 263.9822]
+rotation=[0, 0.8829476, 0, 0.4694716]
+scale=[0.77, 0.77, 0.77]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[288.8956, 11.964, 261.7172]
+rotation=[0, 0.9135455, 0, -0.4067366]
+scale=[0.8183, 0.8183, 0.8183]
+
+[[objects]]
+shape="obj/decor/banks/ochre-panicle.glb"
+position=[286.6723, 11.964, 262.6169]
+rotation=[0, 0.976296, 0, 0.2164396]
+scale=[1.06, 1.06, 1.06]
 
 [[objects]]
 shape="obj/decor/meadow/oxeye-drift.glb"

@@ -227,9 +227,10 @@ fill = true''')
         '"guide.section1"':'"Field guide"',
     }
     pages = [
-        ('First steps','Right-click Lio under the bell tower. Turn around and follow the red pennants northeast to Captain Tavi.'
-                       '|Tavi sends you west. Follow the blue pennants past the tower to the moths north of the road.'
-                       '|Press M, choose Find and click a name to mark it on the map. Point at a pale dot to see who is there.'),
+        ('First steps','Right-click Lio at the bell tower. Turn around and follow the red pennants northeast to Captain Tavi.'
+                       '|Follow red back to the tower, then blue west. Turn right at the last blue pennant. Defeat two moths and return to Tavi.'
+                       '|After reporting, go west past the tower. Turn north at Pella’s stall. Ask Sen at the green cottage about Reed silk.'
+                       '|Press M and choose Find. Click a name to mark it on the map. Point at a pale dot to see a name.'),
         ('Merchant and inn','Pella buys goods at the west stall. Choose Other business if you see a quest list, then Buy or sell.|Enna stores spare items at the inn southeast of the square.'),
         ('Healer and smith','Look for Ves southwest of the tower to buy field dressings.|Orin repairs gear at the east forge. Leave two spaces in your pack for his fitted clothes. Press I for inventory.'),
         ('Two road loops','Both loops meet the north and south roads. Follow the spokes back to the bell tower.|Glasswater is west. The Crown Elm stands east. For Split Crown take the north road to the ridge.'),
@@ -459,11 +460,11 @@ fill = true''')
         202: 'At the tower, follow red pennants northeast to Tavi. From the moths, follow blue east to the tower. A/D turn. W walks.',
         203: 'Take the east road out of the square. Look for the forge on your right.',
         204: 'Go southwest from the well to the cottage on the edge of the square.',
-        205: 'Look just north of the bell tower, near the middle of the square. Right-click Lio to talk.',
+        205: 'Lio stands north of the bell tower. From Split Crown go south past both loops to Bellrest. Right-click Lio to talk.',
         206: 'Head southeast from the bell tower to the inn. Enna can store your spare items.',
-        207: 'Cross the market to the northwest corner of Bellrest. Look for the green cottage.',
-        217: 'Follow the red pennants past Tavi. Continue northeast to the awning by the path.',
-        301: 'Go west from Pella. At the tall lantern with a gold star on blue, turn south onto the green.',
+        207: 'From Tavi, go west past the tower. From the skippers, go north to the lantern, then east. At Pella turn north to Sen’s green cottage.',
+        217: 'Nara’s awning is north of the forge. Follow red pennants past Tavi or turn east at the lamp on the north road.',
+        301: 'Walk south from Sen to Pella. Go west to the tall lantern with a gold star on blue. Turn south to the skippers.',
         302: 'Follow the blue pennants on the west road. Look for moths on the green north of the last pennant.',
         304: 'Go east from Nara. Turn south at the inner loop. Cross the east road and head for the white pear blossoms.',
         305: 'Go east from Nara’s awning. Cross the inner loop and look for Bellcaps north of the east road.',
@@ -490,14 +491,14 @@ fill = true''')
     # records leave the tracker, and the reward window only lists rewards.
     # Name the next giver here as well as in the closing conversation.
     handoffs = [
-        'Turn away from the bell tower. Follow the red pennants northeast to Tavi. Hand in, then ask Tavi about Wings in the grass.',
+        'Turn northeast. Follow red pennants to Tavi.<br>Then ask Tavi about Wings in the grass.',
         'Report to Tavi by the red pennants.<br>Then go west past the tower to Sen’s green cottage by the market for Reed silk.',
         'Give Sen one tuft at the green cottage north of the market. Speak to Sen again about Market day.',
-        'Walk south from Sen to Pella’s stall. Hand in, then go east past the tower to Orin at the forge. Ask about A good fit.',
-        'Hand in to Orin. Press I and right-click each new piece. Head north between the cottage and the flag. Ask Nara about Shell lesson.',
-        'Return to Nara at the northeast awning. Speak to Nara again and choose Orchard patrol.',
-        'Report to Nara at the northeast awning. Ask Nara about Two by two. You can continue alone.',
-        'Hand in alone or in a party. Ask Nara about The broken ring next. On that hunt, each traveller needs a bell pin.',
+        'Walk south from Sen to Pella’s stall.<br>Then go east past the tower to Orin’s forge.<br>Ask about A good fit.',
+        'Hand in to Orin. Press I. Right-click each new piece.<br>Go north between the cottage and the flag.<br>Ask Nara about Shell lesson.',
+        'Go west across the loop to Nara’s blue awning.<br>Speak to Nara again and choose Orchard patrol.',
+        'Go north past the east road, then west to Nara.<br>Ask Nara about Two by two. You can continue alone.',
+        'Hand in to Nara alone or with friends.<br>Ask Nara about The broken ring.<br>Each traveller needs a bell pin on that hunt.',
         'Take the bell pin to Nara at the northeast awning. Speak to Nara again and choose First light.',
         'Bring the clapper back to Lio at the bell tower in Bellrest. Hand in to hear the dawn bell and finish the Vale story.',
     ]
@@ -532,7 +533,8 @@ fill = true''')
     lesson('First steps',205,202,
            'Turn around and follow the red pennants northeast to Captain Tavi. Someone cut the bell rope at dawn and stole the clapper.',
            'Turn away from the bell tower. Follow the red pennants northeast to Tavi.',
-           'A torn wing caught in the rope. Speak to me again about Wings in the grass.',36)
+           'A torn wing caught in the rope. Speak to me again about Wings in the grass.',36,
+           journal='The tower’s bell clapper was stolen at dawn.')
     lesson('Wings in the grass',202,202,
            'Follow the red pennants back to the tower. Take the blue pennants west. Turn right at the last one, defeat two waxwing moths and return to me.',
            'Red to the tower, blue pennants west.<br>Two waxwing moths north of the road. Z targets. R attacks. Return to Tavi.',
@@ -549,11 +551,13 @@ fill = true''')
     lesson('Market day',207,201,
            'Walk south to Pella’s stall. If you have spare silk, choose Other business, then Buy or sell.',
            'Walk south from Sen to Pella’s stall. Selling spare silk is optional.',
-           'Welcome to the market. Ask Orin at the east forge about A good fit.',55)
+           'Welcome to the market. Ask Orin at the east forge about A good fit.',55,
+           journal='Selling spare silk is optional.')
     lesson('A good fit',203,203,
            'Two brass buckles and a stitch of reed silk. Leave two spaces in your pack and try this suit on.',
            'Speak to Orin at the east forge to collect your fitted clothes.',
-           'Press I to open your pack. Right-click each new piece. Head north between the cottage and the flag. Ask Nara about Shell lesson.',84)
+           'Press I to open your pack. Right-click each new piece. Head north between the cottage and the flag. Ask Nara about Shell lesson.',84,
+           journal='Leave two pack slots free at the east forge.')
     base = steps.pop()
     for job in range(4):
         for side in range(2):
@@ -564,16 +568,19 @@ fill = true''')
                               rewards=base['rewards']+parts))
     lesson('Shell lesson',217,217,
            'Go east from my awning. Bellcaps are north of the east road. Press K, drag a bright skill to a numbered slot and press that number.',
-           'Go east from Nara’s awning. Cross the inner loop. Defeat three bellcap crawlers and return to Nara.',
-           'There are hoofprints across those shell chips. Speak to me again about Orchard patrol.',62,kills=(305,3))
+           'Go east from Nara’s awning. Cross the inner loop.<br>Defeat three bellcap crawlers and return to Nara.',
+           'There are hoofprints across those shell chips. Speak to me again about Orchard patrol.',62,
+           journal='Press K. Drag a bright skill to a numbered slot.',kills=(305,3))
     lesson('Orchard patrol',217,217,
            'Three boars broke into our orchard. Go east and turn south at the inner loop. Cross the east road. Look for white pear blossoms.',
-           'Go east. Turn south at the inner loop. Cross the east road. Defeat three reedbank boars and return to Nara.',
-           'Bronze scraps in the mud! Hushback came through with the clapper. Ask me about Two by two.',150,kills=(304,3))
+           'Go east. Turn south at the inner loop.<br>Cross the east road. Defeat three reedbank boars and return to Nara.',
+           'Bronze scraps in the mud! Hushback came through with the clapper. Ask me about Two by two.',150,
+           journal='White pear blossoms mark the orchard.',kills=(304,3))
     lesson('Two by two',217,217,
            'Press P for the Party board. Invite a friend and agree who takes the drops, or go solo. Talk to me again either way.',
            'Press P for the Party board, or go solo. Speak to Nara and choose Two by two.',
-           'Each traveller needs a bell pin. Ask me about The broken ring before you set out.',180)
+           'Each traveller needs a bell pin. Ask me about The broken ring before you set out.',180,
+           journal='Press P for the Party board or go solo.')
     lesson('The broken ring',217,217,
            'A ram snagged the ring. Go west to the lamp. Take the north road. Turn west at the outer loop and look uphill at the next fork.',
            'West to the lamp. North road, then west at the outer loop. Get a ram’s bell pin above the fork for Nara.',

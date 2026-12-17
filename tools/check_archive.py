@@ -27,12 +27,12 @@ def check_wardrobe(old):
 
 
 def live_only(directory, names):
-    # Sen’s cottage belongs to the Vale, alongside its generator in src/twinlight.
+    # The two cottages use generators exclusive to the Vale.
     skip = shutil.ignore_patterns(
         "__pycache__","twinlight","twinlight.*","twinlight-?.toml","twinlight-edges",
         "hushback","dawn.csevt","vale.toml","choices","portraits.toml")(directory,names)
     if Path(directory) == ROOT/"package/obj/blocking":
-        skip.add("reeds")
+        skip.update(("reeds", "dressings"))
     return skip
 
 

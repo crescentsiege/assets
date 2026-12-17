@@ -89,25 +89,29 @@ def tower(m):
             (27,0,0,1.1,1.1),(30,0,0,.12,.12)],8,TILE)
     m.box(0,29.4,0,.12,3.7,.12,BRONZE)
     m.box(1.52,31.1,0,3,1.92,.06,RED)
+    # The west panel guides the return from the moths. Keep both
+    # route colours and both doorways even when the glazing drops out.
+    for side in (-1,1):
+        m.box(0,1,side*3,2.14,4.45,.32,TIMBER)
+        cloth_panel(m,side*3,2,0,.16,3.9,1.86,RED if side==1 else BLUE,west_route=side<0)
     yield
     for y,width,mat in [(0,7.4,TIMBER),(.5,7,LIME),(1,6.7,BRONZE),(6.6,6.5,TIMBER),
                         (13,6.5,TIMBER),(14.5,7.2,BRONZE),(20.2,7.3,TIMBER),(20.7,8,BRONZE)]:
         m.box(0,y,0,width,.4,width,mat)
-    # Keep the bronze bands and cornices after the glazing has receded.
-    yield
-    for side in (-1,1):
-        for k in (-2.75,2.75):
-            m.box(k,.6,side*3,.36,13.9,.38,TIMBER)
-            m.box(side*3,.6,k,.38,13.9,.36,TIMBER)
-    yield
+    # Keep the upper lights across the square. Only the corner posts
+    # and the fine rings around the bell need a closer approach.
     for side in (-1,1):
         for k in (-1.65,1.65):
             m.box(k,8,side*3,.68,4,.1,SHADE)
             m.box(side*3,8,k,.1,4,.68,SHADE)
             m.box(k,8.25,side*3.08,.36,3.4,.08,GLOW)
             m.box(side*3.08,8.25,k,.08,3.4,.36,GLOW)
-        m.box(0,1,side*3,2.14,4.45,.32,TIMBER)
-        cloth_panel(m,side*3,2,0,.16,3.9,1.86,RED if side==1 else BLUE,west_route=side<0)
+    yield
+    for side in (-1,1):
+        for k in (-2.75,2.75):
+            m.box(k,.6,side*3,.36,13.9,.38,TIMBER)
+            m.box(side*3,.6,k,.38,13.9,.36,TIMBER)
+    yield
     for y,r in ((16.12,2.15),(18.65,1.37),(19,1.3),(20.8,5.91),(24,2.4),(29.8,.38)):
         m.loft([(y,0,0,r,r),(y+.13,0,0,r,r)],20 if y<20 else 8,GILT)
     m.box(0,19.73,0,.54,.65,.54,TIMBER)

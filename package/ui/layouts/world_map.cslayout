@@ -311,7 +311,7 @@ area_kind = 0
 [[root.children]]
 kind = "window"
 id = "vale_key"
-rect = [510, 119, 686, 519]
+rect = [510, 119, 686, 552]
 
 [[root.children.children]]
 kind = "text"
@@ -335,7 +335,7 @@ uv = [110, 462, 262, 469]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [4, 41, 38, 75]
+rect = [5, 37, 37, 69]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [654, 214, 696, 256]
@@ -343,14 +343,14 @@ uv = [654, 214, 696, 256]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [6, 43, 36, 73]
+rect = [7, 39, 35, 67]
 texture = "ui/twinlight/vale.ktx2"
 uv = [515, 515, 545, 545]
 
 [[root.children.children]]
 kind = "text"
 id = ""
-rect = [49, 40, 175, 60]
+rect = [49, 37, 175, 55]
 font = { role = "ui", size = 12 }
 text = { literal = "Bellrest" }
 colour = 4294966254
@@ -361,7 +361,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = ""
-rect = [49, 60, 175, 76]
+rect = [49, 55, 175, 70]
 font = { role = "ui", size = 10 }
 text = { literal = "Village centre" }
 colour = 4290630879
@@ -372,7 +372,7 @@ single_line = true
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [4, 77, 38, 111]
+rect = [5, 70, 37, 102]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [654, 214, 696, 256]
@@ -380,14 +380,14 @@ uv = [654, 214, 696, 256]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [6, 79, 36, 109]
+rect = [7, 72, 35, 100]
 texture = "ui/twinlight/vale.ktx2"
 uv = [99, 477, 141, 519]
 
 [[root.children.children]]
 kind = "text"
 id = ""
-rect = [49, 76, 175, 96]
+rect = [49, 70, 175, 88]
 font = { role = "ui", size = 12 }
 text = { literal = "Glasswater" }
 colour = 4294966254
@@ -398,7 +398,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = ""
-rect = [49, 96, 175, 112]
+rect = [49, 88, 175, 103]
 font = { role = "ui", size = 10 }
 text = { literal = "West road" }
 colour = 4290630879
@@ -409,7 +409,7 @@ single_line = true
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [4, 113, 38, 147]
+rect = [5, 103, 37, 135]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [654, 214, 696, 256]
@@ -417,14 +417,14 @@ uv = [654, 214, 696, 256]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [6, 115, 36, 145]
+rect = [7, 105, 35, 133]
 texture = "ui/twinlight/vale.ktx2"
 uv = [818, 444, 858, 484]
 
 [[root.children.children]]
 kind = "text"
 id = ""
-rect = [49, 112, 175, 132]
+rect = [49, 103, 175, 121]
 font = { role = "ui", size = 12 }
 text = { literal = "Crown Elm" }
 colour = 4294966254
@@ -435,7 +435,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = ""
-rect = [49, 132, 175, 148]
+rect = [49, 121, 175, 136]
 font = { role = "ui", size = 10 }
 text = { literal = "East road" }
 colour = 4290630879
@@ -446,7 +446,7 @@ single_line = true
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [4, 149, 38, 183]
+rect = [5, 136, 37, 168]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [654, 214, 696, 256]
@@ -454,14 +454,14 @@ uv = [654, 214, 696, 256]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [6, 151, 36, 181]
+rect = [7, 138, 35, 166]
 texture = "ui/twinlight/vale.ktx2"
 uv = [492, 186, 532, 226]
 
 [[root.children.children]]
 kind = "text"
 id = ""
-rect = [49, 148, 175, 168]
+rect = [49, 136, 175, 154]
 font = { role = "ui", size = 12 }
 text = { literal = "Split Crown" }
 colour = 4294966254
@@ -472,7 +472,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = ""
-rect = [49, 168, 175, 184]
+rect = [49, 154, 175, 169]
 font = { role = "ui", size = 10 }
 text = { literal = "North road" }
 colour = 4290630879
@@ -483,7 +483,7 @@ single_line = true
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [4, 185, 38, 219]
+rect = [5, 169, 37, 201]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [654, 214, 696, 256]
@@ -491,14 +491,14 @@ uv = [654, 214, 696, 256]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [13, 194, 29, 210]
+rect = [13, 177, 29, 193]
 texture = "ui/twinlight/resident.ktx2"
 uv = [0, 0, 16, 16]
 
 [[root.children.children]]
 kind = "text"
 id = ""
-rect = [49, 184, 175, 204]
+rect = [49, 169, 175, 187]
 font = { role = "ui", size = 12 }
 text = { literal = "Residents" }
 colour = 4294966254
@@ -509,7 +509,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = ""
-rect = [49, 204, 175, 220]
+rect = [49, 187, 175, 202]
 font = { role = "ui", size = 10 }
 text = { literal = "Point for a name" }
 colour = 4290630879
@@ -520,7 +520,7 @@ single_line = true
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [4, 221, 38, 255]
+rect = [5, 202, 37, 234]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [654, 214, 696, 256]
@@ -528,14 +528,14 @@ uv = [654, 214, 696, 256]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [5, 222, 37, 254]
+rect = [6, 203, 36, 233]
 texture = "ui/twinlight/pennants.ktx2"
 uv = [0, 0, 64, 64]
 
 [[root.children.children]]
 kind = "text"
 id = ""
-rect = [49, 220, 175, 240]
+rect = [49, 202, 175, 220]
 font = { role = "ui", size = 12 }
 text = { literal = "Red pennants" }
 colour = 4294966254
@@ -546,7 +546,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = ""
-rect = [49, 240, 175, 256]
+rect = [49, 220, 175, 235]
 font = { role = "ui", size = 10 }
 text = { literal = "Tavi · one light" }
 colour = 4290630879
@@ -557,7 +557,7 @@ single_line = true
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [4, 257, 38, 291]
+rect = [5, 235, 37, 267]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [654, 214, 696, 256]
@@ -565,14 +565,14 @@ uv = [654, 214, 696, 256]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [5, 258, 37, 290]
+rect = [6, 236, 36, 266]
 texture = "ui/twinlight/pennants.ktx2"
 uv = [64, 0, 128, 64]
 
 [[root.children.children]]
 kind = "text"
 id = ""
-rect = [49, 256, 175, 276]
+rect = [49, 235, 175, 253]
 font = { role = "ui", size = 12 }
 text = { literal = "Blue pennants" }
 colour = 4294966254
@@ -583,7 +583,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = ""
-rect = [49, 276, 175, 292]
+rect = [49, 253, 175, 268]
 font = { role = "ui", size = 10 }
 text = { literal = "Moths · two lights" }
 colour = 4290630879
@@ -594,7 +594,7 @@ single_line = true
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [4, 293, 38, 327]
+rect = [5, 268, 37, 300]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [654, 214, 696, 256]
@@ -602,14 +602,14 @@ uv = [654, 214, 696, 256]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [6, 295, 36, 325]
+rect = [7, 270, 35, 298]
 texture = "ui/twinlight/vale.ktx2"
 uv = [412, 442, 444, 474]
 
 [[root.children.children]]
 kind = "text"
 id = ""
-rect = [49, 292, 175, 312]
+rect = [49, 268, 175, 286]
 font = { role = "ui", size = 12 }
 text = { literal = "Green cottage" }
 colour = 4294966254
@@ -620,7 +620,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = ""
-rect = [49, 312, 175, 328]
+rect = [49, 286, 175, 301]
 font = { role = "ui", size = 10 }
 text = { literal = "Sen · west market" }
 colour = 4290630879
@@ -631,7 +631,7 @@ single_line = true
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [4, 329, 38, 363]
+rect = [5, 301, 37, 333]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [654, 214, 696, 256]
@@ -639,14 +639,14 @@ uv = [654, 214, 696, 256]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [6, 331, 36, 361]
+rect = [7, 303, 35, 331]
 texture = "ui/twinlight/vale.ktx2"
 uv = [584, 536, 616, 568]
 
 [[root.children.children]]
 kind = "text"
 id = ""
-rect = [49, 328, 175, 348]
+rect = [49, 301, 175, 319]
 font = { role = "ui", size = 12 }
 text = { literal = "East forge" }
 colour = 4294966254
@@ -657,7 +657,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = ""
-rect = [49, 348, 175, 364]
+rect = [49, 319, 175, 334]
 font = { role = "ui", size = 10 }
 text = { literal = "Orin · east road" }
 colour = 4290630879
@@ -668,7 +668,7 @@ single_line = true
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [4, 365, 38, 399]
+rect = [5, 334, 37, 366]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [654, 214, 696, 256]
@@ -676,14 +676,88 @@ uv = [654, 214, 696, 256]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [6, 367, 36, 397]
+rect = [7, 336, 35, 364]
+texture = "ui/twinlight/vale.ktx2"
+uv = [596, 406, 628, 438]
+
+[[root.children.children]]
+kind = "text"
+id = ""
+rect = [49, 334, 175, 352]
+font = { role = "ui", size = 12 }
+text = { literal = "Scout’s awning" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = ""
+rect = [49, 352, 175, 367]
+font = { role = "ui", size = 10 }
+text = { literal = "Nara · northeast" }
+colour = 4290630879
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [5, 367, 37, 399]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [7, 369, 35, 397]
+texture = "ui/twinlight/vale.ktx2"
+uv = [422, 566, 454, 598]
+
+[[root.children.children]]
+kind = "text"
+id = ""
+rect = [49, 367, 175, 385]
+font = { role = "ui", size = 12 }
+text = { literal = "Field dressings" }
+colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = ""
+rect = [49, 385, 175, 400]
+font = { role = "ui", size = 10 }
+text = { literal = "Ves · southwest" }
+colour = 4290630879
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [5, 400, 37, 432]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children.children]]
+kind = "image"
+id = ""
+rect = [7, 402, 35, 430]
 texture = "ui/twinlight/vale.ktx2"
 uv = [484, 399, 514, 429]
 
 [[root.children.children]]
 kind = "text"
 id = ""
-rect = [49, 364, 175, 384]
+rect = [49, 400, 175, 418]
 font = { role = "ui", size = 12 }
 text = { literal = "Turn lamps" }
 colour = 4294966254
@@ -694,7 +768,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = ""
-rect = [49, 384, 175, 400]
+rect = [49, 418, 175, 433]
 font = { role = "ui", size = 10 }
 text = { literal = "West and north" }
 colour = 4290630879
@@ -897,13 +971,13 @@ single_line = true
 [[root.children]]
 kind = "window"
 id = "grp_page_list"
-rect = [502, 94, 700, 523]
+rect = [502, 94, 700, 556]
 hidden = true
 
 [[root.children.children]]
 kind = "window"
 id = ""
-rect = [0, 0, 198, 429]
+rect = [0, 0, 198, 462]
 
 [[root.children.children.children]]
 kind = "image"
@@ -929,61 +1003,61 @@ uv = [571, 2, 584, 15]
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 13, 13, 416]
+rect = [0, 13, 13, 449]
 texture = "ui/skin/night-brass.ktx2"
 uv = [410, 15, 423, 119]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [13, 13, 185, 416]
+rect = [13, 13, 185, 449]
 texture = "ui/skin/night-brass.ktx2"
 uv = [423, 15, 571, 119]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [185, 13, 198, 416]
+rect = [185, 13, 198, 449]
 texture = "ui/skin/night-brass.ktx2"
 uv = [571, 15, 584, 119]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 416, 13, 429]
+rect = [0, 449, 13, 462]
 texture = "ui/skin/night-brass.ktx2"
 uv = [410, 119, 423, 132]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [13, 416, 185, 429]
+rect = [13, 449, 185, 462]
 texture = "ui/skin/night-brass.ktx2"
 uv = [423, 119, 571, 132]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [185, 416, 198, 429]
+rect = [185, 449, 198, 462]
 texture = "ui/skin/night-brass.ktx2"
 uv = [571, 119, 584, 132]
 
 [[root.children.children]]
 kind = "list"
 id = "list_pages"
-rect = [9, 10, 189, 419]
+rect = [9, 10, 189, 452]
 font = { role = "ui", size = 11 }
 
 [[root.children]]
 kind = "window"
 id = "grp_finder"
-rect = [502, 117, 700, 523]
+rect = [502, 117, 700, 556]
 hidden = true
 
 [[root.children.children]]
 kind = "window"
 id = ""
-rect = [0, 0, 198, 406]
+rect = [0, 0, 198, 439]
 
 [[root.children.children.children]]
 kind = "image"
@@ -1009,49 +1083,49 @@ uv = [571, 2, 584, 15]
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 13, 13, 393]
+rect = [0, 13, 13, 426]
 texture = "ui/skin/night-brass.ktx2"
 uv = [410, 15, 423, 119]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [13, 13, 185, 393]
+rect = [13, 13, 185, 426]
 texture = "ui/skin/night-brass.ktx2"
 uv = [423, 15, 571, 119]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [185, 13, 198, 393]
+rect = [185, 13, 198, 426]
 texture = "ui/skin/night-brass.ktx2"
 uv = [571, 15, 584, 119]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 393, 13, 406]
+rect = [0, 426, 13, 439]
 texture = "ui/skin/night-brass.ktx2"
 uv = [410, 119, 423, 132]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [13, 393, 185, 406]
+rect = [13, 426, 185, 439]
 texture = "ui/skin/night-brass.ktx2"
 uv = [423, 119, 571, 132]
 
 [[root.children.children.children]]
 kind = "image"
 id = ""
-rect = [185, 393, 198, 406]
+rect = [185, 426, 198, 439]
 texture = "ui/skin/night-brass.ktx2"
 uv = [571, 119, 584, 132]
 
 [[root.children.children]]
 kind = "text"
 id = "txt_find_0"
-rect = [10, 10, 168, 34]
+rect = [10, 10, 168, 36]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
 colour = 4294966254
@@ -1062,7 +1136,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = "txt_find_1"
-rect = [10, 34, 168, 58]
+rect = [10, 36, 168, 62]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
 colour = 4294966254
@@ -1073,7 +1147,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = "txt_find_2"
-rect = [10, 58, 168, 82]
+rect = [10, 62, 168, 88]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
 colour = 4294966254
@@ -1084,7 +1158,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = "txt_find_3"
-rect = [10, 82, 168, 106]
+rect = [10, 88, 168, 114]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
 colour = 4294966254
@@ -1095,7 +1169,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = "txt_find_4"
-rect = [10, 106, 168, 130]
+rect = [10, 114, 168, 140]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
 colour = 4294966254
@@ -1106,7 +1180,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = "txt_find_5"
-rect = [10, 130, 168, 154]
+rect = [10, 140, 168, 166]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
 colour = 4294966254
@@ -1117,7 +1191,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = "txt_find_6"
-rect = [10, 154, 168, 178]
+rect = [10, 166, 168, 192]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
 colour = 4294966254
@@ -1128,7 +1202,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = "txt_find_7"
-rect = [10, 178, 168, 202]
+rect = [10, 192, 168, 218]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
 colour = 4294966254
@@ -1139,7 +1213,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = "txt_find_8"
-rect = [10, 202, 168, 226]
+rect = [10, 218, 168, 244]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
 colour = 4294966254
@@ -1150,7 +1224,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = "txt_find_9"
-rect = [10, 226, 168, 250]
+rect = [10, 244, 168, 270]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
 colour = 4294966254
@@ -1161,7 +1235,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = "txt_find_10"
-rect = [10, 250, 168, 274]
+rect = [10, 270, 168, 296]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
 colour = 4294966254
@@ -1172,7 +1246,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = "txt_find_11"
-rect = [10, 274, 168, 298]
+rect = [10, 296, 168, 322]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
 colour = 4294966254
@@ -1183,7 +1257,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = "txt_find_12"
-rect = [10, 298, 168, 322]
+rect = [10, 322, 168, 348]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
 colour = 4294966254
@@ -1194,7 +1268,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = "txt_find_13"
-rect = [10, 322, 168, 346]
+rect = [10, 348, 168, 374]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
 colour = 4294966254
@@ -1205,7 +1279,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = "txt_find_14"
-rect = [10, 346, 168, 370]
+rect = [10, 374, 168, 400]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
 colour = 4294966254
@@ -1216,7 +1290,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = "txt_find_15"
-rect = [10, 370, 168, 394]
+rect = [10, 400, 168, 426]
 font = { role = "ui", size = 11 }
 text = { literal = "" }
 colour = 4294966254
@@ -1227,7 +1301,7 @@ single_line = true
 [[root.children.children]]
 kind = "scrollbar"
 id = "scroll"
-rect = [171, 8, 189, 398]
+rect = [171, 8, 189, 431]
 vertical = true
 
 [[root.children.children.children]]
@@ -1271,7 +1345,7 @@ uv = [134, 440, 152, 458]
 [[root.children.children.children]]
 kind = "button"
 id = "end"
-rect = [0, 372, 18, 390]
+rect = [0, 405, 18, 423]
 mode = "push"
 role = 1
 
@@ -1310,13 +1384,13 @@ uv = [222, 440, 240, 458]
 [[root.children.children.children]]
 kind = "slider"
 id = "position"
-rect = [0, 18, 18, 372]
+rect = [0, 18, 18, 405]
 vertical = true
 
 [[root.children.children.children.children]]
 kind = "image"
 id = ""
-rect = [0, 0, 18, 354]
+rect = [0, 0, 18, 387]
 role = 0
 texture = "ui/skin/night-brass.ktx2"
 uv = [742, 2, 750, 94]

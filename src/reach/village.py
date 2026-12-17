@@ -122,17 +122,59 @@ def cottage(m):
     m.box(0,.09,2.52,1.61,.09,.47,STONE)
     yield
 
+def market_awning(m):
+    # The low approaches see the lining. Reverse the UVs with the winding
+    # so the embroidery meets at the seams on either side of the cloth.
+    indigo, linen, gold = 11, 0, 7
+
+    def cloth(points, slot=indigo):
+        uv = [(0,1),(1,1),(.5,0)] if len(points)==3 else [(0,1),(1,1),(1,0),(0,0)]
+        if slot == linen:
+            # Undyed linen from the pale limewash swatch.
+            uv = [(.63+.13*u,.43+.19*v) for u,v in uv]
+        elif slot == gold:
+            # The honey-coloured panel between the lead strips.
+            uv = [(.39+.028*u,.61+.04*v) for u,v in uv]
+        m.simple_face(points,slot,uv)
+        m.simple_face(points[::-1],slot,uv[::-1])
+
+    # Cut the chevrons into the cloth. The same hem runs across each
+    # narrow roof panel and the full width of each end of the stall.
+    def hem(a,b):
+        def at(t,y):
+            return (a[0]+t*(b[0]-a[0]), y, a[1]+t*(b[1]-a[1]))
+
+        cloth([at(0,2.57),at(1,2.57),at(1,2.65),at(0,2.65)],gold)
+        for edge in (0,1):
+            cloth([at(.5,2.32),at(edge,2.57),at(.5,2.57)])
+            cloth([at(.5,2.22),at(edge,2.47),at(edge,2.57),at(.5,2.32)],linen)
+            cloth([at(.5,2.17),at(edge,2.42),at(edge,2.47),at(.5,2.22)],gold)
+
+    for sign in (-1,1):
+        z = sign*1.84
+        for k in range(5):
+            a = -2.68+1.072*k
+            b = a+1.072
+            cloth([(a,2.65,z),(b,2.65,z),(b,3.72,0),(a,3.72,0)])
+            hem((a,z),(b,z))
+        x = sign*2.68
+        cloth([(x,2.65,-1.84),(x,2.65,1.84),(x,3.72,0)])
+        hem((x,-1.84),(x,1.84))
+
+
 def market(m):
     for x in (-2.3,2.3):
-        for z in (-1.45,1.45):m.box(x,-.22,z,.15,3.28,.15,WOOD)
-    for sign in (-1,1):
-        for k in range(5):
-            a=-2.68+1.072*k;b=a+1.072
-            points=[(a,2.65,sign*1.84),(b,2.65,sign*1.84),(b,3.72,0),(a,3.72,0)]
-            m.face(points if sign==1 else points[::-1],CLOTH)
-            hem=[(a,2.67,sign*1.84),(a+.536,2.32,sign*1.84),(b,2.67,sign*1.84)]
-            m.face(hem if sign==1 else hem[::-1],CLOTH)
+        for z in (-1.45,1.45):
+            m.box(x,-.22,z,.15,3.06,.15,WOOD)
+    market_awning(m)
     yield
+    # A ridgepole and two trestles carry the cloth between the posts.
+    m.box(0,3.54,0,5.28,.13,.15,WOOD)
+    for x in (-2.3,2.3):
+        m.box(x,2.60,0,.16,.16,3.10,WOOD)
+        m.box(x,2.76,0,.13,.82,.13,WOOD)
+    for z in (-1.45,1.45):
+        m.box(0,2.69,z,5.24,.12,.15,WOOD)
     for x in (-2.3,2.3):
         for z in (-1.45,1.45):
             m.box(x,-.3,z,.39,.49,.39,STONE)

@@ -165,6 +165,20 @@ def lamp_trail_distance(x,z):
     return trail_distance(x,z,bends)
 
 
+def west_trail_distance(x,z):
+    # The blue pennant comes first from Bellrest. Offset the turn at
+    # the tall lamp so the two hunts don't read as one through road.
+    moths = [(210,256,1.55),(208.4,251,1.4),(208,248,1.16),
+             (208.4,245,1.14),(207.8,243,1.0)]
+    silk = [(206,256,1.52),(207.6,261,1.36),(208,265,1.18),
+            (206.5,269,1.16),(205,270,1.0)]
+    # Curve between the grasses at the dyer's stall and the
+    # flower bed. Both trips from Sen pass Pella on the way south.
+    market = [(224,239,1.36),(224,243,1.2),(225.3,247,1.23),
+              (225.55,250.25,1.08),(224,252,1.26),(223,255,1.45)]
+    return np.minimum.reduce([trail_distance(x,z,bends) for bends in (moths,silk,market)])
+
+
 def trail_distance(x,z,bends):
     distance = np.inf
     for (a,b,r),(u,v,s) in zip(bends,bends[1:]):
@@ -204,6 +218,7 @@ def materials(x,z,h):
     soil[scout_trail_distance(x,z)<=0] = 4
     soil[meadow_trail_distance(x,z)<=0] = 4
     soil[lamp_trail_distance(x,z)<=0] = 4
+    soil[west_trail_distance(x,z)<=0] = 4
     packed = (np.hypot(x-256,z-256)<35) & (field+.5*fringe>.45)
     soil[packed & (soil!=4)] = 9
     assert set(np.unique(soil))==set(range(len(NAMES)))
@@ -313,6 +328,7 @@ def wash(objects):
         road = np.maximum(road,smooth((.85-scout_trail_distance(x,z)+.45*loam)/2.3))
         road = np.maximum(road,smooth((.85-meadow_trail_distance(x,z)+.45*loam)/2.3))
         road = np.maximum(road,smooth((.85-lamp_trail_distance(x,z)+.45*loam)/2.3))
+        road = np.maximum(road,smooth((.85-west_trail_distance(x,z)+.45*loam)/2.3))
         overlay = .15+.26*grass+.09*grain+.17*np.abs(loam)
         tint = np.stack((77+110*grass,114+55*grass,56+18*grass),-1)
         tint += smooth(-loam*1.25)[...,None]*([35,76,60]-tint)

@@ -136,7 +136,7 @@ def check_label(node, width, roles, path):
     assert advance <= width, (path, literal, advance, width)
 
 
-def check_wrapped(label, roles, text, key, *, word_margin=False):
+def check_wrapped(label, roles, text, key, *, word_margin=False, line_gap=0):
     """Check runtime text against the space visible before scrolling."""
     left, top, right, bottom = label["rect"]
     style = label["font"]
@@ -158,7 +158,8 @@ def check_wrapped(label, roles, text, key, *, word_margin=False):
                 line = word
             else:
                 line = candidate
-    assert not label["single_line"] and lines * sum(face.getmetrics()) <= bottom-top, (key, lines)
+    height = lines * sum(face.getmetrics()) + (lines - 1) * line_gap
+    assert not label["single_line"] and height <= bottom-top, (key, lines)
 
 
 def check_histories(root, roles):
@@ -177,13 +178,38 @@ def check_journal(root, roles):
     style = label["font"]
     face = font(roles[style["role"]]["regular"], style["size"])
     strings = read(PACKAGE / "strings/en/vale.toml")
-    short = {s["quest"] for s in read(PACKAGE / "tables/quest_steps.toml")["row"]
-             if s.get("kills") and (s.get("needs") or s["quest"] == 2)}
-    for quest in read(PACKAGE / "tables/quests.toml")["row"]:
-        if quest["id"] in short:
-            text = strings[quest["description"]]
-            assert not any(br in text for br in ("|", "<br>", "\n"))
-            assert face.getlength(text) <= right-left, text
+    quests = {q["id"]: q for q in read(PACKAGE / "tables/quests.toml")["row"]}
+    for step in read(PACKAGE / "tables/quest_steps.toml")["row"]:
+        quest = quests[step["quest"]]
+        if not step.get("kills"):
+            # Travel and service contracts are ready on acceptance.
+            # Fit the current task and next turn beneath the description,
+            # and the whole hand-in when talking to the recipient.
+            ready = strings[step["text_ready"]]
+            lines = ready.split("<br>")
+            assert len(lines) >= 2
+            page = "<br>".join([strings[quest["description"]], *lines[:2]])
+            check_wrapped(label, roles, page, quest["title"], word_margin=True)
+            check_wrapped(label, roles, ready, step["text_ready"], word_margin=True)
+            continue
+        description = strings[quest["description"]]
+        assert not any(br in description for br in ("|", "<br>", "\n"))
+        assert face.getlength(description) <= right-left, description
+        if not step.get("needs"):
+            for field in ("text_active", "text_ready"):
+                line, _ = strings[step[field]].split("<br>", 1)
+                assert face.getlength(line) <= right-left, line
+            assert strings[step["text_active"]].replace("<br>", " ") == strings[quest["summary"]]
+
+
+def check_map_directions(root, roles):
+    label, = (c for c in root["children"] if c["id"] == "txt_map_desc")
+    strings = read(PACKAGE / "strings/en/vale.toml")
+    for row in read(PACKAGE / "tables/quest_locations.toml")["row"]:
+        key = row["caption"]
+        # The contract map advances 29 px per row in the client.
+        # Five 27 px font boxes fit on paper, but the last row clips.
+        check_wrapped(label, roles, strings[key], key, word_margin=True, line_gap=2)
 
 
 def check_summaries(root, roles):
@@ -209,6 +235,17 @@ def tip_boxes(width, roles, tip):
         boxes.append((key, (width//2-half, y, width//2+half, y+sum(face.getmetrics()))))
         y += style["first_gap"] if i == 0 else style["line_gap"]
     return boxes
+
+
+def check_contract_list(root, roles):
+    tab, = (c for c in root["children"] if c["id"] == "grp_quests")
+    fields = {c["id"]: c for c in tab["children"]}
+    count = fields["txt_quest_count"]
+    separate([(key, fields[key]["rect"]) for key in ("txt_quest_count", "contract_hint")], "Contracts")
+    label = read(PACKAGE / "strings/en/quests.toml")["quests.journal.count"]
+    width = count["rect"][2] - count["rect"][0]
+    for n in range(len(read(PACKAGE / "tables/quests.toml")["row"]) + 1):
+        check_label(dict(count, text={"literal": label.format(count=n)}), width, roles, "Contracts")
 
 
 def check_by_level(root, roles):
@@ -300,8 +337,10 @@ def check():
     check_menu(layouts[registry["player_menu"]["layout"]])
     check_contract_actions(layouts[registry["quest_viewer"]["layout"]])
     check_journal(layouts[registry["quest_viewer"]["layout"]], roles)
+    check_map_directions(layouts[registry["quest_map"]["layout"]], roles)
     check_summaries(layouts[registry["event_content"]["layout"]], roles)
     check_finder(layouts[registry["world_map"]["layout"]], roles)
+    check_contract_list(layouts[registry["helper"]["layout"]], roles)
     check_by_level(layouts[registry["helper"]["layout"]], roles)
     check_field_guide(layouts[registry["helper"]["layout"]], roles)
     for width, height in SIZES:

@@ -12,6 +12,7 @@ from land import P, ground
 import landmarks
 import orchard
 import reeds
+import dressings
 import headlands
 from zones.boundaries import close_band, wall
 from check_reach import collision_mesh
@@ -56,6 +57,7 @@ def build():
     landmarks.build()
     orchard.models()
     reeds.build()
+    dressings.build()
     soil = land.build()
     rng = random.Random(SEED)
     z,x = np.mgrid[.5:512,.5:512]
@@ -105,7 +107,7 @@ def build():
     for name,x,z,yaw in [
         ("village/covered-well",246,264,20), ("village/dyers-stall",218,249,38),
         ("stillmere/forge",296,272,180), ("stillmere/bank",283,286,-142),
-        ("village/ridge-cottage",226,284,141), ("reeds/sen-cottage",218,233,38),
+        ("dressings/ves-cottage",226,284,141), ("reeds/sen-cottage",218,233,38),
         ("village/slate-cottage",283,230,-35), ("stillmere/awning",303,214,-50),
         ("stillmere-streets/bread-canopy",233,247,60), ("stillmere-streets/fruit-twins",235,233,45),
         ("stillmere-streets/blue-kiosk",267,233,-45), ("stillmere-streets/tea-gables",281,269,-130),
@@ -123,7 +125,9 @@ def build():
         add("blocking/twinlight/west-pennant",x,z,1,64)
     pear = ['blocking/lakewood/'+k for k in ('fan-pear','late-bloom','white-crook','foam-tree',
                                                'arched-bough','snow-flower','lantern-pear')]
-    for x,z in [(238,250),(250.5,236.5),(264.5,236.5),(276,262),(238,262),(239,279),
+    # Keep the red star in sight from Orin and the east approach.
+    # The pear beside the tea stall stands south of that sightline.
+    for x,z in [(238,250),(250.5,236.5),(264.5,236.5),(275,268),(238,262),(239,279),
                 (269,282),(231,228),(288,268),(269,230),(214,244),(286,251)]:
         name,scale,yaw = rng.choice(pear),rng.uniform(.8,1.2),rng.randrange(360)
         add(name,x,z,scale,yaw)
@@ -418,6 +422,33 @@ def forge_on_chart(d, x, z):
     d.polygon([(x-6,z+9),(x,z+5),(x+5,z+5),(x+11,z+9)], iron)
 
 
+def dressing_on_chart(d, x, z):
+    # Keep the round board and the open end of the linen roll legible
+    # at the 480 px chart scale. The key samples the same mark.
+    ink, gold, teal = '#112536', '#ffd477', '#096268'
+    for radius, colour in [(15,ink), (13,gold), (11,teal)]:
+        d.ellipse((x-radius,z-radius,x+radius,z+radius),colour)
+    d.polygon([(x-7,z+1),(x+2,z-8),(x+6,z-7),(x+8,z-2),
+               (x-1,z+7),(x-7,z+6)], '#fff5d7')
+    d.polygon([(x+7,z-5),(x+8,z-2),(x-1,z+7),(x-4,z+4)], '#e69a48')
+    d.ellipse((x-8,z,x,z+8), gold)
+    d.ellipse((x-6,z+2,x-2,z+6), ink)
+
+
+def awning_on_chart(d, x, z):
+    # Nara's blue canopy has a gold fringe and an open front. Leave
+    # a strip of chart showing between the posts at the 480 px scale.
+    ink, blue, light, gold = '#112536', '#1466aa', '#80eff2', '#ffcc62'
+    for u in (x-10,x+10):
+        d.rectangle((u-3,z,u+3,z+12),ink)
+        d.rectangle((u-1,z,u+1,z+9),gold)
+    d.polygon([(x-15,z-3),(x,z-14),(x+15,z-3),(x+15,z+4),(x-15,z+4)],ink)
+    d.polygon([(x-10,z-3),(x,z-10),(x+10,z-3)],blue)
+    d.line((x-6,z-5,x+6,z-5),light,3)
+    for u in (x-8,x,x+8):
+        d.polygon([(u-4,z-1),(u+4,z-1),(u,z+3)],gold)
+
+
 def turn_lamps(draw, objects):
     # The two directions that name a lamp use the west and north
     # gates. Match their four-point stars and blue cloth at atlas size.
@@ -490,8 +521,13 @@ def minimap(soil,objects):
     shade = np.clip(1+(dx+dz)*.57,.55,1.32)
     im = Image.fromarray(np.uint8((art*shade[...,None]).clip(0,255))).crop((0,0,512,512)).resize((1024,1024),Image.Resampling.BICUBIC)
     d = ImageDraw.Draw(im)
+    # The second awning is south of the square. Mark only Nara's,
+    # leaving the east path clear and the resident pin to its southwest.
+    sx,sz = RESIDENTS[217][2:]
+    awning, = (o for o in objects if o['shape'].endswith('/awning.glb')
+               and o['position'][0] > sx and o['position'][2] < sz)
     for obj in objects:
-        if '/blocking/' not in obj['shape']:
+        if obj is awning or '/blocking/' not in obj['shape']:
             continue
         x,_,z = obj['position']
         x,z = 2*x,2*z
@@ -509,6 +545,12 @@ def minimap(soil,objects):
     forge, = (o for o in objects if o['shape'].endswith('/forge.glb'))
     x,_,z = forge['position']
     forge_on_chart(d, round(2*x)+8, round(2*z)+8)
+    # Put the board southwest of Ves, clear of the name and player arrow.
+    clinic, = (o for o in objects if o['shape'].endswith('/ves-cottage.glb'))
+    x,_,z = clinic['position']
+    dressing_on_chart(d, round(2*x)-14, round(2*z)+14)
+    x,_,z = awning['position']
+    awning_on_chart(d, round(2*x)+6, round(2*z)-6)
     (P/"ui/twinlight").mkdir(exist_ok=True)
     pennant_routes(d,objects)
     turn_lamps(d,objects)

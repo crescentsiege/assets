@@ -532,10 +532,21 @@ uv = [420, 440, 435, 458]
 [[root.children.children]]
 kind = "text"
 id = "txt_quest_count"
-rect = [13, 274, 543, 303]
+rect = [13, 274, 145, 303]
 font = { role = "ui", size = 12 }
 text = { literal = "" }
 colour = 4294966254
+align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "contract_hint"
+rect = [164, 274, 615, 303]
+font = { role = "ui", size = 12 }
+text = { literal = "Double-click a title for maps. Tick the box to track it." }
+colour = 4294956683
 align = "left"
 valign = "middle"
 single_line = true
