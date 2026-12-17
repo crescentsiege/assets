@@ -9,6 +9,7 @@ area_skip_protected = false
 [window]
 slots = 6
 slot_area_kind = "skill"
+unknown_icon = "ui/twinlight/unlearned.ktx2"
 
 [[window.show]]
 classes = [1]
@@ -80,10 +81,14 @@ string = "skills.tip.range"
 [hotkeys.cooldown]
 shape = "fan"
 
+[hotkeys.window]
+frame_over_slots = true
+
 [[hotkeys.window.layouts]]
 group = "bar"
 slots = ["hotkey_0", "hotkey_1", "hotkey_2", "hotkey_3", "hotkey_4", "hotkey_5", "hotkey_6", "hotkey_7"]
 icons = ["icon_0", "icon_1", "icon_2", "icon_3", "icon_4", "icon_5", "icon_6", "icon_7"]
-names = ["name_0", "name_1", "name_2", "name_3", "name_4", "name_5", "name_6", "name_7"]
+# Use the normal hover tooltip (SKC-032). A slot is only 38 pixels wide.
+names = []
 counts = ["count_0", "count_1", "count_2", "count_3", "count_4", "count_5", "count_6", "count_7"]
 page = "page"

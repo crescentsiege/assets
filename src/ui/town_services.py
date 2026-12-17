@@ -28,13 +28,16 @@ def repair_tip():
 
 
 def merchant():
-    from layouts import window_button, window_heading, window_label
+    from layouts import MUTED, window_button, window_heading, window_label
 
     width,height = 802,392
     parts = [panel("frame",0,0,width,height,46),window_heading("Roadside provisions",width)]
-    for heading,kind,prefix,x,columns,count,offset in [
-            ("Your pack","bag","bag",31,8,32,24),("Merchant stock","shop","a_slot",461,6,24,0)]:
-        parts.extend([window_label("",x,60,columns*49,26,heading,color=GOLD),
+    for heading,hint,kind,prefix,x,columns,count,offset in [
+            ("Your pack","Drag here to buy","bag","bag",31,8,32,24),
+            ("Stock","Drag here to sell to Pella","shop","a_slot",461,6,24,0)]:
+        # IWN-063. Keep the drop instructions above their destination grids.
+        parts.extend([window_label("",x,60,columns*49-234,26,heading,color=GOLD),
+                      window_label("",x+columns*49-226,60,232,26,hint,color=MUTED,align="right"),
                       inset(x,90,columns*49+10,201)])
         for i in range(count):
             parts.extend(counted_cell(f"{prefix}_{i}",x+7+i%columns*49,96+i//columns*48,kind,43,i+offset))

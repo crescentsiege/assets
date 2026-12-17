@@ -116,9 +116,9 @@ def tower(m):
 
 def pennant(m, cloth):
     m.box(0,-.2,0,.15,3.8,.15,TIMBER)
-    m.box(0,0,0,.52,.45,.52,LIME)
+    # Keep the painted stone and the lamp count even at the farthest LOD.
+    m.box(0,-.12,0,.40,.51,.40,TILE)
     cloth_panel(m,.51,1.42,0,.94,1.74,.095,cloth,west_route=cloth==BLUE)
-    yield
     m.box(.46,3.2,0,1.32,.12,.12,BRONZE)
     if cloth in (RED,BLUE):
         # The red route has one high light. The blue route has two
@@ -131,6 +131,13 @@ def pennant(m, cloth):
             m.loft([(y+.44,x,0,.28,.28),(y+.56,x,0,.07,.07)],6,BRONZE)
             m.box(x,y-.1,0,.075,.14,.075,GILT)
     m.loft([(3.51,0,0,.07,.07),(3.64,0,0,.17,.17),(3.95,0,0,.012,.012)],8,GILT)
+    yield
+    # A dark foot against the paving, with a brass lip and a tapered
+    # socket around the post. The timber passes through the socket.
+    m.box(0,-.14,0,.52,.26,.52,SHADE)
+    m.box(0,.11,0,.46,.055,.46,BRONZE)
+    m.box(0,.35,0,.46,.065,.46,SHADE)
+    m.loft([(.41,0,0,.22,.22),(.47,0,0,.13,.13),(.55,0,0,.13,.13)],8,BRONZE)
     yield
 
 

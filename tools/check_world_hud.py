@@ -62,8 +62,13 @@ def check():
             assert [0,0,r-x,b-y] == frame["rect"]
             assert 160 <= atlas.getpixel(((x+r)//2,(y+b)//2))[3] < 225
     hot = child(window("hotkeys"), "bar", "window")
-    for i in range(8):
-        assert child(hot,f"hotkey_{i}","area")["children"][0]["texture"] == glass
+    config = read("profile/skills.toml")["hotkeys"]["window"]
+    assert config["frame_over_slots"]
+    for i, name in enumerate(config["layouts"][0]["icons"]):
+        area = child(hot, f"hotkey_{i}", "area")
+        background = child(hot, name, "image")
+        assert background["texture"] == glass and not background.get("hidden")
+        assert area["rect"] == background["rect"] == [5+40*i,1,43+40*i,39]
     for key in ("chat","info_box"):
         base = child(window(key),"base_chat" if key=="chat" else "base_msgwnd","window")
         assert child(base,"handle","image")["texture"] == glass
@@ -233,7 +238,9 @@ def check():
 
     for row in read("profile/skills.toml")["hotkeys"]["window"]["layouts"]:
         group = child(window("hotkeys"), row["group"], "window")
-        for key, kind in (("slots", "area"), ("icons", "image"), ("names", "text"), ("counts", "text")):
+        assert row["names"] == []  # SKC-032 falls back to a tooltip.
+        assert not any(n["id"].startswith("name_") for n in group["children"])
+        for key, kind in (("slots", "area"), ("icons", "image"), ("counts", "text")):
             assert len(set(row[key])) == 8
             for name in row[key]:
                 child(group, name, kind)

@@ -3,6 +3,10 @@ model = "obj/blocking/supply-chest.glb"
 model_scale = 0.45
 model_offset = 1.0
 
+# Match the half-price rule in sell_price.luau when the client quotes a sale.
+[shop]
+sell_divisor = 2
+
 [repair]
 divisor = 2
 cannot_when = "false"

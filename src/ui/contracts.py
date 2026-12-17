@@ -101,16 +101,18 @@ def contracts():
     for i in range(4):
         y = top + i*line
         row = folio_band(w,line)
-        for x,side in ((29,"needs"),(348,"return")):
+        # NQP-044 draws the count again after the miniature. Leave it
+        # its own strip of dark paper between the art and the two lines.
+        for x,side,start,width in ((29,"needs",95,151),(348,"return",396,242)):
             row.extend([node("area",f"area_{side}_{i}",x,0,40,40,area_kind="icon"),
-                        label(f"txt_{side}_first_{i}",x+48,0,160 if side=="needs" else 242,20,""),
-                        label(f"txt_{side}_second_{i}",x+48,20,165,19,"",10)])
+                        label(f"txt_{side}_first_{i}",start,0,width,20,""),
+                        label(f"txt_{side}_second_{i}",start,20,min(width,165),19,"",10)])
         # Only the requirements open maps. The Vale grants every
         # listed reward, so its button is the icon frame.
         row.extend([button(f"btn_needs_{i}",249,5,75,"Details"),
                     node("button",f"btn_return_{i}",348,0,40,40,
                          [img("inset",0,0,40,40,role=j) for j in range(4)],mode="push"),
-                    label(f"txt_needs_count_{i}",29,22,36,16,"",9,align="right")])
+                    label(f"txt_needs_count_{i}",69,0,26,40,"",14,"ui",GOLD,"centre")])
         content.append(group(f"group_{i}",0,y,w,line,*row))
         content.extend([dict(img("emblem.lunar",31,y-6,17,17,id=f"img_tag_{i+1}"),hidden=True),
                         dict(img("header_band",31,y-6,17,17,id=f"img_shade_{i+1}"),hidden=True)])

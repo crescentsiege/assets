@@ -111,6 +111,29 @@ NAMES = ['meadow-grass','upland-grass','lake-sand','scree-rock','pale-road',
          'lake-grass','wet-mud','forest-floor','root-dirt','packed-dirt','slate-rock','snow-edge']
 
 
+def crown_trail_distance(x,z):
+    # Foot-worn earth narrows from the north crossing to the lip of
+    # Split Crown's slate bowl. End before the encounter clearing.
+    t = np.clip((130-z)/17,0,1)
+    middle = 256+1.3*np.sin(4.5*t)*np.sin(np.pi*t)
+    width = 2.45-1.15*t+.32*np.cos(z*1.1+x*.65)
+    return np.maximum.reduce([abs(x-middle)-width,112.75-z,z-130])
+
+
+def ram_trail_distance(x,z):
+    # Leave the broad ridge road at the fork. Skirt the gravel,
+    # then turn across the slope to the slate below the western rams.
+    bends = [(197,140,2.3),(193,133,1.8),(191.55,129,1.4),
+             (193.85,121,1.55),(194,118,1.45),(192,116,1.3),(183,113,1.1)]
+    distance = np.inf
+    for (a,b,r),(u,v,s) in zip(bends,bends[1:]):
+        dx,dz = u-a,v-b
+        t = np.clip(((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz),0,1)
+        gap = np.hypot(x-a-t*dx,z-b-t*dz)
+        distance = np.minimum(distance,gap-(r+t*(s-r)))
+    return distance+.24*np.cos(z*1.13-x*.72)+.15*np.sin(x*1.6+z*.35)
+
+
 def materials(x,z,h):
     bank = shore(x,z)
     margin = np.minimum.reduce([x,z,512-x,512-z])
@@ -135,6 +158,8 @@ def materials(x,z,h):
     fringe = np.sin(x/5+z/9)+np.cos(z/3-x/6)+.55*np.cos(z/1.9+x/1.5)
     soil[np.asarray(roads(4))>0] = 0
     soil[core | (middle & (fringe>-.68)) | (route & (fringe>.72))] = 4
+    soil[crown_trail_distance(x,z)<=0] = 4
+    soil[ram_trail_distance(x,z)<=0] = 4
     packed = (np.hypot(x-256,z-256)<35) & (field+.5*fringe>.45)
     soil[packed & (soil!=4)] = 9
     assert set(np.unique(soil))==set(range(len(NAMES)))
@@ -239,6 +264,8 @@ def wash(objects):
         road = rut[j:j+100]
         loam = .53*np.cos(.41*x+.71*z+np.sin(z/3))+.42*np.sin(.91*x-.33*z)+.27*np.cos(1.4*z+x)
         road = smooth((road+.14*loam-.03)*1.15)
+        road = np.maximum(road,smooth((.85-crown_trail_distance(x,z)+.45*loam)/2.3))
+        road = np.maximum(road,smooth((.85-ram_trail_distance(x,z)+.45*loam)/2.3))
         overlay = .15+.26*grass+.09*grain+.17*np.abs(loam)
         tint = np.stack((77+110*grass,114+55*grass,56+18*grass),-1)
         tint += smooth(-loam*1.25)[...,None]*([35,76,60]-tint)

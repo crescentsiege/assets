@@ -336,7 +336,7 @@ area_kind = "icon"
 [[root.children.children]]
 kind = "text"
 id = "txt_needs_first_0"
-rect = [77, 0, 237, 20]
+rect = [95, 0, 246, 20]
 font = { role = "ui", size = 12 }
 text = { literal = "" }
 colour = 4294966254
@@ -347,7 +347,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = "txt_needs_second_0"
-rect = [77, 20, 242, 39]
+rect = [95, 20, 246, 39]
 font = { role = "ui", size = 10 }
 text = { literal = "" }
 colour = 4294966254
@@ -473,11 +473,11 @@ uv = [138, 214, 266, 278]
 [[root.children.children]]
 kind = "text"
 id = "txt_needs_count_0"
-rect = [29, 22, 65, 38]
-font = { role = "ui", size = 9 }
+rect = [69, 0, 95, 40]
+font = { role = "ui", size = 14 }
 text = { literal = "" }
-colour = 4294966254
-align = "right"
+colour = 4294956683
+align = "centre"
 valign = "middle"
 single_line = true
 
@@ -534,7 +534,7 @@ area_kind = "icon"
 [[root.children.children]]
 kind = "text"
 id = "txt_needs_first_1"
-rect = [77, 0, 237, 20]
+rect = [95, 0, 246, 20]
 font = { role = "ui", size = 12 }
 text = { literal = "" }
 colour = 4294966254
@@ -545,7 +545,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = "txt_needs_second_1"
-rect = [77, 20, 242, 39]
+rect = [95, 20, 246, 39]
 font = { role = "ui", size = 10 }
 text = { literal = "" }
 colour = 4294966254
@@ -671,11 +671,11 @@ uv = [138, 214, 266, 278]
 [[root.children.children]]
 kind = "text"
 id = "txt_needs_count_1"
-rect = [29, 22, 65, 38]
-font = { role = "ui", size = 9 }
+rect = [69, 0, 95, 40]
+font = { role = "ui", size = 14 }
 text = { literal = "" }
-colour = 4294966254
-align = "right"
+colour = 4294956683
+align = "centre"
 valign = "middle"
 single_line = true
 
@@ -732,7 +732,7 @@ area_kind = "icon"
 [[root.children.children]]
 kind = "text"
 id = "txt_needs_first_2"
-rect = [77, 0, 237, 20]
+rect = [95, 0, 246, 20]
 font = { role = "ui", size = 12 }
 text = { literal = "" }
 colour = 4294966254
@@ -743,7 +743,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = "txt_needs_second_2"
-rect = [77, 20, 242, 39]
+rect = [95, 20, 246, 39]
 font = { role = "ui", size = 10 }
 text = { literal = "" }
 colour = 4294966254
@@ -869,11 +869,11 @@ uv = [138, 214, 266, 278]
 [[root.children.children]]
 kind = "text"
 id = "txt_needs_count_2"
-rect = [29, 22, 65, 38]
-font = { role = "ui", size = 9 }
+rect = [69, 0, 95, 40]
+font = { role = "ui", size = 14 }
 text = { literal = "" }
-colour = 4294966254
-align = "right"
+colour = 4294956683
+align = "centre"
 valign = "middle"
 single_line = true
 
@@ -930,7 +930,7 @@ area_kind = "icon"
 [[root.children.children]]
 kind = "text"
 id = "txt_needs_first_3"
-rect = [77, 0, 237, 20]
+rect = [95, 0, 246, 20]
 font = { role = "ui", size = 12 }
 text = { literal = "" }
 colour = 4294966254
@@ -941,7 +941,7 @@ single_line = true
 [[root.children.children]]
 kind = "text"
 id = "txt_needs_second_3"
-rect = [77, 20, 242, 39]
+rect = [95, 20, 246, 39]
 font = { role = "ui", size = 10 }
 text = { literal = "" }
 colour = 4294966254
@@ -1067,11 +1067,11 @@ uv = [138, 214, 266, 278]
 [[root.children.children]]
 kind = "text"
 id = "txt_needs_count_3"
-rect = [29, 22, 65, 38]
-font = { role = "ui", size = 9 }
+rect = [69, 0, 95, 40]
+font = { role = "ui", size = 14 }
 text = { literal = "" }
-colour = 4294966254
-align = "right"
+colour = 4294956683
+align = "centre"
 valign = "middle"
 single_line = true
 

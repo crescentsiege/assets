@@ -49,6 +49,25 @@ def checkpoints(server):
     follow([INNER[0]], 'inner_gate')
     follow(INNER, 'inner')
     follow(SPOKES[0][::-1], 'outer_gate')
+    # The closest ram camp to the full circuit is on the east side.
+    # Also follow Nara's directions to the marked camp in the northwest.
+    locations = tomllib.loads((P/'tables/quest_locations.toml').read_text())['row']
+    marker, = [r for r in locations if r['template']==306]
+    point, = marker['points']
+    target = (point['x'], point['z'])
+    assert target in camps[306]
+    # Keep the separate nearest-camp check from choosing this same pin.
+    camps[306].remove(target)
+    west = OUTER[::-1]
+    fork = min(range(len(west)), key=lambda i: math.dist(west[i], RIDGE[0]))
+    follow(west[1:fork+1], 'ring_fork')
+    follow([(191,129),(194,117),(183,113),target], 'ring_pin')
+    follow([(183,113),(194,117),(191,129),*west[fork:0:-1],OUTER[0]], 'ring_return')
+    # Follow First light straight through the gap from the crossing.
+    # The nearest point on the circuit is on the ridge behind the camp.
+    crown, = camps.pop(307)
+    follow([crown], 307)
+    follow([OUTER[0]], 'crown_return')
     ramp = min(range(len(OUTER)), key=lambda i: math.dist(OUTER[i], RIDGE[-1]))
     follow(OUTER[:ramp+1], 'east_ramp')
     follow(RIDGE[::-1], 'west_ramp')

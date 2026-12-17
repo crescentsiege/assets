@@ -20,16 +20,23 @@ def paint(animal,p,s,t,rest,xyz,n):
         x,y,z=np.moveaxis(xyz,-1,0)
         flank=np.exp(-((abs(x)-.227)/.105)**2)
         scallop=.057*np.cos(31*x+6*z)
-        gold=np.exp(-((t-.74+scallop)/.039)**2)
-        seam=np.exp(-((t-.84+scallop)/.071)**2)
-        rgb=mix(rgb,(52,47,33),.76*seam)
-        rgb=mix(rgb,(237,178,84),.78*gold)
-        pore=np.hypot((abs(x)-.225)/.064,(t-.45)/.143)
-        rgb=mix(rgb,(73,40,22),.88*np.exp(-((pore-.93)/.19)**2))
-        rgb=mix(rgb,(123,182,134),.78*flank*(1-smooth(.32,.69,pore)))
-        rgb*=.83+.23*smooth(.21,.68,y[...,None])
+        # A pale cap across each plate reads against the russet grass
+        # even when the road view reduces a plate to a few pixels.
+        crest=smooth(.47,.695,y)
+        rgb=mix(rgb,(208,83,32),.56*crest)
+        crown=1-smooth(.095,.152,abs(x)+.022*np.cos(12*t))
+        rgb=mix(rgb,(242,177,96),.73*crown*crest)
+        gold=np.exp(-((t-.67+scallop)/.086)**2)
+        seam=np.exp(-((t-.84+scallop)/.094)**2)
+        rgb=mix(rgb,(43,27,34),.93*seam)
+        rgb=mix(rgb,(250,196,105),.83*gold)
+        pore=np.hypot((abs(x)-.252)/.086,(t-.43)/.174)
+        rgb=mix(rgb,(51,31,29),.94*np.exp(-((pore-.91)/.31)**2))
+        rgb=mix(rgb,(114,201,167),.89*flank*(1-smooth(.32,.74,pore)))
+        rgb*=.80+.22*smooth(.21,.68,y[...,None])
     if p.material=="leg":
-        rgb=mix(rgb,(211,151,75),.85*np.exp(-((t-.44)/.045)**2))
+        rgb=mix(rgb,(60,39,43),.49)
+        rgb=mix(rgb,(233,162,78),.94*np.exp(-((t-.44)/.078)**2))
     return rgb
 
 

@@ -10,7 +10,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 P = ROOT / "package"
 sys.path.insert(0,str(ROOT/"src/twinlight"))
-from land import ROADS, roads
+from land import NAMES, ROADS, materials, roads
 from check_sedge import reachable
 from twinlight_walk import check as check_walk
 
@@ -162,8 +162,13 @@ def atlas(spawns, walk):
     for key in ('offer', 'description', 'active', 'summary'):
         line = labels['vale.q3.' + key]
         assert 'two reed skippers' in line and 'one tuft' in line
+        assert 'Right-click a ground bundle' in line
         if key in ('active', 'summary'):
-            assert 'south of the west lantern' in line and 'ground bundle' in line
+            assert 'south of the west lantern' in line
+    field_help = read('strings/en/guide.toml')['guide.page5.body']
+    take, = (c for c in read('ui/layouts/loot.cslayout')['root']['children'] if c['id']=='btn_take_all')
+    caption, = (c['text']['literal'] for c in take['children'] if c['kind']=='text')
+    assert caption and 'right-click the ground bundle and choose '+caption in field_help
     assert not market.get('needs') and 'optional' in labels['vale.q4.summary']
 
     # Market day is ready as soon as the traveller accepts it at Sen.
@@ -199,7 +204,14 @@ def atlas(spawns, walk):
     assert walk[z, x:lane+1].all() and walk[v, u:lane+1].all()
     for key in ('ready', 'done'):
         line = labels['vale.q5.' + key]
+        assert 'Press I' in line and 'right-click each new piece' in line.lower()
         assert 'north between the cottage and the flag' in line and 'Nara' in line
+
+    # Nara introduces the skill journal and the numbered bar together.
+    for key in ('offer', 'description'):
+        line = labels['vale.q6.' + key]
+        assert line.index('Press K') < line.index('drag') < line.index('numbered slot')
+        assert 'north of the east road' in line
 
     def posts(name):
         return {tuple(o['position'][::2]) for o in objects
@@ -250,6 +262,7 @@ def atlas(spawns, walk):
         assert hint and hint != labels[r['description']] and hint != labels[r['name']], r
     assert len({labels[r['caption']] for r in locations}) == len(locations)
     bindings = {r['action']: r['keys'] for r in read('profile/controls/bindings.toml')['bind']}
+    assert 'KeyI' in bindings['window:inventory']
     for action, key in [('move_forward','KeyW'), ('turn_left','KeyA'), ('turn_right','KeyD')]:
         assert key in bindings[action], 'Check the movement instructions for Tavi'
     marked = {r['template']:r for r in locations if r.get('map_mark')}
@@ -419,10 +432,30 @@ def targeting():
 def feedback():
     import wave
 
-    titles = [line for line in read("profile/ui/items.toml")["tooltip"]["lines"]
-              if line.get("style") == "title"]
+    # SKC-013. Give unlearned skills a mark distinct from an empty slot.
+    icon = read("profile/skills.toml")["window"]["unknown_icon"]
+    assert icon == "ui/twinlight/unlearned.ktx2"
+    with Image.open((P/icon).with_suffix(".png")) as art:
+        assert art.mode == "RGBA" and art.size == (32,32)
+        assert art.getchannel("A").getextrema() == (0,255)
+
+    lines = read("profile/ui/items.toml")["tooltip"]["lines"]
+    titles = [line for line in lines if line.get("style") == "title"]
+    # Orin’s clothes need a level. Highlight that line only below the minimum.
+    minimum, = (line for line in lines if "{level_min}" in line.get("text",""))
+    assert minimum["when"] == "slots != [] & level_min > 1"
+    low,met = minimum["colours"]
+    assert low["when"] == "player.level < level_min" and met["when"] == "default"
+    assert low["colour"] != met["colour"]
     assert read("profile/ui/items.toml")["iwn"]["loot"]["notice_item_colour"]
     messages = read("strings/en/items.toml")
+    # IWN-051 and IWN-063. Quotes are per item, receipts give the whole order.
+    assert all('no_sell' not in r.get('flags',[]) for r in rows('items') if r.get('price',0)>0)
+    for verb,condition,price in (('bought','ctx = shop_buy','{buy_price}'),
+                                 ('sold','ctx = shop_sell & price > 0','{sell_price}')):
+        quote, = [line for line in lines if line.get('when')==condition]
+        assert price in quote['text'] and 'copper each' in quote['text']
+        assert all(field in messages['items.shop.'+verb] for field in ('{item}','{count}','{price}'))
     for key in ("self", "notice", "notice_money"):
         line = messages["items.loot." + key]
         assert "{count" in line and ("{item}" in line) == (key != "notice_money")
@@ -533,6 +566,28 @@ def check_catalogue():
             assert icon.size == (32,32) and icon.getpixel((16,16))[3] == 255
     for step in rows('quest_steps'):
         assert not any(r.get('item') in targets for r in step.get('needs',[]) + step['rewards'])
+    # A tradeable drop can still be needed for a hand-in. Check the
+    # tooltip against the contract and its recipient, including Lio.
+    goods = by_id('items')
+    # Pella and Ves sell the same dressing. Keep the tooltip in step
+    # with the item timer and the self-heal it actually invokes.
+    dressing = goods[400]
+    skill = by_id('skills')[dressing['use_skill']]
+    effect, = (e for e in rows('skill_effects') if e['skill']==skill['id'])
+    assert skill['aim']==skill['affects']=='self' and effect['kind']=='spell'
+    assert effect['amount']>0 and dressing['use_cooldown']==skill['cooldown']
+    effect_text,controls = labels[dressing['description']].split('|',1)
+    assert effect_text == f"Restores {effect['amount']} HP. Wait {skill['cooldown']} seconds between uses."
+    assert 'Right-click' in controls and 'numbered slot' in controls
+    for step in rows('quest_steps'):
+        for need in step.get('needs',[]):
+            if need['kind'] != 'item':
+                continue
+            title,handoff = labels[goods[need['item']]['description']].split('|')
+            assert title == labels[f"vale.q{step['quest']}.title"]
+            name = labels[f"vale.actor{step['npc']}"].split('] ')[-1]
+            assert need['count'] == 1 and need['consume']
+            assert handoff.startswith(f'Give one to {name} at the ')
     assert all(r.get('level_min',0)<=10 for r in stock)
     services = by_id('item_services')
     assert {r['key'] for r in services.values()} == {'temper','hatch'}
@@ -710,6 +765,44 @@ def check():
     assert len([t for t in terrain['tile_textures'] if '/reach-ground/' in t])>=12
     heights = np.asarray(Image.open(P/terrain['height']['image']))* (64./65535)
     assert min(heights[0].min(),heights[-1].min(),heights[:,0].min(),heights[:,-1].min())>40
+    # Keep both gaps around the northern row of flowering pears clear.
+    # The camera looks over them from the edge of the boar clearing.
+    assert walk[315:319,338:350].all()
+    assert walk[322:325,337:349].all()
+    # From the east road look northwest into the Bellcap clearing.
+    assert walk[238:250,369:377].all()
+    # The broken ring branches west before the final climb to Split Crown.
+    from land import OUTER, RIDGE
+    crossing, fork = OUTER[0], RIDGE[0]
+    assert crossing==(256,130) and fork==(197,142)
+    point, = by_id('quest_locations')[306]['points']
+    assert point['x'] < fork[0] < crossing[0] and point['z'] < fork[1]
+    assert heights[point['z'],point['x']] > heights[fork[1],fork[0]]
+    words = read('strings/en/vale.toml')
+    for key in ('q9.offer','q9.summary','directions306'):
+        line = words['vale.'+key].lower()
+        assert line.index('north road') < line.index('west at the outer loop') < line.index('fork')
+    # Follow First light from the north crossing onto the slate apron.
+    # The public roads and the narrow trail both stop outside the camp.
+    crown, = (s for s in server['spawn'] if s['template']==307)
+    cx,_,cz = crown['position']
+    left,top,right,edge = crown['confine']
+    assert (cx,cz,edge)==(256,103,111)
+    assert walk[cz:131,cx-1:cx+2].all()
+    z,x = np.mgrid[:513,:513]
+    soil,_ = materials(x,z,heights)
+    trail = soil==NAMES.index('pale-road')
+    assert trail[edge+2:131,cx].all()
+    assert not trail[top:edge+1,left:right+1].any()
+    # The broken ring turns off the ridge road at the western fork.
+    # Keep a continuous strip to the camp edge and the clearing unpaved.
+    ram, = (s for s in server['spawn'] if s['template']==306 and s['confine'][0]==175)
+    left,top,right,edge = ram['confine']
+    assert not trail[top:edge+1,left:right+1].any()
+    steps = [(197,140),(191,129),(194,117),(183,113)]
+    for a,b in zip(steps,steps[1:]):
+        u,v = np.rint(np.linspace(a,b,40)).astype(int).T
+        assert trail[v,u].all() and walk[v,u].all()
     pathmask = np.asarray(roads())>0
     templates = by_id('npc_templates')
     hud = read('profile/hud.toml')
@@ -744,6 +837,18 @@ def check():
     # A resident with both talk paths should name the two actual buttons
     # leading from the contract list to the service.
     captions = read('strings/en/vale.toml')
+    # The shop layout is shared with Ves, who sells dressings but buys nothing.
+    shops = by_id('shops')
+    assert read('profile/items.toml')['shop']['sell_divisor'] == 2
+    buyers = [captions[menu['title']] for menu in menus.values()
+              for c in menu['choices'] if c['action']=='shop' and shops[c['arg']]['buys']]
+    assert buyers == ['[Merchant] Pella']
+    shop = read('ui/layouts/shop.cslayout')['root']['children']
+    for prefix,hint in (('bag','Drag here to buy'),('a_slot','Drag here to sell to Pella')):
+        cue, = [n['rect'] for n in shop if n.get('text',{}).get('literal')==hint]
+        cells = [n['rect'] for n in shop if n['id'].startswith(prefix+'_')]
+        assert min(c[0] for c in cells) <= cue[0] < max(c[2] for c in cells) <= cue[2]
+        assert cue[3] < min(c[1] for c in cells)
     nqp = read('profile/ui/quests_party.toml')['nqp']
     guide = read('strings/en/guide.toml')
     board = read('profile/quests_party.toml')['board']
@@ -761,6 +866,17 @@ def check():
     heading = parts['heading']
     choice, = [c for c in menus[combat[217]['menu']]['choices'] if c['action']=='party_board']
     assert heading['text']['literal'] == captions[choice['label']]
+    # Two by two can be handed in immediately, including by solo players.
+    board_key, = [b for b in read('profile/controls/bindings.toml')['bind']
+                  if b['action']=='window:party_board']
+    assert board_key['keys'] == ['KeyP']
+    lesson, = [r for r in rows('quest_steps') if r['quest']==8]
+    assert lesson['npc']==217 and not lesson.get('kills') and not lesson.get('needs')
+    for field in ('offer','description','summary','active'):
+        line = captions['vale.q8.'+field]
+        assert 'Press P' in line and captions[choice['label']] in line and 'solo' in line
+    assert 'alone' in captions[lesson['text_ready']]
+    assert captions['vale.q9.title'] in captions[lesson['text_ready']]
     more = nqp['quests']['more']
     business = read('strings/en/quests.toml')[more]
     panel = read('ui/layouts/npc_menu.cslayout')['root']

@@ -562,6 +562,7 @@ price = 7
 use_skill = 819
 use_consume = 1
 use_cooldown = 6
+description = "vale.dressing_help"
 
 [[row]]
 id = 402
@@ -583,6 +584,7 @@ icon = "ui/twinlight/silk.ktx2"
 category = "other"
 stack_max = 25
 price = 4
+description = "vale.silk_help"
 
 [[row]]
 id = 411
@@ -623,6 +625,7 @@ icon = "ui/twinlight/pin.ktx2"
 category = "other"
 stack_max = 25
 price = 4
+description = "vale.pin_help"
 
 [[row]]
 id = 416
@@ -631,6 +634,7 @@ icon = "ui/twinlight/clapper.ktx2"
 category = "other"
 stack_max = 25
 price = 4
+description = "vale.clapper_help"
 
 [[row]]
 id = 417

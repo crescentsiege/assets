@@ -445,15 +445,18 @@ def trim(name, x=0, y=0, width=None, height=None, id="", role=0):
 
 
 def hotkeys():
-    children = [trim("page", 325, 1), label("page", 325, 0, 25, 40, "1", align="centre")]
+    # SKC-032 draws the bar twice. Bind the actual glass backgrounds
+    # as icons so the second pass leaves the slot contents visible.
+    children = []
     for i in range(8):
         x = 5+i*40
-        children.extend([node("area", f"hotkey_{i}", x, 1, 38, 38, [trim("key")], area_kind="hotkey"),
-                         dict(img("slot.normal", x+3, 4, 32, 32, id=f"icon_{i}"), hidden=True),
-                         dict(label(f"name_{i}", x, 2, 38, 35, ""), hidden=True),
+        children.extend([trim("key", x, 1, id=f"icon_{i}"),
+                         node("area", f"hotkey_{i}", x, 1, 38, 38, area_kind="hotkey"),
                          label(f"count_{i}", x+2, 20, 34, 18, "", 10, align="right"),
-                         label(f"key_{i}", x+3, 1, 16, 16, str(i+1), 10, color=GOLD)])
-    return group("hotkeys", 335, 707, 354, 40, group("bar", 0, 0, 354, 40, *children))
+                         img("slot.normal", x+1, 2, 11, 13),
+                         label(f"key_{i}", x+1, 2, 11, 13, str(i+1), 10, color=GOLD, align="centre")])
+    return group("hotkeys", 335, 707, 354, 40, trim("page", 325, 1),
+                 group("bar", 0, 0, 354, 40, *children, label("page", 325, 0, 25, 40, "1", align="centre")))
 
 
 def count_dialog():

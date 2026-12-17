@@ -230,7 +230,9 @@ fill = true''')
         ('Merchant and inn','Pella buys goods at the west stall. Choose Other business if you see a quest list, then Buy or sell.|Enna stores spare items at the inn southeast of the square.'),
         ('Healer and smith','Look for Ves southwest of the tower to buy field dressings.|Orin repairs gear at the east forge. Leave two spaces in your pack for his fitted clothes. Press I for inventory.'),
         ('Two road loops','Both loops meet the north and south roads. Follow the spokes back to the bell tower.|Glasswater is west. The Crown Elm stands east. For Split Crown take the north road to the ridge.'),
-        ('Out in the fields','Choose one creature at a time. Check the ground after the fight and take the items in your journal.|Moths and skippers live near town. Crawlers and boars roam farther out. Look for rams and drakes beyond the outer loop.'),
+        ('Out in the fields','In Contracts, double-click an active hunt. Choose Details to see the camp on the map.'
+                             '|After a fight, right-click the ground bundle and choose Take all. Check your pack with I.'
+                             '|Moths and skippers live near town. Crawlers and boars roam farther out. Look for rams and drakes beyond the outer loop.'),
         ('Travelling together','At Nara on the northeast path, choose Other business from the quest list to reach the Party board.|Each traveller needs a pin and a clapper. Check your packs before returning to town. You can finish the story alone.'),
     ]
     for i,(title,body) in enumerate(pages,1):
@@ -355,10 +357,18 @@ fill = true''')
     goods = rows('items')
     for item in goods:
         i = item['id']
+        if i == 400:
+            item['description'] = text('dressing_help',
+                                       'Restores 9 HP. Wait 6 seconds between uses.'
+                                       '|Right-click in your pack to use.|Drag to a numbered slot for quick use.')
         if i in (410,415,416):
-            name,icon = {410:('Reed silk tuft','silk'),415:('Bell pin','pin'),
-                         416:('Dawn clapper','clapper')}[i]
-            item.update(name=text(icon,name),icon=f'ui/twinlight/{icon}.ktx2')
+            name,icon,task,where = {
+                410: ('Reed silk tuft','silk','Reed silk','Sen at the green cottage'),
+                415: ('Bell pin','pin','The broken ring','Nara at the northeast awning'),
+                416: ('Dawn clapper','clapper','First light','Lio at the bell tower'),
+            }[i]
+            item.update(name=text(icon,name),icon=f'ui/twinlight/{icon}.ktx2',
+                        description=text(icon+'_help',f'{task}|Give one to {where}.'))
         if 1316<=i<1332:
             # Two national cuts of each class fit. Both have the same stats.
             job,part = divmod(i-1316,4)
@@ -373,7 +383,7 @@ fill = true''')
     models.update(r['plug_model'] for r in rows('clan_cloaks') if r.get('plug_model'))
     # The kill and the dropped item are separate requirements. Give
     # each unillustrated kill its own display row, out of the loot pools.
-    targets = {301: 'skippers', 302: 'moths', 304: 'boars', 305: 'crawlers', 306: 'rams', 307: 'Hushback'}
+    targets = {301: 'skippers', 302: 'moths', 304: 'boars', 305: 'crawlers', 306: 'a ram', 307: 'Hushback'}
     for tid, name in targets.items():
         stock.append(dict(id=4000+tid, name=text(f'target{tid}',f'Defeat {name}'),
                           icon=f'ui/twinlight/targets/{tid}.ktx2', category='other'))
@@ -408,6 +418,8 @@ fill = true''')
     messages = read('strings/en/items.toml')
     messages.update({
         'items.loot.self':'Picked up {item} × {count}.',
+        'items.shop.bought':'Bought {count} × {item} for {price} copper.',
+        'items.shop.sold':'Sold {count} × {item} for {price} copper.',
         'items.loot.notice':'{taker} collected {item} × {count} for {receiver}.',
         'items.loot.notice_money':'{receiver} gained {count:int:grouped} copper.',
     })
@@ -439,7 +451,7 @@ fill = true''')
         302: 'Follow the blue pennants on the west road. Look for moths on the green north of the last pennant.',
         304: 'Look between the two loops southeast of Bellrest for the white pear blossoms.',
         305: 'Take the east road toward the Crown Elm. Cross the inner loop and look north of the road.',
-        306: 'Take the outer loop northwest. Look for the clearing above the bend, west of Split Crown.',
+        306: 'Take the north road. Turn west at the outer loop. Look uphill at the fork, west of Split Crown.',
         307: 'Follow the north road past both loops to the gap in the ridge at Split Crown.',
         308: 'Take the outer loop northeast and look for the clearing beyond the bend.',
     }
@@ -466,10 +478,10 @@ fill = true''')
         'Report to Tavi by the red pennants. Go west past the tower. Ask Sen about Reed silk at the green cottage north of the market.',
         'Give Sen one tuft at the green cottage north of the market. Speak to Sen again about Market day.',
         'Walk south from Sen to Pella’s stall. Hand in, then go east past the tower to Orin at the forge. Ask about A good fit.',
-        'Collect both pieces from Orin. Press I to equip them. Head north between the cottage and the flag. Ask Nara about Shell lesson.',
+        'Hand in to Orin. Press I and right-click each new piece. Head north between the cottage and the flag. Ask Nara about Shell lesson.',
         'Return to Nara at the northeast awning. Speak to Nara again and choose Orchard patrol.',
         'Report to Nara at the northeast awning. Ask Nara about Two by two. You can continue alone.',
-        'At Nara, choose Other business, then Party board. Hand in Two by two. Ask Nara about The broken ring.',
+        'Hand in alone or in a party. Ask Nara about The broken ring next. On that hunt, each traveller needs a bell pin.',
         'Take the bell pin to Nara at the northeast awning. Speak to Nara again and choose First light.',
         'Bring the clapper back to Lio at the bell tower in Bellrest. Hand in to hear the dawn bell and finish the Vale story.',
     ]
@@ -507,8 +519,8 @@ fill = true''')
            'Red to the tower, blue pennants west. Hunt two waxwing moths north of the road. Return to Tavi.',
            'Take the west road past the tower. Meet Sen by the green cottage north of the market and ask about Reed silk.',45,kills=(302,2))
     lesson('Reed silk',207,207,
-           'Head south to Pella, then west to the tall lantern. Turn south and defeat two reed skippers. Bring me one tuft to mend the rope.',
-           'Defeat two reed skippers south of the west lantern. Give Sen one tuft from a ground bundle.',
+           'Go south to Pella, then west to the tall lantern. Turn south and defeat two reed skippers. Right-click a ground bundle for one tuft.',
+           'Defeat two reed skippers south of the west lantern. Right-click a ground bundle. Give Sen one tuft.',
            'I can splice the rope with one tuft. Talk to me again about Market day before you head to Pella.',36,
            kills=(301,2),needs=[dict(kind='item',item=410,count=1,consume=True,source=301)])
     lesson('Market day',207,201,
@@ -518,7 +530,7 @@ fill = true''')
     lesson('A good fit',203,203,
            'Two brass buckles and a stitch of reed silk. Leave two spaces in your pack and try this suit on.',
            'Speak to Orin at the east forge to collect your fitted clothes.',
-           'Press I to equip both pieces. Head north between the cottage and the flag. Ask Nara about Shell lesson.',84)
+           'Press I to open your pack. Right-click each new piece. Head north between the cottage and the flag. Ask Nara about Shell lesson.',84)
     base = steps.pop()
     for job in range(4):
         for side in range(2):
@@ -528,7 +540,7 @@ fill = true''')
             steps.append(dict(base,variant=variant,classes=[job+1],nations=[side+1],
                               rewards=base['rewards']+parts))
     lesson('Shell lesson',217,217,
-           'Bellcaps have taken the east path. Press K to open your skills. Try one when a crawler turns to face you.',
+           'Bellcaps lurk north of the east road. Press K and drag a bright skill icon to a numbered slot below. Press that number to use it.',
            'Defeat three bellcap crawlers east of the inner loop, then report to Nara.',
            'There are hoofprints across those shell chips. Speak to me again about Orchard patrol.',62,kills=(305,3))
     lesson('Orchard patrol',217,217,
@@ -536,12 +548,12 @@ fill = true''')
            'Defeat three reedbank boars in the southeast orchard. Return to Nara.',
            'Bronze scraps in the mud! Hushback came through with the clapper. Ask me about Two by two.',150,kills=(304,3))
     lesson('Two by two',217,217,
-           'Try my Party board. Invite a friend and agree who takes the drops before you set out. You can go alone too.',
-           'At Nara, choose Other business, then Party board. Return to her and choose Two by two.',
+           'Press P for the Party board. Invite a friend and agree who takes the drops, or go solo. Talk to me again either way.',
+           'Press P for the Party board, or go solo. Speak to Nara and choose Two by two.',
            'Each traveller needs a bell pin. Ask me about The broken ring before you set out.',180)
     lesson('The broken ring',217,217,
-           'A ram snagged the bell ring on its horn. Take the outer road northwest to the rams above the bend.',
-           'Defeat a scree ram at the northwest bend. Bring its bell pin to Nara.',
+           'A ram snagged the ring on its horn. Take the north road. Turn west at the outer loop and look uphill at the next fork.',
+           'North road, then west at the outer loop. Defeat a ram above the fork. Bring its bell pin to Nara.',
            'The pin fits! Ask me about First light. Hushback guards the road between the two spires at Split Crown.',257,
            kills=(306,1),needs=[dict(kind='item',item=415,count=1,consume=True,source=306)])
     lesson('First light',217,205,

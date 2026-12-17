@@ -61,20 +61,26 @@ def build():
     z,x = np.mgrid[.5:512,.5:512]
     walk = land.shore(x,z) > 0
     close_band(walk,56)
+    # Keep the original scatter spacing around the orchard. Only
+    # objects that are placed should block the player's walk grid.
+    playable = walk.copy()
     objects = []
     # Leave room for the camera at the west market and beside Tavi.
     # Centre the two on the north side of the square on single trunk cells.
     young_pears = {(238,250): .49, (238,262): .47, (273,232): .5,
-                   (250.5,236.5): .49, (264.5,236.5): .38}
-    def add(name,x,z,scale=1,yaw=0,sink=0):
+                   (250.5,236.5): .49, (264.5,236.5): .38,
+                   # A shorter pear under the high camera at the orchard entrance.
+                   (345,320): .50}
+    def add(name,x,z,scale=1,yaw=0,sink=0,*,reserve_only=False):
         if name.startswith("blocking/lakewood/"):
             scale = young_pears.get((x,z),scale)
         a = math.radians(yaw)
         y = float(ground(x,z))-sink
         shape = f"obj/{name}.glb"
-        objects.append(dict(shape=shape,position=[round(x,4),round(y,4),round(z,4)],
-                            rotation=[0,round(math.sin(a/2),7),0,round(math.cos(a/2),7)],
-                            scale=[round(scale,4)]*3))
+        if not reserve_only:
+            objects.append(dict(shape=shape,position=[round(x,4),round(y,4),round(z,4)],
+                                rotation=[0,round(math.sin(a/2),7),0,round(math.cos(a/2),7)],
+                                scale=[round(scale,4)]*3))
         if name.startswith("decor/"):
             return
         lo,hi = hull(shape)
@@ -86,8 +92,11 @@ def build():
         # Only trunks on a corner need the extra reach to the cell edge.
         corner_tree = (x,z) in young_pears and x == int(x) and z == int(z)
         margin = .49 if name.endswith("pennant") or corner_tree else .25
-        walk[patch] &= ~((u>=lo[0]*scale-margin)&(u<=hi[0]*scale+margin)&
-                         (v>=lo[2]*scale-margin)&(v<=hi[2]*scale+margin))
+        clear = ~((u>=lo[0]*scale-margin)&(u<=hi[0]*scale+margin)&
+                  (v>=lo[2]*scale-margin)&(v<=hi[2]*scale+margin))
+        walk[patch] &= clear
+        if not reserve_only:
+            playable[patch] &= clear
 
     add("blocking/twinlight/dawn-bell",265,265)
     add("blocking/twinlight/crown-elm",419,232,3.1)
@@ -172,7 +181,13 @@ def build():
             name,scale,yaw = rng.choice(typ),rng.uniform(.76,1.4),rng.randrange(360)
             if name.startswith("blocking/") and z>394 and abs(x-286)<8+.12*(z-394):
                 continue
-            add(name,x,z,scale,yaw,.06)
+            # Leave a camera lane between the two northern pear rows
+            # at the Orchard patrol clearing. Reserve each footprint so
+            # later random placements elsewhere in the Vale stay fixed.
+            lane = 337<=x<=350 and 313<=z<=324
+            # The southeast view of the Bellcaps runs through this trunk.
+            lane |= (x,z)==(375,243)
+            add(name,x,z,scale,yaw,.06,reserve_only=lane and name.startswith("blocking/"))
     for z in range(130,384,2):
         for x in range(107,55,-1):
             if land.shore(x,z)<4:
@@ -228,7 +243,28 @@ def build():
     orchard.scatter(add,walk,pear,blooms,CAMPS)
     headlands.build(add,ground)
     verge(add,walk,blooms)
-    finish(objects,walk,soil)
+    bellcap_verge(add)
+    finish(objects,playable,soil)
+
+
+def bellcap_verge(add):
+    """Low oxeyes at the turn. Keep taller autumn stems on the flanks."""
+    rng = random.Random(SEED+63)
+    centres = [(344,249),(352,250),(356,247),(360,243),(363,237),
+               (376,248),(380,244),(380,237),(358,229),(381,224)]
+    low = ['meadow/oxeye-drift','wayside/gold-star','downland/chalk-star',
+           'wayside/goosefoot','downland/golden-mat']
+    spikes = ['seedheads/copper-rattle','seedheads/frost-grain',
+              'downland/goatsbeard','seedheads/salt-ears']
+    for i,(cx,cz) in enumerate(centres):
+        # The small clumps arc towards the camp along each bank.
+        for j in range(8):
+            dx = rng.uniform(-2.3,2.3)
+            x = cx+dx
+            z = cz+rng.uniform(-1.4,1.4)+(.4 if i<5 else -.4)*dx
+            name = low[0] if j==0 else rng.choice(low if j<6 else spikes)
+            scale = rng.uniform(1.05,1.55) if j<6 else rng.uniform(.68,1)
+            add('decor/'+name,x,z,scale,rng.randrange(360),.03)
 
 
 def verge(add, walk, blooms):

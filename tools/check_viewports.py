@@ -88,6 +88,13 @@ def check_contract_actions(root):
     middle = groups["group_middle"]
     assert middle["rect"][3] == groups["group_0"]["rect"][1]
     separate([(c["id"],c["rect"]) for c in middle["children"]], "contract headings")
+    for i in range(4):
+        row = {c["id"]:c for c in groups[f"group_{i}"]["children"]}
+        cells = [c for key,c in row.items() if "_needs_" in key]
+        assert len(cells) == 5
+        separate([(c["id"], c["rect"]) for c in cells], "contract objectives")
+        count = row[f"txt_needs_count_{i}"]
+        assert count["font"]["size"] >= row[f"txt_needs_first_{i}"]["font"]["size"]
     actions = {c["id"]:c for c in groups["group_bottom"]["children"] if c["kind"]=="button"}
     # NQP-044 swaps the journal actions for one or two dialogue choices.
     for modes in (("accept","giveup","close"), ("menu_0","close"), ("menu_0","menu_1")):

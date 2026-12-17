@@ -7,11 +7,6 @@ id = "hotkeys"
 rect = [335, 707, 689, 747]
 
 [[root.children]]
-kind = "window"
-id = "bar"
-rect = [0, 0, 354, 40]
-
-[[root.children.children]]
 kind = "image"
 id = ""
 rect = [325, 1, 350, 39]
@@ -19,51 +14,24 @@ role = 0
 texture = "ui/twinlight/field-trim.ktx2"
 uv = [260, 326, 285, 364]
 
+[[root.children]]
+kind = "window"
+id = "bar"
+rect = [0, 0, 354, 40]
+
 [[root.children.children]]
-kind = "text"
-id = "page"
-rect = [325, 0, 350, 40]
-font = { role = "ui", size = 12 }
-text = { literal = "1" }
-colour = 4294966254
-align = "centre"
-valign = "middle"
-single_line = true
+kind = "image"
+id = "icon_0"
+rect = [5, 1, 43, 39]
+role = 0
+texture = "ui/twinlight/field-trim.ktx2"
+uv = [214, 326, 252, 364]
 
 [[root.children.children]]
 kind = "area"
 id = "hotkey_0"
 rect = [5, 1, 43, 39]
 area_kind = "hotkey"
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 38, 38]
-role = 0
-texture = "ui/twinlight/field-trim.ktx2"
-uv = [214, 326, 252, 364]
-
-[[root.children.children]]
-kind = "image"
-id = "icon_0"
-rect = [8, 4, 40, 36]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [654, 214, 696, 256]
-hidden = true
-
-[[root.children.children]]
-kind = "text"
-id = "name_0"
-rect = [5, 2, 43, 37]
-font = { role = "ui", size = 12 }
-text = { literal = "" }
-colour = 4294966254
-align = "left"
-valign = "middle"
-single_line = true
-hidden = true
 
 [[root.children.children]]
 kind = "text"
@@ -77,50 +45,37 @@ valign = "middle"
 single_line = true
 
 [[root.children.children]]
+kind = "image"
+id = ""
+rect = [6, 2, 17, 15]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children.children]]
 kind = "text"
 id = "key_0"
-rect = [8, 1, 24, 17]
+rect = [6, 2, 17, 15]
 font = { role = "ui", size = 10 }
 text = { literal = "1" }
 colour = 4294956683
-align = "left"
+align = "centre"
 valign = "middle"
 single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = "icon_1"
+rect = [45, 1, 83, 39]
+role = 0
+texture = "ui/twinlight/field-trim.ktx2"
+uv = [214, 326, 252, 364]
 
 [[root.children.children]]
 kind = "area"
 id = "hotkey_1"
 rect = [45, 1, 83, 39]
 area_kind = "hotkey"
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 38, 38]
-role = 0
-texture = "ui/twinlight/field-trim.ktx2"
-uv = [214, 326, 252, 364]
-
-[[root.children.children]]
-kind = "image"
-id = "icon_1"
-rect = [48, 4, 80, 36]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [654, 214, 696, 256]
-hidden = true
-
-[[root.children.children]]
-kind = "text"
-id = "name_1"
-rect = [45, 2, 83, 37]
-font = { role = "ui", size = 12 }
-text = { literal = "" }
-colour = 4294966254
-align = "left"
-valign = "middle"
-single_line = true
-hidden = true
 
 [[root.children.children]]
 kind = "text"
@@ -134,50 +89,37 @@ valign = "middle"
 single_line = true
 
 [[root.children.children]]
+kind = "image"
+id = ""
+rect = [46, 2, 57, 15]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children.children]]
 kind = "text"
 id = "key_1"
-rect = [48, 1, 64, 17]
+rect = [46, 2, 57, 15]
 font = { role = "ui", size = 10 }
 text = { literal = "2" }
 colour = 4294956683
-align = "left"
+align = "centre"
 valign = "middle"
 single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = "icon_2"
+rect = [85, 1, 123, 39]
+role = 0
+texture = "ui/twinlight/field-trim.ktx2"
+uv = [214, 326, 252, 364]
 
 [[root.children.children]]
 kind = "area"
 id = "hotkey_2"
 rect = [85, 1, 123, 39]
 area_kind = "hotkey"
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 38, 38]
-role = 0
-texture = "ui/twinlight/field-trim.ktx2"
-uv = [214, 326, 252, 364]
-
-[[root.children.children]]
-kind = "image"
-id = "icon_2"
-rect = [88, 4, 120, 36]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [654, 214, 696, 256]
-hidden = true
-
-[[root.children.children]]
-kind = "text"
-id = "name_2"
-rect = [85, 2, 123, 37]
-font = { role = "ui", size = 12 }
-text = { literal = "" }
-colour = 4294966254
-align = "left"
-valign = "middle"
-single_line = true
-hidden = true
 
 [[root.children.children]]
 kind = "text"
@@ -191,50 +133,37 @@ valign = "middle"
 single_line = true
 
 [[root.children.children]]
+kind = "image"
+id = ""
+rect = [86, 2, 97, 15]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children.children]]
 kind = "text"
 id = "key_2"
-rect = [88, 1, 104, 17]
+rect = [86, 2, 97, 15]
 font = { role = "ui", size = 10 }
 text = { literal = "3" }
 colour = 4294956683
-align = "left"
+align = "centre"
 valign = "middle"
 single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = "icon_3"
+rect = [125, 1, 163, 39]
+role = 0
+texture = "ui/twinlight/field-trim.ktx2"
+uv = [214, 326, 252, 364]
 
 [[root.children.children]]
 kind = "area"
 id = "hotkey_3"
 rect = [125, 1, 163, 39]
 area_kind = "hotkey"
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 38, 38]
-role = 0
-texture = "ui/twinlight/field-trim.ktx2"
-uv = [214, 326, 252, 364]
-
-[[root.children.children]]
-kind = "image"
-id = "icon_3"
-rect = [128, 4, 160, 36]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [654, 214, 696, 256]
-hidden = true
-
-[[root.children.children]]
-kind = "text"
-id = "name_3"
-rect = [125, 2, 163, 37]
-font = { role = "ui", size = 12 }
-text = { literal = "" }
-colour = 4294966254
-align = "left"
-valign = "middle"
-single_line = true
-hidden = true
 
 [[root.children.children]]
 kind = "text"
@@ -248,50 +177,37 @@ valign = "middle"
 single_line = true
 
 [[root.children.children]]
+kind = "image"
+id = ""
+rect = [126, 2, 137, 15]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children.children]]
 kind = "text"
 id = "key_3"
-rect = [128, 1, 144, 17]
+rect = [126, 2, 137, 15]
 font = { role = "ui", size = 10 }
 text = { literal = "4" }
 colour = 4294956683
-align = "left"
+align = "centre"
 valign = "middle"
 single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = "icon_4"
+rect = [165, 1, 203, 39]
+role = 0
+texture = "ui/twinlight/field-trim.ktx2"
+uv = [214, 326, 252, 364]
 
 [[root.children.children]]
 kind = "area"
 id = "hotkey_4"
 rect = [165, 1, 203, 39]
 area_kind = "hotkey"
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 38, 38]
-role = 0
-texture = "ui/twinlight/field-trim.ktx2"
-uv = [214, 326, 252, 364]
-
-[[root.children.children]]
-kind = "image"
-id = "icon_4"
-rect = [168, 4, 200, 36]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [654, 214, 696, 256]
-hidden = true
-
-[[root.children.children]]
-kind = "text"
-id = "name_4"
-rect = [165, 2, 203, 37]
-font = { role = "ui", size = 12 }
-text = { literal = "" }
-colour = 4294966254
-align = "left"
-valign = "middle"
-single_line = true
-hidden = true
 
 [[root.children.children]]
 kind = "text"
@@ -305,50 +221,37 @@ valign = "middle"
 single_line = true
 
 [[root.children.children]]
+kind = "image"
+id = ""
+rect = [166, 2, 177, 15]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children.children]]
 kind = "text"
 id = "key_4"
-rect = [168, 1, 184, 17]
+rect = [166, 2, 177, 15]
 font = { role = "ui", size = 10 }
 text = { literal = "5" }
 colour = 4294956683
-align = "left"
+align = "centre"
 valign = "middle"
 single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = "icon_5"
+rect = [205, 1, 243, 39]
+role = 0
+texture = "ui/twinlight/field-trim.ktx2"
+uv = [214, 326, 252, 364]
 
 [[root.children.children]]
 kind = "area"
 id = "hotkey_5"
 rect = [205, 1, 243, 39]
 area_kind = "hotkey"
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 38, 38]
-role = 0
-texture = "ui/twinlight/field-trim.ktx2"
-uv = [214, 326, 252, 364]
-
-[[root.children.children]]
-kind = "image"
-id = "icon_5"
-rect = [208, 4, 240, 36]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [654, 214, 696, 256]
-hidden = true
-
-[[root.children.children]]
-kind = "text"
-id = "name_5"
-rect = [205, 2, 243, 37]
-font = { role = "ui", size = 12 }
-text = { literal = "" }
-colour = 4294966254
-align = "left"
-valign = "middle"
-single_line = true
-hidden = true
 
 [[root.children.children]]
 kind = "text"
@@ -362,50 +265,37 @@ valign = "middle"
 single_line = true
 
 [[root.children.children]]
+kind = "image"
+id = ""
+rect = [206, 2, 217, 15]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children.children]]
 kind = "text"
 id = "key_5"
-rect = [208, 1, 224, 17]
+rect = [206, 2, 217, 15]
 font = { role = "ui", size = 10 }
 text = { literal = "6" }
 colour = 4294956683
-align = "left"
+align = "centre"
 valign = "middle"
 single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = "icon_6"
+rect = [245, 1, 283, 39]
+role = 0
+texture = "ui/twinlight/field-trim.ktx2"
+uv = [214, 326, 252, 364]
 
 [[root.children.children]]
 kind = "area"
 id = "hotkey_6"
 rect = [245, 1, 283, 39]
 area_kind = "hotkey"
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 38, 38]
-role = 0
-texture = "ui/twinlight/field-trim.ktx2"
-uv = [214, 326, 252, 364]
-
-[[root.children.children]]
-kind = "image"
-id = "icon_6"
-rect = [248, 4, 280, 36]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [654, 214, 696, 256]
-hidden = true
-
-[[root.children.children]]
-kind = "text"
-id = "name_6"
-rect = [245, 2, 283, 37]
-font = { role = "ui", size = 12 }
-text = { literal = "" }
-colour = 4294966254
-align = "left"
-valign = "middle"
-single_line = true
-hidden = true
 
 [[root.children.children]]
 kind = "text"
@@ -419,50 +309,37 @@ valign = "middle"
 single_line = true
 
 [[root.children.children]]
+kind = "image"
+id = ""
+rect = [246, 2, 257, 15]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children.children]]
 kind = "text"
 id = "key_6"
-rect = [248, 1, 264, 17]
+rect = [246, 2, 257, 15]
 font = { role = "ui", size = 10 }
 text = { literal = "7" }
 colour = 4294956683
-align = "left"
+align = "centre"
 valign = "middle"
 single_line = true
+
+[[root.children.children]]
+kind = "image"
+id = "icon_7"
+rect = [285, 1, 323, 39]
+role = 0
+texture = "ui/twinlight/field-trim.ktx2"
+uv = [214, 326, 252, 364]
 
 [[root.children.children]]
 kind = "area"
 id = "hotkey_7"
 rect = [285, 1, 323, 39]
 area_kind = "hotkey"
-
-[[root.children.children.children]]
-kind = "image"
-id = ""
-rect = [0, 0, 38, 38]
-role = 0
-texture = "ui/twinlight/field-trim.ktx2"
-uv = [214, 326, 252, 364]
-
-[[root.children.children]]
-kind = "image"
-id = "icon_7"
-rect = [288, 4, 320, 36]
-role = 0
-texture = "ui/skin/night-brass.ktx2"
-uv = [654, 214, 696, 256]
-hidden = true
-
-[[root.children.children]]
-kind = "text"
-id = "name_7"
-rect = [285, 2, 323, 37]
-font = { role = "ui", size = 12 }
-text = { literal = "" }
-colour = 4294966254
-align = "left"
-valign = "middle"
-single_line = true
-hidden = true
 
 [[root.children.children]]
 kind = "text"
@@ -476,12 +353,31 @@ valign = "middle"
 single_line = true
 
 [[root.children.children]]
+kind = "image"
+id = ""
+rect = [286, 2, 297, 15]
+role = 0
+texture = "ui/skin/night-brass.ktx2"
+uv = [654, 214, 696, 256]
+
+[[root.children.children]]
 kind = "text"
 id = "key_7"
-rect = [288, 1, 304, 17]
+rect = [286, 2, 297, 15]
 font = { role = "ui", size = 10 }
 text = { literal = "8" }
 colour = 4294956683
-align = "left"
+align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children.children]]
+kind = "text"
+id = "page"
+rect = [325, 0, 350, 40]
+font = { role = "ui", size = 12 }
+text = { literal = "1" }
+colour = 4294966254
+align = "centre"
 valign = "middle"
 single_line = true

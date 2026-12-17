@@ -1,4 +1,4 @@
-"""Three hand-drawn inventory silhouettes and the return of Bellrest's bell."""
+"""Inventory silhouettes, the skill journal lock and the return of Bellrest's bell."""
 from pathlib import Path
 import sys
 
@@ -13,7 +13,7 @@ from soundscape import loop, PACKAGE, RATE, TAU
 def tokens():
     # Draw at eight times the inventory size for smooth thread and metal edges.
     folder = PACKAGE/'ui/twinlight'
-    for item in ('silk','pin','clapper'):
+    for item in ('silk','pin','clapper','unlearned'):
         image = Image.new('RGBA',(256,256))
         brush = ImageDraw.Draw(image)
         def coords(values):
@@ -44,6 +44,19 @@ def tokens():
             line([14,10,16,6,20,4],light,1.5)
             line([6,21,11,26],dark,3.8)
             line([6,21,11,26],gold,2.2)
+        elif item=='unlearned':
+            # The journal supplies the navy slot. Keep a clear margin
+            # around the shackle so the bottom of the slot shows through.
+            ink = '#141a26'
+            oval([8,3,24,20],'#aac6c9',ink,1.3)
+            oval([11.5,6.5,20.5,17],(0,0,0,0),ink,1)
+            line([10,10,11,7,14,5],'#fff3ce',1.2)
+            shape([5,12,27,12,27,25,23,29,9,29,5,25],ink)
+            shape([6.5,13.5,25.5,13.5,25.5,24,22,27.5,10,27.5,6.5,24],'#a16234')
+            shape([7,14,25,14,23,23,21,25,10,25,7,23],'#d7a354')
+            line([7.5,22,7.5,15,24,15],'#ffe19c',1.3)
+            oval([13.4,16.5,18.6,21.5],ink)
+            shape([15,19,17,19,18.4,24,13.6,24],ink)
         else:
             oval([11,1,21,11],gold,dark,1.2)
             oval([14,4,18,8],dark)

@@ -97,11 +97,22 @@ single_line = true
 [[root.children]]
 kind = "text"
 id = ""
-rect = [31, 60, 423, 86]
+rect = [31, 60, 189, 86]
 font = { role = "ui", size = 14 }
 text = { literal = "Your pack" }
 colour = 4294956683
 align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = ""
+rect = [197, 60, 429, 86]
+font = { role = "ui", size = 14 }
+text = { literal = "Drag here to buy" }
+colour = 4290630879
+align = "right"
 valign = "middle"
 single_line = true
 
@@ -976,11 +987,22 @@ single_line = true
 [[root.children]]
 kind = "text"
 id = ""
-rect = [461, 60, 755, 86]
+rect = [461, 60, 521, 86]
 font = { role = "ui", size = 14 }
-text = { literal = "Merchant stock" }
+text = { literal = "Stock" }
 colour = 4294956683
 align = "left"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "text"
+id = ""
+rect = [529, 60, 761, 86]
+font = { role = "ui", size = 14 }
+text = { literal = "Drag here to sell to Pella" }
+colour = 4290630879
+align = "right"
 valign = "middle"
 single_line = true
 

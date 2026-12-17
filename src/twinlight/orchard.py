@@ -28,7 +28,9 @@ def coping(mesh,seed):
 
 
 def light(mesh,cloth):
-    mesh.box(0,-.3,0,.87,1.55,.87,LIME)
+    # Keep the bright square above the star. Even at a distance, the
+    # masonry below the banner picks up the blue-green of the roof.
+    mesh.box(0,-.3,0,.87,1.55,.87,TILE)
     mesh.box(0,1.23,0,.4,2.6,.4,TIMBER)
     mesh.box(0,3.5,0,.8,1,.8,GLOW)
     mesh.loft([(4.5,0,0,.93,.93),(5.16,0,0,.16,.16)],8,TILE)
@@ -41,6 +43,11 @@ def light(mesh,cloth):
         for z in (-.41,.41):
             mesh.box(x,3.43,z,.08,1.1,.08,TIMBER)
     mesh.loft([(5.09,0,0,.1,.1),(5.23,0,0,.21,.21),(5.56,0,0,.02,.02)],8,GILT)
+    # Step out below the lower brass band and inset the timber socket.
+    mesh.box(0,-.27,0,.99,.44,.99,SHADE)
+    for y in (.30,1.05):
+        mesh.box(0,y,0,.94,.09,.94,SHADE)
+    mesh.box(0,1.27,0,.61,.13,.61,SHADE)
     yield
 
 
