@@ -3,9 +3,10 @@ from PIL import Image, ImageDraw
 import numpy as np
 
 from building_paint import HERE, SIZE, cottage_atlas, image
+from cottage_sign import roundel, signed_cottage
 from land import P
 from shapes import STONE, export
-from village import VillageSurface, cottage
+from village import VillageSurface
 
 
 def cross_stitch(panel):
@@ -29,6 +30,25 @@ def cross_stitch(panel):
                            point(x+direction*10, 212)], '#ffd078')
 
 
+def reed_silk():
+    # As on the silk in the pack, bind five white heads with red thread.
+    # Fan them out so the gaps stay green from the market path.
+    panel = roundel('#123720', '#89cc5c', '#194c2b')
+    brush = ImageDraw.Draw(panel)
+    for x, y in [(137, 164), (375, 164), (190, 120), (322, 120), (256, 87)]:
+        stem = [(256+(x-256)//7, 399), ((x+256)//2, 296), (x, y+87)]
+        brush.line(stem, '#442415', 25)
+        brush.line(stem, '#ffcd60', 15)
+        brush.ellipse((x-28,y,x+28,y+129), '#fff6be', '#352723', 6)
+        brush.ellipse((x-16,y+11,x+5,y+95), '#ffffff')
+        brush.arc((x-18,y+11,x+18,y+115), -20, 92, '#e2a445', 9)
+    knot = [(195, 306), (253, 330), (317, 306)]
+    brush.line(knot, '#401e21', 49, joint='curve')
+    brush.line(knot, '#f35129', 33, joint='curve')
+    brush.line([(195, 296), (253, 320), (317, 296)], '#ffc05e', 8)
+    return panel
+
+
 def build():
     dest = P / 'obj/blocking/reeds'
     dest.mkdir(exist_ok=True)
@@ -45,7 +65,8 @@ def build():
             atlas.paste(wash, (x,y))
     roof = np.asarray(atlas.crop((3*SIZE,0,4*SIZE,SIZE)), dtype=float)
     atlas.paste(image(roof*[.68, 1.08, .60]), (3*SIZE,0))
+    atlas.paste(reed_silk(), (3*SIZE,3*SIZE))
     atlas.resize((1024,1024), Image.Resampling.LANCZOS).save(dest/'limewash.png')
-    export('reeds','sen-cottage',cottage,
+    export('reeds','sen-cottage',signed_cottage,
            lambda m:m.box(0,-.28,0,5.11,3.7,4.13,STONE),
            'obj/blocking/reeds/limewash.ktx2',VillageSurface(2))

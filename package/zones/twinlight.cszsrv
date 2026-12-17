@@ -107,12 +107,12 @@ respawn=22
 
 [[spawn]]
 template=302
-area={rect=[303,269,315,281]}
+area={rect=[307,267,319,279]}
 placement="random"
 count=4
 heading="random"
 move="wander"
-confine=[301,267,317,283]
+confine=[305,265,321,281]
 respawn=22
 
 [[spawn]]

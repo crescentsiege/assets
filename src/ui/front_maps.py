@@ -61,22 +61,20 @@ def vale_key():
         ('Glasswater', 'West road', (120,498,21)),
         ('Crown Elm', 'East road', (838,464,20)),
         ('Split Crown', 'North road', (512,206,20)),
-        ('Residents', 'Point for a name', None),
         ('Red pennants', 'Tavi · one light', (0,0,64,64)),
         ('Blue pennants', 'Moths · two lights', (64,0,128,64)),
         ('Green cottage', 'Sen · west market', (428,458,16)),
         ('East forge', 'Orin · east road', (600,552,16)),
         ('Scout’s awning', 'Nara · northeast', (612,422,16)),
         ('Field dressings', 'Ves · southwest', (438,582,16)),
+        ('Store items', 'Enna · southeast', (580,586,16)),
         ('Turn lamps', 'West and north', (499,414,15)),
     ]
     rows = [label("",0,0,176,30,"Map key",15,"title",GOLD,align="centre"),
             img("separator",6,31,164,6)]
     for i,(name,hint,symbol) in enumerate(entries):
         top = 37+i*33
-        if symbol is None:
-            mark = node("image","",13,top+8,16,16,texture="ui/twinlight/resident.ktx2",uv=[0,0,16,16])
-        elif len(symbol) == 4:
+        if len(symbol) == 4:
             mark = node("image","",6,top+1,30,30,
                         texture="ui/twinlight/pennants.ktx2",uv=list(symbol))
         else:
@@ -131,6 +129,8 @@ def world_map():
     return group("world_map",157,92,710,577,panel("frame",0,0,710,577,37),
                  label("txt_page",48,9,550,34,"",21,"title",GOLD),control("btn_close",654,9,43,30,"×"),
                  world,field,*pages,area("area_notes",20,56,size,size),vale_key(),totals(517,332,160),
+                 node("image","",35,546,16,16,texture="ui/twinlight/resident.ktx2",uv=[0,0,16,16]),
+                 label("",59,540,434,28,"Point at a dot for a name. Choose Find to mark a location.",11),
                  control("btn_page_list",506,56,92,32,"Charts"),control("btn_finder",603,56,92,32,"Find"),
                  label("txt_finder",508,89,185,26,"",11,align="centre"),
                  listing,finder,notes_tip(),editor,kind,message)

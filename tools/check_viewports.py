@@ -181,16 +181,18 @@ def check_journal(root, roles):
     quests = {q["id"]: q for q in read(PACKAGE / "tables/quests.toml")["row"]}
     for step in read(PACKAGE / "tables/quest_steps.toml")["row"]:
         quest = quests[step["quest"]]
+        # At the counter the whole hand-in replaces the journal excerpt.
+        # Allow for the 33 px spacing between baselines at size 14.
+        ready = strings[step["text_ready"]]
+        check_wrapped(label, roles, ready, step["text_ready"], word_margin=True, line_gap=6)
         if not step.get("kills"):
             # Travel and service contracts are ready on acceptance.
             # Fit the current task and next turn beneath the description,
             # and the whole hand-in when talking to the recipient.
-            ready = strings[step["text_ready"]]
             lines = ready.split("<br>")
             assert len(lines) >= 2
             page = "<br>".join([strings[quest["description"]], *lines[:2]])
             check_wrapped(label, roles, page, quest["title"], word_margin=True)
-            check_wrapped(label, roles, ready, step["text_ready"], word_margin=True)
             continue
         description = strings[quest["description"]]
         assert not any(br in description for br in ("|", "<br>", "\n"))

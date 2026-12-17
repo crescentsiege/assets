@@ -1,4 +1,4 @@
-"""Bellwater cottages, indigo market awning and the village well."""
+"""Bellwater cottages, market awnings and the village well."""
 from math import sin,cos,pi
 from PIL import Image
 from shapes import *
@@ -162,11 +162,53 @@ def market_awning(m):
         hem((x,-1.84),(x,1.84))
 
 
-def market(m):
+def saffron_awning(m):
+    # From the tower the stalls flank opposite roads. Reserve indigo
+    # and the pointed hem for Pella. Round each bay of the east awning.
+    saffron, linen, green = 7, 0, 15
+
+    def panel(points,slot):
+        # Sample the pane, whitewash and dark leaf on the village sheet.
+        x,y,w,h = {saffron:(.39,.61,.028,.04), linen:(.63,.43,.13,.19),
+                   green:(.57,.57,.054,.075)}[slot]
+        corners = [(0,1),(1,1),(.5,0)] if len(points)==3 else [(0,1),(1,1),(1,0),(0,0)]
+        uv = [(x+u*w,y+v*h) for u,v in corners]
+        m.simple_face(points,slot,uv)
+        m.simple_face(points[::-1],slot,uv[::-1])
+
+    def scallop(a,b,colour):
+        def at(t,h):
+            return (a[0]+t*(b[0]-a[0]), h, a[2]+t*(b[2]-a[2]))
+
+        # The dark facing follows the curve on both sides of the cloth.
+        for i in range(4):
+            u,v = i/4,(i+1)/4
+            left,right = (2.41-.18*sin(t*pi) for t in (u,v))
+            panel([at(u,left),at(v,right),at(v,2.65),at(u,2.65)],colour)
+            panel([at(u,left-.06),at(v,right-.06),at(v,right),at(u,left)],green)
+
+    for sign in (-1,1):
+        z = sign*1.84
+        for i in range(7):
+            x0,x1 = (-2.68+5.36*j/7 for j in (i,i+1))
+            a,b = (x0,2.65,z),(x1,2.65,z)
+            colour = linen if i%2 else saffron
+            panel([a,b,(x1,3.72,0),(x0,3.72,0)],colour)
+            scallop(a,b,colour)
+        x = sign*2.68
+        for i in range(3):
+            z0,z1 = (-1.84+3.68*j/3 for j in (i,i+1))
+            a,b = (x,2.65,z0),(x,2.65,z1)
+            colour = linen if i%2 else saffron
+            panel([a,b,(x,3.72,0)],colour)
+            scallop(a,b,colour)
+
+
+def market(m,awning=market_awning):
     for x in (-2.3,2.3):
         for z in (-1.45,1.45):
             m.box(x,-.22,z,.15,3.06,.15,WOOD)
-    market_awning(m)
+    awning(m)
     yield
     # A ridgepole and two trestles carry the cloth between the posts.
     m.box(0,3.54,0,5.28,.13,.15,WOOD)
@@ -221,5 +263,7 @@ def build():
             for z in (-1.45,1.45):m.box(x,-.22,z,.15,3.28,.15,WOOD)
         m.box(0,0,.58,3.94,1.0,1.07,WOOD)
     export("village","dyers-stall",market,market_hull,BUILDING_ATLAS,VillageSurface(1))
+    export("village","saffron-stall",lambda m:market(m,saffron_awning),market_hull,
+           BUILDING_ATLAS,VillageSurface(1))
     export("village","covered-well",well,lambda m:m.loft([(-.12,0,0,1,1),(.98,0,0,1,1)],12,STONE),BUILDING_ATLAS,VillageSurface(2))
 if __name__=="__main__": build()

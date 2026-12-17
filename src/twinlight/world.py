@@ -26,7 +26,7 @@ RESIDENTS = {
     207: ("Sen", "Gatherer", 224, 239), 217: ("Nara", "Scout", 293, 222),
 }
 CAMPS = {
-    302: [(198,238),(279,205),(306,231),(309,275)],
+    302: [(198,238),(279,205),(306,231),(313,273)],
     301: [(201,280),(157,231),(311,329),(226,204)],
     305: [(150,282),(160,209),(370,229),(185,326)],
     304: [(339,335),(304,357),(195,174),(163,302)],
@@ -105,18 +105,21 @@ def build():
     # Each counter faces its lane. Keep the bell, the well and all three
     # character selection marks clear of the spokes.
     for name,x,z,yaw in [
-        ("village/covered-well",246,264,20), ("village/dyers-stall",218,249,38),
+        ("village/covered-well",246,264,20), ("village/dyers-stall",218,249,54),
         ("stillmere/forge",296,272,180), ("stillmere/bank",283,286,-142),
         ("dressings/ves-cottage",226,284,141), ("reeds/sen-cottage",218,233,38),
         ("village/slate-cottage",283,230,-35), ("stillmere/awning",303,214,-50),
         ("stillmere-streets/bread-canopy",233,247,60), ("stillmere-streets/fruit-twins",235,233,45),
-        ("stillmere-streets/blue-kiosk",267,233,-45), ("stillmere-streets/tea-gables",281,269,-130),
+        ("stillmere-streets/blue-kiosk",267,233,-45), ("stillmere-streets/tea-gables",285,272,-130),
         ("village/green-cottage",241,227,27), ("village/ridge-cottage",269,220,-22),
         ("village/slate-cottage",236,267,130), ("village/green-cottage",269,293,-145),
         ("village/ridge-cottage",293,244,-68), ("village/slate-cottage",219,269,110),
-        ("stillmere-streets/bale-stall",248,232,15), ("village/dyers-stall",278,250,-60),
+        ("stillmere-streets/bale-stall",248,232,15), ("village/saffron-stall",274.75,248.75,-90),
     ]:
         add("blocking/"+name,x,z,1,yaw)
+    # Keep the camera sweep free of tall grass. Reserving this patch
+    # for planting also keeps the seed sequence along the other lanes.
+    add("blocking/village/saffron-stall",278,250,1,-60,reserve_only=True)
     for x,z in [(266,251),(272,246),(277,241),(283,236)]:
         add("blocking/twinlight/pennant",x,z,1,-24)
     for x,z in [(250,211),(262,303),(300,251)]:
@@ -125,10 +128,11 @@ def build():
         add("blocking/twinlight/west-pennant",x,z,1,64)
     pear = ['blocking/lakewood/'+k for k in ('fan-pear','late-bloom','white-crook','foam-tree',
                                                'arched-bough','snow-flower','lantern-pear')]
+    # Frame the lane to Enna between the tea stall and the south pear.
     # Keep the red star in sight from Orin and the east approach.
     # The pear beside the tea stall stands south of that sightline.
     for x,z in [(238,250),(250.5,236.5),(264.5,236.5),(275,268),(238,262),(239,279),
-                (269,282),(231,228),(288,268),(269,230),(214,244),(286,251)]:
+                (262,283),(231,228),(288,268),(269,230),(214,244),(289.5,246.5)]:
         name,scale,yaw = rng.choice(pear),rng.uniform(.8,1.2),rng.randrange(360)
         add(name,x,z,scale,yaw)
     fir = ["blocking/woodlot/"+k for k in FIR]+['blocking/forest/silver-fir']
@@ -422,6 +426,20 @@ def forge_on_chart(d, x, z):
     d.polygon([(x-6,z+9),(x,z+5),(x+5,z+5),(x+11,z+9)], iron)
 
 
+def inn_on_chart(d, x, z):
+    # Enlarge the teeth and the opening of the bow for the 480 px map.
+    ink, plum, gold, light = '#112536', '#621945', '#ffbe44', '#fff1b4'
+    for r, colour in [(15,ink),(13,plum)]:
+        d.rounded_rectangle((x-r,z-r+3,x+r,z+r-3), 5, colour)
+    d.rectangle((x-4,z-2,x+10,z+1), gold)
+    for u in (x+3,x+8):
+        d.rectangle((u,z+1,u+2,z+6), gold)
+    d.ellipse((x-11,z-6,x+1,z+6), gold)
+    d.ellipse((x-8,z-3,x-2,z+3), plum)
+    d.line((x,z-2,x+10,z-2), light, 2)
+    d.arc((x-10,z-5,x,z+5), 190, 300, light, 2)
+
+
 def dressing_on_chart(d, x, z):
     # Keep the round board and the open end of the linen roll legible
     # at the 480 px chart scale. The key samples the same mark.
@@ -549,6 +567,10 @@ def minimap(soil,objects):
     clinic, = (o for o in objects if o['shape'].endswith('/ves-cottage.glb'))
     x,_,z = clinic['position']
     dressing_on_chart(d, round(2*x)-14, round(2*z)+14)
+    # Keep the storage key southeast of Enna, away from the hover text.
+    inn, = (o for o in objects if o['shape'].endswith('/bank.glb'))
+    x,_,z = inn['position']
+    inn_on_chart(d, round(2*x)+14, round(2*z)+14)
     x,_,z = awning['position']
     awning_on_chart(d, round(2*x)+6, round(2*z)-6)
     (P/"ui/twinlight").mkdir(exist_ok=True)

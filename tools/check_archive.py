@@ -33,6 +33,10 @@ def live_only(directory, names):
         "hushback","dawn.csevt","vale.toml","choices","portraits.toml")(directory,names)
     if Path(directory) == ROOT/"package/obj/blocking":
         skip.update(("reeds", "dressings"))
+    if Path(directory) == ROOT/"package/obj/blocking/stillmere":
+        skip.add("inn.png")
+    if Path(directory) == ROOT/"package/obj/blocking/village":
+        skip.add("saffron-stall.glb")
     return skip
 
 

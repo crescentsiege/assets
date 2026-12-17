@@ -25,7 +25,7 @@ scale=[1, 1, 1]
 [[objects]]
 shape="obj/blocking/village/dyers-stall.glb"
 position=[218, 12.0, 249]
-rotation=[0, 0.3255682, 0, 0.9455186]
+rotation=[0, 0.4539905, 0, 0.8910065]
 scale=[1, 1, 1]
 
 [[objects]]
@@ -84,7 +84,7 @@ scale=[1, 1, 1]
 
 [[objects]]
 shape="obj/blocking/stillmere-streets/tea-gables.glb"
-position=[281, 12.0, 269]
+position=[285, 12.0, 272]
 rotation=[0, -0.9063078, 0, 0.4226183]
 scale=[1, 1, 1]
 
@@ -131,9 +131,9 @@ rotation=[0, 0.1305262, 0, 0.9914449]
 scale=[1, 1, 1]
 
 [[objects]]
-shape="obj/blocking/village/dyers-stall.glb"
-position=[278, 12.0, 250]
-rotation=[0, -0.5, 0, 0.8660254]
+shape="obj/blocking/village/saffron-stall.glb"
+position=[274.75, 12.0, 248.75]
+rotation=[0, -0.7071068, 0, 0.7071068]
 scale=[1, 1, 1]
 
 [[objects]]
@@ -240,7 +240,7 @@ scale=[1.1573, 1.1573, 1.1573]
 
 [[objects]]
 shape="obj/blocking/lakewood/white-crook.glb"
-position=[269, 12.0, 282]
+position=[262, 12.0, 283]
 rotation=[0, 0.66262, 0, -0.7489557]
 scale=[0.9241, 0.9241, 0.9241]
 
@@ -270,7 +270,7 @@ scale=[1.1814, 1.1814, 1.1814]
 
 [[objects]]
 shape="obj/blocking/lakewood/foam-tree.glb"
-position=[286, 12.0, 251]
+position=[289.5, 12.0, 246.5]
 rotation=[0, 0.0958458, 0, 0.9953962]
 scale=[0.8314, 0.8314, 0.8314]
 
@@ -10769,22 +10769,10 @@ rotation=[0, 0.3502074, 0, 0.9366722]
 scale=[1.4043, 1.4043, 1.4043]
 
 [[objects]]
-shape="obj/decor/thickets/ground-rose.glb"
-position=[326.0, 11.9342, 263.4]
-rotation=[0, 0.8241262, 0, 0.5664062]
-scale=[1.4589, 1.4589, 1.4589]
-
-[[objects]]
 shape="obj/decor/banks/crown-fern.glb"
 position=[330.1984, 11.9291, 262.7063]
 rotation=[0, 0.0087265, 0, 0.9999619]
 scale=[1.2903, 1.2903, 1.2903]
-
-[[objects]]
-shape="obj/decor/banks/sun-cups.glb"
-position=[328.3634, 11.936, 262.7311]
-rotation=[0, 0.7716246, 0, -0.6360782]
-scale=[1.0065, 1.0065, 1.0065]
 
 [[objects]]
 shape="obj/blocking/twinlight/lake-light.glb"

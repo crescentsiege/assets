@@ -231,8 +231,12 @@ fill = true''')
                        '|Follow red back to the tower, then blue west. Turn right at the last blue pennant. Defeat two moths and return to Tavi.'
                        '|After reporting, go west past the tower. Turn north at Pella’s stall. Ask Sen at the green cottage about Reed silk.'
                        '|Press M and choose Find. Click a name to mark it on the map. Point at a pale dot to see a name.'),
-        ('Merchant and inn','Pella buys goods at the west stall. Choose Other business if you see a quest list, then Buy or sell.|Enna stores spare items at the inn southeast of the square.'),
-        ('Healer and smith','Look for Ves southwest of the tower to buy field dressings.|Orin repairs gear at the east forge. Leave two spaces in your pack for his fitted clothes. Press I for inventory.'),
+        ('Merchant and inn','Take the west road to Pella’s indigo stall. Right-click Pella and choose Buy or sell. If you see a quest list, choose Other business first.'
+                            '|To store spare items, go southeast from the bell tower. Look for the gold key over the inn doors.'
+                            '|Right-click Enna and choose Store items.'),
+        ('Healer and smith','Go southwest past the well. Look for a roll of linen over the cottage door. Right-click Ves and choose Field dressings.'
+                            '|To mend your gear, follow the east road to the anvil on your right. Right-click Orin and choose Repair gear. If you see a quest list, choose Other business first.'
+                            '|Press I for inventory. Leave two spaces for Orin’s fitted clothes.'),
         ('Two road loops','Both loops meet the north and south roads. Follow the spokes back to the bell tower.|Glasswater is west. The Crown Elm stands east. For Split Crown take the north road to the ridge.'),
         ('Out in the fields','In Contracts, double-click a hunt. Choose Details to see the camp on the map.'
                              '|Move close. Z targets the nearest enemy. Check its name, then press R to attack.'
@@ -456,7 +460,7 @@ fill = true''')
     # Each caption describes the marked site, even for a creature with
     # several camps. Give directions from a landmark visible on the map.
     directions = {
-        201: 'From Sen’s green cottage, walk south to Pella’s stall. From the well, take the west road to the market.',
+        201: 'From Sen’s green cottage, walk south to Pella’s indigo stall. From the well, take the west road to the market.',
         202: 'At the tower, follow red pennants northeast to Tavi. From the moths, follow blue east to the tower. A/D turn. W walks.',
         203: 'Take the east road out of the square. Look for the forge on your right.',
         204: 'Go southwest from the well to the cottage on the edge of the square.',
@@ -490,11 +494,12 @@ fill = true''')
     # The ready text is visible before the player presses Hand in. Done
     # records leave the tracker, and the reward window only lists rewards.
     # Name the next giver here as well as in the closing conversation.
+    to_sen = 'Go west past the tower to Pella’s market stall. Turn north to Sen’s green cottage for Reed silk.'
     handoffs = [
         'Turn northeast. Follow red pennants to Tavi.<br>Then ask Tavi about Wings in the grass.',
-        'Report to Tavi by the red pennants.<br>Then go west past the tower to Sen’s green cottage by the market for Reed silk.',
+        'Report to Tavi by the red pennants.<br>' + to_sen,
         'Give Sen one tuft at the green cottage north of the market. Speak to Sen again about Market day.',
-        'Walk south from Sen to Pella’s stall.<br>Then go east past the tower to Orin’s forge.<br>Ask about A good fit.',
+        'Walk south to Pella’s indigo stall.<br>Walk east past the tower to Orin’s anvil.<br>Ask at the forge about A good fit.',
         'Hand in to Orin. Press I. Right-click each new piece.<br>Go north between the cottage and the flag.<br>Ask Nara about Shell lesson.',
         'Go west across the loop to Nara’s blue awning.<br>Speak to Nara again and choose Orchard patrol.',
         'Go north past the east road, then west to Nara.<br>Ask Nara about Two by two. You can continue alone.',
@@ -538,7 +543,7 @@ fill = true''')
     lesson('Wings in the grass',202,202,
            'Follow the red pennants back to the tower. Take the blue pennants west. Turn right at the last one, defeat two waxwing moths and return to me.',
            'Red to the tower, blue pennants west.<br>Two waxwing moths north of the road. Z targets. R attacks. Return to Tavi.',
-           'Take the west road past the tower. Meet Sen by the green cottage north of the market and ask about Reed silk.',45,
+           to_sen,45,
            journal='Use Details for moths and Location for Tavi.',kills=(302,2))
     lesson('Reed silk',207,207,
            'Go south to Pella, then west to the tall lantern. Turn south and defeat two reed skippers. Right-click a ground bundle for one tuft.',
@@ -549,9 +554,9 @@ fill = true''')
            journal='Sen needs one tuft at the green cottage.',
            kills=(301,2),needs=[dict(kind='item',item=410,count=1,consume=True,source=301)])
     lesson('Market day',207,201,
-           'Walk south to Pella’s stall. If you have spare silk, choose Other business, then Buy or sell.',
-           'Walk south from Sen to Pella’s stall. Selling spare silk is optional.',
-           'Welcome to the market. Ask Orin at the east forge about A good fit.',55,
+           'Walk south to Pella’s indigo stall. If you have spare silk, choose Other business, then Buy or sell.',
+           'Walk south from Sen to Pella’s indigo stall. Selling spare silk is optional.',
+           'Go east past the tower. Look for the anvil on your right. Ask Orin about A good fit.',55,
            journal='Selling spare silk is optional.')
     lesson('A good fit',203,203,
            'Two brass buckles and a stitch of reed silk. Leave two spaces in your pack and try this suit on.',

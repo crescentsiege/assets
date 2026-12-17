@@ -32,6 +32,7 @@ def checkpoints(server):
     camps = defaultdict(list)
     sen, = (s for s in server['spawn'] if s['template'] == 207)
     sx, _, sz = sen['position']
+    market = [(224,240),(224,243),(225,247),(225,250),(224,252)]
     for spawn in server['spawn']:
         actor = spawn['template']
         if 'confine' in spawn:
@@ -55,9 +56,18 @@ def checkpoints(server):
                 follow(moths[-1:], 'moths_from_tavi')
                 follow(moths[-2:1:-1], 'blue_to_tower')
                 follow(moths[1::-1] + [(x-1,z)], 'red_to_tavi')
+                # After the report, turn north at the indigo stall.
+                west = moths[:5] + [(223,255), market[-1]]
+                follow(west, 'market_from_tavi')
+                follow(market[-2::-1] + [(sx-1,sz)], 'sen_by_market')
+                follow(market + west[-2::-1] + [(x-1,z)], 'market_to_tavi')
+            if actor == 201:
+                # Walk east from Pella past the tower to Orin’s anvil.
+                forge = [(223,255),(229,256),SQUARE,(282,256),(294,258)]
+                follow(forge, 'forge_from_market')
+                follow(forge[-2::-1] + [(x-1,z)], 'back_to_market')
             if actor == 207:
                 # Retrace the west market route with a tuft for Sen.
-                market = [(224,240),(224,243),(225,247),(225,250),(224,252)]
                 follow(market, 'pella_from_sen')
                 silk = [(223,255),(206,256),(208,261),(208,265),
                         (207,269),(205,270),(201,280)]
@@ -65,6 +75,12 @@ def checkpoints(server):
                 follow(silk[-1:], 'silk_green')
                 follow(silk[-2::-1] + market[::-1] + [(x-1,z)], 'tuft_to_sen')
             if actor == 203:
+                # Round the northeast corner of the forge. Approach
+                # the secondary moth clearing from its west edge.
+                east = [(303,258),(303,265),(303,273)]
+                follow(east, 'east_of_forge')
+                follow([(313,273)], 'forge_moths')
+                follow(east[::-1] + [(x-1,z)], 'moths_to_forge')
                 # A good fit sends the traveller from Orin to Nara.
                 # The flag narrows the east side of the approach.
                 path = [(296,256), (297,251), (298,248), (298,244),

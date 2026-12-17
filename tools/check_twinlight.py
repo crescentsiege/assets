@@ -68,10 +68,18 @@ def soundscape(scene):
 def atlas(spawns, walk):
     residents = {s['template']: s['position'] for s in spawns if 'confine' not in s}
     camps = set()
+    # Distance to the nearest point of each one-metre walk cell.
+    near = np.maximum(0, np.abs(np.arange(-12,12)+.5)-.5)
+    approach = np.hypot(near[:,None], near) < 12
     for spawn in spawns:
         if 'confine' in spawn:
             left, top, right, bottom = spawn['confine']
-            camps.add((spawn['template'], (left+right)//2, (top+bottom)//2))
+            x,z = (left+right)//2, (top+bottom)//2
+            camps.add((spawn['template'], x, z))
+            if spawn['template'] in (301,302):
+                # Keep the opening hunts clear for an approach from
+                # any side, including ten metres west of the moths.
+                assert walk[z-12:z+12,x-12:x+12][approach].all(), (spawn['template'],x,z)
     page, = (r for r in rows('world_map_pages') if r['kind']=='zone')
     assert page['npc_marks'] and page['zones']==[1] and page['world']==[0,0,512,512]
     style = read('profile/ui/helper.toml')['hlp']['world_map']['npc_mark']
@@ -177,6 +185,8 @@ def atlas(spawns, walk):
     report, next_trip = labels['vale.q2.ready'].split('<br>')
     assert 'Tavi' in report and 'red pennants' in report and 'west' not in report
     assert next_trip.index('west') < next_trip.index('tower') < next_trip.index('Sen')
+    assert next_trip.index('tower') < next_trip.index('Pella') < next_trip.index('north') < next_trip.index('Sen')
+    assert labels['vale.q3.title'] in next_trip and labels['vale.q2.done'] == next_trip
     outbound, objective = labels['vale.q2.active'].split('<br>')
     assert 'blue pennants west' in outbound and 'waxwing moths' in objective
     assert labels['vale.q2.summary'] == outbound + ' ' + objective
@@ -205,6 +215,15 @@ def atlas(spawns, walk):
     assert handoff.index('west') < handoff.index('north at Pella') < handoff.index('Sen')
     assert 'green cottage' in handoff and labels['vale.q3.title'] in handoff
     assert 'Press M' in find and 'Find' in find
+    # Match the four service choices and the signs along each route.
+    for actor, guide_number, landmark in ((201,2,'indigo stall'), (206,2,'gold key'),
+                                  (204,3,'roll of linen'), (203,3,'anvil')):
+        body = help_text[f'guide.page{guide_number}.body']
+        name = labels[f'vale.actor{actor}'].split('] ')[1]
+        service = labels[f'vale.choice{actor}_1']
+        assert body.index(landmark) < body.index('Right-click '+name) < body.index(service)
+        if actor in (201,203):
+            assert 'Other business' in body
     field_help = help_text['guide.page5.body']
     # The attack lesson should still be available after the timed tip fades.
     keys = {b['action']: b['keys'] for b in read('profile/controls/bindings.toml')['bind']}
@@ -228,12 +247,58 @@ def atlas(spawns, walk):
     px, pz = residents[201][::2]
     assert abs(px-sx) < 4 and sz < pz
     assert walk[sz:pz+1, min(sx,px):max(sx,px)+1].all()
-    for key in ('offer', 'summary', 'ready'):
-        line = labels['vale.q4.' + key]
-        assert 'south' in line and 'Pella' in line
+    turns = [labels['vale.q4.' + k] for k in ('offer', 'active', 'summary', 'ready')]
+    for line in [*turns, labels['vale.directions201']]:
+        assert line.index('south') < line.index('Pella') < line.index('indigo stall')
+    for line in (forge_trip, labels['vale.q4.done']):
+        assert line.index('east') < line.index('tower') < line.index('anvil')
     assert 'green cottage' in labels['vale.q3.ready']
 
     objects = read('zones/twinlight.zone.toml')['objects']
+    # Pella's indigo canopy identifies the turn north to Sen.
+    # The stall on the way to Orin should not repeat that landmark.
+    indigo, = (o for o in objects if o['shape'].endswith('/dyers-stall.glb'))
+    saffron, = (o for o in objects if o['shape'].endswith('/saffron-stall.glb'))
+    assert np.linalg.norm(np.subtract(indigo['position'][::2], (px,pz))) <= 5
+    assert px < 256 < saffron['position'][0] < residents[203][0]
+
+    # Looking west at the saffron stall puts the camera east of the
+    # counter. Check the trees directly as a thin trunk can be between
+    # walk cell centres. Keep the pear in the cottage garden.
+    ax, _, az = saffron['position']
+    for tree in (o for o in objects if '/lakewood/' in o['shape']):
+        tx,tz = tree['position'][::2]
+        assert not (ax+5 <= tx <= ax+13 and az-1 <= tz <= az+3), tree
+    assert not walk[246,289] and walk[249:254,283:292].all()
+    # Turning to Orin or the ridge cottage puts the camera behind
+    # the stall. Its striped roof projects beyond the collision posts.
+    _, sine, _, cosine = saffron['rotation']
+    angle = 2*np.arctan2(sine, cosine)
+    c, s = np.cos(angle), np.sin(angle)
+    for point, target, pitch in [((284,251),(295,258),12), ((284,247),(293,244),13)]:
+        direction = np.subtract(target, point)
+        reach = 7.3*np.cos(np.radians(pitch))
+        dx,dz = point - direction*reach/np.linalg.norm(direction) - [ax,az]
+        assert abs(c*dx-s*dz) > 2.68+.5 or abs(s*dx+c*dz) > 1.84+.5, point
+
+    # The view from the side lane should still include the red
+    # pennant. Keep the roof clear of the line to the cloth.
+    direction = np.array([3, -5])
+    camera = [275,255] - direction*6.8*np.cos(np.radians(13))/np.linalg.norm(direction)
+    pennant, = (o for o in objects if o['shape'].endswith('/pennant.glb')
+                and o['position'][::2] == [272,246])
+    dx,dz = (np.linspace(camera,pennant['position'][::2],100) - [ax,az]).T
+    assert ((abs(c*dx-s*dz) > 2.68+.5) | (abs(s*dx+c*dz) > 1.84+.5)).all()
+
+    # Approach the inn from the west. When looking up at the key
+    # from Enna's left, the orbit passes just west of the tea stall.
+    ex, ez = residents[206][::2]
+    assert walk[ez-1:ez+1,260:ex+4].all(), 'inn lane'
+    assert walk[ez-10:ez-5,ex-1:ex+4].all(), 'camera between stall and inn'
+    assert walk[ez-19:ez-13,ex-1:ex+9].all(), 'tower sightline from east road'
+    # Leave room for the orbit beside the west wall when looking east.
+    assert walk[ez+1:ez+10,ex-15:ex-4].all(), 'west side of inn'
+
     # Keep the linen sign behind Ves when approaching from the well.
     # Local +Z points out through the door, towards the healer.
     clinic, = (o for o in objects if o['shape'].endswith('/ves-cottage.glb'))
@@ -450,7 +515,7 @@ def atlas(spawns, walk):
         l,t,r,b = box['rect']
         assert l <= left < right <= r and t <= top < bottom <= b
     chips = [c for c in key['children'] if c.get('texture') == art['texture']]
-    assert len({tuple(c['uv']) for c in chips}) == 9
+    assert len({tuple(c['uv']) for c in chips}) == 10
     # Sen stands southeast of the cottage. Check that its key swatch
     # samples the roof above the market, clear of the resident's marker.
     house, = (o['position'][::2] for o in objects if o['shape'].endswith('/sen-cottage.glb'))
@@ -464,6 +529,15 @@ def atlas(spawns, walk):
     fx,fz = (2*n+8 for n in forge)
     assert [fx-16,fz-16,fx+16,fz+16] in [c['uv'] for c in chips]
     assert (fz-13-2*smith[1])*width/1024 > style['size']/2
+    # The gold key sits below the inn, outside Enna's hover target.
+    ex, ez = residents[206][::2]
+    inn, = (o for o in objects if o['shape'].endswith('/bank.glb'))
+    ix,iz = (2*n+14 for n in inn['position'][::2])
+    assert [ix-16,iz-16,ix+16,iz+16] in [c['uv'] for c in chips]
+    assert (ix-15-2*ex)*width/1024 > style['size']/2
+    assert (iz-12-2*ez)*width/1024 > style['size']/2
+    dot, = (c for c in chart['children'] if c.get('texture') == style['image'])
+    assert dot['rect'][1] > field['rect'][3] and dot['rect'][2] < left
     # Match the linen roll in the key to the board southwest of Ves.
     vx,vz = residents[204][::2]
     dx,_,dz = clinic['position']
@@ -476,13 +550,13 @@ def atlas(spawns, walk):
     assert [cx-16,cz-16,cx+16,cz+16] in [c['uv'] for c in chips]
     assert (cx-15-2*scout[0])*width/1024 > style['size']/2
     assert (2*scout[1]-cz-12)*width/1024 > style['size']/2
-    assert any(c.get('texture') == style['image'] for c in key['children'])
     # Every light on the chart must coincide with a lantern post in the world.
     with Image.open((P/art['texture']).with_suffix('.png')) as image:
         assert image.getpixel((hx,hz-4)) == (68,237,172)
         assert image.getpixel((fx+2,fz-4)) == (255,145,72)
         assert image.getpixel((dx+2,dz-5)) == (255,245,215)
         assert image.getpixel((cx,cz-5)) == (128,239,242)
+        assert image.getpixel((ix+9,iz+4)) == (255,190,68)
         # Turn lamps are fixed to the two posts named in directions.
         assert [484,399,514,429] in [c['uv'] for c in chips]
         assert {(203,262.5),(249.5,207)} <= posts('lake-light')

@@ -491,16 +491,16 @@ uv = [654, 214, 696, 256]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [13, 177, 29, 193]
-texture = "ui/twinlight/resident.ktx2"
-uv = [0, 0, 16, 16]
+rect = [6, 170, 36, 200]
+texture = "ui/twinlight/pennants.ktx2"
+uv = [0, 0, 64, 64]
 
 [[root.children.children]]
 kind = "text"
 id = ""
 rect = [49, 169, 175, 187]
 font = { role = "ui", size = 12 }
-text = { literal = "Residents" }
+text = { literal = "Red pennants" }
 colour = 4294966254
 align = "left"
 valign = "middle"
@@ -511,7 +511,7 @@ kind = "text"
 id = ""
 rect = [49, 187, 175, 202]
 font = { role = "ui", size = 10 }
-text = { literal = "Point for a name" }
+text = { literal = "Tavi · one light" }
 colour = 4290630879
 align = "left"
 valign = "middle"
@@ -530,14 +530,14 @@ kind = "image"
 id = ""
 rect = [6, 203, 36, 233]
 texture = "ui/twinlight/pennants.ktx2"
-uv = [0, 0, 64, 64]
+uv = [64, 0, 128, 64]
 
 [[root.children.children]]
 kind = "text"
 id = ""
 rect = [49, 202, 175, 220]
 font = { role = "ui", size = 12 }
-text = { literal = "Red pennants" }
+text = { literal = "Blue pennants" }
 colour = 4294966254
 align = "left"
 valign = "middle"
@@ -548,7 +548,7 @@ kind = "text"
 id = ""
 rect = [49, 220, 175, 235]
 font = { role = "ui", size = 10 }
-text = { literal = "Tavi · one light" }
+text = { literal = "Moths · two lights" }
 colour = 4290630879
 align = "left"
 valign = "middle"
@@ -565,16 +565,16 @@ uv = [654, 214, 696, 256]
 [[root.children.children]]
 kind = "image"
 id = ""
-rect = [6, 236, 36, 266]
-texture = "ui/twinlight/pennants.ktx2"
-uv = [64, 0, 128, 64]
+rect = [7, 237, 35, 265]
+texture = "ui/twinlight/vale.ktx2"
+uv = [412, 442, 444, 474]
 
 [[root.children.children]]
 kind = "text"
 id = ""
 rect = [49, 235, 175, 253]
 font = { role = "ui", size = 12 }
-text = { literal = "Blue pennants" }
+text = { literal = "Green cottage" }
 colour = 4294966254
 align = "left"
 valign = "middle"
@@ -585,7 +585,7 @@ kind = "text"
 id = ""
 rect = [49, 253, 175, 268]
 font = { role = "ui", size = 10 }
-text = { literal = "Moths · two lights" }
+text = { literal = "Sen · west market" }
 colour = 4290630879
 align = "left"
 valign = "middle"
@@ -604,14 +604,14 @@ kind = "image"
 id = ""
 rect = [7, 270, 35, 298]
 texture = "ui/twinlight/vale.ktx2"
-uv = [412, 442, 444, 474]
+uv = [584, 536, 616, 568]
 
 [[root.children.children]]
 kind = "text"
 id = ""
 rect = [49, 268, 175, 286]
 font = { role = "ui", size = 12 }
-text = { literal = "Green cottage" }
+text = { literal = "East forge" }
 colour = 4294966254
 align = "left"
 valign = "middle"
@@ -622,7 +622,7 @@ kind = "text"
 id = ""
 rect = [49, 286, 175, 301]
 font = { role = "ui", size = 10 }
-text = { literal = "Sen · west market" }
+text = { literal = "Orin · east road" }
 colour = 4290630879
 align = "left"
 valign = "middle"
@@ -641,14 +641,14 @@ kind = "image"
 id = ""
 rect = [7, 303, 35, 331]
 texture = "ui/twinlight/vale.ktx2"
-uv = [584, 536, 616, 568]
+uv = [596, 406, 628, 438]
 
 [[root.children.children]]
 kind = "text"
 id = ""
 rect = [49, 301, 175, 319]
 font = { role = "ui", size = 12 }
-text = { literal = "East forge" }
+text = { literal = "Scout’s awning" }
 colour = 4294966254
 align = "left"
 valign = "middle"
@@ -659,7 +659,7 @@ kind = "text"
 id = ""
 rect = [49, 319, 175, 334]
 font = { role = "ui", size = 10 }
-text = { literal = "Orin · east road" }
+text = { literal = "Nara · northeast" }
 colour = 4290630879
 align = "left"
 valign = "middle"
@@ -678,14 +678,14 @@ kind = "image"
 id = ""
 rect = [7, 336, 35, 364]
 texture = "ui/twinlight/vale.ktx2"
-uv = [596, 406, 628, 438]
+uv = [422, 566, 454, 598]
 
 [[root.children.children]]
 kind = "text"
 id = ""
 rect = [49, 334, 175, 352]
 font = { role = "ui", size = 12 }
-text = { literal = "Scout’s awning" }
+text = { literal = "Field dressings" }
 colour = 4294966254
 align = "left"
 valign = "middle"
@@ -696,7 +696,7 @@ kind = "text"
 id = ""
 rect = [49, 352, 175, 367]
 font = { role = "ui", size = 10 }
-text = { literal = "Nara · northeast" }
+text = { literal = "Ves · southwest" }
 colour = 4290630879
 align = "left"
 valign = "middle"
@@ -715,14 +715,14 @@ kind = "image"
 id = ""
 rect = [7, 369, 35, 397]
 texture = "ui/twinlight/vale.ktx2"
-uv = [422, 566, 454, 598]
+uv = [564, 570, 596, 602]
 
 [[root.children.children]]
 kind = "text"
 id = ""
 rect = [49, 367, 175, 385]
 font = { role = "ui", size = 12 }
-text = { literal = "Field dressings" }
+text = { literal = "Store items" }
 colour = 4294966254
 align = "left"
 valign = "middle"
@@ -733,7 +733,7 @@ kind = "text"
 id = ""
 rect = [49, 385, 175, 400]
 font = { role = "ui", size = 10 }
-text = { literal = "Ves · southwest" }
+text = { literal = "Enna · southeast" }
 colour = 4290630879
 align = "left"
 valign = "middle"
@@ -856,6 +856,24 @@ font = { role = "ui", size = 12 }
 text = { literal = "" }
 colour = 4294966254
 align = "centre"
+valign = "middle"
+single_line = true
+
+[[root.children]]
+kind = "image"
+id = ""
+rect = [35, 546, 51, 562]
+texture = "ui/twinlight/resident.ktx2"
+uv = [0, 0, 16, 16]
+
+[[root.children]]
+kind = "text"
+id = ""
+rect = [59, 540, 493, 568]
+font = { role = "ui", size = 11 }
+text = { literal = "Point at a dot for a name. Choose Find to mark a location." }
+colour = 4294966254
+align = "left"
 valign = "middle"
 single_line = true
 
