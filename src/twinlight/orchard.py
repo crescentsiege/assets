@@ -35,6 +35,11 @@ def light(mesh,cloth):
     mesh.box(0,3.5,0,.8,1,.8,GLOW)
     mesh.loft([(4.5,0,0,.93,.93),(5.16,0,0,.16,.16)],8,TILE)
     cloth_panel(mesh,.75,1.64,0,1.06,1.55,.08,cloth)
+    if cloth == BLUE:
+        # Looking north from the skippers, the banner is edge-on
+        # behind the post. Set a matching star into its back plate.
+        mesh.box(-.224,1.59,0,.12,1.54,.87,BRONZE)
+        cloth_panel(mesh,-.299,1.64,0,.042,1.44,.78,cloth)
     yield
     mesh.box(.6,3.22,0,1.82,.14,.14,BRONZE)
     for y,w in [(.16,1.03),(1.13,1.01),(3.41,1.04),(4.39,1.02)]:
@@ -74,8 +79,11 @@ def scatter(add,walk,pear,blooms,camps):
         for side in (-1,1):
             gate=49+(index*3)%5
             name='ember-light' if side>0 else 'lake-light'
-            place('blocking/twinlight/'+name,gate,6.5*side,1.13,
-                  math.degrees(math.atan2(-a,-b))+(180 if side>0 else 0))
+            yaw=math.degrees(math.atan2(-a,-b))+(180 if side>0 else 0)
+            # Hang the cloth west of the pole so the return camera clears it.
+            if index==0 and side<0:
+                yaw -= 148
+            place('blocking/twinlight/'+name,gate,6.5*side,1.13,yaw)
             for j in range(3):
                 d=gate+3+j*4.54
                 place('blocking/twinlight/'+stones[(j+index)%3],d,8.2*side,1,

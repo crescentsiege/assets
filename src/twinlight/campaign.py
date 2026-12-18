@@ -229,7 +229,7 @@ fill = true''')
     pages = [
         ('First steps','Right-click Lio at the bell tower. Turn around and follow the red pennants northeast to Captain Tavi.'
                        '|Follow red back to the tower, then blue west. Turn right at the last blue pennant. Defeat two moths and return to Tavi.'
-                       '|After reporting, go west past the tower. Turn north at Pella’s stall. Ask Sen at the green cottage about Reed silk.'
+                       '|After reporting, go west past the tower. Turn north at Pella’s indigo stall. Ask Sen at the green cottage about Reed silk.'
                        '|Press M and choose Find. Click a name to mark it on the map. Point at a pale dot to see a name.'),
         ('Merchant and inn','Take the west road to Pella’s indigo stall. Right-click Pella and choose Buy or sell. If you see a quest list, choose Other business first.'
                             '|To store spare items, go southeast from the bell tower. Look for the gold key over the inn doors.'
@@ -237,7 +237,9 @@ fill = true''')
         ('Healer and smith','Go southwest past the well. Look for a roll of linen over the cottage door. Right-click Ves and choose Field dressings.'
                             '|To mend your gear, follow the east road to the anvil on your right. Right-click Orin and choose Repair gear. If you see a quest list, choose Other business first.'
                             '|Press I for inventory. Leave two spaces for Orin’s fitted clothes.'),
-        ('Two road loops','Both loops meet the north and south roads. Follow the spokes back to the bell tower.|Glasswater is west. The Crown Elm stands east. For Split Crown take the north road to the ridge.'),
+        ('Two road loops','Both loops meet the north and south roads. Follow the spokes back to the bell tower.'
+                          '|Go east from Nara’s blue awning to the inner loop. For Bellcap crawlers, cross by the gold shell. For the orchard, turn south at the white blossom.'
+                          '|Glasswater lies west, the Crown Elm east. Take the north road to the outer loop. Turn west at the horns for rams or go straight to the twin peaks of Split Crown.'),
         ('Out in the fields','In Contracts, double-click a hunt. Choose Details to see the camp on the map.'
                              '|Move close. Z targets the nearest enemy. Check its name, then press R to attack.'
                              '|After a fight, right-click the ground bundle and choose Take all. Check your pack with I.'
@@ -470,10 +472,10 @@ fill = true''')
         217: 'Nara’s awning is north of the forge. Follow red pennants past Tavi or turn east at the lamp on the north road.',
         301: 'Walk south from Sen to Pella. Go west to the tall lantern with a gold star on blue. Turn south to the skippers.',
         302: 'Follow the blue pennants on the west road. Look for moths on the green north of the last pennant.',
-        304: 'Go east from Nara. Turn south at the inner loop. Cross the east road and head for the white pear blossoms.',
-        305: 'Go east from Nara’s awning. Cross the inner loop and look for Bellcaps north of the east road.',
-        306: 'Go west from Nara to the lamp. Take the north road. Turn west at the outer loop. Look uphill at the fork.',
-        307: 'Go west from Nara to the lamp. Follow the north road past both loops to the gap at Split Crown.',
+        304: 'Go east from Nara. Turn south at the inner loop by the white blossom sign. Cross the east road to the pear orchard.',
+        305: 'Go east from Nara’s blue awning. Cross the inner loop by the gold shell. Look for Bellcaps north of the east road.',
+        306: 'Go west from Nara to the lamp. Take the north road. Turn west at the outer loop. At the fork, follow the horns uphill.',
+        307: 'Go west from Nara to the lamp. Follow the north road past both loops. Look for the twin peaks at Split Crown.',
         308: 'Take the outer loop northeast and look for the clearing beyond the bend.',
     }
     assert directions.keys() == sites.keys()
@@ -494,7 +496,7 @@ fill = true''')
     # The ready text is visible before the player presses Hand in. Done
     # records leave the tracker, and the reward window only lists rewards.
     # Name the next giver here as well as in the closing conversation.
-    to_sen = 'Go west past the tower to Pella’s market stall. Turn north to Sen’s green cottage for Reed silk.'
+    to_sen = 'Head west past the tower to Pella’s indigo stall. Turn north to Sen’s green cottage for Reed silk.'
     handoffs = [
         'Turn northeast. Follow red pennants to Tavi.<br>Then ask Tavi about Wings in the grass.',
         'Report to Tavi by the red pennants.<br>' + to_sen,
@@ -546,8 +548,8 @@ fill = true''')
            to_sen,45,
            journal='Use Details for moths and Location for Tavi.',kills=(302,2))
     lesson('Reed silk',207,207,
-           'Go south to Pella, then west to the tall lantern. Turn south and defeat two reed skippers. Right-click a ground bundle for one tuft.',
-           'Defeat two reed skippers south of the west lantern. Right-click a ground bundle. Give Sen one tuft.',
+           'Go south to Pella, then west to the lantern with a gold star on blue. Turn south and defeat two reed skippers. Right-click a ground bundle for one tuft.',
+           'South to Pella, west to the gold star. Turn south.<br>Kill two reed skippers. Right-click a ground bundle. One tuft for Sen.',
            'I can splice the rope with one tuft. Talk to me again about Market day before you head to Pella.',36,
            # The journal puts both live counts below the description.
            # Leave room for them above the fold at the small window size.
@@ -572,13 +574,13 @@ fill = true''')
             steps.append(dict(base,variant=variant,classes=[job+1],nations=[side+1],
                               rewards=base['rewards']+parts))
     lesson('Shell lesson',217,217,
-           'Go east from my awning. Bellcaps are north of the east road. Press K, drag a bright skill to a numbered slot and press that number.',
-           'Go east from Nara’s awning. Cross the inner loop.<br>Defeat three bellcap crawlers and return to Nara.',
+           'Go east from my awning across the inner loop by the gold shell. Bellcaps are north of the east road. Press K. Drag a bright skill to a numbered slot. Tap its number.',
+           'Go east. Cross the inner loop by the gold shell.<br>Defeat three bellcap crawlers. Go west to Nara’s blue awning.',
            'There are hoofprints across those shell chips. Speak to me again about Orchard patrol.',62,
            journal='Press K. Drag a bright skill to a numbered slot.',kills=(305,3))
     lesson('Orchard patrol',217,217,
-           'Three boars broke into our orchard. Go east and turn south at the inner loop. Cross the east road. Look for white pear blossoms.',
-           'Go east. Turn south at the inner loop.<br>Cross the east road. Defeat three reedbank boars and return to Nara.',
+           'Three boars broke into our orchard. Go east. Turn south at the inner loop by the white blossom sign. Cross the east road. Look for white pear blossoms.',
+           'Go east. Turn south at the inner loop by the blossom.<br>Cross the east road. Kill three reedbank boars. Return to Nara.',
            'Bronze scraps in the mud! Hushback came through with the clapper. Ask me about Two by two.',150,
            journal='White pear blossoms mark the orchard.',kills=(304,3))
     lesson('Two by two',217,217,
@@ -587,20 +589,20 @@ fill = true''')
            'Each traveller needs a bell pin. Ask me about The broken ring before you set out.',180,
            journal='Press P for the Party board or go solo.')
     lesson('The broken ring',217,217,
-           'A ram snagged the ring. Go west to the lamp. Take the north road. Turn west at the outer loop and look uphill at the next fork.',
-           'West to the lamp. North road, then west at the outer loop. Get a ram’s bell pin above the fork for Nara.',
+           'A ram snagged the ring. Go west to the lamp. Take the north road. Turn west at the outer loop. Follow the horn signs uphill at the fork.',
+           'West to the lamp. North road, west at the outer loop. Follow the horns uphill at the fork. Get Nara a ram’s bell pin.',
            'The pin fits! Ask me about First light. Hushback guards the road between the two spires at Split Crown.',257,
            journal='Take the pin to Nara at the northeast awning.',
            kills=(306,1),needs=[dict(kind='item',item=415,count=1,consume=True,source=306)])
     lesson('First light',217,205,
-           'Go west to the lamp. Take the north road to Hushback at Split Crown. Ves sells dressings southwest of the tower.',
-           'Go west to the lamp. Take the north road to Split Crown. Defeat Hushback. Bring the dawn clapper to Lio.',
+           'Go west to the lamp. Take the north road past both loops. The twin peaks mark Hushback at Split Crown. Ves sells dressings southwest of the tower.',
+           'West to the lamp. North road past both loops to Split Crown. Defeat Hushback. Bring the dawn clapper to Lio.',
            'One pull for the lake towns. One for the highlands. Listen to them answer each other across the Vale!',100,
            journal='Give Lio the clapper at the bell tower.',
            kills=(307,1),needs=[dict(kind='item',item=416,count=1,consume=True,source=307)])
     # Keep the next destination in local chat after the reward panel
     # replaces the hand-in. Only the traveller gets the reminder.
-    directions = {207:'west market’s green cottage', 203:'at the east forge', 217:'north of the forge'}
+    directions = {203:'at the east forge', 217:'north of the forge'}
     recipients = {step['quest']:step['npc'] for step in steps}
     events = ['format = 1']
     scripts = []
@@ -614,6 +616,9 @@ fill = true''')
         name = RESIDENTS[actor][0]
         if recipients[previous] == actor:
             hint = f'Speak to {name} again'
+        elif actor == 207:
+            # Leave both turns in chat when the reward covers Tavi’s directions.
+            hint = f'West to Pella, north to {name}'
         else:
             hint = f'{name}, {directions[actor]}'
         line = text(f'q{previous}.next',f'Next · {title} · {hint}')

@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw
 import land
 from land import P, ground
 import landmarks
+import wayposts
 import orchard
 import reeds
 import dressings
@@ -108,7 +109,7 @@ def build():
         ("village/covered-well",246,264,20), ("village/dyers-stall",218,249,54),
         ("stillmere/forge",296,272,180), ("stillmere/bank",283,286,-142),
         ("dressings/ves-cottage",226,284,141), ("reeds/sen-cottage",218,233,38),
-        ("village/slate-cottage",283,230,-35), ("stillmere/awning",303,214,-50),
+        ("stillmere/awning",303,214,-50),
         ("stillmere-streets/bread-canopy",233,247,60), ("stillmere-streets/fruit-twins",235,233,45),
         ("stillmere-streets/blue-kiosk",267,233,-45), ("stillmere-streets/tea-gables",285,272,-130),
         ("village/green-cottage",241,227,27), ("village/ridge-cottage",269,220,-22),
@@ -120,9 +121,18 @@ def build():
     # Keep the camera sweep free of tall grass. Reserving this patch
     # for planting also keeps the seed sequence along the other lanes.
     add("blocking/village/saffron-stall",278,250,1,-60,reserve_only=True)
-    for x,z in [(266,251),(272,246),(277,241),(283,236)]:
+    # Keep the old cottage yard clear on the turn by Tavi. The verge
+    # uses this spacing so the seed sequence on later lanes stays put.
+    yard = [("village/slate-cottage",283,230,1,-35),
+            ("yards/orchard-ladder",279.88,230.69,.93,-35),
+            ("yards/kindling",281,235,.86,10)]
+    for name,x,z,scale,yaw in yard:
+        add("blocking/"+name,x,z,scale,yaw,reserve_only=True)
+    for x,z in [(266,251),(272,246),(277,241),(282.5,238.5)]:
         add("blocking/twinlight/pennant",x,z,1,-24)
-    for x,z in [(250,211),(262,303),(300,251)]:
+    # Keep the plain road flag outside the sightline to the gold
+    # star at the north gate, including the approach from Bellrest.
+    for x,z in [(247.5,214.5),(262,303),(300,251)]:
         add("blocking/twinlight/road-pennant",x,z,1,-24)
     for x,z in [(245,252),(230,252),(220,252),(211,251)]:
         add("blocking/twinlight/west-pennant",x,z,1,64)
@@ -224,8 +234,6 @@ def build():
         ("lakewood/lantern-pear",247,287,1.23,25),("woodlot/bell-elm",264,292,1.35,-12),
         ("woodlot/gate-pollard",248,300,1.4,60),("roadwork/loft-house",270,302,1.1,-104),
         ("village/slate-cottage",242,295,1.08,92),("stillmere/awning",239,289,1,76),
-        # Rest both rails against the slate cottage, left of the window.
-        ("yards/orchard-ladder",279.88,230.69,.93,-35),("yards/kindling",281,235,.86,10),
         ("yards/winter-store",274,235,.93,34),("lakewood/white-crook",273,232,1.03,52),
         ("lakewood/fan-pear",286,237,1.14,79),
         # Keep the trunk behind the camera on the turn east at Nara.
@@ -252,8 +260,22 @@ def build():
                 add(rng.choice(blooms),x,z,rng.uniform(.7,1.35),rng.randrange(360),.02)
     orchard.scatter(add,walk,pear,blooms,CAMPS)
     headlands.build(add,ground)
-    verge(add,walk,blooms)
+    beds = walk.copy()
+    # Move the ladder with the wall so both rails still meet it.
+    for name,x,z,scale,yaw in yard:
+        add("blocking/"+name,x+7.5,z+1.5,scale,yaw)
+    verge(add,beds,blooms,walk)
     bellcap_verge(add)
+    # Mark the forks after planting so the beds stay in place.
+    wayposts.build()
+    add("blocking/twinlight/shell-post",333.5,221.5,1,-73)
+    add("blocking/twinlight/blossom-post",324.5,238.5,1,169)
+    # The north road continues to Split Crown. Repeat the ram sign
+    # where the narrow uphill trail leaves the west arm of the loop.
+    add("blocking/twinlight/ram-post",245.5,125.5,1,49)
+    # The left verge keeps the peaks clear of the minimap on approach.
+    add("blocking/twinlight/spire-post",253.5,120.5,1,6)
+    add("blocking/twinlight/ram-post",189.5,131.5,1,40)
     finish(objects,playable,soil)
 
 
@@ -277,7 +299,7 @@ def bellcap_verge(add):
             add('decor/'+name,x,z,scale,rng.randrange(360),.03)
 
 
-def verge(add, walk, blooms):
+def verge(add, beds, blooms, walk):
     # Follow both shoulders in clumps, leaving every lane and stopping
     # place clear. Only decorative meshes, so the walk grid stays identical.
     rng = random.Random(SEED+29)
@@ -301,12 +323,14 @@ def verge(add, walk, blooms):
             bloom = rng.choice(blooms)
             for j in range(rng.randrange(2,5)):
                 a,b = u+rng.uniform(-1.5,1.5),v+rng.uniform(-1.5,1.5)
-                if market_crossing(a,b) or not walk[int(b),int(a)] or forbidden[round(b),round(a)]:
+                if market_crossing(a,b) or not beds[int(b),int(a)] or forbidden[round(b),round(a)]:
                     continue
                 if any(math.hypot(a-p,b-q)<2 for p,q in places):
                     continue
                 shape = bloom if j==1 else rng.choice(grasses)
-                add(shape,a,b,rng.uniform(.61,1.14),rng.randrange(360),.036)
+                scale,yaw = rng.uniform(.61,1.14),rng.randrange(360)
+                if walk[int(b),int(a)]:
+                    add(shape,a,b,scale,yaw,.036)
 
 
 def finish(objects,walk,soil):
@@ -467,6 +491,48 @@ def awning_on_chart(d, x, z):
         d.polygon([(u-4,z-1),(u+4,z-1),(u,z+3)],gold)
 
 
+def crossing_on_chart(d, objects):
+    # Keep the centre of the crossing open for the player arrow.
+    # At contract-map scale only the silhouette and broad bands survive.
+    ink = '#112536'
+    shell, = (o for o in objects if o['shape'].endswith('/shell-post.glb'))
+    x,_,z = shell['position']
+    # On the contract map the pin reaches back over the north bank.
+    # Place the badge just below the eastbound trail, past the fork.
+    x,z = round(2*x)+19,round(2*z)+29
+    d.polygon([(x-6,z-13),(x+6,z-13),(x+13,z-6),(x+13,z+6),
+               (x+6,z+13),(x-6,z+13),(x-13,z+6),(x-13,z-6)],ink)
+    d.ellipse((x-9,z-10,x+9,z+8),'#ffb82c')
+    d.ellipse((x-5,z+5,x+5,z+10),'#e68125')
+    d.arc((x-9,z-9,x+9,z),10,170,'#99501c',3)
+    d.arc((x-9,z-4,x+9,z+6),10,170,'#99501c',3)
+    d.ellipse((x-4,z-8,x+4,z-5),'#fff5ab')
+
+    flower, = (o for o in objects if o['shape'].endswith('/blossom-post.glb'))
+    x,_,z = flower['position']
+    x,z = round(2*x)-12,round(2*z)+10
+    d.polygon([(x-16,z),(x,z-16),(x+16,z),(x,z+16)],ink)
+    for u,v in [(0,-6),(6,-1),(-6,-1),(4,5),(-4,5)]:
+        d.ellipse((x+u-4,z+v-4,x+u+4,z+v+4),'#fffdee')
+    d.ellipse((x-3,z-3,x+3,z+3),'#ef981d')
+
+
+def ram_on_chart(d, objects):
+    # One badge for the west arm of the loop. Set it on the uphill
+    # side between the signs, clear of both turns and the camp pin.
+    posts = [o['position'] for o in objects if o['shape'].endswith('/ram-post.glb')]
+    (a,_,b),(u,_,v) = posts
+    x,z = round(a+u),round(b+v)-20
+    d.ellipse((x-17,z-17,x+17,z+17),'#112536')
+    d.ellipse((x-14,z-14,x+14,z+14),'#a23125')
+    for side in (-1,1):
+        horn = x + side*7
+        d.ellipse((horn-5,z-7,horn+5,z+4),'#ffcf56')
+        d.ellipse((horn-2,z-3,horn+2,z+1),'#802020')
+    d.polygon([(x-5,z-4),(x,z-7),(x+5,z-4),(x+2,z+8),
+               (x,z+10),(x-2,z+8)],'#fff7dc')
+
+
 def turn_lamps(draw, objects):
     # The two directions that name a lamp use the west and north
     # gates. Match their four-point stars and blue cloth at atlas size.
@@ -573,6 +639,8 @@ def minimap(soil,objects):
     inn_on_chart(d, round(2*x)+14, round(2*z)+14)
     x,_,z = awning['position']
     awning_on_chart(d, round(2*x)+6, round(2*z)-6)
+    crossing_on_chart(d,objects)
+    ram_on_chart(d,objects)
     (P/"ui/twinlight").mkdir(exist_ok=True)
     pennant_routes(d,objects)
     turn_lamps(d,objects)

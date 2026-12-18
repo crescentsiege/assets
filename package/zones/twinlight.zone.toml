@@ -53,12 +53,6 @@ rotation=[0, 0.3255682, 0, 0.9455186]
 scale=[1, 1, 1]
 
 [[objects]]
-shape="obj/blocking/village/slate-cottage.glb"
-position=[283, 12.0, 230]
-rotation=[0, -0.3007058, 0, 0.953717]
-scale=[1, 1, 1]
-
-[[objects]]
 shape="obj/blocking/stillmere/awning.glb"
 position=[303, 11.8213, 214]
 rotation=[0, -0.4226183, 0, 0.9063078]
@@ -156,13 +150,13 @@ scale=[1, 1, 1]
 
 [[objects]]
 shape="obj/blocking/twinlight/pennant.glb"
-position=[283, 12.0, 236]
+position=[282.5, 12.0, 238.5]
 rotation=[0, -0.2079117, 0, 0.9781476]
 scale=[1, 1, 1]
 
 [[objects]]
 shape="obj/blocking/twinlight/road-pennant.glb"
-position=[250, 12.0, 211]
+position=[247.5, 12.0, 214.5]
 rotation=[0, -0.2079117, 0, 0.9781476]
 scale=[1, 1, 1]
 
@@ -9911,18 +9905,6 @@ rotation=[0, 0.6156615, 0, 0.7880108]
 scale=[1, 1, 1]
 
 [[objects]]
-shape="obj/blocking/yards/orchard-ladder.glb"
-position=[279.88, 12.0, 230.69]
-rotation=[0, -0.3007058, 0, 0.953717]
-scale=[0.93, 0.93, 0.93]
-
-[[objects]]
-shape="obj/blocking/yards/kindling.glb"
-position=[281, 12.0, 235]
-rotation=[0, 0.0871557, 0, 0.9961947]
-scale=[0.86, 0.86, 0.86]
-
-[[objects]]
 shape="obj/blocking/yards/winter-store.glb"
 position=[274, 12.0, 235]
 rotation=[0, 0.2923717, 0, 0.9563048]
@@ -10531,7 +10513,7 @@ scale=[0.76, 0.76, 0.76]
 [[objects]]
 shape="obj/blocking/twinlight/lake-light.glb"
 position=[249.5, 12.0, 207.0]
-rotation=[0, 0.0, 0, 1.0]
+rotation=[0, -0.9612617, 0, 0.2756374]
 scale=[1.13, 1.13, 1.13]
 
 [[objects]]
@@ -12033,6 +12015,24 @@ shape="obj/blocking/forest/silver-fir.glb"
 position=[16.9215, 22.9282, 373.0739]
 rotation=[0, 0.4771588, 0, 0.8788171]
 scale=[1.373, 1.373, 1.373]
+
+[[objects]]
+shape="obj/blocking/village/slate-cottage.glb"
+position=[290.5, 12.0, 231.5]
+rotation=[0, -0.3007058, 0, 0.953717]
+scale=[1, 1, 1]
+
+[[objects]]
+shape="obj/blocking/yards/orchard-ladder.glb"
+position=[287.38, 12.0, 232.19]
+rotation=[0, -0.3007058, 0, 0.953717]
+scale=[0.93, 0.93, 0.93]
+
+[[objects]]
+shape="obj/blocking/yards/kindling.glb"
+position=[288.5, 12.0, 236.5]
+rotation=[0, 0.0871557, 0, 0.9961947]
+scale=[0.86, 0.86, 0.86]
 
 [[objects]]
 shape="obj/decor/banks/ochre-panicle.glb"
@@ -17231,18 +17231,6 @@ rotation=[0, 0.7132504, 0, -0.7009093]
 scale=[0.8258, 0.8258, 0.8258]
 
 [[objects]]
-shape="obj/decor/banks/hare-foot.glb"
-position=[290.8793, 11.964, 229.7343]
-rotation=[0, 0.5075384, 0, 0.8616292]
-scale=[0.9454, 0.9454, 0.9454]
-
-[[objects]]
-shape="obj/decor/banks/broom-grass.glb"
-position=[290.8252, 11.964, 229.8301]
-rotation=[0, 0.3907311, 0, 0.9205049]
-scale=[1.0734, 1.0734, 1.0734]
-
-[[objects]]
 shape="obj/decor/banks/field-oats.glb"
 position=[243.7276, 11.964, 244.7776]
 rotation=[0, 0.8788171, 0, -0.4771588]
@@ -17895,6 +17883,36 @@ shape="obj/decor/seedheads/frost-grain.glb"
 position=[382.3423, 15.7939, 223.3679]
 rotation=[0, 0.5664062, 0, -0.8241262]
 scale=[0.887, 0.887, 0.887]
+
+[[objects]]
+shape="obj/blocking/twinlight/shell-post.glb"
+position=[333.5, 11.4402, 221.5]
+rotation=[0, -0.5948228, 0, 0.8038569]
+scale=[1, 1, 1]
+
+[[objects]]
+shape="obj/blocking/twinlight/blossom-post.glb"
+position=[324.5, 11.7113, 238.5]
+rotation=[0, 0.9953962, 0, 0.0958458]
+scale=[1, 1, 1]
+
+[[objects]]
+shape="obj/blocking/twinlight/ram-post.glb"
+position=[245.5, 17.6104, 125.5]
+rotation=[0, 0.4146932, 0, 0.9099613]
+scale=[1, 1, 1]
+
+[[objects]]
+shape="obj/blocking/twinlight/spire-post.glb"
+position=[253.5, 18.2124, 120.5]
+rotation=[0, 0.052336, 0, 0.9986295]
+scale=[1, 1, 1]
+
+[[objects]]
+shape="obj/blocking/twinlight/ram-post.glb"
+position=[189.5, 16.4891, 131.5]
+rotation=[0, 0.3420201, 0, 0.9396926]
+scale=[1, 1, 1]
 
 [[sound_sets]]
 loops=[{sound="sound/ambience/reach/lake-margin.opus"},{},{},{}]

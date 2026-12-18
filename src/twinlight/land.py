@@ -310,7 +310,8 @@ def wash(objects):
             continue
         x,_,z = obj['position']
         tree = any(k in obj['shape'] for k in ('wood','forest','aspen','crown-elm'))
-        r = (6 if tree else 9)*obj['scale'][0]
+        post = obj['shape'].endswith('-post.glb') and '/twinlight/' in obj['shape']
+        r = (2 if post else 6 if tree else 9)*obj['scale'][0]
         u,v = 2*x+.3*r,2*z+.2*r
         d.ellipse((u-r,v-.7*r,u+r,v+.7*r),130)
     shadow = np.asarray(shade.filter(ImageFilter.GaussianBlur(3)))

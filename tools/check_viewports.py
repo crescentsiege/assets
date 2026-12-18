@@ -181,6 +181,9 @@ def check_journal(root, roles):
     quests = {q["id"]: q for q in read(PACKAGE / "tables/quests.toml")["row"]}
     for step in read(PACKAGE / "tables/quest_steps.toml")["row"]:
         quest = quests[step["quest"]]
+        # The offer shares the same three visible lines as the hand-in.
+        offer = strings[step["text_offer"]]
+        check_wrapped(label, roles, offer, step["text_offer"], word_margin=True, line_gap=6)
         # At the counter the whole hand-in replaces the journal excerpt.
         # Allow for the 33 px spacing between baselines at size 14.
         ready = strings[step["text_ready"]]

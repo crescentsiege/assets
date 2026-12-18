@@ -170,11 +170,14 @@ def atlas(spawns, walk):
             assert 'turn right' in line
     lesson = labels["vale.select"]
     assert lesson.index("Press Z") < lesson.index("Waxwing moth") < lesson.index("Press R")
-    # The private chat reminder outlasts the hand-in and the reward panel.
-    for key in ('ready','done','next'):
+    # The hand-in names the landmarks. The private chat reminder
+    # keeps the two turns after the reward covers the conversation.
+    for key in ('ready','done'):
         line = labels['vale.q2.' + key]
-        assert 'Sen' in line and 'green cottage' in line and 'market' in line
-        assert 'west' in line
+        assert 'indigo stall' in line and 'green cottage' in line
+    for key in ('ready','done','next'):
+        line = labels['vale.q2.' + key].lower()
+        assert line.index('west') < line.index('pella') < line.index('north') < line.index('sen')
     # The same map opens beside Lio and from the moth meadow. Return
     # east to the tower before following the first set of pennants.
     route = labels[by_id('quest_locations')[202]['caption']]
@@ -202,17 +205,24 @@ def atlas(spawns, walk):
     assert 'Sen' in journal and 'one tuft' in journal and 'green cottage' in journal
     for key in ('offer', 'active', 'summary'):
         line = labels['vale.q3.' + key]
-        assert 'two reed skippers' in line and 'one tuft' in line
-        assert 'Right-click a ground bundle' in line
-        if key in ('active', 'summary'):
-            assert 'south of the west lantern' in line
+        # Keep the entire route on the journal line below the live count.
+        route = line.split('<br>')[0].lower()
+        assert route.index('south') < route.index('pella') < route.index('west')
+        assert route.index('west') < route.index('gold star') < route.index('turn south')
+        assert line.index('two reed skippers') < line.index('Right-click a ground bundle')
+        assert line.index('ground bundle') < line.lower().index('one tuft')
+        if key == 'offer':
+            assert 'lantern' in route and 'gold star on blue' in route
+        else:
+            assert 'One tuft for Sen' in line
+    assert labels['vale.q3.active'].replace('<br>', ' ') == labels['vale.q3.summary']
     # Keep the guide useful between contracts, when no hunt is tracked.
     help_text = read('strings/en/guide.toml')
     start, hunt, handoff, find = help_text['guide.page1.body'].split('|')
     assert start.index('Lio') < start.index('Turn around') < start.index('red pennants') < start.index('Tavi')
     assert hunt.index('red') < hunt.index('tower') < hunt.index('blue west') < hunt.index('last blue pennant')
     assert hunt.index('two moths') < hunt.index('return to Tavi')
-    assert handoff.index('west') < handoff.index('north at Pella') < handoff.index('Sen')
+    assert handoff.index('west') < handoff.index('north at Pella') < handoff.index('indigo stall') < handoff.index('Sen')
     assert 'green cottage' in handoff and labels['vale.q3.title'] in handoff
     assert 'Press M' in find and 'Find' in find
     # Match the four service choices and the signs along each route.
@@ -224,6 +234,14 @@ def atlas(spawns, walk):
         assert body.index(landmark) < body.index('Right-click '+name) < body.index(service)
         if actor in (201,203):
             assert 'Other business' in body
+    # At Nara’s fork the orchard path turns before the shell sign.
+    _, fork, ridge = help_text['guide.page4.body'].split('|')
+    assert ridge.index('Glasswater') < ridge.index('west') < ridge.index('Crown Elm') < ridge.index('east')
+    assert ridge.index('north road') < ridge.index('outer loop') < ridge.index('west at the horns')
+    assert ridge.index('horns') < ridge.index('rams') < ridge.index('straight') < ridge.index('twin peaks') < ridge.index('Split Crown')
+    assert fork.index('east') < fork.index('Nara’s blue awning') < fork.index('inner loop')
+    assert fork.index('Bellcap crawlers') < fork.index('cross') < fork.index('gold shell')
+    assert fork.index('orchard') < fork.index('south') < fork.index('white blossom')
     field_help = help_text['guide.page5.body']
     # The attack lesson should still be available after the timed tip fades.
     keys = {b['action']: b['keys'] for b in read('profile/controls/bindings.toml')['bind']}
@@ -348,9 +366,11 @@ def atlas(spawns, walk):
     # Nara introduces the skill journal and the numbered bar together.
     for key in ('offer', 'description'):
         line = labels['vale.q6.' + key].lower()
-        assert line.index('press k') < line.index('drag') < line.index('numbered slot')
+        assert line.index('press k') < line.index('drag a bright skill') < line.index('numbered slot')
     offer = labels['vale.q6.offer']
-    assert 'north of the east road' in offer and 'east from my awning' in offer
+    assert offer.index('numbered slot') < offer.index('Tap its number')
+    assert offer.index('east from my awning') < offer.index('across the inner loop')
+    assert offer.index('inner loop') < offer.index('gold shell') < offer.index('north of the east road') < offer.index('Press K')
     # The marked clearing is directly across the meadow from Nara.
     # Keep the crossing passable without a detour to the east road.
     camp, = by_id('quest_locations')[305]['points']
@@ -359,7 +379,13 @@ def atlas(spawns, walk):
     assert all(walk[south+i,east].all() for i in (-1,0,1))
     for key in ('q6.summary','q6.active','directions305'):
         line = labels['vale.' + key]
-        assert line.index('east from Nara’s awning') < line.index('inner loop')
+        assert line.index('east') < line.index('Cross the inner loop')
+        assert 'Nara’s blue awning' in line
+        assert line.index('inner loop') < line.index('gold shell')
+        if key == 'directions305':
+            assert line.index('inner loop') < line.index('north of the east road')
+        else:
+            assert line.index('inner loop') < line.index('three bellcap crawlers') < line.index('west to Nara')
 
     # Turn south at the previous crossing. Check the gap through the
     # white pear rows and the approach to the marked boar clearing.
@@ -367,7 +393,9 @@ def atlas(spawns, walk):
         assert 'white pear blossoms' in labels['vale.' + key].lower()
     for key in ('q7.offer','q7.summary','q7.active','directions304'):
         line = labels['vale.' + key].lower()
-        assert line.index('go east') < line.index('south at the inner loop') < line.index('cross the east road')
+        assert line.index('go east') < line.index('south at the inner loop') < line.index('blossom') < line.index('cross the east road')
+        if key in ('q7.summary','q7.active'):
+            assert line.index('east road') < line.index('three reedbank boars') < line.index('return to nara')
     target, = by_id('quest_locations')[304]['points']
     assert (target['x'],target['z']) == (339,335)
     path = [(u,v+1),(326,225),(332,256),(328,312),(335,323),(target['x'],target['z'])]
@@ -381,7 +409,29 @@ def atlas(spawns, walk):
         return {tuple(o['position'][::2]) for o in objects
                 if o['shape'] == 'obj/blocking/twinlight/' + name + '.glb'}
 
-    assert posts('pennant') == {(266,251),(272,246),(277,241),(283,236)}
+    # The two emblems stand off the road, on the east and south arms.
+    for name, point in [('shell-post',(333.5,221.5)), ('blossom-post',(324.5,238.5))]:
+        assert posts(name) == {point}
+        x, z = map(int, point)
+        assert not walk[z,x] and walk[z-1:z+2,x-1:x+2].sum() == 8
+
+    # The two ram signs stand west of the turn and uphill of the fork.
+    assert posts('ram-post') == {(245.5,125.5),(189.5,131.5)}
+    assert posts('spire-post') == {(253.5,120.5)}
+    for x,z in posts('ram-post') | posts('spire-post'):
+        col,row = int(x),int(z)
+        assert not walk[row,col] and walk[row-1:row+2,col-1:col+2].sum() == 8
+
+    red = posts('pennant')
+    assert red == {(266,251),(272,246),(277,241),(282.5,238.5)}
+    # At Tavi the camera swings east as the player turns to Pella.
+    # Allow space for the lamp bracket and the gilt edge of the cloth.
+    player = np.array([278,237])
+    away = player - residents[201][::2]
+    camera = player + 7.2 * away / np.linalg.norm(away)
+    orbit = np.linspace(player,camera,100)
+    for post in red:
+        assert np.linalg.norm(orbit-post,axis=1).min() > 1.75
     assert posts('west-pennant') == {(245,252),(230,252),(220,252),(211,251)}
 
     # The ready journal shows one line below the count. The routes
@@ -403,6 +453,9 @@ def atlas(spawns, walk):
     home = labels['vale.directions207'].lower()
     assert hunt.index('south') < hunt.index('pella') < hunt.index('west') < hunt.index('lantern')
     assert hunt.index('gold star on blue') < hunt.rindex('south') < hunt.index('skippers')
+    # Backing the camera around the player at Tavi’s hand-in used
+    # to run through the cottage when looking towards the tower.
+    assert walk[226:234,279:287].all()
     # By level opens the same map at Tavi before the first visit.
     # Both approaches meet at Pella for the turn up the footpath.
     assert home.index('tavi') < home.index('west') < home.index('tower') < home.index('skippers')
@@ -420,6 +473,25 @@ def atlas(spawns, walk):
     assert pz < 256 < light['position'][2] < mz
     assert walk[pz:257, px].all() and walk[256, lane:px+1].all()
     assert walk[256:mz+1, lane].all() and walk[mz, mx:lane+1].all()
+
+    # The blue cloth on the north lantern should also face travellers
+    # coming from Nara. Check the normal against the last three bends.
+    light, = (o for o in objects if o['shape'].endswith('/lake-light.glb')
+              and o['position'][::2] == [249.5,207])
+    _,s,_,c = light['rotation']
+    normal = np.array([2*s*c, 1-2*s*s])
+    for bend in [(271,215),(265,212),(256,208)]:
+        view = np.subtract(bend,light['position'][::2])
+        assert -normal @ view > .60*np.linalg.norm(view)
+
+    # From the south, keep the smaller flag off the lantern cloth.
+    # Allow for the third-person orbit behind the player at the turn.
+    post, = [(x,z) for x,z in posts('road-pennant') if z<230]
+    for distance in (7,12,18,25):
+        camera = np.array([256,215+distance])
+        star = np.subtract(light['position'][::2],camera)
+        flag = np.subtract(post,camera)
+        assert np.dot(star,flag) < .995*np.linalg.norm(star)*np.linalg.norm(flag)
 
     # Keep the meadow plants on the soil around Bellrest’s paving.
     for plant in objects:
@@ -485,6 +557,11 @@ def atlas(spawns, walk):
     with Image.open((P/pin['texture']).with_suffix('.png')) as marks:
         assert marks.size == (256,128) and marks.getpixel((64,64))[3] > 240
         assert min(marks.getpixel((30,30))) > 210
+        # Visible pin pixels, measured from the destination tip at
+        # the centre of the 128 px tile, drawn at half size.
+        pin_z, pin_x = np.nonzero(np.asarray(marks)[:128,:128,3])
+        pin_x = (pin_x-64)*.5
+        pin_z = (pin_z-64)*.5
     x0,z0,x1,z1 = guide['area']
     l,t,r,b = view['img_map']['rect']
     for location in locations:
@@ -550,8 +627,39 @@ def atlas(spawns, walk):
     assert [cx-16,cz-16,cx+16,cz+16] in [c['uv'] for c in chips]
     assert (cx-15-2*scout[0])*width/1024 > style['size']/2
     assert (2*scout[1]-cz-12)*width/1024 > style['size']/2
-    # Every light on the chart must coincide with a lantern post in the world.
+    # The two trail signs leave room for the player at the fork.
     with Image.open((P/art['texture']).with_suffix('.png')) as image:
+        fork_x, fork_z = 2*326, 2*225
+        for name, offset, radius, colour, hunt in [
+                ('shell-post',(19,29),13,(255,184,44),305),
+                ('blossom-post',(-12,10),16,(239,152,29),304)]:
+            post, = (o for o in objects if o['shape'].endswith('/'+name+'.glb'))
+            x,z = [round(2*n)+shift for n,shift in zip(post['position'][::2],offset)]
+            assert image.getpixel((x,z+2))[:3] == colour
+            assert image.getpixel((x-radius,z))[:3] == (17,37,54)
+            # Allow for the corners of each badge and the rotating arrow.
+            scale = (view['img_map']['rect'][2]-view['img_map']['rect'][0])/1024
+            assert (np.hypot(x-fork_x,z-fork_z)-radius*1.12)*scale > 8
+            camp, = by_id('quest_locations')[hunt]['points']
+            u = (x-2*camp['x'])*scale
+            v = (z-2*camp['z'])*scale
+            assert np.maximum(abs(pin_x-u),abs(pin_z-v)).min() > radius*scale+2
+
+        # The two ram signs share one badge, off the west arm of
+        # the loop. Test the player arrow at both forks and both pins.
+        (a,b),(u,v) = posts('ram-post')
+        rx,rz = round(a+u),round(b+v)-20
+        assert image.getpixel((rx,rz))[:3] == (255,247,220)
+        assert image.getpixel((rx-10,rz))[:3] == (255,207,86)
+        for x,z in ((197,140),(256,130)):
+            assert (np.hypot(rx-2*x,rz-2*z)-17)*scale > 8
+        for hunt in (306,307):
+            camp, = by_id('quest_locations')[hunt]['points']
+            ram_x = (rx-2*camp['x'])*scale
+            ram_z = (rz-2*camp['z'])*scale
+            assert np.hypot(pin_x-ram_x,pin_z-ram_z).min() > 17*scale+2
+
+        # Each landmark must match the location of its model.
         assert image.getpixel((hx,hz-4)) == (68,237,172)
         assert image.getpixel((fx+2,fz-4)) == (255,145,72)
         assert image.getpixel((dx+2,dz-5)) == (255,245,215)
@@ -1028,7 +1136,11 @@ def check():
             line = words['vale.'+key].lower()
             assert line.index('west') < line.index('lamp') < line.index('north road')
             if quest == 10:
-                assert line.index('north road') < line.index('split crown')
+                assert line.index('north road') < line.index('both loops') < line.index('split crown')
+                if key in ('q10.offer','directions307'):
+                    assert 'twin peaks' in line
+            else:
+                assert 'horn' in line and 'uphill' in line
     for key in ('q9.offer','q9.summary','directions306'):
         line = words['vale.'+key].lower()
         assert line.index('north road') < line.index('west at the outer loop') < line.index('fork')
