@@ -167,7 +167,7 @@ rotation=[0, -0.2079117, 0, 0.9781476]
 scale=[1, 1, 1]
 
 [[objects]]
-shape="obj/blocking/twinlight/road-pennant.glb"
+shape="obj/blocking/twinlight/scout-pennant.glb"
 position=[300, 12.0, 251]
 rotation=[0, -0.2079117, 0, 0.9781476]
 scale=[1, 1, 1]
@@ -186,7 +186,7 @@ scale=[1, 1, 1]
 
 [[objects]]
 shape="obj/blocking/twinlight/west-pennant.glb"
-position=[220, 12.0, 252]
+position=[216, 12.0, 252]
 rotation=[0, 0.5299193, 0, 0.8480481]
 scale=[1, 1, 1]
 
@@ -234,9 +234,9 @@ scale=[1.1573, 1.1573, 1.1573]
 
 [[objects]]
 shape="obj/blocking/lakewood/white-crook.glb"
-position=[262, 12.0, 283]
+position=[262.5, 12.0, 286.5]
 rotation=[0, 0.66262, 0, -0.7489557]
-scale=[0.9241, 0.9241, 0.9241]
+scale=[0.59, 0.59, 0.59]
 
 [[objects]]
 shape="obj/blocking/lakewood/arched-bough.glb"
@@ -288,9 +288,9 @@ scale=[1.3638, 1.3638, 1.3638]
 
 [[objects]]
 shape="obj/blocking/lakewood/arched-bough.glb"
-position=[325, 12.7021, 322]
+position=[325.5, 12.677, 321.5]
 rotation=[0, 0.8703557, 0, -0.4924236]
-scale=[1.2711, 1.2711, 1.2711]
+scale=[0.54, 0.54, 0.54]
 
 [[objects]]
 shape="obj/blocking/lakewood/late-bloom.glb"
@@ -336,9 +336,9 @@ scale=[0.9507, 0.9507, 0.9507]
 
 [[objects]]
 shape="obj/blocking/lakewood/arched-bough.glb"
-position=[338, 11.6089, 320]
+position=[338.5, 11.5866, 319.5]
 rotation=[0, 0.7986355, 0, -0.601815]
-scale=[1.0465, 1.0465, 1.0465]
+scale=[0.54, 0.54, 0.54]
 
 [[objects]]
 shape="obj/blocking/lakewood/white-crook.glb"
@@ -7374,9 +7374,9 @@ scale=[0.7673, 0.7673, 0.7673]
 
 [[objects]]
 shape="obj/blocking/woodlot/burnt-tip.glb"
-position=[335, 12.1471, 317]
+position=[335.5, 12.1303, 316.5]
 rotation=[0, 0.4305111, 0, 0.9025853]
-scale=[1.195, 1.195, 1.195]
+scale=[0.48, 0.48, 0.48]
 
 [[objects]]
 shape="obj/blocking/fenwood/low-silver.glb"
@@ -9858,9 +9858,9 @@ scale=[1, 1, 1]
 
 [[objects]]
 shape="obj/blocking/lakewood/late-bloom.glb"
-position=[247, 12.0, 270]
+position=[249.5, 12.0, 272.5]
 rotation=[0, 0.2419219, 0, 0.9702957]
-scale=[1, 1, 1]
+scale=[0.66, 0.66, 0.66]
 
 [[objects]]
 shape="obj/blocking/lakewood/foam-tree.glb"
@@ -10602,7 +10602,7 @@ scale=[1.134, 1.134, 1.134]
 
 [[objects]]
 shape="obj/decor/banks/bee-balm.glb"
-position=[250.8131, 12.3274, 183.383]
+position=[250.8131, 12.0705, 191.383]
 rotation=[0, 0.9612617, 0, -0.2756374]
 scale=[1.4405, 1.4405, 1.4405]
 
@@ -10632,7 +10632,7 @@ scale=[1.4952, 1.4952, 1.4952]
 
 [[objects]]
 shape="obj/decor/banks/brook-aster.glb"
-position=[262.1508, 11.9306, 183.3451]
+position=[262.1508, 12.0404, 176.3451]
 rotation=[0, 0.8949344, 0, 0.4461978]
 scale=[1.4748, 1.4748, 1.4748]
 
@@ -10710,7 +10710,7 @@ scale=[1.3206, 1.3206, 1.3206]
 
 [[objects]]
 shape="obj/decor/banks/brook-aster.glb"
-position=[331.9498, 11.9081, 249.2187]
+position=[337.9498, 11.9786, 249.2187]
 rotation=[0, 0.9953962, 0, -0.0958458]
 scale=[1.0898, 1.0898, 1.0898]
 
@@ -10752,7 +10752,7 @@ scale=[1.4043, 1.4043, 1.4043]
 
 [[objects]]
 shape="obj/decor/banks/crown-fern.glb"
-position=[330.1984, 11.9291, 262.7063]
+position=[323.1984, 11.9452, 262.7063]
 rotation=[0, 0.0087265, 0, 0.9999619]
 scale=[1.2903, 1.2903, 1.2903]
 
@@ -10812,19 +10812,19 @@ scale=[1.1686, 1.1686, 1.1686]
 
 [[objects]]
 shape="obj/decor/banks/field-oats.glb"
-position=[262.7275, 12.4292, 326.8291]
+position=[262.7275, 12.1132, 318.8291]
 rotation=[0, 0.66262, 0, 0.7489557]
 scale=[1.4401, 1.4401, 1.4401]
 
 [[objects]]
 shape="obj/decor/banks/crown-fern.glb"
-position=[261.5701, 12.4385, 327.1597]
+position=[261.5701, 12.118, 319.1597]
 rotation=[0, 0.9999619, 0, -0.0087265]
 scale=[1.2033, 1.2033, 1.2033]
 
 [[objects]]
 shape="obj/decor/banks/brook-aster.glb"
-position=[262.7135, 12.4374, 327.0018]
+position=[262.7135, 12.1182, 319.0018]
 rotation=[0, 0.8386706, 0, -0.544639]
 scale=[1.4484, 1.4484, 1.4484]
 
@@ -10920,7 +10920,7 @@ scale=[1.4248, 1.4248, 1.4248]
 
 [[objects]]
 shape="obj/decor/banks/crown-fern.glb"
-position=[249.8795, 12.3567, 328.5365]
+position=[249.8795, 12.6123, 334.5365]
 rotation=[0, 0.4146932, 0, -0.9099613]
 scale=[1.3956, 1.3956, 1.3956]
 
@@ -10938,7 +10938,7 @@ scale=[1.4871, 1.4871, 1.4871]
 
 [[objects]]
 shape="obj/decor/banks/white-spray.glb"
-position=[249.9202, 12.3868, 329.2028]
+position=[249.9202, 12.6391, 335.2028]
 rotation=[0, 0.7880108, 0, 0.6156615]
 scale=[0.9513, 0.9513, 0.9513]
 
@@ -10980,7 +10980,7 @@ scale=[0.9736, 0.9736, 0.9736]
 
 [[objects]]
 shape="obj/decor/banks/field-oats.glb"
-position=[181.1523, 11.922, 262.2039]
+position=[190.1523, 11.9235, 262.2039]
 rotation=[0, 0.8910065, 0, -0.4539905]
 scale=[1.1259, 1.1259, 1.1259]
 
@@ -17912,6 +17912,18 @@ scale=[1, 1, 1]
 shape="obj/blocking/twinlight/ram-post.glb"
 position=[189.5, 16.4891, 131.5]
 rotation=[0, 0.3420201, 0, 0.9396926]
+scale=[1, 1, 1]
+
+[[objects]]
+shape="obj/blocking/twinlight/scout-pennant.glb"
+position=[262.5, 12.0, 208.5]
+rotation=[0, 0.2672384, 0, 0.9636305]
+scale=[1, 1, 1]
+
+[[objects]]
+shape="obj/blocking/twinlight/blossom-post.glb"
+position=[334.5, 12.0418, 283.5]
+rotation=[0, 0.9935719, 0, -0.1132032]
 scale=[1, 1, 1]
 
 [[sound_sets]]

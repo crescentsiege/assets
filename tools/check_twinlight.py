@@ -178,6 +178,10 @@ def atlas(spawns, walk):
     for key in ('ready','done','next'):
         line = labels['vale.q2.' + key].lower()
         assert line.index('west') < line.index('pella') < line.index('north') < line.index('sen')
+    forge = labels['vale.q4.next']
+    assert forge.index('East') < forge.index('bell') < forge.index('Orin') < forge.index('forge')
+    scout = labels['vale.q5.next']
+    assert scout.index('North') < scout.index('flag') < scout.index('Nara')
     # The same map opens beside Lio and from the moth meadow. Return
     # east to the tower before following the first set of pennants.
     route = labels[by_id('quest_locations')[202]['caption']]
@@ -246,6 +250,10 @@ def atlas(spawns, walk):
     # The attack lesson should still be available after the timed tip fades.
     keys = {b['action']: b['keys'] for b in read('profile/controls/bindings.toml')['bind']}
     assert 'KeyZ' in keys['target_nearest_enemy'] and 'KeyR' in keys['auto_attack']
+    assert 'KeyJ' in keys['window:helper']
+    maps = field_help.split('|')[0]
+    assert maps.index('Press J') < maps.index('Contracts') < maps.index('double-click')
+    assert maps.index('Details') < maps.index('camp') < maps.index('Location') < maps.index('hand in')
     for key in ('summary','active'):
         assert 'Z targets. R attacks.' in labels['vale.q2.' + key]
     assert field_help.index('Z targets the nearest enemy') < field_help.index('R to attack')
@@ -346,8 +354,23 @@ def atlas(spawns, walk):
     assert walk[v-5:v+1,u:u+8].all()
     cottage, = (o for o in objects if o['shape'].endswith('/ridge-cottage.glb')
                 and v < o['position'][2] < z and abs(o['position'][0]-x) < 5)
-    flag, = (o for o in objects if o['shape'].endswith('/road-pennant.glb')
-             and v < o['position'][2] < z and abs(o['position'][0]-x) < 8)
+    # Both approaches to Nara use the canopy from the town map.
+    north, flag = sorted((o for o in objects if o['shape'].endswith('/scout-pennant.glb')),
+                         key=lambda o: o['position'][2])
+    bx, _, bz = north['position']
+    assert 260 < bx < 269 and 204 < bz < 211
+    assert walk[190:220,254:259].all()
+    _, s, _, c = north['rotation']
+    normal = np.array([2*s*c, 1-2*s*s])
+    for point in ((256,192), (256,201), (256,208), (271,215)):
+        view = np.subtract(point, (bx,bz))
+        assert abs(normal @ view) > .5*np.linalg.norm(view)
+    # The marker stands outside the direct walk to the next bend.
+    for t in np.linspace(0,1,40):
+        cx, cz = 256+9*t, 208+4*t
+        assert np.hypot(cx-bx,cz-bz) > 1.7
+        assert walk[int(cz),int(cx)]
+    assert v < flag['position'][2] < z and abs(flag['position'][0]-x) < 8
     lane = 298
     assert cottage['position'][0] < lane < flag['position'][0]
     assert walk[v:z+1, lane-1:lane+1].all()
@@ -409,9 +432,10 @@ def atlas(spawns, walk):
         return {tuple(o['position'][::2]) for o in objects
                 if o['shape'] == 'obj/blocking/twinlight/' + name + '.glb'}
 
-    # The two emblems stand off the road, on the east and south arms.
-    for name, point in [('shell-post',(333.5,221.5)), ('blossom-post',(324.5,238.5))]:
-        assert posts(name) == {point}
+    # Cross at the shell or follow the blossom south past the east road.
+    assert posts('shell-post') == {(333.5,221.5)}
+    assert posts('blossom-post') == {(324.5,238.5),(334.5,283.5)}
+    for point in posts('shell-post') | posts('blossom-post'):
         x, z = map(int, point)
         assert not walk[z,x] and walk[z-1:z+2,x-1:x+2].sum() == 8
 
@@ -432,7 +456,16 @@ def atlas(spawns, walk):
     orbit = np.linspace(player,camera,100)
     for post in red:
         assert np.linalg.norm(orbit-post,axis=1).min() > 1.75
-    assert posts('west-pennant') == {(245,252),(230,252),(220,252),(211,251)}
+    assert posts('west-pennant') == {(245,252),(230,252),(216,252),(211,251)}
+    # Give the camera room for the first two steps away from Pella.
+    # Check the rays at cloth height towards both Orin and the tower.
+    for heading in ([2,3],[9,1]):
+        direction = np.array(heading)/np.linalg.norm(heading)
+        for travel in (1.2,2.4):
+            player = np.array([221,252])+travel*direction
+            centre = player-np.linspace(0,4.0,40)[:,None]*direction
+            for post in posts('west-pennant'):
+                assert np.linalg.norm(centre-post,axis=1).min() > 1.75, post
 
     # The ready journal shows one line below the count. The routes
     # meet at the same crossing on the way back to the awning.
@@ -592,7 +625,7 @@ def atlas(spawns, walk):
         l,t,r,b = box['rect']
         assert l <= left < right <= r and t <= top < bottom <= b
     chips = [c for c in key['children'] if c.get('texture') == art['texture']]
-    assert len({tuple(c['uv']) for c in chips}) == 10
+    assert len({tuple(c['uv']) for c in chips}) == 11
     # Sen stands southeast of the cottage. Check that its key swatch
     # samples the roof above the market, clear of the resident's marker.
     house, = (o['position'][::2] for o in objects if o['shape'].endswith('/sen-cottage.glb'))
@@ -601,6 +634,16 @@ def atlas(spawns, walk):
     width = area['rect'][2] - area['rect'][0]
     assert (sx*2-hx-11)*width/1024 > style['size']/2
     assert (sz*2-hz-12)*width/1024 > style['size']/2
+    title, divider, first = key['children'][:3]
+    assert title['rect'][3] <= divider['rect'][1] < divider['rect'][3] <= first['rect'][1]
+    # Keep Pella's fringe below Sen's roof and above the pennants.
+    mx, mz = indigo['position'][::2]
+    mx, mz = 2*mx-10, 2*mz-13
+    assert [mx-13,mz-13,mx+13,mz+13] in [c['uv'] for c in chips]
+    assert hz+12 < mz-10 < mz+10 < min(2*z-5 for x,z in posts('west-pennant'))
+    for actor in (201,207):
+        x,_,z = residents[actor]
+        assert max(abs(2*x-mx)-13,abs(2*z-mz)-10)*width/1024 > style['size']/2
     # Leave the north edge of the forge clear for Orin's name on hover.
     forge, = (o['position'][::2] for o in objects if o['shape'].endswith('/forge.glb'))
     fx,fz = (2*n+8 for n in forge)
@@ -633,7 +676,8 @@ def atlas(spawns, walk):
         for name, offset, radius, colour, hunt in [
                 ('shell-post',(19,29),13,(255,184,44),305),
                 ('blossom-post',(-12,10),16,(239,152,29),304)]:
-            post, = (o for o in objects if o['shape'].endswith('/'+name+'.glb'))
+            post, = (o for o in objects if o['shape'].endswith('/'+name+'.glb')
+                     and o['position'][2] < 256)
             x,z = [round(2*n)+shift for n,shift in zip(post['position'][::2],offset)]
             assert image.getpixel((x,z+2))[:3] == colour
             assert image.getpixel((x-radius,z))[:3] == (17,37,54)
@@ -660,6 +704,8 @@ def atlas(spawns, walk):
             assert np.hypot(pin_x-ram_x,pin_z-ram_z).min() > 17*scale+2
 
         # Each landmark must match the location of its model.
+        assert image.getpixel((mx,mz-4)) == (85,64,188)
+        assert image.getpixel((mx,mz+3)) == (255,250,237)
         assert image.getpixel((hx,hz-4)) == (68,237,172)
         assert image.getpixel((fx+2,fz-4)) == (255,145,72)
         assert image.getpixel((dx+2,dz-5)) == (255,245,215)
@@ -1086,6 +1132,22 @@ def check():
     assert struct.unpack_from('<3f3I',raw,40)==(0,0,1,512,512,0)
     walk = np.frombuffer(raw,'u1',offset=64).reshape(512,512)
     check_walk(server, walk)
+    # The camera looks back through the east hip of the smithy on
+    # the path to the moths. Check in local metres, facing east.
+    from check_reach import collision_mesh, crossings
+    forge = collision_mesh(P/'obj/blocking/stillmere/forge.glb')
+    offset = 8.5*np.array([np.cos(.53),np.sin(.53),0])
+    for x in (-11,-12):
+        assert crossings(np.array([x,1.3,-1]),offset,forge)
+    assert not crossings(np.array([-11,1.3,-5.5]),offset,forge)
+    # Leave the final metre out of the probe so a late hit fails.
+    for x in np.arange(-12.5,-10.9,.25):
+        assert crossings(np.array([x,1.6,-1]),offset*(7.5/8.5),forge)
+    # The market path starts just in front of Sen's gable.
+    cottage = collision_mesh(P/'obj/blocking/reeds/sen-cottage.glb')
+    back = np.array([0,offset[1],-offset[0]])
+    assert crossings(np.array([0,1.6,9.2]),back*(7.5/8.5),cottage)
+    assert not crossings(np.array([3.5,1.3,8.5]),back,cottage)
     assert not any(b.any() for b in (walk[:56],walk[-56:],walk[:,:56],walk[:,-56:]))
     x,y,z = server['start']['position']
     seen = reachable(walk,(x,z))
@@ -1109,6 +1171,21 @@ def check():
     assert len([t for t in terrain['tile_textures'] if '/reach-ground/' in t])>=12
     heights = np.asarray(Image.open(P/terrain['height']['image']))* (64./65535)
     assert min(heights[0].min(),heights[-1].min(),heights[:,0].min(),heights[:,-1].min())>40
+    # The camera crosses these two cells at the bends in the orchard.
+    orchard = read('zones/twinlight.zone.toml')['objects']
+    for shape,px,pz in [('arched-bough',325.5,321.5),
+                        ('arched-bough',338.5,319.5),('burnt-tip',335.5,316.5)]:
+        tree, = (o for o in orchard if o['position'][::2]==[px,pz])
+        assert tree['shape'].endswith('/'+shape+'.glb') and max(tree['scale'])<=.55
+        u,v = int(px),int(pz)
+        assert not walk[v,u] and walk[v-1:v+2,u-1:u+2].sum()==8
+    # The flowering trees on the way back from Ves and Enna stay
+    # outside the line of sight to the square.
+    for shape,px,pz,scale in [('late-bloom',249.5,272.5,.66),
+                              ('white-crook',262.5,286.5,.59)]:
+        tree, = (o for o in orchard if o['position'][::2]==[px,pz])
+        assert tree['shape'].endswith('/'+shape+'.glb') and max(tree['scale'])<=scale
+        assert not walk[int(pz),int(px)]
     # Keep both gaps around the northern row of flowering pears clear.
     # The camera looks over them from the edge of the boar clearing.
     assert walk[315:319,338:350].all()
@@ -1196,6 +1273,20 @@ def check():
         u,v = np.rint(np.linspace(a,b,40)).astype(int).T
         assert trail[v,u].all(), (a,b)
         assert all(walk[v+i,u].all() for i in (-1,0,1))
+    # The orchard track leaves the southbound loop at the east road.
+    # Keep the gap between the pear trunks open and the pen unpaved.
+    point, = by_id('quest_locations')[304]['points']
+    cx,cz = point['x'],point['z']
+    left,top,right,edge = next(s['confine'] for s in server['spawn']
+                               if s['template']==304 and s['confine'][0]<=cx<=s['confine'][2]
+                               and s['confine'][1]<=cz<=s['confine'][3])
+    assert not trail[top:edge+1,left:right+1].any()
+    steps = [(332,256),(330,272),(330,278),(328,286),(328,292),
+             (330,298),(329,305),(328,312),(335,323)]
+    for a,b in zip(steps,steps[1:]):
+        u,v = np.rint(np.linspace(a,b,80)).astype(int).T
+        assert trail[v,u].all(), (a,b)
+        assert all(walk[v,u+i].all() for i in (-1,0,1)), (a,b)
     # Market day and Reed silk both go south from the green cottage.
     # Keep the stall grasses and the flowers off the worn centre.
     steps = [(224,239),(224,243),(225,247),(225,250),(224,252),(223,255)]
@@ -1241,6 +1332,15 @@ def check():
         u,v = np.rint(np.linspace(a,b,40)).astype(int).T
         assert trail[v,u].all() and walk[v,u].all()
     pathmask = np.asarray(roads())>0
+    # Keep the centres of all four inner junctions clear of plantings.
+    core = np.asarray(roads(-1))>0
+    for plant in read('zones/twinlight.zone.toml')['objects']:
+        if not plant['shape'].startswith('obj/decor/'):
+            continue
+        px,_,pz = plant['position']
+        for east,south in ((256,181),(332,256),(256,330),(180,256)):
+            if np.hypot(px-east,pz-south) < 12:
+                assert not core[round(pz),round(px)], plant
     templates = by_id('npc_templates')
     hud = read('profile/hud.toml')
     rule, = hud['relation']['neutral_types']
@@ -1322,6 +1422,15 @@ def check():
     assert captions['vale.q9.title'] in onward and 'bell pin' in hint
     more = nqp['quests']['more']
     business = read('strings/en/quests.toml')[more]
+    # The two trophies go to different people on separate trips.
+    board, pin, clapper = read('strings/en/guide.toml')['guide.page6.body'].split('|')
+    assert board.index('Press P') < board.index(captions[choice['label']]) < board.index('Nara')
+    assert board.index('blue awning') < board.index(business) < board.rindex(captions[choice['label']])
+    assert pin.index('Each traveller') < pin.index('bell pin') < pin.index('east') < pin.index('lamp')
+    assert pin.index('canopy flag') < pin.index('Nara') < pin.index(captions['vale.q10.title'])
+    assert clapper.index('Hushback') < clapper.index('each') < clapper.index('dawn clapper')
+    assert clapper.index('south') < clapper.index('both loops') < clapper.index('Lio') < clapper.index('bell tower')
+    assert 'alone' in clapper
     panel = read('ui/layouts/npc_menu.cslayout')['root']
     controls = {c['id']:c for c in panel['children']}
     assert controls['Text_Title']['kind']=='text' and controls['btn_close']['kind']=='button'

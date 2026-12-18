@@ -240,11 +240,13 @@ fill = true''')
         ('Two road loops','Both loops meet the north and south roads. Follow the spokes back to the bell tower.'
                           '|Go east from Nara’s blue awning to the inner loop. For Bellcap crawlers, cross by the gold shell. For the orchard, turn south at the white blossom.'
                           '|Glasswater lies west, the Crown Elm east. Take the north road to the outer loop. Turn west at the horns for rams or go straight to the twin peaks of Split Crown.'),
-        ('Out in the fields','In Contracts, double-click a hunt. Choose Details to see the camp on the map.'
+        ('Out in the fields','Press J. In Contracts, double-click a hunt. Choose Details to find the camp or Location to see where to hand in.'
                              '|Move close. Z targets the nearest enemy. Check its name, then press R to attack.'
                              '|After a fight, right-click the ground bundle and choose Take all. Check your pack with I.'
                              '|Moths and skippers live near town. Crawlers and boars roam farther out. Look for rams and drakes beyond the outer loop.'),
-        ('Travelling together','At Nara on the northeast path, choose Other business from the quest list to reach the Party board.|Each traveller needs a pin and a clapper. Check your packs before returning to town. You can finish the story alone.'),
+        ('Travelling together','Press P for the Party board. At Nara’s blue awning, choose Other business from the quest list, then Party board.'
+                                 '|Each traveller needs a bell pin from the rams. Turn east at the lamp by the canopy flag. Give Nara your pin. Speak to her again and choose First light.'
+                                 '|After Hushback, check that each of you has a dawn clapper. Go south past both loops to Lio at the bell tower. You can finish the story alone.'),
     ]
     for i,(title,body) in enumerate(pages,1):
         guide[f'"guide.page{i}.title"'] = json.dumps(title)
@@ -602,7 +604,11 @@ fill = true''')
            kills=(307,1),needs=[dict(kind='item',item=416,count=1,consume=True,source=307)])
     # Keep the next destination in local chat after the reward panel
     # replaces the hand-in. Only the traveller gets the reminder.
-    directions = {203:'at the east forge', 217:'north of the forge'}
+    directions = {
+        203:'East past the bell to {name}’s forge',
+        207:'West to Pella, north to {name}',
+        217:'North past the flag to {name}',
+    }
     recipients = {step['quest']:step['npc'] for step in steps}
     events = ['format = 1']
     scripts = []
@@ -616,11 +622,8 @@ fill = true''')
         name = RESIDENTS[actor][0]
         if recipients[previous] == actor:
             hint = f'Speak to {name} again'
-        elif actor == 207:
-            # Leave both turns in chat when the reward covers Tavi’s directions.
-            hint = f'West to Pella, north to {name}'
         else:
-            hint = f'{name}, {directions[actor]}'
+            hint = directions[actor].format(name=name)
         line = text(f'q{previous}.next',f'Next · {title} · {hint}')
         completion(previous,2110+previous,
                    f'op = "notice", kind = "next_contract", text = "{line}", to = "self"')

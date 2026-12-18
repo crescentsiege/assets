@@ -49,6 +49,27 @@ def reed_silk():
     return panel
 
 
+def cottage_hull(m):
+    # The market camera passes over the front gable. Allow half a metre
+    # for the near plane at the bargeboards above the reed sign.
+    def corners(a,y,b):
+        return [(-a,y,b),(a,y,b),(a,y,-b),(-a,y,-b)]
+
+    base = corners(2.555,-.28,2.065)
+    wall = corners(2.555,2.94,2.065)
+    skirt = corners(3.05,2.94,2.97)
+    eaves = corners(3.05,3.65,2.97)
+    m.simple_face(base[::-1],STONE)
+    for lower,upper in ((base,wall),(wall,skirt),(skirt,eaves)):
+        for i in range(4):
+            j = (i+1)%4
+            m.simple_face([lower[i],lower[j],upper[j],upper[i]],STONE)
+    a,b,c,d = eaves
+    front,back = (0,5.84,2.97),(0,5.84,-2.97)
+    for face in ([a,b,front],[b,c,back,front],[c,d,back],[d,a,front,back]):
+        m.simple_face(face,STONE)
+
+
 def build():
     dest = P / 'obj/blocking/reeds'
     dest.mkdir(exist_ok=True)
@@ -68,5 +89,5 @@ def build():
     atlas.paste(reed_silk(), (3*SIZE,3*SIZE))
     atlas.resize((1024,1024), Image.Resampling.LANCZOS).save(dest/'limewash.png')
     export('reeds','sen-cottage',signed_cottage,
-           lambda m:m.box(0,-.28,0,5.11,3.7,4.13,STONE),
+           cottage_hull,
            'obj/blocking/reeds/limewash.ktx2',VillageSurface(2))

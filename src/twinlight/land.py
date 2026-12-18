@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw, ImageFilter
 ROOT = Path(__file__).resolve().parents[2]
 P = ROOT / "package"
 sys.path[:0] = [str(ROOT/"src/reach"), str(ROOT/"src"), str(ROOT/"tools")]
-from transitions import overlay_cells, png16
+from transitions import D4, linear, overlay_cells, png16, srgb
 from surfaces import dress
 
 
@@ -157,6 +157,15 @@ def meadow_trail_distance(x,z):
     return trail_distance(x,z,bends)
 
 
+def orchard_trail_distance(x,z):
+    # South of the east road the loop bends back towards town. Leave
+    # the verge by the fallen kerb, then wind between the pear trunks.
+    bends = [(330,272,1.85),(329.5,278,1.58),(327.75,286,1.23),
+             (328.4,292,1.16),(329.9,298,1.38),(329,305,1.28),
+             (328.3,312,1.16),(330,315,1.24),(333.3,320,1.28),(335,323,1.08)]
+    return trail_distance(x,z,bends)
+
+
 def lamp_trail_distance(x,z):
     # Walk west from Nara between the cottage and the moth meadow.
     # Meet the north road opposite the lamp at the end of the wall.
@@ -217,12 +226,31 @@ def materials(x,z,h):
     soil[ram_trail_distance(x,z)<=0] = 4
     soil[scout_trail_distance(x,z)<=0] = 4
     soil[meadow_trail_distance(x,z)<=0] = 4
+    soil[orchard_trail_distance(x,z)<=0] = 4
     soil[lamp_trail_distance(x,z)<=0] = 4
     soil[west_trail_distance(x,z)<=0] = 4
     packed = (np.hypot(x-256,z-256)<35) & (field+.5*fringe>.45)
     soil[packed & (soil!=4)] = 9
     assert set(np.unique(soil))==set(range(len(NAMES)))
     return soil,field
+
+
+def distant_ground(cells, refs):
+    """Average each painted quadrant in linear light, keeping the edge turns."""
+    swatches = []
+    for ref in refs:
+        with Image.open((P/ref).with_suffix(".png")) as image:
+            rgba = np.asarray(image.convert("RGBA"))
+        alpha = rgba[...,3:]/255.
+        paint = np.concatenate((linear(rgba[...,:3])*alpha,alpha),axis=2)
+        swatches.append(paint.reshape(2,128,2,128,4).mean(axis=(1,3)).reshape(4,4))
+    turns = np.asarray(swatches)[:,D4]
+    base,layer,angle,turn = cells.transpose(2,0,1)
+    ground = turns[base,angle,:,:3]
+    mask = layer != 65535
+    top = turns[layer[mask],turn[mask]]
+    ground[mask] = top[...,:3] + (1-top[...,3:])*ground[mask]
+    return ground.reshape(512,512,2,2,3).transpose(0,2,1,3,4).reshape(1024,1024,3)
 
 
 def build():
@@ -250,9 +278,7 @@ def build():
         if prior not in used:
             prior.unlink()
     png16(data/"cells.png", cells)
-    # Colour on the far patches includes the repeated texel on each side.
-    means = np.stack([m.mean(axis=(0,1)) for m in mats])
-    colour = means[soil]*(1+.056*field[...,None])
+    ground_colour = distant_ground(cells,refs)
     # The distant sheet reaches past the prop draw distance. Paint strata,
     # light on exposed ribs and blue-green shade around the waterline.
     edge = np.minimum(np.minimum(x,z),np.minimum(512-x,512-z))
@@ -273,11 +299,6 @@ def build():
     exposed = np.clip(.62+.24*strata+.32*seams+.11*broken,.46,1.35)
     sandstone = np.array([176,150,116])*exposed[...,None]
     cliffs += lake[...,None]*(sandstone-cliffs)
-    colour = (1-wall[...,None])*colour+wall[...,None]*cliffs
-    far = Image.fromarray(np.uint8(colour.clip(0,255))).resize((1022,1022),Image.Resampling.BICUBIC)
-    t = np.arange(1024)
-    i = t//512*510+t%512
-    Image.fromarray(np.asarray(far)[np.ix_(i,i)]).save(data/"far.png")
     (P/"terrain/twinlight.terrain.toml").write_text(f'''samples_per_side=513
 cell_size=1
 origin=[0,0]
@@ -298,10 +319,28 @@ darkness=1.0
 ''' + water())
     # Preserve the existing scatter exclusion along the full road reserve.
     soil[np.asarray(roads())>0] = 4
-    return soil
+    return soil, (ground_colour,wall,cliffs)
 
 
-def wash(objects):
+def paint_distance(distant, pixels):
+    ground_colour,wall,cliffs = distant
+    # The two active wear texels per metre line up with the tile quadrants.
+    # Exclude the light map guard before adding the colour map inset (TER-021).
+    wear = pixels[1:-1,1:-1]
+    alpha = wear[...,3:]/255.
+    lit = ground_colour*(1-alpha) + linear(wear[...,:3])*alpha
+    field = Image.fromarray(srgb(lit)).resize((1020,1020),Image.Resampling.LANCZOS)
+    field = np.pad(np.asarray(field),((1,1),(1,1),(0,0)),mode="edge")
+    # Preserve the painted strata where the distant slopes rise above the paths.
+    mask = Image.fromarray(np.uint8(255*wall)).resize((1022,1022),Image.Resampling.BICUBIC)
+    rock = Image.fromarray(np.uint8(cliffs.clip(0,255))).resize(mask.size,Image.Resampling.BICUBIC)
+    far = Image.composite(rock,Image.fromarray(field),mask)
+    t = np.arange(1024)
+    i = t//512*510+t%512
+    Image.fromarray(np.asarray(far)[np.ix_(i,i)]).save(P/"terrain/data/twinlight/far.png")
+
+
+def wash(objects, distant):
     # A common light map breaks up tile repetition and beds the canopies and eaves.
     shade = Image.new('L',(1026,1026))
     d = ImageDraw.Draw(shade)
@@ -316,10 +355,20 @@ def wash(objects):
         d.ellipse((u-r,v-.7*r,u+r,v+.7*r),130)
     shadow = np.asarray(shade.filter(ImageFilter.GaussianBlur(3)))
     rut = np.asarray(roads(-2).filter(ImageFilter.GaussianBlur(1.75)).resize((1026,1026)))/255.
+    # Uneven drying across the valley, from long swathes of pale grass
+    # down to the smaller patches of moss between the stones.
+    rng = np.random.default_rng(43042)
+    def patches(side):
+        samples = rng.uniform(-1,1,(side,side)).astype(np.float32)
+        field = Image.fromarray(samples).resize((1026,1026),Image.Resampling.BICUBIC)
+        return np.asarray(field).clip(-1,1)
+
+    grassland = .5+.27*patches(19)+.15*patches(53)+.08*patches(173)
+    moss = .48*patches(46)+.46*patches(137)+.32*patches(316)
     pixels = np.empty((1026,1026,4),dtype=np.uint8)
     for j in range(0,1026,100):
         x,z = np.meshgrid((np.arange(1026)-.5)/2,(np.arange(j,min(j+100,1026))-.5)/2)
-        grass = .5+.23*np.sin(x/7+z/16)+.16*np.sin(z/4-x/8)+.11*np.sin(2*x-3*z)
+        grass = grassland[j:j+100].astype(float)
         grain = .5+.5*np.sin(5.5*x+7.3*z)*np.cos(11.3*x-1.2*z)
         road = rut[j:j+100]
         loam = .53*np.cos(.41*x+.71*z+np.sin(z/3))+.42*np.sin(.91*x-.33*z)+.27*np.cos(1.4*z+x)
@@ -328,12 +377,15 @@ def wash(objects):
         road = np.maximum(road,smooth((.85-ram_trail_distance(x,z)+.45*loam)/2.3))
         road = np.maximum(road,smooth((.85-scout_trail_distance(x,z)+.45*loam)/2.3))
         road = np.maximum(road,smooth((.85-meadow_trail_distance(x,z)+.45*loam)/2.3))
+        road = np.maximum(road,smooth((.85-orchard_trail_distance(x,z)+.45*loam)/2.3))
         road = np.maximum(road,smooth((.85-lamp_trail_distance(x,z)+.45*loam)/2.3))
         road = np.maximum(road,smooth((.85-west_trail_distance(x,z)+.45*loam)/2.3))
-        overlay = .15+.26*grass+.09*grain+.17*np.abs(loam)
+        # Keep the road edges and their warmer wheel tracks in place.
+        mottling = moss[j:j+100]+.16*loam
+        overlay = .15+.26*grass+.09*grain+.17*np.abs(mottling)
         tint = np.stack((77+110*grass,114+55*grass,56+18*grass),-1)
-        tint += smooth(-loam*1.25)[...,None]*([35,76,60]-tint)
-        tint += smooth(loam*1.18)[...,None]*([181,150,78]-tint)
+        tint += smooth(-mottling*1.25)[...,None]*([35,76,60]-tint)
+        tint += smooth(mottling*1.18)[...,None]*([181,150,78]-tint)
         trail = np.array([193,140,72])+(grain*23+loam*14)[...,None]
         tint += road[...,None]*(trail-tint)
         overlay += road*(.38+.13*grain-overlay)
@@ -346,6 +398,7 @@ def wash(objects):
         alpha = dark+overlay*(1-dark)
         col = (tint*(overlay*(1-dark))[...,None]+[27,30,47]*dark[...,None])/alpha[...,None]
         pixels[j:j+100] = np.uint8(np.dstack((col,alpha*255)).clip(0,255))
+    paint_distance(distant,pixels)
     t = np.arange(2048)
     idx = t//4*2+t%4
     Image.fromarray(pixels[np.ix_(idx,idx)]).save(P/'terrain/data/twinlight/wear.png')

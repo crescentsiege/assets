@@ -66,7 +66,7 @@ def models():
                lambda m:m.box(0,-.3,0,.87,4.5,.87,LIME),atlas)
 
 
-def scatter(add,walk,pear,blooms,camps):
+def scatter(add,walk,pear,blooms,camps,soil):
     rng=random.Random(42207)
     stones=('pear-wall','plum-wall','apple-wall')
     for index,(a,b) in enumerate(((0,-1),(1,0),(0,1),(-1,0))):
@@ -75,6 +75,15 @@ def scatter(add,walk,pear,blooms,camps):
             if any(abs(x-u)<17 and abs(z-v)<17 for group in camps.values() for u,v in group):
                 return
             if walk[int(z),int(x)]:
+                # The lamp beds extend across the inner loop. Slide each
+                # stray clump along its verge onto the grass, clear of
+                # the walls. The pairs follow the gates clockwise from
+                # north, left and right as seen walking out of Bellrest.
+                if name in blooms and soil[round(z),round(x)] == 4:
+                    offsets = [(-8,7),(6,-7),(-8,6),(-9,-9)]
+                    shift = offsets[index][int(t>0)]
+                    x,z = x+a*shift,z+b*shift
+                    assert walk[int(z),int(x)] and soil[round(z),round(x)] == 0
                 add(name,x,z,scale,yaw,sink)
         for side in (-1,1):
             gate=49+(index*3)%5

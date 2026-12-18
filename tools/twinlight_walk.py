@@ -99,7 +99,8 @@ def checkpoints(server):
                 follow(woods[::-1] + meadow[::-1] + [(x-1,z)], 'back_to_scout')
                 # Orchard patrol turns south at that same crossing.
                 approach = meadow + [(332,256)]
-                pears = [(328,312), (335,323)]
+                pears = [(330,272), (330,278), (328,286), (328,292),
+                         (330,298), (329,305), (328,312), (335,323)]
                 follow(approach, 'east_junction')
                 follow(pears, 'pear_gap')
                 follow([(339,335)], 'orchard_from_scout')

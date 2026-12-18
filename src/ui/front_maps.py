@@ -63,6 +63,7 @@ def vale_key():
         ('Split Crown', 'North road', (512,206,20)),
         ('Red pennants', 'Tavi · one light', (0,0,64,64)),
         ('Blue pennants', 'Moths · two lights', (64,0,128,64)),
+        ('Indigo stall', 'Pella · west road', (426,485,13)),
         ('Green cottage', 'Sen · west market', (428,458,16)),
         ('East forge', 'Orin · east road', (600,552,16)),
         ('Scout’s awning', 'Nara · northeast', (612,422,16)),
@@ -70,20 +71,21 @@ def vale_key():
         ('Store items', 'Enna · southeast', (580,586,16)),
         ('Turn lamps', 'West and north', (499,414,15)),
     ]
-    rows = [label("",0,0,176,30,"Map key",15,"title",GOLD,align="centre"),
-            img("separator",6,31,164,6)]
+    rows = [label("",0,0,176,26,"Map key",15,"title",GOLD,align="centre"),
+            img("separator",6,27,164,6)]
+    step = 31
     for i,(name,hint,symbol) in enumerate(entries):
-        top = 37+i*33
+        top = 33+i*step
         if len(symbol) == 4:
-            mark = node("image","",6,top+1,30,30,
+            mark = node("image","",7,top+1,28,28,
                         texture="ui/twinlight/pennants.ktx2",uv=list(symbol))
         else:
             x,z,r = symbol
-            mark = node("image","",7,top+2,28,28,texture=CHART,uv=[x-r,z-r,x+r,z+r])
-        rows.extend((img("slot.normal",5,top,32,32),mark,
-                     label("",49,top,126,18,name,12),
-                     label("",49,top+18,126,15,hint,10,color=MUTED)))
-    return group("vale_key",510,119,176,37+33*len(entries),*rows)
+            mark = node("image","",8,top+2,26,26,texture=CHART,uv=[x-r,z-r,x+r,z+r])
+        rows.extend((img("slot.normal",6,top,30,30),mark,
+                     label("",49,top,126,17,name,12),
+                     label("",49,top+17,126,14,hint,10,color=MUTED)))
+    return group("vale_key",510,119,176,33+step*len(entries),*rows)
 
 
 def world_map():

@@ -118,12 +118,38 @@ def tower(m):
     yield
 
 
-def pennant(m, cloth):
+def canopy_badge(m):
+    # The two posts, pitched roof and three drops match awning_on_chart.
+    # Cut the relief right through the cloth so either approach reads.
+    def triangle(left, right, base, tip, depth, colour):
+        points = [(left,base),(right,base),((left+right)/2,tip)]
+        if tip < base:
+            points.reverse()
+        front = [(x,y,depth) for x,y in points]
+        back = [(x,y,-depth) for x,y in points]
+        m.face(front,colour)
+        m.face(back[::-1],colour)
+        for i in range(3):
+            m.face([front[i-1],back[i-1],back[i],front[i]],colour)
+
+    m.box(.51,1.68,0,.82,1.2,.12,SHADE)
+    for x in (.21,.81):
+        m.box(x,1.78,0,.075,.51,.16,GILT)
+    triangle(.12,.90,2.33,2.81,.084,GLOW)
+    triangle(.27,.75,2.33,2.60,.095,TILE)
+    m.box(.51,2.255,0,.78,.075,.20,GILT)
+    for x in (.27,.51,.75):
+        triangle(x-.115,x+.115,2.255,2.105,.09,GLOW)
+
+
+def pennant(m, cloth, *, scout=False):
     m.box(0,-.2,0,.15,3.8,.15,TIMBER)
     # Keep the painted stone and the lamp count even at the farthest LOD.
     m.box(0,-.12,0,.40,.51,.40,TILE)
     cloth_panel(m,.51,1.42,0,.94,1.74,.095,cloth,west_route=cloth==BLUE)
     m.box(.46,3.2,0,1.32,.12,.12,BRONZE)
+    if scout:
+        canopy_badge(m)
     if cloth in (RED,BLUE):
         # The red route has one high light. The blue route has two
         # lights at different heights, also legible without colour.
@@ -159,5 +185,7 @@ def build():
     for name,cloth in (("pennant",RED),("west-pennant",BLUE),("road-pennant",TILE)):
         export("twinlight",name,lambda m:pennant(m,cloth),
                lambda m:m.box(0,-.2,0,.46,3.8,.46,LIME),swatch)
+    export("twinlight","scout-pennant",lambda m:pennant(m,TILE,scout=True),
+           lambda m:m.box(0,-.2,0,.46,3.8,.46,LIME),swatch)
     export("twinlight","crown-elm",crown,
            lambda m:m.loft([(-.4,0,0,.5,.48),(5,-.21,0,.27,.27)],10,BARK),ATLAS,Tree())

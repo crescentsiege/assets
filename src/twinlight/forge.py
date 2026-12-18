@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'src/homelands'))
-from masonry import BANNER, Masonry, base_atlas, export, hull, shapes
+from masonry import BANNER, TRIM, Masonry, base_atlas, export, shapes
 from arcade import decorate
 
 
@@ -50,6 +50,27 @@ def smiths_cloth():
     return weave.transpose(Image.Transpose.ROTATE_90)
 
 
+def forge_hull(m):
+    # Carry the walls up to the hips without extending the blocked ground
+    # under the projecting eaves. The ridge follows the slate roof.
+    bottom = [(x,-.7,z) for x,z in ((-5,4),(5,4),(5,-4),(-5,-4))]
+    # Camera hits in the last metre do not shorten the view (ZON-046).
+    # Allow the half-metre near plane around the projecting slate lip.
+    wall = [(x,4.36,z) for x,_,z in bottom]
+    skirt = [(x*1.23,4.36,z*1.275) for x,_,z in bottom]
+    eaves = [(x,5.36,z) for x,_,z in skirt]
+    left, right = (-3.212,7.76,0), (3.212,7.76,0)
+    m.simple_face(bottom[::-1],TRIM)
+    for i in range(4):
+        j = (i+1)%4
+        m.simple_face([bottom[i],bottom[j],wall[j],wall[i]],TRIM)
+        m.simple_face([wall[i],wall[j],skirt[j],skirt[i]],TRIM)
+        m.simple_face([skirt[i],skirt[j],eaves[j],eaves[i]],TRIM)
+    a,b,c,d = eaves
+    for side in ([a,b,right,left],[b,c,right],[c,d,left,right],[d,a,left]):
+        m.simple_face(side,TRIM)
+
+
 def build():
     atlas = base_atlas('stillmere')
     decorate(atlas)
@@ -58,7 +79,7 @@ def build():
     folder.mkdir(parents=True, exist_ok=True)
     atlas.save(folder / 'forge.png')
     export('stillmere', 'forge', lambda m: shapes(m, 'stillmere', 'forge'),
-           lambda m: hull(m, 'forge', 'stillmere'),
+           forge_hull,
            'obj/blocking/stillmere/forge.ktx2', Forge(), always_lods=True)
 
 

@@ -46,6 +46,10 @@ def family(directory):
 @lru_cache(None)
 def hull(shape):
     verts = collision_mesh(P/shape).reshape(-1,3)
+    # The smithy and green cottage have projecting roofs. Use the foot of the
+    # walls for ground clearance, leaving the hips for the camera.
+    if shape in ("obj/blocking/stillmere/forge.glb","obj/blocking/reeds/sen-cottage.glb"):
+        verts = verts[verts[:,1] < 0]
     return verts.min(axis=0), verts.max(axis=0)
 
 
@@ -59,7 +63,7 @@ def build():
     orchard.models()
     reeds.build()
     dressings.build()
-    soil = land.build()
+    soil, distant = land.build()
     rng = random.Random(SEED)
     z,x = np.mgrid[.5:512,.5:512]
     walk = land.shore(x,z) > 0
@@ -72,9 +76,17 @@ def build():
     # Centre the two on the north side of the square on single trunk cells.
     young_pears = {(238,250): .49, (238,262): .47, (273,232): .5,
                    (250.5,236.5): .49, (264.5,236.5): .38,
+                   # Leave room for the camera on the return from Enna.
+                   (262.5,286.5): .59,
                    # A shorter pear under the high camera at the orchard entrance.
                    (345,320): .50}
     def add(name,x,z,scale=1,yaw=0,sink=0,*,reserve_only=False):
+        # At the two bends the high camera looks through the branches.
+        # Centre the younger trees on their existing trunk cells.
+        if (x,z) in ((325,322),(338,320)) and name=="blocking/lakewood/arched-bough":
+            x,z,scale = x+.5,z-.5,.54
+        if (x,z)==(335,317) and name=="blocking/woodlot/burnt-tip":
+            x,z,scale = 335.5,316.5,.48
         if name.startswith("blocking/lakewood/"):
             scale = young_pears.get((x,z),scale)
         a = math.radians(yaw)
@@ -132,9 +144,11 @@ def build():
         add("blocking/twinlight/pennant",x,z,1,-24)
     # Keep the plain road flag outside the sightline to the gold
     # star at the north gate, including the approach from Bellrest.
-    for x,z in [(247.5,214.5),(262,303),(300,251)]:
+    for x,z in [(247.5,214.5),(262,303)]:
         add("blocking/twinlight/road-pennant",x,z,1,-24)
-    for x,z in [(245,252),(230,252),(220,252),(211,251)]:
+    add("blocking/twinlight/scout-pennant",300,251,1,-24)
+    # Leave the turn from Pella to Orin clear of the twin lamp bracket.
+    for x,z in [(245,252),(230,252),(216,252),(211,251)]:
         add("blocking/twinlight/west-pennant",x,z,1,64)
     pear = ['blocking/lakewood/'+k for k in ('fan-pear','late-bloom','white-crook','foam-tree',
                                                'arched-bough','snow-flower','lantern-pear')]
@@ -142,7 +156,7 @@ def build():
     # Keep the red star in sight from Orin and the east approach.
     # The pear beside the tea stall stands south of that sightline.
     for x,z in [(238,250),(250.5,236.5),(264.5,236.5),(275,268),(238,262),(239,279),
-                (262,283),(231,228),(288,268),(269,230),(214,244),(289.5,246.5)]:
+                (262.5,286.5),(231,228),(288,268),(269,230),(214,244),(289.5,246.5)]:
         name,scale,yaw = rng.choice(pear),rng.uniform(.8,1.2),rng.randrange(360)
         add(name,x,z,scale,yaw)
     fir = ["blocking/woodlot/"+k for k in FIR]+['blocking/forest/silver-fir']
@@ -230,7 +244,7 @@ def build():
         ("roadwork/folded-bolts",263,260,1,48),("roadwork/dyers-jars",269,261,1,-32),
         ("green-yard/linen-hampers",270,266,1,-30),("roadwork/lamp-crate",264,270,1,11),
         ("roadwork/ring-seat",249,261,1,39),("roadwork/slatted-case",244,260,1,31),
-        ("lakewood/late-bloom",247,270,1,28),("lakewood/foam-tree",265,273,1,42),
+        ("lakewood/late-bloom",249.5,272.5,.66,28),("lakewood/foam-tree",265,273,1,42),
         ("lakewood/lantern-pear",247,287,1.23,25),("woodlot/bell-elm",264,292,1.35,-12),
         ("woodlot/gate-pollard",248,300,1.4,60),("roadwork/loft-house",270,302,1.1,-104),
         ("village/slate-cottage",242,295,1.08,92),("stillmere/awning",239,289,1,76),
@@ -258,7 +272,7 @@ def build():
                         x,z = x-2, z+3
                     assert walk[int(z),int(x)]
                 add(rng.choice(blooms),x,z,rng.uniform(.7,1.35),rng.randrange(360),.02)
-    orchard.scatter(add,walk,pear,blooms,CAMPS)
+    orchard.scatter(add,walk,pear,blooms,CAMPS,soil)
     headlands.build(add,ground)
     beds = walk.copy()
     # Move the ladder with the wall so both rails still meet it.
@@ -276,7 +290,13 @@ def build():
     # The left verge keeps the peaks clear of the minimap on approach.
     add("blocking/twinlight/spire-post",253.5,120.5,1,6)
     add("blocking/twinlight/ram-post",189.5,131.5,1,40)
+    # After the ridge hunt, the canopy marks the turn east to Nara.
+    # Leave the north road open for the clapper run to the tower.
+    add("blocking/twinlight/scout-pennant",262.5,208.5,1,31.0)
+    # Repeat the blossom where the orchard trail leaves the inner loop.
+    add("blocking/twinlight/blossom-post",334.5,283.5,1,193)
     finish(objects,playable,soil)
+    land.wash(objects,distant)
 
 
 def bellcap_verge(add):
@@ -385,7 +405,6 @@ def finish(objects,walk,soil):
                        'count=4','heading="random"','move="wander"',
                        f'confine=[{x-8},{z-8},{x+8},{z+8}]','respawn=22']
     (folder/"twinlight.cszsrv").write_text("\n".join(server)+"\n")
-    land.wash(objects)
     minimap(soil,objects)
 
 
@@ -477,6 +496,18 @@ def dressing_on_chart(d, x, z):
     d.ellipse((x-6,z+2,x-2,z+6), ink)
 
 
+def stall_on_chart(d, x, z):
+    # Fit the indigo roof and its linen fringe between the green
+    # cottage and the blue pennants. Leave both resident dots clear.
+    ink, indigo, gold, linen = '#112536', '#5540bc', '#ffba47', '#fffaed'
+    d.polygon([(x-9,z-10),(x+9,z-10),(x+13,z-2),(x+13,z+5),
+               (x+10,z+10),(x-10,z+10),(x-13,z+5),(x-13,z-2)],ink)
+    d.polygon([(x-7,z-7),(x+7,z-7),(x+10,z-1),(x-10,z-1)],indigo)
+    d.line((x-10,z,x+10,z),gold,3)
+    for u in (x-7,x,x+7):
+        d.polygon([(u-3,z+2),(u+3,z+2),(u,z+7)],linen)
+
+
 def awning_on_chart(d, x, z):
     # Nara's blue canopy has a gold fringe and an open front. Leave
     # a strip of chart showing between the posts at the 480 px scale.
@@ -508,7 +539,9 @@ def crossing_on_chart(d, objects):
     d.arc((x-9,z-4,x+9,z+6),10,170,'#99501c',3)
     d.ellipse((x-4,z-8,x+4,z-5),'#fff5ab')
 
-    flower, = (o for o in objects if o['shape'].endswith('/blossom-post.glb'))
+    # The chart marks the choice at the shell, north of the east road.
+    flower, = (o for o in objects if o['shape'].endswith('/blossom-post.glb')
+               and o['position'][2] < 256)
     x,_,z = flower['position']
     x,z = round(2*x)-12,round(2*z)+10
     d.polygon([(x-16,z),(x,z-16),(x+16,z),(x,z+16)],ink)
@@ -625,6 +658,9 @@ def minimap(soil,objects):
     house, = (o for o in objects if o['shape'].endswith('/sen-cottage.glb'))
     x,_,z = house['position']
     cottage_on_chart(d, round(2*x)-8, round(2*z)-8)
+    stall, = (o for o in objects if o['shape'].endswith('/dyers-stall.glb'))
+    x,_,z = stall['position']
+    stall_on_chart(d, round(2*x)-10, round(2*z)-13)
     # Orin stands on the north side of the forge, close to the east road.
     forge, = (o for o in objects if o['shape'].endswith('/forge.glb'))
     x,_,z = forge['position']
