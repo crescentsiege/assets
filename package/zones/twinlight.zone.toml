@@ -53,7 +53,7 @@ rotation=[0, 0.3255682, 0, 0.9455186]
 scale=[1, 1, 1]
 
 [[objects]]
-shape="obj/blocking/stillmere/awning.glb"
+shape="obj/blocking/stillmere-streets/awning.glb"
 position=[303, 11.8213, 214]
 rotation=[0, -0.4226183, 0, 0.9063078]
 scale=[1, 1, 1]
@@ -108,7 +108,7 @@ scale=[1, 1, 1]
 
 [[objects]]
 shape="obj/blocking/village/ridge-cottage.glb"
-position=[293, 12.0, 244]
+position=[290.125, 12.0, 242]
 rotation=[0, -0.5591929, 0, 0.8290376]
 scale=[1, 1, 1]
 
@@ -150,7 +150,7 @@ scale=[1, 1, 1]
 
 [[objects]]
 shape="obj/blocking/twinlight/pennant.glb"
-position=[282.5, 12.0, 238.5]
+position=[280.5, 12.0, 240.5]
 rotation=[0, -0.2079117, 0, 0.9781476]
 scale=[1, 1, 1]
 
@@ -10163,16 +10163,16 @@ rotation=[0, 0.9981348, 0, 0.0610485]
 scale=[0.8811, 0.8811, 0.8811]
 
 [[objects]]
-shape="obj/decor/banks/white-spray.glb"
-position=[287.7356, 11.98, 240.6536]
-rotation=[0, 0.9945219, 0, 0.1045285]
-scale=[0.8082, 0.8082, 0.8082]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[284.1946, 11.98, 238.4147]
+rotation=[0, 0.8241262, 0, 0.5664062]
+scale=[0.8926, 0.8926, 0.8926]
 
 [[objects]]
-shape="obj/decor/banks/white-spray.glb"
-position=[284.7781, 11.98, 239.3613]
-rotation=[0, 0.7826082, 0, 0.6225146]
-scale=[0.8563, 0.8563, 0.8563]
+shape="obj/decor/banks/fan-sedge.glb"
+position=[284.4428, 11.98, 239.2768]
+rotation=[0, 0.9914449, 0, 0.1305262]
+scale=[1.3356, 1.3356, 1.3356]
 
 [[objects]]
 shape="obj/decor/banks/white-spray.glb"
@@ -17937,6 +17937,102 @@ shape="obj/blocking/twinlight/blossom-post.glb"
 position=[334.5, 12.0418, 283.5]
 rotation=[0, 0.9935719, 0, -0.1132032]
 scale=[1, 1, 1]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[230.3498, 11.975, 285.2706]
+rotation=[0, 0.9743701, 0, 0.2249511]
+scale=[1.48, 1.48, 1.48]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[230.0681, 11.975, 283.2667]
+rotation=[0, 0.9455186, 0, 0.3255682]
+scale=[1.42, 1.42, 1.42]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[229.9272, 11.975, 282.535]
+rotation=[0, 0.5, 0, -0.8660254]
+scale=[1.27, 1.27, 1.27]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[230.5334, 11.975, 282.4855]
+rotation=[0, 0.9935719, 0, 0.1132032]
+scale=[1.05, 1.05, 1.05]
+
+[[objects]]
+shape="obj/decor/banks/ditch-fern.glb"
+position=[231.0833, 11.975, 283.2524]
+rotation=[0, 0.9781476, 0, -0.2079117]
+scale=[1.21, 1.21, 1.21]
+
+[[objects]]
+shape="obj/decor/banks/brook-aster.glb"
+position=[230.8511, 11.975, 284.2225]
+rotation=[0, 0.8703557, 0, -0.4924236]
+scale=[1.08, 1.08, 1.08]
+
+[[objects]]
+shape="obj/decor/banks/pearl-buttons.glb"
+position=[230.622, 11.975, 281.5021]
+rotation=[0, 0.953717, 0, 0.3007058]
+scale=[0.96, 0.96, 0.96]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[231.207, 11.975, 282.6706]
+rotation=[0, 0.9998477, 0, 0.0174524]
+scale=[1.07, 1.07, 1.07]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[223.8558, 11.975, 280.0376]
+rotation=[0, 0.9993908, 0, -0.0348995]
+scale=[1.32, 1.32, 1.32]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[226.0125, 11.975, 279.7896]
+rotation=[0, 0.9612617, 0, 0.2756374]
+scale=[1.52, 1.52, 1.52]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[226.4858, 11.975, 280.3015]
+rotation=[0, 0.953717, 0, 0.3007058]
+scale=[1.21, 1.21, 1.21]
+
+[[objects]]
+shape="obj/decor/banks/sun-cups.glb"
+position=[226.7676, 11.975, 279.3974]
+rotation=[0, 0.9063078, 0, 0.4226183]
+scale=[1.11, 1.11, 1.11]
+
+[[objects]]
+shape="obj/decor/banks/white-spray.glb"
+position=[225.4397, 11.975, 278.9397]
+rotation=[0, 0.4694716, 0, -0.8829476]
+scale=[1.33, 1.33, 1.33]
+
+[[objects]]
+shape="obj/decor/banks/crown-fern.glb"
+position=[226.2088, 11.975, 278.8162]
+rotation=[0, 0.9890159, 0, -0.1478094]
+scale=[1.07, 1.07, 1.07]
+
+[[objects]]
+shape="obj/decor/banks/pearl-buttons.glb"
+position=[226.9161, 11.975, 278.8485]
+rotation=[0, 0.9832549, 0, 0.1822355]
+scale=[1.27, 1.27, 1.27]
+
+[[objects]]
+shape="obj/decor/banks/bee-balm.glb"
+position=[224.2434, 11.975, 279.4636]
+rotation=[0, 0.9396926, 0, -0.3420201]
+scale=[1.18, 1.18, 1.18]
 
 [[sound_sets]]
 loops=[{sound="sound/ambience/reach/lake-margin.opus"},{},{},{}]

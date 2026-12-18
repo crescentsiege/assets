@@ -5,6 +5,7 @@ from functools import partial
 import numpy as np
 
 import garments
+from workwear import grip_frame, SCOUT_GRIP
 import residents
 from pigments import mix
 from sculpt import fixed
@@ -56,12 +57,8 @@ def dress(w):
 
     # Set the grip in the fitted palm. The handle and the flared lip
     # are rigid and must not undergo the tunic's waist taper.
-    palm, = [p for p in w.slots['hands'] if p.material == 'palm' and p.xyz[0,0,0] > 0]
-    grip = palm.xyz[0,:-1].mean(0)
-    grip += (.001, .018, .009)
-    angle = np.radians(59)
-    c, s = np.cos(angle), np.sin(angle)
-    basis = np.array([[1, 0, 0], [0, c, s], [0, -s, c]])
+    grip, (along, inside, down), _ = grip_frame(w, 1, SCOUT_GRIP)
+    basis = np.stack([inside, along, -down])
 
     def turn(rows, material, detail):
         w.loft([(y, 0, 0, r, r) for y, r in rows],
@@ -112,12 +109,16 @@ def build():
     common = residents.resolutions(w.slots, 2, int(person.budget*factors[2]))
     dress(w)
     levels = []
+    # Reserve the middle finger bend in the shared glove budget so
+    # the close mantle and cap keep the same cuts.
+    fingers = [p for p in w.slots["hands"] if p.material == "finger" and p.xyz[0,0,0] > 0]
     for level, fraction in enumerate(factors):
         detail = {'bell': ((7, 8), (5, 6), (3, 5), (2, 3))[level]}
         if level == 0:
             detail.update(whisker=(2, 4), cap=(4, 10))
         levels.append(residents.resolutions(w.slots, max(1, level), int(1640*fraction),
-                                           minimums=detail))
+                                           minimums=detail,
+                                           patch_minimums={id(fingers[1]): (2, 3)} if level == 0 else None))
     dest = residents.PACKAGE/PREFIX
     dest.mkdir(parents=True, exist_ok=True)
     descriptor = (dest.parent/BASE/'resident.cschr').read_text()

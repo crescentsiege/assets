@@ -1,8 +1,44 @@
 """Fitted limestone in Bellrest and islands of clover along the circuit roads."""
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
+from emblems import star, waxwing
 from meadow import clover_tile
 from transitions import MOTIFS, orientations, weights
+
+
+# The red pennants start across the square from Lio. The blue ones
+# pick up the west road after the turn at the tower.
+INLAYS = {
+    "star": [(260,249), (262,248), (264,247)],
+    "moth": [(254,251), (251,253), (248,254), (245,254)],
+}
+
+
+def inlay(patch, mark):
+    """Cut a brass fillet around a coloured field set into the limestone."""
+    red = mark == "star"
+    face = Image.new("RGB",(256,256),"#bd301d" if red else "#15599c")
+    (star if red else waxwing)(ImageDraw.Draw(face))
+    # The long points run northeast. The moth flies west.
+    if red:
+        face = face.rotate(-45,Image.Resampling.BICUBIC,fillcolor=face.getpixel((0,0)))
+    else:
+        face = face.transpose(Image.Transpose.ROTATE_90)
+
+    v,u = np.mgrid[:256,:256] - 127.5
+    a,b = np.abs(u),np.abs(v)
+    # Clip the corners and reuse the grain and joints of the surrounding
+    # stones. Keep the inner edge bright where the brass meets the glaze.
+    tone = patch.astype(float).mean(axis=2)-156
+    inset = 119-np.maximum.reduce([a,b,(a+b+39)*.5])+tone*.014
+    paint = np.array(face,dtype=float)
+    for depth,colour in [(17,[72,42,31]),(14,[251,198,89]),(7,[147,78,34]),(4,[48,37,38])]:
+        paint[inset<depth] = colour
+    bevel = np.where(v+u<0,20,-24)*((inset>=7)&(inset<10))
+    wear = np.clip((-tone-33)/88,0,.68)
+    value = paint + (.66*tone+bevel)[...,None]
+    value += (patch-value)*wear[...,None]
+    return np.where((inset>0)[...,None],np.uint8(value.clip(0,255)),patch)
 
 
 def setts():
@@ -77,6 +113,7 @@ def dress(package, folder, cells, materials, textures, names):
     assert paved.sum()>570
     cells[:,:,2][paved] = 0
     flags = setts()
+    patches = {}
     # Keep the boundary texel of the road on every face. This lets any edge
     # of the square meet the eight orientations of the painted shoulders.
     v,u = np.mgrid[:256,:256]
@@ -86,6 +123,7 @@ def dress(package, folder, cells, materials, textures, names):
         for i in range(4):
             patch = flags[j*256:(j+1)*256,i*256:(i+1)*256]
             patch = np.uint8(np.rint(materials[4]+weight*(patch.astype(float)-materials[4])))
+            patches[j,i] = patch
             tile(f"{names[4]}--setts-{j}-{i}",patch,paved & (x%4==i) & (z%4==j))
 
     rng = np.random.default_rng(43042)
@@ -99,3 +137,11 @@ def dress(package, folder, cells, materials, textures, names):
             tile(f"{names[kind]}--clover-{i}",np.asarray(art),mass)
 
     paving_edges(package, folder, cells, textures, paved, materials[4])
+
+    # Append after the dust masks so the unmarked cells keep their indices.
+    for mark, points in INLAYS.items():
+        for col,row in points:
+            assert paved[row,col] and cells[row,col,1]==65535
+            j,i = row%4, col%4
+            name = f"{names[4]}--setts-{j}-{i}-{mark}"
+            tile(name,inlay(patches[j,i],mark),(x==col)&(z==row))

@@ -348,6 +348,12 @@ def build():
         for side in ([a,b,right,left],[b,c,right],[c,d,left,right],[d,a,left]):
             m.simple_face(side,CLOTH)
 
+        # A low camera can pass between the counter and the canopy.
+        # Cover the stacked rolls with room for the near plane, leaving
+        # the gap between the two displays open (ZON-046).
+        m.box(-1.40,1,.72,1.58,1.12,1.40,CLOTH)
+        m.box(1.35,1,.70,1.64,1.17,1.44,CLOTH)
+
     export("village","dyers-stall",lambda m:market(m,wares=silk_counter),indigo_hull,
            BUILDING_ATLAS,VillageSurface(1))
     export("village","saffron-stall",lambda m:market(m,saffron_awning),market_hull,

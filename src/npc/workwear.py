@@ -36,6 +36,104 @@ def fit_arm(w, start):
         group[i] = replace(panel, xyz=w.b.bind(panel.rest, arm=True))
 
 
+SCOUT_GRIP = .74
+
+
+def grip_frame(w, side, scale):
+    """Fit a cylindrical grip to the knuckles in the hand’s local frame."""
+    from surfaces import unit
+
+    hands = w.slots["hands"]
+    palm, = [p for p in hands if p.material == "palm" and side*p.xyz[0,0,0] > 0]
+    fingers = [i for i,p in enumerate(hands) if p.material == "finger" and side*p.xyz[0,0,0] > 0]
+    # Lay the haft across the knuckles. Keep the little finger at the
+    # butt end and curl the thumb back over the first two fingers.
+    if w.b.job == "quest-giver":
+        # Tip the top of the grip forward, keeping the bell outside
+        # the thigh on the backswing.
+        along = unit(np.array([0., .22, 1.]))
+        centre = palm.xyz[0,:-1].mean(0) + (-.002, .021, -.008)
+    else:
+        roots = np.array([hands[i].xyz[-1,:-1].mean(0) for i in fingers[:4]])
+        along = unit(roots[0]-roots[-1])
+        centre = roots.mean(0)
+    inside = -side*unit(np.cross(along, palm.xyz[0,:-1].mean(0)-palm.xyz[-1,:-1].mean(0)))
+    down = -side*np.cross(inside, along)
+    grip = centre + (.031*scale)*inside + (.009*scale)*down
+    axes = np.stack([along, inside, down])
+
+    return grip, axes, fingers
+
+
+def curl_hand(w, side, scale):
+    from surfaces import unit
+
+    hands = w.slots["hands"]
+    grip, axes, fingers = grip_frame(w, side, scale)
+    along, inside, down = axes
+
+    for j,i in enumerate(fingers):
+        digit = hands[i]
+        if j == 4:
+            path = grip + scale*np.array([[.026,.033,.006], [.056,.041,-.011],
+                                    [.061,.022,-.034], [.035,-.017,-.063]]) @ axes
+        else:
+            offset = (.060-.040*j)*scale*along
+            path = grip + offset + scale*np.array([[.034,.013], [-.002,.052],
+                                             [-.031,-.010]]) @ axes[1:]
+            if w.b.job == "quest-giver" and j == 3:
+                # Keep the little finger seated while the fingertips turn.
+                path[-1] = digit.xyz[-1,:-1].mean(0)
+        tangent = unit(np.gradient(path,axis=0))
+        rim = unit(np.cross(tangent, down if j==4 else along))
+        normal = np.cross(rim,tangent)
+        angles = np.linspace(-pi,pi,digit.xyz.shape[1])
+        radii = scale*np.array([.015,.019,.021,.024] if j==4 else [.013,.018,.020])
+        xyz = path[:,None] + radii[:,None,None]*(rim[:,None]*np.sin(angles)[:,None]
+                                               +normal[:,None]*np.cos(angles)[:,None])
+        hands[i] = replace(digit, xyz=xyz)
+
+    return grip, axes
+
+
+def hold_bolt(w):
+    from surfaces import Patch
+
+    # Roll the cloth beyond the thumb. Leave a narrow bare spindle
+    # across the palm so that the sleeve clears the roll as she turns.
+    grip, (along, inside, down) = curl_hand(w, 1, .65)
+    angle = np.linspace(-pi, pi, 13)[:,None]
+    rim = np.cos(angle)*inside + np.sin(angle)*down
+    for name, start, end, radius in (("spindle", -.072, .094, .016),
+                                      ("bolt", .079, .358, .058)):
+        xyz = np.array([grip + x*along + radius*rim for x in (start, end)])
+        w.slots["upper"].append(Patch(name, xyz, xyz, fixed(14), True,
+                                      (True, True), 2, 3))
+
+
+def hold_hammer(w):
+    from surfaces import unit
+
+    grip, axes = curl_hand(w, -1, 1.)
+    along, inside, down = axes
+    tools = w.slots["upper"]
+    shaft, = [p for p in tools if p.material == "hammer-shaft"]
+    # Swing the head and shaft together in the hand's bind frame.
+    butt, centre, end = shaft.xyz[:,:-1].mean(axis=1)
+    axis = unit(end-centre)
+    side = unit(np.cross(axis,down))
+    basis = np.stack([axis,side,np.cross(side,axis)])
+    for i,p in enumerate(tools):
+        if p.material == "hammer-head":
+            tools[i] = replace(p, xyz=grip + (p.xyz-centre) @ basis.T @ axes)
+        elif p.material == "hammer-shaft":
+            angles = np.linspace(-pi,pi,p.xyz.shape[1])
+            ring = np.cos(angles)[:,None]*inside - np.sin(angles)[:,None]*down
+            lengths = [-np.linalg.norm(butt-centre), 0, np.linalg.norm(end-centre)]
+            xyz = np.array([grip+x*along+r*ring for x,r in zip(lengths,(.025,.024,.026))])
+            tools[i] = replace(p, xyz=xyz)
+
+
 def shield_grip(w):
     # The folded leather sits in the fitted palm. Bury the two ends
     # inside the shield, clear of its painted front even at a distance.
@@ -93,7 +191,6 @@ def dress(w,key):
         loft("purse",1,[(.73,-.193,.080,.047,.045),(.78,-.215,.086,.092,.075),(.89,-.202,.083,.10,.079),(.95,-.188,.069,.055,.046)])
         loft("purse-flap",1,[(.86,-.213,.113,.099,.062),(.928,-.195,.098,.103,.074)],12)
         ribbon("leather",9,[(.16,1.43,.054),(.10,1.34,.129),(-.12,1.02,.106),(-.19,.91,.101)],.019)
-        tube("bolt",14,[(.321,.88,-.041,.05,.05),(.335,.91,.043,.054,.054),(.389,.99,.234,.052,.052)])
     elif key=="guard":
         loft("collar-steel",9,[(1.34,0,-.004,.182,.132),(1.396,0,-.008,.150,.119),(1.48,0,-.014,.095,.087),(1.505,0,-.022,.098,.082)],20,3)
         loft("shield",14,[(.55,.385,.15,.016,.019),(.66,.39,.151,.132,.041),(.87,.39,.151,.218,.061),(1.23,.39,.15,.216,.058),(1.32,.39,.15,.155,.035)],20,4)
@@ -136,14 +233,14 @@ def dress(w,key):
         roll("chart",[0,.12,.88,1],.075)
         for t in (.14,.81):roll("map-tie",[t,t+.051],.082)
         tube("chart",14,[(.338,.90,.024,.038,.038),(.35,.91,.22,.039,.039)])
-        # Place the little field map across the fitted hand. The shoulder
-        # roll stays on the back. Both the palm and field map use hand_l.
-        palm, = [p for p in w.slots["hands"]
-                 if p.material == "palm" and p.xyz[0,0,0] > 0]
+        # The scout and bell keeper use the same gloves. Set both
+        # props on the same axis, with the roll in the curled fingers.
         chart = w.slots["upper"][-1]
-        grip = palm.xyz[0,:-1].mean(0) + (-.023, -.009, .007)
-        centre = chart.xyz[:,:-1].mean(axis=(0,1))
-        w.slots["upper"][-1] = replace(chart, xyz=chart.xyz + (grip-centre))
+        grip, (along, inside, down) = curl_hand(w, 1, SCOUT_GRIP)
+        angle = np.linspace(-pi, pi, chart.xyz.shape[1])[:,None]
+        rim = np.cos(angle)*inside + np.sin(angle)*down
+        xyz = np.array([grip + x*along + .020*rim for x in (-.105, .134)])
+        w.slots["upper"][-1] = replace(chart, xyz=xyz)
     else:
         apron("tabard",1.41,.34,.119)
         tube("chain",1,[(.084,.996,.057,.017,.016),(.145,.987,.142,.015,.015),(.222,.915,.196,.014,.014)])
@@ -155,8 +252,10 @@ def dress(w,key):
             tube("brass",1,[(x+.014*(i-1),y-.096,.199,.012,.012),(x+.028+.014*(i-1),y-.096,.199,.013,.012)])
     w.slot="hair"
     if key=="merchant":
-        loft("kerchief",11,[(1.705,0,-.009,.115,.118),(1.76,0,-.02,.125,.126),(1.812,0,-.032,.077,.092)],18)
-        tube("kerchief",11,[(.057,1.71,-.105,.035,.029),(.095,1.64,-.15,.052,.026),(.116,1.54,-.166,.016,.012)])
+        # Clear the hair at the brow and crown. Tuck the tie under the back edge.
+        loft("kerchief",11,[(1.726,0,-.014,.128,.139),(1.765,0,-.014,.134,.147),
+                            (1.842,0,-.018,.097,.105)],18,1.76)
+        tube("kerchief",11,[(.057,1.75,-.080,.035,.029),(.095,1.64,-.15,.052,.026),(.116,1.54,-.166,.016,.012)])
     elif key=="guard":
         loft("helmet",11,[(1.674,0,0,.131,.137),(1.718,0,0,.152,.155),(1.747,0,0,.125,.131),(1.817,0,-.018,.091,.081),(1.846,0,-.018,.02,.021)],20,3)
     elif key=="banker":
@@ -173,6 +272,10 @@ def dress(w,key):
 
     if key == "guard":
         shield_grip(w)
+    elif key == "smith":
+        hold_hammer(w)
+    elif key == "merchant":
+        hold_bolt(w)
 
 
 def paint(person,body,p,s,t,rest,xyz,n):
@@ -231,7 +334,7 @@ def paint(person,body,p,s,t,rest,xyz,n):
     elif mat=="chart":
         rgb=mix((220,196,135),(119,80,42),.24*(np.cos(54*s)> .85)+.20*(hems<.06))
     elif mat=="herbs":rgb=mix((38,76,52),(145,159,84),.7*t+.18*(edge<.12))
-    elif mat=="hammer-shaft":rgb=mix((89,61,43),(164,115,62),.42*s+.12*np.cos(27*s))
+    elif mat in {"hammer-shaft","spindle"}:rgb=mix((89,61,43),(164,115,62),.42*s+.12*np.cos(27*s))
     else:
         base=person.cloth
         if mat in {"skirt","denim","linen","skirtside"}:base=np.asarray(person.cloth)*.64

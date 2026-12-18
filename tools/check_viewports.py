@@ -160,6 +160,7 @@ def check_wrapped(label, roles, text, key, *, word_margin=False, line_gap=0):
                 line = candidate
     height = lines * sum(face.getmetrics()) + (lines - 1) * line_gap
     assert not label["single_line"] and height <= bottom-top, (key, lines)
+    return line
 
 
 def check_histories(root, roles):
@@ -223,7 +224,12 @@ def check_summaries(root, roles):
     strings = read(PACKAGE / "strings/en/vale.toml")
     for quest in read(PACKAGE / "tables/quests.toml")["row"]:
         key = quest["summary"]
-        check_wrapped(label, roles, strings[key], key, word_margin=True)
+        last = check_wrapped(label, roles, strings[key], key, word_margin=True)
+        if key == "vale.q3.summary":
+            # Keep the loot button name together even if the client fits
+            # one more word than the conservative line estimate.
+            full = check_wrapped(label, roles, strings[key], key)
+            assert last == full and last.startswith("Take all."), (last, full)
 
 
 def tip_boxes(width, roles, tip):
@@ -432,6 +438,13 @@ def check():
         # BLC-033 displays one queued tip at a time.
         for tip in read(PACKAGE / "tables/tips.toml")["row"]:
             boxes = tip_boxes(width, roles, tip)
+            if tip.get("quest") and tip["quest"]["status"] == "done":
+                # Hand-in directions are drawn behind the reward window.
+                separate(boxes + [("quest_reward", receipt)], width)
+                if tip["quest"]["quest"] == 2:
+                    # Leave room for both lamps at Tavi’s post in the hand-in view.
+                    for (_, (left, _, right, _)), limit in zip(boxes[1:], [126, 90, 90], strict=True):
+                        assert right - left <= limit, (left, right, limit)
             separate(field + boxes + [("minimap",mini),("tracker",(width-306,track_top,width,track_top+112))],width)
         left, top, edge, low = frames["chat"]
         assert left == 0 and low == int(696*height/768) and low <= y

@@ -193,8 +193,8 @@ def compile_vale(source, write, props):
     text('travel','Glasswater lies west, the Crown Elm east and Split Crown north.')
     table('helper_messages',[dict(rows('helper_messages')[2],text='vale.tip')])
     # BLC-032 checks XP gains as well as quest changes. Gate each lesson
-    # on its own acceptance. First steps goes straight to ready, while
-    # the moth hunt starts active. Keep both above the resident markers.
+    # on its own quest update. First steps goes straight to ready.
+    # The moth hunt starts active and leads west to Sen on hand-in.
     lines('profile/ui/boards.toml',{},extra='''
 [blc.tips]
 role = "ui"
@@ -216,7 +216,22 @@ fill = true''')
                   dict(id=3,title=text('turn','Turn around'),
                        lines=[text('red_path','Follow the red pennants'),
                               text('captain','northeast to Captain Tavi.')],
-                       levels=[1,10],experience=[0,4294967295],quest=dict(quest=1,status='ready'))])
+                       levels=[1,10],experience=[0,4294967295],quest=dict(quest=1,status='ready')),
+                  dict(id=4,title='vale.q3.title',
+                       lines=[text('pella_west','West to Pella.'),
+                              text('go_north','Go north.'),
+                              text('find_sen','Find Sen.')],
+                       levels=[1,10],experience=[0,4294967295],quest=dict(quest=2,status='done')),
+                  dict(id=5,title='vale.q5.title',
+                       lines=[text('tower_east','Go east past the tower.'),
+                              text('anvil_right','Look right for the anvil.'),
+                              text('forge_ask','Speak to Orin at the forge.')],
+                       levels=[1,10],experience=[0,4294967295],quest=dict(quest=4,status='done')),
+                  dict(id=6,title='vale.q6.title',
+                       lines=[text('flag_north','Go north past the flag.'),
+                              text('scout_blue','Look for the blue awning.'),
+                              text('scout_ask','Speak to Nara there.')],
+                       levels=[1,10],experience=[0,4294967295],quest=dict(quest=5,status='done'))])
     # The short guide and its journal tree share six pages. Keep these keys
     # stable for the existing commands and render each window's line breaks.
     guide = {
@@ -473,12 +488,12 @@ fill = true''')
     # several camps. Give directions from a landmark visible on the map.
     directions = {
         201: 'From Sen’s green cottage, walk south to Pella’s indigo stall. From the well, take the west road to the market.',
-        202: 'At the tower, follow red pennants northeast to Tavi. From the moths, follow blue east to the tower. A/D turn. W walks.',
+        202: 'At the tower follow red pennants northeast to Tavi. From the moth pin follow blue pennants east to the tower. A/D turn. W walks.',
         203: 'Take the east road out of the square. Look for the forge on your right.',
         204: 'Go southwest from the well to the cottage on the edge of the square.',
         205: 'Lio stands north of the bell tower. From Split Crown go south past both loops to Bellrest. Right-click Lio to talk.',
         206: 'Head southeast from the bell tower to the inn. Enna can store your spare items.',
-        207: 'From Tavi, go west past the tower. From the skippers, go north to the lantern, then east. At Pella turn north to Sen’s green cottage.',
+        207: 'From Tavi go west past the tower. From the skipper pin go north to the lantern, then east. At Pella go north to Sen’s green cottage.',
         217: 'Nara’s awning is north of the forge. Follow red pennants past Tavi or turn east at the lamp on the north road.',
         301: 'Walk south from Sen to Pella. Go west to the tall lantern with a gold star on blue. Turn south to the skippers.',
         302: 'Follow the blue pennants on the west road. Look for moths on the green north of the last pennant.',
@@ -558,8 +573,8 @@ fill = true''')
            to_sen,45,
            journal='Use Details for moths and Location for Tavi.',kills=(302,2))
     lesson('Reed silk',207,207,
-           'Go south to Pella, then west to the lantern with a gold star on blue. Turn south and defeat two reed skippers. Right-click a ground bundle for one tuft.',
-           'South to Pella, west to the gold star. Turn south.<br>Kill two reed skippers. Right-click a ground bundle. One tuft for Sen.',
+           'Go south to Pella, west to the lantern with a gold star on blue. Turn south. Kill two reed skippers. Right-click a ground bundle. Choose Take all for one tuft.',
+           'South to Pella, west to the gold star. Turn south.<br>Kill two reed skippers. Right-click the bundle. Take all. 1 tuft for Sen.',
            'I can splice the rope with one tuft. Talk to me again about Market day before you head to Pella.',36,
            # The journal puts both live counts below the description.
            # Leave room for them above the fold at the small window size.
@@ -599,14 +614,14 @@ fill = true''')
            'Each traveller needs a bell pin. Ask me about The broken ring before you set out.',180,
            journal='Press P for the Party board or go solo.')
     lesson('The broken ring',217,217,
-           'A ram snagged the ring. Go west to the lamp. Take the north road. Turn west at the outer loop. Follow the horn signs uphill at the fork.',
-           'West to the lamp. North road, west at the outer loop. Follow the horns uphill at the fork. Get Nara a ram’s bell pin.',
+           'A ram snagged the ring. West to the lamp. North road, west at the outer loop. Follow the horns uphill at the fork. Right-click the bundle. Choose Take all.',
+           'West to the lamp. North road, west at the outer loop. Follow the horns uphill at the fork. Loot a ram’s bell pin for Nara.',
            'The pin fits! Ask me about First light. Hushback guards the road between the two spires at Split Crown.',257,
            journal='Take the pin to Nara at the northeast awning.',
            kills=(306,1),needs=[dict(kind='item',item=415,count=1,consume=True,source=306)])
     lesson('First light',217,205,
-           'Go west to the lamp. Take the north road past both loops. The twin peaks mark Hushback at Split Crown. Ves sells dressings southwest of the tower.',
-           'West to the lamp. North road past both loops to Split Crown. Defeat Hushback. Bring the dawn clapper to Lio.',
+           'West to the lamp. North road past both loops to Split Crown’s twin peaks. Right-click Hushback’s bundle. Choose Take all. Ves sells dressings past the well.',
+           'West to the lamp. North road past both loops to Split Crown. Defeat Hushback. Loot the dawn clapper for Lio.',
            'One pull for the lake towns. One for the highlands. Listen to them answer each other across the Vale!',100,
            journal='Give Lio the clapper at the bell tower.',
            kills=(307,1),needs=[dict(kind='item',item=416,count=1,consume=True,source=307)])

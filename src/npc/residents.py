@@ -229,10 +229,59 @@ def build(key,finish=None,*,motion=job_motion):
     upper = w.slots["upper"]
     grip = upper[-1] if upper[-1].material == "shield-grip" else None
     clothes = dict(w.slots, upper=upper[:-1]) if grip else w.slots
-    levels=[resolutions(clothes,max(1,lod),int(p.budget*f)) for lod,f in enumerate((1,.60,.30,.13))]
+    budgets = [int(p.budget*f) for f in (1, .60, .30, .13)]
+    if finish and key == "merchant":
+        # Allocate the roll separately. Preserve the face and apron cuts
+        # by reserving the old roll's share of the budget at each distance.
+        clothes = dict(w.slots, upper=[p for p in upper if p.material not in {"spindle", "bolt"}])
+        budgets = [n-cost for n,cost in zip(budgets, (30, 18, 18, 0))]
+    floors = [{} for _ in budgets]
+    if finish and key == "quest-giver":
+        # Keep the field roll round, with the same angular cuts as before.
+        chart = upper[-1]
+        for floor, sides in zip(floors, (6, 4, 3, 3)):
+            floor[id(chart)] = 1, sides
+        fingers = [p for p in w.slots["hands"] if p.material == "finger" and p.xyz[0,0,0] > 0]
+        for finger, bends in zip(fingers, (2, 2, 2, 1, 2), strict=True):
+            floors[0][id(finger)] = bends, 3
+    levels = [resolutions(clothes, max(1,lod), n, patch_minimums=floors[lod])
+              for lod,n in enumerate(budgets)]
     if grip:
         for level, cuts in zip(levels, ((7,12), (5,9), (3,7), (3,3))):
             level[id(grip)] = cuts
+    if finish and key in {"smith", "merchant"}:
+        side = 1 if key == "merchant" else -1
+        # Keep the bent knuckles at both distances that show fingers.
+        # A single span cuts straight across the wooden handle.
+        for patch in w.slots["hands"] + upper:
+            if patch.material == "palm" and side*patch.xyz[0,0,0] > 0:
+                levels[0][id(patch)] = 4, 6
+                levels[1][id(patch)] = 3, 6
+            elif patch.material == "hammer-shaft":
+                levels[0][id(patch)] = 2, 8
+                levels[1][id(patch)] = 2, 6
+            elif patch.material in {"spindle", "bolt"}:
+                for level, sides in zip(levels, (10, 7, 5, 3)):
+                    level[id(patch)] = 1, sides
+        for digit in w.slots["hands"]:
+            if digit.material == "finger" and side*digit.xyz[0,0,0] > 0:
+                for level in levels[:2]:
+                    level[id(digit)] = digit.nrow, 4
+    if finish and key == "quest-giver":
+        # Leave room for the keeper’s mantle and bell as well as
+        # the scout’s map. Keep the thumb round at both near levels.
+        palm, = [p for p in w.slots["hands"] if p.material == "palm" and p.xyz[0,0,0] > 0]
+        for level in levels[:2]:
+            level[id(palm)] = 2, 5
+            for finger, sides in zip(fingers, (3, 4, 3, 3, 4), strict=True):
+                level[id(finger)] = finger.nrow, sides
+    if finish and key=="merchant":
+        # The four-sided cap cut through the temples at a distance.
+        # Keep six sides around the brow without simplifying the face.
+        band, = (p for p in w.slots["hair"] if p.material=="kerchief" and p.xyz[...,1].min()>1.5)
+        for level in levels:
+            rows, sides = level[id(band)]
+            level[id(band)] = rows, max(sides,6)
     prefix="npc/"+key
     for slot,patches in w.slots.items():
         rects=part_layout(patches)

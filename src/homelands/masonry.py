@@ -192,6 +192,15 @@ def facing(m):
             m.simple_face(cap if row is rows[-1] else cap[::-1],BED)
 
 
+def stall_frame(m):
+    for x in (-2.65,2.65):
+        for z in (-1.68,1.68):col(m,x,z,-.2,3.25,.16,WOOD)
+    canopy(m,0,3.03,0,6.4,4.6,1.24,BANNER);yield
+    wall(m,0,1.03,0,4,.22,1.5,WOOD)
+    for x in (-1.55,1.55):wall(m,x,0,0,.22,1.04,1.3,WOOD)
+    wall(m,0,-.25,-1.53,5.35,2.92,.36,STONE)
+
+
 def shell(m,town,k):
     lunar=town=='stillmere';w,d=SIZES[k]
     if k in ('bank','forge'):
@@ -286,12 +295,7 @@ def shell(m,town,k):
             for x in (-3.1,3.1):planted_agave(m,x,1.8,.75)
         yield
     elif k=='awning':
-        for x in (-2.65,2.65):
-            for z in (-1.68,1.68):col(m,x,z,-.2,3.25,.16,WOOD)
-        canopy(m,0,3.03,0,6.4,4.6,1.24,BANNER);yield
-        wall(m,0,1.03,0,4,.22,1.5,WOOD)
-        for x in (-1.55,1.55):wall(m,x,0,0,.22,1.04,1.3,WOOD)
-        wall(m,0,-.25,-1.53,5.35,2.92,.36,STONE)
+        yield from stall_frame(m)
         for x in (-1.5,-.6,.65,1.36):m.loft([(1.25,x,0,.28,.28),(1.75,x,0,.38,.38),(1.90,x,0,.23,.23)],8,TRIM)
         pennant(m,2.4,3.1,1.59,.66,1.14)
         yield

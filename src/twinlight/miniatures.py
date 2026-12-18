@@ -12,8 +12,8 @@ DEST = PACKAGE / "ui/twinlight/portraits"
 # Azimuth, elevation and width in world metres. Lio and Nara share the
 # elven body but sit for their portraits from opposite sides.
 SITTERS = {
-    201: (22, 2, .57), 202: (-26, 3, .69), 203: (27, 3, .86),
-    204: (-22, 2, .58), 205: (19, 0, .56), 206: (28, 4, .62),
+    201: (22, 2, .57), 202: (-26, 3, .69), 203: (20, 3, .96),
+    204: (-22, 2, .58), 205: (19, 0, .56), 206: (17, 3, .75),
     207: (-24, 3, .68), 217: (-38, 3, .55),
     301: (34, 16, .70), 302: (-27, 13, .97), 304: (-24, 11, 1.1),
     305: (29, 17, 1.08), 306: (-34, 8, 1.12), 307: (-10, 6, 1.75),
@@ -100,7 +100,7 @@ def render(actor, descriptor):
     meshes = {k:list(geometry(path)) for k,path in parts.items() if actor >= 300 or k in ("head","hair","upper")}
     head = np.concatenate([m[0] for m in meshes["head"]])
     focus = (head.min(axis=0)+head.max(axis=0))*.5
-    focus[1] -= width*{202: -.01, 205: .064, 207: .016, 304: .04, 307: .09}.get(actor, .076 if actor<300 else .025)
+    focus[1] -= width*{202: -.01, 203: .14, 205: .064, 206: .12, 207: .016, 304: .04, 307: .09}.get(actor, .076 if actor<300 else .025)
     y,x = np.mgrid[:SIZE,:SIZE]/(SIZE/2)-1
     radius = np.hypot(x,y)
     glow = np.maximum(0,1-np.hypot(x-.1,y+.18))

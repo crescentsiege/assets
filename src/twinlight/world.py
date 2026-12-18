@@ -120,18 +120,19 @@ def build():
 
     add("blocking/twinlight/dawn-bell",265,265)
     add("blocking/twinlight/crown-elm",419,232,3.1)
+    clinic = (226,284,141)
     # Each counter faces its lane. Keep the bell, the well and all three
     # character selection marks clear of the spokes.
     for name,x,z,yaw in [
         ("village/covered-well",246,264,20), ("village/dyers-stall",218,249,54),
         ("stillmere/forge",296,272,180), ("stillmere/bank",283,286,-142),
-        ("dressings/ves-cottage",226,284,141), ("reeds/sen-cottage",218,233,38),
-        ("stillmere/awning",303,214,-50),
+        ("dressings/ves-cottage",*clinic), ("reeds/sen-cottage",218,233,38),
+        ("stillmere-streets/awning",303,214,-50),
         ("stillmere-streets/bread-canopy",233,247,60), ("stillmere-streets/fruit-twins",235,233,45),
         ("stillmere-streets/blue-kiosk",267,233,-45), ("stillmere-streets/tea-gables",285,272,-130),
         ("village/green-cottage",241,227,27), ("village/ridge-cottage",269,220,-22),
         ("village/slate-cottage",236,267,130), ("village/green-cottage",269,293,-145),
-        ("village/ridge-cottage",293,244,-68), ("village/slate-cottage",219,269,110),
+        ("village/ridge-cottage",290.125,242,-68), ("village/slate-cottage",219,269,110),
         ("stillmere-streets/bale-stall",248,232,15), ("village/saffron-stall",274.75,248.75,-90),
     ]:
         add("blocking/"+name,x,z,1,yaw)
@@ -145,7 +146,7 @@ def build():
             ("yards/kindling",281,235,.86,10)]
     for name,x,z,scale,yaw in yard:
         add("blocking/"+name,x,z,scale,yaw,reserve_only=True)
-    for x,z in [(266,251),(272,246),(277,241),(282.5,238.5)]:
+    for x,z in [(266,251),(272,246),(277,241),(280.5,240.5)]:
         add("blocking/twinlight/pennant",x,z,1,-24)
     # Keep the plain road flag outside the sightline to the gold
     # star at the north gate, including the approach from Bellrest.
@@ -301,6 +302,23 @@ def build():
     add("blocking/twinlight/scout-pennant",262.5,208.5,1,31.0)
     # Repeat the blossom where the orchard trail leaves the inner loop.
     add("blocking/twinlight/blossom-post",334.5,283.5,1,193)
+    # Dress the windows with medicinal herbs. White heads and yellow
+    # cups echo the roll above the door. Leave a path up to the steps.
+    house_x,house_z,yaw = clinic
+    angle = math.radians(yaw)
+    s,c = math.sin(angle),math.cos(angle)
+    for kind,u,v,scale,turn in [
+        ("crown-fern", -4.18,1.75,1.48,13), ("bee-balm", -2.70,3.13,1.42,1),
+        ("white-spray",-2.13,3.61,1.27,159), ("sun-cups",-2.57,4.03,1.05,26),
+        ("ditch-fern", -3.48,3.78,1.21,63), ("brook-aster",-3.91,2.88,1.08,98),
+        ("pearl-buttons",-2.02,4.85,.96,4), ("white-spray",-3.21,4.31,1.07,37),
+        ("crown-fern",  4.16,1.73,1.32,43), ("bee-balm",2.64,3.28,1.52,7),
+        ("white-spray", 1.95,3.18,1.21,4), ("sun-cups",2.30,4.06,1.11,-11),
+        ("white-spray", 3.62,3.58,1.33,163), ("crown-fern",3.10,4.16,1.07,56),
+        ("pearl-buttons",2.53,4.58,1.27,18), ("bee-balm",4.22,2.42,1.18,79),
+    ]:
+        add("decor/banks/"+kind,house_x+c*u+s*v,house_z-s*u+c*v,scale,yaw+turn,.025)
+
     finish(objects,playable,soil)
     land.wash(objects,distant)
 

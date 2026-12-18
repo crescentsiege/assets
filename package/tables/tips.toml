@@ -13,3 +13,27 @@ lines = ["vale.red_path", "vale.captain"]
 levels = [1, 10]
 experience = [0, 4294967295]
 quest = { quest = 1, status = "ready" }
+
+[[row]]
+id = 4
+title = "vale.q3.title"
+lines = ["vale.pella_west", "vale.go_north", "vale.find_sen"]
+levels = [1, 10]
+experience = [0, 4294967295]
+quest = { quest = 2, status = "done" }
+
+[[row]]
+id = 5
+title = "vale.q5.title"
+lines = ["vale.tower_east", "vale.anvil_right", "vale.forge_ask"]
+levels = [1, 10]
+experience = [0, 4294967295]
+quest = { quest = 4, status = "done" }
+
+[[row]]
+id = 6
+title = "vale.q6.title"
+lines = ["vale.flag_north", "vale.scout_blue", "vale.scout_ask"]
+levels = [1, 10]
+experience = [0, 4294967295]
+quest = { quest = 5, status = "done" }

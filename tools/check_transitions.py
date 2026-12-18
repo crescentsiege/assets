@@ -169,6 +169,23 @@ def main(zone="reach"):
     mixed = np.ptp(patterns, axis=2) != 0
     rim = np.zeros_like(mixed)
     if zone == "twinlight":
+        # Read the packed tile indices independently of the generator.
+        # Only the turn at Lio and the turn onto the west road carry signs.
+        signs = {p:"-star" for p in [(260,249),(262,248),(264,247)]}
+        signs.update({p:"-moth" for p in [(254,251),(251,253),(248,254),(245,254)]})
+        plain = {t.stem:i for i,t in enumerate(tiles)}
+        for (x0,z0),suffix in signs.items():
+            tile,layer,turn,_ = cells[z0,x0]
+            base = f"pale-road--setts-{z0%4}-{x0%4}"
+            assert tiles[tile].stem == base+suffix and layer==65535 and turn==0
+            rgb = pixels(tile)[...,:3].astype(int)
+            delta = (rgb!=pixels(plain[base])[...,:3]).any(axis=2)
+            assert not delta[:7].any() and not delta[-7:].any()
+            assert not delta[:,:7].any() and not delta[:,-7:].any()
+            r,g,b = rgb.transpose(2,0,1)
+            paint = r-b if suffix=="-star" else b-r
+            assert (paint>85).sum()>18000
+            assert ((r>205)&(g>175)&(b<135)).sum()>2800
         # Only the outermost course can carry a second layer of road dust.
         paved = np.isin(cells[...,0], [i for i,t in enumerate(tiles) if '--setts-' in t.stem])
         p = np.pad(paved,1)
@@ -196,7 +213,8 @@ def main(zone="reach"):
                     u,v = CORNERS[int(UV[local[3]][k])]
                     stone = p[j+z:j+z+2,i+x:i+x+2].all()
                     assert alpha[v,u] == (0 if stone else 255)
-            assert ground_name == f"pale-road--setts-{j%4}-{i%4}"
+            suffix = signs.get((i,j), "")
+            assert ground_name == f"pale-road--setts-{j%4}-{i%4}{suffix}"
         else:
             if "--clover-" in ground_name:
                 assert len(set(pattern)) == 1 and local[1] == 65535
