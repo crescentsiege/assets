@@ -14,6 +14,24 @@ STEEL = {"collar-steel", "helmet", "hammer-head", "shield-boss", "brass", "chain
 def stroke(d, width):
     return np.exp(-(d / width)**2)
 
+def awning_trim(rgb, mat, s, rest):
+    # Repeat the canopy's pale piping and three gold points across the chest.
+    # Use the same heights along the sleeves so the braid wraps the shoulder.
+    x, y, _ = np.moveaxis(rest, -1, 0)
+    shade = np.clip(rgb.mean(axis=-1)/106, .4, 1.38)
+    shade = shade[...,None]
+    cloth = np.array([32,103,165])*shade
+    repeat = x/.12 if mat == 'bodice' else 4*s
+    notch = np.abs((repeat+.5) % 1 - .5)
+    point = 1.306 + .18*notch
+    gold = np.minimum(1.388-y, y-point)
+    cloth = mix(cloth, (15,47,73), np.clip((gold+.017)*140, 0, 1))
+    cloth = mix(cloth, np.array([255,193,68])*shade, np.clip(gold*140+.5, 0, 1))
+    cloth = mix(cloth, (120,221,241), stroke(y-1.414,.012))
+    cuff = 1.06 if mat == 'sleeve' else 1.008
+    return mix(cloth, np.array([247,179,68])*shade, stroke(y-cuff,.011))
+
+
 def paint(person, body, p, s, t, rest, xyz, n):
     rgb = workwear.paint(person, body, p, s, t, rest, xyz, n)
     mat = p.material
@@ -74,6 +92,8 @@ def paint(person, body, p, s, t, rest, xyz, n):
         braid=stroke(t-.096-.023*np.cos(s*16*np.pi),.009)
         rgb=mix(rgb,np.array(person.cloth)*.43,.79*border)
         rgb=mix(rgb,person.trim,.89*braid+.51*stroke(t-.137,.009))
+    if mat in {'bodice', 'sleeve'} and person == workwear.residents.RESIDENTS['quest-giver']:
+        return awning_trim(rgb, mat, s, rest)
     return rgb
 
 if __name__ == "__main__":

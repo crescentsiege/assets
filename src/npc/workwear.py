@@ -36,6 +36,27 @@ def fit_arm(w, start):
         group[i] = replace(panel, xyz=w.b.bind(panel.rest, arm=True))
 
 
+def shield_grip(w):
+    # The folded leather sits in the fitted palm. Bury the two ends
+    # inside the shield, clear of its painted front even at a distance.
+    from surfaces import Patch
+    palm, = (p for p in w.slots["hands"] if p.material == "palm" and p.xyz[0,0,0] > 0)
+    centre = palm.xyz[:,:-1].mean(axis=(0,1))
+    arc = np.linspace(-pi, pi, 13)
+    rows = []
+    for x, z, angle, radius in [(-.087,.147,-90,.029), (-.087,.049,-90,.023),
+                                 (-.079,.024,-45,.022), (-.060,.016,0,.022),
+                                 (.060,.016,0,.022), (.079,.024,45,.022),
+                                 (.087,.049,90,.023), (.087,.147,90,.029)]:
+        bend = np.radians(angle)
+        rim = radius*np.cos(arc)
+        rows.append(np.stack((x + rim*np.sin(bend), radius*np.sin(arc),
+                              z - rim*np.cos(bend)), axis=-1))
+    xyz = centre + rows
+    w.slots["upper"].append(Patch("shield-grip", xyz, xyz, fixed(14), True,
+                                  (False, False), 1, 3))
+
+
 def dress(w,key):
     def tube(name,joint,rows,n=12,detail=2,limit=3):
         w.tube(rows,n,name,fixed(joint),detail,limit)
@@ -115,6 +136,14 @@ def dress(w,key):
         roll("chart",[0,.12,.88,1],.075)
         for t in (.14,.81):roll("map-tie",[t,t+.051],.082)
         tube("chart",14,[(.338,.90,.024,.038,.038),(.35,.91,.22,.039,.039)])
+        # Place the little field map across the fitted hand. The shoulder
+        # roll stays on the back. Both the palm and field map use hand_l.
+        palm, = [p for p in w.slots["hands"]
+                 if p.material == "palm" and p.xyz[0,0,0] > 0]
+        chart = w.slots["upper"][-1]
+        grip = palm.xyz[0,:-1].mean(0) + (-.023, -.009, .007)
+        centre = chart.xyz[:,:-1].mean(axis=(0,1))
+        w.slots["upper"][-1] = replace(chart, xyz=chart.xyz + (grip-centre))
     else:
         apron("tabard",1.41,.34,.119)
         tube("chain",1,[(.084,.996,.057,.017,.016),(.145,.987,.142,.015,.015),(.222,.915,.196,.014,.014)])
@@ -142,6 +171,10 @@ def dress(w,key):
             if p is not main and p.material not in important and p.material not in {"sleeve","linen","denim","boot","shin","palm","face","horn","skirt","bodice"}:
                 p.limit=min(2,p.limit)
 
+    if key == "guard":
+        shield_grip(w)
+
+
 def paint(person,body,p,s,t,rest,xyz,n):
     mat=p.material; x,y,z=np.moveaxis(rest,-1,0)
     if mat in {"face","ear","neck","nosepad","horn","finger","palm","plait","strand","fur","tie","toe","welt","boot","foot","shin","toehide","bootlip","anklet","strap"}:
@@ -153,14 +186,48 @@ def paint(person,body,p,s,t,rest,xyz,n):
     def mix(a,b,k):return np.asarray(a)+(np.asarray(b)-np.asarray(a))*np.asarray(k)[...,None]
     shade=.87+.105*n[...,1]+.13*n[...,2]-.07*np.maximum(-n[...,1],0)
     hems=np.minimum(t,1-t);edge=np.minimum(s,1-s)
+    if mat == "shield-grip":
+        wrap = .5 + .5*np.cos(2*pi*(s+16*t))
+        leather = mix((70,35,22), (138,72,36), .24 + .64*wrap)
+        brass = mix((152,88,39), (255,201,102), .5+.45*n[...,1])
+        return mix(leather, brass, (hems < .20) | (abs(hems-.33) < .025))*shade[...,None]
     metal=mat in {"brass","chain","collar-steel","helmet","hammer-head","shield-boss"}
     leather=mat in {"purse","purse-flap","herb-bag","leather","herb-strap","soot-leather","forge-apron","gauntlet","map-strap","waist-belt"}
     if metal:
         base=(188,140,62) if mat in {"brass","chain","shield-boss"} else (99,109,110)
         rgb=mix(base,(231,209,162),.55*np.exp(-((s-.32-.08*t)/.095)**2)+.32*(hems<.07))
+        if mat == "helmet":
+            # Leave a dark rolled lip below the brass band. Two ribs cross
+            # on the crown so the red lacquer shows from the back as well.
+            band = np.abs(y-1.712)
+            rib = np.minimum(abs(x),abs(z+.01))
+            red = mix((71,12,15),(196,45,32),.48+.32*n[...,1]+.19*np.cos(64*x))
+            angle = np.arctan2(x,z+.01)
+            relief = y-1.746-.021*np.abs(np.sin(2*angle))
+            red = mix(red,(242,166,66),.8*np.exp(-(relief/.0035)**2))
+            rgb = mix(rgb,red,np.clip((y-1.714)*130,0,1))
+            inset = np.minimum(band-.018,np.maximum(rib-.018,1.709-y))
+            rgb = mix(rgb,(69,36,25),np.clip((.005-inset)*240,0,1))
+            gilt = mix((125,69,28),(255,209,113),.49+.47*np.cos(127*inset))
+            rgb = mix(rgb,gilt,np.clip((-inset-.003)*240,0,1))
+            rivet = np.cos(12*np.arctan2(x,z))
+            stud = np.clip((rivet-.75)*6,0,1)*np.exp(-((y-1.713)/.009)**2)
+            rgb = mix(rgb,(255,241,184),stud)
     elif mat=="shield":
-        crest=np.abs(s-.5);chevron=np.exp(-((t-.45-1.5*crest)/.035)**2)
-        rgb=mix((51,75,79),(200,158,75),np.maximum(chevron,(hems<.065)*.95))
+        # Carry the red pennant's four-point star around Tavi's brass boss.
+        # Lay it out in the shield plane so it reads on either side of the rim.
+        u = np.abs(x-.39)
+        v = (y-.98)/np.where(y>.98,.286,.345)
+        wing = np.interp(np.abs(v), [0,.19,1], [.177,.086,0])
+        field = mix((152,29,25),(213,62,37),.53+.19*np.cos(43*x)+.21*v)
+        rgb = mix(field,(255,221,123),np.clip((wing-u)*130+.5,0,1)*(np.abs(v)<1))
+        core = u/.055 + np.abs(v)/.61
+        rgb = mix(rgb,(255,234,193),np.clip((1-core)*10,0,1))
+        # Follow the tapered outline. Leave a dark pinstripe inside the gilt.
+        width = np.interp(y,[.55,.66,.87,1.23,1.32],[.016,.132,.218,.216,.155])
+        edge = np.minimum(width-u,1.32-y)
+        rgb = mix(rgb,(71,28,21),np.clip((.032-edge)*140,0,1))
+        rgb = mix(rgb,(248,192,94),np.clip((.022-edge)*160,0,1))
     elif mat=="chart":
         rgb=mix((220,196,135),(119,80,42),.24*(np.cos(54*s)> .85)+.20*(hems<.06))
     elif mat=="herbs":rgb=mix((38,76,52),(145,159,84),.7*t+.18*(edge<.12))

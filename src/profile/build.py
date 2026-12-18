@@ -747,7 +747,7 @@ def catalogue_build():
     c.write()
     write(
         "profile/profile.toml",
-        'name="crescent"\nversion="0.1.0"\nprofile_api="1.20"\n[parts]\n'
+        'name="crescent"\nversion="0.1.0"\nprofile_api="2.0"\n[parts]\n'
         + props(
             dict(
                 values=["anim", "audio", "boards", "boards_ui", "characters", "companions", "companions_ui", "companions_world", "effects", "entities", "front", "helper_ui", "helper_world", "hud", "item_extras", "item_extras_ui", "item_extras_world", "items", "level", "looks", "quests_party", "quests_party_ui", "respawn", "skills", "social", "stalls", "stalls_ui", "stalls_world", "strings", "ui", "war", "wkc"],

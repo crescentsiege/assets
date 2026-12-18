@@ -1,0 +1,15 @@
+skeleton = "npc/quest-giver/resident.skel.glb"
+timeline = "npc/quest-giver/base.timeline.glb"
+clips = "npc/quest-giver/base.csclips"
+collision = "npc/bell-keeper/pick.part.glb"
+
+[lod]
+thresholds = [[22.56107, 42.86602, 76.70762, 129.72613]]
+
+[parts]
+upper = "npc/bell-keeper/upper.part.glb"
+lower = "npc/quest-giver/lower.part.glb"
+head = "npc/bell-keeper/head.part.glb"
+hair = "npc/bell-keeper/hair.part.glb"
+hands = "npc/quest-giver/hands.part.glb"
+feet = "npc/quest-giver/feet.part.glb"

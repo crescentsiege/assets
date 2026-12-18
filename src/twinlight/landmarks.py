@@ -77,6 +77,62 @@ def cloth_panel(m, x, y, z, w, h, depth, cloth, *, west_route=False):
         m.uv[first:] = [(left+(u-2/3)/2,v) for u,v in m.uv[first:]]
 
 
+def bell_door(m, side):
+    # At the keeper's feet the belfry is above the camera. Cast the same
+    # flared silhouette in relief above the doors facing the two roads.
+    def box(x, y, z, w, h, d, mat):
+        m.box(x, y, side*z, w, h, d, mat)
+
+    def panel(points, mat, coords=None):
+        # Rotate half a turn for the opposite door, keeping winding intact.
+        m.face([(side*x, y, side*z) for x,y,z in points], mat, coords)
+
+    for edge in (-1, 1):
+        box(edge*1.19, 1.35, 3.13, .28, 2.88, .37, TIMBER)
+        box(edge*1.19, 3.98, 3.14, .44, .24, .51, BRONZE)
+        box(edge*.22, 2.43, 3.22, .13, .41, .14, GILT)
+        for y in (1.76, 3.6):
+            # Taper the hinge straps into a small brass spear point.
+            left, right = sorted((edge*1.06, edge*.49))
+            panel([(left,y,3.17), (right,y,3.17),
+                   (right,y+.12,3.17), (left,y+.12,3.17)], BRONZE)
+            point = [(edge*x,y+h,3.18) for x,h in
+                     ((.63,.06),(.49,-.06),(.35,.06),(.49,.18))]
+            panel(point[::-edge], GILT)
+    box(0, 1.35, 3.16, .07, 2.9, .04, SHADE)
+
+    # Faceted arch and sloping bronze moulding around a recessed panel.
+    def arch(radius, depth):
+        return [(radius*np.cos(a), 4.22 + 1.54*radius*np.sin(a), depth)
+                for a in np.linspace(0, np.pi, 9)]
+
+    back, lip, inset = arch(1.4, 2.96), arch(1.4, 3.39), arch(1.23, 3.25)
+    # Map each casting continuously across its facets.
+    def enamel(xyz):
+        x, y, _ = xyz
+        return .5 + x/2.8, 1 - (y-4.22)/2.2
+
+    for i in range(8):
+        panel([back[i], back[i+1], lip[i+1], lip[i]], TIMBER)
+        panel([lip[i], lip[i+1], inset[i+1], inset[i]], GILT,
+              [(i/8,0), ((i+1)/8,0), ((i+1)/8,1), (i/8,1)])
+        field = [(0,4.22,3.25), inset[i], inset[i+1]]
+        panel(field, TILE, [enamel(p) for p in field])
+    box(0, 4.12, 3.17, 2.78, .11, .47, BRONZE)
+
+    # Half rings sink into the enamel. Leave the lip open like the great bell.
+    previous = None
+    for y, radius, metal in ((4.48,.87,GILT), (4.65,.85,GILT), (4.92,.63,BRONZE),
+                             (5.55,.48,BRONZE), (5.81,.29,GILT), (5.9,.07,GILT)):
+        row = [(radius*np.cos(a), y, 3.23 + .43*radius*np.sin(a))
+               for a in np.linspace(0, np.pi, 7)]
+        if previous:
+            for i in range(6):
+                strip = [previous[i+1], previous[i], row[i], row[i+1]]
+                panel(strip, metal, [(.5+x/1.78, (5.91-h)/1.46) for x,h,_ in strip])
+        previous = row
+
+
 def tower(m):
     # Open upper stage. The flare is visible between the four posts from any road.
     m.box(0,-.3,0,6,15.3,6,LIME)
@@ -115,6 +171,8 @@ def tower(m):
     for y,r in ((16.12,2.15),(18.65,1.37),(19,1.3),(20.8,5.91),(24,2.4),(29.8,.38)):
         m.loft([(y,0,0,r,r),(y+.13,0,0,r,r)],20 if y<20 else 8,GILT)
     m.box(0,19.73,0,.54,.65,.54,TIMBER)
+    for side in (-1,1):
+        bell_door(m, side)
     yield
 
 

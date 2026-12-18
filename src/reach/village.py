@@ -204,7 +204,81 @@ def saffron_awning(m):
             scallop(a,b,colour)
 
 
-def market(m,awning=market_awning):
+def produce(m):
+    for k in range(4):
+        x=-1.47+k*.94
+        m.box(x,.98,.55,.73,.25,.55,WOOD)
+        for j in range(3):
+            m.loft([(1.20,x-.23+.22*j,.55,.07,.07),(1.35,x-.23+.22*j,.55,.115,.10),
+                    (1.43,x-.23+.22*j,.55,.06,.06)],6,PLASTER if k%2 else LEAF)
+
+
+def silk_counter(m):
+    # Match the indigo canopy and pick out the edges in unbleached silk
+    # and honey gold, all from the existing building sheet.
+    indigo, linen, gold, green, wood = 11, 0, 7, 15, 13
+
+    def cloth(points, slot, uv):
+        if slot == linen:
+            uv = [(.63+.13*u, .43+.19*v) for u,v in uv]
+        elif slot == gold:
+            uv = [(.39+.028*u, .61+.04*v) for u,v in uv]
+        elif slot == green:
+            uv = [(.64+.12*u, .25+.3*v) for u,v in uv]
+        m.simple_face(points,slot,uv)
+
+    # Three samples laid over the table lip. The long one carries the
+    # crescent pattern between two strips of binding.
+    for centre,width,hem,slot in [(-.62,.34,.44,linen),(-.04,.76,.24,indigo),
+                                  (.53,.30,.51,indigo)]:
+        rows = [(.18,1.025,0), (1.08,1.025,.41), (1.13,1.004,.45),
+                (1.15,.945,.49), (1.16,hem+.12,.90), (1.17,hem+.07,.95),
+                (1.175,hem,1)]
+        def at(row,k):
+            z,y,v = rows[row]
+            wave = sin(3*pi*k/4)
+            return (centre+width*(k/8-.5), y-.024*abs(wave)*v,
+                    z+.036*wave*max(0,2*v-1))
+        for j in range(len(rows)-1):
+            for k in range(8):
+                corners = [(j,k),(j+1,k),(j+1,k+1),(j,k+1)]
+                colour = gold if j==4 or k in (0,7) else slot
+                points = [at(r,i) for r,i in corners]
+                uv = [(i/8,rows[r][2]) for r,i in corners]
+                cloth(points,colour,uv)
+                if j>=3:
+                    cloth(points[::-1],colour,uv[::-1])
+
+    def bolt(x,y,z,r,length,slot,standing):
+        # Bind the dyed ends in gold and leave the spindle just proud.
+        def point(i,along,radius):
+            a=2*pi*i/12
+            u,v=radius*cos(a),radius*sin(a)
+            return (x+u,y+along,z-v) if standing else (x+u,y+v,z+along)
+        rings = [(0,r),(.62*length,r),(.7*length,r),(length,r),
+                 (length,.91*r),(length,.23*r),(length+.035,.20*r)]
+        for j,material in enumerate((slot,gold,slot,gold,slot,wood)):
+            for i in range(12):
+                corners = [(j,i),(j,i+1),(j+1,i+1),(j+1,i)]
+                cloth([point(k,*rings[t]) for t,k in corners],material,
+                      [(k/12,t-j) for t,k in corners] if j!=4 else
+                      [(.5+.43*cos(2*pi*k/12)*rings[t][1]/r,
+                        .5+.43*sin(2*pi*k/12)*rings[t][1]/r) for t,k in corners])
+        for i in range(12):
+            for along,radius,order in [(length+.035,.20*r,(i,i+1)),(0,r,(i+1,i))]:
+                cloth([point(i,along,0)]+[point(k,along,radius) for k in order],
+                      gold if along else slot,[(.5,.5),(0,0),(1,0)])
+
+    # Face the cut ends toward Pella. A taller bundle marks the north end.
+    for x,y,length,slot in [(-1.64,1.25,.81,indigo),(-1.16,1.25,.87,green),
+                             (-1.40,1.25+.24*sqrt(3),.83,linen)]:
+        bolt(x,y,.19,.24,length,slot,False)
+    for x,z,height,slot in [(.98,.38,.94,linen),(1.51,.36,1.06,indigo),
+                            (1.23,.82,.72,indigo),(1.72,.81,.87,green)]:
+        bolt(x,1.01,z,.22,height,slot,True)
+
+
+def market(m,awning=market_awning,wares=produce):
     for x in (-2.3,2.3):
         for z in (-1.45,1.45):
             m.box(x,-.22,z,.15,3.06,.15,WOOD)
@@ -225,12 +299,7 @@ def market(m,awning=market_awning):
     m.box(0,.82,.58,3.94,.19,1.07,WOOD)
     for x in (-1.6,1.6):
         for z in (.15,.98):m.box(x,0,z,.18,.83,.18,WOOD)
-    for k in range(4):
-        x=-1.47+k*.94
-        m.box(x,.98,.55,.73,.25,.55,WOOD)
-        for j in range(3):
-            m.loft([(1.20,x-.23+.22*j,.55,.07,.07),(1.35,x-.23+.22*j,.55,.115,.10),
-                    (1.43,x-.23+.22*j,.55,.06,.06)],6,PLASTER if k%2 else LEAF)
+    wares(m)
     yield
 
 def well(m):
@@ -262,7 +331,25 @@ def build():
         for x in (-2.3,2.3):
             for z in (-1.45,1.45):m.box(x,-.22,z,.15,3.28,.15,WOOD)
         m.box(0,0,.58,3.94,1.0,1.07,WOOD)
-    export("village","dyers-stall",market,market_hull,BUILDING_ATLAS,VillageSurface(1))
+
+    def indigo_hull(m):
+        market_hull(m)
+        # The shoulder camera passes between the posts on the turn to Orin.
+        # Allow half a metre above the cloth for the near plane (ZON-046).
+        hem = [(x,2.17,z) for x,z in ((-2.68,1.84),(2.68,1.84),
+                                      (2.68,-1.84),(-2.68,-1.84))]
+        eaves = [(x,3.15,z) for x,_,z in hem]
+        left, right = (-2.68,4.22,0), (2.68,4.22,0)
+        m.simple_face(hem[::-1],CLOTH)
+        for i in range(4):
+            j = (i+1)%4
+            m.simple_face([hem[i],hem[j],eaves[j],eaves[i]],CLOTH)
+        a,b,c,d = eaves
+        for side in ([a,b,right,left],[b,c,right],[c,d,left,right],[d,a,left]):
+            m.simple_face(side,CLOTH)
+
+    export("village","dyers-stall",lambda m:market(m,wares=silk_counter),indigo_hull,
+           BUILDING_ATLAS,VillageSurface(1))
     export("village","saffron-stall",lambda m:market(m,saffron_awning),market_hull,
            BUILDING_ATLAS,VillageSurface(1))
     export("village","covered-well",well,lambda m:m.loft([(-.12,0,0,1,1),(.98,0,0,1,1)],12,STONE),BUILDING_ATLAS,VillageSurface(2))

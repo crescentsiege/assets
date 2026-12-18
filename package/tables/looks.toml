@@ -147,9 +147,14 @@ label = "healer"
 character = "npc/healer/resident.cschr"
 
 [[row]]
-id = 205
-label = "quest-giver"
+id = 217
+label = "scout"
 character = "npc/quest-giver/resident.cschr"
+
+[[row]]
+id = 205
+label = "bell-keeper"
+character = "npc/bell-keeper/resident.cschr"
 
 [[row]]
 id = 206

@@ -6,6 +6,7 @@
 "npc/smith/resident.cschr" = "medium"
 "npc/healer/resident.cschr" = "medium"
 "npc/quest-giver/resident.cschr" = "medium"
+"npc/bell-keeper/resident.cschr" = "medium"
 "npc/banker/resident.cschr" = "medium"
 "npc/reed-skipper/creature.cschr" = "small"
 "npc/waxwing-moth/creature.cschr" = "small"

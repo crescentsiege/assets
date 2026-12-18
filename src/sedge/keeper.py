@@ -50,13 +50,49 @@ def dress(w,key):
                            (1.75,0,0,.118,.105),(1.827,0,-.015,.097,.087),(1.842,0,-.015,.071,.065)],20)
     loft('hat-binding',11,[(1.748,0,0,.122,.109),(1.772,0,-.004,.113,.105)],16)
 
+def silk_hem(s, t, rest, n):
+    # Five white reed heads and the red binding on Sen's cottage.
+    # Work a spray at the breast and another between the shoulders.
+    x, y, z = np.moveaxis(rest, -1, 0)
+    dye = np.array([37, 111, 63])
+    shade = .85 + .13*np.cos(2*pi*(6*s+.13*t)) + .12*n[...,1] + .08*n[...,2]
+    cloth = dye*shade[...,None]
+
+    def thread(colour, distance):
+        coverage = np.clip(.5-distance*330, 0, 1)
+        cloth[:] += (np.array(colour)-cloth)*coverage[...,None]
+
+    hem = np.abs(y-1.182)
+    thread((88,45,24), hem-.021)
+    thread((244,181,72), hem-.016)
+    thread((142,57,29), hem-.008)
+    thread((255,239,171), hem+.021*np.abs(np.sin(40*pi*s))-.007)
+
+    for tip, height in [(-.115,1.331), (.115,1.331), (-.059,1.373),
+                        (.059,1.373), (0,1.404)]:
+        track = tip*np.interp(y,[1.174,height-.036],[.08,1])
+        stem = np.maximum(abs(x-track)-.006, np.maximum(1.187-y,y-height+.032))
+        thread((243,186,75), stem)
+        distance = np.hypot(x-tip, (y-height+.039)*.49)
+        thread((61,38,26), distance-.025)
+        thread((255,237,171), distance-.021)
+        thread((255,255,242), np.hypot(x-tip+.005,(y-height+.033)*.44)-.013)
+    knot = np.maximum(abs(x)-.064, abs(y-1.221-.3*abs(x))-.014)
+    thread((82,31,16), knot-.005)
+    thread((252,65,25), knot)
+    return cloth*(.98+.047*np.cos(243*s+59*t))[...,None]
+
+
 def paint(person,body,p,s,t,rest,xyz,n):
     if p.material in ('oilskin-hat','hat-binding','storm-cape','sounding-oak'):
-        if p.material=='storm-cape':
-            dye=np.array([64,104,99]);shade=.91+.110*np.cos(2*pi*(6*s+.13*t))-.13*np.exp(-((t-.12)/.045)**2)
-            hem=np.exp(-((t-.18)/.026)**2)*(.67+.30*np.cos(121*s))
-            return dye*(shade+.15*n[...,1]+.06*n[...,2])[...,None]+hem[...,None]*[85,61,28]
-        dye={'oilskin-hat':(66,66,53),'hat-binding':(159,119,61),'sounding-oak':(145,99,56)}[p.material]
+        if p.material == 'storm-cape':
+            return silk_hem(s, t, rest, n)
+        if p.material == 'hat-binding':
+            # A red ribbon with two lines of running stitch.
+            trim = np.clip((.14-np.minimum(t,1-t))*25, 0, 1)
+            trim += .29*(np.cos(124*s)>.12)
+            return np.array([203,49,24])+np.clip(trim,0,1)[...,None]*[51,152,71]
+        dye={'oilskin-hat':(41,83,49),'sounding-oak':(145,99,56)}[p.material]
         return np.array(dye)* (.92+.18*n[...,1]+.12*n[...,2]+.062*np.cos(41*s+3*t))[...,None]
     return garments.paint(person,body,p,s,t,rest,xyz,n)
 

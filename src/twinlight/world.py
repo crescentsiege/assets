@@ -46,9 +46,10 @@ def family(directory):
 @lru_cache(None)
 def hull(shape):
     verts = collision_mesh(P/shape).reshape(-1,3)
-    # The smithy and green cottage have projecting roofs. Use the foot of the
-    # walls for ground clearance, leaving the hips for the camera.
-    if shape in ("obj/blocking/stillmere/forge.glb","obj/blocking/reeds/sen-cottage.glb"):
+    # Use the walls and posts for ground clearance. The projecting roofs
+    # above them still intercept the camera.
+    if shape in ("obj/blocking/stillmere/forge.glb", "obj/blocking/reeds/sen-cottage.glb",
+                 "obj/blocking/village/dyers-stall.glb"):
         verts = verts[verts[:,1] < 0]
     return verts.min(axis=0), verts.max(axis=0)
 
@@ -75,7 +76,7 @@ def build():
     # Leave room for the camera at the west market and beside Tavi.
     # Centre the two on the north side of the square on single trunk cells.
     young_pears = {(238,250): .49, (238,262): .47, (273,232): .5,
-                   (250.5,236.5): .49, (264.5,236.5): .38,
+                   (250.5,236.5): .49, (263.5,234.5): .38,
                    # Leave room for the camera on the return from Enna.
                    (262.5,286.5): .59,
                    # A shorter pear under the high camera at the orchard entrance.
@@ -87,6 +88,10 @@ def build():
             x,z,scale = x+.5,z-.5,.54
         if (x,z)==(335,317) and name=="blocking/woodlot/burnt-tip":
             x,z,scale = 335.5,316.5,.48
+        # Turn the long limbs away from the high camera on the return
+        # from the orchard. Keep the two mature crowns at full size.
+        if name=="blocking/lakewood/late-bloom":
+            yaw = {(333,314):115, (326,314):150}.get((x,z),yaw)
         if name.startswith("blocking/lakewood/"):
             scale = young_pears.get((x,z),scale)
         a = math.radians(yaw)
@@ -155,7 +160,7 @@ def build():
     # Frame the lane to Enna between the tea stall and the south pear.
     # Keep the red star in sight from Orin and the east approach.
     # The pear beside the tea stall stands south of that sightline.
-    for x,z in [(238,250),(250.5,236.5),(264.5,236.5),(275,268),(238,262),(239,279),
+    for x,z in [(238,250),(250.5,236.5),(263.5,234.5),(275,268),(238,262),(239,279),
                 (262.5,286.5),(231,228),(288,268),(269,230),(214,244),(289.5,246.5)]:
         name,scale,yaw = rng.choice(pear),rng.uniform(.8,1.2),rng.randrange(360)
         add(name,x,z,scale,yaw)
@@ -275,9 +280,10 @@ def build():
     orchard.scatter(add,walk,pear,blooms,CAMPS,soil)
     headlands.build(add,ground)
     beds = walk.copy()
-    # Move the ladder with the wall so both rails still meet it.
+    # Leave room for the low camera looking north to Nara and for the
+    # turn at Tavi. Move the ladder with the wall so both rails still meet it.
     for name,x,z,scale,yaw in yard:
-        add("blocking/"+name,x+7.5,z+1.5,scale,yaw)
+        add("blocking/"+name,x+6.625,z+4,scale,yaw)
     verge(add,beds,blooms,walk)
     bellcap_verge(add)
     # Mark the forks after planting so the beds stay in place.

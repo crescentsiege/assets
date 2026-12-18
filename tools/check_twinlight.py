@@ -345,6 +345,33 @@ def atlas(spawns, walk):
     # The orbit swings west of Nara when turning to face the meadow.
     # Clear the full camera sweep behind the scout along the east path.
     assert walk[v-2:v+3,u-9:u+1].all()
+    # Approaching Nara from the south, the left edge of the view used
+    # to cut through the cottage window. Keep the whole rendered box
+    # west of a 45 degree sightline, including the projecting roof.
+    from check_budgets import glb, render_primitives
+    slate, = (o for o in objects if o['shape'].endswith('/slate-cottage.glb')
+              and v < o['position'][2] < z and abs(o['position'][0]-u) < 10)
+    cx, _, cz = slate['position']
+    _, sine, _, cosine = slate['rotation']
+    angle = 2*np.arctan2(sine, cosine)
+    c, s = np.cos(angle), np.sin(angle)
+    # The wall corner can cross the segment between two walkable cells.
+    # Leave half a metre east of it for the straight approach from Orin.
+    from check_reach import collision_mesh
+    wall = collision_mesh(P/slate['shape']).reshape(-1,3) * slate['scale']
+    east_edge = cx + np.max(c*wall[:,0] + s*wall[:,2])
+    assert u+.5-east_edge > .5 and walk[v:v+16,u].all(), 'east wall in scout approach'
+    model = glb(slate['shape'])
+    for part in render_primitives(model):
+        box = model['accessors'][part['attributes']['POSITION']]
+        lo, hi = (np.multiply(box[k], slate['scale']) for k in ('min', 'max'))
+        for dx in (lo[0], hi[0]):
+            for dz in (lo[2], hi[2]):
+                east = cx + c*dx + s*dz
+                south = cz - s*dx + c*dz
+                for step, distance, pitch in [(4,5.4,16), (1,8.5,30.367)]:
+                    camera_z = v + step + distance*np.cos(np.radians(pitch))
+                    assert u-east + south-camera_z > .4, 'slate cottage in scout approach'
     # Turning back to the square puts the camera northeast of Nara.
     # Keep the awning and its fringe beyond the starting orbit.
     awning, = (o for o in objects if o['shape'].endswith('/awning.glb')
@@ -534,8 +561,12 @@ def atlas(spawns, walk):
 
     # Keep the camera clear on the west road, on the walk across the
     # square and when turning to Tavi. Reserve both market trunks.
-    from check_budgets import glb, render_primitives
-    market_pears = ((250.5,236.5), (264.5,236.5))
+    market_pears = ((250.5,236.5), (263.5,234.5))
+    # The walk from Tavi to Sen runs from (278,237) to (223,239).
+    # Leave room for the camera to follow in both directions by the kiosk.
+    kx,kz = market_pears[1]
+    assert 237 + (278-kx)*2/55 - kz >= 3
+    assert walk[235:245,int(kx)].all()
     for x,z in market_pears:
         assert not walk[int(z),int(x)] and walk[237:245,int(x)].all()
     for x,z in ((238,250), (238,262), (273,232), *market_pears):
@@ -1001,13 +1032,25 @@ def check_catalogue():
         if 'icon' in r:
             assert (P/Path(r['icon']).with_suffix('.png')).is_file()
     looks = by_id('looks')
+    assert len(looks) == len(rows('looks')), 'duplicate appearance ID'
+    templates = by_id('npc_templates')
+    keeper = templates[205]['look']
+    scout = templates[217]['look']
+    assert looks[keeper]['character'] == 'npc/bell-keeper/resident.cschr'
+    assert looks[scout]['character'] == 'npc/quest-giver/resident.cschr'
     creation_choices(looks)
     template_looks = {r['look'] for r in rows('npc_templates')+rows('forms')}
     assert set(looks)==template_looks|{r['looks'] for r in rows('races')}
     assert set(read('profile/controls/controls.toml')['move']['npc_never_collide'])<=set(looks)
+    takes = set()
     for binding in read('profile/entities/bindings.toml')['binding']:
         if 'looks' in binding:
-            assert binding['looks'] and set(binding['looks'])<=set(looks)
+            group = set(binding['looks'])
+            assert group and group <= set(looks)
+            if keeper in group or scout in group:
+                assert {keeper, scout} <= group
+                takes.add(binding['action'])
+    assert {'idle', 'talk'} <= takes
     required = {looks[i]['character'] for i in template_looks}
     assert required=={f.relative_to(P).as_posix() for f in (P/'npc').rglob('*.cschr')}
     scene = read('zones/twinlight.zone.toml')
@@ -1148,6 +1191,13 @@ def check():
     back = np.array([0,offset[1],-offset[0]])
     assert crossings(np.array([0,1.6,9.2]),back*(7.5/8.5),cottage)
     assert not crossings(np.array([3.5,1.3,8.5]),back,cottage)
+    # Turn away from Pella's counter at the default pitch, then lower
+    # the camera while walking south-east under the edge of the awning.
+    stall = collision_mesh(P/'obj/blocking/village/dyers-stall.glb')
+    assert crossings(np.array([-.66,1.3,4.19]),back,stall)
+    low = np.radians(18)
+    assert crossings(np.array([-.77,1.3,4.89]),7*np.array([0,np.sin(low),-np.cos(low)]),stall)
+    assert not crossings(np.array([3.5,1.3,4.19]),back,stall)
     assert not any(b.any() for b in (walk[:56],walk[-56:],walk[:,:56],walk[:,-56:]))
     x,y,z = server['start']['position']
     seen = reachable(walk,(x,z))
@@ -1186,6 +1236,13 @@ def check():
         tree, = (o for o in orchard if o['position'][::2]==[px,pz])
         assert tree['shape'].endswith('/'+shape+'.glb') and max(tree['scale'])<=scale
         assert not walk[int(pz),int(px)]
+    # Keep the full-grown pears framing the path through the orchard.
+    for px,pz,yaw in [(333,314,115),(326,314,150)]:
+        tree, = (o for o in orchard if o['position'][::2]==[px,pz])
+        assert tree['shape'].endswith('/late-bloom.glb') and min(tree['scale'])>1.15
+        assert np.isclose(tree['rotation'][1], np.sin(np.radians(yaw)/2))
+        assert np.isclose(tree['rotation'][3], np.cos(np.radians(yaw)/2))
+        assert not walk[pz,px-1]
     # Keep both gaps around the northern row of flowering pears clear.
     # The camera looks over them from the edge of the boar clearing.
     assert walk[315:319,338:350].all()

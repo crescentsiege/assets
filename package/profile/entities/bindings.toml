@@ -679,7 +679,7 @@ upper = true
 
 [[binding]]
 kind = ["npc"]
-looks = [201, 202, 203, 204, 205, 206, 207]
+looks = [201, 202, 203, 204, 205, 206, 207, 217]
 action = "idle"
 clips = ["idle", "scan", "settle"]
 choice = "random"
@@ -687,7 +687,7 @@ weights = [5, 2, 2]
 
 [[binding]]
 kind = ["npc"]
-looks = [201, 202, 203, 204, 205, 206, 207]
+looks = [201, 202, 203, 204, 205, 206, 207, 217]
 action = "talk"
 clips = ["welcome", "talk", "listen", "explain"]
 choice = "cycle"

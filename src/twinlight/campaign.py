@@ -305,6 +305,8 @@ fill = true''')
     for row in templates:
         if row['id'] in RESIDENTS:
             row.update(type=200,nation=0)
+        if row['id'] == 217:
+            row['look'] = 217
     table('npc_templates',templates)
     races = rows('races')
     table('races',[dict(r,face_count=3,hair_count=3) for r in races])
@@ -318,6 +320,10 @@ fill = true''')
             folder = row['character'].rsplit('/',1)[0] + '/choices/'
             row.update(face_pattern=folder+'head{nn}.part.glb',
                        hair_pattern=folder+'hair{nn}.part.glb')
+        elif row['id'] == 205:
+            # Nara retains the scout's chart and coat. Lio keeps the tower's ID.
+            looks.append(dict(row, id=217, label='scout'))
+            row.update(label='bell-keeper', character='npc/bell-keeper/resident.cschr')
         elif row['id'] == 307:
             row.update(label='hushback',character='npc/hushback/creature.cschr')
         looks.append(row)
@@ -336,6 +342,8 @@ fill = true''')
     for binding in read('profile/entities/bindings.toml')['binding']:
         if 'looks' in binding:
             binding['looks'] = [i for i in binding['looks'] if i in active]
+            if 205 in binding['looks']:
+                binding['looks'].append(217)
             if not binding['looks']:
                 continue
         bindings.append('[[binding]]\n'+props(binding))

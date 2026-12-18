@@ -169,12 +169,25 @@ def job_motion(person,action,t,stance):
         joints[9]=(.11*lift,.13*beat)
     return joints,dy
 
+def part_layout(patches):
+    if patches[-1].material != "shield-grip":
+        return layout(patches)
+    # Keep the shield painting at full resolution. Fit the narrow grip
+    # into the unused strip below it, with three pixels of bleed per side.
+    rects = layout(patches[:-1])
+    x, y, width, height = 190, 458, 116, 42
+    for u, v, a, b, _ in rects.values():
+        assert u+a+6 <= x or v+b+6 <= y or u >= x+width+6 or v >= y+height+6
+    rects[len(patches)-1, 0] = (x, y, width, height, 1)
+    return rects
+
+
 def write_pick_part(dest, prefix, rig, slots, resolution):
     """CHR-050 uses the same posed head, clothes and limbs as the displayed resident."""
     glb = Glb()
     primitives = []
     for patches in slots.values():
-        mesh = assemble(patches, layout(patches), resolution)
+        mesh = assemble(patches, part_layout(patches), resolution)
         primitives.append(mesh.primitive(glb, skinned=True))
     nodes = hierarchy(rig)
     nodes.append({"name": "lod0", "mesh": 0, "skin": 0})
@@ -186,8 +199,8 @@ def write_pick_part(dest, prefix, rig, slots, resolution):
     glb.write(dest / "pick.part.glb")
 
 
-def build(key,finish=None,*,motion=job_motion):
-    p=RESIDENTS[key]
+def outfit(p, key, finish):
+    """Cut the resident's clothes on their fitted skeleton."""
     body=replace(BODIES[p.base],hair_colour=p.hair)
     if finish: body=finish.fit(key,body)
     w=Workshop(body)
@@ -202,13 +215,27 @@ def build(key,finish=None,*,motion=job_motion):
     if finish: finish.dress(w,key)
     else: working_clothes(w,key,p)
     rig=tuple((name,parent,tuple(body.bind(pos,arm=i>=12))) for i,(name,parent,pos) in enumerate(RIG))
+    return body, w, rig
+
+
+def build(key,finish=None,*,motion=job_motion):
+    p=RESIDENTS[key]
+    body,w,rig=outfit(p,key,finish)
     dest=PACKAGE/"npc"/key
     dest.mkdir(parents=True,exist_ok=True)
     from functools import partial
-    levels=[resolutions(w.slots,max(1,lod),int(p.budget*f)) for lod,f in enumerate((1,.60,.30,.13))]
+    # Allocate the grip separately to preserve both bends at every distance
+    # without changing the tessellation of the guard or the shield.
+    upper = w.slots["upper"]
+    grip = upper[-1] if upper[-1].material == "shield-grip" else None
+    clothes = dict(w.slots, upper=upper[:-1]) if grip else w.slots
+    levels=[resolutions(clothes,max(1,lod),int(p.budget*f)) for lod,f in enumerate((1,.60,.30,.13))]
+    if grip:
+        for level, cuts in zip(levels, ((7,12), (5,9), (3,7), (3,3))):
+            level[id(grip)] = cuts
     prefix="npc/"+key
     for slot,patches in w.slots.items():
-        rects=layout(patches)
+        rects=part_layout(patches)
         write_part(dest/f"{slot}.part.glb",f"{prefix}/{slot}.ktx2",rig,lambda lod:assemble(patches,rects,levels[lod]))
         bake(dest/f"{slot}.png",body,patches,rects,painter=partial(finish.paint if finish else paint,p))
     import tomllib
