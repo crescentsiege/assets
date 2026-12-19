@@ -577,7 +577,7 @@ fill = true''')
            'Follow the red pennants back to the tower. Take the blue pennants west. Turn right at the last one, defeat two waxwing moths and return to me.',
            'Red to the tower, blue pennants west.<br>Two waxwing moths north of the last flag. Z targets. R attacks. Return to Tavi.',
            to_sen.replace('<br>', ' '),45,
-           journal='Use Details for moths and Location for Tavi.',kills=(302,2))
+           journal='Details · moths north of the last flag. Location · Tavi.',kills=(302,2))
     lesson('Reed silk',207,207,
            'Go south to Pella, west to the lantern with a gold star on blue. Turn south. Kill two reed skippers. Right-click a ground bundle. Choose Take all for one tuft.',
            'South to Pella, west to the gold star. Turn south.<br>Kill two reed skippers. Right-click the bundle. Take all. 1 tuft for Sen.',

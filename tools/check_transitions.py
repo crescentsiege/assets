@@ -233,6 +233,20 @@ def main(zone="reach"):
         assert ((b-r > 150) & (b-g > 115)).sum() > 18000
         assert ((r>205)&(g>175)&(b<135)).sum() > 2800
         assert np.array_equal(rgb[width>=125], road[width>=125])
+        # The gold star on the skipper lane has a longer southern tip.
+        index = plain["pale-road--lantern-stone"]
+        rows, cols = np.where(cells[...,0] == index)
+        assert set(zip(cols, rows)) == {(206,257), (207,261), (208,264), (206,268)}
+        assert np.all(cells[rows,cols,1] == 65535) and not cells[rows,cols,2].any()
+        rgb = pixels(index)[...,:3].astype(int)
+        r,g,b = rgb.transpose(2,0,1)
+        gold = (r > 190) & (g > 142) & (r-b > 70) & (u*u+v*v < 99**2)
+        assert gold.sum() > 6000 and gold[148:].sum() > gold[:86].sum()
+        assert np.array_equal(rgb[edge], road[edge])
+        # The brass ring, bevel and feathered soil match the market stones.
+        rim = np.hypot(u,v) >= 102
+        reed = pixels(plain["pale-road--reed-stone"])[...,:3]
+        assert np.array_equal(rgb[rim], reed[rim])
         # Only the outermost course can carry a second layer of road dust.
         paved = np.isin(cells[...,0], [i for i,t in enumerate(tiles) if '--setts-' in t.stem])
         p = np.pad(paved,1)
@@ -266,7 +280,8 @@ def main(zone="reach"):
             assert zone == "twinlight"
             assert {names[k] for k in pattern} == (
                 {"pale-road", "packed-dirt"} if local[1] == dust else {"pale-road"})
-        elif ground_name in ("pale-road--reed-stone", "pale-road--moth-stone"):
+        elif ground_name in ("pale-road--reed-stone", "pale-road--moth-stone",
+                             "pale-road--lantern-stone"):
             assert zone == "twinlight" and set(pattern) == {names.index("pale-road")}
         else:
             if "--clover-" in ground_name:

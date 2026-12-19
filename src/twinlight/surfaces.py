@@ -48,6 +48,26 @@ def reed_stone(road):
     bound_reeds(brush)
     for side in (-1, 1):
         brush.polygon([(256, 49), (256+side*91, 99), (256, 75)], "#ffdb79")
+    return round_stone(road, face)
+
+
+def lantern_stone(road):
+    """The gold star on the skipper lantern, with its long point south."""
+    face = Image.new("RGB", (512, 512), "#103660")
+    brush = ImageDraw.Draw(face)
+    # The larger lower facet catches the light from the west road.
+    for side in (-1, 1):
+        x = 256 + 64*side
+        tip = 256 + 194*side
+        brush.polygon([(256,64), (x,183), (tip,232), (x,291), (256,451)], "#ffbb25")
+        brush.polygon([(256,64), (256,232), (x,183)], "#ffed71")
+        brush.polygon([(x,183), (256,232), (tip,232)], "#fff3a3")
+        brush.polygon([(256,232), (x,291), (256,451)], "#ffe04d")
+    brush.polygon([(256,143), (298,232), (256,342), (214,232)], "#fffadb")
+    return round_stone(road, face)
+
+
+def round_stone(road, face):
     rgb = np.asarray(face.resize((256, 256), Image.Resampling.LANCZOS), float)
     v, u = np.mgrid[:256, :256] - 127.5
     grain = road.mean(axis=2) - 141
@@ -214,3 +234,12 @@ def dress(package, folder, cells, materials, textures, names):
     # Use a deeper blue glaze so the wings still stand out at midday.
     moth = inlay(materials[4], "moth", blue="#0c55f0")
     tile(f"{names[4]}--moth-stone", moth, lane)
+
+    # From the market, pass the moth turn before going south at
+    # the star lantern. The last star sits above the skipper green.
+    silk = np.zeros_like(plain)
+    for col, row in [(206,257), (207,261), (208,264), (206,268)]:
+        assert plain[row,col] and cells[row,col,0] == 4
+        silk[row,col] = True
+    cells[:,:,2][silk] = 0
+    tile(f"{names[4]}--lantern-stone", lantern_stone(materials[4]), silk)

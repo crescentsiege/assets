@@ -170,6 +170,7 @@ def atlas(spawns, walk):
     # objective and one for the person who takes the report.
     journal = labels[chain[2]['description']]
     assert journal.index('Details') < journal.index('moths') < journal.index('Location') < journal.index('Tavi')
+    assert journal.index('moths') < journal.index('north of the last flag') < journal.index('Location')
     for key in ('offer','summary','active'):
         line = labels['vale.q2.' + key].lower()
         assert line.index('red') < line.index('tower') < line.index('blue pennants west')
