@@ -1,7 +1,7 @@
 """Fitted limestone in Bellrest and islands of clover along the circuit roads."""
 import numpy as np
 from PIL import Image, ImageDraw
-from emblems import star, waxwing
+from emblems import bound_reeds, star, waxwing
 from meadow import clover_tile
 from transitions import MOTIFS, orientations, weights
 
@@ -14,10 +14,10 @@ INLAYS = {
 }
 
 
-def inlay(patch, mark):
+def inlay(patch, mark, *, blue="#15599c"):
     """Cut a brass fillet around a coloured field set into the limestone."""
     red = mark == "star"
-    face = Image.new("RGB",(256,256),"#bd301d" if red else "#15599c")
+    face = Image.new("RGB",(256,256),"#bd301d" if red else blue)
     (star if red else waxwing)(ImageDraw.Draw(face))
     # The long points run northeast. The moth flies west.
     if red:
@@ -39,6 +39,26 @@ def inlay(patch, mark):
     value = paint + (.66*tone+bevel)[...,None]
     value += (patch-value)*wear[...,None]
     return np.where((inset>0)[...,None],np.uint8(value.clip(0,255)),patch)
+
+
+def reed_stone(road):
+    """A green roundel bedded in the earth, reed heads pointing north."""
+    face = Image.new("RGB", (512, 512), "#11552e")
+    brush = ImageDraw.Draw(face)
+    bound_reeds(brush)
+    for side in (-1, 1):
+        brush.polygon([(256, 49), (256+side*91, 99), (256, 75)], "#ffdb79")
+    rgb = np.asarray(face.resize((256, 256), Image.Resampling.LANCZOS), float)
+    v, u = np.mgrid[:256, :256] - 127.5
+    grain = road.mean(axis=2) - 141
+    radius = np.hypot(u, v) + .039*grain
+    for start, colour in [(99, [57, 36, 29]), (103, [242, 186, 79]),
+                          (109, [155, 101, 42]), (113, [66, 44, 31])]:
+        rgb[radius > start] = colour
+    bevel = np.where(u+v < 0, 43, -41)*((radius > 103) & (radius < 107))
+    stone = np.clip(rgb+(.61*grain+bevel)[..., None], 0, 255)
+    earth = np.clip((radius-114)/5, 0, 1)[..., None]
+    return np.uint8(np.rint(stone+(road-stone)*earth))
 
 
 def setts():
@@ -145,3 +165,52 @@ def dress(package, folder, cells, materials, textures, names):
             j,i = row%4, col%4
             name = f"{names[4]}--setts-{j}-{i}-{mark}"
             tile(name,inlay(patches[j,i],mark),(x==col)&(z==row))
+
+    # Peel off the blue route at the indigo counter. Follow the bend
+    # in the footpath, keeping all four signs upright from the south.
+    path = np.zeros_like(plain)
+    for col, row in [(223,254), (225,250), (225,246), (224,242)]:
+        assert plain[row,col] and cells[row,col,0] == 4
+        path[row,col] = True
+    cells[:,:,2][path] = 0
+    tile(f"{names[4]}--reed-stone", reed_stone(materials[4]), path)
+
+    # Continue the star past the last sett, up the dirt lane to Tavi.
+    # Its long points run northeast on both kinds of road.
+    steps = np.zeros_like(plain)
+    for col, row in [(267,245), (270,243), (273,241), (276,238)]:
+        assert cells[row,col,0] == 4
+        steps[row,col] = True
+    cells[:,:,2][steps] = 0
+    tile(f"{names[4]}--star-stone", inlay(materials[4], "star"), steps)
+
+    # One star crosses a dirt seam. Cut its octagon out of that overlay
+    # alone. The outline is symmetric under all eight tile orientations.
+    (row, col), = np.argwhere(steps & ~plain)
+    mask = package / textures[cells[row,col,1]]
+    with Image.open(mask.with_suffix(".png")) as src:
+        dust = np.array(src.convert("RGBA"))
+    a, b = np.abs(u-127.5), np.abs(v-127.5)
+    distance = np.maximum.reduce([a, b, (a+b+39)*.5])
+    fade = np.clip((distance-119)/6, 0, 1)
+    dust[...,3] = np.rint(dust[...,3]*fade)
+    path = folder/f"{names[4]}--star-dust.png"
+    Image.fromarray(dust).save(path)
+    cells[row,col,1] = len(textures)
+    textures.append(path.relative_to(package).with_suffix(".ktx2").as_posix())
+
+    # Pass south of the green stones to Sen. Beyond the last double
+    # lantern the moths turn north, just before the pole with the star.
+    lane = np.zeros_like(plain)
+    west = [(240,255), (235,255), (230,255), (225,256), (220,256), (215,256), (211,256)]
+    north = [(208,254), (208,251), (208,247), (208,243)]
+    # TER-020 orientation 3 turns the west-facing emblem clockwise.
+    for turn, points in [(0, west), (3, north)]:
+        for col, row in points:
+            assert plain[row,col] and cells[row,col,0] == 4
+            cells[row,col,2] = turn
+            lane[row,col] = True
+    # The dust wash on the unpaved road is warmer than the square.
+    # Use a deeper blue glaze so the wings still stand out at midday.
+    moth = inlay(materials[4], "moth", blue="#0c55f0")
+    tile(f"{names[4]}--moth-stone", moth, lane)

@@ -14,6 +14,7 @@ import wayposts
 import orchard
 import reeds
 import dressings
+import smithing
 import headlands
 from zones.boundaries import close_band, wall
 from check_reach import collision_mesh
@@ -61,6 +62,7 @@ def market_crossing(x, z):
 
 def build():
     landmarks.build()
+    smithing.build()
     orchard.models()
     reeds.build()
     dressings.build()
@@ -128,7 +130,9 @@ def build():
         ("stillmere/forge",296,272,180), ("stillmere/bank",283,286,-142),
         ("dressings/ves-cottage",*clinic), ("reeds/sen-cottage",218,233,38),
         ("stillmere-streets/awning",303,214,-50),
-        ("stillmere-streets/bread-canopy",233,247,60), ("stillmere-streets/fruit-twins",235,233,45),
+        # Stand the bread canopy back from the stones. The rear eave
+        # used to reach the camera as the player turned west to Pella.
+        ("stillmere-streets/bread-canopy",234.875,246.75,25), ("stillmere-streets/fruit-twins",235,233,45),
         ("stillmere-streets/blue-kiosk",267,233,-45), ("stillmere-streets/tea-gables",285,272,-130),
         ("village/green-cottage",241,227,27), ("village/ridge-cottage",269,220,-22),
         ("village/slate-cottage",236,267,130), ("village/green-cottage",269,293,-145),
@@ -136,6 +140,9 @@ def build():
         ("stillmere-streets/bale-stall",248,232,15), ("village/saffron-stall",274.75,248.75,-90),
     ]:
         add("blocking/"+name,x,z,1,yaw)
+    # Keep the apron at the old base open and retain the seed sequence
+    # for the flower beds that follow the market.
+    add("blocking/stillmere-streets/bread-canopy",233,247,1,60,reserve_only=True)
     # Keep the camera sweep free of tall grass. Reserving this patch
     # for planting also keeps the seed sequence along the other lanes.
     add("blocking/village/saffron-stall",278,250,1,-60,reserve_only=True)
@@ -153,8 +160,12 @@ def build():
     for x,z in [(247.5,214.5),(262,303)]:
         add("blocking/twinlight/road-pennant",x,z,1,-24)
     add("blocking/twinlight/scout-pennant",300,251,1,-24)
-    # Leave the turn from Pella to Orin clear of the twin lamp bracket.
-    for x,z in [(245,252),(230,252),(216,252),(211,251)]:
+    # Flank the market with two double lamps. Leave the camera room
+    # to turn west to Pella from the reed stones and east to Orin.
+    # Keep the old lamp base clear for the turn without changing the
+    # sequence used to scatter grass farther down the same lane.
+    add("blocking/twinlight/west-pennant",230,252,1,64,reserve_only=True)
+    for x,z in [(245,252),(236,252),(216,252),(211,251)]:
         add("blocking/twinlight/west-pennant",x,z,1,64)
     pear = ['blocking/lakewood/'+k for k in ('fan-pear','late-bloom','white-crook','foam-tree',
                                                'arched-bough','snow-flower','lantern-pear')]
@@ -319,6 +330,9 @@ def build():
     ]:
         add("decor/banks/"+kind,house_x+c*u+s*v,house_z-s*u+c*v,scale,yaw+turn,.025)
 
+    # Leave Orin's counter and the east road clear. Place the anvil
+    # after planting so the rest of the village keeps its seed sequence.
+    add("blocking/twinlight/anvil",298.5,262.5,1,-19)
     finish(objects,playable,soil)
     land.wash(objects,distant)
 
@@ -608,7 +622,7 @@ def turn_lamps(draw, objects):
 
 
 def pennant_routes(draw, objects):
-    """Join only the lantern posts on the two marked approaches to Bellrest."""
+    """Join the lantern posts and show the turn beyond the last blue flag."""
     # The same colours and lamp counts identify these paths in the atlas key.
     key = Image.new('RGBA',(256,128))
     brush = ImageDraw.Draw(key)
@@ -618,6 +632,15 @@ def pennant_routes(draw, objects):
                         if obj['shape'].endswith('/'+shape+'.glb')
                         for x,_,z in [obj['position']])
         assert len(points) == 4
+        if shape == 'west-pennant':
+            # Bend around the market symbol. The arrow follows the
+            # stones north. Reserve the gold dots for actual lanterns.
+            u,v = points[0]
+            path = [(u,v),(u-11,v),(u-19,v-5),(u-19,v-9)]
+            for width,paint in [(10,ink),(6,colour)]:
+                draw.line(path,paint,width,joint='curve')
+            draw.polygon([(u-19,v-17),(u-27,v-5),(u-11,v-5)],ink)
+            draw.polygon([(u-19,v-14),(u-23,v-7),(u-15,v-7)],'#88eaff')
         for width,paint in [(10,ink),(6,colour)]:
             draw.line(points,paint,width,joint='curve')
             radius = width//2

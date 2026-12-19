@@ -170,7 +170,7 @@ def main(zone="reach"):
     rim = np.zeros_like(mixed)
     if zone == "twinlight":
         # Read the packed tile indices independently of the generator.
-        # Only the turn at Lio and the turn onto the west road carry signs.
+        # Lio and the west road use signs set in the paving.
         signs = {p:"-star" for p in [(260,249),(262,248),(264,247)]}
         signs.update({p:"-moth" for p in [(254,251),(251,253),(248,254),(245,254)]})
         plain = {t.stem:i for i,t in enumerate(tiles)}
@@ -186,6 +186,53 @@ def main(zone="reach"):
             paint = r-b if suffix=="-star" else b-r
             assert (paint>85).sum()>18000
             assert ((r>205)&(g>175)&(b<135)).sum()>2800
+        # The market lane uses the road directly under the signs.
+        index = plain["pale-road--reed-stone"]
+        rows, cols = np.where(cells[...,0] == index)
+        assert set(zip(cols, rows)) == {(223,254), (225,250), (225,246), (224,242)}
+        assert np.all(cells[rows,cols,1] == 65535) and not cells[rows,cols,2].any()
+        rgb = pixels(index)[...,:3].astype(int)
+        road = pixels(plain["pale-road"])[...,:3]
+        v, u = np.mgrid[:256,:256] - 127.5
+        edge = np.hypot(u,v) > 125
+        assert np.array_equal(rgb[edge], road[edge])
+        r,g,b = rgb.transpose(2,0,1)
+        assert ((g-r > 47) & (g-b > 24)).sum() > 16500
+        white = (r > 206) & (g > 200) & (b > 165)
+        assert white[:140].sum() > 2900 and white[140:].sum() < 100
+        assert ((r-g > 104) & (v > 16) & (v < 50)).sum() > 600
+        # Continue the northeast star over the road and the dirt seam.
+        index = plain["pale-road--star-stone"]
+        rows, cols = np.where(cells[...,0] == index)
+        assert set(zip(cols, rows)) == {(267,245), (270,243), (273,241), (276,238)}
+        assert not cells[rows,cols,2].any()
+        rgb = pixels(index)[...,:3].astype(int)
+        r,g,b = rgb.transpose(2,0,1)
+        assert (r-b > 85).sum() > 18000
+        assert ((r>205)&(g>175)&(b<135)).sum() > 2800
+        width = np.maximum.reduce([abs(u), abs(v), (abs(u)+abs(v)+39)*.5])
+        assert np.array_equal(rgb[width>=125], road[width>=125])
+        dust = plain["pale-road--star-dust"]
+        assert np.argwhere(cells[...,1] == dust).tolist() == [[241,273]]
+        layer = pixels(dust)
+        original = pixels(plain["pale-road--packed-dirt-saddle-2"])
+        assert not layer[...,3][width<119].any()
+        assert np.array_equal(layer[width>=125], original[width>=125])
+        # Seven westward moths turn north at the last blue pennant.
+        index = plain["pale-road--moth-stone"]
+        rows, cols = np.where(cells[...,0] == index)
+        assert set(zip(cols, rows)) == {
+            (240,255), (235,255), (230,255), (225,256), (220,256), (215,256), (211,256),
+            (208,254), (208,251), (208,247), (208,243)}
+        assert np.all(cells[rows,cols,1] == 65535)
+        for x0,z0 in zip(cols, rows):
+            turn = cells[z0,x0,2]
+            assert UV[turn] == ("2031" if x0 == 208 else "0123")
+        rgb = pixels(index)[...,:3].astype(int)
+        r,g,b = rgb.transpose(2,0,1)
+        assert ((b-r > 150) & (b-g > 115)).sum() > 18000
+        assert ((r>205)&(g>175)&(b<135)).sum() > 2800
+        assert np.array_equal(rgb[width>=125], road[width>=125])
         # Only the outermost course can carry a second layer of road dust.
         paved = np.isin(cells[...,0], [i for i,t in enumerate(tiles) if '--setts-' in t.stem])
         p = np.pad(paved,1)
@@ -215,6 +262,12 @@ def main(zone="reach"):
                     assert alpha[v,u] == (0 if stone else 255)
             suffix = signs.get((i,j), "")
             assert ground_name == f"pale-road--setts-{j%4}-{i%4}{suffix}"
+        elif ground_name == "pale-road--star-stone":
+            assert zone == "twinlight"
+            assert {names[k] for k in pattern} == (
+                {"pale-road", "packed-dirt"} if local[1] == dust else {"pale-road"})
+        elif ground_name in ("pale-road--reed-stone", "pale-road--moth-stone"):
+            assert zone == "twinlight" and set(pattern) == {names.index("pale-road")}
         else:
             if "--clover-" in ground_name:
                 assert len(set(pattern)) == 1 and local[1] == 65535

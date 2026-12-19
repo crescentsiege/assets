@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'src/homelands'))
-from masonry import BANNER, TRIM, Masonry, base_atlas, export, shapes
+from masonry import BANNER, LIGHT, TRIM, Masonry, base_atlas, export, shapes
 from arcade import decorate
 
 
@@ -50,6 +50,43 @@ def smiths_cloth():
     return weave.transpose(Image.Transpose.ROTATE_90)
 
 
+def kiln_brick():
+    # Two metres per wall panel. Return the running bond through both
+    # UV insets, with half a joint on either edge of a course.
+    y, x = np.mgrid[:256, :128]
+    u = ((x+.5)/128-.015)/.97*4
+    v = ((y+.5)/256-.008)/.984*8
+    row = np.floor(v).astype(int) % 8
+    u += .5*(row % 2)
+    col = np.floor(u).astype(int) % 4
+    s, t = u % 1, v % 1
+    rng = np.random.default_rng(448)
+    # Alternate iron-rich red clay and darker overfired faces. Let the
+    # pick marks and the broken arris catch a little warm light.
+    clay = np.array([[132, 63, 44], [116, 62, 50], [146, 75, 51],
+                     [96, 55, 48], [128, 70, 55], [112, 66, 59]])
+    face = clay[rng.integers(len(clay), size=(8, 4))[row, col]]
+    fleck = rng.normal(0, 1, x.shape)
+    ripple = np.cos(23*s + .7*np.cos(17*t)) + np.sin(9*t + 5*row)
+    d = np.minimum(np.minimum(s, 1-s)*2, np.minimum(t, 1-t))
+    joint = np.clip((d+.012*fleck+.009*ripple-.024)*19, 0, 1)
+    lip = 24*np.exp(-((t-.08)/.034)**2)-19*np.exp(-((t-.92)/.059)**2)
+    brick = face + (lip + 3*ripple + 6*fleck)[..., None]
+    mortar = np.array([64, 52, 49]) + (3*fleck)[..., None]
+    colour = mortar + joint[..., None]*(brick-mortar)
+    return Image.fromarray(np.uint8(np.clip(colour, 0, 255)))
+
+
+def firelight(atlas):
+    # Hold the red canopy clear of the blue-grey arch. The diamond
+    # lattice stays in shadow against the copper glow in the panes.
+    atlas.paste(kiln_brick(), (0, 0))
+    for slot, tint in [(TRIM, (.76, .73, .74)), (LIGHT, (.93, .57, .41))]:
+        x, y = 128*(slot % 4), 256*(slot // 4)
+        tile = np.asarray(atlas.crop((x, y, x+128, y+256)), dtype=float)*tint
+        atlas.paste(Image.fromarray(np.uint8(tile)), (x, y))
+
+
 def forge_hull(m):
     # Carry the walls up to the hips without extending the blocked ground
     # under the projecting eaves. The ridge follows the slate roof.
@@ -69,11 +106,16 @@ def forge_hull(m):
     a,b,c,d = eaves
     for side in ([a,b,right,left],[b,c,right],[c,d,left,right],[d,a,left]):
         m.simple_face(side,TRIM)
+    # The canopy over the apron projects another 1.65 m beyond the
+    # roof. Catch the camera above the player when turning back north,
+    # including the near plane. Keep the ground under the cloth open.
+    m.box(2.8, 2.13, 5.53, 7.0, 2.08, 3.92, TRIM)
 
 
 def build():
     atlas = base_atlas('stillmere')
     decorate(atlas)
+    firelight(atlas)
     atlas.paste(smiths_cloth(), (128*(BANNER % 4), 256*(BANNER // 4)))
     folder = ROOT / 'package/obj/blocking/stillmere'
     folder.mkdir(parents=True, exist_ok=True)

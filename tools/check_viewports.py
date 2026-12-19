@@ -237,13 +237,15 @@ def tip_boxes(width, roles, tip):
     # against the map and the tracker's full occupied area.
     style = read(PACKAGE / "profile/ui/boards.toml")["blc"]["tips"]
     strings = read(PACKAGE / "strings/en/vale.toml")
+    # HUD-004 paints all eight neighbours for the BLC-033 outline.
+    assert style["effect"] == "outline"
     y = style["y"]
     boxes = []
     for i, key in enumerate([tip["title"], *tip["lines"]]):
         points = style["title_size"] if i == 0 else style["line_size"]
         face = font(roles[style["role"]]["regular"], points)
-        half = int(face.getlength(strings[key]) / 2) + 2
-        boxes.append((key, (width//2-half, y, width//2+half, y+sum(face.getmetrics()))))
+        half = int(face.getlength(strings[key]) / 2) + 3
+        boxes.append((key, (width//2-half, y-1, width//2+half, y+sum(face.getmetrics())+1)))
         y += style["first_gap"] if i == 0 else style["line_gap"]
     return boxes
 

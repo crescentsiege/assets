@@ -151,6 +151,10 @@ def atlas(spawns, walk):
     for key in ('offer','summary','ready'):
         line = labels['vale.q1.' + key]
         assert 'Turn ' in line and 'red pennants' in line and 'Tavi' in line
+    summary = labels['vale.q1.summary']
+    assert summary.index('mouse') < summary.index('left edge') < summary.index('red pennants')
+    assert labels['vale.q1.offer'].startswith(summary)
+    assert 'rope' in labels['vale.q1.offer'] and 'clapper' in labels['vale.q1.offer']
     # Both trips are ready on acceptance. Give the current turn
     # its own line before identifying the next contract or giver.
     first, next_task = labels['vale.q1.ready'].split('<br>')
@@ -171,7 +175,7 @@ def atlas(spawns, walk):
         assert line.index('red') < line.index('tower') < line.index('blue pennants west')
         assert 'two waxwing moths' in line
         if key in ('summary','active'):
-            assert 'north of the road' in line and 'tavi' in line
+            assert 'north of the last flag' in line and 'tavi' in line
         else:
             assert 'turn right' in line
     lesson = labels["vale.select"]
@@ -191,16 +195,24 @@ def atlas(spawns, walk):
     # The same map opens beside Lio and from the moth meadow. Return
     # east to the tower before following the first set of pennants.
     route = labels[by_id('quest_locations')[202]['caption']]
+    assert route.index('click the road') < route.index('red pennants')
     assert route.index('red pennants') < route.index('northeast') < route.index('Tavi')
+    moths = labels[by_id('quest_locations')[302]['caption']]
+    assert moths.index('blue pennants west') < moths.index('Pella') < moths.index('last flag')
+    assert moths.index('last flag') < moths.index('moth stones') < moths.index('north')
     # Both hunts have four camps. Directions back to town start
     # at the pin in Details. The other groups can be east of town.
     assert route.index('moth pin') < route.index('blue pennants east') < route.rindex('tower')
     assert route.index('Tavi') < route.index('moth pin')
     # Only the first instruction fits below the count. The westward
     # trip to Sen starts on the next line, after the report to Tavi.
-    report, next_trip = labels['vale.q2.ready'].split('<br>')
+    report, market, cottage = labels['vale.q2.ready'].split('<br>')
+    assert 'indigo stall' in market and 'north' not in market
+    assert market.startswith(labels['vale.q3.title']) and 'West' in market
+    assert cottage.startswith('Follow reed stones north') and 'green cottage' in cottage
+    next_trip = market + ' ' + cottage
     assert 'Tavi' in report and 'red pennants' in report and 'west' not in report
-    assert next_trip.index('west') < next_trip.index('tower') < next_trip.index('Sen')
+    assert next_trip.lower().index('west') < next_trip.index('tower') < next_trip.index('Sen')
     assert next_trip.index('tower') < next_trip.index('Pella') < next_trip.index('north') < next_trip.index('Sen')
     assert labels['vale.q3.title'] in next_trip and labels['vale.q2.done'] == next_trip
     outbound, objective = labels['vale.q2.active'].split('<br>')
@@ -555,7 +567,30 @@ def atlas(spawns, walk):
     orbit = np.linspace(player,camera,100)
     for post in red:
         assert np.linalg.norm(orbit-post,axis=1).min() > 1.75
-    assert posts('west-pennant') == {(245,252),(230,252),(216,252),(211,251)}
+    assert posts('west-pennant') == {(245,252),(236,252),(216,252),(211,251)}
+    # Look back at Pella from the stones. At lamp height leave
+    # space for the whole crossbar on the market side of the road.
+    for x,z in [(225,250),(226,251),(225,252),(226,252),(226,253)]:
+        away = np.subtract([x,z],residents[201][::2])
+        away = away / np.linalg.norm(away)
+        orbit = [x,z] + np.linspace(0,8.5*np.cos(.53),80)[:,None]*away
+        for post in posts('west-pennant'):
+            assert np.linalg.norm(orbit-post,axis=1).min() > 1.65, post
+    # Clear the bread stall roof when pointing west across the stones.
+    bread, = (o for o in objects if o['shape'].endswith('/bread-canopy.glb')
+              and o['position'][0] < 256)
+    roof = np.array(bread['position'][::2])
+    for x,z,tx,tz,pitch,reach in [(226,251,222,253,29,5.9),
+                                  (226,251,222,252,26,5.6),
+                                  (226,252,222,252,30.367,8.5)]:
+        away = np.subtract([x,z],[tx,tz])
+        offset = reach*np.cos(np.radians(pitch))*away/np.linalg.norm(away)
+        orbit = [x,z] + np.linspace(0,1,80)[:,None]*offset
+        # A 6.37 by 4.6 m canopy needs a 3.93 m radius.
+        assert np.linalg.norm(orbit-roof,axis=1).min() > 4.25
+    assert walk[240:245,238:243].all()
+    # Keep the diagonal from Lio to Sen open between walk samples.
+    assert walk[243,235] and walk[243,236] and walk[242,235]
     # Give the camera room for the first two steps away from Pella.
     # Check the rays at cloth height towards both Orin and the tower.
     for heading in ([2,3],[9,1]):
@@ -593,7 +628,7 @@ def atlas(spawns, walk):
     assert home.index('tavi') < home.index('west') < home.index('tower') < home.index('skipper pin')
     assert home.index('skipper pin') < home.index('north') < home.index('lantern')
     assert home.index('lantern') < home.index('east') < home.index('pella')
-    assert home.index('pella') < home.rindex('north') < home.index('green cottage')
+    assert home.index('pella') < home.index('reed stones') < home.rindex('north') < home.index('green cottage')
     # Follow the west road past Pella, turn beside the tall lantern
     # and cross the green to the skipper pin. Check both directions
     # on the shared walk grid.
@@ -808,6 +843,18 @@ def atlas(spawns, walk):
             ram_z = (rz-2*camp['z'])*scale
             assert np.hypot(pin_x-ram_x,pin_z-ram_z).min() > 17*scale+2
 
+        # The blue turn clears the stall key and points towards
+        # the meadow without disappearing under its destination pin.
+        x,z = min(posts('west-pennant'))
+        u,v = 2*x-19,2*z-10
+        assert u+8 < mx-13 and image.getpixel((u,v)) == (136,234,255)
+        for point in ((u+4,v+8),(u+8,v+10),(u+12,v+10)):
+            assert image.getpixel(point) == (48,143,242)
+        camp, = by_id('quest_locations')[302]['points']
+        assert camp['z'] < v/2 < z and camp['x'] < x
+        tx,tz = (u-2*camp['x'])*scale,(v-2*camp['z'])*scale
+        assert np.hypot(pin_x-tx,pin_z-tz).min() > 5*scale+1
+
         # Each landmark must match the location of its model.
         assert image.getpixel((mx,mz-4)) == (85,64,188)
         assert image.getpixel((mx,mz+3)) == (255,250,237)
@@ -974,8 +1021,9 @@ def feedback():
     route = " ".join(labels[key] for key in smith["lines"])
     assert route.index("east") < route.index("tower") < route.index("right") < route.index("anvil") < route.index("Orin")
     route = " ".join(labels[key] for key in scout_tip["lines"])
-    assert route.index("north") < route.index("flag") < route.index("blue awning") < route.index("Nara")
+    assert route.index("north") < route.index("flag") < route.index("blue awning") < route.index("Nara") < route.index("left")
     directions = " ".join(labels[key] for key in turn["lines"])
+    assert directions.index("left edge") < directions.index("Click the road") < directions.index("red pennants")
     assert "red pennants" in directions and "northeast" in directions and "Tavi" in directions
     events = read("profile/effects.toml")["events"]
     effects = by_id("effects")
@@ -1264,6 +1312,14 @@ def check():
     # The camera looks back through the east hip of the smithy on
     # the path to the moths. Check in local metres, facing east.
     from check_reach import collision_mesh, crossings
+    # The working anvil takes a single cell south of the smith.
+    # Keep both the east road and the turn towards Nara open.
+    anvil, = (o for o in read('zones/twinlight.zone.toml')['objects'] if o['shape'].endswith('/twinlight/anvil.glb'))
+    assert anvil['position'][::2] == [298.5,262.5]
+    assert not walk[262,298] and walk[261:264,297:300].sum()==8
+    assert walk[254:260,291:301].all()
+    bounds = collision_mesh(P/anvil['shape']).reshape(-1,3)
+    assert bounds[:,1].min() < 0 and 1.12 <= bounds[:,1].max() <= 1.15
     forge = collision_mesh(P/'obj/blocking/stillmere/forge.glb')
     offset = 8.5*np.array([np.cos(.53),np.sin(.53),0])
     for x in (-11,-12):
@@ -1272,6 +1328,19 @@ def check():
     # Leave the final metre out of the probe so a late hit fails.
     for x in np.arange(-12.5,-10.9,.25):
         assert crossings(np.array([x,1.6,-1]),offset*(7.5/8.5),forge)
+    # Turning north from the smith or across the anvil yard used to
+    # put the canopy between the camera and the traveller. Probe both
+    # sight lines up to one metre before the chosen camera distance.
+    for x, z, dx, dz, pitch, length in [(1,13,3,-13,13,7.5), (-1,9,2,-3,30,4.1)]:
+        angle = np.radians(pitch)
+        step = np.cos(angle)/np.hypot(dx,dz)
+        behind = np.array([dx*step,np.sin(angle),dz*step])
+        for height in (1.3, 1.6):
+            assert crossings(np.array([x,height,z]), (length-1)*behind, forge)
+    # Sight lines under the canopy and outside both ends stay open.
+    assert not crossings(np.array([2,1.3,9]), np.array([0,.6,-4]), forge)
+    for x in (-1.25, 6.8):
+        assert not crossings(np.array([x,1.3,10]), np.array([0,1.6,-4]), forge)
     # The market path starts just in front of Sen's gable.
     cottage = collision_mesh(P/'obj/blocking/reeds/sen-cottage.glb')
     back = np.array([0,offset[1],-offset[0]])
@@ -1386,6 +1455,14 @@ def check():
     scout_map = words['vale.directions217']
     assert 'north of the forge' in scout_map and 'red pennants past Tavi' in scout_map
     assert scout_map.index('east') < scout_map.index('lamp') < scout_map.index('north road')
+    # From Orin the player is looking north. Stop short of the blue
+    # awning and look left, where the atlas places the scout.
+    assert 'southwest of the blue awning' in scout_map
+    scout_x, _, scout_z = next(s['position'] for s in server['spawn'] if s['template']==217)
+    blue, = (o for o in read('zones/twinlight.zone.toml')['objects']
+             if o['shape'].endswith('/stillmere-streets/awning.glb'))
+    bx, _, bz = blue['position']
+    assert scout_x < bx and scout_z > bz
     tower_map = words['vale.directions205']
     assert 'north of the bell tower' in tower_map and 'Right-click Lio' in tower_map
     assert tower_map.index('Split Crown') < tower_map.index('south') < tower_map.index('both loops')

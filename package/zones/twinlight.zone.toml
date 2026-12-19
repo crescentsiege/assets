@@ -60,8 +60,8 @@ scale=[1, 1, 1]
 
 [[objects]]
 shape="obj/blocking/stillmere-streets/bread-canopy.glb"
-position=[233, 12.0, 247]
-rotation=[0, 0.5, 0, 0.8660254]
+position=[234.875, 12.0, 246.75]
+rotation=[0, 0.2164396, 0, 0.976296]
 scale=[1, 1, 1]
 
 [[objects]]
@@ -180,7 +180,7 @@ scale=[1, 1, 1]
 
 [[objects]]
 shape="obj/blocking/twinlight/west-pennant.glb"
-position=[230, 12.0, 252]
+position=[236, 12.0, 252]
 rotation=[0, 0.5299193, 0, 0.8480481]
 scale=[1, 1, 1]
 
@@ -18033,6 +18033,12 @@ shape="obj/decor/banks/bee-balm.glb"
 position=[224.2434, 11.975, 279.4636]
 rotation=[0, 0.9396926, 0, -0.3420201]
 scale=[1.18, 1.18, 1.18]
+
+[[objects]]
+shape="obj/blocking/twinlight/anvil.glb"
+position=[298.5, 12.0, 262.5]
+rotation=[0, -0.1650476, 0, 0.9862856]
+scale=[1, 1, 1]
 
 [[sound_sets]]
 loops=[{sound="sound/ambience/reach/lake-margin.opus"},{},{},{}]

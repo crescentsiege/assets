@@ -1,11 +1,14 @@
 """Sen's limewashed cottage on the north edge of the market."""
+from math import cos, pi, sin
+
 from PIL import Image, ImageDraw
 import numpy as np
 
 from building_paint import HERE, SIZE, cottage_atlas, image
 from cottage_sign import roundel, signed_cottage
+from emblems import bound_reeds
 from land import P
-from shapes import STONE, export
+from shapes import STONE, WOOD, export
 from village import VillageSurface
 
 
@@ -34,19 +37,79 @@ def reed_silk():
     # As on the silk in the pack, bind five white heads with red thread.
     # Fan them out so the gaps stay green from the market path.
     panel = roundel('#123720', '#89cc5c', '#194c2b')
-    brush = ImageDraw.Draw(panel)
-    for x, y in [(137, 164), (375, 164), (190, 120), (322, 120), (256, 87)]:
-        stem = [(256+(x-256)//7, 399), ((x+256)//2, 296), (x, y+87)]
-        brush.line(stem, '#442415', 25)
-        brush.line(stem, '#ffcd60', 15)
-        brush.ellipse((x-28,y,x+28,y+129), '#fff6be', '#352723', 6)
-        brush.ellipse((x-16,y+11,x+5,y+95), '#ffffff')
-        brush.arc((x-18,y+11,x+18,y+115), -20, 92, '#e2a445', 9)
-    knot = [(195, 306), (253, 330), (317, 306)]
-    brush.line(knot, '#401e21', 49, joint='curve')
-    brush.line(knot, '#f35129', 33, joint='curve')
-    brush.line([(195, 296), (253, 320), (317, 296)], '#ffc05e', 8)
+    bound_reeds(ImageDraw.Draw(panel))
     return panel
+
+
+def drying_colours():
+    # The house has no canopy. Use its cloth tile for the four materials
+    # in the two bundles. Run the fibres up the long axis of the reeds.
+    y, x = np.mgrid[:SIZE, :SIZE]
+    grain = np.sin(.76*x+.54*np.cos(.045*y)) + .5*np.cos(.33*x+.03*y)
+    strip = 1+.052*grain+.06*np.cos(.065*x)+.026*np.sin(.32*y)
+    strip *= 1-.27*np.exp(-((y/SIZE-.84)/.09)**2)
+    cloth = np.array([[186, 132, 47], [253, 247, 206], [223, 47, 24],
+                      [254, 179, 45]])
+    return image(strip[..., None]*cloth[x*len(cloth)//SIZE])
+
+
+def drying_rack(mesh, side):
+    # Five stems fan out from the red binding, as on the cottage sign.
+    # A pair of pegs under the sill hold the sheaf off the glass.
+    centre = side*1.65
+    front = 2.32
+    for dx in (-.12, .12):
+        mesh.box(centre+dx, 1.14, 2.21, .068, .069, .38, WOOD)
+
+    def ring(x, y, z, width, depth):
+        return [(x+width*cos(n*pi/3), y, z+depth*sin(n*pi/3))
+                for n in range(6)]
+
+    def band(rows, colour):
+        left = (colour+.09)/4
+        right = (colour+.91)/4
+        for i, (low, high) in enumerate(zip(rows, rows[1:])):
+            v = .96-.92*i/(len(rows)-1)
+            w = .96-.92*(i+1)/(len(rows)-1)
+            for n in range(6):
+                m = (n+1) % 6
+                mesh.simple_face([low[n], high[n], high[m], low[m]], 11,
+                                 [(left,v),(left,w),(right,w),(right,v)])
+        for edge in (rows[0], rows[-1][::-1]):
+            mesh.simple_face(edge, 11, [((left+right)/2, .35)]*6)
+
+    for i, tip in enumerate((1.84, 2.02, 2.12, 2.00, 1.86)):
+        lean = (i-2)*side
+        x = centre+.176*lean
+        z = front+.024*(i % 2)
+        band([ring(centre+.071*lean, .93+.022*(i % 3), front, .033, .03),
+              ring(centre+.047*lean, 1.30, front, .028, .03),
+              ring(x, tip-.285, z, .026, .025)], 0)
+        band([ring(x, tip-.32, z, .044, .036),
+              ring(x, tip-.255, z, .077, .059),
+              ring(x+.016*lean, tip-.065, z, .065, .051),
+              ring(x+.021*lean, tip, z, .024, .025)], 1)
+
+    def cord(y):
+        return ring(centre, y, front, .195, .101)
+    band([cord(1.19), cord(1.35)], 2)
+    for y in (1.207, 1.312):
+        band([ring(centre, h, front, .202, .109) for h in (y, y+.019)], 3)
+    band([ring(centre, 1.20, front+.092, .032, .024),
+          ring(centre, 1.26, front+.092, .076, .04),
+          ring(centre, 1.34, front+.092, .038, .023)], 2)
+
+
+def silk_house(mesh):
+    walls = signed_cottage(mesh)
+    next(walls)
+    yield
+    next(walls)
+    yield
+    next(walls)
+    for side in (-1, 1):
+        drying_rack(mesh, side)
+    yield
 
 
 def cottage_hull(m):
@@ -86,8 +149,9 @@ def build():
             atlas.paste(wash, (x,y))
     roof = np.asarray(atlas.crop((3*SIZE,0,4*SIZE,SIZE)), dtype=float)
     atlas.paste(image(roof*[.68, 1.08, .60]), (3*SIZE,0))
+    atlas.paste(drying_colours(), (3*SIZE,2*SIZE))
     atlas.paste(reed_silk(), (3*SIZE,3*SIZE))
     atlas.resize((1024,1024), Image.Resampling.LANCZOS).save(dest/'limewash.png')
-    export('reeds','sen-cottage',signed_cottage,
+    export('reeds','sen-cottage',silk_house,
            cottage_hull,
            'obj/blocking/reeds/limewash.ktx2',VillageSurface(2))

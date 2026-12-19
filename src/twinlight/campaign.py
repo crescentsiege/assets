@@ -129,7 +129,8 @@ def compile_vale(source, write, props):
                     for n,x in enumerate((254,258),1)])
     # At one metre per cell, seven eight-cell patches keep the square
     # and the approaches to its gates on the tiled, shaded surface.
-    edit('profile/profile.toml', {'"strings", "ui"':'"strings", "terrain", "ui"'})
+    edit('profile/profile.toml', {'profile_api="2.0"':'profile_api="3.0"',
+                                  '"strings", "ui"':'"strings", "terrain", "ui"'})
     write('profile/terrain.toml','fixed_detail = 7')
     write('profile/characters.toml','[[start]]\nnation=1\nzone=1\n\n[[start]]\nnation=2\nzone=1')
     # Closing a full-screen map restores these windows unconditionally.
@@ -198,6 +199,7 @@ def compile_vale(source, write, props):
     lines('profile/ui/boards.toml',{},extra='''
 [blc.tips]
 role = "ui"
+effect = "outline"
 y = 86
 first_gap = 49
 line_gap = 32
@@ -214,8 +216,9 @@ fill = true''')
                               text('select','Press Z. Check for Waxwing moth. Press R.')],
                        levels=[1,10],experience=[0,4294967295],quest=dict(quest=2,status='active')),
                   dict(id=3,title=text('turn','Turn around'),
-                       lines=[text('red_path','Follow the red pennants'),
-                              text('captain','northeast to Captain Tavi.')],
+                       lines=[text('edge','Move the mouse to the left edge.'),
+                              text('red_path','Click the road by the red pennants.'),
+                              text('captain','Head northeast to Captain Tavi.')],
                        levels=[1,10],experience=[0,4294967295],quest=dict(quest=1,status='ready')),
                   dict(id=4,title='vale.q3.title',
                        lines=[text('pella_west','West to Pella.'),
@@ -230,7 +233,7 @@ fill = true''')
                   dict(id=6,title='vale.q6.title',
                        lines=[text('flag_north','Go north past the flag.'),
                               text('scout_blue','Look for the blue awning.'),
-                              text('scout_ask','Speak to Nara there.')],
+                              text('scout_ask','Nara stands to its left.')],
                        levels=[1,10],experience=[0,4294967295],quest=dict(quest=5,status='done'))])
     # The short guide and its journal tree share six pages. Keep these keys
     # stable for the existing commands and render each window's line breaks.
@@ -488,15 +491,15 @@ fill = true''')
     # several camps. Give directions from a landmark visible on the map.
     directions = {
         201: 'From Sen’s green cottage, walk south to Pella’s indigo stall. From the well, take the west road to the market.',
-        202: 'At the tower follow red pennants northeast to Tavi. From the moth pin follow blue pennants east to the tower. A/D turn. W walks.',
+        202: 'At the tower click the road by the red pennants northeast to Tavi. From the moth pin follow blue pennants east to the tower.',
         203: 'Take the east road out of the square. Look for the forge on your right.',
         204: 'Go southwest from the well to the cottage on the edge of the square.',
         205: 'Lio stands north of the bell tower. From Split Crown go south past both loops to Bellrest. Right-click Lio to talk.',
         206: 'Head southeast from the bell tower to the inn. Enna can store your spare items.',
-        207: 'From Tavi go west past the tower. From the skipper pin go north to the lantern, then east. At Pella go north to Sen’s green cottage.',
-        217: 'Nara’s awning is north of the forge. Follow red pennants past Tavi or turn east at the lamp on the north road.',
+        207: 'From Tavi go west past the tower. At the skipper pin go north to the lantern, east to Pella. Reed stones lead north to Sen’s green cottage.',
+        217: 'Nara is north of the forge, southwest of the blue awning. Follow red pennants past Tavi or go east at the lamp on the north road.',
         301: 'Walk south from Sen to Pella. Go west to the tall lantern with a gold star on blue. Turn south to the skippers.',
-        302: 'Follow the blue pennants on the west road. Look for moths on the green north of the last pennant.',
+        302: 'Follow blue pennants west past Pella. At the last flag take the blue moth stones north to the meadow.',
         304: 'Go east from Nara. Turn south at the inner loop by the white blossom sign. Cross the east road to the pear orchard.',
         305: 'Go east from Nara’s blue awning. Cross the inner loop by the gold shell. Look for Bellcaps north of the east road.',
         306: 'Go west from Nara to the lamp. Take the north road. Turn west at the outer loop. At the fork, follow the horns uphill.',
@@ -521,10 +524,11 @@ fill = true''')
     # The ready text is visible before the player presses Hand in. Done
     # records leave the tracker, and the reward window only lists rewards.
     # Name the next giver here as well as in the closing conversation.
-    to_sen = 'Head west past the tower to Pella’s indigo stall. Turn north to Sen’s green cottage for Reed silk.'
+    to_sen = ('Reed silk · West past the tower to Pella’s indigo stall.<br>'
+              'Follow reed stones north to Sen’s green cottage.')
     handoffs = [
         'Turn northeast. Follow red pennants to Tavi.<br>Then ask Tavi about Wings in the grass.',
-        'Report to Tavi by the red pennants.<br>' + to_sen,
+        'Tavi is by the red pennants.<br>' + to_sen,
         'Give Sen one tuft at the green cottage north of the market. Speak to Sen again about Market day.',
         'Walk south to Pella’s indigo stall.<br>Walk east past the tower to Orin’s anvil.<br>Ask at the forge about A good fit.',
         'Hand in to Orin. Press I. Right-click each new piece.<br>Go north between the cottage and the flag.<br>Ask Nara about Shell lesson.',
@@ -562,15 +566,17 @@ fill = true''')
             step['needs'] = needs
         steps.append(step)
 
+    to_tavi = ('Turn the view by moving the mouse to the left edge. '
+               'Follow red pennants northeast to Tavi.')
     lesson('First steps',205,202,
-           'Turn around and follow the red pennants northeast to Captain Tavi. Someone cut the bell rope at dawn and stole the clapper.',
-           'Turn away from the bell tower. Follow the red pennants northeast to Tavi.',
+           to_tavi + ' Someone cut the rope at dawn and stole the clapper.',
+           to_tavi,
            'A torn wing caught in the rope. Speak to me again about Wings in the grass.',36,
            journal='The tower’s bell clapper was stolen at dawn.')
     lesson('Wings in the grass',202,202,
            'Follow the red pennants back to the tower. Take the blue pennants west. Turn right at the last one, defeat two waxwing moths and return to me.',
-           'Red to the tower, blue pennants west.<br>Two waxwing moths north of the road. Z targets. R attacks. Return to Tavi.',
-           to_sen,45,
+           'Red to the tower, blue pennants west.<br>Two waxwing moths north of the last flag. Z targets. R attacks. Return to Tavi.',
+           to_sen.replace('<br>', ' '),45,
            journal='Use Details for moths and Location for Tavi.',kills=(302,2))
     lesson('Reed silk',207,207,
            'Go south to Pella, west to the lantern with a gold star on blue. Turn south. Kill two reed skippers. Right-click a ground bundle. Choose Take all for one tuft.',

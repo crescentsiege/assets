@@ -10,6 +10,7 @@ hold = 1.0
 img_farewell = "ui/skin/bellwater.ktx2"
 [blc.tips]
 role = "ui"
+effect = "outline"
 y = 86
 first_gap = 49
 line_gap = 32
